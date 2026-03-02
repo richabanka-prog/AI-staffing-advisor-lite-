@@ -22,6 +22,7 @@ const parseColumnData = (value, currency, column) => {
 
 export const parseMetricsData = (data, config, currencyKey) => {
   const METRICS_KEYS = {
+    STATUS: "Status",
     NAME: "Entity",
     BUDGET: "Budget",
     SPEND: "Spend",
@@ -34,7 +35,6 @@ export const parseMetricsData = (data, config, currencyKey) => {
     CTA: "CTA (%)",
     CPH: "CPH",
     HIRES: "Hires",
-    STATUS: "Status",
     PROJECTED_SPEND: "Projected Spend",
     PACING: "Pacing",
     CAMPAIGN_ID: "Campaign ID",
@@ -52,6 +52,7 @@ export const parseMetricsData = (data, config, currencyKey) => {
         !!item[METRICS_KEYS.NAME]
     )
     .map((d) => ({
+      status: d[METRICS_KEYS.STATUS],
       name: d[METRICS_KEYS.NAME] || "N/A",
       budget: parseColumnData(d[METRICS_KEYS.BUDGET], currencyKey, "spend"),
       spend: parseColumnData(d[METRICS_KEYS.SPEND], currencyKey, "spend"),
@@ -64,7 +65,6 @@ export const parseMetricsData = (data, config, currencyKey) => {
       cta: d[METRICS_KEYS.CTA],
       cph: parseColumnData(d[METRICS_KEYS.CPH], currencyKey, "cph"),
       hires: parseColumnData(d[METRICS_KEYS.HIRES], currencyKey, "hires"),
-      status: d[METRICS_KEYS.STATUS],
       projectedSpend: parseColumnData(d[METRICS_KEYS.PROJECTED_SPEND], currencyKey, "spend"),
       pacing: d[METRICS_KEYS.PACING],
       campaignId: d[METRICS_KEYS.CAMPAIGN_ID],

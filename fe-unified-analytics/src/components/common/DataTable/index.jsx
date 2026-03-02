@@ -4,6 +4,7 @@ import {
   getCoreRowModel,
   flexRender,
   getFilteredRowModel,
+  getPaginationRowModel,
   getSortedRowModel,
 } from "@tanstack/react-table";
 import { compareAsc, parse } from "date-fns";
@@ -22,15 +23,19 @@ const DataTable = ({
   data,
   columns: cols,
   searchText = "",
+  page,
+  pageSize = 10,
   pinnedColumns = [],
   className,
   sortingEnabled = true,
+  onPageCountChange,
   onPinnedColumnsChange,
   tableContainerStyle = {},
   tableAdditionalWidth = 0,
   isLoading = false,
   emptyStateWithSVG = false,
   enableResizing = false,
+  enableInfiniteScroll = false,
   infiniteScrollThreshold = 100,
   initialRowsToShow = 25,
   rowsToLoadOnScroll = 10,
@@ -38,15 +43,9 @@ const DataTable = ({
   const [sorting, setSorting] = useState([]);
   const [columnPinning, setColumnPinning] = useState({ left: pinnedColumns, right: [] });
   const tableContainerRef = useRef(null);
-
-  const { visibleData } = useInfiniteScroll({
-    data,
-    enabled: true,
-    containerRef: tableContainerRef,
-    initialRows: initialRowsToShow,
-    rowsPerLoad: rowsToLoadOnScroll,
-    threshold: infiniteScrollThreshold,
-  });
+  const pageCountRef = useRef(null);
+  const onPageCountChangeRef = useRef(onPageCountChange);
+  onPageCountChangeRef.current = onPageCountChange;
 
   useEffect(() => {
     if (!!pinnedColumns?.length) setColumnPinning({ left: pinnedColumns, right: [] });
@@ -61,14 +60,25 @@ const DataTable = ({
   }, [onPinnedColumnsChange]);
 
   const table = useReactTable({
-    data: visibleData,
+    data,
     columns: cols,
     columnResizeMode: "onChange",
     columnResizeDirection: "ltr",
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
+    ...(!enableInfiniteScroll && { getPaginationRowModel: getPaginationRowModel() }),
     getSortedRowModel: getSortedRowModel(),
-    state: { globalFilter: searchText, sorting, columnPinning },
+    state: {
+      globalFilter: searchText,
+      sorting,
+      columnPinning,
+      ...(!enableInfiniteScroll && {
+        pagination: {
+          pageSize,
+          pageIndex: (page ?? 1) - 1,
+        },
+      }),
+    },
     onSortingChange: setSorting,
     onColumnPinningChange: handleColumnPinningChange,
     sortingFns: {
@@ -111,6 +121,34 @@ const DataTable = ({
     }
   });
 
+  const allRows = table.getRowModel().rows;
+
+  const { visibleData: visibleRows } = useInfiniteScroll({
+    data: allRows,
+    enabled: enableInfiniteScroll,
+    containerRef: tableContainerRef,
+    initialRows: initialRowsToShow,
+    rowsPerLoad: rowsToLoadOnScroll,
+    threshold: infiniteScrollThreshold,
+  });
+
+  const rows = enableInfiniteScroll ? visibleRows : allRows;
+
+  useEffect(() => {
+    if (!enableInfiniteScroll && page != null) {
+      table.setPageIndex(page - 1);
+    }
+  }, [page, enableInfiniteScroll]);
+
+  useEffect(() => {
+    if (enableInfiniteScroll || !onPageCountChangeRef.current) return;
+    const count = table.getPageCount();
+    if (count !== pageCountRef.current) {
+      pageCountRef.current = count;
+      onPageCountChangeRef.current?.(count);
+    }
+  }, [table.getPageCount(), enableInfiniteScroll]);
+
   const getPinningStyles = (column, isHeader = false) => {
     const isPinned = column.getIsPinned();
     if (!isPinned) {
@@ -123,8 +161,6 @@ const DataTable = ({
       boxShadow: column.getIsLastColumn('left') ? '4px 0 8px -2px rgba(0, 0, 0, 0.08)' : undefined,
     };
   };
-
-  const rows = table.getRowModel().rows;
 
   return (
     <TableContainer ref={tableContainerRef} className={className || ""} style={tableContainerStyle}>

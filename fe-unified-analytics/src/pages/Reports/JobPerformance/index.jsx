@@ -172,6 +172,7 @@ const JobPerformanceReport = ({
           <DataTable
             data={data}
             columns={columns}
+            enableInfiniteScroll={true}
             pinnedColumns={parsePinnedColumns(columnSelections)}
             enableResizing={true}
             searchText={tableSearchText}

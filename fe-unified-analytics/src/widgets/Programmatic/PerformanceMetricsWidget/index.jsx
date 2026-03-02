@@ -4,18 +4,21 @@ import {
   PerformanceMetricsContainer,
   Header,
   TitleContainer,
+  SubHeaderContainer,
   DownloadContainer,
   PaginationContainer,
   Body,
+  TableContainer,
   ProjectedSpend,
   Pacing,
   Note,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
-import Table from "../../../components/common/Table";
-import Pagination from "../../../components/common/Pagination";
+import DataTable from "../../../components/common/DataTable";
+import SearchBox from "../../../components/common/SearchBox";
 import Dropdown from "../../../components/common/Dropdown";
+import Bullet from "../../../components/common/Bullet";
 import Dimension from "./Dimension";
 import PerformanceFilters from "./PerformanceFilters";
 import WidgetDownload from "../../../components/common/WidgetDownload";
@@ -28,6 +31,11 @@ import {
 } from "../../../constants/AppConstants";
 import { getCurrencyKey } from "../../../utils/helpers";
 import Mixpanel from "../../../services/MixPanel";
+import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import { calculateColumnSize } from "../../../helpers/commonHelper";
+import Button from "../../../components/common/Button";
+
+const FILTER_COLUMN_SIZE = 220;
 
 const PerformanceMetrics = ({
   data,
@@ -38,7 +46,7 @@ const PerformanceMetrics = ({
   onDownload,
 }) => {
   const [level, setLevel] = useState(null);
-  const [page, setPage] = useState(1);
+  const [searchText, setSearchText] = useState("");
 
   const currencyKey = getCurrencyKey(data);
 
@@ -109,12 +117,7 @@ const PerformanceMetrics = ({
     [data]
   );
 
-  const filteredData = useMemo(() => {
-    if (data?.length) {
-      return data.slice((page - 1) * 10, (page - 1) * 10 + 10);
-    }
-    return [];
-  }, [page, data]);
+  const filteredData = useMemo(() => data ?? [], [data]);
 
   const tableData = useMemo(() => {
     if (!!filteredData?.length && !!config && !!filters?.date && !!level) {
@@ -124,6 +127,14 @@ const PerformanceMetrics = ({
         tData.push({
           id: JSON.stringify(entity),
           elements: [
+            {
+              id: 0,
+              element: (
+                <div className="Table__left-align Table__text" style={{display: "flex", paddingLeft: "1rem"}}>
+                  <Bullet type={entity.status === "A" ? "success" : "info"} />
+                </div>
+              ),
+            },
             {
               id: 1,
               element: getEntityElement(entity, index, filters),
@@ -265,43 +276,85 @@ const PerformanceMetrics = ({
     return null;
   }, [filteredData, filters?.date, config, level]);
 
-  const pageCount = useMemo(() => {
-    if (data?.length) {
-      return Math.ceil(data.length / 10) || 1;
+  const columnLabels = useMemo(() => {
+    const firstColLabel = level?.display ?? "Entity";
+    let cols = ["Status", firstColLabel, ...COMMON_COLUMNS]
+      .filter(item => item === "media spend" ? !!config?.showMediaSpend : true)
+      .filter(item => ["CPC", "Target CPA", "CPH", "hires", "CTA %"].includes(item) ? !config?.isAmazonDSP : true)
+      .filter(item => item === "CTAS %" ? !!config?.isAmazonDSP : true)
+      .map(item => item === "hires" ? (!!config?.showMediaSpend ? "D1S" : item) : item)
+      .map(item => item === "applies" ? (!!config?.showMediaSpend ? "COE" : item) : item)
+      .map(item => item === "CPA" ? (!!config?.isAmazonDSP ? "CPAS" : item) : item)
+      .map(item => item === "applies" ? (!!config?.isAmazonDSP ? "Apply starts" : item) : item);
+    if (
+      filters?.date?.includes("this month") ||
+      DATE_OPTIONS.find((item) => item.key === "this month")?.getDateFilterString() === filters?.date
+    ) {
+      return cols;
     }
-    return 0;
-  }, [data]);
+    return cols.filter((_, index) => index !== 2 && index !== 3);
+  }, [level, filters?.date, config]);
 
   const columns = useMemo(() => {
     if (!level?.display) return [];
-    let cols = [level?.display, ...COMMON_COLUMNS]
-      .filter((item) => (item === "media spend" ? !!config?.showMediaSpend : true))
-      .filter((item) =>
-        ["CPC", "Target CPA", "CPH", "hires", "CTA %"].includes(item) ? !config?.isAmazonDSP : true
-      )
-      .filter((item) => (item === "CTAS %" ? !!config?.isAmazonDSP : true))
-      .map((item) => (item === "hires" ? (!!config?.showMediaSpend ? "D1S" : item) : item))
-      .map((item) => (item === "applies" ? (!!config?.showMediaSpend ? "COE" : item) : item))
-      .map((item) => (item === "CPA" ? (!!config?.isAmazonDSP ? "CPAS" : item) : item))
-      .map((item) => (item === "applies" ? (!!config?.isAmazonDSP ? "Apply starts" : item) : item));
+    let cols = ["Status" , level?.display ?? "Entity", ...COMMON_COLUMNS]
+      .filter(item => item === "media spend" ? !!config?.showMediaSpend : true)
+      .filter(item => ["CPC", "Target CPA", "CPH", "hires", "CTA %"].includes(item) ? !config?.isAmazonDSP : true)
+      .filter(item => item === "CTAS %" ? !!config?.isAmazonDSP : true)
+      .map(item => item === "hires" ? (!!config?.showMediaSpend ? "D1S" : item) : item)
+      .map(item => item === "applies" ? (!!config?.showMediaSpend ? "COE" : item) : item)
+      .map(item => item === "CPA" ? (!!config?.isAmazonDSP ? "CPAS" : item) : item)
+      .map(item => item === "applies" ? (!!config?.isAmazonDSP ? "Apply starts" : item) : item)
     if (
       filters?.date?.includes("this month") ||
       DATE_OPTIONS.find((item) => item.key === "this month").getDateFilterString() === filters?.date
     ) {
-      return cols.map((item, index) =>
-        index !== 0 ? <div className="Table__right-align Table__title">{item}</div> : item
-      );
+      return cols.map((item, index) => {
+        const align = index === 0 || index === 1 ? "left" : "right";
+        return (
+          <div key={index} className={`Table__${align}-align Table__title`}>{item}</div>
+        );
+      });
     }
     return cols
       .filter((_, index) => index !== 2 && index !== 3)
-      .map((item, index) =>
-        index !== 0 ? <div className="Table__right-align Table__title">{item}</div> : item
-      );
+      .map((item, index) => {
+        const align = index === 0 || index === 1 ? "left" : "right";
+        return (
+          <div key={index} className={`Table__${align}-align Table__title`}>{item}</div>
+        );
+      });
   }, [level, filters, level, config]);
 
-  useEffect(() => {
-    setPage(1);
-  }, [data]);
+  const dataTableColumns = useMemo(() => {
+    if (!columns?.length) return [];
+    return columns.map((headerContent, index) => {
+      const label = columnLabels[index];
+      const size =
+        index === 1
+          ? FILTER_COLUMN_SIZE
+          : calculateColumnSize(typeof label === "string" ? label : "");
+      const align = index === 0 || index === 1 ? "left" : "right";
+      return {
+        id: `col-${index}`,
+        header: () => headerContent,
+        cell: ({ row }) => row.original.elements?.[index]?.element ?? null,
+        align,
+        size,
+        minSize: size,
+        ...(index === 0 && {
+          accessorFn: (row) => {
+            try {
+              const entity = JSON.parse(row.id);
+              return entity?.name ?? "";
+            } catch {
+              return "";
+            }
+          },
+        }),
+      };
+    });
+  }, [columns, columnLabels]);
 
   useEffect(() => {
     if (!!filters?.level && !!config?.levelOptions)
@@ -312,41 +365,68 @@ const PerformanceMetrics = ({
     <PerformanceMetricsContainer>
       <Header>
         <TitleContainer>
-          <Title text="Performance breakdown" />
-          <Dropdown
-            options={config?.levelOptions}
-            idKey="key"
-            valueKey="display"
-            selected={level}
-            className="Table-dropdown"
-            onChange={handleLevelChange}
-            customOptionsContainerStyle={{ minWidth: "100%" }}
-          />
-        </TitleContainer>
-        <DownloadContainer>
+          <div style={{display: "flex", alignItems: "center", gap: "0.8rem"}}>
+            <Title text="Performance breakdown" />
+            <Dropdown
+              options={config?.levelOptions}
+              idKey="key"
+              valueKey="display"
+              selected={level}
+              className="Table-dropdown"
+              onChange={handleLevelChange}
+              customOptionStyle={getCustomOptionStyle()}
+              customOptionsContainerStyle={getCustomOptionsContainerStyle()}
+              style={{ zIndex: 5 }}
+            />
+          </div>
           <PerformanceFilters
             options={config?.sortOptions}
             selected={filters?.sort}
             onChange={onSortFilterChange}
           />
-          {!!onDownload && <WidgetDownload onDownload={onDownload} />}
-        </DownloadContainer>
+        </TitleContainer>
+        <SubHeaderContainer>
+          <SearchBox
+            placeholder={`Search by ${level?.display?.toLowerCase() ?? "entity"}`}
+            value={searchText}
+            autoFocus={false}
+            clearIcon={true}
+            onChange={setSearchText}
+            searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "30%" }}
+          />
+          <Button
+            icon="download-dark"
+            onClick={onDownload}
+            style={{ cursor: "pointer", border: "none", boxShadow: "none", padding: "0" }}
+          />
+        </SubHeaderContainer>
       </Header>
       <Body>
-        <Table columns={columns} data={tableData} />
-        {pageCount > 0 && (
-          <PaginationContainer>
-            {!!level && (
-              <Note>
-                <strong>Note : </strong>
-                {`Showing only ${level?.display?.toLocaleLowerCase()} with activity.`}
-              </Note>
-            )}
-            {pageCount > 1 && (
-              <Pagination pageCount={pageCount} currentPage={page} onPageChange={setPage} />
-            )}
-          </PaginationContainer>
-        )}
+        <TableContainer>
+          <DataTable
+            data={tableData ?? []}
+            columns={dataTableColumns}
+            searchText={searchText}
+            enableInfiniteScroll={true}
+            enableResizing={true}
+            sortingEnabled={false}
+            tableAdditionalWidth={0}
+          />
+        </TableContainer>
+        {
+          !!tableData?.length && (
+            <PaginationContainer>
+              {
+                !!level && (
+                  <Note>
+                    <strong>Note : </strong>
+                    {`Showing only ${level?.display?.toLocaleLowerCase()} with activity. ${data.length} rows shown`}
+                  </Note>
+                )
+              }
+            </PaginationContainer>
+          )
+        }
       </Body>
     </PerformanceMetricsContainer>
   );
