@@ -1,7 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import Icon from "../../../../../../../../components/common/Icon";
-
+import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 const WidgetContainer = styled.div`
   background: white;
   border-radius: 12px;
@@ -116,8 +116,8 @@ const PerformanceOverviewWidget = ({ data }) => {
       label: 'Avg time to fill',
       value: `${Math.round(parseFloat(avgTTF))} days`,
       companyAvg: `Benchmark : ${Math.round(parseFloat(companyAvgTTF))} days`,
-      icon: 'target',
-      iconColor: '#6366F1',
+      icon: <VisibilityOutlinedIcon sx={{ fontSize: 18 , color:"#12919D"}} />,
+      // iconColor: '#6366F1',
       bgColor: '#fff'
     },
     {
@@ -125,7 +125,7 @@ const PerformanceOverviewWidget = ({ data }) => {
       value: formatValue(avgFillProb, true),
       companyAvg: `Benchmark : ${formatValue(companyAvgFillProb, true)}`,
       icon: 'cpa',
-      iconColor: '#8B5CF6',
+      iconColor: '#9B1F7A',
       bgColor: '#F7FAFC'
     },
     {
@@ -133,7 +133,7 @@ const PerformanceOverviewWidget = ({ data }) => {
       value: formatValue(avgRiskScore, true),
       companyAvg: `Benchmark : ${formatValue(companyAvgRiskScore, true)}`,
       icon: 'cpc',
-      iconColor: '#F59E0B',
+      iconColor: '#D77B26',
       bgColor: '#fff'
     }
   ];
@@ -144,12 +144,13 @@ const PerformanceOverviewWidget = ({ data }) => {
       <MetricsContainer>
         {metrics.map((metric, index) => (
           <MetricRow key={index} showBorder={index < metrics.length - 1} style={{ backgroundColor: metric.bgColor }}>
-              <Icon 
-                name={metric.icon} 
-                width={18} 
-                height={18}
-                style={{ color: metric.iconColor }}
-              />
+            {metric.label ==="Avg time to fill"? metric.icon :
+            <Icon 
+              name={metric.icon} 
+              width={18} 
+              height={18}
+              style={{ color: metric.iconColor }}
+            />  }
             <MetricContent>
               <MetricLabel>{metric.label}</MetricLabel>
               <CompanyAvg>{metric.companyAvg}</CompanyAvg>

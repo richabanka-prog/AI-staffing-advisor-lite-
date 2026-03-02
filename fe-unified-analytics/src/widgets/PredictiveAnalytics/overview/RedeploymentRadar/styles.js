@@ -274,13 +274,11 @@ export const AssignmentEndCard = styled.div`
 `;
 
 export const AssignmentEndRow = styled.div`
-  padding-top: 16px;
-  padding-bottom: 12px;
-  padding-left: 16px;
-  padding-right: 16px;
+  padding:16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  overflow-x: scroll;
 `;
 
 export const RightColumnsContainer = styled.div`
@@ -382,7 +380,7 @@ export const ColumnValueCategory = styled.span`
   line-height: 20px;
   word-wrap: break-word;
   overflow-wrap: break-word;
-  max-width: 150px;
+  max-width: 120px;
   /* Remove: white-space: nowrap; overflow: hidden; text-overflow: ellipsis; */
 `;
 

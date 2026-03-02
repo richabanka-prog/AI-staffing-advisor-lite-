@@ -38,9 +38,12 @@ import {
   EmptyContainer,
   ImmediateFix,
 } from "./styles";
+import { Target , Calendar , MousePointerClick} from 'lucide-react';
+
 
 import Icon from "../../../../components/common/Icon";
-import Tooltip from "../../../../components/common/Tooltip";
+// import Tooltip from "../../../../components/common/Tooltip";
+import {Tooltip , styled , tooltipClasses } from "@mui/material";
 import { alert as toastAlert } from "../../../../components/common/Toast";
 import ImpactedJobs from "../../../../widgets/PredictiveAnalytics/detailedInsights/ImpactedJobsTable";
 import Overview from "./Overview";
@@ -133,6 +136,7 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
   const [searchedTableText, setSearchedTableText] = useState("");
   const [shouldScrollToTable, setShouldScrollToTable] = useState(false);
   const [orderDetailsExpanded, setOrderDetailsExpanded] = useState(false);
+  const [isOrderIdCopied , setIsOrderIdCopied] = useState(false)
   const tableRef = useRef(null);
 
   const { globalFilters } = useGlobalFiltersStore(
@@ -347,6 +351,36 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
     }
   }, [JSON.stringify(data)]);
 
+  const copyOrderId = useCallback(() => {
+    const idToCopy = String(firstTableRow?.["Order ID"] ?? data.ID ?? "");
+    if (idToCopy && navigator.clipboard?.writeText) {
+      setIsOrderIdCopied(true);
+      navigator.clipboard.writeText(idToCopy);
+      setTimeout(() => {
+        setIsOrderIdCopied(false);
+      }, 3000);
+    }
+  }, [firstTableRow?.["Order ID"], data.ID]);
+
+  const LightTooltip = styled(({ className, ...props }) => (
+    <Tooltip {...props} classes={{ popper: className }} />
+  ))(({ theme }) => ({
+    [`& .${tooltipClasses.tooltip}`]: {
+      backgroundColor: theme.palette.common.white,
+      color: '#718096',
+      boxShadow: "0px -1px 1px rgba(0, 0, 0, 0.09), 0px 4px 4px rgba(0, 0, 0, 0.11)",
+      fontSize: 10,
+    },
+    [`& .${tooltipClasses.arrow}`]: {
+      "&:before, &:after": {
+        border: "1px solid",
+        borderColor: theme.palette.coolGray?.[300],
+        boxShadow : "-1px 0px 1px 0px rgba(0, 0, 0, 0.09), 4px 0px 4px rgba(0, 0, 0, 0.11)",
+      },
+      color: theme.palette.common.white,
+    },
+  }));
+
   return (
     <DetailedInsightsContainer>
       <Header>
@@ -487,17 +521,20 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
                     <Typography variant="body2Regular" color="text.main">
                       (ID: {firstTableRow?.["Order ID"] ?? data.ID})
                     </Typography>
-                    <Tooltip text="Copy" position="top">
+                    <LightTooltip title={isOrderIdCopied ? "Copied!" : "Copy job ID"} placement="bottom" arrow 
+                    sx={{
+                      backgroundColor:"#ffffff"
+                    }}>
                       <Box
                         component="button"
                         type="button"
-                        onClick={() => {
-                          const idToCopy = String(firstTableRow?.["Order ID"] ?? data.ID ?? "");
-                          if (idToCopy && navigator.clipboard?.writeText) {
-                            navigator.clipboard
-                              .writeText(idToCopy)
-                          }
-                        }}
+                        // onClick={() => {
+                        //   const idToCopy = String(firstTableRow?.["Order ID"] ?? data.ID ?? "");
+                        //   if (idToCopy && navigator.clipboard?.writeText) {
+                        //     navigator.clipboard
+                        //       .writeText(idToCopy)
+                        //   }
+                        onClick={copyOrderId}
                         sx={{
                           padding: 0,
                           border: "none",
@@ -511,7 +548,7 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
                       >
                         <Icon name="copy" />
                       </Box>
-                    </Tooltip>
+                    </LightTooltip>
                     <PriorityChip insightPriority={data.Priority} />
                   </Box>
                   <Typography variant="body1Regular" color="text.main">
@@ -756,13 +793,15 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
               <Box
                 sx={{
                   display: "flex",
-                  gap: "32px",
                   alignItems: "flex-start",
-                  flexWrap: "wrap",
                   width: "100%",
+                  justifyContent :'space-between',
+                  gap: "32px",
                 }}
               >
-                <Box sx={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
+                <Box sx={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
+                  <Target color="#718096"/>
+                  <Box sx={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
                   <Typography sx={{ color: "#718096", fontSize: 14, fontWeight: 400, lineHeight: "20px" }}>
                     Fill Probability
                   </Typography>
@@ -790,7 +829,12 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
                       />
                     </Box>
                   </Box>
-                </Box>
+                  </Box>
+                  </Box>
+                  <Divider orientation="vertical" flexItem />
+
+                <Box sx={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
+                  <Calendar color="#718096"/>
                 <Box sx={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
                   <Typography sx={{ color: "#718096", fontSize: 14, fontWeight: 400, lineHeight: "20px" }}>
                     Time to Fill
@@ -801,6 +845,11 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
                       : "—"}
                   </Typography>
                 </Box>
+                </Box>
+                <Divider orientation="vertical" flexItem />
+
+                <Box sx={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
+                  <MousePointerClick color="#718096"/>
                 <Box sx={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
                   <Typography sx={{ color: "#718096", fontSize: 14, fontWeight: 400, lineHeight: "20px" }}>
                     Risk
@@ -824,6 +873,7 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
                   ) : (
                     <Typography sx={{ color: "#1A202C", fontSize: 16, fontWeight: 500, lineHeight: "24px" }}>—</Typography>
                   )}
+                </Box>
                 </Box>
               </Box>
             )}

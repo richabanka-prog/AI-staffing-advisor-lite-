@@ -36,6 +36,8 @@ import {
 import InsightsCard from "./InsightsCard";
 
 import Icon from "../../../../components/common/Icon";
+import { Info as InfoOutLinedIcon } from 'lucide-react';
+
 // import Switch from "../../../../components/common/Switch";
 import { Box, Switch, Typography } from "@mui/material";
 import Dropdown from "../../../../components/common/Dropdown";
@@ -731,8 +733,11 @@ const InsightsRecommendations = ({
                               tab.key === "All" ? null : tab.key;
                           }}
                         >
+                          <Box sx={{ display: "flex", alignItems: "center", gap: "4px" , cursor: "pointer" }}>
                           {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
                           {` (${tab.count})`}
+                          {tab.key !== "All" ?<InfoOutLinedIcon height={14} width={14} color="#718096" />: null}
+                          </Box>
                         </Tab>
                       );
                       return TAB_TOOLTIPS[tab.key] ? (
@@ -820,7 +825,7 @@ const InsightsRecommendations = ({
                                     {INSIGHT_TAG_MAP[focusArea]?.label ||
                                       focusArea}{" "}
                                     ({focusAreasWithCount.get(focusArea) ?? 0})
-                                    <Icon name="info" height={14} width={14} />
+                                    <InfoOutLinedIcon height={14} width={14} color="#718096" />
                                   </FocusAreaChip>
                                 </FocusAreaTooltip>
                               </span>
