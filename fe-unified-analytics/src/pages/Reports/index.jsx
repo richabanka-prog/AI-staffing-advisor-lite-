@@ -861,7 +861,7 @@ const Reports = ({
   }, isDownloadInQueue ? 1000 : null);
 
   const isClientReportsDisabled = useMemo(() => {
-    const { [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "", [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "" } = globalFilters || {};
+    const { [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId = "", [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "" } = globalFilters || {};
     if (clientId) return false;
     if (selectedTab === CAMPAIGN_REPORT_TITLE) return false;
     const isManagedServiceAccount = accountId === MANAGED_SERVICE_ACCOUNT_ID;
