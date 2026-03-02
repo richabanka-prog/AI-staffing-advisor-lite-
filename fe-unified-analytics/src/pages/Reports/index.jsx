@@ -99,6 +99,7 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
   COMMON_GLOBAL_FILTERS,
   PROGRAMMATIC_IDENTIFIERS,
+  MANAGED_SERVICE_ACCOUNT_ID,
 } from '../../constants/AppConstants';
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers"
 import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers"
@@ -214,6 +215,7 @@ const Reports = ({
   const [isSelectMoreOpen, toggleSelectMore] = useState(false);
   const [tabsInDisplay, setTabsInDisplay] = useState([]);
   const [suggestions, setSuggestions] = useState([])
+  const [locationState, setLocationState] = useState(null)
 
   const prevFilters = useRef(null);
 
@@ -533,7 +535,7 @@ const Reports = ({
 
     return keys
       .filter(item => item.title !== "Goals")
-      .map(item => item.title === "Spend" ? ({ ...item, options: item.options.filter(opt => opt.name !== "Media Spend") }) : item)
+      .map(item => item.title === "Spend" ? ({ ...item, options: item.options.filter(opt => opt.name !== "Media spend") }) : item)
   }, [
     selectedTab,
     conversionMetricKeys
@@ -709,6 +711,8 @@ const Reports = ({
     const tab = REPORTS_TABS.find(item => item.route === location.pathname)
     const toSet = tab?.title || CAMPAIGN_REPORT_TITLE
     setSelectedTab(toSet)
+    setLocationState(null)
+    setColumnSelections(null)
   }, [location.pathname])
 
   useEffect(() => {
@@ -750,7 +754,7 @@ const Reports = ({
   ])
 
   useEffect(() => {
-    if (!selectedTab || !!isInitialColumnsSet) return
+    if (!selectedTab || !!isInitialColumnsSet || !hierarchy) return
     const hasSelectedTabBeenUpdated = (() => {
       const tab = REPORTS_TABS.find(item => item.title === selectedTab)
       if (!location?.pathname?.includes(tab.redirect)) return false
@@ -847,19 +851,24 @@ const Reports = ({
     isConversionMetricsEnabled,
     utmsStatus,
     cifFieldsStatus,
+    hierarchy,
   ])
 
   useEffect(() => {
     if (!!location.state) {
-      const opt = advancedFilterOptions.find(item => item.name === location.state.key)
+      setLocationState(location.state)
+    }
+    if (!!locationState) {
+      const opt = advancedFilterOptions.find(item => item.name === locationState.key)
       if (!!opt) {
         setAdvancedFilters(af => [
           ...af,
-          ...[location.state]
+          ...[locationState]
         ])
       }
+      setLocationState(null)
     }
-  }, [location.state, advancedFilterOptions])
+  }, [location.state, advancedFilterOptions, locationState])
 
   useEffect(() => {
     onAdvancedFilterChange(advancedFilters, advancedFilterOptions)
@@ -894,9 +903,12 @@ const Reports = ({
   }, isDownloadInQueue ? 1000 : null);
 
   const isClientReportsDisabled = useMemo(() => {
-    const { [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "" } = globalFilters || {};
-    return !clientId
-  }, [globalFilters]);
+    const { [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "", [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "" } = globalFilters || {};
+    if (clientId) return false;
+    if (selectedTab === CAMPAIGN_REPORT_TITLE) return false;
+    const isManagedServiceAccount = accountId === MANAGED_SERVICE_ACCOUNT_ID;
+    return selectedTab === EVENT_REPORT_TITLE || isManagedServiceAccount;
+  }, [globalFilters, selectedTab]);
 
   const tabsDropdownOptions = useMemo(() => {
     const filteredTabs = tabs.filter(tab => !tabsInDisplay.find(t => t.title === tab.title));

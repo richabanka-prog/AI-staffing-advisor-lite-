@@ -49,6 +49,7 @@ export const AMS_ACCOUNT_ID = "50630b15-4356-465d-a8ef-ea345c24ab35"
 export const AMS_SUBACCOUNT_ID = "bde0e863-955b-4b17-bf6e-d2912d089eb3"
 export const AMS_CLIENT_ID = ["a33582ae-024d-4ead-a666-3e78628758d3"]
 export const KELLY_CLIENT_ID = ["d1a405ec-3c37-4615-9c27-c3e1e44b73dc"]
+export const MANAGED_SERVICE_ACCOUNT_ID = "8245df89-97a1-49af-91dc-763d42ff5375"
 
 export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
 

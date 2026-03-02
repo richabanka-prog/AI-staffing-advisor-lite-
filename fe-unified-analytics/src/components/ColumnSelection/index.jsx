@@ -3,7 +3,9 @@ import React, { useEffect, useState } from 'react';
 import {
   ColumnSelectionContainer,
   Header,
+  HeaderRow,
   Title,
+  SubHeader,
   Footer,
   Body
 } from './styles'
@@ -16,6 +18,8 @@ import Mixpanel from '../../services/MixPanel';
 import Reorder from './Reorder';
 
 import { COLUMN_ORDER, MAX_FREEZE_LENGTH } from '../../pages/Reports/helpers';
+
+const MAX_COLUMNS = 50;
 
 const ColumnSelection = ({
   dimensions,
@@ -62,6 +66,10 @@ const ColumnSelection = ({
   }
 
   const handleDimensionSelection = (dimens) => {
+    const metricsCount = selectedMetrics.flatMap(m => m.options).length
+    const newDimensionsCount = dimens.flatMap(d => d.options).length
+    if (newDimensionsCount + metricsCount > MAX_COLUMNS) return
+
     const currentDate = dimens?.find(item => item.title === "Date")
     let newDimensions = dimens
     if (!currentDate) {
@@ -116,6 +124,9 @@ const ColumnSelection = ({
   }
 
   const handleMetricsSelection = (selection) => {
+    const dimensionsCount = selectedDimensions.flatMap(d => d.options).length
+    const newMetricsCount = selection.flatMap(m => m.options).length
+    if (dimensionsCount + newMetricsCount > MAX_COLUMNS) return
     setSelectedMetrics(selection)
     setColumnOrder(colOrder => {
       const selected = [
@@ -165,12 +176,20 @@ const ColumnSelection = ({
   }, [selections])
 
   const disabled = selectedDimensions.length === 0 || selectedMetrics.length === 0 || !metrics?.length
+  const totalSelectedCount = selectedDimensions.flatMap(d => d.options).length + selectedMetrics.flatMap(m => m.options).length
+  const dimensionsSelectedCount = selectedDimensions.flatMap(d => d.options).length
+  const metricsSelectedCount = selectedMetrics.flatMap(m => m.options).length
 
   return (
     <ColumnSelectionContainer>
       <Header>
-        <Title>Manage columns</Title>
-        <Icon name="close" width="16" height="16" style={{ cursor: 'pointer' }} onClick={onClose} />
+        <HeaderRow>
+          <Title>Manage columns</Title>
+          <Icon name="close" width="16" height="16" style={{ cursor: 'pointer' }} onClick={onClose} />
+        </HeaderRow>
+        <SubHeader>
+          You can select up to <span style={{fontWeight: '500'}}>50 columns</span> in total.
+        </SubHeader>
       </Header>
       <Body>
         <MultiselectList
@@ -180,6 +199,8 @@ const ColumnSelection = ({
           title="Dimensions"
           max={3}
           onChange={handleDimensionSelection}
+          maxTotal={MAX_COLUMNS}
+          otherSectionSelectedCount={metricsSelectedCount}
         />
         <MultiselectList
           type="metric"
@@ -188,6 +209,8 @@ const ColumnSelection = ({
           title="Metrics"
           max={5}
           onChange={handleMetricsSelection}
+          maxTotal={MAX_COLUMNS}
+          otherSectionSelectedCount={dimensionsSelectedCount}
         />
         <Reorder
           title="Column Layout"
