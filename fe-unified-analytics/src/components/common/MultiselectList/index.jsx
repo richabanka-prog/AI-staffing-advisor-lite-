@@ -13,6 +13,9 @@ import {
 import Checkbox from '../Checkbox';
 import Loader from '../Loader';
 import Icon from '../Icon';
+import Tooltip from '../Tooltip';
+
+const MAX_COLUMNS_TOOLTIP = "You’ve selected 50 columns. Deselect a column to add another.";
 
 const MultiselectList = ({
   type = "dimension",
@@ -21,12 +24,20 @@ const MultiselectList = ({
   value,
   idKey = "id",
   valueKey = "name",
-  onChange
+  onChange,
+  maxTotal,
+  otherSectionSelectedCount = 0
 }) => {
   const [openSections, setOpenSections] = useState([])
+  const currentSectionCount = (value || []).flatMap(x => x.options).length
+  const totalCount = currentSectionCount + (otherSectionSelectedCount || 0)
+  const isAtLimit = maxTotal != null && totalCount >= maxTotal
 
   const handleSelect = (option, title) => {
     const isSelected = value.find(item => item.title === title)
+    const isOptSelected = isSelected?.options?.some(item => JSON.stringify(item) === JSON.stringify(option))
+    if (maxTotal != null && !isOptSelected && totalCount >= maxTotal) return
+
     if (!!isSelected) {
       const isOptSelected = isSelected.options.find(item => {
         return JSON.stringify(item) === JSON.stringify(option)
@@ -80,15 +91,30 @@ const MultiselectList = ({
                 openSections.includes(option.title) && (
                   <SectionBody>
                     {
-                      !!option.options.length && option.options.map(item => (
-                        <Checkbox
-                          key={JSON.stringify(item)}
-                          id={JSON.stringify(item)}
-                          label={item[valueKey]}
-                          checked={!!value.find(s => s.title === option.title)?.options.some(o => o[valueKey] === item[valueKey])}
-                          onChange={() => handleSelect(item, option.title)}
-                        />
-                      ))
+                      !!option.options.length && option.options.map(item => {
+                        const checked = !!value.find(s => s.title === option.title)?.options.some(o => o[valueKey] === item[valueKey])
+                        const wouldExceedLimit = isAtLimit && !checked
+                        const checkbox = (
+                          <Checkbox
+                            key={JSON.stringify(item)}
+                            id={JSON.stringify(item)}
+                            label={item[valueKey]}
+                            checked={checked}
+                            disabled={wouldExceedLimit}
+                            onChange={() => handleSelect(item, option.title)}
+                          />
+                        )
+                        return wouldExceedLimit ? (
+                          <Tooltip
+                            key={JSON.stringify(item)}
+                            text={MAX_COLUMNS_TOOLTIP}
+                            position="top"
+                            tooltipStyle={{ '--arrowLeft': '0.5rem'}}
+                          >
+                            {checkbox}
+                          </Tooltip>
+                        ) : checkbox
+                      })
                     }
                   </SectionBody>
                 )

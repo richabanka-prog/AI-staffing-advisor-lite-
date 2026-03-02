@@ -15,9 +15,9 @@ import { JOB_PERFORMANCE_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../const
 import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
 import { useGlobalDataStore } from '../../../stores/global';
 
-const JOB_REQ_ID_KEY = "job_performance.job_ref_number"
+const JOB_REQ_ID_KEY = "Job req ID"
 const EXPANSIONS_COLUMN = "No of expansions"
-const EXPANSIONS_JOB_REQ_ID_FILTER_TITLE = "Original Req ID"
+const EXPANSIONS_JOB_REQ_ID_FILTER_TITLE = "Original req ID"
 
 const JobPerformanceReport = ({
   filters,
@@ -85,8 +85,9 @@ const JobPerformanceReport = ({
             const value = cell.getValue()
             if (!!value) {
               link = <Link
-                to={{ pathname: EXPANSIONS_REPORT_ROUTE, search: new URLSearchParams(Object.fromEntries([...searchParams])).toString() }}
+                to={{ pathname: `/reports/${EXPANSIONS_REPORT_ROUTE}`, search: new URLSearchParams(Object.fromEntries([...searchParams])).toString() }}
                 state={{ key: EXPANSIONS_JOB_REQ_ID_FILTER_TITLE, matcher: "is", value: cell.row.original[JOB_REQ_ID_KEY] }}
+                style={{ color: '#303F9F', textDecoration: 'underline', cursor: 'pointer' }}
               >{value}</Link>
             }
             return <div style={{ textAlign: "right" }}>{link || "N/A"}</div>

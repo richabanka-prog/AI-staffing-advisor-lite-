@@ -11,10 +11,12 @@ export const ColumnSelectionContainer = styled.div`
   flex-direction: column;
 `
 export const Header = styled.div`
-  font-size: 1.1rem;
-  padding: 1.5rem 1.5rem 1rem 1.5rem;
-  font-weight: 600;
-  color: #252F3F;
+  padding: 1.5rem 1.5rem 0.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+`
+export const HeaderRow = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -23,6 +25,16 @@ export const Title = styled.span`
   font-size: 1.1rem;
   font-weight: 600;
   color: #252F3F;
+`
+export const SubHeader = styled.div`
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #6A7185;
+  padding-bottom: 0.25rem;
+
+  span {
+    font-weight: 600;
+  }
 `
 export const Body = styled.div`
   min-height: 30vh;
