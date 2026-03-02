@@ -178,7 +178,7 @@ const calculateChange = (data, config) => {
     return "";
   };
   return {
-    value: `${formattedDiff} % ${compareValueString()}`,
+    value: `${formattedDiff}% ${compareValueString()}`,
     icon,
   };
 };

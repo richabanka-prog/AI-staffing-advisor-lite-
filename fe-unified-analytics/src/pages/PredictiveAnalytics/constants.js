@@ -139,25 +139,5 @@ export const INSIGHT_TAG_MAP = {
     color: "#D32F2F",
     label: "Focus area",
     iconSvg: "FocusArea",
-  },
-  "Expansions Potential": {
-    bgColor: "#E8EAF6",
-    icon: "fullscreen",
-  },
-  "Salary Issues": {
-    bgColor: "#E8EAF6",
-    icon: "currency",
-  },
-  "Sourcing Efforts": {
-    bgColor: "#E8EAF6",
-    icon: "search_green",
-  },
-  "Client Relationship": {
-    bgColor: "#E8EAF6",
-    icon: "handshake",
-  },
-  "Process Issues": {
-    bgColor: "#E8EAF6",
-    icon: "settings",
-  },
+  }
 };

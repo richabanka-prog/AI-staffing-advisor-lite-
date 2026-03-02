@@ -32,6 +32,7 @@ import DownloadReport from "./DownloadReport";
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { useGlobalFiltersStore } from "../../../../stores/global";
 import { useShallow } from "zustand/react/shallow";
+import { InfoText } from "../../analytics/BreakdownTable/styles";
 
 const ImpactedJobs = ({
   data,
@@ -130,6 +131,15 @@ const ImpactedJobs = ({
   return (
     <ImpactedJobsContainer>
       <Header>
+        <TitleContainer>
+          <Title text={config?.title || "Impacted jobs table"} />
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <Icon name="info" />
+            <InfoText >
+              Table shows the latest order data and is not affected by date filters
+            </InfoText>
+          </div> 
+        </TitleContainer>
         <SubHeaderContainer>
           <SearchBox
             placeholder={"Search by order title, order id, location, category, etc"}

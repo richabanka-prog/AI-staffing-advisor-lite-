@@ -59,6 +59,7 @@ import {
 } from "../../../../api/predictiveAnalytics";
 import Mixpanel from "../../../../services/MixPanel";
 import EmptyStateWithSVG from "../../components/EmptyStateWithSVG";
+import { Check } from "lucide-react";
 
 const FOCUS_AREA_TOOLTIPS = {
   "Order Management":
@@ -813,6 +814,9 @@ const InsightsRecommendations = ({
                                       handleFocusAreaClick(focusArea)
                                     }
                                   >
+                                    {selectedFocusAreas.includes(focusArea) && (
+                                        <Check size={14.6} />
+                                      )}
                                     {INSIGHT_TAG_MAP[focusArea]?.label ||
                                       focusArea}{" "}
                                     ({focusAreasWithCount.get(focusArea) ?? 0})

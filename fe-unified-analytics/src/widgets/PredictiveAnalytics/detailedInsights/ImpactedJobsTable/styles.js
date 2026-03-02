@@ -15,14 +15,18 @@ export const ImpactedJobsContainer = styled.div`
 `;
 export const Header = styled.div`
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
+  align-items: start;
+  /* justify-content: space-between; */
+  gap: 20px;
+  flex-direction: column;
+  position: relative;
 `;
 export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
+  width: 100%;
 `;
 
 export const TableContainer = styled.div`
@@ -151,4 +155,10 @@ export const HeaderTitleSubText = styled.div`
   color: #3D4759;
   font-weight: 500;
   line-height: 18px;
+`;
+
+export const InfoText = styled.p`
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #718096;
 `;

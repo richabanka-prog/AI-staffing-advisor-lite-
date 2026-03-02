@@ -77,7 +77,7 @@ export const constructChart = ({ data, config }) => {
         return renderToStaticMarkup(
           <ChartTooltip
             title={this.series.name}
-            label={this.x}
+            label={this.x+"%"}
             value={`${this.y.toString()} orders`}
           />
         );

@@ -8,13 +8,14 @@ export const RedeploymentRadarContainer = styled.div`
   padding-top: 16px;
   padding-bottom: 16px;
   background: white;
-  overflow: hidden;
+  /* Remove overflow: hidden; to allow tooltips to show */
   border-radius: 12px;
   outline: 1px #E2E8F0 solid;
   outline-offset: -1px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+  position: relative;  /* Add this for tooltip positioning */
 `;
 
 export const HeaderSection = styled.div`
@@ -145,7 +146,9 @@ export const CardDetails = styled.div`
 `;
 
 export const SectionContainer = styled.div`
-  width: 300px;
+  flex: 1;
+  min-width: 0;  /* Allow flex item to shrink below content size */
+  max-width: 300px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -169,9 +172,10 @@ export const RoleTitle = styled.span`
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* Allow text to wrap */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  /* Remove: white-space: nowrap; */
 `;
 
 export const RoleMeta = styled.div`
@@ -185,10 +189,10 @@ export const RoleMetaText = styled.span`
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
   max-width: 150px;
+  /* Remove: white-space: nowrap; overflow: hidden; text-overflow: ellipsis; */
 `;
 
 export const Separator = styled.div`
@@ -204,9 +208,9 @@ export const RecruiterInfo = styled.span`
   font-weight: 500;
   line-height: 20px;
   max-width: 150px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  /* Remove: white-space: nowrap; overflow: hidden; text-overflow: ellipsis; */
 `;
 
 export const RecruiterLabel = styled.span`
@@ -376,9 +380,9 @@ export const ColumnValueCategory = styled.span`
   font-size: ${props => props.fontSize || '14px'};
   font-weight: ${props => props.fontWeight || '500'};
   line-height: 20px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
   max-width: 150px;
+  /* Remove: white-space: nowrap; overflow: hidden; text-overflow: ellipsis; */
 `;
 

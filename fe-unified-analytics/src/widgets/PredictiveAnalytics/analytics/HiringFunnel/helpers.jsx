@@ -171,6 +171,7 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
       style: {
         opacity: 1,
       },
+      outside: true,
       shared: true,
       formatter: function () {
         if (showBackfill && this.points?.length > 1) {

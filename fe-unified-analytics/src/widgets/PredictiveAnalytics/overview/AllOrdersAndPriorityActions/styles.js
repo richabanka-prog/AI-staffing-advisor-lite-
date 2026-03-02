@@ -217,13 +217,14 @@ export const PrioritySubtitle = styled.p`
   font-weight: 400;
   line-height: 20px;
   color: #718096;
-  margin: 0;
+  margin-left: 32px;
 `;
 
 export const ShowingActionsContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+  margin-left: 32px;
 `;
 
 export const ShowingActionsLabel = styled.p`
@@ -244,7 +245,7 @@ export const ShowingActionsOrderTitle = styled.p`
 `;
 
 export const ClearFilterButton = styled.button`
-  padding: 8px 16px;
+  padding: 4px 16px;
   background: white;
   border-radius: 4px;
   outline: 1px solid #E2E8F0;
@@ -266,7 +267,7 @@ export const ClearFilterButton = styled.button`
   }
 `;
 
-export const RiskBadge = styled.div`
+export const Badge = styled.div`
   padding: 6px 8px;
   background: #EFF3F8;
   border-radius: 8px;

@@ -149,7 +149,7 @@ const BreakdownTable = ({
             <InfoText >
               Table shows the latest order data and is not affected by date filters
             </InfoText>
-          </div>
+          </div> 
         </TitleContainer>
         <SubHeaderContainer>
           <SearchBox

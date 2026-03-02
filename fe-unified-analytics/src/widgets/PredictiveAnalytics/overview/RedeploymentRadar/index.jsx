@@ -200,13 +200,15 @@ const RedeploymentRadarWidget = ({ data, config }) => {
               <SectionContainer>
                 <RoleInfo>
                   <RoleLabel>Current Role</RoleLabel>
-                  <RoleTitle title={getTooltipTitle(item.currentRole?.title)}>{item.currentRole?.title || 'N/A'}</RoleTitle>
+                  <Tooltip text={getTooltipTitle(item.currentRole?.title)} position="bottom">
+                    <RoleTitle title={getTooltipTitle(item.currentRole?.title)}>{item.currentRole?.title || 'N/A'}</RoleTitle>
+                  </Tooltip>
                   <RoleMeta>
-                    <Tooltip text={getTooltipTitle(item.currentRole?.category)} position="right">
+                    <Tooltip text={getTooltipTitle(item.currentRole?.category)} position="bottom">
                       <RoleMetaText >{item.currentRole?.category || 'N/A'}</RoleMetaText>
                     </Tooltip>
                     <Separator />
-                    <Tooltip text={getTooltipTitle(item.currentRole?.client)} position="right">
+                    <Tooltip text={getTooltipTitle(item.currentRole?.client)} position="bottom">
                     <RoleMetaText >{item.currentRole?.client || 'N/A'}</RoleMetaText>
                     </Tooltip>
                   </RoleMeta>
@@ -219,20 +221,22 @@ const RedeploymentRadarWidget = ({ data, config }) => {
               <SectionContainer>
                 <RoleInfo>
                   <RoleLabel>Suggested Re-assignment</RoleLabel>
-                  <RoleTitle title={getTooltipTitle(item.suggestedReassignment?.title)}>{item.suggestedReassignment?.title || 'N/A'}</RoleTitle>
+                  <Tooltip text={getTooltipTitle(item.suggestedReassignment?.title)} position="bottom">
+                    <RoleTitle title={getTooltipTitle(item.suggestedReassignment?.title)}>{item.suggestedReassignment?.title || 'N/A'}</RoleTitle>
+                  </Tooltip>
                   <RoleMeta>
-                    <Tooltip text={getTooltipTitle(item.suggestedReassignment?.category)} position="right">
+                    <Tooltip text={getTooltipTitle(item.suggestedReassignment?.category)} position="bottom">
                       <RoleMetaText title={getTooltipTitle(item.suggestedReassignment?.category)}>{item.suggestedReassignment?.category || 'N/A'}</RoleMetaText>
                     </Tooltip>
                     <Separator />
-                    <Tooltip text={getTooltipTitle(item.suggestedReassignment?.client)} position="right">
+                    <Tooltip text={getTooltipTitle(item.suggestedReassignment?.client)} position="bottom">
                     <RoleMetaText title={getTooltipTitle(item.suggestedReassignment?.client)}>{item.suggestedReassignment?.client || 'N/A'}</RoleMetaText>
                     </Tooltip>
                   </RoleMeta>
                 </RoleInfo>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <RecruiterLabel>Reallocate to :</RecruiterLabel>
-                 <Tooltip text={getTooltipTitle(item.suggestedReassignment?.reallocateTo)} position="left"><RecruiterInfo title={getTooltipTitle(item.suggestedReassignment?.reallocateTo)}>{item.suggestedReassignment?.reallocateTo || 'N/A'}</RecruiterInfo></Tooltip>
+                 <Tooltip text={getTooltipTitle(item.suggestedReassignment?.reallocateTo)} position="bottom"><RecruiterInfo title={getTooltipTitle(item.suggestedReassignment?.reallocateTo)}>{item.suggestedReassignment?.reallocateTo || 'N/A'}</RecruiterInfo></Tooltip>
                 </div>
               </SectionContainer>
             </CardDetails>
@@ -279,7 +283,7 @@ const RedeploymentRadarWidget = ({ data, config }) => {
               </NameColumn>
               <RightColumnsContainer>
                 <CategoryColumn>
-                  <Tooltip text={getTooltipTitle(item.jobCategory)} position="top">
+                  <Tooltip text={getTooltipTitle(item.jobCategory)} position="bottom">
                   <ColumnValueCategory title={getTooltipTitle(item.jobCategory)}>{item.jobCategory}</ColumnValueCategory>
                   </Tooltip>
                 </CategoryColumn>

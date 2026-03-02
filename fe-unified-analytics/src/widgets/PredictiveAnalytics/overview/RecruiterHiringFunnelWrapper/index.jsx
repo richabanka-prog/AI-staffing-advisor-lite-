@@ -158,20 +158,11 @@ const RecruiterHiringFunnelWrapper = ({ data, config, filters, widgetId, onFilte
   const findMatchingOption = (options, filterKey, filterValue) => {
     if (!options?.length || !filterValue) return null;
     
-    if (filterKey === "client") {
-      // For client filter, we store id so match against id
-      return options.find(opt => opt.id === filterValue);
-    } else {
-      // For other filters, we store value so match against value
-      return options.find(opt => opt.value === filterValue);
-    }
+    return options.find(opt => opt.value === filterValue);
   };
 
   // Helper to get the current filter display value for comparison
   const getCurrentOptionMatchValue = (option, filterKey) => {
-    if (filterKey === "client") {
-      return option?.id;
-    }
     return option?.value;
   };
 
@@ -366,14 +357,8 @@ const RecruiterHiringFunnelWrapper = ({ data, config, filters, widgetId, onFilte
     const filterKey = filterKeyMap[groupBy.id];
     
     if (!filterKey || !onFilterChange) return;
-    let newFilterValue = null;
-    if(filterKey === "client"){
-       newFilterValue = option?.isAllOption ? null : (option?.id || null);
-
-    }
-    else{
-       newFilterValue = option?.isAllOption ? null : (option?.value || null);
-    }
+    let newFilterValue = option?.isAllOption ? null : (option?.value || null);
+    
     // Update the ref to track the new filter value
     lastFilterValueRef.current = newFilterValue;
     
@@ -484,8 +469,8 @@ const RecruiterHiringFunnelWrapper = ({ data, config, filters, widgetId, onFilte
                   <Value>{stat.value}</Value>
                   {stat.drop != null && (
                     <DropContainer>
-                      <Icon name="redDown" />
-                      <Drop>{stat.drop}</Drop>
+                      {parseFloat(stat.drop) != 0 && <Icon name="redDown" />}
+                      <Drop>{parseFloat(stat.drop) === 0 ? "0% Drop" : stat.drop}</Drop>
                     </DropContainer>
                   )}
                 </ValueContainer>

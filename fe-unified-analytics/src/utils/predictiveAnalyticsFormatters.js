@@ -6,7 +6,7 @@ export const formatPredictiveMetrics = ({ value, column, type = "standard", curr
     return `${Math.round(value)} ${type === "compact" ? "d" : "days"}`
   }
   if (column.toLocaleLowerCase().includes("fill probability")) {
-    return `${Math.round(value * 100)}%`
+    return `${parseFloat((value * 100).toFixed(1))}%`
   }
   if (column.toLocaleLowerCase().includes("risk score")) {
     return `${Math.round(value * 100)}%`
@@ -37,7 +37,7 @@ export const formatPredictiveMetricsRaw = ({ value, column, type = "standard", c
     return Math.round(value)
   }
   if (column.toLocaleLowerCase().includes("fill probability")) {
-    return value * 100
+    return parseFloat((value * 100).toFixed(1))
   }
   if (column.toLocaleLowerCase().includes("risk score")) {
     return value * 100

@@ -98,8 +98,6 @@ export const Body = styled.div`
   flex-direction: column;
   gap: 1rem;
   flex: 1;
-  height: 100%;
-  overflow-y: auto;
   border: 1px solid #e2e8f0;
   border-radius: 1rem;
   padding: 1rem;

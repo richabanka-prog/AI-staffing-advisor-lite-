@@ -35,7 +35,12 @@ const INSIGHT_TAG_ICON_MAP = {
   RecruiterOverload: RecruiterOverloadIcon,
 };
 
-const DEFAULT_TAG_STYLE = { bgColor: "#E8EAF6", icon: "info" };
+const DEFAULT_TAG_STYLE = {
+  bgColor: "#E8F5E9",
+  color: "#D32F2F",
+  iconSvg: "FocusArea",
+};
+
 const METRIC_TOOLTIP_STYLE = {
   backgroundColor: "#FFFFFF",
   color: "#718096",

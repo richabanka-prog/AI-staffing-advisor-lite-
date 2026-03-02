@@ -44,6 +44,7 @@ export const TitleSection = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
+  padding-right: 35px; 
 `;
 
 export const JobTitle = styled.p`

@@ -124,6 +124,7 @@ const Overview = ({
                 data={analytics}
                 config={overviewWidget.config}
                 insight={insight}
+                setShouldScrollToTable={setShouldScrollToTable}
               />
             </WidgetContainer>
             <Sections fullRow={!!overviewWidget?.fullRow}>

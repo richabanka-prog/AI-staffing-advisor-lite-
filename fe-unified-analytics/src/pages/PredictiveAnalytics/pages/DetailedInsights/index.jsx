@@ -329,10 +329,7 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
 
   useEffect(() => {
     if (shouldScrollToTable && tableRef.current) {
-      tableRef.current.parentNode.scrollTo({
-        top: tableRef.current.offsetTop - tableRef.current.parentNode.offsetTop,
-        behavior: "smooth",
-      });
+      tableRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
       setShouldScrollToTable(false);
     }
   }, [shouldScrollToTable]);
@@ -470,134 +467,145 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
               gap: "20px",
               backgroundColor: "#ffffff",
               padding: "16px",
-              borderRadius: "8px",
+              borderRadius: "12px",
+              border: "1px solid",
+              borderColor: "#E2E8F0",
+              minHeight: 150,
+              justifyContent: isDetailedInsightsTableLoading ? "center" : "flex-start",
+              alignItems: isDetailedInsightsTableLoading ? "center" : "stretch",
             }}
           >
-            <Box sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-              <Box sx={{ display: "flex", gap: "8px", alignItems: "center" }}>
-                <Typography variant="subtitle2Medium" color="text.darker">
-                  {firstTableRow?.["Order Title"] ?? data.Title}
-                </Typography>
-                <Typography variant="body2Regular" color="text.main">
-                  (ID: {firstTableRow?.["Order ID"] ?? data.ID})
-                </Typography>
-                <Tooltip text="Copy" position="top">
-                  <Box
-                    component="button"
-                    type="button"
-                    onClick={() => {
-                      const idToCopy = String(firstTableRow?.["Order ID"] ?? data.ID ?? "");
-                      if (idToCopy && navigator.clipboard?.writeText) {
-                        navigator.clipboard
-                          .writeText(idToCopy)
-                      }
-                    }}
-                    sx={{
-                      padding: 0,
-                      border: "none",
-                      background: "none",
-                      cursor: "pointer",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                    aria-label="Copy ID"
-                  >
-                    <Icon name="copy" />
-                  </Box>
-                </Tooltip>
-                <PriorityChip insightPriority={data.Priority} />
-              </Box>
-              <Typography variant="body1Regular" color="text.main">
-                {firstTableRow?.["Order Category"] ?? "N/A"} |&nbsp;
-                {firstTableRow?.["Order Company"] ?? "N/A"}
-              </Typography>
-            </Box>
-            <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <Box sx={{ display: "flex", gap: "8px" }}>
-                <TagWithIcon>
-                  {TAG_ICON_MAP[data.tag] ?? null}
-                  <Typography variant="body2Medium" color="text.dark">
-                    {INSIGHT_TAG_MAP[data.tag]?.label || data.tag}
-                  </Typography>
-                </TagWithIcon>
-                <FocusAreasList>
-                  {focusAreas?.map((focusArea) => (
-                    <FocusAreaItem key={focusArea}>
-                      <Typography variant="body2Medium" color="text.darker">
-                        {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
-                      </Typography>
-                    </FocusAreaItem>
-                  ))}
-                </FocusAreasList>
-              </Box>
-              <Button
-                variant="outlined"
-                onClick={() => setOrderDetailsExpanded((prev) => !prev)}
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  padding: "8px 16px",
-                  border: "1px solid",
-                  borderColor: "border.main",
-                  borderRadius: "8px",
-                  color: "#303F9F",
-                  fontWeight: 500,
-                  fontSize: "14px",
-                  textTransform: "none",
-                  "&:hover": {
-                    borderColor: "#303F9F",
-                    backgroundColor: "action.hover",
-                  },
-                }}
-              >
-                View Order Details
-                <Icon
-                  name="chevron-down"
-                  style={{
-                    transform: orderDetailsExpanded ? "rotate(180deg)" : "none",
-                    transition: "transform 0.2s ease",
-                  }}
-                />
-              </Button>
-            </Box>
-            <Collapse in={orderDetailsExpanded} timeout="auto">
-              <Box
-                sx={{
-                  padding: "20px",
-                  background: "#F7FAFC",
-                  borderRadius: "4px",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "10px",
-                }}
-              >
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    alignItems: "flex-start",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  {ORDER_DETAIL_FIELDS.map(({ key, label }) => {
-                    const value = firstTableRow?.[key];
-                    const displayValue = value != null && value !== "" ? String(value) : "N/A";
-                    return (
-                      <Box key={key} sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                        <Typography sx={{ color: "#718096", fontSize: 14, fontWeight: 400, lineHeight: "20px" }}>
-                          {label}
-                        </Typography>
-                        <Typography sx={{ color: "#1A202C", fontSize: 16, fontWeight: 500, lineHeight: "24px" }}>
-                          {displayValue}
-                        </Typography>
+            {isDetailedInsightsTableLoading ? (
+              <WidgetLoader />
+            ) : (
+              <>
+                <Box sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                  <Box sx={{ display: "flex", gap: "8px", alignItems: "center" }}>
+                    <Typography variant="subtitle2Medium" color="text.darker">
+                      {firstTableRow?.["Order Title"] ?? data.Title}
+                    </Typography>
+                    <Typography variant="body2Regular" color="text.main">
+                      (ID: {firstTableRow?.["Order ID"] ?? data.ID})
+                    </Typography>
+                    <Tooltip text="Copy" position="top">
+                      <Box
+                        component="button"
+                        type="button"
+                        onClick={() => {
+                          const idToCopy = String(firstTableRow?.["Order ID"] ?? data.ID ?? "");
+                          if (idToCopy && navigator.clipboard?.writeText) {
+                            navigator.clipboard
+                              .writeText(idToCopy)
+                          }
+                        }}
+                        sx={{
+                          padding: 0,
+                          border: "none",
+                          background: "none",
+                          cursor: "pointer",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                        aria-label="Copy ID"
+                      >
+                        <Icon name="copy" />
                       </Box>
-                    );
-                  })}
+                    </Tooltip>
+                    <PriorityChip insightPriority={data.Priority} />
+                  </Box>
+                  <Typography variant="body1Regular" color="text.main">
+                    {firstTableRow?.["Order Category"] ?? "N/A"} |&nbsp;
+                    {firstTableRow?.["Order Company"] ?? "N/A"}
+                  </Typography>
                 </Box>
-              </Box>
-            </Collapse>
+                <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <Box sx={{ display: "flex", gap: "8px" }}>
+                    <TagWithIcon>
+                      {TAG_ICON_MAP[data.tag] ?? null}
+                      <Typography variant="body2Medium" color="text.dark">
+                        {INSIGHT_TAG_MAP[data.tag]?.label || data.tag}
+                      </Typography>
+                    </TagWithIcon>
+                    <FocusAreasList>
+                      {focusAreas?.map((focusArea) => (
+                        <FocusAreaItem key={focusArea}>
+                          <Typography variant="body2Medium" color="text.darker">
+                            {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
+                          </Typography>
+                        </FocusAreaItem>
+                      ))}
+                    </FocusAreasList>
+                  </Box>
+                  <Button
+                    variant="outlined"
+                    onClick={() => setOrderDetailsExpanded((prev) => !prev)}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                      padding: "8px 16px",
+                      border: "1px solid",
+                      borderColor: "border.main",
+                      borderRadius: "8px",
+                      color: "#303F9F",
+                      fontWeight: 500,
+                      fontSize: "14px",
+                      textTransform: "none",
+                      "&:hover": {
+                        borderColor: "#303F9F",
+                        backgroundColor: "action.hover",
+                      },
+                    }}
+                  >
+                    View Order Details
+                    <Icon
+                      name="chevron-down"
+                      style={{
+                        transform: orderDetailsExpanded ? "rotate(180deg)" : "none",
+                        transition: "transform 0.2s ease",
+                      }}
+                    />
+                  </Button>
+                </Box>
+                <Collapse in={orderDetailsExpanded} timeout="auto">
+                  <Box
+                    sx={{
+                      padding: "20px",
+                      background: "#F7FAFC",
+                      borderRadius: "4px",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "10px",
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        alignItems: "flex-start",
+                        justifyContent: "space-between",
+                      }}
+                    >
+                      {ORDER_DETAIL_FIELDS.map(({ key, label }) => {
+                        const value = firstTableRow?.[key];
+                        const displayValue = value != null && value !== "" ? String(value) : "N/A";
+                        return (
+                          <Box key={key} sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                            <Typography sx={{ color: "#718096", fontSize: 14, fontWeight: 400, lineHeight: "20px" }}>
+                              {label}
+                            </Typography>
+                            <Typography sx={{ color: "#1A202C", fontSize: 16, fontWeight: 500, lineHeight: "24px" }}>
+                              {displayValue}
+                            </Typography>
+                          </Box>
+                        );
+                      })}
+                    </Box>
+                  </Box>
+                </Collapse>
+              </>
+            )}
           </Box>
         )}
         {/* TA Lead View Header (default) */}

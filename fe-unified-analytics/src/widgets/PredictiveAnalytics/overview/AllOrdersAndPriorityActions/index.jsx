@@ -28,7 +28,6 @@ import {
   ShowingActionsLabel,
   ShowingActionsOrderTitle,
   ClearFilterButton,
-  RiskBadge,
   FilterTabsContainer,
   FilterButtonGroup,
   FilterButton,
@@ -44,11 +43,22 @@ import {
   ActionContentBlock,
   ActionOrderRef,
   EmptyStateContainer,
+  Badge,
 } from "./styles";
+
+import {
+  TriangleAlert,
+  FileInput,
+  Filter,
+  User,
+  CircleCheckBig,
+  X,
+} from "lucide-react";
 
 import OrderCard from "./Card";
 import Icon from "../../../../components/common/Icon";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
+import { INSIGHT_TAG_MAP } from "../../../../pages/PredictiveAnalytics/constants";
 
 const ITEMS_PER_PAGE_OPTIONS = [5, 10, 20];
 
@@ -58,6 +68,16 @@ const PRIORITY_BADGE_STYLES = {
   high: { backgroundColor: "#FFEBEE", color: "#D32F2F" },
   medium: { backgroundColor: "#FFF3E0", color: "#E65100" },
   low: { backgroundColor: "#E3F2FD", color: "#1976D2" },
+};
+
+
+// Tag icons mapping
+export const TAG_ICON_MAP = {
+  "Quick Win": <CircleCheckBig height={16} width={16} />,
+  Risk: <TriangleAlert height={16} width={16} />,
+  "Funnel Bottleneck": <Filter height={16} width={16} />,
+  Withdrawal: <FileInput height={16} width={16} />,
+  "Recruiter Overload": <User height={16} width={16} />,
 };
 
 const getPriorityBadgeStyle = (level) => {
@@ -270,9 +290,9 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
         <RightPanel>
           <RightPanelHeader $hasSelectedOrder={!!selectedOrder}>
             <PriorityTitleRow>
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                 <AIIconContainer>
-                  <Icon name="ai" />
+                  <Icon name="ai" style={{ width: 28, height: 28 }}/>
                 </AIIconContainer>
                 <PanelTitle>My Priority actions</PanelTitle>
               </div>
@@ -284,7 +304,7 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
                     setSelectedOrderIndex(null);
                   }}
                 >
-                  Clear Filter
+                  Clear Filter <X size={16}/>
                 </ClearFilterButton>
               )}
             </PriorityTitleRow>
@@ -295,7 +315,7 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
               </ShowingActionsContent>
             ) : (
               <PrioritySubtitle>
-                Top priority orders across all orders
+                Priority actions for all orders
               </PrioritySubtitle>
             )}
           </RightPanelHeader>
@@ -325,11 +345,16 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
                           {formatPriorityLabel(action.priorityLevel)}
                         </PriorityLevelBadge>
                       )}
-                      {(action.tag || "").toLowerCase() === "risk" && (
-                        <RiskBadge>
-                          <WarningIcon />
-                          <span>Risks</span>
-                        </RiskBadge>
+                      {action.tag && INSIGHT_TAG_MAP[action.tag] && (
+                        <Badge
+                          style={{
+                            backgroundColor: "#EFF3F8",
+                            color: "#3D4759",
+                          }}
+                        >
+                          {TAG_ICON_MAP[action.tag]}
+                          <span>{INSIGHT_TAG_MAP[action.tag]?.label || action.tag}</span>
+                        </Badge>
                       )}
                     </BadgesContainer>
                     <ViewDetailsLink
