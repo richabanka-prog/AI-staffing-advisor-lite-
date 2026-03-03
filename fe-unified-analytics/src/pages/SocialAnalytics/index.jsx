@@ -73,7 +73,7 @@ const SocialAnalytics = () => {
 
   const {
     data: { data: { main: widgetList = [] } = {} } = {},
-    isPending: isWidgetsForDashboardLoading,
+    isLoading: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: SOCIAL_ANALYTICS_IDENTIFIERS.productKey,
     dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: SOCIAL_ANALYTICS_IDENTIFIERS.productKey })
@@ -91,7 +91,7 @@ const SocialAnalytics = () => {
 
   const {
     data: { data: campaigns = [] } = {},
-    isPending: isCampaignsLoading
+    isLoading: isCampaignsLoading
   } =
     useFetchCampaigns(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]);
 
@@ -137,7 +137,6 @@ const SocialAnalytics = () => {
     !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || !globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
     !products.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey) ||
     !hierarchy?.[SOCIAL_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
-
 
   const isLoading = !products?.length ||
     !hierarchy ||
