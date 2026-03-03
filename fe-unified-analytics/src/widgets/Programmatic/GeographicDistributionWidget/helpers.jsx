@@ -93,9 +93,22 @@ export const constructDemographicChart = async ({
 
   const countryTopoJsonLink = getCountryTopoJsonLink(country);
 
-  const mapData = await fetch(countryTopoJsonLink).then((response) =>
-    response.json()
-  );
+  let mapData = null
+
+  try {
+    const highchartsMapData = await fetch(countryTopoJsonLink)
+    mapData = await highchartsMapData.json()
+  } catch (error) {
+    console.error("Error fetching map data", error)
+    const countryData = JOVEO_COUNTRIES_LIST.find(
+      (countryData) => countryData.name === country
+    );
+
+    if (!!CUSTOM_MAPS[country]) {
+      mapData = await fetch(CUSTOM_MAPS[country]).then((response) => response.json())
+    }
+    mapData = await fetch(`/maps/${countryData.code.toLowerCase()}-all.topo.json`).then((response) => response.json())
+  }
   const filterToApply = filters?.metric ? { key: filters.metric, display: filters.metric } : filter
   const demographicData = parseDataForCountry({
     data, config, filter: filterToApply, country, mapData
@@ -144,7 +157,7 @@ export const constructDemographicChart = async ({
   //   }
   //   return containerWidth * 0.5
   // })()
-  
+
   return {
     chart: {
       map: mapData,
