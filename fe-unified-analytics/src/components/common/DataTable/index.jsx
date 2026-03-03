@@ -68,6 +68,7 @@ const DataTable = ({
     getFilteredRowModel: getFilteredRowModel(),
     ...(!enableInfiniteScroll && { getPaginationRowModel: getPaginationRowModel() }),
     getSortedRowModel: getSortedRowModel(),
+    sortDescFirst: true,
     state: {
       globalFilter: searchText,
       sorting,

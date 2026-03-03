@@ -106,6 +106,14 @@ export const formatNumberThousandSeparatedWithoutCurrency = (
   return formattedNumber;
 };
 
+export const getValueFromCurrencyValue = (value) => {
+  if (value == null || value === "") return NaN;
+  if (typeof value === "number") return Number.isFinite(value) ? value : NaN;
+  const str = String(value).replace(/,/g, "").replace(/\$/g, "").trim();
+  const num = parseFloat(str);
+  return Number.isFinite(num) ? num : NaN;
+};
+
 export const getFormattedDate = (date) => {
   const formattedDay = new Date(date).toLocaleDateString(undefined, {
     day: "numeric",

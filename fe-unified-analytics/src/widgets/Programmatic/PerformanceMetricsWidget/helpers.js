@@ -45,13 +45,13 @@ export const parseMetricsData = (data, config, currencyKey) => {
     CPAS: "CPAS",
     CTAS: "CTAS (%)",
   };
-  return data
-    .filter(
-      (item) =>
-        (item[METRICS_KEYS.STATUS] === "A" || item[METRICS_KEYS.STATUS] === "P") &&
-        !!item[METRICS_KEYS.NAME]
-    )
-    .map((d) => ({
+  return data.filter(
+    (item) =>
+      (item[METRICS_KEYS.STATUS] === "A" || item[METRICS_KEYS.STATUS] === "P") &&
+      !!item[METRICS_KEYS.NAME]
+  )
+    .map((d, index) => ({
+      id: d[METRICS_KEYS.ENTITY_ID] || `row-${index}`,
       status: d[METRICS_KEYS.STATUS],
       name: d[METRICS_KEYS.NAME] || "N/A",
       budget: parseColumnData(d[METRICS_KEYS.BUDGET], currencyKey, "spend"),

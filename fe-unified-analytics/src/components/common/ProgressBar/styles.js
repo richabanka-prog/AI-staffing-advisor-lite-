@@ -7,7 +7,7 @@ export const BaseBar = styled.div`
   flex: 1;
   height: 0.3rem;
   border-radius: 0.3rem;
-  background-color: #f1f1f1;
+  background-color: ${(props) => props.backgroundColor || "#F1F1F1"};
 `;
 export const Progress = styled.div`
   background-color: ${(props) => props.color};

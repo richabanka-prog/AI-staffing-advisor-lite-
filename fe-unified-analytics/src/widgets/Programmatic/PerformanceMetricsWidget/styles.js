@@ -63,6 +63,9 @@ export const TableContainer = styled.div`
   display: flex;
   flex-direction: column;
   min-width: 0;
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
 
   ${ThContainer} {
     white-space: nowrap;
@@ -84,12 +87,47 @@ export const ProjectedSpend = styled.div`
   font-weight: 400;
   font-size: 0.9rem;
   word-break: keep-all;
+  display: flex;
+  flex-direction: column;
 `;
 export const Pacing = styled.span`
+  font-size: 12px;
   color: ${(props) => props.color};
 `;
 export const Note = styled.p`
   font-size: 0.8rem;
   font-weight: 400;
-  color: #6a7185;
+  color: #6A7185;
+`
+export const BudgetUtilization = styled.p`
+  color: ${(props) => (props.value > 100 ? "#C62828" : "#3D4759")};
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+`;
+
+export const SpendValue = styled.p`
+  color: #1A202C;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+`;
+
+export const TableHeaderTitle = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-align: ${(props) => props.align || "right"};
+`;
+
+export const TableHeaderTitleText = styled.div`
+  font-size: 14px;
+  font-weight: 600;
+`;
+
+export const TableHeaderSubText = styled.div`
+  color: var(--gray-text-04, #3D4759);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
 `;
