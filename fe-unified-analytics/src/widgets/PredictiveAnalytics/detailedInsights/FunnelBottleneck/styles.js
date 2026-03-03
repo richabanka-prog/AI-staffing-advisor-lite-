@@ -48,7 +48,7 @@ export const Stats = styled.div`
   padding-right: 1rem;
   flex: 1 1 0%;
   gap: 4px;
-  border-right: 1px solid #CBD5E0;
+  border-right: 1px solid #EFF3F8;
   text-align: left;
   position: relative;
   overflow: visible;

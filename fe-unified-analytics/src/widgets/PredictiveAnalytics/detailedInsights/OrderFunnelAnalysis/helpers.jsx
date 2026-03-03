@@ -5,17 +5,23 @@ import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../utils/
 
 /**
  * Format drop value: if number (e.g. 0.74626), show as percentage "74.63%"; otherwise return as-is.
+ * Returns null for negative drop (value increased vs previous stage) - we do not show negative drop-off.
  */
 const formatDrop = (drop) => {
   if (drop == null || drop === "") return null;
   if (typeof drop === "number" && !Number.isNaN(drop)) {
+    if (drop < 0) return null;
     return `${(drop * 100).toFixed(2)}%`;
   }
-  return String(drop);
+  const str = String(drop).trim();
+  const parsed = parseFloat(str);
+  if (!Number.isNaN(parsed) && parsed < 0) return null;
+  return str;
 };
 
 /**
  * Build stats for single-funnel view: one row per stage with title, value, drop.
+ * Drop is only set when positive (drop-off); negative (increase) is not shown.
  */
 export const constructStats = ({ data, config }) => {
   if (!data?.length || !config) return [];

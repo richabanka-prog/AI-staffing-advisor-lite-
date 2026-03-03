@@ -77,7 +77,9 @@ const OrderFunnelAnalysis = ({ data, config }) => {
 
       <Body>
         {stats?.length > 0 && (
-          <StatsContainer style={{ width: chartWidth ? `${chartWidth}px` : "100%" }}>
+          <StatsContainer
+            style={{ width: chartWidth ? `${chartWidth}px` : "100%" }}
+          >
             {stats.map((stat) => (
               <Stats
                 key={stat.title}

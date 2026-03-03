@@ -7,8 +7,13 @@ import {
   ProgressBarListContainer,
   StatContainer,
 } from "./styles";
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
-const ClickableProgressBarList = ({ data, onSearchTableTextChange = () => {}, setShouldScrollToTable = () => {} }) => {
+const ClickableProgressBarList = ({
+  data,
+  onSearchTableTextChange = () => {},
+  setShouldScrollToTable = () => {},
+}) => {
   const handleStatContainerClick = (name) => {
     onSearchTableTextChange(name);
     if (setShouldScrollToTable) {
@@ -18,27 +23,36 @@ const ClickableProgressBarList = ({ data, onSearchTableTextChange = () => {}, se
 
   return (
     <ProgressBarListContainer>
-      {data.map((dataObj) => (
-        <StatContainer key={dataObj.name} onClick={() => handleStatContainerClick(dataObj.name)}>
-          <LabelContainer>
-            <LabelText>{dataObj.name}</LabelText>
-            <LabelText isValue>{dataObj.displayValue || dataObj.value}</LabelText>
-          </LabelContainer>
-          <ProgressBar
-            value={dataObj.value}
-            color={dataObj?.color || "#3D5AFE"}
-            baseBarStyle={{
-              height: "6px",
-              borderRadius: "100px",
-              backgroundColor: "#E4E8FF",
-            }}
-            progressBarStyle={{
-              height: "6px",
-              borderRadius: "100px",
-            }}
-          />
-        </StatContainer>
-      ))}
+      {data.length > 0 ? (
+        data.map((dataObj) => (
+          <StatContainer
+            key={dataObj.name}
+            onClick={() => handleStatContainerClick(dataObj.name)}
+          >
+            <LabelContainer>
+              <LabelText>{dataObj.name}</LabelText>
+              <LabelText isValue>
+                {dataObj.displayValue || dataObj.value}
+              </LabelText>
+            </LabelContainer>
+            <ProgressBar
+              value={dataObj.value}
+              color={dataObj?.color || "#3D5AFE"}
+              baseBarStyle={{
+                height: "6px",
+                borderRadius: "100px",
+                backgroundColor: "#E4E8FF",
+              }}
+              progressBarStyle={{
+                height: "6px",
+                borderRadius: "100px",
+              }}
+            />
+          </StatContainer>
+        ))
+      ) : (
+        <EmptyStateWithSVG />
+      )}
     </ProgressBarListContainer>
   );
 };

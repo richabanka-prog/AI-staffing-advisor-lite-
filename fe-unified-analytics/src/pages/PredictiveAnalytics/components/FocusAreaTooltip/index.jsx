@@ -9,7 +9,8 @@ import {
   TooltipTitle,
   TooltipDescription,
 } from "./styles";
-
+import { Typography } from "@mui/material";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 const GAP = 8;
 
 const FocusAreaTooltip = ({ title, description, children }) => {
@@ -56,20 +57,19 @@ const FocusAreaTooltip = ({ title, description, children }) => {
         <TooltipArrow />
         <TooltipPanel>
           <TooltipTitleRow>
-            <Icon
-              name="info"
-              width={16}
-              height={16}
-              style={{ color: "#718096" }}
-            />
-            <TooltipTitle>{title}</TooltipTitle>
+            <InfoOutlinedIcon sx={{ color: "icon.dark", fontSize: 14 }} />
+            <Typography variant="body2Medium" color="text.dark">
+              {title}
+            </Typography>
           </TooltipTitleRow>
           {description && (
-            <TooltipDescription>{description}</TooltipDescription>
+            <Typography variant="captionRegular" color="text.dark">
+              {description}
+            </Typography>
           )}
         </TooltipPanel>
       </div>,
-      document.body
+      document.body,
     );
 
   return (
