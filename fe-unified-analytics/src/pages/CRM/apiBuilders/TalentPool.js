@@ -5,7 +5,7 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "crm_talent_pool_pre"
+const WIDGET_IDENTIFIER = "crm_talent_pool_stats"
 
 export const buildQueryKey = ({
   advancedFilterOptions = [],

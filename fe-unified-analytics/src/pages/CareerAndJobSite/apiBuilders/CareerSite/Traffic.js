@@ -5,7 +5,7 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "cs_traffic_pre"
+const WIDGET_IDENTIFIER = "cs_traffic_stats"
 
 export const buildQueryKey = ({
   advancedFilterOptions = [],

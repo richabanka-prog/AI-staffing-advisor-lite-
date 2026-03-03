@@ -7,7 +7,7 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "market_insights_estimated_salary_pre"
+const WIDGET_IDENTIFIER = "market_insights_estimated_salary_over_time"
 
 export const buildQueryKey = ({
   advancedFilterOptions = [],
