@@ -4,14 +4,12 @@ import {
   CampaignOverviewWidgetContainer,
   Header,
   TitleContainer,
-  DropdownContainer,
-  ContentContainer,
+  Body,
   ChartContainer,
   LegendsContainer,
   Legend,
   Marker,
   Label,
-  Value,
   LegendContent,
 } from "./styles";
 
@@ -19,18 +17,16 @@ import Title from "../../../components/common/Title";
 import Chart from "../../../components/common/Chart";
 import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import Download from "../../../components/common/WidgetDownload";
 
 import { constructChart, getLegends } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { getCurrencyKey, getDropdownOptionsStyles } from "../../../utils/helpers";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-import Download from "../../../components/common/WidgetDownload";
+import Mixpanel from "../../../services/MixPanel";
 
 const CampaignOverviewWidget = ({
   config,
   data,
   filters,
-  uiConfig,
   onDownload,
   onFilterChange,
 }) => {
@@ -38,8 +34,8 @@ const CampaignOverviewWidget = ({
 
   const chartOptions = useMemo(() => {
     if (!data?.length || !config || !selectedFilters?.metric || !filters?.campaign) return null;
-    return constructChart({ data, config, uiConfig, column: selectedFilters?.campaign, metric: selectedFilters?.metric });
-  }, [data, config, uiConfig, selectedFilters?.campaign, selectedFilters?.metric]);
+    return constructChart({ data, config, column: selectedFilters?.campaign, metric: selectedFilters?.metric });
+  }, [data, config, selectedFilters?.campaign, selectedFilters?.metric]);
 
   const legends = getLegends({ data, config, column: selectedFilters?.campaign, metric: selectedFilters?.metric });
 
@@ -48,7 +44,6 @@ const CampaignOverviewWidget = ({
       setSelectedFilters(sf => ({ ...sf, [filter?.name]: opt }));
     } else if (!!onFilterChange) {
       onFilterChange([{
-
         field: filter?.updateKey,
         value: opt[filter.optionIdKey],
       },
@@ -57,14 +52,11 @@ const CampaignOverviewWidget = ({
         value: opt[filter.optionValueKey],
       }
       ]);
-      onTrackMixPanelEvent(
-        "Donut chart Option Selected",
-        {
-          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-          "Screen name": "Social Analytics",
-          "Option Selected": opt?.[config.optionIdKey || "name"]
-        }
-      );
+      Mixpanel.trackEvent("Donut chart Option Selected", {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: opt?.[config.optionIdKey || "name"],
+      });
     }
   };
 
@@ -91,7 +83,7 @@ const CampaignOverviewWidget = ({
 
   return (
     <CampaignOverviewWidgetContainer isEmpty={!data?.length || !chartOptions}>
-      <Header screenWidth={uiConfig?.width}>
+      <Header>
         <TitleContainer>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
           {!!config?.optionSelection && (
@@ -115,28 +107,34 @@ const CampaignOverviewWidget = ({
           )
         }
       </Header>
-      {!!chartOptions && !!data?.length && (
-        <ContentContainer screenWidth={uiConfig?.width} orientation={orientation}>
-          <ChartContainer>
-            <Chart options={chartOptions} />
-          </ChartContainer>
-          <LegendsContainer>
-            {
-              !!legends?.length &&
-              legends.map((legend) => (
-                <Legend key={legend.label}>
-                  <Marker color={legend.color} />
-                  <LegendContent>
-                    <Label>{legend.label}</Label>
-                  </LegendContent>
-                </Legend>
-              ))}
-          </LegendsContainer>
-        </ContentContainer>
-      )}
-      {(!data?.length || !chartOptions) && (
-        <WidgetEmptyState />
-      )}
+      <Body orientation={orientation}>
+        {
+          !!chartOptions && !!data?.length && (
+            <>
+              <ChartContainer>
+                <Chart options={chartOptions} />
+              </ChartContainer>
+              <LegendsContainer>
+                {
+                  !!legends?.length &&
+                  legends.map((legend) => (
+                    <Legend key={legend.label}>
+                      <Marker color={legend.color} />
+                      <LegendContent>
+                        <Label>{legend.label}</Label>
+                      </LegendContent>
+                    </Legend>
+                  ))}
+              </LegendsContainer>
+            </>
+          )
+        }
+        {
+          (!data?.length || !chartOptions) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </CampaignOverviewWidgetContainer>
   );
 };

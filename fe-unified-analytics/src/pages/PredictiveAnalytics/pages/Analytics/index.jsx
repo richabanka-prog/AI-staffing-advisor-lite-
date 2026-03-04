@@ -17,14 +17,13 @@ import {
   ContentContainer,
   EmptyContainer,
   FiltersContainer,
-  LoadingContainer,
   Row,
-  SkeletonContainer,
 } from "./styles";
 
 import Datepicker from "../../../../components/common/Datepicker";
 import Loader from "../../../../components/common/Loader";
 import WidgetLoader from "../../../../components/common/WidgetLoader";
+import WidgetSkeleton from "../../../../components/common/WidgetSkeleton";
 import AdvancedFilters from "../../components/AdvancedFilters";
 import SourceAndFunnelWidget from "../../../../widgets/PredictiveAnalytics/analytics/SourceAndFunnel";
 
@@ -39,11 +38,13 @@ import {
   getWidgetConfigBasedOnDate
 } from "./helpers";
 
-import { useFetchPredictiveAnalyticsDateRange, useFetchPredictiveAnalyticsSuggestions, useFetchPredictiveAnalyticsWidgetsData } from "../../../../api/predictiveAnalytics";
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { useFetchPredictiveAnalyticsDateRange, useFetchPredictiveAnalyticsSuggestions } from "../../../../api/predictiveAnalytics";
+import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
 import { formatDate, parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 import Mixpanel from "../../../../services/MixPanel";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../api/common";
+import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
 const Analytics = ({
   advancedFilters,
@@ -54,13 +55,13 @@ const Analytics = ({
   const {
     hierarchy,
     products,
-    apiDashboards,
+    dashboards,
     weekStart,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
+      dashboards: state.dashboards,
       products: state.products,
-      apiDashboards: state.apiDashboards,
       weekStart: state.weekStart,
     }))
   );
@@ -78,6 +79,14 @@ const Analytics = ({
   const [dateRange, setDateRange] = useState(null);
 
   const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isPending: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+  });
+
+  const {
     data: { data: suggestions = {} } = {},
   } =
     useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters, advancedFilters }));
@@ -89,7 +98,7 @@ const Analytics = ({
 
   const {
     data: { data: { data: clientDateRange = [] } = {} } = {},
-    isLoading: isDateRangeLoading
+    isPending: isDateRangeLoading
   } =
     useFetchPredictiveAnalyticsDateRange(buildDateRangePayload({ filters: globalFilters }));
 
@@ -104,7 +113,7 @@ const Analytics = ({
   const combinedFilters = useMemo(() => {
     if (!localFilters) return null
     let useOldNewTable = "OLD"
-    const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
       const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
@@ -153,10 +162,10 @@ const Analytics = ({
   const isLoading = !products?.length || !hierarchy;
 
   const widgets = useMemo(() => {
-    const widgetList = apiDashboards?.predictiveAnalytics?.main || []
+    if (!widgetList?.length) return []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards])
+  }, [JSON.stringify(widgetList)])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -167,7 +176,7 @@ const Analytics = ({
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = useFetchPredictiveAnalyticsWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     advancedFilterOptions: advancedFilterOptions?.filter(item => ({ field: item.field })),
     widgets: widgets?.flatMap(row => row),
@@ -179,7 +188,7 @@ const Analytics = ({
     const allWidgets = widgets?.flatMap(row => row)
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isLoading || apiResponse[index]?.isIdle
+        const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle
         return { ...acc, [widgetId]: !!isLoading }
       }, {})
     return widgetLoaders
@@ -231,8 +240,8 @@ const Analytics = ({
     }
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
-      [LOOKER_FILTER_KEYS.DATE]: date,
-      [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: toEndDate,
+      [GLOBAL_FILTER_KEYS.DATE]: date,
+      [GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND]: toEndDate,
     });
     Mixpanel.trackEvent("PA Date Filter Applied", {
       'Screen name': "PA Analytics",
@@ -241,14 +250,14 @@ const Analytics = ({
   };
 
   useEffect(() => {
-    if (!!apiDashboards?.predictiveAnalytics?.main?.length) {
-      setLocalFilters(lf => !lf ? getLocalFilters(apiDashboards) : lf)
+    if (!!widgets?.length) {
+      setLocalFilters(lf => !lf ? getLocalFilters() : lf)
     }
-  }, [apiDashboards])
+  }, [JSON.stringify(widgets)])
 
   useEffect(() => {
     if (!!globalFilters) {
-      const { [LOOKER_FILTER_KEYS.DATE]: date } = globalFilters;
+      const { [GLOBAL_FILTER_KEYS.DATE]: date } = globalFilters;
       if (date) {
         const [d1, d2] = date.split(" to ");
         const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
@@ -276,12 +285,6 @@ const Analytics = ({
   useEffect(() => {
     Mixpanel.trackEvent("PA Analytics Page Opened");
   }, []);
-
-  const Load = (flex = "1", key, styles = {}) => (
-    <LoadingContainer style={{ flex, ...styles }} key={key}>
-      <WidgetLoader />
-    </LoadingContainer>
-  )
 
   const sourceAndFunnelWidget = useMemo(() => {
     const sourceWidget = widgets[3]?.find(widget =>
@@ -340,8 +343,10 @@ const Analytics = ({
                   <Row key={row[0]?.widgetId} index={index}>
                     {
                       row.map(widget => (
-                        loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                          <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                        loaders[widget.widgetId] ? (
+                          <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                        ) : (
+                          <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                             <widget.Component
                               data={widgetDataMap[widget.widgetId]}
                               config={getWidgetConfigBasedOnDate(configs[widget.widgetId], selectedDate, clientDateRange)}
@@ -351,7 +356,7 @@ const Analytics = ({
                               advancedFiltersOptions={advancedFilterOptions}
                               combinedFilters={combinedFilters}
                             />
-                          </SkeletonContainer>
+                          </WidgetSkeleton>
                         )
                       ))
                     }
@@ -363,10 +368,10 @@ const Analytics = ({
                   <Row>
                     {
                       widgets[3]?.some(widget => loaders[widget.widgetId]) ?
-                        Load("1", "source-funnel-combined") : (
-                          <SkeletonContainer style={{ flex: "1" }}>
+                        <WidgetLoader style={{ flex: "1" }} key="source-funnel-combined" /> : (
+                          <WidgetSkeleton style={{ flex: "1" }} key="source-funnel-combined">
                             {sourceAndFunnelWidget}
-                          </SkeletonContainer>
+                          </WidgetSkeleton>
                         )
                     }
                   </Row>
@@ -377,8 +382,10 @@ const Analytics = ({
                   <Row key={row[0]?.widgetId} index={index}>
                     {
                       row.map(widget => (
-                        loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                          <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                        loaders[widget.widgetId] ? (
+                          <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                        ) : (
+                          <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                             <widget.Component
                               data={widgetDataMap[widget.widgetId]}
                               config={getWidgetConfigBasedOnDate(configs[widget.widgetId], selectedDate, clientDateRange)}
@@ -389,7 +396,7 @@ const Analytics = ({
                               combinedFilters={combinedFilters}
                               widgetId={widget.widgetId}
                             />
-                          </SkeletonContainer>
+                          </WidgetSkeleton>
                         )
                       ))
                     }

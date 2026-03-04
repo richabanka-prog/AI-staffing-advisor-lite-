@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { useShallow } from "zustand/react/shallow"
+import { useLocation } from 'react-router-dom';
 
 import {
   NavbarFilterDropdownContainer,
@@ -30,7 +31,8 @@ import { REPORTS_TABS } from '../../../constants/ReportsConstants';
 import { DROPDOWN_ENTITY } from '../helpers';
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from '../../../constants/AppConstants';
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, OVERVIEW_IDENTIFIERS, MARKET_INSIGHTS_IDENTIFIERS, COMPETITOR_INSIGHTS_IDENTIFIERS, REPORTS_IDENTIFIERS, CHATBOT_ANALYTICS_IDENTIFIERS } from '../../../constants/AppConstants';
+import { PROGRAMMATIC_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 
 const VIEW_TYPES = [
   { name: "All" },
@@ -54,6 +56,8 @@ const NavbarFilterDropdown = ({
   onClose,
   onSubmit
 }) => {
+  const location = useLocation()
+
   const { views } = useGlobalDataStore(useShallow((state) => ({
     views: state.views,
   })))
@@ -72,10 +76,9 @@ const NavbarFilterDropdown = ({
   const searchBarRef = useRef(null)
 
   const filteredViews = useMemo(() => {
-    if (!views?.length || !globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID]) return []
-    const reports = REPORTS_TABS.map(item => item.title)
-    const analyticsViews = views.filter(item => item.dashboardId === globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID])
-    const reportsViews = views.filter(item => reports.includes(item.dashboardId))
+    if (!views?.length) return []
+    const analyticsViews = views.filter(item => item.productId !== REPORTS_IDENTIFIERS.productKey && item.productId === currentProduct?.productKey)
+    const reportsViews = views.filter(item => item.productId === REPORTS_IDENTIFIERS.productKey)
     const viewsToReturn = selectedTab === VIEW_TABS[0].name ? analyticsViews : reportsViews
     return viewsToReturn.map(item => ({ ...item, product: currentProduct }))
   }, [views, selectedTab, globalFilters, currentProduct])
@@ -113,13 +116,23 @@ const NavbarFilterDropdown = ({
 
   const dropdownType = (() => {
     switch (currentProduct?.productKey) {
-      case PROGRAMMATIC_IDENTIFIERS.productKey: return "large"
+      case PROGRAMMATIC_IDENTIFIERS.productKey:
+      case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+      case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+        return "large"
+      case REPORTS_IDENTIFIERS.productKey: {
+        if (location.pathname.startsWith(`/${PROGRAMMATIC_REPORT_ROUTE_IDENTIFIER}`)) {
+          return "large"
+        }
+        return "small"
+      }
       case CAREER_SITE_IDENTIFIERS.productKey: return "small"
       case CRM_IDENTIFIERS.productKey: return "small"
-      case UNIFIED_VIEW_IDENTIFIERS.productKey: return "small"
+      case OVERVIEW_IDENTIFIERS.productKey: return "small"
       case JOB_SITE_IDENTIFIERS.productKey: return "small"
       case SOCIAL_ANALYTICS_IDENTIFIERS.productKey: return "small"
       case PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey: return "small"
+      case CHATBOT_ANALYTICS_IDENTIFIERS.productKey: return "small"
       default: return "large"
     }
   })()

@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../../constants/AppConstants";
 
 export const ViewContainer = styled.div`
   display: flex;
@@ -8,7 +7,7 @@ export const ViewContainer = styled.div`
   cursor: pointer;
   border-radius: 0.3rem;
   padding: 1rem;
-  overflow-x: auto;
+  /* overflow-x: auto; */
   background-color: ${props => props.selected ? "#DFE4FF" : "inherit"};
 
   &:hover {
@@ -34,12 +33,8 @@ export const Selections = styled.div`
   font-weight: 400;
   /* width: 35vw; */
   overflow-x: hidden;
-  white-space: nowrap;
+  /* white-space: nowrap; */
   text-overflow: ellipsis;
-
-  @media screen and ${devices.mobile} {
-   width: 85vw;
-  }
 `
 export const Title = styled.h2`
   color: #475569;

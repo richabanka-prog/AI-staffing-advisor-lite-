@@ -4,10 +4,8 @@ import { useShallow } from 'zustand/react/shallow';
 import {
   DetailedInsightsAPIContainer,
   FilterContainer,
-  LoadingContainer,
   WidgetsContainer,
   Row,
-  SkeletonContainer
 } from './styles';
 
 import FilterWidget from '../../../widgets/Programmatic/FilterWidget';
@@ -15,9 +13,9 @@ import Modal from '../Modal';
 import ReportDownloadForm from '../../../pages/Reports/ReportDownloadForm';
 import WidgetLoader from '../WidgetLoader';
 import { alert } from '../Toast';
+import WidgetSkeleton from '../WidgetSkeleton';
 
-import { useFetchWidgetData } from '../../../api/detailedInsights';
-import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
+import { useGlobalDataStore } from '../../../stores/global';
 import {
   buildFilterPayload,
   buildPayload,
@@ -28,11 +26,13 @@ import {
   processWidgetData,
   parseDownloadedFile
 } from './helpers';
-import { downloadWidget } from '../../../services/apis';
+import { downloadWidget } from '../../../apiHandlers/common';
 import Mixpanel from '../../../services/MixPanel';
-import { useFetchProgrammaticWidgetsData } from '../../../api/programmatic';
 import { MAIN_WIDGET_IDENTIFIER as HIRING_FUNNEL_WIDGET_IDENTIFIER } from './apiBuilders/HiringFunnel';
-import { PROGRAMMATIC_IDENTIFIERS, MIXPANEL_ATTRIBUTES_KEY, LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
+import { PROGRAMMATIC_IDENTIFIERS, MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
+import { useFetchFilters } from '../../../api/detailedInsights';
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from '../../../api/common';
+import { getDashboardIdForProduct } from '../../../utils/helpers';
 
 const DetailedInsightsAPI = ({
   filters,
@@ -46,21 +46,20 @@ const DetailedInsightsAPI = ({
   const [widgetToDownload, setWidgetToDownload] = useState(null)
 
   const {
-    apiDashboards,
-    filterWidgetApiKey,
-    demoDashboards,
-    demoAccounts
+    dashboards,
   } = useGlobalDataStore(
     useShallow((state) => ({
-      apiDashboards: state.apiDashboards,
-      filterWidgetApiKey: state.filterWidgetApiKey,
-      demoDashboards: state.demoDashboards,
-      demoAccounts: state.demoAccounts
+      dashboards: state.dashboards,
     }))
   );
-  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
-    globalFilters: state.globalFilters
-  })))
+
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isPending: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PROGRAMMATIC_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters, productId: PROGRAMMATIC_IDENTIFIERS.productKey })
+  });
 
   const combinedFilters = useMemo(() => {
     if (!widgetFilters) return null
@@ -78,13 +77,12 @@ const DetailedInsightsAPI = ({
 
   const {
     data: { data: { data: filterDataRes = [] } = {} } = {},
-    isLoading: isFilterDataLoading
-  } = useFetchWidgetData(
+    isPending: isFilterDataLoading
+  } = useFetchFilters(
     buildFilterPayload({
       filters: combinedFilters,
       advancedFilterOptions,
       widgetId: dashboardId,
-      filterWidgetApiKey
     })
   );
 
@@ -103,20 +101,17 @@ const DetailedInsightsAPI = ({
   })()
 
   const areWidgetsLoading = (() => {
-    if (!dashboardId.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)) return false
+    if (!dashboardId?.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)) return false
     return !filterData?.length || !combinedFilters?.hiringFunnelFilter
   })()
 
   const widgets = useMemo(() => {
-    const accountId = globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID];
-    const isDemoAccount = demoAccounts?.includes(accountId);
-    const dbs = isDemoAccount ? demoDashboards : apiDashboards;
-    
-    const mainWidget = dbs?.programmatic?.main?.find(item => item.widgetId.startsWith(dashboardId))
-    const widgetList = mainWidget?.detailedInsights || []
-    const widgetMap = getOrderedWidgets(widgetList)
+    if (!widgetList?.length) return []
+    const mainWidget = widgetList?.find(item => item.widgetId.startsWith(dashboardId))
+    const detailedInsightsWidgets = mainWidget?.detailedInsights || []
+    const widgetMap = getOrderedWidgets(detailedInsightsWidgets)
     return widgetMap
-  }, [apiDashboards, demoDashboards, demoAccounts, globalFilters, dashboardId])
+  }, [JSON.stringify(widgetList), dashboardId])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -127,7 +122,7 @@ const DetailedInsightsAPI = ({
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = useFetchProgrammaticWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     advancedFilterOptions,
     widgets: widgets?.flatMap(row => row),
@@ -139,7 +134,7 @@ const DetailedInsightsAPI = ({
     const allWidgets = widgets?.flatMap(row => row)
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isLoading
+        const isLoading = apiResponse[index]?.isPending
         return { ...acc, [widgetId]: !!isLoading }
       }, {})
     return widgetLoaders
@@ -228,12 +223,6 @@ const DetailedInsightsAPI = ({
     }
   }, [dashboardId])
 
-  const Load = (flex = "1", widgetId) => (
-    <LoadingContainer style={{ flex }} key={widgetId}>
-      <WidgetLoader />
-    </LoadingContainer>
-  )
-
   return (
     <DetailedInsightsAPIContainer>
       <FilterContainer>
@@ -250,9 +239,7 @@ const DetailedInsightsAPI = ({
         }
         {
           (isFilterDataLoading) && (
-            <LoadingContainer>
-              <WidgetLoader />
-            </LoadingContainer>
+            <WidgetLoader style={{ height: "100%" }} />
           )
         }
       </FilterContainer>
@@ -262,8 +249,10 @@ const DetailedInsightsAPI = ({
             <Row key={row[0]?.widgetId} index={index} isLoading={areWidgetsLoading || Object.values(loaders).some(item => item)}>
               {
                 row.map(widget => (
-                  (loaders[widget.widgetId] || areWidgetsLoading) ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                    <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                  (loaders[widget.widgetId] || areWidgetsLoading) ? (
+                    <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                  ) : (
+                    <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                       <widget.component
                         data={widgetDataMap[widget.widgetId]}
                         config={widget?.config}
@@ -279,7 +268,7 @@ const DetailedInsightsAPI = ({
                           setWidgetToDownload(widget.widgetId)
                         }}
                       />
-                    </SkeletonContainer>
+                    </WidgetSkeleton>
                   )
                 ))
               }

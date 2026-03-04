@@ -16,22 +16,21 @@ import DropdownMenuItem from "../common/DropdownMenuItem";
 
 import {
   CURRENCY_KEYS,
-  EMAIL_LS_KEY,
+  LOCAL_STORAGE_KEYS,
   EXCHANGE_VISIBILITY,
-  EXCHANGE_VISIBILITY_LS_KEY,
   EXCHANGE_VISIBILITY_VALUES,
-  LOOKER_FILTER_KEYS,
+  GLOBAL_FILTER_KEYS,
 } from "../../constants/AppConstants";
 
 import {
   getAvatarText,
   getMenuItems,
 } from "./helpers";
-import { logoutAndInvalidate } from "../../helpers/authHelper";
+import { logoutAndInvalidate } from "../../helpers/authHelpers";
 import useOnClickOutside from "../../utils/useOnClickOutside";
-import { getItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/commonHelper";
+import { getItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/localStorageHelpers";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
+import CURRENCY_LIST_OBJ from "../../constants/Currencies";
 
 const SUPPORTED_CURRENCIES = Object.keys(CURRENCY_LIST_OBJ)
 
@@ -40,13 +39,9 @@ const ProfileLogo = () => {
   const navigate = useNavigate()
 
   const {
-    username,
-    primaryCurrency,
-    exchangeVisibility
+    userDetails,
   } = useGlobalDataStore(useShallow((state) => ({
-    username: state.username,
-    primaryCurrency: state.primaryCurrency,
-    exchangeVisibility: state.exchangeVisibility
+    userDetails: state.userDetails,
   })))
 
   const {
@@ -57,7 +52,7 @@ const ProfileLogo = () => {
   const [isExchangeSet, toggleExchange] = useState(false)
   const dropdownRef = useRef(null);
 
-  const email = getItemFromLocalStorage(EMAIL_LS_KEY)
+  const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL)
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
@@ -73,7 +68,7 @@ const ProfileLogo = () => {
 
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
-      [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currencyKey,
+      [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: currencyKey,
     });
   };
 
@@ -83,27 +78,27 @@ const ProfileLogo = () => {
     toggleExchange(toSet)
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
-      [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: jaxValue,
+      [GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY]: jaxValue,
     });
-    setItemInLocalStorage(EXCHANGE_VISIBILITY_LS_KEY, jaxValue)
+    setItemInLocalStorage(LOCAL_STORAGE_KEYS.EXCHANGE_VISIBILITY, jaxValue)
     setIsOpen(false)
   }
 
   useEffect(() => {
-    if (exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) {
+    if (userDetails?.exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) {
       const params = Object.fromEntries([...searchParams])
-      const exchangeSet = params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] === EXCHANGE_VISIBILITY_VALUES.OPEN
+      const exchangeSet = params[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] === EXCHANGE_VISIBILITY_VALUES.OPEN
       toggleExchange(exchangeSet)
     }
-  }, [searchParams, exchangeVisibility])
+  }, [searchParams, userDetails?.exchangeVisibility])
 
   const MENU_ITEMS = getMenuItems({
-    lookerFilter: globalFilters,
-    primaryCurrency,
+    globalFilters,
+    primaryCurrency: userDetails?.primaryCurrency,
     supportedCurrencies: SUPPORTED_CURRENCIES,
     handleLogout,
     handleUpdateCurrency,
-    exchangeVisibility,
+    exchangeVisibility: userDetails?.exchangeVisibility,
     isJaxSet: isExchangeSet,
     handleJAXExchange,
     searchParams,
@@ -116,15 +111,15 @@ const ProfileLogo = () => {
     setIsOpen(false)
   });
 
-  if (!username) return null
+  if (!userDetails?.name) return null
 
   return (
     <ProfileLogoContainer ref={dropdownRef}>
       <DropdownButton onClick={toggleDropdown}>
-        {getAvatarText(username)}
+        {getAvatarText(userDetails?.name)}
       </DropdownButton>
       <DropdownMenuItemListContainer className={isOpen ? "active" : ""}>
-        <Username>{username}</Username>
+        <Username>{userDetails?.name}</Username>
         <Email>{email}</Email>
         <Separator />
         <DropdownMenuItemList>

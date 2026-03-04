@@ -25,17 +25,14 @@ import { LEGENDS, parseData, getCurrentMonth, getActiveStatus } from "./helpers"
 const CampaignHistoryWidget = ({
   config,
   data,
-  uiConfig,
 }) => {
   const parsedData = parseData(data, config);
   const month = getCurrentMonth(data, config)
   const activeStatus = getActiveStatus(data, config)
 
-  console.log({ parsedData })
-
   return (
     <CampaignHistoryWidgetContainer>
-      <Header screenWidth={uiConfig?.width}>
+      <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         <LegendsContainer>
           {
@@ -50,7 +47,7 @@ const CampaignHistoryWidget = ({
       </Header>
       {
         !!data?.length && (
-          <ContentContainer screenWidth={uiConfig?.width}>
+          <ContentContainer>
             <ActiveContainer>
               <ActiveText>Active for {activeStatus} days</ActiveText>
               <MonthText>in {month}</MonthText>
@@ -72,7 +69,7 @@ const CampaignHistoryWidget = ({
       }
       {
         !data?.length && (
-          <WidgetEmptyState/>
+          <WidgetEmptyState />
         )
       }
     </CampaignHistoryWidgetContainer>

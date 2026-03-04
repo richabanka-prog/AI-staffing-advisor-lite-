@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../../constants/AppConstants";
 
 export const GroupContainer = styled.div`
   display: flex;
@@ -20,12 +19,6 @@ export const GroupTitle = styled.div`
   color: var(--plain-gray-800, #252f3f);
   font-style: normal;
   font-weight: 500;
-
-  @media screen and ${devices.mobile} {
-    display: flex;
-    background-color: #f7fafc;
-    padding: 0;
-  }
 `;
 
 export const Options = styled.div`
@@ -61,14 +54,4 @@ export const DragAndDropIconContainer = styled.div`
 `;
 
 export const GroupTitleContainer = styled.div`
-  @media screen and ${devices.mobile} {
-    display: flex;
-    background-color: #f7fafc;
-    padding: 0.75rem 1.25rem 0.75rem 0.75rem;
-    justify-content: space-between;
-    border-top-left-radius: ${(props) =>
-    props.isFirstChild ? "1rem" : "none"};
-    border-top-right-radius: ${(props) =>
-    props.isFirstChild ? "1rem" : "none"};
-  }
 `;

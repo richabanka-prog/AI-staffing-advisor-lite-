@@ -13,7 +13,7 @@ import {
   CAREER_SITE_ROUTE,
   CRM_ROUTE,
   PROGRAMMATIC_ROUTE,
-  UNIFIED_VIEW_ROUTE,
+  OVERVIEW_ROUTE,
   JOB_SITE_ROUTE,
   MARKET_INSIGHTS_ROUTE,
   JOB_QUALITY_ROUTE,
@@ -25,11 +25,10 @@ import {
   APPLY_ANALYTICS_ROUTE,
   CHATBOT_ANALYTICS_ROUTE,
   HIRING_ANALYTICS_ROUTE,
-  PUBLISHER_ANALYTICS_ROUTE
+  PUBLISHER_ANALYTICS_ROUTE,
+  REPORTS_ROUTE,
+  CUSTOM_DASHBOARDS_ROUTE
 } from "./AppRoutes";
-
-export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
-export const AMAZON_DEMO_EMAIL = "amazonwfs@joveodemo.com"
 
 export const DEFAULT_COUNTRY_MAP_AMAZON = [
   {
@@ -42,46 +41,27 @@ export const DEFAULT_COUNTRY_MAP_AMAZON = [
   }
 ]
 
-export const ADECCO_ACCOUNT_ID = "8c1874f4-6ea3-4142-aba6-9f88da695ce0"
-export const ADECCO_SUBACCOUNT_ID = "0f432f4e-59ae-4ca8-a109-a984396a3150"
-export const ADECCO_CLIENT_ID = ["5362df53-ad63-4c7a-9be1-f2b33fc83e74", "78a64614-9ca3-4b42-824c-4aac37237984"]
-export const AMS_ACCOUNT_ID = "50630b15-4356-465d-a8ef-ea345c24ab35"
-export const AMS_SUBACCOUNT_ID = "bde0e863-955b-4b17-bf6e-d2912d089eb3"
-export const AMS_CLIENT_ID = ["a33582ae-024d-4ead-a666-3e78628758d3"]
-export const KELLY_CLIENT_ID = ["d1a405ec-3c37-4615-9c27-c3e1e44b73dc"]
 export const MANAGED_SERVICE_ACCOUNT_ID = "8245df89-97a1-49af-91dc-763d42ff5375"
 
 export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
-
 export const STRING_SEPARATOR = "$$$"
-export const API_CACHE_STALE_TIME = 30000
-
-export const CAMPAIGN_PERFORMANCE_VIEW = "entity_performance"
-export const JOB_PERFORMANCE_VIEW = "job_performance"
-export const HOME_DASHBOARD_VIEW = "view_combined_event"
-
 export const UNIFIED_ANALYTICS_FEEDBACK_EMAIL = "feedback_ua@joveo.com"
-
-export const LOOKER_USER_ID_KEY = "lookerUserId"
-export const ACCESS_TOKEN_LS_KEY = "accessToken"
-export const REFRESH_TOKEN_LS_KEY = "refreshToken"
-export const LOOKER_ACCESS_TOKEN_LS_KEY = "lookerAccessToken"
-export const EMAIL_LS_KEY = "email"
-export const IDENTITY_PROVIDER_LS_KEY = "identityProvider"
-export const USERNAME_LS_KEY = "username"
-export const TIMEZONE_LS_KEY = "timezone"
-export const LOOKER_USER_ID_LS_KEY = "lookerUserId"
-export const SHOW_MARKET_INSIGHTS_LS_KEY = "showMarketInsights"
-export const SEEN_ROADMAP_FEATURES_LS_KEY = "seenRoadmapFeatures"
-export const SIDEBAR_EXPANSION_LS_KEY = "isSidebarExpanded"
-export const EXCHANGE_VISIBILITY_LS_KEY = "exchangeVisibility"
-export const TABS_IN_DISPLAY_LS_KEY = "tabsInDisplay"
-export const TABS_IN_REPORTS_DROPDOWN_LS_KEY = "tabsInReportsDropdown"
-export const SEEN_COPILOT_PROMO_LS_KEY = "seenCopilotPromo"
-
 export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 
-export const LOOKER_FILTER_KEYS = {
+export const LOCAL_STORAGE_KEYS = {
+  ACCESS_TOKEN: "accessToken",
+  REFRESH_TOKEN: "refreshToken",
+  EMAIL: "email",
+  IDENTITY_PROVIDER: "identityProvider",
+  SEEN_ROADMAP_FEATURES: "seenRoadmapFeatures",
+  SIDEBAR_EXPANSION: "isSidebarExpanded",
+  EXCHANGE_VISIBILITY: "exchangeVisibility",
+  TABS_IN_DISPLAY: "tabsInDisplay",
+  TABS_IN_REPORTS_DROPDOWN: "tabsInReportsDropdown",
+  SEEN_COPILOT_PROMO: "seenCopilotPromo",
+}
+
+export const GLOBAL_FILTER_KEYS = {
   ACCOUNT_ID: "accountId",
   SUB_ACCOUNT_ID: "subAccountId",
   SITE_ID: "websiteId",
@@ -89,11 +69,9 @@ export const LOOKER_FILTER_KEYS = {
   CLIENT_ID: "clientId",
   CAMPAIGN_ID: "campaignId",
   JOB_GROUP_ID: "jobgroupId",
-  DASHBOARD_ID: "dashboardId",
   CURRENCY_RATE: "currencyRate",
   DATE: "date",
   DATE_PROJECTED_SPEND: "dateProjectedSpend",
-  CUSTOM_DASHBOARD: "isCustomDashboard",
   FILTER_ID: "filterId",
   EXCHANGE_VISIBILITY: "exchangeVisibility",
   MANAGER_ID: "managerId",
@@ -102,11 +80,10 @@ export const LOOKER_FILTER_KEYS = {
 };
 
 export const COMMON_GLOBAL_FILTERS = [
-  LOOKER_FILTER_KEYS.CURRENCY_RATE,
-  LOOKER_FILTER_KEYS.DASHBOARD_ID,
-  LOOKER_FILTER_KEYS.DATE,
-  LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY,
-  LOOKER_FILTER_KEYS.AGENCY_ID
+  GLOBAL_FILTER_KEYS.CURRENCY_RATE,
+  GLOBAL_FILTER_KEYS.DATE,
+  GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY,
+  GLOBAL_FILTER_KEYS.AGENCY_ID
 ]
 
 const PROGRAMMATIC_UNLOCK_TITLE = "Transparent Programmatic Job Advertising Platform"
@@ -132,22 +109,18 @@ const OVERVIEW_UNLOCK_TEXT = "Effortlessly integrate internal and third-party da
 export const PROGRAMMATIC_IDENTIFIERS = {
   productKey: "PROGRAMMATIC",
   apiIdentifierKey: "programmatic",
-  display: "Programmatic",
-  title: "Programmatic",
-  dashboardMapIdentifierKey: "client",
+  label: "Programmatic",
   route: PROGRAMMATIC_ROUTE,
   icon: "programmatic",
-  modelKey: "programmatic",
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.CLIENT_ID,
-    LOOKER_FILTER_KEYS.CAMPAIGN_ID,
-    LOOKER_FILTER_KEYS.JOB_GROUP_ID,
-    LOOKER_FILTER_KEYS.AGENCY_ID,
-    LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY,
-    LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND,
-    LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID,
+    GLOBAL_FILTER_KEYS.CAMPAIGN_ID,
+    GLOBAL_FILTER_KEYS.JOB_GROUP_ID,
+    GLOBAL_FILTER_KEYS.AGENCY_ID,
+    GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY,
+    GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND,
   ],
   subtitle: "Track, manage and forecast your campaign performance",
   unlockDetails: {
@@ -158,34 +131,51 @@ export const PROGRAMMATIC_IDENTIFIERS = {
     productTitle: PROGRAMMATIC_PRODUCT_TITLE,
     productText: PROGRAMMATIC_PRODUCT_TEXT
   },
-  isActive: (location) => (
-    location.pathname === PROGRAMMATIC_ROUTE
-    || location.pathname === JOB_QUALITY_ROUTE
-    || location.pathname === JOB_COMPENSATION_ROUTE
-    || location.pathname === STAFFING_ANALYTICS_ROUTE
-    || location.pathname === APPLY_ANALYTICS_ROUTE
-    || location.pathname === HIRING_ANALYTICS_ROUTE
-    || location.pathname === PUBLISHER_ANALYTICS_ROUTE
-  ),
+  isActive: (location) => ([
+    PROGRAMMATIC_ROUTE,
+    JOB_QUALITY_ROUTE,
+    JOB_COMPENSATION_ROUTE,
+    STAFFING_ANALYTICS_ROUTE,
+    APPLY_ANALYTICS_ROUTE,
+    HIRING_ANALYTICS_ROUTE,
+    PUBLISHER_ANALYTICS_ROUTE
+  ].includes(location.pathname)),
   isLocked: (products) => {
     return !products?.length ||
       !products.find(item => item.productKey === PROGRAMMATIC_IDENTIFIERS.productKey)
   }
 }
 
+export const REPORTS_IDENTIFIERS = {
+  productKey: "REPORT",
+  label: "Reports",
+  route: REPORTS_ROUTE,
+  icon: "reports",
+  fetchHierarchy: false,
+  globalFilters: [
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID,
+    GLOBAL_FILTER_KEYS.CAMPAIGN_ID,
+    GLOBAL_FILTER_KEYS.JOB_GROUP_ID,
+    GLOBAL_FILTER_KEYS.AGENCY_ID,
+    GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY,
+    GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND,
+  ],
+  isActive: (location) => location.pathname.includes(REPORTS_ROUTE),
+  isLocked: false
+}
+
 export const CAREER_SITE_IDENTIFIERS = {
   productKey: "CS",
   apiIdentifierKey: "career-site",
-  display: "Career site",
-  title: "Career site",
-  dashboardMapIdentifierKey: "careerSite",
+  label: "Career site",
   route: CAREER_SITE_ROUTE,
   icon: "career-site",
-  modelKey: "cs",
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SITE_ID,
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SITE_ID,
   ],
   subtitle: "Track, manage, and forecast your career site performance, etc",
   unlockDetails: {
@@ -206,15 +196,12 @@ export const CAREER_SITE_IDENTIFIERS = {
 export const CRM_IDENTIFIERS = {
   productKey: "CRM",
   apiIdentifierKey: "crm",
-  display: "CRM",
-  title: "CRM",
-  dashboardMapIdentifierKey: "crm",
+  label: "CRM",
   icon: "crm",
-  modelKey: "crm",
   route: CRM_ROUTE,
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
   ],
   subtitle: "This is the spot to track, manage, and forecast your job performance",
   unlockDetails: {
@@ -232,133 +219,148 @@ export const CRM_IDENTIFIERS = {
   }
 }
 
-export const UNIFIED_VIEW_IDENTIFIERS = {
+export const OVERVIEW_IDENTIFIERS = {
   productKey: "UNIFIED_VIEW",
   apiIdentifierKey: "unified-view",
-  display: "Overview",
-  title: "Overview",
+  label: "Overview",
   icon: "overview",
-  modelKey: "all",
-  dashboardMapIdentifierKey: "unified-view",
-  route: UNIFIED_VIEW_ROUTE,
+  route: OVERVIEW_ROUTE,
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.CLIENT_ID,
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID,
   ],
   subtitle: "Track, manage, and forecast your job performance, etc.",
   unlockDetails: {
     bannerSrc: "Overview_widgets.png",
     unlockTitle: OVERVIEW_UNLOCK_TITLE,
     unlockText: OVERVIEW_UNLOCK_TEXT,
-  }
+  },
+  isActive: (location) => location.pathname === OVERVIEW_ROUTE,
 }
 
 export const MARKET_INSIGHTS_IDENTIFIERS = {
-  productKey: "PROGRAMMATIC",
+  productKey: "MARKET_INSIGHTS",
   apiIdentifierKey: "market-insight",
-  display: "Programmatic",
-  dashboardMapIdentifierKey: "marketInsights",
+  label: "Market insights",
   route: MARKET_INSIGHTS_ROUTE,
-  icon: "programmatic",
-  modelKey: "marketInsights",
+  icon: "market-insights",
+  fetchHierarchy: false,
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.CLIENT_ID
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
+  isActive: (location) => location.pathname.includes(MARKET_INSIGHTS_ROUTE),
+  isLocked: false
 }
 
 export const COMPETITOR_INSIGHTS_IDENTIFIERS = {
-  productKey: "PROGRAMMATIC",
+  productKey: "COMPETITOR_INSIGHTS",
   apiIdentifierKey: "competitor-insight",
-  display: "Programmatic",
-  dashboardMapIdentifierKey: "competitorInsights",
+  label: "Competitor insights",
   route: COMPETITOR_INSIGHTS_ROUTE,
+  fetchHierarchy: false,
   icon: "programmatic",
-  modelKey: "competitorInsights",
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.CLIENT_ID
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
 }
 
 export const JOB_SITE_IDENTIFIERS = {
   productKey: "JOB_SITE",
   apiIdentifierKey: "job-site",
-  display: "Job site",
-  dashboardMapIdentifierKey: "jobSite",
+  label: "Job site",
   icon: "live-jobs",
   route: JOB_SITE_ROUTE,
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SITE_ID,
   ],
-  isActive: (location) => location.pathname === JOB_SITE_ROUTE
 }
 
 export const CAREER_AND_JOB_SITE_IDENTIFIERS = {
   productKey: "CAREER_AND_JOB_SITE",
   apiIdentifierKey: "job-site",
-  display: "Career & Job site",
-  dashboardMapIdentifierKey: "careerSite",
+  label: "Career & Job site",
   icon: "career-site",
   route: CAREER_SITE_ROUTE,
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
   ],
-  isActive: (location) => location.pathname === JOB_SITE_ROUTE || location.pathname === CAREER_SITE_ROUTE
+  isActive: (location) => ([
+    JOB_SITE_ROUTE,
+    CAREER_SITE_ROUTE
+  ].includes(location.pathname)),
 }
 
 export const SOCIAL_ANALYTICS_IDENTIFIERS = {
   productKey: "SOCIAL_ANALYTICS",
   apiIdentifierKey: "social-analytics",
-  display: "Social analytics",
-  dashboardMapIdentifierKey: "social",
+  label: "Social analytics",
   route: SOCIAL_ANALYTICS_ROUTE,
   icon: "social-analytics",
-  modelKey: "socialAnalytics",
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.CLIENT_ID
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
+  isActive: (location) => location.pathname.startsWith(SOCIAL_ANALYTICS_ROUTE),
+  isLocked: false
 }
 
 export const PREDICTIVE_ANALYTICS_IDENTIFIERS = {
   productKey: "PREDICTIVE_ANALYTICS",
   apiIdentifierKey: "predictive-analytics",
-  display: "Predictive analytics",
+  label: "AI Talent Advisor",
   route: PREDICTIVE_ANALYTICS_ROUTE,
   icon: "predictive-analytics",
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.CLIENT_ID
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
+  isLocked: false,
+  isActive: (location) => location.pathname.includes(PREDICTIVE_ANALYTICS_ROUTE)
+
 }
 
 export const CHATBOT_ANALYTICS_IDENTIFIERS = {
   productKey: "CHATBOT_ANALYTICS",
   apiIdentifierKey: "chatbot-analytics",
-  display: "Chatbot analytics",
+  label: "Chatbot analytics",
   route: CHATBOT_ANALYTICS_ROUTE,
   icon: "hiring-analytics",
-  modelKey: "chatbotAnalytics",
-  dashboardMapIdentifierKey: "chatbotAnalytics",
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.CLIENT_ID
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
+  isLocked: false,
+  isActive: (location) => location.pathname.includes(CHATBOT_ANALYTICS_ROUTE)
+}
+
+export const CUSTOM_DASHBOARDS_IDENTIFIERS = {
+  label: "Custom dashboards",
+  expandable: true,
+  route: CUSTOM_DASHBOARDS_ROUTE,
+  icon: "custom-dashboards",
+  isActive: (location) => location.pathname.includes(CUSTOM_DASHBOARDS_ROUTE),
+  isLocked: false
 }
 
 export const PRODUCTS_MAP = {
   [PROGRAMMATIC_IDENTIFIERS.productKey]: {
     id: PROGRAMMATIC_IDENTIFIERS.productKey,
     ...PROGRAMMATIC_IDENTIFIERS
+  },
+  [REPORTS_IDENTIFIERS.productKey]: {
+    id: REPORTS_IDENTIFIERS.productKey,
+    ...REPORTS_IDENTIFIERS
   },
   [CAREER_SITE_IDENTIFIERS.productKey]: {
     id: CAREER_SITE_IDENTIFIERS.productKey,
@@ -368,13 +370,21 @@ export const PRODUCTS_MAP = {
     id: CRM_IDENTIFIERS.productKey,
     ...CRM_IDENTIFIERS
   },
-  [UNIFIED_VIEW_IDENTIFIERS.productKey]: {
-    id: UNIFIED_VIEW_IDENTIFIERS.productKey,
-    ...UNIFIED_VIEW_IDENTIFIERS
+  [OVERVIEW_IDENTIFIERS.productKey]: {
+    id: OVERVIEW_IDENTIFIERS.productKey,
+    ...OVERVIEW_IDENTIFIERS
   },
   [JOB_SITE_IDENTIFIERS.productKey]: {
     id: JOB_SITE_IDENTIFIERS.productKey,
     ...JOB_SITE_IDENTIFIERS
+  },
+  [MARKET_INSIGHTS_IDENTIFIERS.productKey]: {
+    id: MARKET_INSIGHTS_IDENTIFIERS.productKey,
+    ...MARKET_INSIGHTS_IDENTIFIERS
+  },
+  [COMPETITOR_INSIGHTS_IDENTIFIERS.productKey]: {
+    id: COMPETITOR_INSIGHTS_IDENTIFIERS.productKey,
+    ...COMPETITOR_INSIGHTS_IDENTIFIERS
   },
   [SOCIAL_ANALYTICS_IDENTIFIERS.productKey]: {
     id: SOCIAL_ANALYTICS_IDENTIFIERS.productKey,
@@ -433,52 +443,6 @@ export const DATE_OPTIONS = [
     expandable: true,
     getDateFilterString: () => ""
   },
-  // {
-  //   key: "last week",
-  //   display: "Last week",
-  //   getDateRange: () => {
-  //     try {
-  //       const today = new Date();
-  //       const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-  //       const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-  //         weekStartsOn,
-  //       });
-  //       const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
-  //       return [startOfLastWeek, endOfLastWeek];
-  //     } catch (e) {
-  //       const today = new Date();
-  //       const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-  //         weekStartsOn: 1,
-  //       });
-  //       const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
-  //       return [startOfLastWeek, endOfLastWeek];
-  //     }
-  //   },
-  //   getDateFilterString: () => {
-  //     try {
-  //       const today = new Date();
-  //       const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-  //       const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-  //         weekStartsOn,
-  //       });
-  //       const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
-  //       return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
-  //         endOfLastWeek,
-  //         "end"
-  //       )}`;
-  //     } catch (e) {
-  //       const today = new Date();
-  //       const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-  //         weekStartsOn: 1,
-  //       });
-  //       const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
-  //       return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
-  //         endOfLastWeek,
-  //         "end"
-  //       )}`;
-  //     }
-  //   },
-  // },
   {
     key: "this month",
     display: "This month",
@@ -623,43 +587,8 @@ export const EXPANSIONS_TYPES = [
   { id: 7, name: "Not expanded", value: "Not expanded" },
 ]
 
-export const HOME_ADVANCED_FILTERS = [
-  { key: "Campaign name", filter: "campaignName" },
-  { key: "Job group name", filter: "jobgroupName" },
-  { key: "Publisher name", filter: "publisherName" },
-  { key: "Publisher type", filter: "publisherType" },
-]
-
 export const UNIFIED_ANALYTICS_ORIGIN = {
   PROD: "https://analytics.joveo.com",
-};
-
-export const DASHBOARD_MAP = {
-  campaign: "campaign",
-  client: "client",
-  jobGroup: "jobGroup",
-  marketInsights: "marketInsights",
-  competitorInsights: "competitorInsights",
-  programmatic: {
-    dashboardKey: "client",
-    route: "/"
-  },
-  careerSite: {
-    dashboardKey: "careerSite",
-    route: CAREER_SITE_ROUTE
-  },
-  crm: {
-    dashboardKey: "crm",
-    route: CRM_ROUTE
-  },
-  unifiedView: {
-    dashboardKey: "unified-view",
-    route: UNIFIED_VIEW_ROUTE
-  },
-  jobSite: {
-    dashboardKey: "jobSite",
-    route: JOB_SITE_ROUTE
-  }
 };
 
 export const EXCHANGE_VISIBILITY = {
@@ -672,32 +601,22 @@ export const EXCHANGE_VISIBILITY_VALUES = {
   CLOSE: "CLOSE"
 };
 
-export const LOOKER_FILTER_INITIAL_VALUES = {
-  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
-  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-  [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
-  [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-  [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-  [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
-  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-  [LOOKER_FILTER_KEYS.SITE_ID]: "",
-  [LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD]: false,
-  [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: MONTH_DATE_FILTER_STRING,
-  [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: "",
-  [LOOKER_FILTER_KEYS.DATE]: THIS_MONTH_FILTER_STRING,
-  [LOOKER_FILTER_KEYS.FILTER_ID]: "",
-  [LOOKER_FILTER_KEYS.CURRENCY_RATE]: ""
+export const GLOBAL_FILTERS_INITIAL_VALUES = {
+  [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: "",
+  [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+  [GLOBAL_FILTER_KEYS.AGENCY_ID]: "",
+  [GLOBAL_FILTER_KEYS.CLIENT_ID]: "",
+  [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: "",
+  [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: "",
+  [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: "",
+  [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+  [GLOBAL_FILTER_KEYS.SITE_ID]: "",
+  [GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND]: MONTH_DATE_FILTER_STRING,
+  [GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY]: "",
+  [GLOBAL_FILTER_KEYS.DATE]: THIS_MONTH_FILTER_STRING,
+  [GLOBAL_FILTER_KEYS.FILTER_ID]: "",
+  [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: ""
 };
-
-export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
-  ACCOUNT_ID: "view_combined_event.account_id",
-  SUB_ACCOUNT_ID: "view_combined_event.sub_account_id",
-  CLIENT_ID: "view_combined_event.clientid",
-  CAMPAIGN_ID: "view_combined_event.campaignid",
-  JOB_GROUP_ID: "view_combined_event.jobgroupid",
-  DATE: "view_combined_event.date",
-}
 
 export const DEVICE_SIZES_PX = {
   MOBILE_SMALL: 320,
@@ -725,16 +644,24 @@ export const devices = {
 };
 
 export const MIXPANEL_ATTRIBUTES_KEY = {
-  USER_NAME: 'User Name',
-  USER_EMAIL: 'User Email',
+  USER_NAME: 'User name',
+  USER_EMAIL: 'User email',
   TIMEFRAME: 'Timeframe',
-  INSTANCE_NAME: 'Instance Name',
+  SCREEN_NAME: 'Screen name',
+  INSTANCE_NAME: 'Instance name',
   ACCOUNT_NAME: 'Account name',
   SUB_ACCOUNT_NAME: 'Subaccount name',
-  CLIENT_NAME: 'Client Name',
-  CAMPAIGN_NAME: 'Campaign Name',
-  JOB_GROUP_NAME: 'Job Group Name',
-  WIDGET_NAME: 'Widget Name',
+  CLIENT_NAME: 'Client name',
+  CAMPAIGN_NAME: 'Campaign name',
+  JOB_GROUP_NAME: 'Job group name',
+  DATE_SELECTED: 'Date selected',
+  COLUMNS_SELECTED: 'Columns selected',
+  SELECTION_MADE: 'Option selected',
+  COUNTRY_SELECTED: 'Country selected',
+  LEVEL_SELECTED: 'Level selected',
+  CATEGORY_SELECTED: 'Category selected',
+  METRIC_SELECTED: 'Metric selected',
+  WIDGET_NAME: 'Widget name',
   FILTERS: 'Filters'
 }
 
@@ -752,7 +679,9 @@ export const MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY = {
   FILTERS: 'FILTERS'
 }
 
-export const REPORTS_TABS = {
-  MAX_LIMIT: '4',
-  MIN_LIMIT: '1',
+export const CHART_X_AXIS_LABEL_STYLES = {
+  color: "#777777",
+  fontStyle: "normal",
+  fontWeight: "400",
+  fontSize: "0.8rem",
 }

@@ -1,4 +1,4 @@
-import { EXCHANGE_VISIBILITY_VALUES, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { EXCHANGE_VISIBILITY_VALUES, GLOBAL_FILTER_KEYS } from "../../constants/AppConstants";
 import { DEVICE_TYPES } from "../../constants/ReportsConstants";
 
 const HIERARCHY_FIELDS = [
@@ -13,9 +13,9 @@ export const parseSuggestions = (suggestions, field) => {
 export const getSuggestionsFromHierarchy = (hierarchy, filters, search, type = "campaign") => {
   const results = []
   const {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+    [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId = "",
   } = filters || {};
   for (const account of hierarchy) {
     if (!!accountId && account.id !== accountId) continue
@@ -75,16 +75,16 @@ export const buildParams = (globalFilters) => {
   const params = globalFilters;
   if (!Object.entries(params || {})?.length) return null
 
-  const exchangeVisibility = params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]
+  const exchangeVisibility = params[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY]
   const payload = {
-    ...(params[LOOKER_FILTER_KEYS.ACCOUNT_ID] && {
-      accountIds: params[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+    ...(params[GLOBAL_FILTER_KEYS.ACCOUNT_ID] && {
+      accountIds: params[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
     }),
-    ...(params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] && {
-      subAccountIds: params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+    ...(params[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] && {
+      subAccountIds: params[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
     }),
-    ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
-      clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
+    ...(params[GLOBAL_FILTER_KEYS.CLIENT_ID] && {
+      clientIds: params[GLOBAL_FILTER_KEYS.CLIENT_ID],
     }),
     exchangeEnabled: !!(exchangeVisibility === EXCHANGE_VISIBILITY_VALUES.OPEN)
   }
@@ -94,10 +94,10 @@ export const buildParams = (globalFilters) => {
 export const buildJobFilterPayload = (globalFilters, currentFilter, search) => {
   if (!search) return null
   const params = globalFilters;
-  if (!params[LOOKER_FILTER_KEYS.CLIENT_ID]) return null
+  if (!params[GLOBAL_FILTER_KEYS.CLIENT_ID]) return null
   const filterKey = currentFilter?.mojoKey || currentFilter.name
   const payload = {
-    clientId: params[LOOKER_FILTER_KEYS.CLIENT_ID],
+    clientId: params[GLOBAL_FILTER_KEYS.CLIENT_ID],
     query: `${filterKey}:${search}`
   }
   return payload

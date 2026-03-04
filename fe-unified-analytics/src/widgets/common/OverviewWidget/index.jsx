@@ -12,11 +12,7 @@ import {
   Label,
   EmptyData,
   CalulatedInfo,
-  DescriptionIcon,
   Description,
-  TooltipText,
-  SubMetricValue,
-  StatValueContainer,
 } from "./styles";
 
 import Icon from "../../../components/common/Icon";
@@ -42,62 +38,56 @@ const OverviewWidget = ({ data, config, onDownload }) => {
         {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Body>
-        {!overviewData?.length && <WidgetEmptyState />}
-        {!!overviewData?.length && (
-          <StatsContainer>
-            {overviewData.map((item) => (
-              <Stat key={item.title}>
-                <StatDescription>
-                  <Icon name={item.icon} />
-                  <StatTitle>
-                    <Label>{item.title}</Label>
-                    {item?.description && (
-                      <CalulatedInfo>
-                        {item?.descriptionImgSrc && (
-                          <DescriptionIcon
-                            src={item.descriptionImgSrc}
-                            alt={item.title}
-                          />
-                        )}
-                        <Description>{item.description}</Description>
-                      </CalulatedInfo>
-                    )}
-                  </StatTitle>
-                </StatDescription>
-                <StatValue>
-                  {!!item?.actualValue ? (
-                    item?.value ? (
-                      <StatValueContainer>
-                        <Tooltip
-                          text={<TooltipText>{item?.actualValue}</TooltipText>}
-                          position="left"
-                        >
-                          {item.value}
-                        </Tooltip>
-                        {item?.subMetricValue && (
-                          <SubMetricValue>
-                            ({item.subMetricValue})
-                          </SubMetricValue>
-                        )}
-                      </StatValueContainer>
-                    ) : (
-                      <EmptyData>No data</EmptyData>
-                    )
-                  ) : item?.value ? (
-                    <StatValueContainer>
-                      {item.value}
-                      {item?.subMetricValue && (
-                        <SubMetricValue>{item.subMetricValue}</SubMetricValue>
-                      )}
-                    </StatValueContainer>
-                  ) : (
-                    <EmptyData>No data</EmptyData>
-                  )}
-                </StatValue>
-              </Stat>
-            ))}
-          </StatsContainer>
-        )}
+        {
+          !overviewData?.length && <WidgetEmptyState />
+        }
+        {
+          !!overviewData?.length && (
+            <StatsContainer>
+              {
+                overviewData.map((item) => (
+                  <Stat key={item.title}>
+                    <StatDescription>
+                      <Icon name={item.icon} height="18" width="18" />
+                      <StatTitle>
+                        <Label>{item.title}</Label>
+                        {
+                          item?.diff?.text && (
+                            <CalulatedInfo>
+                              {
+                                item?.diff?.icon && (
+                                  <Icon
+                                    name={item?.diff?.icon}
+                                    height="5"
+                                    width="10"
+                                    alt={item?.diff?.icon}
+                                  />
+                                )
+                              }
+                              <Description>{item.diff?.text}</Description>
+                            </CalulatedInfo>
+                          )
+                        }
+                      </StatTitle>
+                    </StatDescription>
+                    <StatValue>
+                      <Tooltip text={item?.actualValue || item?.value || "No data"} position="left">
+                        {item?.value || <EmptyData>No data</EmptyData>}
+                      </Tooltip>
+                      {
+                        !!item?.description?.value && (
+                          <CalulatedInfo>
+                            <Description>(<strong>{item?.description?.value}</strong> {item?.description?.suffix})</Description>
+                          </CalulatedInfo>
+                        )
+                      }
+                    </StatValue>
+                  </Stat>
+                ))
+              }
+            </StatsContainer>
+          )
+        }
       </Body>
     </OverviewWidgetContainer>
   );

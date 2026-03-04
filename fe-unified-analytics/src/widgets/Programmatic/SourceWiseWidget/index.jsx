@@ -10,15 +10,12 @@ import {
   LegendContainer,
   Legend,
   Text,
-  DetailedInsightsContainer,
-  InfoContainer,
-  Arrow,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Tooltip from "../../../components/common/Tooltip";
 import Dropdown from "../../../components/common/Dropdown";
-import DetailedInsights from "../../../components/common/DetailedInsights";
+import DetailedInsightsLink from "../../../components/common/DetailedInsightsLink";
 import Chart from "../../../components/common/Chart";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../components/common/WidgetDownload";
@@ -30,21 +27,11 @@ import {
   TIME_OPTIONS,
 } from "./helpers";
 import {
-  DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
-const DROPDOWN_BUTTON_STYLE = {
-  width: "100%",
-  marginTop: "1rem",
-};
-
-const VIEW_MORE_DISABLED_TEXT = [
-  "Non-Joveo stats are currently not configured. Kindly reach out to your CSM to enable them. ",
-  "Detailed Insights",
-  " will remain disabled until this is completed",
-];
+const VIEW_MORE_DISABLED_TEXT = "Non-Joveo stats are currently not configured. Kindly reach out to your CSM to enable them. Detailed Insights will remain disabled until this is completed.";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "0",
@@ -57,7 +44,6 @@ const SourceWiseWidget = ({
   data,
   config,
   filters,
-  uiConfig,
   onDetailedInisights,
   onFilterChange,
   onDownload
@@ -75,7 +61,6 @@ const SourceWiseWidget = ({
         data: metrics,
         config,
         filter,
-        uiConfig,
         timeFilter,
         weekStartDay: filters?.weekStartDay
       })
@@ -86,7 +71,7 @@ const SourceWiseWidget = ({
       return { options, legends, metrics };
     }
     return null;
-  }, [data, filter, config, uiConfig, timeFilter, filters?.weekStartDay]);
+  }, [data, filter, config, timeFilter, filters?.weekStartDay]);
 
 
   const getTrimmedText = useCallback((text) => {
@@ -98,10 +83,10 @@ const SourceWiseWidget = ({
 
   const handleFilterChange = (option) => {
     setFilter(option);
-    onTrackMixPanelEvent("Source Wise Distribution Option Selected", {
+    Mixpanel.trackEvent("Source Wise Distribution Option Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Screen name": config?.screenName || "Programmatic Analytics",
-      "Selection Made": option?.display,
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "Programmatic Analytics",
+      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.display,
     });
   };
 
@@ -142,16 +127,7 @@ const SourceWiseWidget = ({
                 options={config?.options}
                 selected={filter}
                 onChange={handleFilterChange}
-                customOptionsContainerStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? CUSTOM_OPTIONS_CONTAINER_STYLE
-                    : { ...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0 }
-                }
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
+                customOptionsContainerStyle={{ ...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0 }}
               />
             )}
           {
@@ -169,25 +145,14 @@ const SourceWiseWidget = ({
                     });
                   }
                   if (!!option) {
-                    onTrackMixPanelEvent("Source wise widget Time Option Selected", {
+                    Mixpanel.trackEvent("Source wise widget Time Option Selected", {
                       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                      "Screen name": config?.screenName || "Programmatic Analytics",
-                      "Selection Made": option?.key,
+                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "Programmatic Analytics",
+                      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.key,
                     });
                   }
                 }}
-                customOptionsContainerStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? {
-                      right: 0,
-                    }
-                    : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
-                }
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
+                customOptionsContainerStyle={{ ...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0 }}
               />
             )
           }
@@ -207,7 +172,7 @@ const SourceWiseWidget = ({
         }
       </Body>
       <Footer>
-        <LegendsContainer screenWidth={uiConfig?.width}>
+        <LegendsContainer>
           {
             chartData?.legends?.map((legend) => (
               <LegendContainer key={legend.name}>
@@ -221,36 +186,15 @@ const SourceWiseWidget = ({
         </LegendsContainer>
         {
           config?.viewMore && !!chartData && !!data?.length && (
-            <DetailedInsightsContainer
-              screenWidth={uiConfig?.width}
-              onMouseEnter={() => {
-                if (isViewMoreDisabled) {
-                  toggleInfo(true);
-                }
-              }}
-              onMouseLeave={() => {
-                if (isViewMoreDisabled) {
-                  toggleInfo(false);
-                }
-              }}
+            <DetailedInsightsLink
+              disabled={isViewMoreDisabled}
+              disabledText={VIEW_MORE_DISABLED_TEXT}
               onClick={() => {
                 if (!isViewMoreDisabled) {
                   onDetailedInisights();
                 }
               }}
-            >
-              {isInfoOpen && (
-                <>
-                  <InfoContainer screenWidth={uiConfig?.width}>
-                    {VIEW_MORE_DISABLED_TEXT[0]}
-                    <strong>{VIEW_MORE_DISABLED_TEXT[1]}</strong>
-                    {VIEW_MORE_DISABLED_TEXT[2]}
-                  </InfoContainer>
-                  <Arrow />
-                </>
-              )}
-              <DetailedInsights disabled={isViewMoreDisabled} />
-            </DetailedInsightsContainer>
+            />
           )
         }
       </Footer>

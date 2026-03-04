@@ -35,7 +35,7 @@ import Loader from "../../../../components/common/Loader";
 
 import { useGlobalFiltersStore } from "../../../../stores/global";
 import { useFetchPredictiveAnalyticsClientSettings, useFetchPredictiveAnalyticsSuggestions, useUpdatePredictiveAnalyticsSettings } from "../../../../api/predictiveAnalytics";
-import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { FILL_PROBABILITY_LABEL_MAP, HEALTH_ICON_MAP, RISK_LABEL_MAP } from "../../constants";
 import { buildSuggestionsPayload } from "../Analytics/helpers";
 import { SETTINGS_NAV_ITEMS } from "./helpers";
@@ -81,16 +81,16 @@ const Settings = ({
 
   const {
     data: { data: settings = {} } = {},
-    isLoading: isSettingsLoading
+    isPending: isSettingsLoading
   } = useFetchPredictiveAnalyticsClientSettings(
     {
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+      [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
     }
   );
 
   const {
     data: { data: suggestions = [] } = {},
-    isLoading: isSuggestionsLoading
+    isPending: isSuggestionsLoading
   } =
     useFetchPredictiveAnalyticsSuggestions(
       buildSuggestionsPayload({ filters: globalFilters }),
@@ -99,7 +99,7 @@ const Settings = ({
       }
     );
 
-  const { mutateAsync: updateSettings, isLoading: isUpdateSettingsLoading } =
+  const { mutateAsync: updateSettings, isPending: isUpdateSettingsLoading } =
     useUpdatePredictiveAnalyticsSettings();
 
   const handleNavClick = (item) => {
@@ -132,7 +132,7 @@ const Settings = ({
       await updateSettings({
         payload: settingsObj,
         params: {
-          [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
+          [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]
         }
       })
       alert("Settings saved successfully")

@@ -56,21 +56,3 @@ export const Row = styled.div`
     }
   }
 `;
-
-export const SkeletonContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  border-radius: 1rem;
-  overflow: hidden;
-  background-color: #ffffff;
-  min-height: 350px;
-`;
-export const LoadingContainer = styled.div`
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 1rem;
-  background-color: #ffffff;
-`;

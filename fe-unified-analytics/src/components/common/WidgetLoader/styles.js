@@ -1,6 +1,14 @@
 import styled from "styled-components";
 
 export const WigdetLoaderContainer = styled.div`
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 1rem;
+  background-color: #ffffff;
+`
+export const SpinnerContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;

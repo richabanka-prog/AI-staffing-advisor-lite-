@@ -1,4 +1,3 @@
-import * as Sentry from "@sentry/react";
 import cronstrue from "cronstrue";
 
 import {
@@ -6,16 +5,15 @@ import {
   CURRENCY_SIGN_TO_KEY_MAP,
   CURRENCY_SIGNS,
   STRING_SEPARATOR,
-  UNIFIED_ANALYTICS_ORIGIN,
   MIXPANEL_ATTRIBUTES_KEY,
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
-  DEVICE_SIZES_PX,
   PROGRAMMATIC_IDENTIFIERS,
   CURRENCY_KEY_TO_SIGN_MAP,
+  GLOBAL_FILTER_KEYS,
 } from "../constants/AppConstants";
 import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE, JOB_SITE_ROUTE } from "../constants/AppRoutes";
 import { UNITS_CONFIG } from "../constants/Units";
-import { getItemFromLocalStorage } from "../helpers/commonHelper";
+import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 import { parseSecondsForLabel } from "./dateHelpers";
 
 const COMMA_ESCAPE = "^,";
@@ -35,11 +33,13 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   width: "100%",
 };
 
-export const getModel = (models, key) => {
-  if (!models) return ""
-  if (!!key) return models[key]
-  return models[PROGRAMMATIC_IDENTIFIERS.modelKey]
-};
+export const getDashboardIdForProduct = ({ dashboards, filters, productId }) => {
+  if (!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || !productId || !dashboards?.length) return ""
+  const productDashboard = dashboards.find(dashboard => dashboard.product === productId)
+  if (!productDashboard) return ""
+  const dashboarId = productDashboard?.dashboards?.find(db => db?.accountId === filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID])?.dashboardId || productDashboard?.defaultDashboardId || ""
+  return dashboarId
+}
 
 export const formatNumberThousandSeparated = (
   num,
@@ -84,7 +84,8 @@ export const formatNumberThousandSeparatedWithoutCurrency = (
   minDecimal = 0,
   maxDecimal = 2
 ) => {
-  if (typeof num !== "number") return "N/A";
+  if (num === null || num === undefined) return "N/A";
+  if (typeof num !== "number") return num;
   const formattedNumber = new Intl.NumberFormat("en-US", {
     notation: type,
     useGrouping: true,
@@ -386,36 +387,6 @@ export const toFilterExpression = (
   return null;
 };
 
-export const withTracing = (operation, payload, params) => {
-  const apiCallSpan = Sentry.startInactiveSpan({
-    name: "Looker API call",
-    op: "http",
-    description: "API call to fetch data from Looker",
-  });
-  return new Promise((resolve, reject) => {
-    operation(payload, params)
-      .then((res) => {
-        apiCallSpan?.finish();
-        resolve(res);
-      })
-      .catch((err) => {
-        apiCallSpan?.finish();
-        reject(err);
-      });
-  });
-};
-
-export const getPixelConfig = (queryResponse) => {
-  const pixelConfigKey = Object.keys(queryResponse?.applied_filters || {})?.find(
-    (key) => key.includes("pixel_config")
-  );
-  if (!!queryResponse?.applied_filters?.[pixelConfigKey]?.value) {
-    return JSON.parse(queryResponse.applied_filters?.[pixelConfigKey]?.value);
-  } else {
-    return null;
-  }
-};
-
 export const chunkArray = (array, size) => {
   const chunkedArray = [];
   for (let i = 0; i < array.length; i += size) {
@@ -524,17 +495,25 @@ export const getScreenName = () => {
   return "Programmatic Analytics";
 };
 
+export const getDiffValue = (value) => {
+  if (typeof value === "number") return value;
+  if (typeof value === "string") {
+    if (value.includes("%")) {
+      return parseFloat(value.replace("%", ""));
+    }
+    return parseFloat(value);
+  }
+  return null;
+}
+
 export const convertNegativePercentageToPositive = (percentage) =>
   typeof percentage === "string" ?
     percentage.replace("-", "") : percentage;
 
 
-export const getDropdownOptionsStyles = (uiConfig) => ({
+export const getDropdownOptionsStyles = () => ({
   customOptionStyle: CUSTOM_OPTION_STYLE,
-  dropdownButtonStyle:
-    !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
-      ? DROPDOWN_BUTTON_STYLE
-      : {},
+  dropdownButtonStyle: {},
   customOptionsContainerStyle: CUSTOM_OPTIONS_CONTAINER_STYLE,
 });
 
@@ -550,14 +529,3 @@ export const getYAxisLabel = (displayKey, currency) => {
   }
   return displayKey;
 };
-
-export const getChartHeight = (screenWidth, config, defaultHeightMobile, defaultHeightTablet, defaultHeight) => {
-  if (screenWidth) {
-    if (screenWidth < DEVICE_SIZES_PX.MOBILE)
-      return config?.chartHeightMobile || defaultHeightMobile;
-    if (screenWidth < DEVICE_SIZES_PX.TABLET)
-      return config?.chartHeight || defaultHeightTablet;
-    return config?.chartHeight || defaultHeight;
-  }
-  return defaultHeight;
-}

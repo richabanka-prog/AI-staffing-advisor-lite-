@@ -1,10 +1,24 @@
-import { CAREER_SITE_IDENTIFIERS, CHATBOT_ANALYTICS_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
+import {
+  CAREER_SITE_IDENTIFIERS,
+  CHATBOT_ANALYTICS_IDENTIFIERS,
+  CRM_IDENTIFIERS,
+  JOB_SITE_IDENTIFIERS,
+  GLOBAL_FILTER_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+  PROGRAMMATIC_IDENTIFIERS,
+  SOCIAL_ANALYTICS_IDENTIFIERS,
+  OVERVIEW_IDENTIFIERS,
+  MARKET_INSIGHTS_IDENTIFIERS,
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
+  REPORTS_IDENTIFIERS,
+} from "../../constants/AppConstants"
+import { CAREER_SITE_ROUTE_IDENTIFIER, CRM_ROUTE_IDENTIFIER, PROGRAMMATIC_REPORT_ROUTE_IDENTIFIER, REPORTS_ROUTE_IDENTIFIER, SOCIAL_ANALYTICS_ROUTE_IDENTIFIER } from "../../constants/AppRoutes"
 import { REPORTS_TABS } from "../../constants/ReportsConstants"
 
 const searchViews = (views, searchValue, product, dashboards) => {
   let results = []
   const reportTitles = REPORTS_TABS.map(item => item.title)
-  const dashboardId = dashboards[product.dashboardMapIdentifierKey]?.id
+  const dashboardId = dashboards?.[product.dashboardMapIdentifierKey]?.id
   const productViews = views?.filter(item => {
     if (product.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) {
       if (reportTitles.includes(item.dashboardId)) {
@@ -26,61 +40,59 @@ const searchProgrammatic = (hierarchyData, searchValue, filters) => {
   let results = []
 
   for (const account of hierarchyData) {
-    const isValidAccount = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === account.id
+    const isValidAccount = filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] === account.id
     if (isValidAccount) {
       const filters = {
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id
       }
-      // results.push({ name: account.name, value: new URLSearchParams(filters).toString() })
     }
-    if (!isValidAccount && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) continue
+    if (!isValidAccount && !!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) continue
     const subAccounts = account.subAccounts
     if (!!subAccounts?.length) {
       for (const subAccount of subAccounts) {
-        const isValidSubAccount = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === subAccount.id
+        const isValidSubAccount = filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] === subAccount.id
         if (isValidSubAccount) {
           const filters = {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
           }
-          // results.push({ name: subAccount.name, value: new URLSearchParams(filters).toString() })
         }
-        if (!isValidSubAccount && !!filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) continue
+        if (!isValidSubAccount && !!filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) continue
         const clients = subAccount.clients
         if (!!clients?.length) {
           for (const client of clients) {
             if (client.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
               const filters = {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.id,
               }
-              results.push({ name: client.name, value: new URLSearchParams(filters).toString() })
+              results.push({ name: client.name, filters })
             }
             const campaigns = client.campaigns
             if (!!campaigns?.length) {
               for (const campaign of campaigns) {
                 if (campaign.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
                   const filters = {
-                    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-                    [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
-                    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id
+                    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                    [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.id,
+                    [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: campaign.id
                   }
-                  results.push({ name: campaign.name, value: new URLSearchParams(filters).toString() })
+                  results.push({ name: campaign.name, filters })
                 }
                 const jobgroups = campaign.jobGroups
                 if (!!jobgroups?.length) {
                   for (const jobgroup of jobgroups) {
                     if (jobgroup.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
                       const filters = {
-                        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-                        [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
-                        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id,
-                        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobgroup.id
+                        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                        [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.id,
+                        [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: campaign.id,
+                        [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: jobgroup.id
                       }
-                      results.push({ name: jobgroup.name, value: new URLSearchParams(filters).toString() })
+                      results.push({ name: jobgroup.name, filters })
                     }
                   }
                 }
@@ -97,36 +109,34 @@ const searchCareerSites = (hierarchyData, searchValue, filters) => {
   let results = []
 
   for (const account of hierarchyData) {
-    const isValidAccount = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === account.id
+    const isValidAccount = filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] === account.id
     if (isValidAccount) {
       const filters = {
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id
       }
-      // results.push({ name: account.name, value: new URLSearchParams(filters).toString() })
     }
-    if (!isValidAccount && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) continue
+    if (!isValidAccount && !!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) continue
     const subAccounts = account.subAccounts
     if (!!subAccounts?.length) {
       for (const subAccount of subAccounts) {
-        const isValidSubAccount = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === subAccount.id
+        const isValidSubAccount = filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] === subAccount.id
         if (isValidSubAccount) {
           const filters = {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
           }
-          // results.push({ name: subAccount.name, value: new URLSearchParams(filters).toString() })
         }
-        if (!isValidSubAccount && !!filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) continue
+        if (!isValidSubAccount && !!filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) continue
         const sites = subAccount.sites
         if (!!sites?.length) {
           for (const site of sites) {
             if (site.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
               const filters = {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-                [LOOKER_FILTER_KEYS.SITE_ID]: site.id
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                [GLOBAL_FILTER_KEYS.SITE_ID]: site.id
               }
-              results.push({ name: site.name, value: new URLSearchParams(filters).toString() })
+              results.push({ name: site.name, filters })
             }
           }
         }
@@ -141,7 +151,7 @@ const searchCRM = (hierarchyData, searchValue) => {
   const accounts = hierarchyData?.filter(item => item.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
   if (!!accounts?.length) {
     results = [...results, ...accounts.map(item => ({
-      name: item.name, value: new URLSearchParams({ [LOOKER_FILTER_KEYS.ACCOUNT_ID]: item.id }).toString()
+      name: item.name, filters: { [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: item.id }
     }))]
   }
 
@@ -151,21 +161,21 @@ const searchCRM = (hierarchyData, searchValue) => {
       for (const subAccount of subAccounts) {
         if (subAccount.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
           const filters = {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
           }
-          results.push({ name: subAccount.name, value: new URLSearchParams(filters).toString() })
+          results.push({ name: subAccount.name, filters })
         }
         const sites = subAccount.sites
         if (!!sites?.length) {
           for (const site of sites) {
             if (site.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
               const filters = {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-                [LOOKER_FILTER_KEYS.SITE_ID]: site.id
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                [GLOBAL_FILTER_KEYS.SITE_ID]: site.id
               }
-              results.push({ name: site.name, value: new URLSearchParams(filters).toString() })
+              results.push({ name: site.name, filters })
             }
           }
         }
@@ -183,36 +193,36 @@ const searchJobSite = (hierarchyData, searchValue, filters) => {
   let results = []
 
   for (const account of hierarchyData) {
-    const isValidAccount = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === account.id
+    const isValidAccount = filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] === account.id
     if (isValidAccount) {
       const filters = {
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id
       }
       // results.push({ name: account.name, value: new URLSearchParams(filters).toString() })
     }
-    if (!isValidAccount && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) continue
+    if (!isValidAccount && !!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) continue
     const subAccounts = account.subAccounts
     if (!!subAccounts?.length) {
       for (const subAccount of subAccounts) {
-        const isValidSubAccount = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === subAccount.id
+        const isValidSubAccount = filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] === subAccount.id
         if (isValidSubAccount) {
           const filters = {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
           }
           // results.push({ name: subAccount.name, value: new URLSearchParams(filters).toString() })
         }
-        if (!isValidSubAccount && !!filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) continue
+        if (!isValidSubAccount && !!filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) continue
         const sites = subAccount.sites
         if (!!sites?.length) {
           for (const site of sites) {
             if (site.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
               const filters = {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-                [LOOKER_FILTER_KEYS.SITE_ID]: site.id
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                [GLOBAL_FILTER_KEYS.SITE_ID]: site.id
               }
-              results.push({ name: site.name, value: new URLSearchParams(filters).toString() })
+              results.push({ name: site.name, filters })
             }
           }
         }
@@ -226,36 +236,36 @@ const searchSocialAnalytics = (hierarchyData, searchValue, filters) => {
   let results = []
 
   for (const account of hierarchyData) {
-    const isValidAccount = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === account.id
+    const isValidAccount = filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] === account.id
     if (isValidAccount) {
       const filters = {
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id
       }
       // results.push({ name: account.name, value: new URLSearchParams(filters).toString() })
     }
-    if (!isValidAccount && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) continue
+    if (!isValidAccount && !!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) continue
     const subAccounts = account.subAccounts
     if (!!subAccounts?.length) {
       for (const subAccount of subAccounts) {
-        const isValidSubAccount = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === subAccount.id
+        const isValidSubAccount = filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] === subAccount.id
         if (isValidSubAccount) {
           const filters = {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
           }
           // results.push({ name: subAccount.name, value: new URLSearchParams(filters).toString() })
         }
-        if (!isValidSubAccount && !!filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) continue
+        if (!isValidSubAccount && !!filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) continue
         const clients = subAccount.clients
         if (!!clients?.length) {
           for (const client of clients) {
             if (client.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
               const filters = {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.id,
               }
-              results.push({ name: client.name, value: new URLSearchParams(filters).toString() })
+              results.push({ name: client.name, filters })
             }
           }
         }
@@ -269,36 +279,36 @@ const searchPredictiveAnalytics = (hierarchyData, searchValue, filters) => {
   let results = []
 
   for (const account of hierarchyData) {
-    const isValidAccount = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === account.id
+    const isValidAccount = filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] === account.id
     if (isValidAccount) {
       const filters = {
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id
       }
       // results.push({ name: account.name, value: new URLSearchParams(filters).toString() })
     }
-    if (!isValidAccount && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) continue
+    if (!isValidAccount && !!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) continue
     const subAccounts = account.subAccounts
     if (!!subAccounts?.length) {
       for (const subAccount of subAccounts) {
-        const isValidSubAccount = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === subAccount.id
+        const isValidSubAccount = filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] === subAccount.id
         if (isValidSubAccount) {
           const filters = {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
           }
           // results.push({ name: subAccount.name, value: new URLSearchParams(filters).toString() })
         }
-        if (!isValidSubAccount && !!filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) continue
+        if (!isValidSubAccount && !!filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) continue
         const clients = subAccount.clients
         if (!!clients?.length) {
           for (const client of clients) {
             if (client.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
               const filters = {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.id,
               }
-              results.push({ name: client.name, value: new URLSearchParams(filters).toString() })
+              results.push({ name: client.name, filters })
             }
           }
         }
@@ -313,7 +323,7 @@ const searchChatbotAnalytics = (hierarchyData, searchValue) => {
   const accounts = hierarchyData?.filter(item => item.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
   if (!!accounts?.length) {
     results = [...results, ...accounts.map(item => ({
-      name: item.name, value: new URLSearchParams({ [LOOKER_FILTER_KEYS.ACCOUNT_ID]: item.id }).toString()
+      name: item.name, filters: { [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: item.id }
     }))]
   }
 
@@ -323,21 +333,21 @@ const searchChatbotAnalytics = (hierarchyData, searchValue) => {
       for (const subAccount of subAccounts) {
         if (subAccount.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
           const filters = {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
           }
-          results.push({ name: subAccount.name, value: new URLSearchParams(filters).toString() })
+          results.push({ name: subAccount.name, filters })
         }
         const sites = subAccount.sites
         if (!!sites?.length) {
           for (const site of sites) {
             if (site.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
               const filters = {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-                [LOOKER_FILTER_KEYS.SITE_ID]: site.id
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                [GLOBAL_FILTER_KEYS.SITE_ID]: site.id
               }
-              results.push({ name: site.name, value: new URLSearchParams(filters).toString() })
+              results.push({ name: site.name, filters })
             }
           }
         }
@@ -357,12 +367,26 @@ export const searchHierarchyAndViews = ({ hierarchyData, views = [], searchValue
 
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
+    case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey: {
       return [...results, ...searchProgrammatic(hierarchy, searchValue, filters)]
+    }
+    case REPORTS_IDENTIFIERS.productKey: {
+      if (window.location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${CAREER_SITE_ROUTE_IDENTIFIER}`)) {
+        return [...results, ...searchCareerSites(hierarchy, searchValue, filters)]
+      }
+      if (window.location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${CRM_ROUTE_IDENTIFIER}`)) {
+        return [...results, ...searchCRM(hierarchy, searchValue, filters)]
+      }
+      if (window.location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${SOCIAL_ANALYTICS_ROUTE_IDENTIFIER}`)) {
+        return [...results, ...searchSocialAnalytics(hierarchy, searchValue, filters)]
+      }
+    }
     case CAREER_SITE_IDENTIFIERS.productKey:
       return [...results, ...searchCareerSites(hierarchy, searchValue, filters)]
     case CRM_IDENTIFIERS.productKey:
       return [...results, ...searchCRM(hierarchy, searchValue, filters)]
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+    case OVERVIEW_IDENTIFIERS.productKey:
       return [...results, ...searchUnifiedView(hierarchy, searchValue, filters)]
     case JOB_SITE_IDENTIFIERS.productKey:
       return [...results, ...searchJobSite(hierarchy, searchValue, filters)]

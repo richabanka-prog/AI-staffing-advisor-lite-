@@ -12,14 +12,13 @@ import {
   ContentContainer,
   HeaderContainer,
   Row,
-  SkeletonContainer,
-  LoadingContainer,
   EmptyContainer,
   FiltersContainer
 } from "./styles";
 
 import Subheader from "../../components/common/Subheader";
 import WidgetLoader from "../../components/common/WidgetLoader";
+import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 import Loader from "../../components/common/Loader";
 import Modal from "../../components/common/Modal";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
@@ -28,16 +27,17 @@ import Locked from "../../components/common/Locked";
 
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { SOCIAL_ANALYTICS_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { SOCIAL_ANALYTICS_IDENTIFIERS, GLOBAL_FILTER_KEYS } from "../../constants/AppConstants";
 import { buildPayload, getAdvancedFilterOptions, getLocalFilters, getOrderedWidgets, parseDownloadedFile } from "./helpers";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
-import { parseFilterExpressions } from "../../utils/helpers";
-import { useFetchCampaigns, useFetchSocialAnalyticsWidgetData, useFetchSocialAnalyticsWidgetsData, useFetchSuggestions } from "../../api/socialAnalytics";
+import { getDashboardIdForProduct, parseFilterExpressions } from "../../utils/helpers";
+import { useFetchCampaigns, useFetchSocialAnalyticsWidgetData, useFetchSuggestions } from "../../api/socialAnalytics";
 
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
-import { downloadWidget } from "../../services/apis";
+import { downloadWidget } from "../../apiHandlers/common";
 import { WIDGET_IDENTIFIER as PERFORMANCE_WIDGET_IDENTIFIER, processTotalData } from "./apiBuilders/Performance";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
 
 const SOCIAL_ANALYTICS_BANNER = "SocialAnalytics.png"
 
@@ -45,13 +45,13 @@ const SocialAnalytics = () => {
   const {
     hierarchy,
     products,
-    apiDashboards,
+    dashboards,
     weekStart,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
-      apiDashboards: state.apiDashboards,
+      dashboards: state.dashboards,
       weekStart: state.weekStart,
     }))
   );
@@ -68,25 +68,32 @@ const SocialAnalytics = () => {
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
   const [isDownloading, toggleDownloading] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
-  const [isDbLoading, toggleDbLoading] = useState(false);
   const [advancedFilters, setAdvancedFilters] = useState([])
   const [suggestions, setSuggestions] = useState([])
 
   const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: SOCIAL_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: SOCIAL_ANALYTICS_IDENTIFIERS.productKey })
+  });
+
+  const {
     data: { data: segments = [] } = {},
-    isLoading: isSegmentsLoading
+    isPending: isSegmentsLoading
   } =
     useFetchSuggestions({
-      accountId: globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-      subaccountId: globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-      clientId: globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
+      accountId: globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      subaccountId: globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      clientId: globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]
     });
 
   const {
     data: { data: campaigns = [] } = {},
     isLoading: isCampaignsLoading
   } =
-    useFetchCampaigns(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+    useFetchCampaigns(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]);
 
   const advancedFilterOptions = useMemo(() => {
     return getAdvancedFilterOptions(campaigns)
@@ -94,7 +101,7 @@ const SocialAnalytics = () => {
 
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
-    const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
       const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
@@ -117,21 +124,31 @@ const SocialAnalytics = () => {
       );
 
     return {
-      ...globalFilters,
       useOldNewTable,
       weekStartDay: String(weekStart),
+      ...globalFilters,
       ...localFilters,
       ...combined
     };
   }, [globalFilters, localFilters, weekStart, advancedFilters, advancedFilterOptions]);
 
-  const isLoading = !products?.length || !hierarchy || isCampaignsLoading;
+  const isLocked = !products?.length ||
+    !hierarchy ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || !globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
+    !products.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey) ||
+    !hierarchy?.[SOCIAL_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
+
+  const isLoading = !products?.length ||
+    !hierarchy ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
+    isCampaignsLoading ||
+    isWidgetsForDashboardLoading;
 
   const widgets = useMemo(() => {
-    const widgetList = apiDashboards?.socialAnalytics?.main || []
+    if (!widgetList?.length) return []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards])
+  }, [JSON.stringify(widgetList)])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -155,11 +172,11 @@ const SocialAnalytics = () => {
     })?.[0] || null
   );
 
-  const apiResponse = useFetchSocialAnalyticsWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     advancedFilterOptions,
     widgets: widgets?.flatMap(row => row),
-    enabled: !isLoading,
+    enabled: !isLoading && !isLocked,
   }));
 
   const loaders = useMemo(() => {
@@ -167,9 +184,9 @@ const SocialAnalytics = () => {
     const allWidgets = widgets?.flatMap(row => row)
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isLoading || apiResponse[index]?.isIdle
+        const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle
         if (widgetId.startsWith(PERFORMANCE_WIDGET_IDENTIFIER)) {
-          return { ...acc, [widgetId]: apiResponse[index]?.isLoading || apiResponse[index]?.isIdle || isPerformanceTotalDataLoading }
+          return { ...acc, [widgetId]: apiResponse[index]?.isPending || apiResponse[index]?.isIdle || isPerformanceTotalDataLoading }
         }
         return { ...acc, [widgetId]: !!isLoading }
       }, {})
@@ -232,20 +249,14 @@ const SocialAnalytics = () => {
   }, []);
 
   useEffect(() => {
-    if (!!apiDashboards?.socialAnalytics?.main?.length && !!campaigns?.length) {
+    if (!!widgets?.length && !!campaigns?.length) {
       setLocalFilters(lf => !lf ? getLocalFilters(campaigns) : lf)
     }
-  }, [apiDashboards, campaigns?.length])
-
-  const isLocked = !products?.length ||
-    !hierarchy ||
-    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || !globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] ||
-    !products.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey) ||
-    !hierarchy?.[SOCIAL_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+  }, [JSON.stringify(widgets), campaigns?.length])
 
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
-    const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+    const entity = results?.name?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || ""
     const isProductNotAccessible = !products?.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey)
     return (
       <Locked
@@ -258,19 +269,11 @@ const SocialAnalytics = () => {
     )
   }
 
-  if (!apiDashboards?.socialAnalytics?.main?.length) return null
-
-  const Load = (flex = "1", key) => (
-    <LoadingContainer style={{ flex }} key={key}>
-      <WidgetLoader />
-    </LoadingContainer>
-  )
-
   return (
     <SocialAnalyticsContainer>
       <HeaderContainer>
         <Subheader
-          title="Social Analytics"
+          title={SOCIAL_ANALYTICS_IDENTIFIERS.label}
           entity={
             getSelectedEntityName(
               hierarchy,
@@ -306,8 +309,10 @@ const SocialAnalytics = () => {
             <Row key={row[0]?.widgetId}>
               {
                 row.map(widget => (
-                  loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                    <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                  loaders[widget.widgetId] ? (
+                    <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                  ) : (
+                    <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                       <widget.Component
                         data={widgetDataMap[widget.widgetId]}
                         config={configs[widget.widgetId]}
@@ -318,7 +323,7 @@ const SocialAnalytics = () => {
                           setWidgetToDownload(widget.widgetId)
                         }}
                       />
-                    </SkeletonContainer>
+                    </WidgetSkeleton>
                   )
                 ))
               }

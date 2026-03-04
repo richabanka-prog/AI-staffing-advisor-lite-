@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
 import { SearchBoxContainer } from "../../components/common/SearchBox/styles";
 
 export const SchedulesContainer = styled.div`
@@ -23,10 +22,6 @@ export const LoaderContainer = styled.div`
   align-items: center;
   justify-content: center;
   background: #FFFFFF;
-
-  @media only screen and ${devices.mobile} {
-    flex: 1 1 auto;
-  }
 `;
 export const Header = styled.div`
   display: flex;
@@ -81,21 +76,11 @@ export const Body = styled.div`
   table {
     border-bottom: 1px solid #EDF2F7 !important;
   }
-
-  @media only screen and ${devices.mobile} {
-    gap: 1rem;
-  }
 `
 export const FilterContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  @media only screen and ${devices.mobile} {
-    flex-direction: column;
-    align-items: normal;
-    gap: 1rem;
-  }
 `
 export const PaginationContainer = styled.div`
   display: flex;
@@ -104,10 +89,6 @@ export const PaginationContainer = styled.div`
   padding: 0 0.6rem;
   justify-self: flex-end;
   align-self: flex-end;
-
-  @media only screen and ${devices.mobile} {
-    flex: 0 0 auto;
-  }
 `
 export const ReportName = styled.p`
   color: #161E2E;

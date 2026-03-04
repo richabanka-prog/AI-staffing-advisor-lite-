@@ -27,12 +27,12 @@ const isStageValid = (stage, config, index) => {
 // Format drop value - handles both decimal (0.548) and string ("54.8%") formats
 const formatDropValue = (value) => {
   if (value === null || value === undefined) return null;
-  
+
   // If already a string with %, return as is
   if (typeof value === 'string' && value.includes('%')) {
     return value;
   }
-  
+
   // If it's a number, convert to percentage
   if (typeof value === 'number') {
     // Handle negative values (shouldn't show as drop)
@@ -40,22 +40,22 @@ const formatDropValue = (value) => {
     // Convert decimal to percentage string
     return `${(value * 100).toFixed(2)}%`;
   }
-  
+
   return null;
 };
 
 export const constructChart = ({ data, config, showBackfill = false }) => {
   if (!data?.length || !config) return null
-  
+
   const categories = [...new Set(data.filter((item, index) => isStageValid(item, config, index)).map(item => item[config.titleKey]))].filter(Boolean)
-  
+
   // Determine which keys to use based on showBackfill
   const statKey = showBackfill ? (config.backfillStatKey || config.statKey) : config.statKey;
   const dropKey = showBackfill ? (config.backfillDropKey || config.dropKey) : config.dropKey;
-  
+
   // Build series array
   const series = [];
-  
+
   // Add backfill series (grey bars showing difference) if showBackfill is true
   if (showBackfill && config.backfillStatKey) {
     series.push({
@@ -76,7 +76,7 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
       }
     });
   }
-  
+
   // Add original values series
   series.push({
     name: showBackfill ? "Original" : config.title,
@@ -111,14 +111,14 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
         formatter: function () {
           // Get the value and drop-off based on showBackfill
           const entry = data?.find((item) => item[config.titleKey] === this.value);
-          const displayValue = showBackfill 
-            ? entry?.[config.backfillStatKey] 
+          const displayValue = showBackfill
+            ? entry?.[config.backfillStatKey]
             : entry?.[config.statKey];
-          const dropValue = showBackfill 
-            ? entry?.[config.backfillDropKey] 
+          const dropValue = showBackfill
+            ? entry?.[config.backfillDropKey]
             : entry?.[config.dropKey];
           const formattedDrop = formatDropValue(dropValue);
-          
+
           return renderToStaticMarkup(
             <WidgetLabelText>
               {this.value}
@@ -126,8 +126,8 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
               <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <strong>{formatNumberThousandSeparatedWithoutCurrency(displayValue, "compact")}</strong>
                 {formattedDrop && (
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '2px', color: '#718096', fontSize: '14px' ,}}>
-                    <span style={{ height: '16px' ,width: '16px' , color: '#D32F2F'}}>&#x2193;</span>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: '2px', color: '#718096', fontSize: '14px', }}>
+                    <span style={{ height: '16px', width: '16px', color: '#D32F2F' }}>&#x2193;</span>
                     {formattedDrop}
                   </span>
                 )}
@@ -168,7 +168,7 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
-      style:{
+      style: {
         opacity: 1,
       },
       shared: true,

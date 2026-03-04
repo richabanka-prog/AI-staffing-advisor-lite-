@@ -12,7 +12,6 @@ import {
 
 import Button from '../Button';
 import Icon from '../Icon';
-import BottomModal from '../BottomModal';
 import SaveFiltersForm from './SaveFilterForm';
 import ScheduleReportForm from './ScheduleReportForm';
 import Modal from '../Modal';
@@ -22,12 +21,11 @@ import useOnClickOutside from '../../../utils/useOnClickOutside';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
 import { useCreateFilter, useEditFilter } from '../../../api/filters';
 import { REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
-import { DASHBOARD_MAP, DEVICE_SIZES_PX, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY } from '../../../constants/AppConstants';
+import { GLOBAL_FILTER_KEYS } from '../../../constants/AppConstants';
 import { buildPayloadForDownload, parseColumnsForFields, parseColumnsForFilters, parseColumnsForTable, REPORTS_API_CONFIG_MAP } from '../../../pages/Reports/apiHelpers';
 import Mixpanel from '../../../services/MixPanel';
 import { searchHierarchyData } from '../../../utils/searchHelpers';
 import { useEditScheduleReport, useFetchSchedules, useScheduleReport, useScheduleReportForReports } from '../../../api/schedules';
-import { getItemFromLocalStorage } from '../../../helpers/commonHelper';
 import { getStateFromCronExpression } from './ScheduleReportForm/helpers';
 import { buildSchedulePayloadForFilters } from './helpers';
 
@@ -57,21 +55,20 @@ const SaveOrSchedule = ({
   showAdvancedFiltersInForm = false,
   filters,
   schedule,
-  mode,
   reportId,
+  mode,
   onClose
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const { dashboards,
+  const {
     hierarchy,
     views,
-    reports
+    reports,
   } = useGlobalDataStore(useShallow((state) => ({
-    dashboards: state.dashboards,
     hierarchy: state.hierarchy,
     views: state.views,
-    reports: state.reports
+    reports: state.reports,
   })))
   const {
     currentProduct,
@@ -95,7 +92,7 @@ const SaveOrSchedule = ({
 
   const {
     data: { data: schedules = [] } = {},
-  } = useFetchSchedules({ user_id: getItemFromLocalStorage(LOOKER_USER_ID_KEY) })
+  } = useFetchSchedules({ enabled: isOpen })
 
   const saveSchuduleOptions = useMemo(() => {
     if (!viewMode) {
@@ -116,22 +113,30 @@ const SaveOrSchedule = ({
     }
   }, [viewMode])
 
-  const { mutateAsync: createFilter, isLoading: isCreateFilterLoading } = useCreateFilter();
-  const { mutateAsync: updateFilter, isLoading: isUpdateFilterLoading } = useEditFilter();
-  const { mutateAsync: scheduleReport, isLoading: isScheduleLoading } = useScheduleReport();
-  const { mutateAsync: scheduleReportForReports, isLoading: isScheduleReportForReportsLoading } = useScheduleReportForReports();
-  const { mutateAsync: editSchedule, isLoading: isEditScheduleLoading } = useEditScheduleReport()
+  const { mutateAsync: createFilter, isPending: isCreateFilterLoading } = useCreateFilter();
+  const { mutateAsync: updateFilter, isPending: isUpdateFilterLoading } = useEditFilter();
+  const { mutateAsync: scheduleReport, isPending: isScheduleLoading } = useScheduleReport();
+  const { mutateAsync: scheduleReportForReports, isPending: isScheduleReportForReportsLoading } = useScheduleReportForReports();
+  const { mutateAsync: editSchedule, isPending: isEditScheduleLoading } = useEditScheduleReport()
 
   const handleSaveFilterForReports = async (payload) => {
     const config = REPORTS_CONFIG_MAP[selectedTab]
     const fields = parseColumnsForFields(columnSelections, config.ADDITIONAL_FIELDS_IN_API)
     const columnFilters = parseColumnsForFilters(columnSelections)
     const order = parseColumnsForTable({ dimensions: [columnSelections?.order[0]], metrics: [columnSelections?.order[1]] })
-    const filterStringWithFields = `${payload.value}&${new URLSearchParams({ fields, columnFilters: JSON.stringify(columnFilters), order: JSON.stringify(order) }).toString()}`
 
     const payloadWithFields = {
       ...payload,
-      value: filterStringWithFields,
+      filters: {
+        ...payload.filters,
+        ...columnFilters,
+      },
+      reportConfigs: {
+        fields,
+        order,
+        name: reportId || ""
+      },
+      productId: currentProduct?.productKey || ""
     }
 
     try {
@@ -149,15 +154,12 @@ const SaveOrSchedule = ({
           'Default view': payload.isDefault ? 'Yes' : 'No'
         });
       } else {
-        const { data } = await createFilter({
-          ...payloadWithFields,
-          dashboardId: selectedTab
-        });
+        const { data } = await createFilter(payloadWithFields);
         alert("View created successfully");
         toggleSaveFiltersModal(false);
         setSearchParams({
           ...Object.fromEntries([...searchParams]),
-          [LOOKER_FILTER_KEYS.FILTER_ID]: data?.filterId,
+          [GLOBAL_FILTER_KEYS.FILTER_ID]: data?.filterId,
         });
         Mixpanel.trackEvent("Filter Saved", {
           'Default view': payload.isDefault ? 'Yes' : 'No'
@@ -186,18 +188,16 @@ const SaveOrSchedule = ({
           'Default view': payload.isDefault ? 'Yes' : 'No'
         });
       } else {
-        const { data } = await createFilter({
+        const payloadWithProductId = {
           ...payload,
-          dashboardId:
-            Object.fromEntries([...searchParams])[
-            LOOKER_FILTER_KEYS.DASHBOARD_ID
-            ] || dashboards?.[DASHBOARD_MAP.client]?.id,
-        });
+          productId: currentProduct?.productKey,
+        }
+        const { data } = await createFilter(payloadWithProductId);
         alert("View created successfully");
         toggleSaveFiltersModal(false);
         setSearchParams({
           ...Object.fromEntries([...searchParams]),
-          [LOOKER_FILTER_KEYS.FILTER_ID]: data?.filterId,
+          [GLOBAL_FILTER_KEYS.FILTER_ID]: data?.filterId,
         });
         Mixpanel.trackEvent("Filter Saved", {
           'Default view': payload.isDefault ? 'Yes' : 'No'
@@ -219,7 +219,7 @@ const SaveOrSchedule = ({
   }
 
   const handleScheduleCreateForReports = async ({
-    [LOOKER_FILTER_KEYS.DATE]: date,
+    [GLOBAL_FILTER_KEYS.DATE]: date,
     ...payload
   }) => {
     try {
@@ -233,8 +233,8 @@ const SaveOrSchedule = ({
           type: selectedTab,
           reportId
         })
-        reportRequest.filters.date = date;
-        reportRequest.filters[LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND] = date;
+        reportRequest.filters[GLOBAL_FILTER_KEYS.DATE] = date;
+        reportRequest.filters[GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND] = date;
         const schedulePayload = {
           reportRequest,
           schedulePlan: payload
@@ -257,7 +257,7 @@ const SaveOrSchedule = ({
     try {
       if (!!payload) {
         const {
-          [LOOKER_FILTER_KEYS.DATE]: date,
+          [GLOBAL_FILTER_KEYS.DATE]: date,
           ...schedulePlan
         } = { ...payload };
         const reportRequest = {
@@ -292,8 +292,8 @@ const SaveOrSchedule = ({
         const reportRequest = {
           filters: {
             ...selection,
-            [LOOKER_FILTER_KEYS.DATE]: payload[LOOKER_FILTER_KEYS.DATE],
-            [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: payload[LOOKER_FILTER_KEYS.DATE]
+            [GLOBAL_FILTER_KEYS.DATE]: payload[GLOBAL_FILTER_KEYS.DATE],
+            [GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND]: payload[GLOBAL_FILTER_KEYS.DATE]
           }
         }
         await editSchedule({ payload: { reportRequest, schedulePlan }, scheduleId: schedule.id });
@@ -327,8 +327,6 @@ const SaveOrSchedule = ({
     return schedules?.some(item => item.name === name)
   }
 
-  const isMobile = window.innerWidth <= DEVICE_SIZES_PX.MOBILE
-
   const selection = searchHierarchyData(hierarchy, globalFilters, currentProduct)
 
   const handleOptionSelect = (option) => {
@@ -349,7 +347,7 @@ const SaveOrSchedule = ({
         setFilterToEdit(null)
         toggleSaveFiltersModal(true)
       } else {
-        const toEdit = views?.find(item => item.filterId === globalFilters[LOOKER_FILTER_KEYS.FILTER_ID])
+        const toEdit = views?.find(item => item.filterId === globalFilters[GLOBAL_FILTER_KEYS.FILTER_ID])
         setFilterToEdit(toEdit)
         setSaveFilterOption(option)
         toggleSaveFiltersModal(true)
@@ -377,7 +375,7 @@ const SaveOrSchedule = ({
     return <SaveOrScheduleContainer>
       {
         isScheduleModalOpen && (
-          isMobile ? <BottomModal isOpen onClose={handleScheduleModalClose} style={{ height: "auto" }}>
+          <Modal position="center" className="SaveFilterModal" onClose={handleScheduleModalClose}>
             <ScheduleReportForm
               type={type}
               schedule={schedule}
@@ -389,20 +387,7 @@ const SaveOrSchedule = ({
               onClose={handleScheduleModalClose}
               onSubmit={handleScheduleSubmit}
             />
-          </BottomModal> :
-            <Modal position="center" className="SaveFilterModal" onClose={handleScheduleModalClose}>
-              <ScheduleReportForm
-                type={type}
-                schedule={schedule}
-                checkUniqueness={checkScheduleUniqueness}
-                advancedFilters={advancedFilters}
-                advancedFilterOptions={advancedFilterOptions}
-                showAdvancedFilters={showAdvancedFiltersInForm}
-                isLoading={isScheduleLoading || isEditScheduleLoading || isScheduleReportForReportsLoading}
-                onClose={handleScheduleModalClose}
-                onSubmit={handleScheduleSubmit}
-              />
-            </Modal>
+          </Modal>
         )
       }
     </SaveOrScheduleContainer>
@@ -462,41 +447,26 @@ const SaveOrSchedule = ({
       }
       {
         isSaveFiltersModalOpen && (
-          isMobile ? <BottomModal isOpen onClose={() => toggleSaveFiltersModal(false)} style={{ height: "auto" }}>
+          <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
             <SaveFiltersForm
               type={type}
               title={saveFilterOption?.title}
               selection={selection}
               filter={filterToEdit}
               checkUniqueness={checkFilterUniqueness}
-              isLoading={isCreateFilterLoading || isUpdateFilterLoading}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
               showAdvancedFilters={showAdvancedFiltersInForm}
+              isLoading={isCreateFilterLoading || isUpdateFilterLoading}
               onSubmit={handleSaveFilter}
               onClose={() => toggleSaveFiltersModal(false)}
             />
-          </BottomModal> :
-            <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
-              <SaveFiltersForm
-                type={type}
-                title={saveFilterOption?.title}
-                selection={selection}
-                filter={filterToEdit}
-                checkUniqueness={checkFilterUniqueness}
-                advancedFilters={advancedFilters}
-                advancedFilterOptions={advancedFilterOptions}
-                showAdvancedFilters={showAdvancedFiltersInForm}
-                isLoading={isCreateFilterLoading || isUpdateFilterLoading}
-                onSubmit={handleSaveFilter}
-                onClose={() => toggleSaveFiltersModal(false)}
-              />
-            </Modal>
+          </Modal>
         )
       }
       {
         isScheduleModalOpen && (
-          isMobile ? <BottomModal isOpen onClose={() => toggleScheduleModal(false)} style={{ height: "auto" }}>
+          <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
             <ScheduleReportForm
               type={type}
               selection={selection}
@@ -510,22 +480,7 @@ const SaveOrSchedule = ({
               }}
               onSubmit={handleScheduleSubmit}
             />
-          </BottomModal> :
-            <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
-              <ScheduleReportForm
-                type={type}
-                selection={selection}
-                checkUniqueness={checkScheduleUniqueness}
-                advancedFilters={advancedFilters}
-                advancedFilterOptions={advancedFilterOptions}
-                showAdvancedFilters={showAdvancedFiltersInForm}
-                isLoading={isScheduleLoading || isEditScheduleLoading || isScheduleReportForReportsLoading}
-                onClose={() => {
-                  toggleScheduleModal(false)
-                }}
-                onSubmit={handleScheduleSubmit}
-              />
-            </Modal>
+          </Modal>
         )
       }
     </SaveOrScheduleContainer>

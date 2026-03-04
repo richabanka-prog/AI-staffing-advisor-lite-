@@ -23,17 +23,15 @@ import Download from "../../../components/common/WidgetDownload";
 import DropdownWithMultiSelect from "../../../components/common/DropdownWithMultiSelect";
 
 import {
-  DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { constructChart, getLegend, getLegendOption, normaliseData } from "./helpers";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
 const CompareWidget = ({
   data,
   config,
   filters,
-  uiConfig,
   onFilterChange,
   onDownload
 }) => {
@@ -52,7 +50,6 @@ const CompareWidget = ({
         entityFilter: selectedFilters?.compareBy,
         metricFilter: selectedFilters?.metrics,
         isRatio: isRatioChecked,
-        uiConfig,
       })
       return options;
     }
@@ -63,7 +60,6 @@ const CompareWidget = ({
     config,
     selectedFilters?.compareBy,
     selectedFilters?.metrics,
-    uiConfig,
     isRatioChecked,
   ]);
 
@@ -135,30 +131,31 @@ const CompareWidget = ({
             ))
           }
         </TitleContainer>
-        {!!onDownload && (
-          <DownloadContainer>
-            <PlotRatioContainer>
-              {!!config?.plotRatio && !!chartOptions && !!data?.length && (
-                <Label>
-                  <input
-                    type="checkbox"
-                    onChange={(e) => {
-                      toggleRatio(e.target.checked);
-                      onTrackMixPanelEvent("Compare Widget Action", {
-                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                        "Screen name":
-                          config?.screenName || "Programmatic Analytics",
-                        Action: "Plot Ratio",
-                      });
-                    }}
-                  />
-                  Plot ratio
-                </Label>
-              )}
-            </PlotRatioContainer>
-            <Download onDownload={onDownload} />
-          </DownloadContainer>
-        )}
+        {
+          !!onDownload && (
+            <DownloadContainer>
+              <PlotRatioContainer>
+                {!!config?.plotRatio && !!chartOptions && !!data?.length && (
+                  <Label>
+                    <input
+                      type="checkbox"
+                      onChange={(e) => {
+                        toggleRatio(e.target.checked);
+                        Mixpanel.trackEvent("Compare Widget Action", {
+                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                          [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                          [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: "Plot Ratio",
+                        });
+                      }}
+                    />
+                    Plot ratio
+                  </Label>
+                )}
+              </PlotRatioContainer>
+              <Download onDownload={onDownload} />
+            </DownloadContainer>
+          )
+        }
       </Header>
       <Body>
         {

@@ -1,5 +1,4 @@
-import styled, { css } from "styled-components";
-import { devices } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const JobRowContainer = styled.div`
   display: flex;
@@ -28,10 +27,6 @@ export const RowContainer = styled.div`
     transform: ${(props) =>
     props.isOpen ? "rotate(90deg)" : "rotate(270deg)"};
   }
-
-  @media screen and ${devices.mobile} {
-    gap: 1.5rem;
-  }
 `;
 export const TitleContainer = styled.div`
   display: flex;
@@ -42,22 +37,6 @@ export const TitleText = styled.h5`
   font-size: 1.2rem;
   font-weight: 700;
   color: #334155;
-
-  ${(props) =>
-    !!props.isTitle &&
-    css`
-      @media screen and ${devices.mobile} {
-        font-size: 1rem;
-        font-weight: 600;
-        gap: 1.5rem;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        display: -webkit-box;
-        -webkit-line-clamp: 1;
-        -webkit-box-orient: vertical;
-        word-break: break-all;
-      }
-    `}
 `;
 export const LabelContainer = styled.div`
   background: #64748b;
@@ -73,10 +52,6 @@ export const ScoreContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 2.5rem;
-
-  @media screen and ${devices.mobile} {
-    gap: 0.5rem;
-  }
 `;
 export const TableContainer = styled.div`
   height: ${(props) => (props.isOpen ? "100%" : "0")};

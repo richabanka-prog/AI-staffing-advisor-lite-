@@ -3,9 +3,11 @@ import { useShallow } from 'zustand/react/shallow';
 import { Link, useSearchParams } from 'react-router-dom';
 
 import { JobPerformanceContainer } from './styles';
+import { EmptyContainer } from '../styles';
 
 import DataTable from '../../../components/common/DataTable';
 import ReportsLoader from '../../../components/common/ReportsLoader';
+import EmptyText from '../../../components/common/EmptyText';
 
 import { EXPANSIONS_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchReportData } from '../../../api/reports';
@@ -31,16 +33,14 @@ const JobPerformanceReport = ({
 }) => {
   let [searchParams] = useSearchParams();
 
-  const { reports } =
-    useGlobalDataStore(
-      useShallow((state) => ({
-        reports: state.reports,
-      }))
-    );
+  const { reports } = useGlobalDataStore(useShallow((state) => ({
+    reports: state.reports,
+  })))
 
   const {
     data: { data: { data: data = [] } = {} } = {},
-    status
+    isPending: isLoading,
+    isError,
   } = useFetchReportData(
     buildApi({
       filters,
@@ -110,13 +110,13 @@ const JobPerformanceReport = ({
   }, []);
 
   useEffect(() => {
-    onLoad(status !== "success")
-  }, [onLoad, status])
+    onLoad(isLoading)
+  }, [onLoad, isLoading])
 
   return (
     <JobPerformanceContainer>
       {
-        (status !== "success") && (
+        (isLoading && !isError) && (
           <ReportsLoader
             isDownloading={isDownloading}
             onDownload={onDownload}
@@ -124,7 +124,14 @@ const JobPerformanceReport = ({
         )
       }
       {
-        (status === "success" && !!columns?.length) && (
+        (isError && !columns?.length) && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
+      }
+      {
+        (!isLoading && !!columns?.length) && (
           <DataTable
             data={data}
             columns={columns}

@@ -1,6 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { getChartHeight } from "../../../utils/helpers";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 export const ENTITY_PLURAL = {
   Category: "categories",
@@ -34,7 +34,6 @@ const getSeries = (config, data) => {
 export const constructChartOptions = ({
   data,
   config,
-  uiConfig,
   filters
 }) => {
   if (!data?.length || !config || !filters?.metric) return null
@@ -43,7 +42,7 @@ export const constructChartOptions = ({
       type: "column",
       panning: true,
       zoomType: "x",
-      height: getChartHeight(uiConfig?.width, config, 230, 250, 220),
+      height: config?.chartHeight || 220,
     },
     title: null,
     credits: {
@@ -59,11 +58,13 @@ export const constructChartOptions = ({
       offset: 10,
       min: 0,
       max: Math.min(data.length - 1, 7),
+      lineColor: "rgba(0, 0, 0, 0.12)",
+      lineWidth: 1,
       labels: {
+        style: CHART_X_AXIS_LABEL_STYLES,
         formatter: function () {
           const maxLabelWidth = 30;
           let truncatedText = this.value;
-
           if (this.value.length > maxLabelWidth) {
             truncatedText = this.value.substring(0, maxLabelWidth - 3) + "...";
           }

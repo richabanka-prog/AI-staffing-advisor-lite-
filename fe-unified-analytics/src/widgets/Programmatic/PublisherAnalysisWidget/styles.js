@@ -99,5 +99,3 @@ export const LegendText = styled.span`
   font-weight: 400;
   color: #6b7280;
 `;
-export const DetailedInsightsContainer = styled.a`
-`;

@@ -11,7 +11,6 @@ import {
   Change
 } from "./styles";
 
-import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Icon from "../../../components/common/Icon";
 import Chart from "../../../components/common/Chart";
 import Tooltip from "../../../components/common/Tooltip";
@@ -42,7 +41,7 @@ const StatWithChartWidget = ({
             {
               !!stat?.diff && (
                 <Change>
-                  <Icon name={stat.diff.icon} />
+                  <Icon name={stat.diff.icon} height="5" width="10" />
                   {stat.diff.value}
                 </Change>
               )
@@ -57,9 +56,6 @@ const StatWithChartWidget = ({
           )
         }
       </Body>
-      {/* {
-        (!data?.length) && <WidgetEmptyState />
-      } */}
     </StatWithChartWidgetContainer>
   );
 };

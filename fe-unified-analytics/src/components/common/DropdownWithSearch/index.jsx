@@ -58,7 +58,7 @@ const DropdownWithSearch = ({
   }, [isOpen]);
 
   useEffect(() => {
-   setFilteredOptions(options);
+    setFilteredOptions(options);
   }, [options]);
 
   useOnClickOutside(wrapperRef, () => {
@@ -89,7 +89,7 @@ const DropdownWithSearch = ({
           {/* <ButtonlabelWrapper></ButtonlabelWrapper> */}
           {uiConfig && uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? (
             typeof displayFormatter(displayValue) === "string" ? (
-              <ButtonlabelWrapper>{displayValue}</ButtonlabelWrapper>  
+              <ButtonlabelWrapper>{displayValue}</ButtonlabelWrapper>
             ) : (
               <ButtonlabelWrapper>{displayFormatter(displayValue)}</ButtonlabelWrapper>
             )
@@ -102,14 +102,14 @@ const DropdownWithSearch = ({
                 : <ButtonlabelWrapper>{displayFormatter(displayValue)}</ButtonlabelWrapper>}
             </Tooltip>
           )}
-          <Icon name="arrow-down-solid" />
+          <Icon name="arrow-down-solid" height="6" width="10" />
         </Button>
       )}
       {isDropdownActive && options?.length && (
-          <OptionsContainer 
-            style={customOptionsContainerStyle}
-            fixedSearchBox={fixedSearchBox}
-          >
+        <OptionsContainer
+          style={customOptionsContainerStyle}
+          fixedSearchBox={fixedSearchBox}
+        >
           <SearchBarContainer hideIcon={hideSearchIcon}>
             {!hideSearchIcon && <Icon name="search" />}
             <SearchInput
@@ -117,29 +117,29 @@ const DropdownWithSearch = ({
               placeholder="Search"
               onChange={handleSearchInputChange}
               value={searchValue}
-              />
-            </SearchBarContainer>
-            {
-              filteredOptions.length === 0 && (
-                <Option>No results found</Option>
-              )
-            }
-            {fixedSearchBox ? (
-              <OptionsList>
-                {filteredOptions.map((option) => (
-                  <Option
-                    key={option[idKey]}
-                    style={customOptionStyle}
-                    onClick={() => {
-                      onChange(option);
-                      toggleDropdown(false);
-                    }}
-                  >
-                    {option[valueKey]}
-                  </Option>
-                ))}
-              </OptionsList>
-            ) : 
+            />
+          </SearchBarContainer>
+          {
+            filteredOptions.length === 0 && (
+              <Option>No results found</Option>
+            )
+          }
+          {fixedSearchBox ? (
+            <OptionsList>
+              {filteredOptions.map((option) => (
+                <Option
+                  key={option[idKey]}
+                  style={customOptionStyle}
+                  onClick={() => {
+                    onChange(option);
+                    toggleDropdown(false);
+                  }}
+                >
+                  {option[valueKey]}
+                </Option>
+              ))}
+            </OptionsList>
+          ) :
             (
               filteredOptions.map((option) => (
                 <Option
@@ -154,8 +154,8 @@ const DropdownWithSearch = ({
                 </Option>
               ))
             )
-            }
-          </OptionsContainer>
+          }
+        </OptionsContainer>
       )}
     </DropdownContainer>
   );

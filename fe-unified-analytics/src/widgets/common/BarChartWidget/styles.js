@@ -11,11 +11,16 @@ export const BarChartWidgetContainer = styled.div`
 `
 export const Header = styled.div`
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 1rem;
+`
+export const TitleContainer = styled.div`
+  display: flex;
   align-items: center;
   gap: 1rem;
 `
-export const ContentContainer = styled.div`
+export const Body = styled.div`
   height: 100%;
   flex: 1;
 `
@@ -23,9 +28,7 @@ export const ChartContainer = styled.div`
 
 `
 export const LabelText = styled.p`
- color: #3D4759;
- font-size: 12px;
- font-weight: 500;
- line-height: 18px;
- word-wrap: break-word;
+  color: #777777;
+  font-size: 0.8rem;
+  font-weight: 400;
 `

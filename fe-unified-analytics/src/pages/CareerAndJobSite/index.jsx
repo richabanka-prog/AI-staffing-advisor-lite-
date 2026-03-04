@@ -1,143 +1,246 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { css } from "styled-components";
 import { useShallow } from "zustand/react/shallow";
+import { startOfMonth, subMonths, isSameDay, isAfter } from "date-fns";
 
 import {
   CareerAndJobSiteContainer,
-  ContentContainer,
+  Body,
   EmptyContainer,
-  HeaderContainer,
+  Header,
   TabContainer,
+  Row,
 } from "./styles";
 
 import Loader from "../../components/common/Loader";
 import Tab from "../../components/common/Tab";
-import Subheader from "../../components/common/Subheader";
-import EmbeddedDashboard from "../../components/EmbeddedDashboard";
+import WidgetLoader from "../../components/common/WidgetLoader";
+import ReportDownloadForm from "../Reports/ReportDownloadForm";
+import Modal from "../../components/common/Modal";
 import Upgrade from "../Upgrade";
+import { alert } from "../../components/common/Toast";
+import Subheader from "../../components/common/Subheader";
+import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 
 import {
   CAREER_SITE_IDENTIFIERS,
   JOB_SITE_IDENTIFIERS,
-  LOOKER_FILTER_KEYS,
-  EMAIL_LS_KEY,
+  GLOBAL_FILTER_KEYS,
+  CRM_IDENTIFIERS,
+  LOCAL_STORAGE_KEYS,
   DEFAULT_COUNTRY_MAP_AMAZON,
 } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
 
-import { CAREER_SITE_ROUTE, JOB_SITE_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import {
   getSelectedEntityName,
   searchHierarchyAcrossProducts,
 } from "../../utils/searchHelpers";
-import { buildPayload, getFiltersForDashboard, isProductLocked } from "./helpers";
-import { useFetchCampaigns, useFetchSources } from "../../api/careerSite";
-import { getItemFromLocalStorage } from "../../helpers/commonHelper";
+import {
+  buildPayload,
+  isProductLocked,
+  TAB_CUSTOM_STYLES,
+  TAB_OPTIONS,
+  getLocalFilters,
+  parseDownloadedFile,
+  getOrderedWidgets,
+  buildPayloadForDashboard,
+  CAREER_SITE_CAMPAIGNS_KEY,
+  CAREER_SITE_SOURCES_KEY,
+  processCampaignsAndSources,
+} from "./helpers";
+import {
+  useFetchCampaigns,
+  useFetchSources,
+} from "../../api/careerSite";
+import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
+import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
+import { downloadWidget } from "../../apiHandlers/common";
+import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
+import { getDashboardIdForProduct } from "../../utils/helpers";
 
-export const TAB_OPTIONS = [
-  {
-    title: "Career site",
-    redirect: CAREER_SITE_IDENTIFIERS,
-    route: CAREER_SITE_ROUTE,
-  },
-  {
-    title: "Job site",
-    redirect: JOB_SITE_IDENTIFIERS,
-    route: JOB_SITE_ROUTE,
-  },
-];
-
-const TAB_CUSTOM_STYLES = (props) => css`
-    border-bottom: none;
-    background-color: ${props.active ? "#fff" : "#E2E8F0"};
-    color: #3d4759;
-    width: 132px;
-    border-radius: 6px;
-    height: 32px;
-    &:hover {
-      background-color: #eff3f8;
-      border-bottom: none;
-    }
-  `;
-
-const CareerAndJobSite = ({ localWidgetFilters }) => {
+const CareerAndJobSite = () => {
   let [searchParams] = useSearchParams();
   let location = useLocation();
   let navigate = useNavigate();
 
-  const [isDbLoading, toggleDbLoading] = useState(false);
-  const [selectedTab, setSelectedTab] = useState("");
-  const [tabIdentifiers, setTabIdentifiers] = useState(TAB_OPTIONS[0]?.redirect);
-
-  const { hierarchy, products, dashboards, models } = useGlobalDataStore(
+  const {
+    hierarchy,
+    products,
+    dashboards,
+  } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
       dashboards: state.dashboards,
-      models: state.models,
     }))
   );
 
   const {
-    embedUrl,
     globalFilters,
-    setEmbedUrl,
-    currentProduct,
+    currentProduct
+  } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+      currentProduct: state.currentProduct,
+    }))
+  );
+
+  const [selectedTab, setSelectedTab] = useState("");
+  const [localFilters, setLocalFilters] = useState(null)
+  const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
+  const [isDownloading, toggleDownloading] = useState(false);
+  const [widgetToDownload, setWidgetToDownload] = useState(null);
+  const [tabIdentifiers, setTabIdentifiers] = useState(null);
+  const [page, setPage] = useState(1);
+
+  const productId = !!selectedTab ? (selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_IDENTIFIERS.productKey : JOB_SITE_IDENTIFIERS.productKey) : ""
+
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isPending: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId })
+  });
+
+  const {
+    data: { data: { data: campaigns } = [] } = {},
+    isPending: isCampaignsLoading
   } =
-    useGlobalFiltersStore(
-      useShallow((state) => ({
-        embedUrl: state.embedUrl,
-        globalFilters: state.globalFilters,
-        setEmbedUrl: state.setEmbedUrl,
-        currentProduct: state.currentProduct,
-      }))
-    );
-
-  const { data: { data: campaigns = [] } = [], isLoading: isCampaignsLoading } =
     useFetchCampaigns(
-      buildPayload(
-        getFiltersForDashboard(localWidgetFilters),
-        "career_site_events.utm_campaign",
-        models
-      )
+      buildPayloadForDashboard({ filters: globalFilters, selectedTab })
     );
 
-  const { data: { data: sources = [] } = [], isLoading: isSourcesLoading } =
+  const {
+    data: { data: { data: sources } = [] } = {},
+    isPending: isSourcesLoading
+  } =
     useFetchSources(
-      buildPayload(
-        getFiltersForDashboard(localWidgetFilters),
-        "career_site_events.utm_source",
-        models
-      )
+      buildPayloadForDashboard({ filters: globalFilters, selectedTab })
     );
 
   const combinedFilters = useMemo(() => {
-    const email = getItemFromLocalStorage(EMAIL_LS_KEY)
+    let useOldNewTable = "OLD"
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE]
+    const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
+    if (!!startDate) {
+      const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
+      if (isSameDay(startDate, threeMonthsAgo) || isAfter(startDate, threeMonthsAgo)) {
+        useOldNewTable = "NEW"
+      }
+    }
+    const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL)
     const defaultCountry = (() => {
       const country = DEFAULT_COUNTRY_MAP_AMAZON.find(item => item.email === email)
       return country?.defaultCountry || ""
     })()
     const combined = {
-      ...getFiltersForDashboard(localWidgetFilters),
-      ...(!!campaigns?.length && selectedTab === "Career site" && { campaigns: JSON.stringify(campaigns) }),
-      ...(!!sources?.length && selectedTab === "Career site" && { sources: JSON.stringify(sources) }),
-      ...(selectedTab === "Career site" && { defaultCountry }),
+      useOldNewTable,
+      ...globalFilters,
+      ...localFilters,
+      ...(!!campaigns?.length && selectedTab === TAB_OPTIONS[0]?.title && { campaigns: JSON.stringify(processCampaignsAndSources({ entityList: campaigns, key: CAREER_SITE_CAMPAIGNS_KEY })) }),
+      ...(!!sources?.length && selectedTab === TAB_OPTIONS[0]?.title && { sources: JSON.stringify(processCampaignsAndSources({ entityList: sources, key: CAREER_SITE_SOURCES_KEY })) }),
+      ...(selectedTab === TAB_OPTIONS[0]?.title && { defaultCountry }),
     };
     return combined;
-  }, [localWidgetFilters, selectedTab, campaigns, sources]);
+  }, [globalFilters, selectedTab, campaigns, sources, localFilters]);
+
+  const isLocked = isProductLocked({ products, hierarchy, globalFilters, currentProduct });
+
+  const isLoading =
+    !products?.length ||
+    !hierarchy ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
+    !selectedTab ||
+    isCampaignsLoading ||
+    isSourcesLoading ||
+    isWidgetsForDashboardLoading;
+
+  const widgets = useMemo(() => {
+    if (!widgetList?.length || !selectedTab) return []
+    const widgetMap = getOrderedWidgets(widgetList, selectedTab)
+    return widgetMap
+  }, [JSON.stringify(widgetList), selectedTab])
+
+  const configs = useMemo(() => {
+    if (!widgets?.length) return []
+    const widgetsConfig = widgets
+      ?.flatMap(row => row)
+      ?.reduce((acc, widget) => ({ ...acc, [widget.widgetId]: widget.config }), {})
+
+    return widgetsConfig
+  }, [widgets])
+
+  const apiResponse = useFetchWidgetsData(buildPayload({
+    filters: combinedFilters,
+    widgets: widgets?.flatMap(row => row),
+    enabled: !isLoading && !isLocked,
+    selectedTab,
+    page,
+  }));
+
+  const loaders = useMemo(() => {
+    if (!widgets?.length) return {}
+    const allWidgets = widgets?.flatMap(row => row)
+    const widgetLoaders = allWidgets
+      .reduce((acc, { widgetId }, index) => {
+        const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle
+        return { ...acc, [widgetId]: !!isLoading }
+      }, {})
+    return widgetLoaders
+  }, [apiResponse, widgets])
+
+  const widgetDataMap = useMemo(() => {
+    if (!widgets?.length) return []
+    const allWidgets = widgets?.flatMap(row => row)
+    const widgetData = allWidgets
+      .reduce((acc, { widgetId }, index) => {
+        const data = apiResponse[index]?.data
+        if (!data) return { ...acc, [widgetId]: [] }
+        return { ...acc, [widgetId]: data?.data?.data || [] }
+      }, {})
+    return widgetData
+  }, [apiResponse, widgets])
+
+  const handleFilterChange = (filters) => {
+    if (Array.isArray(filters)) {
+      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {})
+      setLocalFilters(lf => ({ ...lf, ...final }))
+    } else {
+      setLocalFilters(lf => ({
+        ...lf,
+        [filters.field]: filters.value
+      }))
+    }
+  }
+
+  const handleDownloadSubmit = async (opt) => {
+    if (!!widgetToDownload) {
+      toggleDownloading(true)
+      try {
+        const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
+        const payload = widget.buildPayload({ filters: combinedFilters })
+        const params = { format: opt }
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: currentProduct?.apiIdentifierKey })
+        parseDownloadedFile({ response, format: opt, name: widget.downloadedFileName })
+        toggleDownloading(false)
+        toggleDownloadPopup(false)
+      } catch (error) {
+        console.log("Error during widget download", error)
+        alert("Error in downloading report. Please try again later.", "error")
+        toggleDownloading(false)
+      }
+    }
+  }
 
   const handleTabChange = (tab) => {
-    setEmbedUrl("");
-    setSelectedTab(tab?.title)
-    setTabIdentifiers(tab?.redirect);
     const params = Object.fromEntries([...searchParams]);
-    if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
-      delete params[LOOKER_FILTER_KEYS.FILTER_ID]
+    if (!!params[GLOBAL_FILTER_KEYS.FILTER_ID]) {
+      delete params[GLOBAL_FILTER_KEYS.FILTER_ID]
     }
-    const dashboardId = dashboards[tab?.redirect?.dashboardMapIdentifierKey]?.id
-    params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboardId
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
     navigate({
       pathname: tab?.route,
@@ -146,10 +249,18 @@ const CareerAndJobSite = ({ localWidgetFilters }) => {
   }
 
   useEffect(() => {
+    if (!selectedTab) return
+    if (!!widgetList?.length) {
+      setLocalFilters(getLocalFilters({ sources, campaigns, selectedTab }))
+    }
+  }, [JSON.stringify(widgetList), JSON.stringify(sources), JSON.stringify(campaigns), selectedTab])
+
+  useEffect(() => {
     const tab = TAB_OPTIONS.find((item) => item.route === location.pathname);
     const toSet = tab?.title;
     setSelectedTab(toSet);
-    setTabIdentifiers(tab?.redirect);
+    setPage(1);
+    setTabIdentifiers(tab?.config);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -158,15 +269,11 @@ const CareerAndJobSite = ({ localWidgetFilters }) => {
 
   const doesBothCsJsExist = products?.filter(item => [CAREER_SITE_IDENTIFIERS.productKey, JOB_SITE_IDENTIFIERS.productKey].includes(item.productKey))?.length == 2
 
-  const isLoading = !products?.length || !hierarchy || !embedUrl;
-
-  const isLocked = isProductLocked({ products, hierarchy, globalFilters, currentProduct });
-
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters);
     const entity =
-      results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
-      results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+      results?.name?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+      results?.name?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
       "";
     return (
       <Upgrade entity={entity} {...CAREER_SITE_IDENTIFIERS.unlockDetails} />
@@ -175,7 +282,7 @@ const CareerAndJobSite = ({ localWidgetFilters }) => {
 
   return (
     <CareerAndJobSiteContainer>
-      <HeaderContainer isTabView={doesBothCsJsExist}>
+      <Header isTabView={doesBothCsJsExist}>
         {
           doesBothCsJsExist && (
             <TabContainer>
@@ -190,33 +297,72 @@ const CareerAndJobSite = ({ localWidgetFilters }) => {
           )
         }
         <Subheader
-          title={doesBothCsJsExist ? "" : currentProduct?.display}
+          title={doesBothCsJsExist ? "" : currentProduct?.label}
           entity={
             getSelectedEntityName(hierarchy, globalFilters, tabIdentifiers).name
           }
           entityType={
             getSelectedEntityName(hierarchy, globalFilters, tabIdentifiers).type
           }
-          filtersDisabled={isDbLoading}
           filters={combinedFilters}
+          filtersDisabled={isLoading}
         />
-      </HeaderContainer>
-      <ContentContainer>
+      </Header>
+      <Body onScroll={(e) => {
+        const scrolled = e.target.scrollTop
+        setPage(p => scrolled > (300 * p) && (scrolled < (300 * (p + 1))) ? p + 1 : p)
+      }}>
         {
-          (!!embedUrl && !isLoading) && (
-            <EmbeddedDashboard
-              embedURL={embedUrl}
-              lookerFilter={globalFilters}
-              localWidgetFilters={combinedFilters}
-              onDbLoad={toggleDbLoading}
-            />
-          )}
-        {isLoading && (
-          <EmptyContainer>
-            <Loader size="medium" />
-          </EmptyContainer>
-        )}
-      </ContentContainer>
+          (!isLoading && !!widgets?.length) && widgets.map(row => (
+            <Row key={row[0]?.widgetId} shouldLimitHeight={selectedTab === TAB_OPTIONS[0]?.title}>
+              {
+                row.map(widget => (
+                  loaders[widget.widgetId] ? (
+                    <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                  ) : (
+                    <WidgetSkeleton
+                      style={{ flex: widget.widgetPosition.width }}
+                      key={widget.widgetId}
+                    >
+                      <widget.Component
+                        data={widgetDataMap[widget.widgetId]}
+                        config={configs[widget.widgetId]}
+                        filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
+                        onFilterChange={handleFilterChange}
+                        onDownload={() => {
+                          toggleDownloadPopup(true)
+                          setWidgetToDownload(widget.widgetId)
+                        }}
+                      />
+                    </WidgetSkeleton>
+                  )
+                ))
+              }
+            </Row>
+          ))
+        }
+        {
+          isLoading && (
+            <EmptyContainer>
+              <Loader size="medium" />
+            </EmptyContainer>
+          )
+        }
+        {
+          isDownloadPopupOpen && (
+            <Modal position="center" className="WidgetDownloadModal" onClose={toggleDownloadPopup}>
+              <ReportDownloadForm
+                options={DOWNLOAD_FORMAT_OPTIONS}
+                showLoadingIcon
+                isLoading={isDownloading}
+                onSubmit={handleDownloadSubmit}
+                onClose={() => {
+                  toggleDownloadPopup(false)
+                }} />
+            </Modal>
+          )
+        }
+      </Body>
     </CareerAndJobSiteContainer>
   );
 };

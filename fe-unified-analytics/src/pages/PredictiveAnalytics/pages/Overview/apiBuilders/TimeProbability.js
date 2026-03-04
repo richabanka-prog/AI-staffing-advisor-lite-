@@ -1,5 +1,5 @@
 import TimeProbabilityWidget from "../../../../../widgets/PredictiveAnalytics/StatListWidgetPredAnalysis/TimeProbabilityWidget";
-import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "upToDateParam", localKey: "upToDateParam" },
@@ -12,7 +12,7 @@ const WIDGET_IDENTIFIER = "predictive_analytics_time_n_probability_trend"
 
 export const buildQueryKey = ({ filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -29,14 +29,14 @@ export const buildQueryKey = ({ filters }) => {
   })
 
   // Use API_ENDPOINT for query key to ensure proper cache differentiation
-  return [ filterMap]
+  return [filterMap]
 }
 
 export const buildPayload = ({
   filters,
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
   ]
 
   const filterMap = keys.reduce((acc, key) => {

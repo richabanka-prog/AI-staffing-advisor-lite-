@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
 
 export const EntityCountSummaryContainer = styled.div`
   display: flex;
@@ -7,12 +6,6 @@ export const EntityCountSummaryContainer = styled.div`
   background-color: #f7fafc;
   border-bottom: 1px solid #e2e8f0;
   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.03);
-
-  @media screen and ${devices.mobile} {
-    overflow-x: scroll;
-    scrollbar-width: thin; /* For Firefox */
-    scrollbar-color: transparent transparent; /* For Firefox */
-  }
 `;
 
 export const TextContainer = styled.div`
@@ -50,18 +43,6 @@ export const EntityCountSummaryDiv = styled.div`
   &.first-child {
     padding-left: 1.8rem;
   }
-
-  @media screen and ${devices.mobile} {
-    display: flex;
-    flex-direction: column;
-    height: auto;
-    padding-top: 3px;
-    padding-bottom: 3px;
-
-    &.first-child {
-      padding-left: 1.5rem;
-    }
-  }
 `;
 
 export const EntityCountSummaryLabel = styled.span`
@@ -69,10 +50,6 @@ export const EntityCountSummaryLabel = styled.span`
   font-size: 0.9rem;
   line-height: 1.25rem;
   color: #4b5563;
-
-  @media screen and ${devices.mobile} {
-    width: max-content;
-  }
 `;
 
 export const EntityCountSummaryValue = styled.span`

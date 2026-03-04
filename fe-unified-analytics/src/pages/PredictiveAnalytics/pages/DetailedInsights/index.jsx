@@ -38,12 +38,13 @@ import ImpactedJobs from '../../../../widgets/PredictiveAnalytics/detailedInsigh
 import Overview from './Overview';
 
 import { INSIGHT_TAG_MAP } from '../../constants';
-import { useFetchPredictiveAnalyticsWidgetData } from '../../../../api/predictiveAnalytics';
 import { buildPayload, getDetailedInsightsTableWidgetId } from './helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
-import { LOOKER_FILTER_KEYS } from '../../../../constants/AppConstants';
+import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from '../../../../constants/AppConstants';
 import Loader from '../../../../components/common/Loader';
 import Mixpanel from "../../../../services/MixPanel";
+import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../api/common";
+import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
 const ICON_MAP = {
   "Critical": "critical",
@@ -66,26 +67,32 @@ const DetailedInsights = ({ data, onClose }) => {
   );
 
   const {
-    apiDashboards,
-  } = useGlobalDataStore(
-    useShallow((state) => ({
-      apiDashboards: state.apiDashboards,
-    }))
-  );
+    dashboards,
+  } = useGlobalDataStore(useShallow((state) => ({
+    dashboards: state.dashboards,
+  })));
+
+  const {
+    data: { data: { nestedDashboard: widgetList = [] } = {} } = {},
+    isPending: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+  });
 
   const {
     data: { data: { data: table = [] } = {} } = {},
-    isLoading: isDetailedInsightsTableLoading
+    isPending: isDetailedInsightsTableLoading
   } =
-    useFetchPredictiveAnalyticsWidgetData(buildPayload({
-      widgetId: getDetailedInsightsTableWidgetId(apiDashboards),
+    useFetchWidgetData(buildPayload({
+      widgetId: getDetailedInsightsTableWidgetId(widgetList),
       filters: {
         insightId: data.ID,
         orderParam: "all^_orders",
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
-        [LOOKER_FILTER_KEYS.CURRENCY_RATE]: globalFilters[LOOKER_FILTER_KEYS.CURRENCY_RATE]
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
+        [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: globalFilters[GLOBAL_FILTER_KEYS.CURRENCY_RATE]
       }
     }));
 
@@ -137,7 +144,7 @@ const DetailedInsights = ({ data, onClose }) => {
     <DetailedInsightsContainer>
       <Header>
         <BackContainer onClick={onClose}>
-          <Icon name="arrow-circle-left" />
+          <Icon name="arrow-circle-left" height="20" width="20" />
           <BackText>Back to insights</BackText>
         </BackContainer>
         <TitleContainer>
@@ -253,7 +260,7 @@ const DetailedInsights = ({ data, onClose }) => {
               searchedTableText={searchedTableText}
               setSearchedTableText={handleSearchTableTextChange}
               insight={data}
-              widgetId={getDetailedInsightsTableWidgetId(apiDashboards)}
+              widgetId={getDetailedInsightsTableWidgetId(widgetList)}
             />
           )}
         </div>

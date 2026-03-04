@@ -20,7 +20,6 @@ import {
   Body,
   FiltersContainer,
   WidgetsContainer,
-  LoadingContainer,
   HomeButtonLink,
   HomeButtomText,
   TitleContainer,
@@ -31,13 +30,13 @@ import {
   InfoContainer,
   InfoTitle,
   Row,
-  SkeletonContainer,
   EmptyContainer,
 } from "./styles";
 
 import Icon from "../../components/common/Icon";
 import FilterWidget from "../../widgets/Programmatic/FilterWidget";
 import WidgetLoader from "../../components/common/WidgetLoader";
+import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 import JobCompare from "./JobCompare";
 import Modal from "../../components/common/Modal";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
@@ -54,27 +53,26 @@ import {
   parseDownloadedFile,
   processVsData,
 } from "./helpers";
-import { LOOKER_FILTER_KEYS, MIXPANEL_ATTRIBUTES_KEY, PROGRAMMATIC_IDENTIFIERS, UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, MIXPANEL_ATTRIBUTES_KEY, PROGRAMMATIC_IDENTIFIERS, UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { JOB_COMPENSATION_CONFIG_MAP, MAIN_WIDGET_IDENTIFIER, WIDGET_IDENTIFIER_COMPENSATION_VS } from "./apiBuilder";
-import { useFetchWidgetData } from "../../api/detailedInsights";
-import { useFetchProgrammaticWidgetData, useFetchProgrammaticWidgetsData } from "../../api/programmatic";
+import { useFetchFilters } from "../../api/detailedInsights";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
-import { downloadWidget } from "../../services/apis";
+import { downloadWidget } from "../../apiHandlers/common";
 import Mixpanel from "../../services/MixPanel";
+import { useFetchWidgetData, useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
+import { getDashboardIdForProduct } from "../../utils/helpers";
 
 const JobCompensation = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
   const {
-    apiDashboards,
-    filterWidgetApiKey
+    dashboards,
   } = useGlobalDataStore(
     useShallow((state) => ({
-      apiDashboards: state.apiDashboards,
-      filterWidgetApiKey: state.filterWidgetApiKey
+      dashboards: state.dashboards,
     }))
   );
 
@@ -96,9 +94,17 @@ const JobCompensation = () => {
   const [widgetToDownload, setWidgetToDownload] = useState(null);
   const wrapperRef = useRef(null);
 
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isPending: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PROGRAMMATIC_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PROGRAMMATIC_IDENTIFIERS.productKey })
+  });
+
   const combinedFilters = useMemo(() => {
-    const date = globalFilters[LOOKER_FILTER_KEYS.DATE];
-    if (!Object.keys(globalFilters || {})?.length) return LOOKER_FILTER_INITIAL_VALUES;
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE];
+    if (!Object.keys(globalFilters || {})?.length) return GLOBAL_FILTERS_INITIAL_VALUES;
     let useOldNewTable = "OLD"
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
@@ -116,11 +122,10 @@ const JobCompensation = () => {
 
   const {
     data: { data: { data: filterDataRes = [] } = {} } = {},
-    isLoading: isFilterDataLoading
-  } = useFetchWidgetData(
+    isPending: isFilterDataLoading
+  } = useFetchFilters(
     buildFilterPayload({
       filters: combinedFilters,
-      filterWidgetApiKey
     })
   );
 
@@ -137,11 +142,12 @@ const JobCompensation = () => {
   }, [])
 
   const widgets = useMemo(() => {
-    const mainWidget = apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey))
-    const widgetList = mainWidget?.detailedInsights || []
-    const widgetMap = getOrderedWidgets(widgetList)
+    if (!widgetList?.length) return []
+    const mainWidget = widgetList?.find(item => item.widgetId.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey))
+    const detailedInsightsWidgets = mainWidget?.detailedInsights || []
+    const widgetMap = getOrderedWidgets(detailedInsightsWidgets)
     return widgetMap
-  }, [apiDashboards])
+  }, [widgetList])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -152,15 +158,15 @@ const JobCompensation = () => {
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = useFetchProgrammaticWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
   }));
 
   const {
     data: { data: { data: vsTotalData = [] } = {} } = {},
-    isLoading: isVsTotalDataLoading,
-  } = useFetchProgrammaticWidgetData(
+    isPending: isVsTotalDataLoading,
+  } = useFetchWidgetData(
     buildVsPayload({
       filters: combinedFilters,
       widgetId: widgets?.flatMap(row => row)?.find(widget => widget.widgetId.startsWith(WIDGET_IDENTIFIER_COMPENSATION_VS))?.widgetId
@@ -174,9 +180,9 @@ const JobCompensation = () => {
       .reduce((acc, { widgetId }, index) => {
         const isLoading = (() => {
           if (widgetId.startsWith(WIDGET_IDENTIFIER_COMPENSATION_VS)) {
-            return apiResponse[index]?.isLoading || apiResponse[index]?.isIdle || isVsTotalDataLoading
+            return apiResponse[index]?.isPending || apiResponse[index]?.isIdle || isVsTotalDataLoading
           }
-          return apiResponse[index]?.isLoading || apiResponse[index]?.isIdle
+          return apiResponse[index]?.isPending || apiResponse[index]?.isIdle
         })()
         return { ...acc, [widgetId]: !!isLoading }
       }, {})
@@ -272,12 +278,6 @@ const JobCompensation = () => {
     }
   });
 
-  const Load = (flex = "1", widgetId) => (
-    <LoadingContainer style={{ flex }} key={widgetId}>
-      <WidgetLoader />
-    </LoadingContainer>
-  )
-
   return (
     <JobCompensationContainer>
       <Header>
@@ -285,6 +285,8 @@ const JobCompensation = () => {
           <Icon
             name="arrow-circle-left"
             onClick={handleNavigateToHome}
+            height="20"
+            width="20"
             style={{ cursor: "pointer" }}
           />{" "}
           <HomeButtomText onClick={handleNavigateToHome}>Home</HomeButtomText>
@@ -329,9 +331,7 @@ const JobCompensation = () => {
             )}
           {
             (isFilterDataLoading) && (
-              <LoadingContainer>
-                <WidgetLoader />
-              </LoadingContainer>
+              <WidgetLoader style={{ height: "100%" }} />
             )
           }
         </FiltersContainer>
@@ -343,8 +343,10 @@ const JobCompensation = () => {
                   <Row key={row[0]?.widgetId} isLoading={Object.values(loaders).some(item => item)} index={index}>
                     {
                       row.map(widget => (
-                        loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                          <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                        loaders[widget.widgetId] ? (
+                          <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                        ) : (
+                          <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                             <widget.component
                               data={widgetDataMap[widget.widgetId]}
                               config={widget?.config}
@@ -364,7 +366,7 @@ const JobCompensation = () => {
                                 toggleJobCompare(true)
                               }}
                             />
-                          </SkeletonContainer>
+                          </WidgetSkeleton>
                         )
                       ))
                     }

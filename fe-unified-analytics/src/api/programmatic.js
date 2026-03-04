@@ -1,57 +1,18 @@
-import { useQuery, useQueries } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 
-import { getEntityCount, getWidgetData } from "../services/apis";
-import { getItemFromLocalStorage } from "../helpers/commonHelper";
-import { ACCESS_TOKEN_LS_KEY, PROGRAMMATIC_IDENTIFIERS } from "../constants/AppConstants";
+import { getEntityCount } from "../apiHandlers/programmatic";
+import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
+import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 
 
 export const useFetchEntityCountSummary = ({ payload, pageType }) => {
-  return useQuery(
-    ['entityCountSummary', { ...payload, pageType }],
-    () => (
+  return useQuery({
+    queryKey: ['entityCountSummary', { ...payload, pageType }],
+    queryFn: () => (
       getEntityCount(payload, pageType)
     ),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!payload && !!pageType && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY))
-    },
-  );
-}
-
-export const useFetchProgrammaticWidgetsData = (apis) => {
-  return useQueries(apis.map(api => ({
-    queryKey: api.queryKey,
-    queryFn: () => getWidgetData({
-      productId: PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey,
-      payload: api.payload,
-      apiIdentifier: api.apiIdentifier,
-      params: {
-        format: "json"
-      }
-    }),
     staleTime: Infinity,
     retry: 1,
-    enabled: !!api.payload && !!api.queryKey && !!api.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
-  })))
-}
-
-export const useFetchProgrammaticWidgetData = (api) => {
-  return useQuery(
-    api.queryKey,
-    () => getWidgetData({
-      productId: PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey,
-      payload: api.payload,
-      apiIdentifier: api.apiIdentifier,
-      params: {
-        format: "json"
-      },
-      suffix: api.suffix
-    }),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!api.payload && !!api.apiIdentifier && !!api.enabled
-    }
-  )
+    enabled: !!payload && !!pageType && (!!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN))
+  });
 }

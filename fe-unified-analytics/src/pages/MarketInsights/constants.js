@@ -1,24 +1,24 @@
-import { COMPETITOR_INSIGHTS_IDENTIFIERS, MARKET_INSIGHTS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
+import { COMPETITOR_INSIGHTS_IDENTIFIERS, MARKET_INSIGHTS_IDENTIFIERS } from "../../constants/AppConstants";
 
 export const DEFAULT_CATEGORY_ID = "132054"
 export const DEFAULT_CATEGORY_LABEL = "Account Manager"
 export const DEFAULT_LOCATION_ID = "268"
 export const DEFAULT_LOCATION_LABEL = "New York-Newark-Jersey City MSA, NY"
 
-export const CATEGORY_ID = "category_mapping.talent_profile_id";
-export const CATEGORY_LABEL = "category_mapping.talent_profile_label";
-export const LOCATION_ID = "location_mapping.location_id";
-export const LOCATION_LABEL = "location_mapping.location_label";
-export const LOCATION_COUNTRY_CODE = "location_mapping.country_code";
-export const LOCATION_COUNTRY_LABEL = "location_mapping.country_label";
-export const CATEGORY_ID_LOCATION = "location_mapping.talent_profile_id";
+export const CATEGORY_ID = "Talent Profile ID";
+export const CATEGORY_LABEL = "Talent Profile Label";
+export const LOCATION_ID = "Location ID";
+export const LOCATION_LABEL = "Location Label";
+export const LOCATION_COUNTRY_CODE = "Country Code";
+export const LOCATION_COUNTRY_LABEL = "Country Label";
+export const CATEGORY_ID_LOCATION = "Talent Profile ID";
 
-export const CATEGORY_ID_COMPETITOR = "competitor_inbound_norm_jobs.category_id";
-export const CATEGORY_LABEL_COMPETITOR = "competitor_inbound_norm_jobs.job_category_label";
-export const LOCATION_ID_COMPETITOR = "competitor_inbound_norm_jobs.job_country_code";
-export const LOCATION_LABEL_COMPETITOR = "competitor_inbound_norm_jobs.job_country";
-export const LOCATION_COUNTRY_CODE_COMPETITOR = "competitor_inbound_norm_jobs.job_country_code";
-export const LOCATION_COUNTRY_LABEL_COMPETITOR = "competitor_inbound_norm_jobs.job_country";
+export const CATEGORY_ID_COMPETITOR = "Category ID";
+export const CATEGORY_LABEL_COMPETITOR = "Category Label";
+export const LOCATION_ID_COMPETITOR = "Job Country Code";
+export const LOCATION_LABEL_COMPETITOR = "Job Country";
+export const LOCATION_COUNTRY_CODE_COMPETITOR = "Job Country Code";
+export const LOCATION_COUNTRY_LABEL_COMPETITOR = "Job Country";
 
 export const CATEGORY_ID_IN_LOCATION_MAPPING = "location_mapping.talent_profile_id";
 
@@ -43,7 +43,7 @@ export const NEW_YORK_LOCATION_ID = "268";
 
 export const MULTISELECT_DROPDOWN_MENU_STYLE = {
   marginTop: "0",
-  zIndex: "3",
+  zIndex: "6",
 };
 
 export const MULTISELECT_OPTIONS_CONTAINER_STYLE = {
@@ -69,14 +69,12 @@ export const MULTISELECT_DROPDOWN_BUTTON_STYLE = {
 
 export const TABS = [
   {
-    ...PROGRAMMATIC_IDENTIFIERS,
     ...MARKET_INSIGHTS_IDENTIFIERS,
     label: "Overview",
     icon: "chart-in-box",
     activeIcon: "chart-in-box-blue",
   },
   {
-    ...PROGRAMMATIC_IDENTIFIERS,
     ...COMPETITOR_INSIGHTS_IDENTIFIERS,
     label: "Competitive Insights",
     title: "Market insights",

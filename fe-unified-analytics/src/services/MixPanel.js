@@ -1,6 +1,6 @@
 import mixpanel from "mixpanel-browser";
-import { EMAIL_LS_KEY, UNIFIED_ANALYTICS_ORIGIN } from "../constants/AppConstants";
-import { getItemFromLocalStorage } from "../helpers/commonHelper";
+import { LOCAL_STORAGE_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../constants/AppConstants";
+import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 import { getUserAndOtherAttributes } from "../utils/helpers";
 import { MIXPANEL_TOKEN } from "../constants/Environment";
 
@@ -48,7 +48,7 @@ const Mixpanel = {
           secure_cookie: true,
           persistence: "localStorage",
         });
-        const userId = getItemFromLocalStorage(EMAIL_LS_KEY);
+        const userId = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
         setTimeout(() => {
           mixpanel.identify(userId);
         }, 500);

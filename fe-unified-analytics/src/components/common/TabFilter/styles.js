@@ -1,5 +1,4 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const TabFilterContainer = styled.div`
   display: flex;
@@ -33,13 +32,6 @@ export const Option = styled.div`
     border-bottom-left-radius: 0;
     border-right: 0;
   }
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      padding: 0.5rem 1rem 1rem;
-    `}
 `;
 export const Text = styled.span`
   color: ${(props) => (props.active ? "#1D2939" : "#344054")};

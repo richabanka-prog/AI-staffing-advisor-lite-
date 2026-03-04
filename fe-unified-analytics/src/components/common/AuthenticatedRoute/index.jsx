@@ -7,16 +7,15 @@ import Loader from "../Loader";
 import {
   logoutFromUAApp,
   setLocalStorageFromCookies,
-} from "../../../helpers/authHelper";
+  fetchAndSaveAccessToken
+} from "../../../helpers/authHelpers";
 import {
   getItemFromLocalStorage,
   removeItemFromLocalStorage,
-} from "../../../helpers/commonHelper";
+} from "../../../helpers/localStorageHelpers";
 import {
-  ACCESS_TOKEN_LS_KEY,
-  REFRESH_TOKEN_LS_KEY,
+  LOCAL_STORAGE_KEYS,
 } from "../../../constants/AppConstants";
-import { handleFetchAndSaveAccessToken } from "../../../helpers/authHelper";
 import { getTokenExpirationTime } from "./helpers";
 
 const THIRTY_MINUTES = 30 * 60 * 1000;
@@ -27,38 +26,27 @@ const AuthenticatedRoute = ({ children }) => {
   useEffect(() => {
     setLocalStorageFromCookies();
 
-    if (!getItemFromLocalStorage(REFRESH_TOKEN_LS_KEY)) {
+    if (!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.REFRESH_TOKEN)) {
       console.log("RefreshToken not available");
       logoutFromUAApp();
       return;
     }
-    toggleLoggedIn(true);
-  }, []);
-
-  useEffect(() => {
     const checkTokenValidityAndRefresh = async () => {
-      const accessToken = getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY);
-      if (!!accessToken) {
-        const tokenExpirationTime = getTokenExpirationTime(accessToken);
-        const timeDiff = tokenExpirationTime - Date.now();
-        if (timeDiff <= THIRTY_MINUTES && timeDiff > 0) {
-          try {
-            removeItemFromLocalStorage("accessToken");
-            await handleFetchAndSaveAccessToken();
-          } catch (error) {
-            console.error("Failed to refresh access token:", error);
-          }
-        }
+      try {
+        removeItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN);
+        await fetchAndSaveAccessToken();
+        toggleLoggedIn(true);
+      } catch (error) {
+        console.error("Failed to fetch access token:", error);
+        toggleLoggedIn(false);
       }
     };
-
-    const tokenRefreshInterval = setInterval(
-      checkTokenValidityAndRefresh,
-      THIRTY_MINUTES
-    );
-
-    return () => clearInterval(tokenRefreshInterval);
-  }, []);
+    if (!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)) {
+      checkTokenValidityAndRefresh();
+    } else {
+      toggleLoggedIn(true);
+    }
+  }, [])
 
   if (!isLoggedIn) {
     return (

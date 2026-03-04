@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
-import { SocialAnalyticsReportContainer, EmptyContainer } from "./styles"
+import { SocialAnalyticsReportContainer } from "./styles"
+import { EmptyContainer } from '../styles';
 
 import DataTable from '../../../components/common/DataTable';
 import ReportsLoader from '../../../components/common/ReportsLoader';
@@ -34,7 +35,8 @@ const SocialAnalyticsReport = ({
 
   const {
     data: { data: { data: data = [] } = {} } = {},
-    status,
+    isPending: isLoading,
+    isError,
   } = useFetchReportData(
     buildApi({
       filters,
@@ -88,13 +90,13 @@ const SocialAnalyticsReport = ({
   }, []);
 
   useEffect(() => {
-    onLoad(status !== "success")
-  }, [onLoad, status])
+    onLoad(isLoading)
+  }, [onLoad, isLoading])
 
   return (
     <SocialAnalyticsReportContainer>
       {
-        (["loading"].includes(status)) && (
+        (isLoading && !isError) && (
           <ReportsLoader
             isDownloading={isDownloading}
             onDownload={onDownload}
@@ -102,7 +104,14 @@ const SocialAnalyticsReport = ({
         )
       }
       {
-        (["success", "idle", "error"].includes(status) && !!columns?.length) && (
+        (isError && !columns?.length) && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
+      }
+      {
+        (!isLoading && !!columns?.length) && (
           <DataTable
             data={data}
             columns={columns}
@@ -111,13 +120,6 @@ const SocialAnalyticsReport = ({
             pageSize={25}
             onPageCountChange={onPageCountChange}
           />
-        )
-      }
-      {
-        (["success", "idle", "error"].includes(status) && !columns?.length) && (
-          <EmptyContainer>
-            <EmptyText text="No data found" />
-          </EmptyContainer>
         )
       }
     </SocialAnalyticsReportContainer>

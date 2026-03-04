@@ -1,136 +1,213 @@
 import React, { useMemo, useState, useEffect } from "react";
 
 import {
+  TableWidgetContainer,
   Header,
   TitleContainer,
-  PaginationContainer,
-  SubHeaderContainer,
-  TableWrapper,
-  Note,
+  TitleSubtitleContainer,
+  Body,
   Subtitle,
-  HeaderContainer,
   TableContainer,
-  TitleTooltipContainer,
-  BottomNoteText,
-  BottomNoteContainer,
+  PaginationContainer,
+  FiltersContainer,
+  Note,
 } from "./styles";
 
+import Title from "../../../components/common/Title";
 import DataTable from "../../../components/common/DataTable";
 import Pagination from "../../../components/common/Pagination";
-import SearchBox from "../../../components/common/SearchBox";
-import Title from "../../../components/common/Title";
+import { default as SortFilters } from "./Filters";
 import WidgetDownload from "../../../components/common/WidgetDownload";
+import Dropdown from "../../../components/common/Dropdown";
+import InfoPopup from "../../../components/common/InfoPopup";
+import SearchBox from "../../../components/common/SearchBox";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
-import { getColumns } from "./helpers";
-import Tooltip from "../../../components/common/Tooltip";
-import Icon from "../../../components/common/Icon";
+import { getColumns, getOptionsFromFilters } from "./helpers";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import Mixpanel from "../../../services/MixPanel";
 
 const TableWidget = ({
-  data,
   config,
-  onDownload,
+  data,
+  filters,
+  onFilterChange,
+  onDownload
 }) => {
-  const [page, setPage] = useState(1);
-  const [pageCount, setPageCount] = useState(0);
+  const [selectedFilter, setSelectedFilter] = useState(null)
+  const [sortSelection, setSortSelection] = useState(null);
+  const [page, setPage] = useState(1)
+  const [pageCount, setPageCount] = useState(0)
   const [searchText, setSearchText] = useState("");
 
-  const filteredData = useMemo(() => {
-    if (!searchText) return data;
-    const localResults = data?.filter((item) =>
-      item?.[config?.searchKey]?.toLowerCase().includes(searchText.toLowerCase())
-    );
-    return localResults;
-  }, [data, searchText]);
-
   const columns = useMemo(() => {
-    return getColumns(config, filteredData);
-  }, [config, filteredData]);
+    return getColumns({ data, config, filter: selectedFilter });
+  }, [data, config, selectedFilter]);
+
+  const options = useMemo(() => {
+    if (!config?.filters?.length) return []
+    const entityFilter = config?.filters?.find(f => f?.name === "entity")
+    if (!!entityFilter) {
+      const opts = getOptionsFromFilters({ filters, filter: entityFilter })
+      return opts
+    }
+    return []
+  }, [config, JSON.stringify(filters)])
+
+  const handleFilterChange = (opt, filter) => {
+    onFilterChange([{
+
+      field: filter?.updateKey,
+      value: opt[filter.optionIdKey],
+    },
+    {
+      field: filter?.segmentUpdateKey,
+      value: opt[filter.optionValueKey],
+    }
+    ]);
+  };
+
+  const onSortFilterChange = (option) => {
+    if (onFilterChange) {
+      onFilterChange({
+        field: config?.sortFilterKey,
+        value: option?.key,
+      });
+      Mixpanel.trackEvent("Table widget sort Option selected", {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.key,
+      });
+    }
+  };
+
+  useEffect(() => {
+    if (!!filters?.sort && !!config?.sortOptions?.length)
+      setSortSelection(config.sortOptions.find((item) => item.key === filters.sort));
+  }, [filters, config?.sortOptions]);
+
+  useEffect(() => {
+    if (!!config && !!filters) {
+      const entityFilter = config?.filters?.find(f => f?.name === "entity")
+      const entityFilterOptions = options ? options : !!entityFilter?.getOptionsFromFilters ? filters?.[entityFilter?.optionsKey] : entityFilter?.options
+      const selected = entityFilterOptions?.find(o => o?.key === filters[entityFilter?.name])
+      if (!selected) return;
+      setSelectedFilter({
+        [entityFilter?.name]: selected
+      })
+    }
+  }, [filters, config, options])
 
   const totalRows = data?.[0]?.["Row Count"] || data?.length || 0;
 
   return (
-    <TableContainer>
+    <TableWidgetContainer showAllEntries={!!config?.showAllEntries}>
       <Header>
-        <HeaderContainer>
+        <TitleSubtitleContainer>
           <TitleContainer>
-            <TitleTooltipContainer>
-              <Title text={config?.title} />
-              {!!config?.infoText && (
-                <Tooltip text={config?.infoText} position={config?.tooltipStyle?.position} tooltipStyle={config?.tooltipStyle}>
-                  <Icon name="info" height={14} width={14} />
-                </Tooltip>
-              )}
-            </TitleTooltipContainer>
-            {!!onDownload && <WidgetDownload onDownload={onDownload} />}
+            {!!config?.showTitle && <Title text={config?.title || ""} />}
+            {
+              !!config?.infoText && (
+                <InfoPopup text={config?.infoText} />
+              )
+            }
+            {
+              !!config?.optionSelection && (
+                !!config?.filters?.length && config.filters.map(filter => (
+                  <Dropdown
+                    key={filter.name}
+                    options={options}
+                    idKey={filter?.optionIdKey || "display"}
+                    valueKey={filter?.optionValueKey || "display"}
+                    selected={selectedFilter?.[filter?.name]}
+                    onChange={(opt) => handleFilterChange(opt, filter)}
+                    customOptionsContainerStyle={{ width: "100%", maxHeight: "25vh" }}
+                  />
+                )
+                ))
+            }
           </TitleContainer>
           <Subtitle>{config?.subtitle}</Subtitle>
-        </HeaderContainer>
-       {config?.enableSearch && (
-          <SubHeaderContainer>
-          <SearchBox
-            placeholder={config?.searchPlaceholder}
+        </TitleSubtitleContainer>
+        <FiltersContainer>
+          {
+            (!!config?.sortSelection) && (
+              <SortFilters
+                options={config?.sortOptions}
+                selected={sortSelection}
+                onChange={onSortFilterChange}
+              />
+            )
+          }
+          {
+            (!!onDownload) && (
+              <WidgetDownload onDownload={onDownload} />
+            )
+          }
+        </FiltersContainer>
+      </Header>
+      <Body showAllEntries={!!config?.showAllEntries}>
+        {
+          config?.searchEnabled && (
+            <SearchBox
+              placeholder={config?.searchPlaceholder}
               value={searchText}
               autoFocus={false}
               clearIcon={true}
               onChange={setSearchText}
               searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "50%" }}
             />
-          </SubHeaderContainer>
-        )}
-      </Header>
-      {!!columns?.length && !!filteredData?.length && (
-        <TableWrapper>
-          <DataTable
-            data={filteredData || []}
-            columns={columns}
-            headerOptionsEnabled={false}
-            page={page}
-            isLoading={false}
-            onPageCountChange={(count) => {
-              setPageCount(count);
-              setPage(1);
-            }}
-            tableAdditionalWidth={100}
-          />
-        </TableWrapper>
-      )}
-      {(!filteredData?.length || !columns?.length) && 
-      
-        <WidgetEmptyState />
-      }
-      {pageCount > 1 && !!data?.length && (
-        <PaginationContainer>
-          <Note>
-            <strong>Note : </strong>
-            {(() => {
-              const pageSize = 10;
-              const displayedTotal = totalRows > 500 ? 500 : totalRows;
-              const startRecord = (page - 1) * pageSize + 1;
-              const endRecord = Math.min(page * pageSize, displayedTotal);
-              
-              if (totalRows > 500) {
-                return `Showing ${startRecord}-${endRecord} of first 500 records (${totalRows} total).`;
-              }
-              return `Showing ${startRecord}-${endRecord} of ${totalRows} records.`;
-            })()}
-          </Note>
-          <Pagination
-            pageCount={pageCount}
-            currentPage={page}
-            onPageChange={setPage}
-          />
-        </PaginationContainer>
-      )}
-      {config?.bottomNote && (
-        <BottomNoteContainer>
-         <Icon name="info" height={14} width={14} />
-         <BottomNoteText>
-            {config?.bottomNote}
-         </BottomNoteText>
-        </BottomNoteContainer>
-      )}
-    </TableContainer>
+          )
+        }
+        {
+          !!columns?.length && (
+            <TableContainer showAllEntries={!!config?.showAllEntries}>
+              <DataTable
+                data={data}
+                columns={columns}
+                headerOptionsEnabled={false}
+                page={page}
+                searchText={searchText}
+                onPageCountChange={(count) => {
+                  setPageCount(count)
+                  setPage(1)
+                }}
+              />
+            </TableContainer>
+          )
+        }
+        {
+          (pageCount > 1 && !!data?.length) && (
+            <PaginationContainer>
+              <Note>
+                <strong>Note : </strong>
+                {(() => {
+                  const pageSize = 10;
+                  const displayedTotal = totalRows > 500 ? 500 : totalRows;
+                  const startRecord = (page - 1) * pageSize + 1;
+                  const endRecord = Math.min(page * pageSize, displayedTotal);
+
+                  if (totalRows > 500) {
+                    return `Showing ${startRecord}-${endRecord} of first 500 records (${totalRows} total).`;
+                  }
+                  return `Showing ${startRecord}-${endRecord} of ${totalRows} records.`;
+                })()}
+              </Note>
+              <Pagination
+                pageCount={pageCount}
+                currentPage={page}
+                onPageChange={setPage}
+              />
+            </PaginationContainer>
+          )
+        }
+        {
+          (!data?.length && !columns?.length) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
+    </TableWidgetContainer>
   );
 };
 

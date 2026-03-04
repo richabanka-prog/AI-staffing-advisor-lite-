@@ -18,7 +18,7 @@ export const Header = styled.div`
   padding-right: 1rem;
 `
 
-export const ContentContainer = styled.div`
+export const Body = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -44,7 +44,7 @@ export const Filters = styled.div`
   align-items: center;
   gap: 1rem;
 `;
-export const Body = styled.div`
+export const ContentContainer = styled.div`
   flex: 1;
   display: flex;
   align-items: center;
@@ -66,9 +66,6 @@ export const Label = styled.label`
   font-weight: 400;
   font-size: 0.8rem;
   gap: 0.5rem;
-`;
-export const DetailedInsightsContainer = styled.a`
-  align-self: flex-end;
 `;
 export const Legend = styled.span`
   display: flex;
@@ -110,11 +107,6 @@ export const LegendContainer = styled.div`
       gap: 1rem;
       margin-right: 0rem;
     `}
-`;
-export const DownloadContainer = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 1rem;
 `;
 
 export const DropdownContainer = styled.div`

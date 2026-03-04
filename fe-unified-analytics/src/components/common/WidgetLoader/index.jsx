@@ -1,13 +1,19 @@
-import { WigdetLoaderContainer, Bar } from "./styles";
+import {
+  WigdetLoaderContainer,
+  Bar,
+  SpinnerContainer
+} from "./styles";
 
-const WidgetLoader = () => {
+const WidgetLoader = ({ style }) => {
   return (
-    <WigdetLoaderContainer>
-      {
-        Array.from({ length: 3 }).map((_, index) => (
-          <Bar key={index} />
-        ))
-      }
+    <WigdetLoaderContainer style={style}>
+      <SpinnerContainer>
+        {
+          Array.from({ length: 3 }).map((_, index) => (
+            <Bar key={index} />
+          ))
+        }
+      </SpinnerContainer>
     </WigdetLoaderContainer>
   );
 }

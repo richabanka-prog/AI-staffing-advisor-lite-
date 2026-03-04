@@ -6,12 +6,14 @@ import HSMap from "highcharts/modules/map";
 import HighchartsSankey from "highcharts/modules/sankey";
 import variablePie from "highcharts/modules/variable-pie";
 import highcharts3d from "highcharts/highcharts-3d";
+import HCBellcurve from "highcharts/modules/histogram-bellcurve";
 
 Heat(Highcharts);
 HSMap(Highcharts);
 HighchartsSankey(Highcharts);
 variablePie(Highcharts);
 highcharts3d(Highcharts);
+HCBellcurve(Highcharts);
 
 const Chart = ({
   options,

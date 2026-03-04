@@ -25,25 +25,17 @@ import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
   marginTop: "1rem",
 };
 
-const getCustomOptionStyle = (uiConfig) => {
-  if (uiConfig?.width > DEVICE_SIZES_PX.MOBILE) {
-    return { minWidth: "100%" };
-  }
-  return {};
-};
-
 const PeriodOverPeriodWidget = ({
   data,
   config,
   filters,
-  uiConfig,
   onFilterChange,
   onDownload
 }) => {
@@ -53,20 +45,20 @@ const PeriodOverPeriodWidget = ({
 
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
-    onTrackMixPanelEvent("Period Over Period Comparison Selected", {
+    Mixpanel.trackEvent("Period Over Period Comparison Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Screen name": config?.screenName || "Programmatic Analytics",
-      "Option Selected": option?.display,
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.display,
     });
   };
 
   const onPeriodChange = (option) => {
     setPeriodOption(option);
     const cacheTableValue = getCacheTableValue(option, filters);
-    onTrackMixPanelEvent("Period Over Period Comparison Selected", {
+    Mixpanel.trackEvent("Period Over Period Comparison Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Screen name": config?.screenName || "Programmatic Analytics",
-      "Option Selected": option?.display,
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.display,
     });
 
     if (!!onFilterChange) {
@@ -90,7 +82,6 @@ const PeriodOverPeriodWidget = ({
         data,
         config,
         selectedOption: trendAnalysisOption,
-        uiConfig,
         timeFilter,
         weekStartDay: filters?.weekStartDay,
       });
@@ -101,7 +92,6 @@ const PeriodOverPeriodWidget = ({
   }, [data,
     trendAnalysisOption,
     config,
-    uiConfig,
     timeFilter,
     filters?.weekStartDay
   ]);
@@ -142,15 +132,6 @@ const PeriodOverPeriodWidget = ({
                 valueKey="display"
                 selected={trendAnalysisOption}
                 onChange={onMetricChange}
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
-                style={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 3 } : {}
-                }
-                uiConfig={uiConfig}
               />
             )
           }
@@ -169,32 +150,20 @@ const PeriodOverPeriodWidget = ({
                     })
                   }
                   if (!!option) {
-                    onTrackMixPanelEvent("Period over period widget time Option Selected", {
+                    Mixpanel.trackEvent("Period over period widget time Option Selected", {
                       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                      "Screen name": config?.screenName || "Programmatic Analytics",
-                      "Selection Made": option?.key,
+                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.key,
                     });
                   }
                 }}
-                customOptionsContainerStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? {
-                      right: 0,
-                    }
-                    : {}
-                }
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
               />
             )
           }
         </TitleContainer>
         <LegendsContainer>
           {
-            getCurrentDateLegend(filters, uiConfig)
+            getCurrentDateLegend(filters)
           }
           {
             !!config?.periodSelection && (
@@ -203,22 +172,11 @@ const PeriodOverPeriodWidget = ({
                 idKey="value"
                 valueKey="display"
                 displayFormatter={(periodFilter) =>
-                  getPeriodCompareLegend(periodFilter, uiConfig)
+                  getPeriodCompareLegend(periodFilter)
                 }
                 selected={periodOption}
                 onChange={onPeriodChange}
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
-                customOptionStyle={getCustomOptionStyle(uiConfig)}
-                style={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? { zIndex: 2 }
-                    : {}
-                }
-                uiConfig={uiConfig}
+                customOptionStyle={{ minWidth: "100%" }}
               />
             )
           }

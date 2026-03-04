@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../../../constants/AppConstants";
 import { FilterLabelContainer, Text } from "../../../../../components/common/FilterLabel/styles";
 import { Box } from "../../../../../components/common/Tooltip/styles"
 
@@ -144,6 +143,8 @@ export const Footer = styled.div`
 
     img {
       animation: rotate 3s linear infinite;
+      width: 16px;
+      height: 16px;
     }
   }
 `

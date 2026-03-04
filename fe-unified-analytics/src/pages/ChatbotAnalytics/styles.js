@@ -16,14 +16,7 @@ export const ChatbotAnalyticsContainer = styled.div`
     align-items: center;
   }
 `
-export const FiltersContainer = styled.div`
-  display: flex;
-  align-items: center;
-  /* justify-content: space-between; */
-  /* padding-top: 1rem; */
-`
-
-export const ContentContainer = styled.div`
+export const Body = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -57,22 +50,4 @@ export const Row = styled.div`
   &:first-child {
     max-height: 460px;
   }
-`;
-
-export const SkeletonContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  border-radius: 1rem;
-  overflow: hidden;
-  background-color: #ffffff;
-`;
-
-export const LoadingContainer = styled.div`
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 1rem;
-  background-color: #ffffff;
 `;

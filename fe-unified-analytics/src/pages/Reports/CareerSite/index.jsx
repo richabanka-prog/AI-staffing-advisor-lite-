@@ -2,9 +2,11 @@ import React, { useEffect, useMemo } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 import { CareerSiteContainer } from "./styles"
+import { EmptyContainer } from '../styles';
 
 import DataTable from '../../../components/common/DataTable';
 import ReportsLoader from '../../../components/common/ReportsLoader';
+import EmptyText from '../../../components/common/EmptyText';
 
 import { CAREER_SITE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchReportData } from '../../../api/reports';
@@ -25,16 +27,14 @@ const CareerSiteReport = ({
   onLoad,
   onDownload
 }) => {
-  const { reports } =
-    useGlobalDataStore(
-      useShallow((state) => ({
-        reports: state.reports,
-      }))
-    );
+  const { reports } = useGlobalDataStore(useShallow((state) => ({
+    reports: state.reports,
+  })))
 
   const {
     data: { data: { data: data = [] } = {} } = {},
-    status
+    isPending: isLoading,
+    isError,
   } = useFetchReportData(
     buildApi({
       filters,
@@ -89,13 +89,13 @@ const CareerSiteReport = ({
   }, []);
 
   useEffect(() => {
-    onLoad(status !== "success")
-  }, [onLoad, status])
+    onLoad(isLoading)
+  }, [onLoad, isLoading])
 
   return (
     <CareerSiteContainer>
       {
-        (status !== "success") && (
+        (isLoading && !isError) && (
           <ReportsLoader
             isDownloading={isDownloading}
             onDownload={onDownload}
@@ -103,7 +103,14 @@ const CareerSiteReport = ({
         )
       }
       {
-        (status === "success" && !!columns?.length) && (
+        (isError && !columns?.length) && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
+      }
+      {
+        (!isLoading && !!columns?.length) && (
           <DataTable
             data={data}
             columns={columns}

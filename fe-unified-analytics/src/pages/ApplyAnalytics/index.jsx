@@ -642,8 +642,7 @@ const ApplyAnalytics = () => {
           </LeftWrapper>
 
           <Datepicker
-            // selected={selectedDate}
-            className="Datepicker__mobile"
+          // selected={selectedDate}
           // onChange={onDateChange}
           // disabled={filtersDisabled}
           />
@@ -1481,7 +1480,7 @@ const ApplyAnalytics = () => {
             </StyledTable>
           </BreakdownSectionContainer>
         </Section>
-      {/* <Footer>
+        {/* <Footer>
         © 2025 Joveo.com | Terms of Service | Privacy Policy
       </Footer> */}
       </MainContent>

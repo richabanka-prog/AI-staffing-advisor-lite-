@@ -1,10 +1,9 @@
 import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
-import { SaveScheduleContainer, Text } from "../../components/common/Subheader/styles";
+import { SaveScheduleContainer } from "../../components/common/Subheader/styles";
 
 export const CareerAndJobSiteContainer = styled.div`
   width: 100%;
-  height: 100vh;
+  height: calc(100vh - 2rem);
   overflow-y: scroll;
   padding: 2rem;
   display: flex;
@@ -12,35 +11,55 @@ export const CareerAndJobSiteContainer = styled.div`
   gap: 1rem;
   overflow-x: hidden;
 
-  @media screen and ${devices.mobile}{
-    padding: 1rem 0;
+  .WidgetDownloadModal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 `
-export const ContentContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1rem 0;
-`
-export const HeaderContainer = styled.div`
+export const Header = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
   padding-bottom: 1rem;
+
   ${SaveScheduleContainer} {
     margin-top: ${props => props.isTabView ? "-5.5rem" : "0"};
-    @media screen and ${devices.mobile}{
-      margin-top: 0rem;
-    }
-  }
-  ${Text} {
-    /* margin-top: ${props => props.isTabView ? "2rem" : "3rem"}; */
-
-    @media screen and ${devices.mobile}{
-      margin-top: 0rem;
-    }
   }
 `
+export const Body = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  height: 100%;
+  overflow-y: scroll;
+`
+export const Row = styled.div`
+  display: flex;
+  gap: 1.5rem;
+
+  & > * {
+    width: 100%;
+    min-height: 350px;
+    max-height: 400px;
+    height: 100%;
+  }
+
+  &:first-child {
+    max-height: 360px;
+  }
+
+  ${({ shouldLimitHeight }) => shouldLimitHeight && `
+    &:last-child {
+      max-height: none;
+
+      & > * {
+        max-height: none;
+      }
+    }
+  `}
+`;
 export const EmptyContainer = styled.div`
   min-height: 70vh;
   display: flex;
@@ -55,19 +74,11 @@ export const TabContainer = styled.div`
   padding: 6px;
   width: fit-content;
   border-radius: 6px;
+
   div {
     gap: 4px;
-    @media screen and ${devices.mobile} {
-      display: flex;
-      width: 100%;
-    }
   }
   a {
     text-decoration: none;
-  }
-  @media screen and ${devices.mobile} {
-    display: flex;
-    width: 100%;
-    position: static;
   }
 `;

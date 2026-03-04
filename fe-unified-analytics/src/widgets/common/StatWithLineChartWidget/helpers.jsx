@@ -1,0 +1,415 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { compareAsc, format, subMonths } from "date-fns";
+
+import ChartTooltip from "../../../components/common/ChartTooltip";
+import {
+  formatNumberThousandSeparated,
+  formatNumberThousandSeparatedWithoutCurrency,
+  getCurrencyKey,
+  getDateStringFromMonthAndYear,
+} from "../../../utils/helpers";
+import { CHART_X_AXIS_LABEL_STYLES, CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
+import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { formatDiff } from "../../../utils/formatters";
+
+const gradient = {
+  linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
+  stops: [
+    [0, "#F57850"],
+    [1, "#89CB8C"],
+  ],
+};
+
+const isDataSame = (data) => {
+  return data.every((item, index, arr) => index > 0 ? item === arr[index - 1] : true)
+}
+
+const getPrefix = (type) => {
+  if (type === "percentage") {
+    return "%";
+  }
+  if (type === "time") {
+    return "s";
+  }
+  return "";
+}
+
+const formatDate = (timestamp) => {
+  const date = new Date(timestamp);
+  const day = date.getUTCDate();
+  const month = date.toLocaleString("default", {
+    month: "short",
+    timeZone: "UTC",
+  });
+  const year = date.getUTCFullYear();
+  return `${day} ${month}, ${year}`;
+};
+
+const parseSeconds = (secondsValue) => {
+  const date = new Date(secondsValue * 1000);
+  const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
+  return `${hours !== "00" ? hours + "h " : ""}${mins}m  ${seconds}s`
+}
+
+const parseSecondsForLabel = (secondsValue, decimalPlaces = 0) => {
+  if (secondsValue <= 60) return `${(secondsValue).toFixed(decimalPlaces)}s`
+  return parseSeconds(secondsValue)
+}
+
+const getDiffPercentage = (data, config) => {
+  const prev = data.filter(item => item[config?.prevCurrentKey] === "Previous")
+  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
+  if (!current?.length) return 0;
+  const prevAvg = prev.reduce((acc, item) => acc + item[config?.yAxisKey], 0) / prev.length
+  const currentAvg = current.reduce((acc, item) => acc + item[config?.yAxisKey], 0) / current.length
+  const diff = parseFloat(currentAvg) - parseFloat(prevAvg)
+  const diffPercentage = (diff / prevAvg) * 100
+  return diffPercentage;
+}
+
+export const getScore = (data, config, filter) => {
+  if (!data?.length || !config) return null
+
+  let yAxisKey, type;
+
+  if (filter) {
+    ({ key: yAxisKey, type } = filter);
+  } else {
+    yAxisKey = config.yAxisKey;
+    type = config.yAxisType;
+  }
+
+  if (!yAxisKey) {
+    return null;
+  }
+
+  let dataToParse = data
+
+  const currentData = data.filter(item => item[config?.prevCurrentKey] === "Current")
+
+  if (config?.parseDiffFromPrevious) {
+    dataToParse = currentData
+  }
+
+  if (!dataToParse?.length) {
+    return null;
+  }
+
+  if (!config?.scoreParseType) {
+    const lastObj = dataToParse.at(-1)
+    let value = lastObj[yAxisKey]
+    if (config?.currencyKey) {
+      const currencyKey = getCurrencyKey([lastObj])
+      value = formatNumberThousandSeparated(value, currencyKey)
+    }
+    return {
+      value,
+      diff: formatDiff({
+        diff: value,
+        type: config?.diffType,
+      }),
+    };
+  }
+  if (config?.scoreParseType === "sum") {
+    const sum = dataToParse?.reduce((acc, item) => acc + item[yAxisKey], 0)
+    return {
+      value: formatNumberThousandSeparatedWithoutCurrency(sum, "standard", 0, 0),
+      diff: formatDiff({
+        diff: sum,
+        type: config?.diffType,
+      }),
+    }
+  }
+  if (config?.scoreParseType === "averageTime") {
+    const average = dataToParse?.reduce((acc, item) => acc + item[yAxisKey], 0) / dataToParse?.length
+    const diffPercentage = getDiffPercentage(data, config)
+    return {
+      value: parseSecondsForLabel(average, 1),
+      diff: formatDiff({
+        diff: Number(diffPercentage.toFixed(2)),
+        type: config?.diffType,
+      }),
+    }
+  }
+  if (config?.scoreParseType === "averagePercentage") {
+    const average = dataToParse?.reduce((acc, item) => acc + item[yAxisKey], 0) / dataToParse?.length
+    return {
+      value: `${(Number(average) * 100).toFixed(2)} %`,
+      diff: formatDiff({
+        diff: average,
+        type: config?.diffType,
+      }),
+    }
+  }
+}
+
+const getSeriesData = (data, config, filter) => {
+  let yAxisKey, type, display;
+
+  if (filter) {
+    ({ key: yAxisKey, type, display } = filter);
+  } else {
+    yAxisKey = config.yAxisKey;
+    type = config.yAxistype;
+    display = config?.title;
+  }
+
+  if (!yAxisKey) {
+    return null;
+  }
+
+  let seriesData = [];
+
+  if (config?.multi) {
+    seriesData = config?.seriesDataMap.map((mapItem) => ({
+      name: mapItem?.display,
+      yAxis: mapItem?.axis,
+      data: data?.map((dataItem) => ({
+        y:
+          mapItem?.type === "percentage"
+            ? Number(dataItem[yAxisKey]).toFixed(2) * 100
+            : dataItem[mapItem?.key],
+        x: Date.parse(dataItem[config.xAxisKey]),
+      })),
+      color: mapItem?.color,
+      tooltip: {
+        valueSuffix: mapItem?.type,
+      },
+      marker: {
+        enabled: false
+      },
+    }));
+  } else {
+    seriesData = [
+      {
+        name: display,
+        data: data?.map((item) => ({
+          y: item[yAxisKey],
+          x:
+            config?.xAxisType === "month"
+              ? Date.parse(
+                getDateStringFromMonthAndYear(
+                  item[config.dateMonthKey],
+                  item[config.dateYearKey]
+                )
+              )
+              : Date.parse(item[config.xAxisKey]),
+        })),
+        color: isDataSame(
+          data?.map((item) => item[yAxisKey])
+        )
+          ? "#F57850"
+          : gradient,
+        marker: {
+          enabled: false,
+        },
+      },
+    ];
+  }
+  seriesData.forEach(series => {
+    series.data.sort((a, b) => compareAsc(new Date(a.x), new Date(b.x)));
+  });
+  return seriesData;
+}
+
+const getYAxisData = (data, config, filter) => {
+  if (!data?.length || !config) return null;
+
+  let yAxisKey, type;
+
+  if (filter) {
+    ({ key: yAxisKey, type } = filter);
+  } else {
+    yAxisKey = config.yAxisKey;
+    type = config.yAxistype;
+  }
+
+  if (!yAxisKey) {
+    return null;
+  }
+
+  if (config?.multi) {
+    const yAxisSeriesData = config?.seriesDataMap.map((item, index) => ({
+      title: {
+        enabled: true,
+        text: item?.display,
+      },
+      visible: true,
+      lineColor: "rgba(0, 0, 0, 0.12)",
+      lineWidth: 1,
+      labels: {
+        style: CHART_X_AXIS_LABEL_STYLES,
+        formatter: function () {
+          if (item?.type === "percentage") {
+            return `${Number(this.value).toFixed(0)}${getPrefix(item?.type)}`
+          }
+          return this.value;
+        },
+      },
+      gridLineWidth: 0,
+      min: 0,
+      opposite: index === 0,
+    }));
+    return yAxisSeriesData;
+  }
+  return {
+    title: {
+      enabled: false,
+    },
+    visible: config?.enableYAxis ? true : false,
+    lineColor: "rgba(0, 0, 0, 0.12)",
+    lineWidth: 1,
+    labels: {
+      style: CHART_X_AXIS_LABEL_STYLES,
+      formatter: function () {
+        return parseSecondsForLabel(this.value);
+      },
+    },
+    gridLineWidth: 0,
+    min: 0,
+  }
+}
+
+export const constructChart = ({ data, config, filter, currencySign }) => {
+  if (!data?.length || !config) return null;
+
+  let yAxisKey, type, hasDummyPoint;
+
+  if (filter) {
+    ({ key: yAxisKey, type } = filter);
+  } else {
+    yAxisKey = config.yAxisKey;
+    type = config.yAxistype;
+  }
+
+  if (!yAxisKey) return null;
+
+  if (config?.parseDiffFromPrevious) {
+    data = data.filter(
+      (item) =>
+        item[config?.prevCurrentKey] ===
+        "Current"
+    );
+    if (!data?.length) return null;
+  }
+
+  const seriesData = getSeriesData(data, config, filter)
+
+  const xAxisMin = (() => {
+    if (seriesData?.length === 1) {
+      if (seriesData[0]?.data?.length === 1) {
+        return seriesData[0]?.data[0]?.x
+      }
+    }
+    return undefined
+  })()
+
+  if (seriesData?.length === 1) {
+    if (seriesData[0]?.data?.length === 1) {
+      const x = seriesData[0].data[0].x
+      const y = seriesData[0].data[0].y
+      const subtractedDate = subMonths(new Date(x), 1)
+      hasDummyPoint = true
+      seriesData[0].data = [
+        {
+          y: y,
+          x: Date.parse(subtractedDate),
+        },
+        {
+          y: y,
+          x,
+        }
+      ]
+    }
+  }
+
+  return {
+    chart: {
+      type: "spline",
+      height: config?.chartHeight || 220,
+      borderRadius: "0.5rem",
+    },
+    credits: {
+      enabled: false,
+    },
+    title: {
+      text: "",
+    },
+    yAxis: getYAxisData(data, config, filter),
+    xAxis: [
+      {
+        type: "datetime",
+        tickLength: 0.8,
+        startOnTick: true,
+        endOnTick: true,
+        min: xAxisMin,
+        lineColor: "rgba(0, 0, 0, 0.12)",
+        lineWidth: 1,
+        labels: {
+          style: CHART_X_AXIS_LABEL_STYLES,
+          formatter: function () {
+            if (hasDummyPoint) {
+              if (!!this.isFirst) return ""
+            }
+            const d = parseDateToCurrentTimezone(this.value, "T");
+            const month = format(d, "MMM");
+            if (config?.xAxisType === "month") {
+              return month;
+            } else {
+              return `${d.getUTCDate()} ${month}`;
+            }
+          },
+        },
+      },
+    ],
+    tooltip: {
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      formatter: function () {
+        const d = parseDateToCurrentTimezone(this.x, "T");
+        const formattedMonth = format(d, "MMM, yyyy");
+        const title = config?.xAxisType === "month" ? formattedMonth : formatDate(this.x)
+        const formattedValue = formatNumberThousandSeparatedWithoutCurrency(
+          this.y
+        );
+        const suffix = config?.multi
+          ? this.series.tooltipOptions?.valueSuffix
+          : config?.scoreType;
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={title}
+            label={
+              config?.xAxisType === "month" ? this.series.name : this?.series?.name || ""
+            }
+            value={
+              config?.xAxisType === "month"
+                ? formatNumberThousandSeparated(
+                  this.y,
+                  CURRENCY_SIGN_TO_KEY_MAP[currencySign]
+                )
+                : `${formattedValue}${getPrefix(suffix)}`
+            }
+          />
+        );
+      },
+    },
+    legend: {
+      enabled: false,
+    },
+
+    plotOptions: {
+      line: {
+        marker: {
+          enabled: false,
+        },
+      },
+      series: {
+        label: {
+          enabled: false,
+        },
+      },
+    },
+    series: seriesData,
+  };
+};

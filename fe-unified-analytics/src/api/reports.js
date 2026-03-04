@@ -1,130 +1,61 @@
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
-import { getLookerData, getCIFFields, getReportsData, getUTMTags } from '../services/apis';
-import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, LOOKER_FILTER_KEYS } from "../constants/AppConstants"
-import { withTracing } from '../utils/helpers';
-import { getItemFromLocalStorage } from '../helpers/commonHelper';
+import { getReportsData, getUTMTags, getCIFFields } from '../apiHandlers/reports';
+import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants"
+import { getItemFromLocalStorage } from '../helpers/localStorageHelpers';
 
 export const useFetchReportData = (api) => {
-  return useQuery(
-    api.queryKey,
-    () => getReportsData({
+  return useQuery({
+    queryKey: api.queryKey,
+    queryFn: () => getReportsData({
       payload: api.payload,
       apiIdentifier: api.apiIdentifier,
       params: {
         format: "json"
       },
     }),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!api.payload && !!api.apiIdentifier && !!api.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
-    }
-  );
+    staleTime: Infinity,
+    retry: 1,
+    enabled: !!api.payload && !!api.apiIdentifier && !!api.enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+  });
 }
 
 export const useFetchConversionMetrics = (api) => {
-  return useQuery(
-    api.queryKey,
-    () => getReportsData({
+  return useQuery({
+    queryKey: api.queryKey,
+    queryFn: () => getReportsData({
       payload: api.payload,
       apiIdentifier: api.apiIdentifier,
       params: {
         format: "json"
       },
     }),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!api.payload && !!api.apiIdentifier && !!api.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
-    }
-  );
-}
-
-export const useFetchCIFFields = ({ clientId, enabled }) => useQuery(
-  ['cifFields', clientId],
-  () => (
-    getCIFFields(clientId)
-  ),
-  {
     staleTime: Infinity,
     retry: 1,
-    enabled: !!clientId && !!enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
-  },
-);
+    enabled: !!api.payload && !!api.apiIdentifier && !!api.enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+  });
+}
+
+export const useFetchCIFFields = ({ clientId, enabled }) => useQuery({
+  queryKey: ['cifFields', clientId],
+  queryFn: () => (
+    getCIFFields(clientId)
+  ),
+  staleTime: Infinity,
+  retry: 1,
+  enabled: !!clientId && !!enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+});
 
 export const useFetchUtmTags = ({ clientId, params, enabled }) => {
-  const isEnabled = !!clientId && !!enabled && !!params && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+  const isEnabled = !!clientId && !!enabled && !!params && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
 
-  return useQuery(
-    ['utmTags', { clientId, params }],
-    () => (
+  return useQuery({
+    queryKey: ['utmTags', { clientId, params }],
+    queryFn: () => (
       getUTMTags({ clientId, params })
     ),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: isEnabled
-    }
-  );
-}
-
-export const useFetchJobPerformanceData = (payload, filters) => {
-  const enabled = !!filters && !!payload && (
-    !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
-    !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
-    !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
-  )
-
-  return useQuery(
-    ['jobPerformance', { ...filters }],
-    () => (
-      withTracing(getLookerData, payload)
-    ),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!payload && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
-    },
-  );
-}
-
-export const useFetchCareerSiteData = (payload, filters) => {
-  const enabled = !!filters && !!payload && (
-    !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
-    !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
-    !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
-  )
-
-  return useQuery(
-    ['careerSite', { ...filters }],
-    () => (
-      withTracing(getLookerData, payload)
-    ),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: enabled && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
-    },
-  );
-}
-
-export const useFetchJobPerformanceMetrics = (payload, filters) => {
-  const enabled = !!filters && !!payload && (
-    !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
-    !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
-    !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
-  )
-
-  return useQuery(
-    ['jobMetrics', { ...filters }],
-    () => (
-      withTracing(getLookerData, payload)
-    ),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: enabled && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
-    }
-  );
+    staleTime: Infinity,
+    retry: 1,
+    enabled: isEnabled
+  });
 }

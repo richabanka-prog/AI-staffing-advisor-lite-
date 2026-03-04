@@ -1,36 +1,43 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
-  Routes,
   useSearchParams,
-  Route,
-  Outlet,
   useLocation,
   useNavigate
 } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
-import { format, parse } from "date-fns";
+import {
+  startOfMonth,
+  subMonths,
+  isSameDay,
+  isAfter,
+  format,
+  parse,
+} from "date-fns";
 
 import {
   MarketInsightsContainer,
   Title,
   FiltersContainer,
   EmptyContainer,
-  HeaderContainer,
+  Header,
   TabsContainer,
-  ContentContainer,
   Filters,
   Label,
-  ContentWrapper,
-  LockedContainer
+  LockedContainer,
+  Body,
+  Row,
 } from "./styles";
 
-import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 import PremiumFeature from "../../components/common/PremiumFeature";
 import Loader from "../../components/common/Loader";
 import Tab from "../../components/common/Tab";
 import Locked from "../../components/common/Locked";
 import CountryFilter from "./CountryFilter";
+import WidgetLoader from "../../components/common/WidgetLoader";
+import WidgetSkeleton from "../../components/common/WidgetSkeleton";
+import ReportDownloadForm from "../Reports/ReportDownloadForm";
+import Modal from "../../components/common/Modal";
 
 import {
   CATEGORY_ID,
@@ -46,7 +53,6 @@ import {
   LOCATION_ID_COMPETITOR,
   LOCATION_LABEL_COMPETITOR,
   CATEGORY_ID_COMPETITOR,
-  CATEGORY_ID_IN_LOCATION_MAPPING,
   DEFAULT_CATEGORY_ID,
   DEFAULT_CATEGORY_LABEL,
   DEFAULT_LOCATION_ID,
@@ -57,93 +63,134 @@ import {
   LOCATION_COUNTRY_CODE_COMPETITOR,
   LOCATION_COUNTRY_LABEL_COMPETITOR,
 } from "./constants";
-import { getAgencyId, dropdownFormatter, UPDATED_AT_KEY } from "./helpers";
+import {
+  getAgencyId,
+  dropdownFormatter,
+  UPDATED_AT_KEY,
+  getOrderedWidgets,
+  buildPayload,
+  parseDownloadedFile,
+  getLocalFilters,
+} from "./helpers";
 
 import {
-  DEVICE_SIZES_PX,
-  LOOKER_FILTER_KEYS,
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
+  GLOBAL_FILTER_KEYS,
+  MARKET_INSIGHTS_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
 import {
   useFetchCategories,
+  useFetchMarketLocations
+} from "../../api/marketingInsights";
+import {
   useFetchCompetitors,
   useFetchCompetitorsLocations,
   useFetchLastUpdatedAt,
-  useFetchMarketLocations
-} from "../../api/marketingInsights";
+} from "../../api/competitorInsights";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { buildCategoriesPayload, buildCompetitorsLocationsPayload, buildCompetitorsPayload, buildLastUpdatedAtPayload, buildMILocationsPayload } from "./apiHelpers";
-import { COMPETITOR_INSIGHTS_ROUTE, COMPETITOR_INSIGHTS_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
+import {
+  buildCategoriesPayload,
+  buildCompetitorsLocationsPayload,
+  buildCompetitorsPayload,
+  buildLastUpdatedAtPayload,
+  buildMILocationsPayload,
+} from "./apiHelpers";
+import { COMPETITOR_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
+import { downloadWidget } from "../../apiHandlers/common";
+import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
+import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
+import { getDashboardIdForProduct } from "../../utils/helpers";
+import { HIRING_DIFFICULTY_BREAKDOWN_CONFIG_MAP } from "./apiBuilders/MarketInsights/HiringDifficultyBreakdown";
 
 const MarketInsights = () => {
   let [searchParams, setSearchParams] = useSearchParams();
   const locationGlobal = useLocation();
   const navigate = useNavigate();
 
-
   const {
-    models,
-    dashboards,
     hierarchy,
-    showCompetitorInsights
+    dashboards,
+    products,
   } = useGlobalDataStore(
     useShallow((state) => ({
-      models: state.models,
-      dashboards: state.dashboards,
       hierarchy: state.hierarchy,
-      showCompetitorInsights: state.showCompetitorInsights
+      dashboards: state.dashboards,
+      products: state.products
     }))
   );
 
   const {
     globalFilters,
-    embedUrl,
-    currentProduct,
-    setEmbedUrl,
-    setCurrentProduct
   } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
-      embedUrl: state.embedUrl,
-      setEmbedUrl: state.setEmbedUrl,
-      setCurrentProduct: state.setCurrentProduct,
-      currentProduct: state.currentProduct
     }))
   );
 
   const [category, setCategory] = useState("");
   const [location, setLocation] = useState("");
   const [selectedTab, setSelectedTab] = useState("");
+  const [localFilters, setLocalFilters] = useState(null)
+  const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
+  const [isDownloading, toggleDownloading] = useState(false);
+  const [widgetToDownload, setWidgetToDownload] = useState(null);
+
+  const productId = !!selectedTab ? (selectedTab === TABS[0]?.label ? MARKET_INSIGHTS_IDENTIFIERS.productKey : COMPETITOR_INSIGHTS_IDENTIFIERS.productKey) : ""
+
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isPending: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId })
+  });
 
   const agencyId = getAgencyId({ hierarchy, filters: globalFilters })
 
-  const { data: { data: categoryList = [] } = [], isLoading: isCategoriesLoading } =
+  const {
+    data: { data: { data: categoryList = [] } = {} } = {},
+    isLoading: isCategoriesLoading
+  } =
     useFetchCategories(
-      buildCategoriesPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
+      buildCategoriesPayload({ filters: globalFilters }),
       selectedTab === TABS[0].label ? true : !!agencyId
     );
 
-  const { data: { data: miLocationList = [] } = [], isLoading: isMiLocationsLoading } =
+  const {
+    data: { data: { data: miLocationList = [] } = {} } = {},
+    isLoading: isMiLocationsLoading
+  } =
     useFetchMarketLocations(
-      buildMILocationsPayload(category, { ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
+      buildMILocationsPayload({ categoryId: category, filters: globalFilters }),
       selectedTab === TABS[0].label
     );
 
-  const { data: { data: competitors = [] } = [], isLoading: isCompetitorsLoading } =
+  const {
+    data: { data: { data: competitors = [] } = {} } = {},
+    isLoading: isCompetitorsLoading
+  } =
     useFetchCompetitors(
-      buildCompetitorsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
-      selectedTab === TABS[1].label
+      buildCompetitorsPayload({ filters: globalFilters }),
+      selectedTab === TABS[1].label && !!agencyId
     );
 
-  const { data: { data: competitorsLocations = [] } = [], isLoading: isCompetitorsLocationsLoading } =
+  const {
+    data: { data: { data: competitorsLocations = [] } = {} } = {},
+    isLoading: isCompetitorsLocationsLoading
+  } =
     useFetchCompetitorsLocations(
-      buildCompetitorsLocationsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
-      selectedTab === TABS[1].label
+      buildCompetitorsLocationsPayload({ filters: globalFilters }),
+      selectedTab === TABS[1].label && !!agencyId
     );
 
-  const { data: { data: lastUpdatedAt = [] } = [] } =
+  const {
+    data: { data: { data: lastUpdatedAt = [] } = {} } = {},
+  } =
     useFetchLastUpdatedAt(
-      buildLastUpdatedAtPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
+      buildLastUpdatedAtPayload({ filters: globalFilters }),
+      selectedTab === TABS[1].label && !!agencyId
     );
 
   const locationsList = useMemo(() => {
@@ -154,13 +201,25 @@ const MarketInsights = () => {
   }, [miLocationList, competitorsLocations, selectedTab])
 
   const combinedFilters = useMemo(() => {
-    return {
+    if (!category || !location || !localFilters) return null
+    let useOldNewTable = "OLD"
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE]
+    const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
+    if (!!startDate) {
+      const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
+      if (isSameDay(startDate, threeMonthsAgo) || isAfter(startDate, threeMonthsAgo)) {
+        useOldNewTable = "NEW"
+      }
+    }
+    const combined = {
+      useOldNewTable,
       ...globalFilters,
       ...(category && { category }),
       ...(location && { location }),
-      ...(!!competitors?.length && selectedTab === TABS[1].label && { location_wise_competitors: JSON.stringify(competitors) }),
+      ...localFilters,
     };
-  }, [globalFilters, category, location, competitors, selectedTab]);
+    return combined;
+  }, [globalFilters, category, location, selectedTab, localFilters]);
 
   const locations = useMemo(() => {
     if (selectedTab === TABS[0].label) {
@@ -189,7 +248,7 @@ const MarketInsights = () => {
         }))
         .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
     }
-  }, [locationsList, competitorsLocations, selectedTab, globalFilters])
+  }, [JSON.stringify(locationsList), JSON.stringify(competitorsLocations), selectedTab, globalFilters])
 
   const categories = useMemo(() => {
     if (selectedTab === TABS[0].label) {
@@ -219,21 +278,149 @@ const MarketInsights = () => {
 
       return categoriesWithLocation
     }
-  }, [categoryList, selectedTab, locationsList, competitorsLocations])
+  }, [JSON.stringify(categoryList), selectedTab, JSON.stringify(locationsList), JSON.stringify(competitorsLocations)])
+
+  const isLoading = (() => {
+    if (!widgetList?.length) return false
+    const commonLoaders = !hierarchy
+      || isWidgetsForDashboardLoading
+      || !products?.length
+      || isCategoriesLoading
+    const apiLoaders = selectedTab === TABS[0].label ? isMiLocationsLoading : isCompetitorsLoading
+    return commonLoaders || apiLoaders
+  })()
+
+  const widgets = useMemo(() => {
+    if (!widgetList?.length || !selectedTab) return []
+    const widgetMap = getOrderedWidgets(widgetList, selectedTab)
+    return widgetMap
+  }, [JSON.stringify(widgetList), selectedTab])
+
+
+  const configs = useMemo(() => {
+    if (!widgets?.length) return []
+    const widgetsConfig = widgets
+      ?.flatMap(row => row)
+      ?.reduce((acc, widget) => ({ ...acc, [widget.widgetId]: widget.config }), {})
+
+    return widgetsConfig
+  }, [widgets])
+
+  const apiResponse = useFetchWidgetsData(buildPayload({
+    filters: combinedFilters,
+    widgets: widgets?.flatMap(row => row),
+    enabled: !isLoading,
+    selectedTab,
+  }));
+
+  const loaders = useMemo(() => {
+    if (!widgets?.length) return {}
+    const allWidgets = widgets?.flatMap(row => row)
+    const widgetLoaders = allWidgets
+      .reduce((acc, { widgetId }, index) => {
+        const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle
+        return { ...acc, [widgetId]: !!isLoading }
+      }, {})
+    return widgetLoaders
+  }, [apiResponse, widgets])
+
+  const widgetDataMap = useMemo(() => {
+    if (!widgets?.length) return []
+    const allWidgets = widgets?.flatMap(row => row)
+    const widgetData = allWidgets
+      .reduce((acc, { widgetId }, index) => {
+        const data = apiResponse[index]?.data
+        if (!data) return { ...acc, [widgetId]: [] }
+        return { ...acc, [widgetId]: data?.data?.data || [] }
+      }, {})
+    return widgetData
+  }, [apiResponse, widgets])
+
+  const handleFilterChange = (filters) => {
+    if (Array.isArray(filters)) {
+      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {})
+      setLocalFilters(lf => ({ ...lf, ...final }))
+    } else {
+      setLocalFilters(lf => ({
+        ...lf,
+        [filters.field]: filters.value
+      }))
+    }
+  }
+
+  const handleDownloadSubmit = async (opt) => {
+    if (!!widgetToDownload) {
+      toggleDownloading(true)
+      try {
+        const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
+        const payload = widget.buildPayload({ filters: combinedFilters })
+        const params = { format: opt }
+        const config = selectedTab === TABS[0].label ? MARKET_INSIGHTS_IDENTIFIERS : COMPETITOR_INSIGHTS_IDENTIFIERS
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: config.apiIdentifierKey })
+        parseDownloadedFile({ response, format: opt, name: widget.downloadedFileName })
+        toggleDownloading(false)
+        toggleDownloadPopup(false)
+      } catch (error) {
+        console.log("Error during widget download", error)
+        alert("Error in downloading report. Please try again later.", "error")
+        toggleDownloading(false)
+      }
+    }
+  }
 
   const handleTabChange = (opt) => {
-    setSelectedTab(opt?.title)
     const params = Object.fromEntries([...searchParams]);
-    const oldDashboardId = params[LOOKER_FILTER_KEYS.DASHBOARD_ID]
-    const newDashboardId = dashboards[opt?.dashboardMapIdentifierKey]?.id || oldDashboardId
-    params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = newDashboardId
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
-    setCurrentProduct(opt)
+    setLocalFilters(null)
     navigate({
       pathname: opt?.route,
       search: urlSearchParams,
     });
   }
+
+  const handleUpdateCategory = (updatedValue) => {
+    const params = Object.fromEntries([...searchParams]);
+    setSearchParams({
+      ...params,
+      [SEARCH_PARAMS_KEYS.CATEGORY_ID]: updatedValue,
+    });
+    const categoryObj = categories.find(
+      (item) => item.id === updatedValue
+    );
+    Mixpanel.trackEvent("Job Category Selected", {
+      "Screen name": "Market Insights",
+      "Job Category Selected": categoryObj.value,
+    });
+  };
+
+  const handleUpdateLocation = (updatedValue) => {
+    const params = Object.fromEntries([...searchParams]);
+    setSearchParams({
+      ...params,
+      [SEARCH_PARAMS_KEYS.LOCATION_ID]: updatedValue,
+    });
+    const locationObj = locations.find(
+      (item) => item.id === updatedValue
+    );
+    Mixpanel.trackEvent("Location Selected", {
+      "Screen name": "Market Insights",
+      "Location Selected": locationObj.value,
+    });
+  };
+
+  useEffect(() => {
+    if (!selectedTab || !category || !location) return
+    if (selectedTab === TABS[1].label && !competitors?.length) return
+    if (!!widgets?.length) {
+      setLocalFilters(getLocalFilters({ selectedTab, competitors }))
+    }
+  }, [
+    JSON.stringify(widgets),
+    selectedTab,
+    JSON.stringify(category),
+    JSON.stringify(location),
+    JSON.stringify(competitors),
+  ])
 
   useEffect(() => {
     if (categories?.length) {
@@ -285,48 +472,14 @@ const MarketInsights = () => {
   }, [locationGlobal])
 
   useEffect(() => {
-    if (!searchParams.get(LOOKER_FILTER_KEYS.CLIENT_ID)) {
-      setEmbedUrl("")
-    }
-  }, [searchParams])
-
-  useEffect(() => {
     Mixpanel.trackEvent("Market Insights Opened", {});
   }, []);
 
-  const handleUpdateCategory = (updatedValue) => {
-    const params = Object.fromEntries([...searchParams]);
-    setSearchParams({
-      ...params,
-      [SEARCH_PARAMS_KEYS.CATEGORY_ID]: updatedValue,
-    });
-    const categoryObj = categories.find(
-      (item) => item.id === updatedValue
-    );
-    Mixpanel.trackEvent("Job Category Selected", {
-      "Screen name": "Market Insights",
-      "Job Category Selected": categoryObj.value,
-    });
-  };
-
-  const handleUpdateLocation = (updatedValue) => {
-    const params = Object.fromEntries([...searchParams]);
-    setSearchParams({
-      ...params,
-      [SEARCH_PARAMS_KEYS.LOCATION_ID]: updatedValue,
-    });
-    const locationObj = locations.find(
-      (item) => item.id === updatedValue
-    );
-    Mixpanel.trackEvent("Location Selected", {
-      "Screen name": "Market Insights",
-      "Location Selected": locationObj.value,
-    });
-  };
-
-  const canShowCompetitorInsights = (() => {
-    if (selectedTab === TABS[1].label && !!showCompetitorInsights) {
-      const isClientSelected = !!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
+  const canShowWidgets = (() => {
+    if (selectedTab === TABS[0].label) return true
+    const doesCompetitorInsightsExist = products?.find(item => item.productKey === COMPETITOR_INSIGHTS_IDENTIFIERS.productKey)
+    if (selectedTab === TABS[1].label && !!doesCompetitorInsightsExist) {
+      const isClientSelected = !!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]
       const isCategorySelected = !!categories?.length && !!category
       const isLocationSelected = !!locations?.length && !!location
       return isClientSelected && isCategorySelected && isLocationSelected
@@ -335,27 +488,21 @@ const MarketInsights = () => {
   })()
   const lockTexts = (() => {
     if (selectedTab === TABS[1].label) {
-      if (!showCompetitorInsights) return TABS[1].unlockTexts.client
-      if (!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return TABS[1].lockedTexts.client
+      const doesCompetitorInsightsExist = products?.find(item => item.productKey === COMPETITOR_INSIGHTS_IDENTIFIERS.productKey)
+      if (!doesCompetitorInsightsExist) return TABS[1].unlockTexts.client
+      if (!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return TABS[1].lockedTexts.client
       if (!category || !categories?.length) return TABS[1].unlockTexts.category
     }
-  })()
-
-  const isLoading = (() => {
-    const apiLoaders = isCompetitorsLoading || isCompetitorsLocationsLoading || isCategoriesLoading || isMiLocationsLoading || !hierarchy
-    if (!!embedUrl) return apiLoaders
-    if (!dashboards?.[currentProduct?.dashboardMapIdentifierKey]?.id) return false
-    return true
   })()
 
   const updatedAtDate = lastUpdatedAt?.[0]?.[UPDATED_AT_KEY] ? format(parse(lastUpdatedAt?.[0]?.[UPDATED_AT_KEY], "yyyy-MM-dd", new Date()), "MMM dd, yyyy") : ""
 
   return (
     <MarketInsightsContainer>
-      <HeaderContainer>
+      <Header>
         <Title>{PAGE_TITLE}</Title>
         <PremiumFeature />
-      </HeaderContainer>
+      </Header>
       <FiltersContainer>
         <Filters>
           <MultiSelectDropdown
@@ -366,24 +513,9 @@ const MarketInsights = () => {
             displayFormatterHtml={
               (selectedOption) => dropdownFormatter("Category", selectedOption?.value)
             }
-            dropdownButtonStyle={
-              window.innerWidth > DEVICE_SIZES_PX.MOBILE
-                ? MULTISELECT_DROPDOWN_BUTTON_STYLE
-                : {
-                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                  maxWidth: "100%",
-                  width: "100%",
-                }
-            }
-            dropdownMenuStyle={
-              window.innerWidth > DEVICE_SIZES_PX.MOBILE
-                ? MULTISELECT_DROPDOWN_MENU_STYLE
-                : { ...MULTISELECT_DROPDOWN_MENU_STYLE, width: "100%" }
-            }
+            dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
+            dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
             customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
-            style={
-              window.innerWidth > DEVICE_SIZES_PX.MOBILE ? {} : { width: "100%" }
-            }
           />
           {
             selectedTab === TABS[0].label ? (
@@ -401,24 +533,9 @@ const MarketInsights = () => {
                 displayFormatterHtml={
                   (selectedOption) => dropdownFormatter("Location", selectedOption?.value)
                 }
-                dropdownButtonStyle={
-                  window.innerWidth > DEVICE_SIZES_PX.MOBILE
-                    ? MULTISELECT_DROPDOWN_BUTTON_STYLE
-                    : {
-                      ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                      maxWidth: "100%",
-                      width: "100%",
-                    }
-                }
-                dropdownMenuStyle={
-                  window.innerWidth > DEVICE_SIZES_PX.MOBILE
-                    ? MULTISELECT_DROPDOWN_MENU_STYLE
-                    : { ...MULTISELECT_DROPDOWN_MENU_STYLE, width: "100%" }
-                }
+                dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
+                dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
                 customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
-                style={
-                  window.innerWidth > DEVICE_SIZES_PX.MOBILE ? {} : { width: "100%" }
-                }
               />
             )
           }
@@ -439,55 +556,62 @@ const MarketInsights = () => {
           onTabChange={handleTabChange}
         />
       </TabsContainer>
-      <ContentContainer>
-        <Routes>
-          <Route path={`/${COMPETITOR_INSIGHTS_ROUTE_IDENTIFIER}`} element={
-            <ContentWrapper>
-              {
-                (!!embedUrl && !!hierarchy) && (
-                  <EmbeddedDashboard
-                    embedURL={embedUrl}
-                    lookerFilter={globalFilters}
-                    localWidgetFilters={{ ...combinedFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }}
-                  />
-                )
-              }
-              {
-                (!canShowCompetitorInsights && !isLoading) && (
-                  <LockedContainer>
-                    <Locked {...lockTexts} />
-                  </LockedContainer>
-                )
-              }
-            </ContentWrapper>
-          } />
-          <Route path={"/"} element={
-            <>
-              {
-                !!embedUrl && (
-                  <EmbeddedDashboard
-                    embedURL={embedUrl}
-                    lookerFilter={globalFilters}
-                    localWidgetFilters={combinedFilters}
-                  />
-                )
-              }
-            </>
-          } />
-        </Routes>
+      <Body>
         {
-          (!!embedUrl && !isLoading && !!hierarchy) && (
-            <Outlet />
+          (!canShowWidgets && !isLoading) && (
+            <LockedContainer>
+              <Locked {...lockTexts} />
+            </LockedContainer>
           )
         }
-      </ContentContainer>
-      {
-        isLoading && (
-          <EmptyContainer>
-            <Loader size="medium" />
-          </EmptyContainer>
-        )
-      }
+        {
+          (!isLoading && !!widgets?.length && !!canShowWidgets) && widgets.map((row, index) => (
+            <Row key={row[0]?.widgetId} size={([1, 3].includes(index) && selectedTab === TABS[0].label) ? "small" : "large"}>
+              {
+                row.map(widget => (
+                  loaders[widget.widgetId] ? (
+                    <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                  ) : (
+                    <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                      <widget.Component
+                        data={widgetDataMap[widget.widgetId]}
+                        config={configs[widget.widgetId]}
+                        filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
+                        onFilterChange={handleFilterChange}
+                        onDownload={() => {
+                          toggleDownloadPopup(true)
+                          setWidgetToDownload(widget.widgetId)
+                        }}
+                      />
+                    </WidgetSkeleton>
+                  )
+                ))
+              }
+            </Row>
+          ))
+        }
+        {
+          isLoading && (
+            <EmptyContainer>
+              <Loader size="medium" />
+            </EmptyContainer>
+          )
+        }
+        {
+          isDownloadPopupOpen && (
+            <Modal position="center" className="WidgetDownloadModal" onClose={toggleDownloadPopup}>
+              <ReportDownloadForm
+                options={DOWNLOAD_FORMAT_OPTIONS}
+                showLoadingIcon
+                isLoading={isDownloading}
+                onSubmit={handleDownloadSubmit}
+                onClose={() => {
+                  toggleDownloadPopup(false)
+                }} />
+            </Modal>
+          )
+        }
+      </Body>
     </MarketInsightsContainer>
   );
 };

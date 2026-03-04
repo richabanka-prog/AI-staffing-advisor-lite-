@@ -13,13 +13,12 @@ import {
   FirstRow,
   Col0,
   Col1,
-  SkeletonContainer,
-  LoadingContainer,
   ContentContainer,
   EmptyContainer,
 } from "./styles";
 
 import WidgetLoader from "../../../../components/common/WidgetLoader";
+import WidgetSkeleton from "../../../../components/common/WidgetSkeleton";
 import Loader from "../../../../components/common/Loader";
 import TALeadView from "./views/TALeadView";
 import RecruiterView from "./views/RecruiterView";
@@ -33,11 +32,12 @@ import {
 import { RECRUITER_CAPACITY_CONFIG_MAP } from "./apiBuilders/RecruiterCapacity";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
-import { LOOKER_FILTER_KEYS, EMAIL_LS_KEY } from "../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, LOCAL_STORAGE_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
-import { useFetchPredictiveAnalyticsWidgetsData } from "../../../../api/predictiveAnalytics";
 import Mixpanel from "../../../../services/MixPanel";
-import { getItemFromLocalStorage } from "../../../../helpers/commonHelper";
+import { getItemFromLocalStorage } from "../../../../helpers/localStorageHelpers";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../api/common";
+import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
 const Overview = ({
   onDetailedInsights,
@@ -48,13 +48,13 @@ const Overview = ({
   const {
     hierarchy,
     products,
-    apiDashboards,
+    dashboards,
     weekStart,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
-      apiDashboards: state.apiDashboards,
+      dashboards: state.dashboards,
       weekStart: state.weekStart,
     }))
   );
@@ -70,9 +70,17 @@ const Overview = ({
   // Initialize with defaults so filters work on first load and when navigating back
   const [localFilters, setLocalFilters] = useState(() => getLocalFilters())
 
+  const {
+    data: { data: { overview: widgetList = [] } = {} } = {},
+    isPending: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+  });
+
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
-    const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
       const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
@@ -81,14 +89,14 @@ const Overview = ({
       }
     }
     const {
-      [LOOKER_FILTER_KEYS.DATE]: dateGlobal,
-      [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: dateProjectedSpendGlobal,
+      [GLOBAL_FILTER_KEYS.DATE]: dateGlobal,
+      [GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND]: dateProjectedSpendGlobal,
       ...filters
     } = globalFilters
 
     // For TA Lead view, use current user's email from localStorage
     // For Recruiter/Manager views, use selectedPersona?.email
-    const entityEmail = selectedPersona?.email || getItemFromLocalStorage(EMAIL_LS_KEY) || "";
+    const entityEmail = selectedPersona?.email || getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL) || "";
 
     return {
       ...filters,
@@ -107,12 +115,12 @@ const Overview = ({
   const isLoading = !products?.length || !hierarchy;
 
   const widgets = useMemo(() => {
-    const widgetList = [...(apiDashboards?.predictiveAnalytics?.overview || [])]
+    if (!widgetList?.length) return []
     // Check if Recruiter Capacity widget exists (with or without _pre_prod suffix)
-    const hasRecruiterCapacity = widgetList.some(w => 
+    const hasRecruiterCapacity = widgetList.some(w =>
       w.widgetId?.includes('recruiter_capacity')
     )
-    
+
     // Manually add Recruiter Capacity widget for TA Lead view if not present
     // TA Lead view is the default when selectedPersonaType is not 'recruiter' or 'manager'
     const isTALeadView = selectedPersonaType !== 'recruiter' && selectedPersonaType !== 'manager'
@@ -128,10 +136,10 @@ const Overview = ({
     //   }
     //   widgetList.push(recruiterCapacityWidget)
     // }
-    
+
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards, selectedPersonaType])
+  }, [JSON.stringify(widgetList), selectedPersonaType])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -142,7 +150,7 @@ const Overview = ({
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = useFetchPredictiveAnalyticsWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
     enabled: !isLoading,
@@ -153,7 +161,7 @@ const Overview = ({
     const allWidgets = widgets?.flatMap(row => row)
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isLoading || apiResponse[index]?.isIdle
+        const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle
         return { ...acc, [widgetId]: !!isLoading }
       }, {})
     return widgetLoaders
@@ -184,10 +192,10 @@ const Overview = ({
   }
 
   useEffect(() => {
-    if (!!apiDashboards?.predictiveAnalytics?.main?.length) {
-      setLocalFilters(lf => !lf ? getLocalFilters(apiDashboards) : lf)
+    if (!!widgets?.length) {
+      setLocalFilters(lf => !lf ? getLocalFilters() : lf)
     }
-  }, [apiDashboards])
+  }, [JSON.stringify(widgets)])
 
   useEffect(() => {
     Mixpanel.trackEvent("PA Overview Page Opened");

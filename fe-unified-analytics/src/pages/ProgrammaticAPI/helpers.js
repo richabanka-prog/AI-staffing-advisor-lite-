@@ -1,3 +1,4 @@
+import { PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants"
 import {
   OVERVIEW_CONFIG_MAP,
   SPEND_ANALYSIS_CONFIG_MAP,
@@ -31,7 +32,6 @@ export const WIDGETS_CONFIG_MAP = {
 }
 
 export const HIRING_FUNNEL_WIDGET_IDENTIFIER = "hiring_funnel"
-export const HIRING_FUNNEL_WIDGET_IDENTIFIER_DEMO = "hiring_funnel"
 export const PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER = "publisher_analysis"
 export const SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER = "sales_demo_social_performance"
 
@@ -55,7 +55,7 @@ export const getOrderedWidgets = (widgets) => {
             ...widget,
             ...WIDGETS_CONFIG_MAP[map],
             widgetId: widget.widgetId,
-            config: JSON.parse(widget.widgetConfig || "{}")
+            config: !!WIDGETS_CONFIG_MAP[map]?.config ? WIDGETS_CONFIG_MAP[map].config : { ...JSON.parse(widget.widgetConfig || "{}") }
           }
         })
       return columns.sort((a, b) => a.widgetPosition.column - b.widgetPosition.column)
@@ -70,7 +70,7 @@ export const buildPayload = ({
   loadAll = false
 }) => {
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
-
+  const productId = PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey
   const payload = Object.values(widgets).map((widget, index) => {
     const payload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions })
     const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions })
@@ -80,7 +80,8 @@ export const buildPayload = ({
       queryKey,
       payload,
       apiIdentifier: widget?.widgetId,
-      enabled
+      enabled,
+      productId,
     }
   })
 

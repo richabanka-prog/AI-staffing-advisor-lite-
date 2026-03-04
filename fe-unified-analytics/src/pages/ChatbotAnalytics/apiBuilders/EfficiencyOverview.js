@@ -1,18 +1,17 @@
 import LineChartWidget from "../../../widgets/common/LineChartWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
   { globalKey: "performanceTrend", localKey: "periodParam" }
 ]
 
-const WIDGET_IDENTIFIER = "chatbot_analytics_performance"
+const WIDGET_IDENTIFIER = "chatbot_analytics_performance_pre"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -36,9 +35,8 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -78,32 +76,32 @@ const efficiencyOverviewConfig = {
   xAxisKey: "Period Type",
   color: "#525DC2",
   filters: [
-     {
-        "key": "Time to complete (sec)",
-        "label": "Time to complete application",
-        "type": "time"
-     },
-     {
-        "key": "Time saved (sec)",
-        "label": "Time saved",
-        "type": "time",
-        "subMetricKey": "Time Saved Percent",
-        "subMetricType": "percentage",
-     }
+    {
+      "key": "Time to complete (sec)",
+      "label": "Time to complete application",
+      "type": "time"
+    },
+    {
+      "key": "Time saved (sec)",
+      "label": "Time saved",
+      "type": "time",
+      "subMetricKey": "Time Saved Percent",
+      "subMetricType": "percentage",
+    }
   ],
   dayFilters: [
-     {
-        "key": "day",
-        "label": "Daily"
-     },
-     {
-        "key": "week",
-        "label": "Weekly"
-     },
-     {
-        "key": "month",
-        "label": "Monthly"
-     }
+    {
+      "key": "day",
+      "label": "Daily"
+    },
+    {
+      "key": "week",
+      "label": "Weekly"
+    },
+    {
+      "key": "month",
+      "label": "Monthly"
+    }
   ],
   "showFilters": true,
   "showDayFilters": true,

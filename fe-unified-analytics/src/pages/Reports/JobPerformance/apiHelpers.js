@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants"
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants"
 import { JOB_PERFORMANCE_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants"
 import { parseColumnsForFields, parseColumnsForFilters } from "../apiHelpers"
 
@@ -14,7 +14,7 @@ const buildQueryKey = ({
   columns
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 
@@ -40,7 +40,7 @@ const buildPayload = ({
   columns
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 

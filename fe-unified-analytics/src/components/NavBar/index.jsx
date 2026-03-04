@@ -14,7 +14,6 @@ import {
   Title,
   ProfileContainer,
   LogoContainer,
-  HamburgerMenuContainer,
   AppSwitcher,
   NotificationIcon,
   RoadmapLogo,
@@ -32,8 +31,9 @@ import { filterApiUtil } from "./helpers";
 import Mixpanel from "../../services/MixPanel";
 import { getScreenName } from "../../utils/helpers";
 import { useGlobalDataStore } from "../../stores/global";
-import { getAccountAppUrl } from "../../helpers/authHelper";
+import { getAccountAppUrl } from "../../helpers/authHelpers";
 import {
+  CONVERSATIONAL_AI_FEEDBACK_ROUTE,
   MEDIA_PLANNER_ROUTE,
   MEDIA_PLANNER_ROUTE_IDENTIFIER,
   PROGRAMMATIC_ROUTE,
@@ -42,47 +42,39 @@ import {
 import RoadmapNavBar from "../Roadmap/RoadmapNavBar";
 import Tooltip from "../common/Tooltip";
 import CustomerSelect from "../../modules/mediaplanner/components/CustomerSelect";
+import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
+import { LOCAL_STORAGE_KEYS } from "../../constants/AppConstants";
+import { PERMISSIONS } from "../../constants/Permissions";
 
 const NavBar = ({
   saveViewEnabled = true,
-  setIsHamburgerMenuOpen,
-  isHamburgerMenuOpen,
   isNavbarFilterVisible,
   roadmapIframeDetails,
   setRoadmapIframeDetails,
   isRoadmapFeatureEnabled,
   unseenRoadmapFeaturesCount,
-  isInsightsFeatureEnabled,
+  // isInsightsFeatureEnabled,
   onCopilotSelect
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   let navigate = useNavigate();
   let location = useLocation();
 
-  const { dashboards, hierarchy, apiDurationTimer } = useGlobalDataStore(
+  const {
+    hierarchy,
+    permissions,
+  } = useGlobalDataStore(
     useShallow((state) => ({
-      dashboards: state.dashboards,
       hierarchy: state.hierarchy,
-      apiDurationTimer: state.apiDurationTimer,
+      permissions: state.permissions
     }))
   );
 
   const [animateCopilot, toggleAnimateCopilot] = useState(false);
   const [animateBgIcon, toggleAnimateBgIcon] = useState(false);
 
-  const { mutateAsync: editFilter, isLoading: isEditLoading } = useEditFilter();
-  const { mutateAsync: deleteFilter, isLoading: isDeleteLoading } =
-    useDeleteFilter();
-
-  const handleHamburgerClick = (event) => {
-    event.preventDefault();
-    setIsHamburgerMenuOpen(true);
-  };
-
-  const handleHamburgerClose = (event) => {
-    event.preventDefault();
-    setIsHamburgerMenuOpen(false);
-  };
+  const { mutateAsync: editFilter, isPending: isEditLoading } = useEditFilter();
+  const { mutateAsync: deleteFilter, isPending: isDeleteLoading } = useDeleteFilter();
 
   const handleViewOptionChange = async (opt, payload) => {
     try {
@@ -93,7 +85,6 @@ const NavBar = ({
         payload,
         editFilter,
         deleteFilter,
-        dashboards,
         navigate,
       });
       Mixpanel.trackEvent("Saved View Selected", {
@@ -105,12 +96,12 @@ const NavBar = ({
   };
 
   useEffect(() => {
-    if (!hierarchy || !apiDurationTimer?.programmaticAPI) return;
+    if (!hierarchy) return;
     toggleAnimateBgIcon(true);
     setTimeout(() => {
       toggleAnimateBgIcon(false);
     }, 6000);
-  }, [hierarchy, apiDurationTimer?.programmaticAPI]);
+  }, [hierarchy]);
 
   useEffect(() => {
     const initAppSwitcher = () => {
@@ -137,6 +128,12 @@ const NavBar = ({
   const isRoadmapIframeNavbar = isRoadmapRoute && !!roadmapIframeDetails;
   const showRoadmapIframe = !!roadmapIframeDetails?.navigateUrl;
 
+  const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
+  const isConvAIFeedbackRoute = location.pathname === CONVERSATIONAL_AI_FEEDBACK_ROUTE
+  const isProgrammaticRoute = location.pathname === PROGRAMMATIC_ROUTE;
+  const showInsightsFeature = !!permissions?.includes(PERMISSIONS.INSIGHTS_FEATURE);
+  const isInsightsFeatureEnabled = (isProgrammaticRoute || isConvAIFeedbackRoute) && (showInsightsFeature)
+
   const handleRoadmapIframeBackClick = () => {
     setRoadmapIframeDetails(null);
   };
@@ -150,22 +147,6 @@ const NavBar = ({
             <Title>Unified Analytics</Title>
           </TitleContainer>
           <LogoContainer>
-            <HamburgerMenuContainer>
-              {!isHamburgerMenuOpen && (
-                <Icon
-                  name="hamburger"
-                  alt="hamburger"
-                  onClick={handleHamburgerClick}
-                />
-              )}
-              {isHamburgerMenuOpen && (
-                <Icon
-                  name="hamburger-close"
-                  alt="hamburger-close"
-                  onClick={handleHamburgerClose}
-                />
-              )}
-            </HamburgerMenuContainer>
             {isMediaPlannerRoute ? (
               <CustomerSelect />
             ) : (
@@ -203,7 +184,9 @@ const NavBar = ({
                   >
                     <Icon
                       name={animateCopilot ? "insightsIcon-white" : "insightsIcon"}
-                      style={{ height: 20, width: 20, filter: "brightness(2)" }}
+                      height="20"
+                      width="20"
+                      style={{ filter: "brightness(2)" }}
                     />
                     <InsightText animate={animateCopilot}>Ask Joveo</InsightText>
                   </InsightIconContainer>
@@ -220,6 +203,8 @@ const NavBar = ({
                     <Icon
                       name="giftbox"
                       alt="roadmap-logo"
+                      height="24"
+                      width="24"
                       style={{
                         cursor: "pointer",
                         display: "flex",

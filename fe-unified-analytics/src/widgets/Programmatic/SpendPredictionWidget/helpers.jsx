@@ -14,10 +14,10 @@ import {
   getCurrencyKey,
   getCurrencySign,
   formatUAData,
-  getChartHeight,
   formatNumberThousandSeparatedWithoutCurrency,
 } from "../../../utils/helpers";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 const LEGENDS = [
   {
@@ -186,7 +186,6 @@ export const constructChart = ({
   data,
   config,
   selectedFilter,
-  uiConfig,
   timeFilter,
   filters
 }) => {
@@ -204,7 +203,7 @@ export const constructChart = ({
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, config, 200, 240, 280),
+      height: config?.chartHeight || 280,
       type: "area",
       events: {
         load: function () {
@@ -276,12 +275,7 @@ export const constructChart = ({
       gridLineColor: "#E0E0E0",
       type: "datetime",
       labels: {
-        style: {
-          color: "#777777",
-          fontStyle: "normal",
-          fontWeight: "400",
-          fontSize: "0.8rem",
-        },
+        style: CHART_X_AXIS_LABEL_STYLES,
         useHTML: timeFilter?.display === "Weekly",
         formatter: function () {
           if (!timeFilter || timeFilter?.display === "Daily") {

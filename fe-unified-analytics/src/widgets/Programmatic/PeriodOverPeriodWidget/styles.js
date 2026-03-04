@@ -6,7 +6,7 @@ export const PeriodOverPeriodWidgetContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   height: 100%;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   flex: 1;
 `;
 

@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -58,14 +57,16 @@ const AdvancedFilters = ({
   onExternalSearchChange,
   onChange,
 }) => {
-  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({ globalFilters: state.globalFilters })));
+  const {
+    globalFilters,
+    currentProduct
+  } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
+    currentProduct: state.currentProduct,
+  })));
 
   const { hierarchy } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
-  })))
-
-  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
-    currentProduct: state.currentProduct,
   })))
 
   const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
@@ -90,7 +91,7 @@ const AdvancedFilters = ({
 
   const {
     data: { data: { data: jobSuggestions = [] } = {} } = {},
-    isLoading: isJobSuggestionsLoading
+    isPending: isJobSuggestionsLoading
   } = useFetchJobsSuggestions(
     buildJobFilterPayload(globalFilters, currentFilter, jobSearchText)
   );
@@ -254,7 +255,7 @@ const AdvancedFilters = ({
 
   return (
     <AdvancedFilterContainer className={className}>
-      <Icon name="filter" alt="filter" className="FilterIcon" />
+      <Icon name="filter" alt="filter" className="FilterIcon" height="24" width="16" />
       <FilterContainer ref={containerRef}>
         {
           filtersToDisplay?.map((item, index) => (

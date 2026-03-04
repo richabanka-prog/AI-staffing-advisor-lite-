@@ -1,5 +1,5 @@
-import PerformanceMetricsWidget from "../../../widgets/SocialAnalytics/PerformanceBreakdownWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import TableWidget from "../../../widgets/common/TableWidget";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "performanceBreakdownBy", localKey: "performanceBreakdownParam" },
@@ -11,7 +11,7 @@ const WIDGET_IDENTIFIER = "social_performance_breakdown_by"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 
@@ -36,7 +36,7 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 
@@ -78,7 +78,8 @@ export const CONFIG = {
   "columns": [
     {
       "title": "$$1",
-      "key": "$$1"
+      "key": "$$1",
+      size: 500
     },
     {
       "title": "Impressions",
@@ -98,7 +99,7 @@ export const CONFIG = {
     {
       "title": "CTR",
       "key": "CTR (%)",
-      "type": "percentage"
+      alignRight: true,
     },
     {
       "title": "Conversions",
@@ -140,7 +141,11 @@ export const CONFIG = {
       "optionIdKey": "key",
       "optionValueKey": "value",
       "getOptionsFromFilters": true,
-      "optionsKey": "campaigns"
+      "optionsKey": "campaigns",
+      "defaultOption": {
+        "value": "Campaign",
+        "key": "campaign"
+      }
     }
   ]
 }
@@ -150,7 +155,7 @@ export const PERFORMANCE_METRICS_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: PerformanceMetricsWidget,
+  Component: TableWidget,
   downloadedFileName: "Performance Breakdown by",
   config: CONFIG
 }

@@ -3,59 +3,72 @@ import React, { useMemo } from "react";
 import {
   StatListWidgetContainer,
   Header,
-  StatsContainer,
+  Body,
   Insight,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
-import Card from "./Card";
+import StatsCard from "../../../components/common/StatsCard";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { parseStatList } from "./helpers";
 
 const StatListWidget = ({
   data,
-  config
+  config,
+  onDownload
 }) => {
   const metrics = useMemo(() => {
     if (!data?.length || !config) return []
     return parseStatList({ data, config })
   }, [data, config])
 
-  const orientation = "vertical";
+  const orientation = config?.orientation || "vertical";
 
   return (
     <StatListWidgetContainer isEmpty={!metrics?.length}>
       <Header>
         <Title text={config?.title || ""} />
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
       </Header>
-      {
-        !!metrics?.length && (
-          <StatsContainer
-            orientation={orientation}
-          >
-            {
-              metrics.map((item, index) => (
-                <Card
-                  key={index}
-                  icon={item.icon}
-                  title={item.title}
-                  value={item.value}
-                  iconHeight={config?.iconHeight || 24}
-                  iconWidth={config?.iconWidth || 24}
-                  change={item.change}
-                  changeIcon={item.changeIcon}
-                />
-              ))
-            }
-            <Insight>{data.insight}</Insight>
-          </StatsContainer>
-        )
-      }
-      {
-        !metrics?.length && <WidgetEmptyState />
-      }
-    </StatListWidgetContainer>
+      <Body orientation={orientation}>
+        {
+          !!metrics?.length && (
+            <>
+              {
+                metrics.map((item, index) => (
+                  <StatsCard
+                    key={index}
+                    icon={item.icon}
+                    title={item.title}
+                    value={item.value}
+                    actualValue={item.actualValue}
+                    diff={item.diff?.text}
+                    diffIcon={item.diff?.icon || null}
+                    iconHeight={config?.iconHeight}
+                    iconWidth={config?.iconWidth}
+                    titleAtTop={config?.titleAtTop}
+                    infoText={item?.infoText}
+                    description={item.description}
+                    showDiff={item.showDiff}
+                    showActualValueOnHover={true}
+                  />
+                ))
+              }
+              <Insight>{data.insight}</Insight>
+            </>
+          )
+        }
+        {
+          !metrics?.length && <WidgetEmptyState />
+        }
+      </Body>
+    </StatListWidgetContainer >
   );
 };
 

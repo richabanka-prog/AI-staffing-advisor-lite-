@@ -3,122 +3,86 @@ import styled from "styled-components";
 export const PieChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  padding: 0.75rem 1.5rem;
+  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
+  padding: 1rem 1.5rem;
   background: #ffffff;
-  border-radius: 0.5rem;
-  flex: 1;
   height: 100%;
+  flex: 1;
 `;
-
+export const Header = styled.div`
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+`;
 export const HeaderContainer = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem;
 `;
-
-export const Body = styled.div`
-  flex: 1;
+export const TitleContainer = styled.div`
   display: flex;
-  flex-direction: column;
-`;
-
-export const ChartsContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  height: 100%;
-`;
-
-export const PieChartSection = styled.div`
-  display: flex;
-  justify-content: center;
   align-items: center;
-  flex-direction: ${(props) => props.orientation === "vertical" ? "column" : "row"};
-  gap: ${(props) => props.orientation === "vertical" ? "0.5rem" : "1rem"};
+  gap: 0.3rem;
+`
+export const Body = styled.div`
+  display: flex;
+  flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
+  align-items: center;
+  gap: 1rem;
+  justify-content: ${props => props.justify || "center"};
+  flex: ${props => props.orientation === "horizontal" ? "1" : "1 1 auto"};
+  height: 100%;
+  overflow: auto;
 `;
-
-export const LineChartSection = styled.div`
-  flex: 1;
+export const ChartContainer = styled.div``;
+export const LegendsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  flex: ${props => props.orientation === "horizontal" ? "initial" : "1 1 auto"};
+  height: 100%;
+  max-height: 10rem;
+  overflow: ${props => props.orientation === "horizontal" ? "visible" : "auto"};
+  justify-content: ${props => props.orientation === "horizontal" ? (props.length >= 5 ? "flex-start" : "center") : "flex-start"};
+  align-items: flex-start;
 `;
-
-export const PieChartTitle = styled.h3`
-  font-size: 18px;
-  font-weight: 500;
-  color: #2c3e50;
-  margin: 0;
-  padding: 0;
-`;
-
-export const InnerText = styled.div`
-  font-size: 16px;
-  font-weight: 600;
-  color: #1a202c;
-  text-align: center;
-  line-height: 24px;
-`;
-
-export const SubInnerText = styled.div`
-  color: #718096;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 18px;
-  word-wrap: break-word;
-`;
-
 export const Legend = styled.div`
   display: flex;
   align-items: center;
   gap: 0.8rem;
 `;
-
-export const LegendsContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  max-height: 220px;
-  overflow: auto;
-`;
-
-export const LegendContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.2rem;
-`;
-
 export const Marker = styled.div`
   background: ${(props) => props.color || "red"};
   width: 0.9rem;
   height: 0.5rem;
   border-radius: 0.3rem;
 `;
-
 export const Label = styled.div`
-  color: #3d4759;
-  font-size: 12px;
+  color: #6b7280;
+  font-size: 0.9rem;
   font-weight: 400;
-  line-height: 18px;
-  word-wrap: break-word;
+  white-space: nowrap;
 `;
 
-export const Value = styled.div`
-  color: #3d4759;
-  font-size: 14px;
+export const StatContainer = styled.div``;
+
+export const StatValue = styled.div`
+  color: var(--gray-text-04, #3d4759);
+  font-size: 1.25rem;
   font-weight: 600;
-  line-height: 20px;
-  word-wrap: break-word;
+  line-height: 1.75rem;
+`;
+
+export const StatLabel = styled.div`
+  color: var(--Plain-Gray-500, #6b7280);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: normal;
 `;
 
 export const Footer = styled.div`
   display: flex;
-  justify-content: flex-end;
   align-items: center;
-`;
-export const DetailedInsightsContainer = styled.div`
-  position: relative;
+  justify-content: flex-end;
 `;

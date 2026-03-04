@@ -29,7 +29,7 @@ import {
   parsePinnedColumns
 } from "./helpers";
 import DownloadReport from "./DownloadReport";
-import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { useGlobalFiltersStore } from "../../../../stores/global";
 import { useShallow } from "zustand/react/shallow";
 

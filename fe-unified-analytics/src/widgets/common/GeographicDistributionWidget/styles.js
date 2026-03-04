@@ -1,9 +1,8 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const GeographicDistributionContainer = styled.div`
   background: #ffffff;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -20,6 +19,7 @@ export const TitleContainer = styled.div`
   align-items: center;
   position: relative;
   gap: 1rem;
+
   .Demographic__label {
     color: #374151;
     font-size: 0.9rem;
@@ -52,12 +52,11 @@ export const EmptyContainer = styled.div`
     font-size: 1rem;
   }
 `;
-export const DetailedInsightsContainer = styled.a`
-`;
 export const CountryFilterContainer = styled.div`
   padding: 1rem;
-  margin-right: 1rem;
   border-bottom: 1px solid #e2e8f0;
+  position: relative;
+  flex: 1;
 `;
 
 export const CheckNoLocationTextContainer = styled.div`
@@ -90,44 +89,17 @@ export const TitleTextContainer = styled.div`
   gap: 0.5rem;
 `;
 
-export const InfoContainer = styled.div`
-  position: relative;
-`;
-
-export const InfoTextContainer = styled.div`
-  border: 1px solid #e2e8f0;
+export const Banner = styled.div`
+  background: #E8EAF6;
   border-radius: 0.5rem;
-  color: #252f3f;
-  font-weight: 400;
-  font-size: 0.8rem;
-  line-height: 1.5rem;
-  position: absolute;
-  top: 1.7rem;
-  left: -9rem;
-  width: 18rem;
+  padding: 4px 12px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 0.5rem;
-  z-index: 5;
-  background-color: #ffffff;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      width: 14rem;
-    `}
-`;
-export const Arrow = styled.div`
-  position: absolute;
-  top: 1.4rem;
-  right: 0;
-  left: -1.5px;
-  width: 0;
-  height: 0;
-  border-left: 10px solid transparent;
-  border-right: 10px solid transparent;
-  border-top: 10px solid #e2e8f0;
-  transform: rotateZ(180deg);
-`;
+  gap: 0.5rem;
+  align-self: stretch;
+  color: #6B7280;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 30px;
+  flex: 1;
+`

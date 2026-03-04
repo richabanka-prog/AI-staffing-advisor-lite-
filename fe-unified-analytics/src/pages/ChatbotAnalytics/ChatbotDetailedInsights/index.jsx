@@ -2,32 +2,32 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 import {
-   DetailedInsightsAPIContainer,
-   FilterContainer,
-   LoadingContainer,
-   Row,
-   SkeletonContainer,
-   WidgetsContainer
+  DetailedInsightsAPIContainer,
+  Row,
+  Body,
+  EmptyContainer
 } from './styles';
 
 import Modal from '../../../components/common/Modal';
 import { alert } from '../../../components/common/Toast';
 import WidgetLoader from '../../../components/common/WidgetLoader';
 import ReportDownloadForm from '../../../pages/Reports/ReportDownloadForm';
-import FilterWidget from '../../../widgets/Programmatic/FilterWidget';
+import WidgetSkeleton from '../../../components/common/WidgetSkeleton';
+import Loader from '../../../components/common/Loader';
 
-import { useFetchChatbotAnalyticsWidgetsData } from '../../../api/chatbot';
-import { downloadWidget } from '../../../services/apis';
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from '../../../api/common';
+import { downloadWidget } from '../../../apiHandlers/common';
 import Mixpanel from '../../../services/MixPanel';
 import { useGlobalDataStore } from '../../../stores/global';
 import {
-   buildPayload,
-   DOWNLOAD_FORMAT_OPTIONS,
-   getLocalFilters,
-   getOrderedWidgets,
-   parseDownloadedFile
+  buildPayload,
+  DOWNLOAD_FORMAT_OPTIONS,
+  getLocalFilters,
+  getOrderedWidgets,
+  parseDownloadedFile
 } from './helpers';
 import { CHATBOT_ANALYTICS_IDENTIFIERS } from '../../../constants/AppConstants';
+import { getDashboardIdForProduct } from '../../../utils/helpers';
 
 const ChatbotDetailedInsights = ({
   filters,
@@ -38,9 +38,24 @@ const ChatbotDetailedInsights = ({
   const [isDownloading, toggleDownloading] = useState(false)
   const [widgetToDownload, setWidgetToDownload] = useState(null)
 
-  const { apiDashboards } = useGlobalDataStore(useShallow((state) => ({ apiDashboards: state.apiDashboards })))
+  const {
+    dashboards,
+  } = useGlobalDataStore(
+    useShallow((state) => ({
+      dashboards: state.dashboards,
+    }))
+  );
+
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isPending: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: CHATBOT_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters, productId: CHATBOT_ANALYTICS_IDENTIFIERS.productKey })
+  });
 
   const combinedFilters = useMemo(() => {
+    if (!localFilters) return null
     return {
       ...filters,
       ...localFilters,
@@ -53,11 +68,12 @@ const ChatbotDetailedInsights = ({
   })()
 
   const widgets = useMemo(() => {
-    const mainWidget = apiDashboards?.chatbotAnalytics?.main?.find(item => item.widgetId.startsWith(dashboardId))
-    const widgetList = mainWidget?.detailedInsights || []
-    const widgetMap = getOrderedWidgets(widgetList)
+    if (!widgetList?.length) return []
+    const mainWidget = widgetList?.find(item => item.widgetId.startsWith(dashboardId))
+    const detailedInsightsWidgets = mainWidget?.detailedInsights || []
+    const widgetMap = getOrderedWidgets(detailedInsightsWidgets)
     return widgetMap
-  }, [apiDashboards])
+  }, [JSON.stringify(widgetList), dashboardId])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -68,7 +84,7 @@ const ChatbotDetailedInsights = ({
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = useFetchChatbotAnalyticsWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
     enabled: canLoadWidgets
@@ -79,30 +95,30 @@ const ChatbotDetailedInsights = ({
     const allWidgets = widgets?.flatMap(row => row)
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isLoading
+        const isLoading = apiResponse[index]?.isPending
         return { ...acc, [widgetId]: !!isLoading }
       }, {})
     return widgetLoaders
   }, [apiResponse, widgets])
 
   const widgetDataMap = useMemo(() => {
-   if (!widgets?.length) return []
-   const allWidgets = widgets?.flatMap(row => row)
-   const widgetData = allWidgets
-     .reduce((acc, { widgetId }, index) => {
-       const data = apiResponse[index]?.data
-       if (!data) return { ...acc, [widgetId]: [] }
-       return { ...acc, [widgetId]: data?.data?.data || [] }
-     }, {})
-   return widgetData
- }, [apiResponse, widgets])
+    if (!widgets?.length) return []
+    const allWidgets = widgets?.flatMap(row => row)
+    const widgetData = allWidgets
+      .reduce((acc, { widgetId }, index) => {
+        const data = apiResponse[index]?.data
+        if (!data) return { ...acc, [widgetId]: [] }
+        return { ...acc, [widgetId]: data?.data?.data || [] }
+      }, {})
+    return widgetData
+  }, [apiResponse, widgets])
 
   const handleDownload = async (format) => {
     if (!!widgetToDownload) {
       toggleDownloading(true)
       try {
         const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
-        const payload = widget.buildPayload({ filters: combinedFilters, advancedFilterOptions: [] })
+        const payload = widget.buildPayload({ filters: combinedFilters, advancedFilterOptions: [], widgetId: widget.widgetId })
         const params = { format }
         const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: CHATBOT_ANALYTICS_IDENTIFIERS.apiIdentifierKey })
         parseDownloadedFile({ response, format, name: widget.downloadedFileName })
@@ -117,39 +133,37 @@ const ChatbotDetailedInsights = ({
   }
 
   const handleFilterChange = (filters) => {
-   if (Array.isArray(filters)) {
-     const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {})
-     setLocalFilters(lf => ({ ...lf, ...final }))
-   } else {
-     setLocalFilters(lf => ({
-       ...lf,
-       [filters.field]: filters.value
-     }))
-   }
- }
+    if (Array.isArray(filters)) {
+      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {})
+      setLocalFilters(lf => ({ ...lf, ...final }))
+    } else {
+      setLocalFilters(lf => ({
+        ...lf,
+        [filters.field]: filters.value
+      }))
+    }
+  }
 
   useEffect(() => {
-   if (!!apiDashboards?.chatbotAnalytics?.main?.length) {
-     setLocalFilters(lf => !lf ? getLocalFilters() : lf)
-   }
- }, [apiDashboards])
+    if (!!widgets?.length) {
+      setLocalFilters(lf => !lf ? getLocalFilters() : lf)
+    }
+  }, [JSON.stringify(widgets)])
 
-  const Load = (flex = "1", widgetId) => (
-    <LoadingContainer style={{ flex }} key={widgetId}>
-      <WidgetLoader />
-    </LoadingContainer>
-  )
+  const isLoading = isWidgetsForDashboardLoading;
 
   return (
     <DetailedInsightsAPIContainer>
-      <WidgetsContainer>
-      {
+      <Body>
+        {
           (!apiResponse?.isLoading && !!widgets?.length) && widgets.map(row => (
             <Row key={row[0]?.widgetId}>
               {
                 row.map(widget => (
-                  loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                    <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                  loaders[widget.widgetId] ? (
+                    <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                  ) : (
+                    <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                       <widget.Component
                         data={widgetDataMap[widget.widgetId]}
                         config={configs[widget.widgetId]}
@@ -165,28 +179,35 @@ const ChatbotDetailedInsights = ({
                         }}
                         widgetId={widget.widgetId}
                       />
-                    </SkeletonContainer>
+                    </WidgetSkeleton>
                   )
                 ))
               }
             </Row>
           ))
         }
-      </WidgetsContainer>
-      {
-        isDownloadPopupOpen && (
-          <Modal position="center" className="DownloadModal" onClose={toggleDownloadPopup}>
-            <ReportDownloadForm
-              options={DOWNLOAD_FORMAT_OPTIONS}
-              showLoadingIcon
-              isLoading={isDownloading}
-              onSubmit={handleDownload}
-              onClose={() => {
-                toggleDownloadPopup(false)
-              }} />
-          </Modal>
-        )
-      }
+        {
+          isLoading && (
+            <EmptyContainer>
+              <Loader size="medium" />
+            </EmptyContainer>
+          )
+        }
+        {
+          isDownloadPopupOpen && (
+            <Modal position="center" className="DownloadModal" onClose={toggleDownloadPopup}>
+              <ReportDownloadForm
+                options={DOWNLOAD_FORMAT_OPTIONS}
+                showLoadingIcon
+                isLoading={isDownloading}
+                onSubmit={handleDownload}
+                onClose={() => {
+                  toggleDownloadPopup(false)
+                }} />
+            </Modal>
+          )
+        }
+      </Body>
     </DetailedInsightsAPIContainer>
   );
 }

@@ -83,7 +83,7 @@ const JobOptimisation = ({
       <ScoreContainer>
         <ScoreText>Your score</ScoreText>
         <ScoreBarContainer>
-          <Icon name="scoreProgressBarLong" width="100%" alt="score scale" />
+          <Icon name="scoreProgressBarLong" width="100%" height="4" alt="score scale" />
           <Label type="low">Low</Label>
           <Label type="high">High</Label>
           <ScoreBanner

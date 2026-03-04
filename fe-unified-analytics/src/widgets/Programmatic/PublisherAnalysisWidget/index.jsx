@@ -11,7 +11,6 @@ import {
   LegendsContainer,
   LegendContainer,
   Legend,
-  DetailedInsightsContainer,
 } from "./styles";
 import {
   constructChart,
@@ -32,20 +31,19 @@ import Dropdown from "../../../components/common/Dropdown";
 import Tooltip from "../../../components/common/Tooltip";
 import MultiSelectDropdown from "../../../components/common/MultiSelectDropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
-import DetailedInsights from "../../../components/common/DetailedInsights";
+import DetailedInsightsLink from "../../../components/common/DetailedInsightsLink";
 import Chart from "../../../components/common/Chart";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
-import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getCurrencyKey } from "../../../utils/helpers";
+import Mixpanel from "../../../services/MixPanel";
 
 const PublisherAnalysisWidget = ({
   data,
   config,
   onDetailedInisights,
   filters,
-  uiConfig,
   onDownload
 }) => {
   const [compareOption, setCompareOption] = useState(null);
@@ -98,7 +96,6 @@ const PublisherAnalysisWidget = ({
           normalisedData,
           valueKey2,
           currencyKey,
-          uiConfig,
           config
         );
         const legends = getLegends(
@@ -117,7 +114,6 @@ const PublisherAnalysisWidget = ({
           valueKey2,
           config.publisherKey,
           currencyKey,
-          uiConfig,
           legends
         );
         return { options, circles, legends };
@@ -137,13 +133,11 @@ const PublisherAnalysisWidget = ({
           valueKey2,
           config.publisherKey,
           currencyKey,
-          uiConfig
         );
         const circles = generateCircles(
           normalisedData,
           valueKey2,
           currencyKey,
-          uiConfig,
           config
         );
         const legends = getLegends(
@@ -164,7 +158,6 @@ const PublisherAnalysisWidget = ({
     compareOption,
     initialDropdownSelectedOption,
     currencyKey,
-    uiConfig,
     filters,
   ]);
 
@@ -192,15 +185,12 @@ const PublisherAnalysisWidget = ({
                   activeDropdown={true}
                   onChange={(option) => {
                     setInitialDropdownSelectedOption(option);
-                    onTrackMixPanelEvent(
-                      "Compensation Performance Action",
-                      {
-                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "Publisher Analysis",
-                        "Screen name": config?.screenName || "Programmatic Analytics",
-                        "Category Selected": option,
-                        "Metric Selected": compareOption?.display
-                      }
-                    );
+                    Mixpanel.trackEvent("Compensation Performance Action", {
+                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "Publisher Analysis",
+                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "Programmatic Analytics",
+                      [MIXPANEL_ATTRIBUTES_KEY.CATEGORY_SELECTED]: option,
+                      [MIXPANEL_ATTRIBUTES_KEY.METRIC_SELECTED]: compareOption?.display,
+                    });
                   }}
                   placeholder={`Search by ${filters?.metric?.toLowerCase()}`}
                   dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
@@ -220,15 +210,12 @@ const PublisherAnalysisWidget = ({
                   selected={compareOption}
                   onChange={(option) => {
                     setCompareOption(option);
-                    onTrackMixPanelEvent(
-                      "Compensation Performance Action",
-                      {
-                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "Publisher Analysis",
-                        "Screen name": config?.screenName || "Programmatic Analytics",
-                        "Category Selected": initialDropdownSelectedOption,
-                        "Metric Selected": option?.display
-                      }
-                    );
+                    Mixpanel.trackEvent("Compensation Performance Action", {
+                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "Publisher Analysis",
+                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "Programmatic Analytics",
+                      [MIXPANEL_ATTRIBUTES_KEY.CATEGORY_SELECTED]: initialDropdownSelectedOption,
+                      [MIXPANEL_ATTRIBUTES_KEY.METRIC_SELECTED]: option?.display,
+                    });
                   }}
                   customOptionStyle={CUSTOM_OPTION_STYLE}
                   className="Publisher__dropdown"
@@ -249,7 +236,6 @@ const PublisherAnalysisWidget = ({
         {
           (!!chartOptions?.legends?.length) && (
             <LegendsContainer
-              screenWidth={uiConfig?.width}
               isViewMore={!config?.viewMore}
             >
               {
@@ -257,20 +243,13 @@ const PublisherAnalysisWidget = ({
                 chartOptions?.legends?.map((legend) => (
                   <LegendContainer
                     key={legend.name}
-                    screenWidth={uiConfig?.width}
                     isViewMore={!config?.viewMore}
                   >
                     <Legend color={legend.color} />
                     <Tooltip
                       text={legend.name}
-                      style={{
-                        width:
-                          uiConfig?.width <= DEVICE_SIZES_PX.MOBILE
-                            ? "6rem"
-                            : "auto",
-                      }}
                     >
-                      <LegendText screenWidth={uiConfig?.width}>
+                      <LegendText>
                         {getTrimmedText(config, legend.name)}
                       </LegendText>
                     </Tooltip>
@@ -299,14 +278,7 @@ const PublisherAnalysisWidget = ({
       <Footer>
         {
           (!!config?.viewMore && !!chartOptions?.options) && (
-            <DetailedInsightsContainer
-              screenWidth={uiConfig?.width}
-              onClick={() =>
-                onDetailedInisights()
-              }
-            >
-              <DetailedInsights />
-            </DetailedInsightsContainer>
+            <DetailedInsightsLink onClick={() => onDetailedInisights()} />
           )}
       </Footer>
     </PublisherAnalysisContainer>

@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import {
   getScheduledReports,
@@ -6,72 +6,60 @@ import {
   scheduleReportForReports,
   editScheduledReport,
   deleteScheduledReport,
-} from "../services/apis";
-import { getItemFromLocalStorage } from "../helpers/commonHelper";
-import { LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+} from "../apiHandlers/schedules";
+import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
+import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 
-export const useFetchSchedules = (params) => {
-  return useQuery(
-    ['schedules', { ...params }],
-    () => (
-      getScheduledReports(params)
-    ),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!params && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
-    },
-  );
-}
+export const useFetchSchedules = ({ enabled = true }) => {
+  return useQuery({
+    queryKey: ['schedules'],
+    queryFn: () => getScheduledReports(),
+    staleTime: Infinity,
+    retry: 1,
+    enabled: enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+  });
+};
 
 export const useScheduleReport = () => {
   const queryClient = useQueryClient();
 
-  return useMutation(
-    scheduleReport,
-    {
-      onSuccess: () => {
-        queryClient.invalidateQueries(['schedules']);
-      }
-    }
-  );
+  return useMutation({
+    mutationFn: scheduleReport,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["schedules"] });
+    },
+  });
 }
 
 export const useScheduleReportForReports = () => {
   const queryClient = useQueryClient();
 
-  return useMutation(
-    scheduleReportForReports,
-    {
-      onSuccess: () => {
-        queryClient.invalidateQueries(['schedules']);
-      }
-    }
-  );
+  return useMutation({
+    mutationFn: scheduleReportForReports,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["schedules"] });
+    },
+  });
 }
 
 export const useEditScheduleReport = () => {
   const queryClient = useQueryClient();
 
-  return useMutation(
-    editScheduledReport,
-    {
-      onSuccess: () => {
-        queryClient.invalidateQueries(['schedules']);
-      },
+  return useMutation({
+    mutationFn: editScheduledReport,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["schedules"] });
     },
-  );
+  });
 }
 
 export const useDeleteScheduleReport = () => {
   const queryClient = useQueryClient();
 
-  return useMutation(
-    deleteScheduledReport,
-    {
-      onSuccess: () => {
-        queryClient.invalidateQueries(['schedules']);
-      },
+  return useMutation({
+    mutationFn: deleteScheduledReport,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["schedules"] });
     },
-  );
+  });
 }

@@ -1,5 +1,5 @@
-import JobCategoryPerformanceTable from "../../../widgets/ChatbotAnalytics/JobCategoryPerformanceTable";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import TableWidget from "../../../widgets/common/TableWidget";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -9,9 +9,8 @@ const WIDGET_IDENTIFIER = "chatbot_analytics_performance_by_job_category"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -35,9 +34,8 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -71,25 +69,37 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-const performanceJobCategoryConfig = {
+const config = {
   "showTitle": true,
   "title": "Performance by job category",
   "subtitle": "Detailed breakdown of chatbot effectiveness across different categories",
-  "searchKey": "Job Category",
-  filterTargets: [],
   "infoText": "Metrics are shown only for job categories with completed applications.",
-  "tooltipStyle": {
-    color: "#718096",
-    arrowColor: "#FFF",
-    backgroundColor: "#FFF",
-    position: "bottom",
-  },
-  columns: [
-    { title: "Job category", key: "Job Category", type: "text", size: 250 },
-    { title: "Conversations", key: "Conversations", type: "number", size: 150 },
-    { title: "Apply start", key: "Apply Start", type: "number", size: 150 },
-    { title: "Apply finish", key: "Apply Finish", type: "number", size: 150 },
-  ]
+  searchEnabled: true,
+  "searchPlaceholder": "Search by job category",
+  "columns": [
+    {
+      "title": "Job category",
+      "key": "Job Category",
+    },
+    {
+      "title": "Conversations",
+      "key": "Conversations",
+      "type": "number",
+      size: 200
+    },
+    {
+      "title": "Apply start",
+      "key": "Apply Start",
+      "type": "number",
+      size: 200
+    },
+    {
+      "title": "Apply finish",
+      "key": "Apply Finish",
+      "type": "number",
+      size: 200
+    },
+  ],
 }
 
 export const PERFORMANCE_JOB_CATEGORY_CONFIG_MAP = {
@@ -97,7 +107,7 @@ export const PERFORMANCE_JOB_CATEGORY_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: JobCategoryPerformanceTable,
+  Component: TableWidget,
   downloadedFileName: "Performance by job category",
-  config: performanceJobCategoryConfig
+  config
 }

@@ -1,30 +1,14 @@
-import { useQueries, useQuery } from "react-query"
-import { getSocialAnalyticsCampaigns, getSocialAnalyticsSuggestions, getWidgetData } from "../services/apis"
-import { getItemFromLocalStorage } from "../helpers/commonHelper"
-import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants"
-
-export const useFetchSocialAnalyticsWidgetsData = (apis) => {
-  return useQueries(apis.map(api => ({
-    queryKey: api.queryKey,
-    queryFn: () => getWidgetData({
-      productId: 'social-analytics',
-      payload: api.payload,
-      apiIdentifier: api.apiIdentifier,
-      params: {
-        format: "json"
-      }
-    }),
-    staleTime: Infinity,
-    retry: 1,
-    enabled: !!api.payload && !!api.queryKey && !!api.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
-  })))
-}
+import { useQuery } from "@tanstack/react-query"
+import { getSocialAnalyticsCampaigns, getSocialAnalyticsSuggestions } from "../apiHandlers/socialAnalytics";
+import { getWidgetData } from "../apiHandlers/common";
+import { getItemFromLocalStorage } from "../helpers/localStorageHelpers"
+import { LOCAL_STORAGE_KEYS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../constants/AppConstants"
 
 export const useFetchSocialAnalyticsWidgetData = (api) => {
-  return useQuery(
-    api?.queryKey,
-    () => getWidgetData({
-      productId: 'social-analytics',
+  return useQuery({
+    queryKey: api?.queryKey,
+    queryFn: () => getWidgetData({
+      productId: SOCIAL_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
       payload: api?.payload,
       apiIdentifier: api?.apiIdentifier,
       params: {
@@ -32,34 +16,28 @@ export const useFetchSocialAnalyticsWidgetData = (api) => {
       },
       suffix: api?.suffix
     }),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!api?.payload && !!api?.apiIdentifier && !!api?.enabled
-    }
-  )
-};
+    staleTime: Infinity,
+    retry: 1,
+    enabled: !!api?.payload && !!api?.apiIdentifier && !!api?.enabled
+  });
+}
 
 export const useFetchCampaigns = (clientId, enabled = true) => {
-  return useQuery(
-    ["campaign-mapping", { clientId }],
-    () => getSocialAnalyticsCampaigns(clientId),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: enabled && !!clientId && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    }
-  );
-};
+  return useQuery({
+    queryKey: ["campaign-mapping", { clientId }],
+    queryFn: () => getSocialAnalyticsCampaigns(clientId),
+    staleTime: Infinity,
+    retry: 1,
+    enabled: enabled && !!clientId && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+  });
+}
 
 export const useFetchSuggestions = ({ accountId, subaccountId, clientId, enabled = true }) => {
-  return useQuery(
-    ["suggestions", { accountId, subaccountId, clientId }],
-    () => getSocialAnalyticsSuggestions({ accountId, subaccountId, clientId }),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!clientId && !!accountId && !!subaccountId,
-    }
-  );
-};
+  return useQuery({
+    queryKey: ["suggestions", { accountId, subaccountId, clientId }],
+    queryFn: () => getSocialAnalyticsSuggestions({ accountId, subaccountId, clientId }),
+    staleTime: Infinity,
+    retry: 1,
+    enabled: enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !!clientId && !!accountId && !!subaccountId
+  });
+}

@@ -49,9 +49,6 @@ export const Label = styled.label`
   font-size: 0.8rem;
   gap: 0.5rem;
 `;
-export const DetailedInsightsContainer = styled.a`
-  align-self: flex-end;
-`;
 export const Legend = styled.span`
   display: flex;
   align-items: center;

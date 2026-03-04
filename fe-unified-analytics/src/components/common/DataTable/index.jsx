@@ -35,9 +35,8 @@ const DataTable = ({
   tableContainerStyle = {},
   tableAdditionalWidth = 0,
   isLoading = false,
-  emptyStateWithSVG = false 
+  emptyStateWithSVG = false
 }) => {
-  // const [columns, setColumns] = useState([])
   const [sorting, setSorting] = useState([])
 
   const columns = useMemo(() => {
@@ -218,7 +217,6 @@ const DataTable = ({
       <table
         {...{
           style: {
-            width: table.getCenterTotalSize() + tableAdditionalWidth,
             border: "none",
           },
         }}
@@ -242,6 +240,7 @@ const DataTable = ({
                 >
                   <Th
                     header={header}
+                    infoText={columns[index].infoText}
                     isLastHeaderColumn={index === headers.length - 1}
                     render={flexRender}
                     optionsEnabled={headerOptionsEnabled}
@@ -270,13 +269,13 @@ const DataTable = ({
             (!table.getRowModel().rows.length && !isLoading) && (
               <tr>
                 <td colSpan={columns.length}>
-                {emptyStateWithSVG?<EmptyContainer>
-                <EmptyStateWithSVG/>
-              </EmptyContainer>
-              :
-                <EmptyContainer>
-                  <EmptyText />
-                </EmptyContainer>}
+                  {emptyStateWithSVG ? <EmptyContainer>
+                    <EmptyStateWithSVG />
+                  </EmptyContainer>
+                    :
+                    <EmptyContainer>
+                      <EmptyText />
+                    </EmptyContainer>}
                 </td>
               </tr>
             )
@@ -290,14 +289,14 @@ const DataTable = ({
                       key={cell.id}
                       {...{
                         style: {
-                          width: cell.column.getSize(),
-                          // left: getLeftStickyPos(columns.findIndex(col => col.id === cell.column.id), row, "cell"),
+                          width: isNaN(cell.column.getSize()) ? "auto" : `${cell.column.getSize()}px`,
                           position: columns.find(col => col.id === cell.column.id)?.isPinned ? "sticky" : "static",
                           zIndex: columns.find(col => col.id === cell.column.id)?.isPinned ? "2" : "1"
                         },
                         isPinned: columns.find(col => col.id === cell.column.id)?.isPinned,
                         isLast: index === (self.length - 1)
                       }}
+                      column={cell.column}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </Td>

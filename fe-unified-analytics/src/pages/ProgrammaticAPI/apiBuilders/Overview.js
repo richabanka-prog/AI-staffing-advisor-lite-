@@ -1,5 +1,5 @@
-import OverviewWidget from "../../../widgets/Programmatic/OverviewWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import OverviewWidget from "../../../widgets/common/OverviewWidget";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "overviewUseOldNewTable", localKey: "useOldNewTable" }
@@ -9,7 +9,7 @@ const WIDGET_IDENTIFIER = "overview"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
   ]
 
@@ -34,7 +34,7 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
   ]
 
@@ -69,11 +69,43 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
+const CONFIG = {
+  "showTitle": true,
+  "title": "Overview",
+  "parseDiffFromPrevious": true,
+  "metrics": [
+    {
+      "title": "Spend",
+      "key": "Spend",
+      "diffKey": "Spend Diff"
+    },
+    {
+      "title": "CPC",
+      "key": "CPC",
+      "diffKey": "CPC Diff",
+      diffType: "reverse"
+    },
+    {
+      "title": "CPA",
+      "key": "CPA",
+      "diffKey": "CPA Diff",
+      diffType: "reverse"
+    },
+    {
+      "title": "CPH",
+      "key": "CPH",
+      "diffKey": "CPH Diff",
+      diffType: "reverse"
+    }
+  ]
+}
+
 export const OVERVIEW_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: OverviewWidget,
-  downloadedFileName: "Overview"
+  downloadedFileName: "Overview",
+  config: CONFIG
 }

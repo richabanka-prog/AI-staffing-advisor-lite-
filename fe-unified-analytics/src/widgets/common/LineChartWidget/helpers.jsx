@@ -3,7 +3,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { formatDateForWidget, formatDateWithTimeFilter, parseDateToCurrentTimezone, parseSecondsForLabel } from "../../../utils/dateHelpers";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+
+export const PERIOD_OPTIONS = [
+  { key: "Daily", display: "Daily" },
+  { key: "Weekly", display: "Weekly" },
+  { key: "Monthly", display: "Monthly" }
+]
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -13,30 +20,39 @@ const gradient = {
   ],
 };
 
-export const getSubMetricValueForTooltip = (value, selectedFilter) => {
-  if (!value || !selectedFilter) return "";
-  if (selectedFilter?.subMetricType === "percentage") {
-    return `${formatNumberThousandSeparatedWithoutCurrency(value*100, "standard", 0, 2)}%`;
-  }
-  return value || "";
-}
+export const getOptionsFromFilters = ({ filters, filter }) => {
+  const optionsString = filters?.[filter?.optionsKey] || "";
+  if (!optionsString) return [];
+  const parsed = JSON.parse(optionsString);
+  if (!parsed || !parsed?.length) return [filter?.defaultOption];
+  const options = [
+    ...(filter?.defaultOption ? [filter?.defaultOption] : []),
+    ...parsed.map(item => ({
+      key: item,
+      display: item,
+    })),
+  ]
+  return options;
+};
 
-export const constructChart = (data, config, selectedFilter, uiConfig, selectedDayFilter, filters) => {
+export const constructChart = ({ data, config, selections, filters }) => {
   if (!data?.length || !config) return null;
 
-  const yAxisKey = selectedFilter?.key || config?.yAxisKey;
-  const yAxisLabel = selectedFilter?.label || config?.yAxisLabel;
-  const yAxisType = selectedFilter?.type || "number";
+  const metricFilter = selections?.metric || config?.filters?.find(f => f?.type !== "trigger")
+  const selectedPeriod = selections?.period
+
+  const yAxisKey = config?.yAxisKey || metricFilter?.key;
+  const yAxisLabel = metricFilter?.label || config?.yAxisLabel;
+  const yAxisType = metricFilter?.type || "number";
   const timeFilter = {
-    display: selectedDayFilter?.label || "Daily",
-    key: selectedDayFilter?.key || "day",
+    display: selectedPeriod?.display || selectedPeriod?.label || "Daily",
+    key: selectedPeriod?.key || "day",
   }
   const weekStartDay = parseInt(filters?.weekStartDay || 1);
 
   return {
     chart: {
       height: config?.chartHeight || 220,
-      spacing: [config?.spacingTop || 10, 0, 0, 0],
     },
     credits: {
       enabled: false,
@@ -62,8 +78,8 @@ export const constructChart = (data, config, selectedFilter, uiConfig, selectedD
         },
         formatter: function () {
           if (yAxisType === "time") return parseSecondsForLabel(this.value, config?.secondsDecimalPlaces || 0);
-          if (yAxisType === "percentage") return `${this.value*100}%`
-          return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0 , 2);
+          if (yAxisType === "percentage") return `${this.value * 100}%`
+          return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0, 2);
         },
       },
     },
@@ -76,11 +92,7 @@ export const constructChart = (data, config, selectedFilter, uiConfig, selectedD
       lineWidth: 1,
       tickLength: 0,
       labels: {
-        style: {
-          color: '#718096',
-          fontSize: '12px',
-        },
-        useHTML: timeFilter?.display === "Weekly",
+        style: CHART_X_AXIS_LABEL_STYLES,
         formatter: function () {
           if (timeFilter?.display === "Daily") {
             const d = parseDateToCurrentTimezone(this.value, "T");
@@ -103,17 +115,15 @@ export const constructChart = (data, config, selectedFilter, uiConfig, selectedD
         const value = (() => {
           if (yAxisType === "time") return parseSecondsForLabel(this.y, config?.secondsDecimalPlaces || 0);
           if (yAxisType === "percentage") {
-            return `${Number(this.y*100).toFixed(2)}%`;
+            return `${Number(this.y * 100).toFixed(2)}%`;
           }
           return formatNumberThousandSeparatedWithoutCurrency(this.y);
         })();
-        const subValue = this.point?.subValue ? getSubMetricValueForTooltip(this.point.subValue, selectedFilter) : "";
-        const valueToRender = `${value} ${subValue ? `(${subValue})` : ""}`
         return renderToStaticMarkup(
           <ChartTooltip
             title={formattedDate}
-            label={yAxisLabel}
-            value={valueToRender}
+            label={config?.yAxisLabel || metricFilter?.display || ""}
+            value={value}
           />
         );
       },
@@ -125,9 +135,9 @@ export const constructChart = (data, config, selectedFilter, uiConfig, selectedD
     plotOptions: {
       line: {
         marker: {
-          enabled: selectedFilter?.showMarkers || data?.length === 1,
-          radius: selectedFilter?.showMarkers ? 2 : 0,
-          symbol: selectedFilter?.showMarkers ? 'circle' : null,
+          enabled: metricFilter?.showMarkers || data?.length === 1,
+          radius: metricFilter?.showMarkers ? 2 : 0,
+          symbol: metricFilter?.showMarkers ? 'circle' : null,
         },
       },
       series: {
@@ -144,8 +154,8 @@ export const constructChart = (data, config, selectedFilter, uiConfig, selectedD
         data: data.map((item) => ({
           x: Date.parse(item[config.xAxisKey]),
           y: item[yAxisKey],
-          subValue: item[selectedFilter?.subMetricKey],
-          subValueType: selectedFilter?.subMetricType,
+          subValue: item[metricFilter?.subMetricKey],
+          subValueType: metricFilter?.subMetricType,
         })),
         strokeWidth: config?.strokeWidth || 2,
         color: config?.color || gradient,

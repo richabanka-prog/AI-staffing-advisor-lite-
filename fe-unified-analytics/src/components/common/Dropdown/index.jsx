@@ -23,7 +23,6 @@ const Dropdown = ({
   customOptionStyle = {},
   dropdownButtonStyle = {},
   style,
-  uiConfig,
   disabled = false
 }) => {
   const [isDropdownActive, toggleDropdown] = useState(false);
@@ -73,13 +72,7 @@ const Dropdown = ({
           }}
           style={dropdownButtonStyle}
         >
-          {uiConfig && uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? (
-            typeof displayFormatter(displayValue) === "string" ? (
-              displayValue
-            ) : (
-              displayFormatter(displayValue)
-            )
-          ) : (
+          {
             <Tooltip text={displayValue} position="bottom">
               {typeof displayFormatter(displayValue) === "string"
                 ? displayValue.length > 25
@@ -87,8 +80,8 @@ const Dropdown = ({
                   : displayValue
                 : displayFormatter(displayValue)}
             </Tooltip>
-          )}
-          <Icon name="arrow-down-solid" />
+          }
+          <Icon name="arrow-down-solid" width="10" height="6" />
         </Button>
       )}
       {isDropdownActive && options?.length && (
