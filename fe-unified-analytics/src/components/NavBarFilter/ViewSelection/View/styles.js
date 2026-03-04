@@ -33,7 +33,7 @@ export const Selections = styled.div`
   font-weight: 400;
   /* width: 35vw; */
   overflow-x: hidden;
-  white-space: nowrap;
+  /* white-space: nowrap; */
   text-overflow: ellipsis;
 `
 export const Title = styled.h2`

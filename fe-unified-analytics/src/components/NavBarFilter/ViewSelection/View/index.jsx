@@ -208,7 +208,7 @@ const View = ({
               toggleOptionsDropdown(!isOptionsDropdownOpen)
             }}
           >
-            <Icon name="three-dots" alt="option" />
+            <Icon name="three-dots" alt="option" height="10" width="3" />
             {
               isOptionsDropdownOpen && (
                 <OptionsList
