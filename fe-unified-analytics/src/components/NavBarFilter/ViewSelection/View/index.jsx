@@ -20,7 +20,6 @@ import Loader from '../../../common/Loader';
 import ErrorMessage from '../../../common/ErrorMessage';
 
 import useOnClickOutside from '../../../../utils/useOnClickOutside';
-import { getFiltersFromQueryString } from '../../../../utils/helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
 import { searchHierarchyData } from '../../../../utils/searchHelpers';
 import { getAdvancedFiltersFromFilters } from '../../../../pages/Programmatic/helpers';
@@ -102,8 +101,8 @@ const View = ({
   });
 
   const selectionText = useMemo(() => {
-    if (!!view?.value) {
-      const filterMap = getFiltersFromQueryString(view.value)
+    if (!!view?.filters) {
+      const filterMap = view?.filters
       const advancedFilters = getAdvancedFiltersFromFilters(view.filterId, views, [])
       const selection = searchHierarchyData(hierarchy, filterMap, currentProduct)
       const selText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
@@ -209,7 +208,7 @@ const View = ({
               toggleOptionsDropdown(!isOptionsDropdownOpen)
             }}
           >
-            <Icon name="three-dots" alt="option" />
+            <Icon name="three-dots" alt="option" height="10" width="3" />
             {
               isOptionsDropdownOpen && (
                 <OptionsList

@@ -1,5 +1,4 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const CampaignHistoryWidgetContainer = styled.div`
   display: flex;
@@ -18,14 +17,6 @@ export const Header = styled.div`
   justify-content: space-between;
   padding-bottom: 1rem;
   border-bottom: 1px solid #E2E8F0;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-      margin-bottom: 0.5rem;
-    `}
 `;
 export const ContentContainer = styled.div`
   display: flex;
@@ -34,13 +25,6 @@ export const ContentContainer = styled.div`
   /* justify-content: center; */
   flex: 1;
   padding: 2rem;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      gap: 0;
-    `}
 `;
 export const LegendsContainer = styled.div`
   display: flex;

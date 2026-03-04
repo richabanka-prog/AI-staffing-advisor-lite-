@@ -1,19 +1,17 @@
-import EngagementComparisionWidget from "../../../widgets/ChatbotAnalytics/EngagementComparisionWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 import LineChartWidget from "../../../widgets/common/LineChartWidget";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
-  { globalKey: "engagementTrend", localKey: "periodParam" }
+  { globalKey: "engagementComparisonPeriod", localKey: "periodParam" }
 ]
 
 const WIDGET_IDENTIFIER = "chatbot_analytics_compare_engagement_by"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -37,9 +35,8 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -78,63 +75,71 @@ const engagementComparisonConfig = {
   "title": "Compare engagement by",
   "xAxisKey": "Period Type",
   "color": "#525DC2",
-  "secondsDecimalPlaces": 0,
   "filters": [
     {
-      "key": "Applies",
-      "label": "Applications",
-      "type": "number",
-      "parseType": "sum"
+      name: "metric",
+      options: [
+        {
+          "key": "Applies",
+          "display": "Applications",
+          "type": "number",
+          "parseType": "sum"
+        },
+        {
+          "key": "Total Conversations",
+          "display": "Total conversations",
+          "type": "number",
+          "parseType": "sum"
+        },
+        {
+          "key": "Average Interaction Time (sec)",
+          "display": "Average interaction time",
+          "type": "time",
+          "parseType": "weightedAverage",
+          "weightKey": "Total Conversations"
+        },
+        {
+          "key": "Time to complete (sec)",
+          "display": "Time to complete application",
+          "type": "time",
+          "parseType": "weightedAverage",
+          "weightKey": "Total Conversations"
+        }
+      ]
     },
     {
-      "key": "Total Conversations",
-      "label": "Total conversations",
-      "type": "number",
-      "parseType": "sum"
-    },
-    {
-      "key": "Average Interaction Time (sec)",
-      "label": "Average interaction time",
-      "type": "time",
-      "parseType": "weightedAverage",
-      "weightKey": "Total Conversations"
-    },
-    {
-      "key": "Time to Complete (sec)",
-      "label": "Time to complete application",
-      "type": "time",
-      "parseType": "weightedAverage",
-      "weightKey": "Total Conversations"
-    }
-  ],
-  dayFilters: [
-    {
-      "key": "day",
-      "label": "Daily"
-    },
-    {
-      "key": "week",
-      "label": "Weekly"
-    },
-    {
-      "key": "month",
-      "label": "Monthly"
+      name: "period",
+      type: "trigger",
+      updateKey: "engagementComparisonPeriod",
+      optionIdKey: "key",
+      optionValueKey: "display",
+      options: [
+        {
+          "key": "day",
+          "display": "Daily"
+        },
+        {
+          "key": "week",
+          "display": "Weekly"
+        },
+        {
+          "key": "month",
+          "display": "Monthly"
+        }
+      ]
     }
   ],
   "filterTargets": [
     {
-      "globalKey": "engagementTrend",
-      "localKey": "timeFilter"
+      "globalKey": "engagementComparisonPeriod",
+      "localKey": "period"
     },
     {
       "globalKey": "weekStartDay",
       "localKey": "weekStartDay"
     }
   ],
-  "showFilters": true,
-  "showDayFilters": true,
   "chartHeight": 240,
-  "spacingTop": 20
 }
 
 export const ENGAGEMENT_COMPARISION_CONFIG_MAP = {

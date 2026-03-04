@@ -13,34 +13,39 @@ import {
   AdditionalInfo,
   TitleContainer,
   SubMetricValue,
+  ValueContainer
 } from "./styles";
 
 import Icon from "../Icon";
 import EmptyText from "../EmptyText";
 import Tooltip from "../Tooltip";
+import InfoPopup from "../InfoPopup";
 
 const StatsCard = ({
   icon,
   title,
   value,
-  additionalInfo = null,
   actualValue = null,
-  subMetricValue = null,
+  diff,
   label,
   description,
-  screenWidth,
   diffIcon = null,
   iconHeight = 16,
   iconWidth = 16,
   titleAtTop = false,
   showActualValueOnHover = false,
   infoText = null,
-  tooltipStyle = {},
+  showDiff = false,
 }) => {
   const valueElement = (
-    <Value screenWidth={screenWidth}>
-      {value} {!!subMetricValue && <SubMetricValue>{subMetricValue}</SubMetricValue>} <AdditionalInfo>{additionalInfo}</AdditionalInfo>
-    </Value>
+    <>
+      <Value>{value}</Value>
+      {
+        !!description && (
+          <Description>{description}</Description>
+        )
+      }
+    </>
   );
 
   const tooltipText = <TooltipText>{actualValue}</TooltipText>;
@@ -48,75 +53,128 @@ const StatsCard = ({
   const valueToRender =
     showActualValueOnHover && actualValue ? (
       <Tooltip text={tooltipText} position="right">
-        <Value screenWidth={screenWidth}>{value} {!!subMetricValue && <SubMetricValue>({subMetricValue})</SubMetricValue>}</Value>
+        <ValueContainer>
+          <Value>{value}</Value>
+          {
+            description && <Description>{description}</Description>
+          }
+        </ValueContainer>
       </Tooltip>
     ) : (
       valueElement
     );
 
+  if (titleAtTop) {
+    return (
+      <StatsCardContainer>
+        {
+          !!icon && (
+            <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />
+          )
+        }
+        <StatsContainer>
+          <TitleContainer>
+            <Title>{title}</Title>
+            {
+              !!infoText && (
+                <InfoPopup text={infoText} />
+              )
+            }
+          </TitleContainer>
+          {
+            (!!value || !!description) && (
+              <>
+                <ValueLabelContainer>
+                  {valueToRender}
+                  {
+                    !!label && (
+                      <LabelContainer>
+                        <LabelText>{label}</LabelText>
+                      </LabelContainer>
+                    )
+                  }
+                </ValueLabelContainer>
+                {
+                  (!!diff && !!showDiff) && (
+                    <Description>
+                      {diffIcon && (
+                        <Icon
+                          name={diffIcon}
+                          alt={diffIcon}
+                          height="5"
+                          width="10"
+                          style={{ marginRight: "0.25rem" }}
+                        />
+                      )}
+                      {"  "}
+                      {diff}
+                    </Description>
+                  )
+                }
+              </>
+            )
+          }
+          {
+            (!!showDiff && !diff) && (
+              <EmptyText text="No data available" />
+            )
+          }
+        </StatsContainer>
+      </StatsCardContainer>
+    )
+  }
+
   return (
     <StatsCardContainer>
-      {!!icon && (
-        <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />
-      )}
+      {
+        !!icon && (
+          <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />
+        )
+      }
       <StatsContainer>
-        {!!titleAtTop ? (
-          <TitleContainer>
-            <Title screenWidth={screenWidth}>{title}</Title>
-            {!!infoText && (
-               <Tooltip text={infoText} position={tooltipStyle?.position || "bottom"} tooltipStyle={tooltipStyle}>
-               <Icon
-                 name="info"
-                 height={14}
-                 width={14}
-               />
-             </Tooltip>
-            )}
-          </TitleContainer>
-        ) : (
-          valueToRender
-        )}
-        {!!value || !!description ? (
-          <>
-            <ValueLabelContainer>
-              {!!titleAtTop ? (
-                valueToRender
-              ) : (
-                <Title screenWidth={screenWidth}>{title}</Title>
-              )}
-              {!!label && (
-                <LabelContainer>
-                  <LabelText>{label}</LabelText>
-                </LabelContainer>
-              )}
-            </ValueLabelContainer>
-            {!!description && (
-              <Description screenWidth={screenWidth}>
-                {diffIcon && (
-                  <Icon
-                    name={diffIcon}
-                    alt={diffIcon}
-                    style={{
-                      marginRight: "0.25rem",
-                    }}
-                  />
-                )}
-                {"  "}
-                {description}
-              </Description>
-            )}
-          </>
-        ) : (
-          <EmptyText
-            text="No data available"
-            style={{
-              color: "var(--Plain-Gray-400, #9FA6B2)",
-              fontSize: "0.9rem",
-              fontWeight: 500,
-              width: "max-content",
-            }}
-          />
-        )}
+        {valueToRender}
+        {
+          (!!value || !!description) && (
+            <>
+              <ValueLabelContainer>
+                <Title>{title}</Title>
+                {
+                  !!label && (
+                    <LabelContainer>
+                      <LabelText>{label}</LabelText>
+                    </LabelContainer>
+                  )
+                }
+              </ValueLabelContainer>
+              {
+                (!!diff && !!showDiff) && (
+                  <Description>
+                    {
+                      diffIcon && (
+                        <Icon
+                          name={diffIcon}
+                          alt={diffIcon}
+                          height="5"
+                          width="10"
+                          style={{
+                            marginRight: "0.25rem",
+                          }}
+                        />
+                      )
+                    }
+                    {"  "}
+                    {diff}
+                  </Description>
+                )
+              }
+            </>
+          )
+        }
+        {
+          (!!showDiff && !diff) && (
+            <EmptyText text="No data available" />
+          )
+        }
       </StatsContainer>
     </StatsCardContainer>
   );

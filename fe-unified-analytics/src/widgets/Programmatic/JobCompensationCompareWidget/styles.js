@@ -5,7 +5,7 @@ export const JobCompensationCompareContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   background: #ffffff;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   flex: 1;
   height: 100%;
 `;

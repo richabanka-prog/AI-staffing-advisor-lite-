@@ -5,7 +5,7 @@ import { DimensionContainer, Campaign } from "./styles"
 import Bullet from "../../../../components/common/Bullet";
 import OptionsList from '../../../../components/common/OptionsList';
 
-import { LOOKER_FILTER_KEYS } from '../../../../constants/AppConstants';
+import { GLOBAL_FILTER_KEYS } from '../../../../constants/AppConstants';
 import useOnClickOutside from '../../../../utils/useOnClickOutside';
 
 const OPTIONS = [
@@ -24,7 +24,7 @@ const Dimension = ({
 
   const handleSelect = (option) => {
     onFilterChange({
-      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: data.entityId,
+      [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: data.entityId,
       type: option.title
     });
     toggleDropdown(false)
@@ -38,12 +38,12 @@ const Dimension = ({
     if (onFilterChange) {
       if (!!filters?.level?.toLocaleLowerCase().includes("client")) {
         onFilterChange({
-          [LOOKER_FILTER_KEYS.CLIENT_ID]: data.entityId,
+          [GLOBAL_FILTER_KEYS.CLIENT_ID]: data.entityId,
         })
       }
       if (!!filters?.level?.toLocaleLowerCase().includes("campaign")) {
         onFilterChange({
-          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.entityId,
+          [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: data.entityId,
         })
       }
     }

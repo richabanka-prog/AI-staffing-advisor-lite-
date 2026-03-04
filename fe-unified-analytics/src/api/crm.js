@@ -1,29 +1,25 @@
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 
-import { getLookerData } from "../services/apis";
-import { getItemFromLocalStorage } from "../helpers/commonHelper";
-import { LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
+import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
+import { getCRMUTMLocations, getCRMUTMCampaigns } from "../apiHandlers/crm";
 
-export const useFetchCampaigns = (payload) => {
-  return useQuery(
-    ["campaigns", { ...payload?.filters }],
-    () => getLookerData(payload),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY) && !!payload?.["model"],
-    }
-  );
+export const useFetchCampaigns = (payload, enabled = true) => {
+  return useQuery({
+    queryKey: ["crm-campaigns", { ...payload?.filters }],
+    queryFn: () => getCRMUTMCampaigns(payload),
+    staleTime: Infinity,
+    retry: 1,
+    enabled: enabled && !!payload?.filters && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+  });
 };
 
-export const useFetchLocations = (payload) => {
-  return useQuery(
-    ["locations", { ...payload?.filters }],
-    () => getLookerData(payload),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY) && !!payload?.["model"],
-    }
-  );
+export const useFetchLocations = (payload, enabled = true) => {
+  return useQuery({
+    queryKey: ["crm-locations", { ...payload?.filters }],
+    queryFn: () => getCRMUTMLocations(payload),
+    staleTime: Infinity,
+    retry: 1,
+    enabled: enabled && !!payload?.filters && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+  });
 };

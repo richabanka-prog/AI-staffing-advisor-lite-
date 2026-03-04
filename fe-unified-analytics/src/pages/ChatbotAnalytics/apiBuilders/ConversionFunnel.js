@@ -1,5 +1,5 @@
-import HiringFunnelWidget from "../../../widgets/Programmatic/HiringFunnelWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import FunnelWidget from "../../../widgets/common/FunnelWidget";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -9,9 +9,8 @@ const WIDGET_IDENTIFIER = "chatbot_analytics_conversion_funnel"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -35,9 +34,8 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -71,29 +69,19 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-const conversionFunnelConfig = {
-   "showTitle": true,
-   "showLogScale": false,
-   "title": "Conversion funnel",
-   "viewMore": true,
-   "dataConfig": {
-       "titleKey": "Funnel Metrics",
-       "statKey": "Funnel Value",
-       "conversionKey": "Conversion from previous state",
-       "diffSuffix": "from previous period",
-       "diffKey": "Funnel Value Diff",
-       "infoTextKey": "Metrics Info"
-   },
-   "viewMore": false,
-   "prevCurrentKey": "Prev Current",
-   "showDiff" : true,
-   "showConversion": true,
-   "tooltipStyle": {
-    backgroundColor: "#FFF",
-    arrowColor: "#FFF",
-    color: "#718096",
-    position: "bottom"
-  }
+const config = {
+  "showTitle": true,
+  "title": "Conversion funnel",
+  "dataConfig": {
+    "titleKey": "Funnel Metrics",
+    "statKey": "Funnel Value",
+    "dropKey": "Conversion from previous state",
+    "dropSuffix": "conversion",
+    "diffKey": "Funnel Value Diff",
+    "diffSuffix": "from previous period"
+  },
+  parseDiffFromPrevious: true,
+  "prevCurrentKey": "Prev Current",
 }
 
 export const CONVERSION_FUNNEL_CONFIG_MAP = {
@@ -101,8 +89,7 @@ export const CONVERSION_FUNNEL_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: HiringFunnelWidget,
+  Component: FunnelWidget,
   downloadedFileName: "Conversion funnel",
-  config: conversionFunnelConfig
+  config
 }
-  

@@ -1,89 +1,120 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 
 import {
+  LineChartWidgetContainer,
+  Header,
   Body,
   ChartContainer,
-  FiltersContainer,
-  HeaderContainer,
-  LineChartWidgetContainer,
+  TitleContainer,
 } from "./styles";
 
 import Chart from "../../../components/common/Chart";
 import Title from "../../../components/common/Title";
+import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
+import { constructChart, getOptionsFromFilters } from "./helpers";
 
-import { constructChart } from "./helpers";
-import Dropdown from "../../../components/common/Dropdown";
-
-const LineChartWidget = ({ data, config , filters, uiConfig , onFilterChange, onDownload }) => {
-  const [selectedFilter, setSelectedFilter] = useState(config?.filters?.[0] || null);
-  const [selectedDayFilter, setSelectedDayFilter] = useState(config?.dayFilters?.[0] || null);
-
-  const handleFilterChange = (option) => {
-    setSelectedFilter(option);
-  }
-
-  const handleDayFilterChange = (option) => {
-    onFilterChange({
-      field: config?.filterTargets[0]?.globalKey,
-      value: option.key,
-    })
-  }
+const LineChartWidget = ({
+  data,
+  config,
+  filters,
+  onFilterChange,
+  onDownload
+}) => {
+  const [selections, setSelections] = useState(null);
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, selectedFilter, uiConfig, selectedDayFilter, filters);
-  }, [data, config, selectedFilter, uiConfig, selectedDayFilter, filters]);
+    return constructChart({ data, config, selections, filters });
+  }, [data, config, JSON.stringify(selections), JSON.stringify(filters)]);
+
+  const periodFilter = config?.filters?.find(f => f?.name === "period")
+
+  const handleFilterChange = (opt, filter) => {
+    if (filter?.type !== "trigger") {
+      setSelections(sf => ({ ...sf, [filter?.name]: opt }));
+    } else if (!!onFilterChange) {
+      onFilterChange({
+        field: filter?.updateKey,
+        value: opt[filter.optionIdKey],
+      });
+    }
+  };
 
   useEffect(() => {
-    if (!!config?.filterTargets && !!filters?.timeFilter) {
-      setSelectedDayFilter(config?.["dayFilters"]?.find(item => item.key === filters.timeFilter))
+    if (!!config && !!filters) {
+      if (!!config?.filters?.length) {
+        let newSelection = null;
+        config.filters.forEach(filter => {
+          if (filter?.type === "trigger") {
+            const triggerFilterOptions = !!filter?.getOptionsFromFilters ? getOptionsFromFilters({ filters, filter }) : filter?.options
+            const selected = triggerFilterOptions?.find(o => {
+              if (o?.key === filters[filter?.name]) return true
+              if (!filters[filter?.name] && o?.key === "") return true
+              return false
+            })
+            if (!!selected) {
+              newSelection = { ...newSelection, [filter?.name]: selected }
+            }
+          }
+        })
+        setSelections(selections => ({ ...selections, ...newSelection }));
+      }
     }
-  }, [config?.filterTargets, filters?.timeFilter])
+  }, [JSON.stringify(filters), JSON.stringify(config)])
+
+  useEffect(() => {
+    if (!!config) {
+      const nonTriggerFilters = config?.filters?.filter(f => f?.type !== "trigger")
+      nonTriggerFilters?.forEach(f => {
+        if (!selections?.[f?.name]) {
+          setSelections(sf => ({ ...sf, [f?.name]: f?.options?.[0] }))
+        }
+      })
+    }
+  }, [JSON.stringify(config), JSON.stringify(selections)])
+
+  useEffect(() => {
+    if (!!filters?.period) {
+      setSelections(sf => ({ ...sf, period: periodFilter?.options?.find(item => item.key === filters.period) }))
+    }
+  }, [filters?.period])
 
   return (
-    <LineChartWidgetContainer>
-      <HeaderContainer>
-        {
-          config?.showTitle && <Title text={config?.title || ""} styles={{whiteSpace: "nowrap"}}/>
-        }
-        <FiltersContainer style={{ justifyContent: config?.showFilters && config?.showDayFilters ? "space-between" : "flex-end" }}>
-        {
-          config?.showFilters && config?.filters?.length > 0 && (
-            <Dropdown
-              idKey="key"
-              valueKey="label"
-              options={config.filters}
-              selected={selectedFilter}
-              onChange={handleFilterChange}
-            />
-          )
-        }
-        {
-          config?.showDayFilters && (
-            <Dropdown
-              idKey="key"
-              valueKey="label"
-              options={config.dayFilters}
-              selected={selectedDayFilter}
-              onChange={handleDayFilterChange}
-            />
-          )
-        }
-        </FiltersContainer>
+    <LineChartWidgetContainer isEmpty={!data?.length || !chartOptions}>
+      <Header>
+        <TitleContainer>
+          {
+            config?.showTitle && <Title text={config?.title || ""} />
+          }
+          {
+            !!config?.filters?.length && config.filters.map((filter) => (
+              <Dropdown
+                key={filter?.name}
+                options={filter?.options || getOptionsFromFilters({ filters, filter })}
+                idKey={filter?.optionIdKey || "display"}
+                valueKey={filter?.optionValueKey || "display"}
+                selected={selections?.[filter?.name]}
+                onChange={(opt) => handleFilterChange(opt, filter)}
+              />
+            ))
+          }
+        </TitleContainer>
         {
           (!!onDownload) && (
             <WidgetDownload onDownload={onDownload} />
           )
         }
-      </HeaderContainer>
+      </Header>
       <Body>
-         {(!!data?.length && !!chartOptions) && (
-          <ChartContainer>
-            <Chart options={chartOptions} />
-          </ChartContainer>
-        )}
+        {
+          (!!data?.length && !!chartOptions) && (
+            <ChartContainer>
+              <Chart options={chartOptions} />
+            </ChartContainer>
+          )
+        }
         {
           !chartOptions && <WidgetEmptyState />
         }

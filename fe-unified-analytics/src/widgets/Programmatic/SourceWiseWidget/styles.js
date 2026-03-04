@@ -1,5 +1,4 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const SourceWiseContainer = styled.div`
   background: #ffffff;
@@ -49,41 +48,4 @@ export const Text = styled.span`
   font-size: 0.9rem;
   font-weight: 400;
   color: #475467;
-`;
-export const DetailedInsightsContainer = styled.a`
-  position: relative;
-`;
-export const InfoContainer = styled.div`
-  border: 1px solid #e2e8f0;
-  border-radius: 0.5rem;
-  color: #252f3f;
-  font-weight: 400;
-  font-size: 0.8rem;
-  line-height: 1.5rem;
-  position: absolute;
-  bottom: 1.5rem;
-  right: 1rem;
-  width: 20rem;
-  padding: 1rem 1.2rem;
-  z-index: 1;
-  background-color: #ffffff;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      width: 14rem;
-      left: -2rem;
-      right: auto;
-    `}
-`;
-export const Arrow = styled.div`
-  position: absolute;
-  bottom: 1rem;
-  right: 2rem;
-  width: 0;
-  height: 0;
-  border-left: 10px solid transparent;
-  border-right: 10px solid transparent;
-  border-top: 10px solid #e2e8f0;
 `;

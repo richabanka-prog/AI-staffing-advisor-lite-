@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../constants/AppConstants";
 
 export const ReportsLoaderContainer = styled.div`
   height: 70vh;
@@ -13,10 +12,6 @@ export const ReportsLoaderContainer = styled.div`
   .ReportsLoaderImage {
     height: 10rem;
     width: 10rem;
-  }
-
-  @media screen and ${devices.mobile} {
-    padding: 0 25%;
   }
 `
 export const ReportsImage = styled.img`

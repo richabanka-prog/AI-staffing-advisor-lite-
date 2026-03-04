@@ -1,7 +1,7 @@
-import HiringFunnelWidget from "../../../../widgets/Programmatic/HiringFunnelWidget";
+import HiringFunnelWidget from "../../../../widgets/common/FunnelWidget";
 import TableWidget from "../../../../widgets/Programmatic/TableWidget";
 
-import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const TITLE = "Hiring funnel"
 export const MAIN_WIDGET_IDENTIFIER = "hiring_funnel"
@@ -22,9 +22,8 @@ export const buildQueryKey = ({
   if (!filters) return null
 
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -62,9 +61,8 @@ export const buildPayload = ({
   if (!filters) return null
 
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {

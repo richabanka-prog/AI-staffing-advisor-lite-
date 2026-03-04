@@ -2,7 +2,6 @@ import styled from "styled-components";
 
 export const FilterWidgetContainer = styled.div`
   background: #ffffff;
-  border-radius: 0.5rem;
   position: relative;
   display: flex;
   flex-direction: column;

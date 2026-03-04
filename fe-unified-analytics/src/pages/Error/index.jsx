@@ -3,7 +3,7 @@ import React from "react";
 import Logo from "../../components/common/Logo";
 
 import { ErrorContainer, ContentContainer } from "./styles";
-import { logoutAndInvalidate } from "../../helpers/authHelper";
+import { logoutAndInvalidate } from "../../helpers/authHelpers";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Icon from "../../components/common/Icon";
 import EmptyTableSVG from "../../modules/mediaplanner/components/Nodata";
@@ -15,7 +15,6 @@ const CONTENT_TEXT =
 const ErrorPage = () => {
   const [searchParams] = useSearchParams();
   const errorAPP = searchParams.get("errorAPP");
-  console.log("errorAPP", errorAPP);
   const navigate = useNavigate();
   const handleMediaPlannerClick = () => {
     navigate("/media-planner");

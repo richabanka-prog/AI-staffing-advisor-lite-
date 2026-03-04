@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../constants/AppConstants";
 
 export const AutocompleteContainer = styled.div`
   box-shadow: 0px 8px 10px 0px #00000024;
@@ -20,10 +19,6 @@ export const AutocompleteContainer = styled.div`
     &:hover {
       transform: scale(1.1);
     }
-  }
-
-  @media screen and ${devices.mobile} {
-    max-height: 20rem;
   }
 `;
 export const Header = styled.div`
@@ -49,11 +44,6 @@ export const Body = styled.div`
   flex-direction: column;
   gap: 1rem;
   flex: 1;
-
-  @media screen and ${devices.mobile} {
-    min-height: auto;
-    max-height: auto;
-  }
 `;
 export const Footer = styled.div`
   padding: 1.2rem 1rem;

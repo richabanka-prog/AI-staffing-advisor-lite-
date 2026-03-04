@@ -9,7 +9,6 @@ export const CompareContainer = styled.div`
   height: 100%;
   flex: 1;
   padding: 1rem 1.5rem;
-  border-radius: 1rem;
 `;
 export const Header = styled.div`
   display: flex;

@@ -31,7 +31,7 @@ const JobCompare = ({ modalData, onClose }) => {
         fontWeight: 400,
         paddingLeft: "1.5rem",
         paddingRight: "1.5rem",
-        maxWidth: window.innerWidth < DEVICE_SIZES_PX.MOBILE ? "100vw" : "80vw",
+        maxWidth: "80vw",
       }}
     >
       Typical compensation ranges from{" "}
@@ -52,7 +52,7 @@ const JobCompare = ({ modalData, onClose }) => {
       position="center"
       onClose={onClose}
       modalDialogStyle={{
-        width: window.innerWidth < DEVICE_SIZES_PX.MOBILE ? "100vw" : "80vw",
+        width: "80vw",
         height: "550px",
       }}
       modalContentStyle={{
@@ -68,7 +68,7 @@ const JobCompare = ({ modalData, onClose }) => {
         onClose={onClose}
         dialogContainerStyle={{
           backgroundColor: "white",
-          width: window.innerWidth < DEVICE_SIZES_PX.MOBILE ? "100vw" : "80vw",
+          width: "80vw",
           height: "550px",
           borderRadius: "0.4rem",
         }}

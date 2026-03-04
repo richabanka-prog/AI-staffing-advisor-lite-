@@ -7,6 +7,8 @@ import {
 
 import OptionsList from '../OptionsList';
 import Icon from '../Icon';
+import Tooltip from '../Tooltip';
+
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 
 const OPTIONS = [
@@ -28,9 +30,11 @@ const Download = ({ onDownload }) => {
 
   return (
     <DownloadContainer>
-      <ThreeDotsButton onClick={toggleDropdown}>
-        <Icon name="three-dots" alt="options" />
-      </ThreeDotsButton>
+      <Tooltip text="Download" position="bottom">
+        <ThreeDotsButton onClick={onDownload}>
+          <Icon name="download-black" alt="options" height="14" width="14" />
+        </ThreeDotsButton>
+      </Tooltip>
       {
         isOpen && (
           <OptionsList

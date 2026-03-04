@@ -305,93 +305,104 @@ const FilterWidget = ({
           <Selection>{config.selectionText}</Selection>
         )}
       </Header>
-      {filteredData?.length &&
-        config.inputType === "radio" ?
-        !!config?.title && <BlankLine /> : null}
-      {!filteredData?.length && (
-        <WidgetEmptyState />
-      )}
+      {
+        filteredData?.length &&
+          config.inputType === "radio" ?
+          !!config?.title && <BlankLine /> : null
+      }
+      {
+        !filteredData?.length && (
+          <WidgetEmptyState />
+        )
+      }
       <Body>
-        {!!filteredData?.length &&
-          filterGroups.length &&
-          filterGroups.map((item, groupIndex) => (
-            <FilterGroup
-              key={item.name}
-              item={item}
-              config={config}
-              groupIndex={groupIndex}
-              onDragEnd={onDragEnd}
-              isDragAndDropEnabled={!!config?.dragAndDrop}
-              selected={selected}
-              handleSelect={handleSelect}
-              isPreSelectedItem={isPreSelectedItem}
-              handleRadioButtonSelect={handleRadioButtonSelect}
-              collapsible={window.innerWidth < DEVICE_SIZES_PX.MOBILE}
-            />
-          ))}
-        {!!filteredData?.length && !filterGroups && !!config?.options && (
-          <Options>
-            {config.options.map((option) => (
-              <Option
-                key={option.displayValue}
-                isRadioType={config.inputType === "radio"}
-              >
-                {config?.inputType === "checkbox" ? (
-                  <Checkbox
-                    id={option.displayValue}
-                    label={option.displayValue}
-                    checked={selected.includes(option.filterValue)}
-                    name={option.displayValue}
-                    disabled={
-                      !selected.includes(option.filterValue) &&
-                      selected.length === config?.maxSelection
-                    }
-                    onChange={() => handleSelect(option.filterValue)}
-                    isPreSelected={isPreSelectedItem(option.filterValue)}
-                  />
-                ) : (
-                  <RadioButton
-                    id={option.displayValue}
-                    label={option.displayValue}
-                    checked={selected.includes(option.filterValue)}
-                    name={option.displayValue}
-                    disabled={
-                      !selected.includes(option.filterValue) &&
-                      selected.length === config?.maxSelection
-                    }
-                    onChange={() => handleRadioButtonSelect(option)}
-                  />
-                )}
-              </Option>
-            ))}
-          </Options>
-        )}
+        {
+          (!!filteredData?.length && !!filterGroups?.length) && (
+            filterGroups.map((item, groupIndex) => (
+              <FilterGroup
+                key={item.name}
+                item={item}
+                config={config}
+                groupIndex={groupIndex}
+                onDragEnd={onDragEnd}
+                isDragAndDropEnabled={!!config?.dragAndDrop}
+                selected={selected}
+                handleSelect={handleSelect}
+                isPreSelectedItem={isPreSelectedItem}
+                handleRadioButtonSelect={handleRadioButtonSelect}
+                collapsible={false}
+              />
+            ))
+          )
+        }
+        {
+          (!filteredData?.length || !filterGroups?.length || !!config?.options?.length) && (
+            <Options>
+              {
+                !!config?.options?.length && config.options.map((option) => (
+                  <Option
+                    key={option.displayValue}
+                    isRadioType={config.inputType === "radio"}
+                  >
+                    {config?.inputType === "checkbox" ? (
+                      <Checkbox
+                        id={option.displayValue}
+                        label={option.displayValue}
+                        checked={selected.includes(option.filterValue)}
+                        name={option.displayValue}
+                        disabled={
+                          !selected.includes(option.filterValue) &&
+                          selected.length === config?.maxSelection
+                        }
+                        onChange={() => handleSelect(option.filterValue)}
+                        isPreSelected={isPreSelectedItem(option.filterValue)}
+                      />
+                    ) : (
+                      <RadioButton
+                        id={option.displayValue}
+                        label={option.displayValue}
+                        checked={selected.includes(option.filterValue)}
+                        name={option.displayValue}
+                        disabled={
+                          !selected.includes(option.filterValue) &&
+                          selected.length === config?.maxSelection
+                        }
+                        onChange={() => handleRadioButtonSelect(option)}
+                      />
+                    )}
+                  </Option>
+                ))
+              }
+            </Options>
+          )}
       </Body>
-      {filteredData?.length > 0 && config?.inputType === "checkbox" && (
-        <Footer>
-          <Button
-            text="Reset"
-            disabled={
-              selected.length === 0 ||
-              (config?.selectMax && selected.length !== config?.maxSelection) ||
-              isInitialAndCurrentFiltersSame
-            }
-            onClick={onReset}
-            style={{ flex: "1" }}
-          />
-          <Button
-            text="Apply"
-            style={{ flex: "1" }}
-            type="submit"
-            disabled={
-              selected.length === 0 ||
-              (config?.selectMax && selected.length !== config?.maxSelection) ||
-              isInitialAndCurrentFiltersSame
-            }
-            onClick={onSubmit}
-          />
-        </Footer>
-      )}
+      {
+        (!!filteredData?.length && config?.inputType === "checkbox") && (
+          <Footer>
+            <Button
+              text="Reset"
+              disabled={
+                selected.length === 0 ||
+                (config?.selectMax && selected.length !== config?.maxSelection) ||
+                isInitialAndCurrentFiltersSame
+              }
+              onClick={onReset}
+              style={{ flex: "1" }}
+            />
+            <Button
+              text="Apply"
+              style={{ flex: "1" }}
+              type="submit"
+              disabled={
+                selected.length === 0 ||
+                (config?.selectMax && selected.length !== config?.maxSelection) ||
+                isInitialAndCurrentFiltersSame
+              }
+              onClick={onSubmit}
+            />
+          </Footer>
+        )
+      }
     </FilterWidgetContainer>
   );
 };

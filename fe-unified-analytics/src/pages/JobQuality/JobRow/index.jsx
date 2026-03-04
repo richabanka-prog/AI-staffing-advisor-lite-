@@ -1,5 +1,4 @@
 import React, { useRef, useState } from 'react';
-import { useShallow } from 'zustand/react/shallow';
 
 import {
   JobRowContainer,
@@ -28,11 +27,9 @@ import {
 import Tooltip from '../../../components/common/Tooltip';
 import DataTable from '../../../components/common/DataTable';
 import Pagination from '../../../components/common/Pagination';
-import { onTrackMixPanelEvent } from '../../../helpers/eventHandler';
 import Mixpanel from '../../../services/MixPanel';
-import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
 import { parseJobsAggregated } from '../helpers';
-import { useFetchProgrammaticWidgetData } from '../../../api/programmatic';
+import { useFetchWidgetData } from '../../../api/common';
 
 const COLUMNS = [
   {
@@ -124,23 +121,12 @@ const JobRow = ({
   job,
   filters,
   type,
+  widgets,
   isExpanded,
   onRowExpand,
   onGetScore,
   onExpand
 }) => {
-  const { apiDashboards } = useGlobalDataStore(
-    useShallow((state) => ({
-      apiDashboards: state.apiDashboards,
-    }))
-  );
-
-  const { globalFilters } = useGlobalFiltersStore(
-    useShallow((state) => ({
-      globalFilters: state.globalFilters,
-    }))
-  );
-
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(1)
   const [searchQuery, setSearchQuery] = useState("")
@@ -152,12 +138,12 @@ const JobRow = ({
 
   const {
     data: { data: { data: jobs = [] } = {} } = {},
-    isLoading: isJobsLoading,
-  } = useFetchProgrammaticWidgetData(
+    isPending: isJobsLoading,
+  } = useFetchWidgetData(
     buildPayload({
       filters,
       type,
-      apiDashboards,
+      widgets,
       entityId,
       enabled: isExpanded
     }),

@@ -117,7 +117,7 @@ const CountryFilter = ({
             <span>{selections.msa?.value}</span>
           </>
         </SelectionText>
-        <Icon name="arrow-down-solid" />
+        <Icon name="arrow-down-solid" height="6" width="10" />
       </Selection>
       {
         isDropdownOpen && (

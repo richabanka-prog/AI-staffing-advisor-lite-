@@ -76,13 +76,13 @@ const InsightsRecommendations = ({
 
   const {
     data: { data: suggestions = [] } = {},
-    isLoading: isSuggestionsLoading
+    isPending: isSuggestionsLoading
   } =
     useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
 
   const {
     data: { data: { data: insights = [] } = {} } = {},
-    isLoading: isInsightsLoading
+    isPending: isInsightsLoading
   } = useFetchInsightsAndRecommendations(
     buildInsightsPayload({ filters: globalFilters }),
   );

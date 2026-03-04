@@ -1,5 +1,5 @@
 import RegionHealthDistribution from "../../../../../widgets/PredictiveAnalytics/overview/RegionHealthDistribution";
-import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "regionHealthDimension", localKey: "regionHealthParam" },
@@ -11,7 +11,7 @@ const WIDGET_IDENTIFIER = "predictive_analytics_region_health_distribution_by"
 
 export const buildQueryKey = ({ filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -34,7 +34,7 @@ export const buildPayload = ({
   filters,
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
   ]
 
   const filterMap = keys.reduce((acc, key) => {

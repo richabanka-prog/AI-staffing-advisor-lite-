@@ -30,7 +30,7 @@ export const Header = styled.div`
 `;
 export const Body = styled.div`
   display: flex;
-  gap: 1rem;
+  gap: 1.5rem;
   flex: 1;
   height: 100%;
   overflow-y: auto;
@@ -42,30 +42,11 @@ export const FiltersContainer = styled.div`
 export const WidgetsContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.5rem;
   width: 75%;
   height: 100%;
   flex: 3;
   overflow-y: auto;
-`;
-export const LoadingContainer = styled.div`
-  flex: 1;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 1rem;
-  background-color: #ffffff;
-`;
-
-export const SkeletonContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  border-radius: 1rem;
-  background-color: #ffffff;
-  overflow-x: hidden;
 `;
 
 export const Row = styled.div`

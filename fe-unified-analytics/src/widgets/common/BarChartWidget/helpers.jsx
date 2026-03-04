@@ -5,23 +5,81 @@ import { LabelText } from './styles';
 
 import ChartTooltip from '../../../components/common/ChartTooltip';
 
-import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from '../../../utils/helpers';
+import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
+import { CHART_X_AXIS_LABEL_STYLES } from '../../../constants/AppConstants';
 
 const getCategories = (data, config) => {
-  return data?.map((item) => item[config?.xAxisKey])
+  if (config?.dataMap?.length) {
+    return config.dataMap.map((item) => item.label)
+  }
+  const uniqueData = [...new Set(data.map(item => item?.[config.xAxisKey]))]
+  if (!config?.showEntryForEmptyValues) return uniqueData
+  const sorted = [...data].sort((a, b) => b?.[config.yAxisKey] - a?.[config.yAxisKey])
+  return [...new Set(sorted.map(item => item?.[config.xAxisKey]))]
 }
 
-export const constructChartOptions = ({ data, config, uiConfig }) => {
-  if (!config || !data?.length) return null
+const parseSeconds = (secondsValue) => {
+  const date = new Date(secondsValue * 1000);
+  const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
+  return `${hours !== "00" ? hours + "h " : ""}${mins}m  ${seconds}s`
+}
 
-  const { xAxisKey, yAxisKey, yAxisPercentageKey } = config
+const parseSecondsForLabel = (secondsValue) => {
+  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
+  return parseSeconds(secondsValue)
+}
+
+export const parseOptions = (optionsStr, config) => {
+  const defaultOpt = config.defaultOption
+  try {
+    const optArr = JSON.parse(optionsStr)
+    if (!optArr || !optArr?.length === 0) return [defaultOpt]
+    return [
+      defaultOpt,
+      ...optArr
+        .filter(item => !!Object.values(item)[0])
+        .map(item => ({
+          display: Object.values(item)[0],
+          key: Object.values(item)[0]
+        }))
+    ]
+  } catch (e) {
+    return [defaultOpt]
+  }
+}
+
+export const constructChart = ({ data, config, selections }) => {
+  if (!config || !data?.length) return null
+  const filters = config.filters
+  if (!!filters?.length && !Object.keys(selections)?.length) return null
+
+  const filter = filters?.find(item => item.type !== "trigger")
+  const selection = selections?.[filter?.name]
+
+  const { xAxisKey } = config
+  let yAxisKey, xAxisKeyType, type, title, convertToPercentage
+
+  if (!filters?.length) {
+    ({
+      yAxisKey,
+      xAxisKeyType,
+      convertToPercentage
+    } = config)
+    type = config.yAxisType
+    title = config.yAxisTitle
+  } else {
+    yAxisKey = selection.key
+    type = selection.type
+    title = selection.display
+    convertToPercentage = selection.convertToPercentage
+  }
+
   const categories = getCategories(data, config)
 
   return {
     chart: {
       type: "bar",
-      height: getChartHeight(uiConfig?.width, config, 200, 220, 260),
-      spacing: [0, 30, 0, 0],
+      height: config?.chartHeight || 250,
     },
     credits: {
       enabled: false,
@@ -35,12 +93,8 @@ export const constructChartOptions = ({ data, config, uiConfig }) => {
     yAxis: {
       title: {
         enabled: false,
-        style: {
-          color: '#718096',
-          fontSize: '12px',
-        },
       },
-      lineWidth: 0,
+      lineWidth: 1,
       lineColor: "#CBD5E0",
       opposite: true,
       min: 0,
@@ -52,6 +106,9 @@ export const constructChartOptions = ({ data, config, uiConfig }) => {
           fontSize: '12px',
         },
         formatter: function () {
+          if (config?.dataMap?.length) return this.value;
+          if (type === "time") return parseSecondsForLabel(this.value);
+          if (type === "percentage") return `${this.value}%`
           return formatNumberThousandSeparatedWithoutCurrency(this.value);
         },
       },
@@ -64,24 +121,44 @@ export const constructChartOptions = ({ data, config, uiConfig }) => {
       categories,
       gridLineWidth: 0,
       lineWidth: 1,
-      lineColor: "#CBD5E0",
+      lineColor: "rgba(0, 0, 0, 0.12)",
       labels: {
-        style: {
-          color: '#718096',
-          fontSize: '12px',
-        },
+        style: CHART_X_AXIS_LABEL_STYLES,
       },
     },
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const value = formatNumberThousandSeparatedWithoutCurrency(this.y);
+        const value = (() => {
+          if (type === "time") return parseSeconds(this.y);
+          if (type === "percentage") {
+            return `${Number(this.y).toFixed(2)}%`;
+          }
+          return formatNumberThousandSeparatedWithoutCurrency(this.y);
+        })();
+
+        if (this.y === 0 && !!config.showEntryForEmptyValues) {
+          return renderToStaticMarkup(
+            <ChartTooltip
+              title={this.x}
+              label={config.emptyValueTooltipText}
+            />
+          );
+        }
+        if (!title) {
+          return renderToStaticMarkup(
+            <ChartTooltip
+              label={this.x}
+              value={value}
+            />
+          );
+        }
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title={config?.title}
-            label={this.x}
+            title={this.x}
+            label={title}
             value={value}
           />
         );
@@ -90,21 +167,25 @@ export const constructChartOptions = ({ data, config, uiConfig }) => {
     plotOptions: {
       bar: {
         dataLabels: {
-          enabled: !!config.showDataLabels,
+          enabled: config?.showDataLabels,
           useHTML: true,
           formatter: function () {
-            const percentageValue = data?.[this.point.index]?.[yAxisPercentageKey];
+            if (!config?.dataLabelKey) {
+              return renderToStaticMarkup(
+                <LabelText>{config.dataLabelsFormat === "percentage" ? `${this.y}%` : this.y}</LabelText>
+              );
+            }
+            const entry = data.find(item => item[config.xAxisKey] === this.key)
+            const value = entry?.[config.dataLabelKey]
+            if (config?.dataLabelType === "percentage") {
+              return renderToStaticMarkup(
+                <LabelText>{Number(value).toFixed(2)}%</LabelText>
+              );
+            }
             return renderToStaticMarkup(
-              <LabelText>
-                {percentageValue ? `${percentageValue.toFixed(0)}%` : null}
-              </LabelText>
+              <LabelText>{value}</LabelText>
             );
           },
-          align: 'left',
-          verticalAlign: 'middle',
-          inside: false,
-          overflow: 'allow',
-          crop: false,
         },
         borderRadius: '3px',
         pointWidth: 20,
@@ -122,9 +203,34 @@ export const constructChartOptions = ({ data, config, uiConfig }) => {
     series: [
       {
         name: config.title,
-        data: data?.map((item) => item[config?.yAxisKey]),
-        color: config?.colors?.[0] || gradient,
-      }
+        data: (() => {
+          if (config?.dataMap?.length) {
+            const dataArr = config.dataMap.map((item) => ({
+              name: item.label,
+              y: data[0][item.key],
+              color: item.color,
+            }))
+            return dataArr
+          }
+          const dataArr = data.map((item) => {
+            const x = xAxisKeyType === "date" ? Date.parse(item[xAxisKey]) : item[xAxisKey]
+            const y = convertToPercentage ?
+              (item?.[yAxisKey] || 0) * 100 :
+              item?.[yAxisKey] || 0
+            return {
+              name: x,
+              y,
+            }
+          })
+          if (config.showEntryForEmptyValues) {
+            dataArr.sort((a, b) => b.y - a.y)
+          }
+          return dataArr.map((item, index) => ({
+            ...item,
+            color: item.y === 0 ? "#A0AEC0" : config.colors[index % config.colors.length]
+          }))
+        })()
+      },
     ],
   };
 }

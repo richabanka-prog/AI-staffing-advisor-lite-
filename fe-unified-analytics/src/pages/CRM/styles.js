@@ -1,32 +1,50 @@
 import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
 
 export const CRMContainer = styled.div`
   width: 100%;
-  height: 100vh;
-  overflow-y: scroll;
+  height: calc(100vh - 3.5rem);
   padding: 2rem;
+  padding-bottom: 0;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 2rem;
   overflow-x: hidden;
 
-  @media screen and ${devices.mobile}{
-    padding: 1rem 0;
+  .WidgetDownloadModal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+`
+export const Header = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+`
+export const Body = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  height: 100%;
+  overflow-y: scroll;
+`
+export const Row = styled.div`
+  display: flex;
+  gap: 1.5rem;
+
+  & > * {
+    width: 100%;
+    min-height: 350px;
+    height: 100%;
+  }
+
+  &:first-child {
+    max-height: 360px;
   }
 `;
-export const ContentContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1rem 0;
-`
-export const HeaderContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`
-export const EmptyContainer = styled.div`min-height: 70vh;
+
+export const EmptyContainer = styled.div`
   min-height: 70vh;
   display: flex;
   align-items: center;

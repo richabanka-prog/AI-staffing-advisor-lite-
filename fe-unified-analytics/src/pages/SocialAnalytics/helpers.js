@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../constants/AppConstants";
 import {
   CAMPAIGN_OVERVIEW_CONFIG_MAP,
   COMPARISON_CONFIG_MAP,

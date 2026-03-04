@@ -28,7 +28,7 @@ function Fade({ in: inProp, assetName }) {
           ...defaultStyle,
           ...transitionStyles[state],
         }}>
-          <Icon name={assetName} style={{ justifySelf: "center" }} />
+          <Icon name={assetName} style={{ justifySelf: "center" }} height="100%" width="100%" />
         </div>
       )}
     </Transition>

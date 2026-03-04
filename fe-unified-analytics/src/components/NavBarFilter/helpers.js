@@ -1,15 +1,18 @@
 import {
   EXCHANGE_VISIBILITY,
-  LOOKER_FILTER_KEYS,
+  GLOBAL_FILTER_KEYS,
   PROGRAMMATIC_IDENTIFIERS,
   STATUS_OPTIONS,
   CAREER_SITE_IDENTIFIERS,
   CRM_IDENTIFIERS,
-  UNIFIED_VIEW_IDENTIFIERS,
+  OVERVIEW_IDENTIFIERS,
   JOB_SITE_IDENTIFIERS,
   SOCIAL_ANALYTICS_IDENTIFIERS,
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
-  CHATBOT_ANALYTICS_IDENTIFIERS
+  CHATBOT_ANALYTICS_IDENTIFIERS,
+  MARKET_INSIGHTS_IDENTIFIERS,
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
+  REPORTS_IDENTIFIERS
 } from "../../constants/AppConstants";
 
 const ACCOUNTS = [{ id: "", value: "All Accounts" }]
@@ -69,24 +72,6 @@ export const getSites = (subAccountId, subAccounts) => {
 
   return SITES
 }
-
-export const getAgencyOptions = (hierarchyData, exchangeVisibility) => {
-  if (!hierarchyData || hierarchyData.length === 0) {
-    return AGENCIES;
-  }
-
-  const activeAgencyOptions = hierarchyData.filter(
-    (hierarchyDataObj) =>
-      hierarchyDataObj.status === STATUS_OPTIONS.ACTIVE ||
-      hierarchyDataObj.status === STATUS_OPTIONS.PAUSED
-  );
-
-  if (exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) {
-    return activeAgencyOptions;
-  }
-
-  return AGENCIES.concat(activeAgencyOptions);
-};
 
 export const getClientOptions = (subAccountId, subAccountOptions) => {
   if (!subAccountId) {
@@ -200,16 +185,20 @@ export const getCurrentLevel = (navFilters, product) => {
 
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
-      if (!!navFilters[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) return DROPDOWN_ENTITY.JOB_GROUP
-      if (!!navFilters[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) return DROPDOWN_ENTITY.CAMPAIGN
+    case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+    case REPORTS_IDENTIFIERS.productKey: {
+      if (!!navFilters[GLOBAL_FILTER_KEYS.JOB_GROUP_ID]) return DROPDOWN_ENTITY.JOB_GROUP
+      if (!!navFilters[GLOBAL_FILTER_KEYS.CAMPAIGN_ID]) return DROPDOWN_ENTITY.CAMPAIGN
       return DROPDOWN_ENTITY.CLIENT
+    }
     case CAREER_SITE_IDENTIFIERS.productKey:
       return DROPDOWN_ENTITY.SITES
     case CRM_IDENTIFIERS.productKey:
-      if (!!navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
+      if (!!navFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
       return DROPDOWN_ENTITY.ACCOUNTS
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
-      if (!!navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
+    case OVERVIEW_IDENTIFIERS.productKey:
+      if (!!navFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
       return DROPDOWN_ENTITY.ACCOUNTS
     case JOB_SITE_IDENTIFIERS.productKey:
       return DROPDOWN_ENTITY.SITES
@@ -227,62 +216,66 @@ export const getInitialNavFilters = (globalFilters, navFilters, product) => {
 
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
+    case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+    case REPORTS_IDENTIFIERS.productKey: {
       return {
         ...navFilters,
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: globalFilters[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: globalFilters[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] || "",
+        [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: globalFilters[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] || "",
+        [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: globalFilters[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] || "",
       }
+    }
     case CAREER_SITE_IDENTIFIERS.productKey:
       return {
         ...navFilters,
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SITE_ID]: globalFilters[LOOKER_FILTER_KEYS.SITE_ID] || "",
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SITE_ID]: globalFilters[GLOBAL_FILTER_KEYS.SITE_ID] || "",
       }
     case CRM_IDENTIFIERS.productKey:
       return {
         ...navFilters,
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
       }
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+    case OVERVIEW_IDENTIFIERS.productKey:
       return {
         ...navFilters,
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SITE_ID]: globalFilters[LOOKER_FILTER_KEYS.SITE_ID] || "",
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SITE_ID]: globalFilters[GLOBAL_FILTER_KEYS.SITE_ID] || "",
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] || "",
       }
     case JOB_SITE_IDENTIFIERS.productKey:
       return {
         ...navFilters,
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SITE_ID]: globalFilters[LOOKER_FILTER_KEYS.SITE_ID] || "",
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SITE_ID]: globalFilters[GLOBAL_FILTER_KEYS.SITE_ID] || "",
       };
     case SOCIAL_ANALYTICS_IDENTIFIERS.productKey:
       return {
         ...navFilters,
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] || "",
       };
     case PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey:
       return {
         ...navFilters,
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] || "",
       };
     case CHATBOT_ANALYTICS_IDENTIFIERS.productKey:
       return {
         ...navFilters,
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] || "",
       };
     default:
       return ""
@@ -294,33 +287,37 @@ export const getCurrentEntity = (globalFilters, product) => {
 
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
-      if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
-      if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
-      if (!globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return LOOKER_FILTER_KEYS.CLIENT_ID
-      if (!globalFilters[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) return LOOKER_FILTER_KEYS.CAMPAIGN_ID
-      return LOOKER_FILTER_KEYS.JOB_GROUP_ID
+    case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+    case REPORTS_IDENTIFIERS.productKey: {
+      if (!globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.ACCOUNT_ID
+      if (!globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID
+      if (!globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID]) return GLOBAL_FILTER_KEYS.CLIENT_ID
+      if (!globalFilters[GLOBAL_FILTER_KEYS.CAMPAIGN_ID]) return GLOBAL_FILTER_KEYS.CAMPAIGN_ID
+      return GLOBAL_FILTER_KEYS.JOB_GROUP_ID
+    }
     case CAREER_SITE_IDENTIFIERS.productKey:
-      if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
-      if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
-      return LOOKER_FILTER_KEYS.SITE_ID
+      if (!globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.ACCOUNT_ID
+      if (!globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID
+      return GLOBAL_FILTER_KEYS.SITE_ID
     case CRM_IDENTIFIERS.productKey:
-      if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
-      return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
-      if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
-      if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
-      return LOOKER_FILTER_KEYS.SITE_ID
+      if (!globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.ACCOUNT_ID
+      return GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID
+    case OVERVIEW_IDENTIFIERS.productKey:
+      if (!globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.ACCOUNT_ID
+      if (!globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID
+      return GLOBAL_FILTER_KEYS.SITE_ID
     case JOB_SITE_IDENTIFIERS.productKey:
-      if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
-      if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
-      return LOOKER_FILTER_KEYS.SITE_ID
+      if (!globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.ACCOUNT_ID
+      if (!globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID
+      return GLOBAL_FILTER_KEYS.SITE_ID
     case SOCIAL_ANALYTICS_IDENTIFIERS.productKey:
-      if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
-      if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
-      return LOOKER_FILTER_KEYS.CLIENT_ID
+      if (!globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.ACCOUNT_ID
+      if (!globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID
+      return GLOBAL_FILTER_KEYS.CLIENT_ID
     case CHATBOT_ANALYTICS_IDENTIFIERS.productKey:
-      if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
-      return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
+      if (!globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.ACCOUNT_ID
+      return GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID
     default:
       return ""
   }
@@ -328,8 +325,8 @@ export const getCurrentEntity = (globalFilters, product) => {
 
 export const isFiltersValid = (hierarchy, filters) => {
   const {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
   } = filters;
 
   const accountOptions = getAccounts(hierarchy)
@@ -358,8 +355,8 @@ export const isProductAccessible = ({
 }) => {
   const isLocked = !products?.length ||
     !hierarchy ||
-    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
     !products.find(item => item?.productKey === currentProduct?.productKey) ||
-    !hierarchy?.[currentProduct?.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+    !hierarchy?.[currentProduct?.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
   return !isLocked
 }

@@ -43,25 +43,27 @@ import {
 import { TABS } from "./helpers";
 import { useGlobalFiltersStore, useGlobalDataStore } from "../../stores/global";
 import {
-  ADECCO_ACCOUNT_ID,
-  ADECCO_SUBACCOUNT_ID,
-  ADECCO_CLIENT_ID,
-  AMS_ACCOUNT_ID,
-  AMS_SUBACCOUNT_ID,
-  AMS_CLIENT_ID,
-  KELLY_CLIENT_ID,
-  LOOKER_FILTER_KEYS,
-  EMAIL_LS_KEY
+  GLOBAL_FILTER_KEYS,
+  LOCAL_STORAGE_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS
 } from "../../constants/AppConstants";
 import {
   useFetchPredictiveAnalyticsDateRange,
   useFetchPredictiveAnalyticsSuggestions,
-  useFetchPredictiveAnalyticsWidgetsData
 } from "../../api/predictiveAnalytics";
 import { buildDateRangePayload, buildSuggestionsPayload, getAdvancedFilterOptions } from "./pages/Analytics/helpers";
 import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { WIDGETS_CONFIG_MAP, buildPayload } from "./pages/Overview/helpers";
-import { getItemFromLocalStorage } from "../../helpers/commonHelper";
+import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
+import { useFetchWidgetsData } from "../../api/common";
+
+const ADECCO_ACCOUNT_ID = "8c1874f4-6ea3-4142-aba6-9f88da695ce0"
+const ADECCO_SUBACCOUNT_ID = "0f432f4e-59ae-4ca8-a109-a984396a3150"
+const ADECCO_CLIENT_ID = ["5362df53-ad63-4c7a-9be1-f2b33fc83e74", "78a64614-9ca3-4b42-824c-4aac37237984"]
+const AMS_ACCOUNT_ID = "50630b15-4356-465d-a8ef-ea345c24ab35"
+const AMS_SUBACCOUNT_ID = "bde0e863-955b-4b17-bf6e-d2912d089eb3"
+const AMS_CLIENT_ID = ["a33582ae-024d-4ead-a666-3e78628758d3"]
+const KELLY_CLIENT_ID = ["d1a405ec-3c37-4615-9c27-c3e1e44b73dc"]
 
 const PredictiveAnalytics = () => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -104,13 +106,13 @@ const PredictiveAnalytics = () => {
   const hasInitializedPersonaRef = useRef(false);
   const {
     data: { data: suggestions = {} } = {},
-    isLoading: isSuggestionsLoading
+    isPending: isSuggestionsLoading
   } =
     useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
 
   const {
     data: { data: { data: clientDateRange = [] } = {} } = {},
-    isLoading: isDateRangeLoading
+    isPending: isDateRangeLoading
   } =
     useFetchPredictiveAnalyticsDateRange(buildDateRangePayload({ filters: globalFilters }));
 
@@ -151,7 +153,7 @@ const PredictiveAnalytics = () => {
   }, [apiDashboards]);
 
   // Fetch manager/recruiter data from API
-  const dataWidgetResponses = useFetchPredictiveAnalyticsWidgetsData(
+  const dataWidgetResponses = useFetchWidgetsData(
     buildPayload({
       filters: globalFilters,
       widgets: dataWidgets,
@@ -165,7 +167,7 @@ const PredictiveAnalytics = () => {
     if (managerWidgetIndex === -1) return [];
 
     const response = dataWidgetResponses[managerWidgetIndex];
-    if (response?.isLoading || !response?.data) return [];
+    if (response?.isPending || !response?.data) return [];
 
     const data = response?.data?.data?.data || [];
 
@@ -183,7 +185,7 @@ const PredictiveAnalytics = () => {
     if (recruiterWidgetIndex === -1) return [];
 
     const response = dataWidgetResponses[recruiterWidgetIndex];
-    if (response?.isLoading || !response?.data) return [];
+    if (response?.isPending || !response?.data) return [];
 
     const data = response?.data?.data?.data || [];
 
@@ -223,21 +225,21 @@ const PredictiveAnalytics = () => {
   }, [globalFilters])
 
   const isDemo = useMemo(() => {
-    return ["83939934-7213-456c-9afb-6275252bc907"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
+    return ["83939934-7213-456c-9afb-6275252bc907"].includes(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID])
   }, [globalFilters])
 
   const isInnerGroup = useMemo(() => {
-    return ["255610aa-b5b5-4847-811a-06f0561ef177", "132552b8-070f-486a-9abb-c55a51a8d23b", "8ee2d026-5a01-4b28-b9c4-bdcedf306918"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
+    return ["255610aa-b5b5-4847-811a-06f0561ef177", "132552b8-070f-486a-9abb-c55a51a8d23b", "8ee2d026-5a01-4b28-b9c4-bdcedf306918"].includes(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID])
   }, [globalFilters])
 
   const isVitaliaHealth = useMemo(() => {
-    return ["132552b8-070f-486a-9abb-c55a51a8d23b", "8ee2d026-5a01-4b28-b9c4-bdcedf306918"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
+    return ["132552b8-070f-486a-9abb-c55a51a8d23b", "8ee2d026-5a01-4b28-b9c4-bdcedf306918"].includes(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID])
   }, [globalFilters])
 
   const handlePersonaSelect = (personaType, persona) => {
     setSelectedPersonaType(personaType);
     setSelectedPersona(persona);
-    
+
     // Add any additional logic needed when persona changes
   };
 
@@ -251,8 +253,8 @@ const PredictiveAnalytics = () => {
       setTimeout(() => {
         setSearchParams(sp => ({
           ...Object.fromEntries([...sp]),
-          [LOOKER_FILTER_KEYS.DATE]: dateString,
-          [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: dateString,
+          [GLOBAL_FILTER_KEYS.DATE]: dateString,
+          [GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND]: dateString,
         }));
       }, 10)
     }
@@ -260,35 +262,35 @@ const PredictiveAnalytics = () => {
 
 
   const USER_PERSONA_PERMISSION_MAP = {
-    "predictive_analytics_ta_lead_access":'ta_lead',
-    "predictive_analytics_manager_access":'manager',
-    "predictive_analytics_recruiter_access":'recruiter',
+    "predictive_analytics_ta_lead_access": 'ta_lead',
+    "predictive_analytics_manager_access": 'manager',
+    "predictive_analytics_recruiter_access": 'recruiter',
   }
   const PERSONA_LABEL_MAP = {
-    "ta_lead":'Leadership View',
-    "manager":'Manager View',
-    "recruiter":'Recruiter View'
+    "ta_lead": 'Leadership View',
+    "manager": 'Manager View',
+    "recruiter": 'Recruiter View'
   }
-  
+
   useEffect(() => {
     // Only run initialization once
     if (hasInitializedPersonaRef.current) return;
-    
+
     if (predictiveAnalyticsPermissions?.length > 0 && predictiveAnalyticsPermissions?.length < 3) {
       const permissions = predictiveAnalyticsPermissions;
-      const userEmail = getItemFromLocalStorage(EMAIL_LS_KEY);
-      
+      const userEmail = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
+
       let personaType = null;
       permissions.forEach(permission => {
         if (USER_PERSONA_PERMISSION_MAP[permission]) {
           personaType = USER_PERSONA_PERMISSION_MAP[permission];
-         
+
         }
       });
       // Find the user's ID from recruiters or managers list based on persona type and email
       let personaId = '';
-      if(personaType === 'recruiter' && recruiters?.length === 0) return;
-      if(personaType === 'manager' && managers?.length === 0) return;
+      if (personaType === 'recruiter' && recruiters?.length === 0) return;
+      if (personaType === 'manager' && managers?.length === 0) return;
       if (personaType === 'recruiter') {
         const matchingRecruiter = recruiters.find(r => r.email?.toLowerCase() === userEmail?.toLowerCase());
         personaId = matchingRecruiter?.id || '';
@@ -299,18 +301,18 @@ const PredictiveAnalytics = () => {
       // Only mark as initialized when we have the ID (lists are loaded)
       if (personaId) {
         hasInitializedPersonaRef.current = true;
-       
+
       }
-      if(personaType === "ta_lead"){
+      if (personaType === "ta_lead") {
         setSelectedPersona(null);
-      } 
-      else{
-        setSelectedPersona({ 
+      }
+      else {
+        setSelectedPersona({
           id: personaId,
-          email: userEmail, 
-          name: username 
+          email: userEmail,
+          name: username
         });
-      }  
+      }
       setSelectedPersonaType(personaType);
       setPersonaLabel(PERSONA_LABEL_MAP[personaType]);
       setShowPersonaSelectionDropdown(false);
@@ -322,52 +324,51 @@ const PredictiveAnalytics = () => {
       setPersonaLabel('Leadership View');
       setShowPersonaSelectionDropdown(true);
     }
-  }, [predictiveAnalyticsPermissions , recruiters , managers])
+  }, [predictiveAnalyticsPermissions, recruiters, managers])
   return (
     <PredictiveAnalyticsContainer>
       {
         (!isDetailedInsightsOpen && !isSettings) && (
           <>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' ,  }}>
-            <Subheader
-              // title="Predictive Analytics"
-              title="AI Talent Advisor"
-              showSaveSchedule={false}
-              showDatepicker={false}
-            />
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px' , backgroundColor: '#E2E8F0', padding: '8px 12px', borderRadius: '16px'}}>
-              <PersonOutlineOutlinedIcon style={{ fontSize: '16px', color:"#3D4759" }} />
-              <span style={{ fontSize: '14px', fontWeight: '500' , color:"#3D4759" }}>{PersonalLabel}</span>
-            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', }}>
+              <Subheader
+                title={PREDICTIVE_ANALYTICS_IDENTIFIERS.label}
+                showSaveSchedule={false}
+                showDatepicker={false}
+              />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', backgroundColor: '#E2E8F0', padding: '8px 12px', borderRadius: '16px' }}>
+                <PersonOutlineOutlinedIcon style={{ fontSize: '16px', color: "#3D4759" }} />
+                <span style={{ fontSize: '14px', fontWeight: '500', color: "#3D4759" }}>{PersonalLabel}</span>
+              </div>
             </div>
             <TabsContainer>
               <TabsWrapper>
-              {
-                TABS.map((tab, index) => (
-                  <Tab
-                    key={tab.title}
-                    isActive={activeTab?.title === tab.title}
-                    onClick={() => {
-                      setLocalFilters(null)
-                      const params = Object.fromEntries([...searchParams]);
-                      const urlSearchParams = "?" + new URLSearchParams(params).toString();
-                      navigate({
-                        pathname: tab.route,
-                        search: urlSearchParams,
-                      });
-                    }}
-                  >
-                    {tab?.title}
-                  </Tab>
-                ))
-              }
+                {
+                  TABS.map((tab, index) => (
+                    <Tab
+                      key={tab.title}
+                      isActive={activeTab?.title === tab.title}
+                      onClick={() => {
+                        setLocalFilters(null)
+                        const params = Object.fromEntries([...searchParams]);
+                        const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                        navigate({
+                          pathname: tab.route,
+                          search: urlSearchParams,
+                        });
+                      }}
+                    >
+                      {tab?.title}
+                    </Tab>
+                  ))
+                }
               </TabsWrapper>
               <SettingPersonaWrapper>
-              {
-                // activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER && isInnerGroup && showPersonaSelectionDropdown && (
+                {
+                  // activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER && isInnerGroup && showPersonaSelectionDropdown && (
                   isInnerGroup && showPersonaSelectionDropdown && (
 
-                  // <div style={{ marginLeft: "auto", marginRight: "1rem" }}>
+                    // <div style={{ marginLeft: "auto", marginRight: "1rem" }}>
                     <PersonaSelectionDropdown
                       recruiters={recruiters}
                       managers={managers}
@@ -375,36 +376,36 @@ const PredictiveAnalytics = () => {
                       selectedPersonaType={selectedPersonaType}
                       selectedPersona={selectedPersona}
                     />
-                  // </div>
-                )
-              }
-              {
-                !!canUpdatePredictiveAnalyticsSettings && (
-                  <Tab
-                    // style={{
-                    //   marginLeft: activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER ? "0" : "auto",
-                    // }}
-                    isActive={isSettings}
-                    onClick={() => {
-                      const params = Object.fromEntries([...searchParams]);
-                      const urlSearchParams = "?" + new URLSearchParams(params).toString();
-                      navigate({
-                        pathname: PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
-                        search: urlSearchParams,
-                      });
-                    }}
-                  >
-                    <div style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "0.5rem",
-                    }}>
-                      <Icon name="settings-filled" height={16} width={16} />
-                      Settings
-                    </div>
-                  </Tab>
-                )
-              }
+                    // </div>
+                  )
+                }
+                {
+                  !!canUpdatePredictiveAnalyticsSettings && (
+                    <Tab
+                      // style={{
+                      //   marginLeft: activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER ? "0" : "auto",
+                      // }}
+                      isActive={isSettings}
+                      onClick={() => {
+                        const params = Object.fromEntries([...searchParams]);
+                        const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                        navigate({
+                          pathname: PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
+                          search: urlSearchParams,
+                        });
+                      }}
+                    >
+                      <div style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.5rem",
+                      }}>
+                        <Icon name="settings-filled" height={16} width={16} />
+                        Settings
+                      </div>
+                    </Tab>
+                  )
+                }
               </SettingPersonaWrapper>
             </TabsContainer>
             <Body>

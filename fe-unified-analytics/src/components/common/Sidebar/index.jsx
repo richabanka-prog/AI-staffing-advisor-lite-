@@ -4,8 +4,6 @@ import { useSearchParams, useNavigate, useLocation } from "react-router-dom";
 
 import {
   SidebarContainer,
-  Title,
-  Header,
   ContentContainer,
   EmptyContainer,
   OverviewContainer,
@@ -14,7 +12,6 @@ import {
 } from "./styles";
 
 import Section from "./Section";
-import Logo from "../Logo";
 import Loader from "../Loader";
 import Option from "./Section/Option";
 import Icon from "../Icon";
@@ -27,39 +24,34 @@ import {
 import { getSections } from "./helpers";
 import {
   JOB_SITE_IDENTIFIERS,
-  LOOKER_FILTER_KEYS,
-  UNIFIED_VIEW_IDENTIFIERS,
+  GLOBAL_FILTER_KEYS,
+  OVERVIEW_IDENTIFIERS,
   COMMON_GLOBAL_FILTERS,
   CAREER_AND_JOB_SITE_IDENTIFIERS,
   CAREER_SITE_IDENTIFIERS,
-  PREDICTIVE_ANALYTICS_IDENTIFIERS,
 } from "../../../constants/AppConstants";
 import SideSMPOption from "../../../modules/mediaplanner/components/SideSMPOption";
-import Mixpanel from "../../../services/MixPanel";
 
 const Sidebar = ({
-  dashboardList,
   expanded = false,
-  handleSidebarToggle,
-  updateDashboard,
+  onSidebarResize,
 }) => {
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
   let location = useLocation();
   const containerRef = useRef(null);
 
-  const { products, dashboards } = useGlobalDataStore(
+  const { products, additionalDashboards } = useGlobalDataStore(
     useShallow((state) => ({
       products: state.products,
-      dashboards: state.dashboards,
+      additionalDashboards: state.additionalDashboards,
     }))
   );
 
-  const { currentProduct, setEmbedUrl, globalFilters } =
+  const { currentProduct, globalFilters } =
     useGlobalFiltersStore(
       useShallow((state) => ({
         currentProduct: state.currentProduct,
-        setEmbedUrl: state.setEmbedUrl,
         globalFilters: state.globalFilters,
       }))
     );
@@ -72,20 +64,13 @@ const Sidebar = ({
     return isHovering;
   }, [expanded, isHovering]);
 
-  const sections = getSections(dashboardList, products, globalFilters);
+  const sections = getSections(additionalDashboards || [], products, globalFilters);
 
   const handleProductSelect = (opt) => {
     if (!!opt?.route) {
       const params = Object.fromEntries([...searchParams]);
-      const dashboardId = !!opt.dashboardMapIdentifierKey
-        ? dashboards[opt.dashboardMapIdentifierKey].id
-        : "";
-      if (!!dashboardId) {
-        params[LOOKER_FILTER_KEYS.DASHBOARD_ID] =
-          dashboards[opt.dashboardMapIdentifierKey].id;
-      }
-      if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
-        delete params[LOOKER_FILTER_KEYS.FILTER_ID];
+      if (!!params[GLOBAL_FILTER_KEYS.FILTER_ID]) {
+        delete params[GLOBAL_FILTER_KEYS.FILTER_ID];
       }
       if (opt?.globalFilters) {
         const commonFilters = [...COMMON_GLOBAL_FILTERS, ...opt?.globalFilters];
@@ -96,16 +81,21 @@ const Sidebar = ({
         });
       }
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
-      setEmbedUrl("");
-      if (opt?.display === PREDICTIVE_ANALYTICS_IDENTIFIERS.display) {
-        Mixpanel.trackEvent("Predictive Analytics Clicked");
-      }
       navigate({
         pathname: opt.route,
         search: urlSearchParams,
       });
     }
   };
+
+  const handleExpandedOptionsSelect = (dashboardId, route) => {
+    const params = Object.fromEntries([...searchParams]);
+    const urlSearchParams = "?" + new URLSearchParams(params).toString();
+    navigate({
+      pathname: `${route}/${dashboardId}`,
+      search: urlSearchParams,
+    });
+  }
 
   useEffect(() => {
     if (!!currentProduct) {
@@ -123,12 +113,10 @@ const Sidebar = ({
       if (!!doesBothCsJsExist && isCurrentProductCsJs && currentProduct?.route !== 'reports') {
         setSelectedOption({
           ...CAREER_AND_JOB_SITE_IDENTIFIERS,
-          title: CAREER_AND_JOB_SITE_IDENTIFIERS.display,
         });
       } else {
         setSelectedOption({
           ...currentProduct,
-          title: currentProduct?.title || currentProduct.display,
         });
       }
     }
@@ -136,7 +124,7 @@ const Sidebar = ({
 
   const shouldShowOverview = (() => {
     const doesHaveAccess = !!products?.find(
-      (item) => item?.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey
+      (item) => item?.productKey === OVERVIEW_IDENTIFIERS.productKey
     );
     return doesHaveAccess;
   })();
@@ -168,13 +156,13 @@ const Sidebar = ({
           {!isSalesMediaPlannerRoute && shouldShowOverview && (
             <OverviewContainer>
               <Option
-                icon={UNIFIED_VIEW_IDENTIFIERS.icon}
-                hoverIcon={`${UNIFIED_VIEW_IDENTIFIERS.icon}-active`}
-                text={UNIFIED_VIEW_IDENTIFIERS.display}
-                active={location.pathname === UNIFIED_VIEW_IDENTIFIERS.route}
+                icon={OVERVIEW_IDENTIFIERS.icon}
+                hoverIcon={`${OVERVIEW_IDENTIFIERS.icon}-active`}
+                text={OVERVIEW_IDENTIFIERS.label}
+                active={location.pathname === OVERVIEW_IDENTIFIERS.route}
                 isExpanded={shouldSidebarExpand}
                 onClick={() => {
-                  handleProductSelect(UNIFIED_VIEW_IDENTIFIERS);
+                  handleProductSelect(OVERVIEW_IDENTIFIERS);
                 }}
               />
             </OverviewContainer>
@@ -188,7 +176,7 @@ const Sidebar = ({
                 active={selectedOption}
                 expanded={shouldSidebarExpand}
                 onChange={handleProductSelect}
-                onSelectExpandedOption={updateDashboard}
+                onSelectExpandedOption={handleExpandedOptionsSelect}
               />
             ))}
           {isSalesMediaPlannerRoute && (
@@ -220,7 +208,7 @@ const Sidebar = ({
       )}
       <CollapseToggleContainer
         onClick={() => {
-          handleSidebarToggle();
+          onSidebarResize();
           if (expanded) {
             containerRef.current.style.pointerEvents = "none";
             setTimeout(() => {
@@ -232,7 +220,7 @@ const Sidebar = ({
         className="CollapseToggleContainer"
       >
         <Tooltip text={expanded ? "Collapse" : "Expand"}>
-          <Icon name={`arrow-${expanded ? "left" : "right"}`} />
+          <Icon name={`arrow-${expanded ? "left" : "right"}`} height="12" width="16" />
         </Tooltip>
       </CollapseToggleContainer>
     </SidebarContainer>

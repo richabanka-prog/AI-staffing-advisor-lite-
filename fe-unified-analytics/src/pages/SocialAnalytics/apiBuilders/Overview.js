@@ -1,5 +1,5 @@
 import OverviewWidget from "../../../widgets/common/OverviewWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -9,7 +9,7 @@ const WIDGET_IDENTIFIER = "social_overview"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 
@@ -34,7 +34,7 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 
@@ -78,28 +78,28 @@ export const overviewConfig = {
   "metrics": [
     {
       "title": "Impressions",
-      "metricKey": "Impressions",
+      "key": "Impressions",
       "icon": "eye-outlined",
       "diffKey": "Impressions Diff",
       "showDecimal": false
     },
     {
       "title": "Clicks",
-      "metricKey": "Clicks",
+      "key": "Clicks",
       "icon": "clicks-outlined",
       "diffKey": "Clicks Diff",
       "showDecimal": false
     },
     {
       "title": "Conversions",
-      "metricKey": "Conversions",
+      "key": "Conversions",
       "icon": "cpc-orange",
       "diffKey": "Conversions Diff",
       "showDecimal": false
     },
     {
       "title": "CTR",
-      "metricKey": "CTR (%)",
+      "key": "CTR (%)",
       "icon": "hires-blue",
       "diffKey": "CTR Diff",
       "showDecimal": true,

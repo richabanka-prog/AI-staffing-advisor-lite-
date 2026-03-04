@@ -1,11 +1,11 @@
 import styled from "styled-components";
-import { HiringFunnelContainer } from "../../../widgets/Programmatic/HiringFunnelWidget/styles";
+import { FunnelWidgetContainer } from "../../../widgets/common/FunnelWidget/styles";
 
 export const DetailedInsightsAPIContainer = styled.div`
   width: 100%;
   height: calc(100vh - 4rem);
   display: flex;
-  gap: 1rem;
+  gap: 1.5rem;
   padding: 1.5rem;
 
   .DownloadModal {
@@ -17,37 +17,21 @@ export const DetailedInsightsAPIContainer = styled.div`
 export const FilterContainer = styled.div`
   width: 20%;
   height: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
 `;
 export const WidgetsContainer = styled.div`
   width: 75%;
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.5rem;
   flex: 3;
   overflow: auto;
 
-  ${HiringFunnelContainer} {
+  ${FunnelWidgetContainer} {
     border-radius: 1rem;
   }
-`;
-export const LoadingContainer = styled.div`
-  flex: 1;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 1rem;
-  background-color: #ffffff;
-`;
-
-export const SkeletonContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  border-radius: 1rem;
-  background-color: #ffffff;
 `;
 
 export const Row = styled.div`

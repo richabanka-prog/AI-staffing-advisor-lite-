@@ -1,5 +1,5 @@
 import TopHealth from "../../../../../widgets/PredictiveAnalytics/overview/TopHealth";
-import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "topEntityType", localKey: "entityType" },
@@ -10,7 +10,7 @@ const WIDGET_IDENTIFIER = "predictive_analytics_top_clients_health"
 
 export const buildQueryKey = ({ filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -33,7 +33,7 @@ export const buildPayload = ({
   filters,
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
   ]
 
   const filterMap = keys.reduce((acc, key) => {

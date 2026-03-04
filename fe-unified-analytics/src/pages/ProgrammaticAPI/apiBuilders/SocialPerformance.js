@@ -1,5 +1,5 @@
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
-import PieChartWithLegendsWidget from "../../../widgets/common/PieChartWithLegendsWidget";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
+import PieChartWidget from "../../../widgets/common/PieChartWidget";
 
 const ADDITIONAL_FILTERS = [
   "useOldNewTable",
@@ -9,7 +9,7 @@ const WIDGET_IDENTIFIER = "sales_demo_social_performance"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
     ...ADDITIONAL_FILTERS
   ]
@@ -29,7 +29,7 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
     ...ADDITIONAL_FILTERS
   ]
@@ -57,7 +57,7 @@ export const buildFilterProps = ({ filters, config }) => {
   }, {})
 
   const isViewMoreDisabled = (() => {
-    const clientId = filters[LOOKER_FILTER_KEYS.CLIENT_ID];
+    const clientId = filters[GLOBAL_FILTER_KEYS.CLIENT_ID];
     if (!clientId) {
       return true
     }
@@ -67,48 +67,55 @@ export const buildFilterProps = ({ filters, config }) => {
   return { ...filterProps, isViewMoreDisabled }
 }
 
-export const socialPerformanceConfig = {
-   showTitle: true,
-   title: "Social performance",
-   optionSelection: true,
-   colors: ["#525DC2", "#649EF5", "#59CEE0", "#85CB8B"],
-   labelKey: "Platform",
-   defaultValueKey: "Clicks",
-   viewMoreDisabledText: "Kindly choose a specific client to access detailed analytics.",
-   optionFilters: [
-     {
-       display: "Clicks",
-       key: "Clicks",
-     },
-     {
-       display: "Applies",
-       key: "Applies",
-     },
-     {
-       display: "Hires",
-       key: "Hires",
-     },
-     {
-       display: "Spend",
-       key: "Spend",
-       type: "currency",
-     },
-     {
-       display: "Apply Starts",
-       key: "Apply Starts",
-     },
-   ],
-   orientation: "vertical",
-   chartHeight: 180,
-   viewMore: true
- };
+export const config = {
+  showTitle: true,
+  title: "Social performance",
+  optionSelection: true,
+  colors: ["#525DC2", "#649EF5", "#59CEE0", "#85CB8B"],
+  viewMore: true,
+  labelKey: "Platform",
+  viewMoreDisabledText: "Kindly choose a specific client to access detailed analytics.",
+  filters: [
+    {
+      name: "metric",
+      optionIdKey: "key",
+      optionValueKey: "display",
+      options: [
+        {
+          display: "Clicks",
+          key: "Clicks",
+        },
+        {
+          display: "Applies",
+          key: "Applies",
+        },
+        {
+          display: "Hires",
+          key: "Hires",
+        },
+        {
+          display: "Spend",
+          key: "Spend",
+          type: "currency",
+        },
+        {
+          display: "Apply Starts",
+          key: "Apply Starts",
+        },
+      ],
+    }
+  ],
+  orientation: "vertical",
+  chartHeight: 180,
+  chartWidth: 180,
+};
 
 export const SOCIAL_PERFORMANCE_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: PieChartWithLegendsWidget,
+  Component: PieChartWidget,
   downloadedFileName: "Social performance",
-  widgetConfig: socialPerformanceConfig
+  config
 }

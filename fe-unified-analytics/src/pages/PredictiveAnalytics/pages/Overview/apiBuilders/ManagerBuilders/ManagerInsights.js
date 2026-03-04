@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS } from "../../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../../../constants/AppConstants";
 import ManagerInsightsWidget from "../../views/ManagerView/components/ManagerInsightsWidget";
 
 const WIDGET_IDENTIFIER = "predictive_analytics_manager_insights";
@@ -9,7 +9,7 @@ const ADDITIONAL_FILTERS = [
 ];
 
 export const buildQueryKey = ({ filters }) => {
-  const keys = [...Object.values(LOOKER_FILTER_KEYS)];
+  const keys = [...Object.values(GLOBAL_FILTER_KEYS)];
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) acc[key] = filters[key];
     return acc;
@@ -25,7 +25,7 @@ export const buildQueryKey = ({ filters }) => {
 };
 
 export const buildPayload = ({ filters }) => {
-  const keys = [...Object.values(LOOKER_FILTER_KEYS)];
+  const keys = [...Object.values(GLOBAL_FILTER_KEYS)];
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) acc[key] = filters[key];
     return acc;

@@ -22,7 +22,7 @@ import {
 import Modal from "../../../components/common/Modal";
 
 import { useFetchJobScore } from '../../../api/jobs';
-import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
+import { GLOBAL_FILTER_KEYS } from '../../../constants/AppConstants';
 import {
   JOBS_BREAKDOWN_JOB_ID_KEY,
   JOBS_BREAKDOWN_ORIGINAL_SCORE_KEY,
@@ -52,7 +52,7 @@ const ScoreModal = ({
   onExpand,
   onClose
 }) => {
-  const {globalFilters} = useGlobalFiltersStore(useShallow((state) => ({ globalFilters: state.globalFilters })))
+  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({ globalFilters: state.globalFilters })))
   const [currentStage, setCurrentStage] = useState(1)
   const [progressValue, setProgressValue] = useState(0)
   const [inProp, toggleInProp] = useState(false)
@@ -60,9 +60,9 @@ const ScoreModal = ({
   const {
     data: { data: jobScore = {} } = {},
     error: jobScoreError,
-    isLoading: isJobsScoreLoading,
+    isPending: isJobsScoreLoading,
     isError: isError
-  } = useFetchJobScore(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID], job?.[JOBS_BREAKDOWN_JOB_ID_KEY]);
+  } = useFetchJobScore(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID], job?.[JOBS_BREAKDOWN_JOB_ID_KEY]);
 
   const getAssetName = () => {
     const stage = STAGES[currentStage - 1]
@@ -162,7 +162,7 @@ const ScoreModal = ({
                           (currentStage === index + 1)
                             ? <Loader size="small" height="32" width="32" />
                             : (currentStage > index + 1)
-                              ? <Icon name="checked-green" alt="checked" />
+                              ? <Icon name="checked-green" alt="checked" height="24" width="24" />
                               : <Bullet />
                         }
                       </IconContainer>

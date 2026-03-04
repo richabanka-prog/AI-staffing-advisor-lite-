@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../constants/AppConstants";
 
 const ENTITY_KEYS = {
   TOTAL_CLIENTS: "totalClients",
@@ -180,18 +180,18 @@ const getJobGroupStats = (entityCountData) => [
   },
 ];
 
-export const getStats = ({ lookerFilter, entityCountData }) => {
+export const getStats = ({ globalFilters, entityCountData }) => {
   if (!entityCountData) return []
 
-  if (lookerFilter[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
+  if (globalFilters[GLOBAL_FILTER_KEYS.JOB_GROUP_ID]) {
     return getJobGroupStats(entityCountData);
   }
 
-  if (lookerFilter[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) {
+  if (globalFilters[GLOBAL_FILTER_KEYS.CAMPAIGN_ID]) {
     return getCampaignStats(entityCountData);
   }
 
-  if (lookerFilter[LOOKER_FILTER_KEYS.CLIENT_ID]) {
+  if (globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID]) {
     return getClientStats(entityCountData);
   }
 

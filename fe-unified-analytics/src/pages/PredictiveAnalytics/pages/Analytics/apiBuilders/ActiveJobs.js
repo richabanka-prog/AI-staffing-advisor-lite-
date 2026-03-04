@@ -1,5 +1,5 @@
 import StatWithChartWidget from "../../../../../widgets/common/StatWithChart";
-import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "upToDateParam", localKey: "upToDateParam" },
@@ -10,7 +10,7 @@ const WIDGET_IDENTIFIER = "predictive_analytics_total_active_jobs"
 
 export const buildQueryKey = ({ filters, advancedFilterOptions }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map(item => item.field),
   ]
 
@@ -35,7 +35,7 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map(item => item.field),
   ]
 

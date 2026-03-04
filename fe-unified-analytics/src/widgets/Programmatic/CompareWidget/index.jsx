@@ -10,28 +10,21 @@ import {
   LegendContainer,
   Filters,
   Label,
-  DetailedInsightsContainer,
   DownloadContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
-import DetailedInsights from "../../../components/common/DetailedInsights";
+import DetailedInsightsLink from "../../../components/common/DetailedInsightsLink";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Chart from "../../../components/common/Chart";
 import Download from "../../../components/common/WidgetDownload";
 
 import {
-  DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { TIME_OPTIONS, constructChart } from "./helpers";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-
-const DROPDOWN_BUTTON_STYLE = {
-  width: "100%",
-  marginTop: "1rem",
-};
+import Mixpanel from "../../../services/MixPanel";
 
 const getLegendOption = (option) => {
   const [legend1, legend2] = option.split("vs");
@@ -69,7 +62,6 @@ const CompareWidget = ({
   data,
   config,
   filters,
-  uiConfig,
   onDetailedInisights,
   onFilterChange,
   onDownload
@@ -91,7 +83,6 @@ const CompareWidget = ({
         filters,
         timeFilter,
         isRatio: isRatioChecked,
-        uiConfig,
       })
       return options;
     }
@@ -102,7 +93,6 @@ const CompareWidget = ({
     config,
     compareOption,
     timeFilter,
-    uiConfig,
     isRatioChecked,
     filters?.weekStartDay,
     filters?.metrics
@@ -110,10 +100,10 @@ const CompareWidget = ({
 
   const handleFilterChange = (option) => {
     setCompareOption(option);
-    onTrackMixPanelEvent("Compare Option Selected", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Screen name": config?.screenName || "Programmatic Analytics",
-      "Selection Made": option?.display,
+    Mixpanel.trackEvent("Compare Option Selected", {
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.display,
     });
   };
 
@@ -162,18 +152,6 @@ const CompareWidget = ({
                             selected={compareOption}
                             onChange={handleFilterChange}
                             displayFormatter={getLegendOption}
-                            customOptionsContainerStyle={
-                              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                                ? {
-                                  right: 0,
-                                }
-                                : {}
-                            }
-                            dropdownButtonStyle={
-                              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                                ? DROPDOWN_BUTTON_STYLE
-                                : {}
-                            }
                           />
                         )
                       }
@@ -192,25 +170,13 @@ const CompareWidget = ({
                                 })
                               }
                               if (!!option) {
-                                onTrackMixPanelEvent("Compare Time Option Selected", {
-                                  [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                                  "Screen name": config?.screenName || "Programmatic Analytics",
-                                  "Selection Made": option?.key,
+                                Mixpanel.trackEvent("Compare Time Option Selected", {
+                                  [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+                                  [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                                  [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.key,
                                 });
                               }
                             }}
-                            customOptionsContainerStyle={
-                              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                                ? {
-                                  right: 0,
-                                }
-                                : {}
-                            }
-                            dropdownButtonStyle={
-                              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                                ? DROPDOWN_BUTTON_STYLE
-                                : {}
-                            }
                           />
                         )
                       }
@@ -238,10 +204,10 @@ const CompareWidget = ({
                       type="checkbox"
                       onChange={(e) => {
                         toggleRatio(e.target.checked);
-                        onTrackMixPanelEvent("Compare Widget Action", {
-                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                          "Screen name": config?.screenName || "Programmatic Analytics",
-                          Action: "Plot Ratio",
+                        Mixpanel.trackEvent("Compare Widget Action", {
+                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+                          [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                          [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: "Plot Ratio",
                         });
                       }}
                     />
@@ -251,7 +217,7 @@ const CompareWidget = ({
               }
               {
                 (!config?.viewMore && !!data?.length) && (
-                  <Label screenWidth={uiConfig?.width}>
+                  <Label>
                     Zoom in the chart by dragging in the plot area. Hold down
                     shift key to pan
                   </Label>
@@ -263,7 +229,6 @@ const CompareWidget = ({
         {
           !!config?.legends && (
             <LegendContainer
-              screenWidth={uiConfig?.width}
               inViewMore={!config?.viewMore}
               hasDownload={!!onDownload}
             >
@@ -296,10 +261,10 @@ const CompareWidget = ({
                       type="checkbox"
                       onChange={(e) => {
                         toggleRatio(e.target.checked);
-                        onTrackMixPanelEvent("Compare Widget Action", {
-                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                          "Screen name": config?.screenName || "Programmatic Analytics",
-                          Action: "Plot Ratio",
+                        Mixpanel.trackEvent("Compare Widget Action", {
+                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+                          [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                          [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: "Plot Ratio",
                         });
                       }}
                     />
@@ -309,12 +274,7 @@ const CompareWidget = ({
               }
               {
                 !!chartOptions && !!data?.length && (
-                  <DetailedInsightsContainer
-                    screenWidth={uiConfig?.width}
-                    onClick={() => onDetailedInisights()}
-                  >
-                    <DetailedInsights />
-                  </DetailedInsightsContainer>
+                  <DetailedInsightsLink onClick={() => onDetailedInisights()} />
                 )
               }
             </>

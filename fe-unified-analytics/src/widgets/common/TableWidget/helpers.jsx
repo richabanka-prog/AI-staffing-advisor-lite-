@@ -1,114 +1,80 @@
 import React from "react";
-import { CategoryText, RightAlign } from "./styles";
 import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../utils/helpers";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
-import { parseSecondsForLabel } from "../../../utils/dateHelpers";
-
-const ADDITIONAL_FILTERS = [
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
-];
+import { RightAlign } from "./styles";
+import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../constants/AppConstants";
 
 const NUMBER_TYPES = ["number", "percentage", "currency"];
 
+export const getOptionsFromFilters = ({ filters, filter }) => {
+  const optionsString = filters?.[filter?.optionsKey] || "";
+  if (!optionsString) return [];
+  const parsed = typeof optionsString === "string" ? JSON.parse(optionsString) : !!optionsString?.length ? optionsString : [];
+  if (!parsed || !parsed?.length) return [filter?.defaultOption];
+  const options = [
+    ...(filter?.defaultOption ? [filter?.defaultOption] : []),
+    ...parsed.map(item => ({
+      [filter?.optionIdKey || "key"]: typeof item === "string" ? item : item?.key,
+      [filter?.optionValueKey || "display"]: typeof item === "string" ? item : item?.value,
+    })),
+  ]
+  return options;
+};
 
+const parseSeconds = (secondsValue) => {
+  const date = new Date(secondsValue * 1000);
+  const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
+  return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`
+}
 
-export const getColumns = (config, data) => {
-  if (!data?.length) return [];
-
-  const columnsConfig = config?.columns || [];
-  const currency = getCurrencyKey(data);
-
-  return columnsConfig.map((col) => ({
+export const getColumns = ({ data, config, filter }) => {
+  if (!config || !config?.columns) return [];
+  if (!!config?.filters?.length && !filter) return []
+  const currency = getCurrencyKey(data)
+  return config.columns.map((col) => ({
     header: () => {
-      if (NUMBER_TYPES.includes(col.type)) {
-        return <RightAlign>{col.title}</RightAlign>;
+      if (col.title.includes("$$")) {
+        return config?.filters?.find(f => f?.name === "entity")?.defaultOption?.value
       }
-      return col.title;
+      if (NUMBER_TYPES.includes(col.type) || col.alignRight) {
+        return <RightAlign>{col.title}</RightAlign>
+      }
+      return col.title
     },
-    accessorFn: (row) => row[col.key],
-    id: JSON.stringify(col),
-    backgroundColor: "#F9FAFB",
-    size: col.size || 150,
-    cell: (cell) => {
-      const value = cell.getValue();
-      const subValue = cell.row.original[col.subMetricKey];
-      // Handle Job Category column
-      if (col.key === "Job Category") {
-        return <CategoryText>{value || "N/A"}</CategoryText>;
+    accessorFn: (row) => {
+      if (col.key.includes("$$")) {
+        return row[filter?.entity?.value];
       }
-
-      // Handle empty values
-      if (value === null || value === undefined || value === "") {
-        if (NUMBER_TYPES.includes(col.type)) {
+      return row[col.key];
+    },
+    id: `${JSON.stringify(col)}`,
+    backgroundColor: "#F9FAFB",
+    cell: (cell) => {
+      if (!cell.getValue() && cell.getValue() !== 0) {
+        if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
           return <RightAlign>-</RightAlign>;
         }
         return "-";
       }
-
-      // Handle percentage type
-      if (col.type === "percentage") {
-        const numValue = parseFloat(value);
-        if (isNaN(numValue)) return <RightAlign>-</RightAlign>;
-        return <RightAlign>{`${(numValue * 100).toFixed(2)}%`}</RightAlign>;
-      }
-
-      // Handle number type
-      if (col.type === "number") {
-        const numValue = parseFloat(value);
-        if (isNaN(numValue)) return <RightAlign>-</RightAlign>;
-        return <RightAlign>{formatNumberThousandSeparatedWithoutCurrency(numValue)}</RightAlign>;
-      }
-
       if (col.type === "time") {
-        const numValue = parseFloat(value);
-        if (isNaN(numValue)) return <RightAlign>-</RightAlign>;
-        return <RightAlign>{parseSecondsForLabel(numValue)} {!!subValue ? `(${formatNumberThousandSeparatedWithoutCurrency(subValue*100, "standard", 0, 2)}%)` : ""}</RightAlign>;
+        const parsedValue = parseSeconds(cell.getValue(), col);
+        return col.alignRight ? <RightAlign>{parsedValue}</RightAlign> : parsedValue;
       }
-
+      if (!NUMBER_TYPES.includes(col?.type)) {
+        return col.alignRight ? <RightAlign>{cell.getValue()}</RightAlign> : cell.getValue();
+      }
+      let formatted = `${formatNumberThousandSeparatedWithoutCurrency(
+        cell.getValue()
+      )}`;
       if (col.type === "currency") {
-        return <RightAlign>{formatNumberThousandSeparated(value, currency, "standard", 2, 2)}</RightAlign>;
+        formatted = formatNumberThousandSeparated(cell.getValue(), currency, "standard", 2, 2, "-");
       }
-
-      return value || "-";
+      if (col.type === "percentage") {
+        formatted += "%";
+      }
+      return <RightAlign>{formatted}</RightAlign>;
     },
     sortingFn: "alphanumeric",
+    size: !!col?.size ? col.size : col.type === "number" ? SIMPLE_TABLE_WIDGET_COLUMN_SIZE.NUMBER : "auto",
+    infoText: col?.infoText || "",
   }));
-};
-
-export const buildPayload = ({
-  filters,
-  advancedFilterOptions = [],
-  widgetId,
-  searchText,
-  enabled = true
-}) => {
-  const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
-    ...(advancedFilterOptions?.map((item) => item.filter) || []),
-    "date"
-  ];
-
-  const filterMap = keys.reduce((acc, key) => {
-    if (filters?.[key]) {
-      acc[key] = filters[key];
-    }
-    return acc;
-  }, {});
-
-  ADDITIONAL_FILTERS.forEach((item) => {
-    if (filters?.[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey];
-    }
-  });
-
-  const payload = {
-    filters: { ...filterMap, searchFilter: searchText },
-  };
-
-  return {
-    queryKey: [widgetId, filters, searchText],
-    payload,
-    apiIdentifier: widgetId,
-    enabled: !!enabled && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
-  };
 };

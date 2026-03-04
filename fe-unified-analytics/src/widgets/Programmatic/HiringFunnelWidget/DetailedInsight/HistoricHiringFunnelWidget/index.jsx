@@ -10,7 +10,7 @@ import Title from "../../../../../components/common/Title";
 import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../../../components/common/WidgetDownload";
 
-import HiringFunnelWidget from "../..";
+import FunnelWidget from "../../../../common/FunnelWidget";
 import ColumnStepWidget from "../ColumnStepWidget";
 
 const HistoricHiringFunnelWidget = ({
@@ -30,7 +30,7 @@ const HistoricHiringFunnelWidget = ({
       <Body>
         {hasValidData ? (
           <>
-            <HiringFunnelWidget
+            <FunnelWidget
               data={data}
               config={config?.funnelConfig}
               uiConfig={uiConfig}

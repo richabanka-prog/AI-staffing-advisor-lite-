@@ -31,10 +31,6 @@ const PremiumFeature = () => {
   });
 
   const getDirection = () => {
-    if (window.innerWidth < DEVICE_SIZES_PX.MOBILE) {
-      return "top";
-    }
-
     return "left";
   };
 

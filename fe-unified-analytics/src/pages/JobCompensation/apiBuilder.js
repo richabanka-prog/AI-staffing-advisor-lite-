@@ -2,7 +2,7 @@ import JobCompensationCompareWidget from "../../widgets/Programmatic/JobCompensa
 import PublisherAnalysisWidget from "../../widgets/Programmatic/PublisherAnalysisWidget";
 import TableWidget from "../../widgets/Programmatic/TableWidget";
 
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../constants/AppConstants";
 
 const TITLE = "Job compensation"
 export const MAIN_WIDGET_IDENTIFIER = "job_compensation"
@@ -22,7 +22,7 @@ export const buildQueryKey = ({
 }) => {
   if (!filters) return null
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -61,7 +61,7 @@ export const buildPayload = ({
 
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
   ]
 
   const filterMap = keys.reduce((acc, key) => {

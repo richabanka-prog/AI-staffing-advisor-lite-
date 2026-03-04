@@ -12,8 +12,6 @@ import {
 import Icon from "../../../../../../components/common/Icon";
 import Tooltip from '../../../../../../components/common/Tooltip';
 
-import { CUSTOM_DASHBOARDS_ROUTE } from '../../../../../../constants/AppRoutes';
-
 const Option = ({
   expandPosition,
   text,

@@ -9,9 +9,10 @@ import JobRow from '../JobRow';
 import EmptyText from '../../../components/common/EmptyText';
 import Loader from '../../../components/common/Loader';
 
-import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
+import { GLOBAL_FILTER_KEYS } from '../../../constants/AppConstants';
 
 const JobDetails = ({
+  widgets,
   jobs = [],
   filters,
   type,
@@ -41,6 +42,7 @@ const JobDetails = ({
         (!!jobs?.length && !isLoading) && jobs?.map((job, index) => (
           <JobRow
             key={JSON.stringify(job)}
+            widgets={widgets}
             job={job}
             filters={filters}
             type={type}

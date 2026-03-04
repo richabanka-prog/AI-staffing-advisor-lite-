@@ -15,24 +15,25 @@ import {
 import Title from '../../../../../components/common/Title';
 import Loader from '../../../../../components/common/Loader';
 import WidgetEmptyState from '../../../../../components/common/WidgetEmptyState';
+import EmptyStateWithSVG from '../../../components/EmptyStateWithSVG';
 
 import {
   getOverviewWidget,
   constructSections,
   getTimelineWidget
 } from './helpers';
-import { useFetchPredictiveAnalyticsWidgetData } from '../../../../../api/predictiveAnalytics';
 import { buildPayload } from './helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../../stores/global';
-import { LOOKER_FILTER_KEYS } from '../../../../../constants/AppConstants';
-import EmptyStateWithSVG from '../../../components/EmptyStateWithSVG';
+import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from '../../../../../constants/AppConstants';
+import { useFetchWidgetData, useFetchWidgetsForDashboard } from '../../../../../api/common';
+import { getDashboardIdForProduct } from '../../../../../utils/helpers';
 
 const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) => {
   const {
-    apiDashboards,
+    dashboards,
   } = useGlobalDataStore(
     useShallow((state) => ({
-      apiDashboards: state.apiDashboards,
+      dashboards: state.dashboards,
     }))
   );
 
@@ -44,15 +45,23 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
     }))
   );
 
+  const {
+    data: { data: { nestedDashboard: widgetList = [] } = {} } = {},
+    isPending: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+  });
+
   const overviewWidget = useMemo(() => {
-    if (!apiDashboards || !insight) return null
-    return getOverviewWidget({ dashboards: apiDashboards, insight })
-  }, [apiDashboards, insight])
+    if (!widgetList?.length || !insight) return null
+    return getOverviewWidget({ dashboards: widgetList, insight })
+  }, [JSON.stringify(widgetList), insight])
 
   const timelineWidget = useMemo(() => {
-    if (!apiDashboards || !insight) return null
-    return getTimelineWidget({ dashboards: apiDashboards })
-  })
+    if (!widgetList?.length || !insight) return null
+    return getTimelineWidget({ dashboards: widgetList })
+  }, [JSON.stringify(widgetList), insight])
 
   const sections = useMemo(() => {
     if (!insight) return []
@@ -61,29 +70,29 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
 
   const {
     data: { data: { data: analytics = [] } = {} } = {},
-    isLoading: isDetailedInsightsLoading
+    isPending: isDetailedInsightsLoading
   } =
-    useFetchPredictiveAnalyticsWidgetData(buildPayload({
+    useFetchWidgetData(buildPayload({
       widgetId: overviewWidget?.widgetId,
       filters: {
         insightId: insight.ID,
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
       }
     }));
 
   const {
     data: { data: { data: timeline = [] } = {} } = {},
-    isLoading: isTimelineLoading
+    isPending: isTimelineLoading
   } =
-    useFetchPredictiveAnalyticsWidgetData(buildPayload({
+    useFetchWidgetData(buildPayload({
       widgetId: timelineWidget?.widgetId,
       filters: {
         insightId: insight.ID,
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
       }
     }));
 

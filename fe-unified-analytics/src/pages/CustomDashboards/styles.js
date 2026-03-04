@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { SIZES, devices } from "../../constants/AppConstants";
+import { SIZES } from "../../constants/AppConstants";
 
 export const CustomDashboardsContainer = styled.div`
   flex: 1;
@@ -21,14 +21,6 @@ export const CustomDashboardsContainer = styled.div`
     margin: 0 1.5rem 0 -3.5rem;
   }
 
-  @media screen and ${devices.tablet} {
-    .embeddedDashboard {
-      height: calc(-11.5rem + 100vh);
-      width: calc(100% + 4rem);
-      margin: 0px 0rem 0 0;
-    }
-  }
-
   @media only screen and (min-width: ${SIZES.TABLET}) and (max-width: 1215px) {
     .embeddedDashboard {
       width: calc(100% + 2rem);
@@ -44,4 +36,12 @@ export const CustomDashboardsContainer = styled.div`
       margin: 0 0.76rem 0 -1.5rem;
     }
   }
+`
+export const EmptyContainer = styled.div`
+  flex: 1;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 `

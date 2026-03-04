@@ -3,11 +3,13 @@ import React, { useRef, useState } from 'react';
 import {
   ThContainer,
   OptionsContainer,
-  ImageContainer
+  ImageContainer,
+  HeaderContainer
 } from './styles'
 
 import OptionsList from '../OptionsList';
 import Icon from "../Icon"
+import InfoPopup from "../InfoPopup";
 
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 
@@ -18,6 +20,7 @@ const OPTIONS = [
 
 const Th = ({
   header,
+  infoText,
   render,
   isPinned,
   onSort,
@@ -44,9 +47,14 @@ const Th = ({
       {
         header.isPlaceholder
           ? null
-          : render(
-            header.column.columnDef.header,
-            header.getContext()
+          : (
+            <HeaderContainer>
+              {render(
+                header.column.columnDef.header,
+                header.getContext()
+              )}
+              {!!infoText && <InfoPopup text={infoText} />}
+            </HeaderContainer>
           )
       }
       {

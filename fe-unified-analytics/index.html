@@ -7,6 +7,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#000000" />
   <meta name="description" content="Joveo-Unified Analytics" />
+  <link rel="preconnect" href="%UA_CLOUDFRONT_URL%" crossorigin />
+  <link rel="preconnect" href="https://www.clarity.ms" crossorigin />
+  <link rel="preconnect" href="https://scripts.clarity.ms" crossorigin />
   <title>Unified Analytics</title>
 
   <!-- Google Tag Manager -->
@@ -30,7 +33,7 @@
   <div id="root"></div>
   <script type="module" src="/src/index.jsx"></script>
   <script type="text/javascript">
-    const accountsAppUrl = '%UA_ACCOUNTS_APP_URL%' ;
+    const accountsAppUrl = '%UA_ACCOUNTS_APP_URL%';
     if (!!accountsAppUrl) {
       const scriptElement = document.createElement('script');
       scriptElement.src = `${accountsAppUrl}/inject.js`;

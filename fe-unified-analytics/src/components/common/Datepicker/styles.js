@@ -1,5 +1,4 @@
 import styled from 'styled-components';
-import { devices } from '../../../constants/AppConstants';
 
 export const DatepickerContainer = styled.div`
 
@@ -329,10 +328,6 @@ export const Button = styled.button`
       transition: box-shadow 0.3s;
       transform: scale(${(props) => (props.disabled ? "1" : "1.02")});
   }
-
-    @media screen and ${devices.mobile} {
-        width: 100%
-    }
 `;
 
 export const IconContainer = styled.div`

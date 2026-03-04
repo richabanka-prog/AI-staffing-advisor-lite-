@@ -32,10 +32,6 @@ export const Footer = styled.div`
   display: flex;
   justify-content: flex-end;
 `;
-
-export const DetailedInsightsContainer = styled.div`
-`;
-
 export const TextContainer = styled.div`
   font-size: 0.9rem;
   font-weight: 400;

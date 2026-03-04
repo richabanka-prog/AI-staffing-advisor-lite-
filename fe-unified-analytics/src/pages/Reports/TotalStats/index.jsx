@@ -2,6 +2,7 @@ import React, { useEffect, useMemo } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 import { TotalStatsContainer } from "./styles"
+import { EmptyContainer } from '../styles';
 
 import DataTable from '../../../components/common/DataTable';
 import ReportsLoader from '../../../components/common/ReportsLoader';
@@ -24,16 +25,14 @@ const TotalStatsReport = ({
   onLoad,
   onDownload
 }) => {
-  const { reports } =
-    useGlobalDataStore(
-      useShallow((state) => ({
-        reports: state.reports,
-      }))
-    );
+  const { reports } = useGlobalDataStore(useShallow((state) => ({
+    reports: state.reports,
+  })))
 
   const {
     data: { data: { data: data = [] } = {} } = {},
-    status
+    isPending: isLoading,
+    isError,
   } = useFetchReportData(
     buildApi({
       filters,
@@ -86,13 +85,13 @@ const TotalStatsReport = ({
   }, []);
 
   useEffect(() => {
-    onLoad(status !== "success")
-  }, [status, onLoad])
+    onLoad(isLoading)
+  }, [onLoad, isLoading])
 
   return (
     <TotalStatsContainer>
       {
-        (status !== "success") && (
+        (isLoading && !isError) && (
           <ReportsLoader
             isDownloading={isDownloading}
             onDownload={onDownload}
@@ -100,7 +99,14 @@ const TotalStatsReport = ({
         )
       }
       {
-        (status === "success" && !!columns?.length) && (
+        (isError && !columns?.length) && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
+      }
+      {
+        (!isLoading && !!columns?.length) && (
           <DataTable
             data={data}
             columns={columns}

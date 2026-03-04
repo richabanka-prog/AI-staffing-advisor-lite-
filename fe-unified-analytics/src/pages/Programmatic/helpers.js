@@ -1,5 +1,6 @@
 import { WIDGET_IDENTIFIER as PERFORMANCE_METRICS_WIDGET_IDENTIFIER } from "../ProgrammaticAPI/apiBuilders/PerformanceMetrics";
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
+import { GLOBAL_FILTER_KEYS } from "../../constants/AppConstants"
+import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
 
 const PAGE_TYPE = {
   AGENCY_SUMMARY: "AGENCY_SUMMARY",
@@ -19,25 +20,22 @@ export const WIDGET_LOCAL_FILTERS = {
   performanceBreakdownLevel: "Clients"
 }
 
-export const getWidgetLocalFilters = (dashboards, globalFilters) => {
-  const programmaticMain = dashboards?.programmatic?.main
-  const performanceMetricsWidget = programmaticMain?.find(item => item.widgetId.startsWith(PERFORMANCE_METRICS_WIDGET_IDENTIFIER))
-  const config = JSON.parse(performanceMetricsWidget?.widgetConfig || "{}")
+export const getWidgetLocalFilters = (globalFilters) => {
   const level = (() => {
-    if (!!globalFilters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || !!globalFilters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
+    if (!!globalFilters?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] || !!globalFilters?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID]) {
       return "Jobgroups"
     }
-    if (!!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) {
+    if (!!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) {
       return "Campaigns"
     }
-    return config?.defaultFilters?.level || "Clients"
+    return "Clients"
   })()
   return {
     compareDatePeriod: "Daily",
     sourceWiseDatePeriod: "Daily",
     periodOverPeriodDatePeriod: "Daily",
     periodSelection: "pp",
-    performanceBreakdownSort: config?.defaultFilters?.sort || "Less clicks",
+    performanceBreakdownSort: "Less clicks",
     performanceBreakdownLevel: level
   }
 }
@@ -46,9 +44,9 @@ export const getAdvancedFiltersFromFilters = (filterId, views, options = []) => 
   if (!filterId || !views?.length) return []
   const currentView = views.find(item => item.filterId === filterId)
   if (!!currentView) {
-    const filtersInView = Object.fromEntries(new URLSearchParams(currentView.value))
+    const filtersInView = currentView.filters
     const optionsKeys = options.map(item => item.filter)
-    const globalFilters = [...Object.values(LOOKER_FILTER_KEYS), ...COLUMN_AND_ORDER_FILTER_KEYS]
+    const globalFilters = [...Object.values(GLOBAL_FILTER_KEYS), ...COLUMN_AND_ORDER_FILTER_KEYS]
     const advancedFilters = Object.keys(filtersInView)
       .filter(item => !globalFilters.includes(item) && (options?.length ? !!optionsKeys.includes(item) : true))
       .map(item => ({ [item]: filtersInView[item] }))
@@ -99,11 +97,11 @@ export const searchHierarchyForPerformance = ({
   hierarchy
 }) => {
   let accountId, subAccountId, agencyId, clientId, campaignId, jobGroupId, jobGroupName;
-  if (!!filters[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
-    !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
+  if (!!filters[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] ||
+    !!filters[GLOBAL_FILTER_KEYS.CLIENT_ID]
   ) {
-    campaignId = filters[LOOKER_FILTER_KEYS.CAMPAIGN_ID];
-    clientId = filters[LOOKER_FILTER_KEYS.CLIENT_ID];
+    campaignId = filters[GLOBAL_FILTER_KEYS.CAMPAIGN_ID];
+    clientId = filters[GLOBAL_FILTER_KEYS.CLIENT_ID];
     if (!!clientId) {
       for (let account of hierarchy) {
         const subAccounts = account.subAccounts
@@ -139,14 +137,14 @@ export const searchHierarchyForPerformance = ({
       }
     }
     return {
-      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
-      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-      ...(!!campaignId && { [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId }),
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId,
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
+      [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId,
+      [GLOBAL_FILTER_KEYS.AGENCY_ID]: agencyId,
+      ...(!!campaignId && { [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: campaignId }),
     }
-  } else if (!!filters[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
-    jobGroupId = filters[LOOKER_FILTER_KEYS.JOB_GROUP_ID];
+  } else if (!!filters[GLOBAL_FILTER_KEYS.JOB_GROUP_ID]) {
+    jobGroupId = filters[GLOBAL_FILTER_KEYS.JOB_GROUP_ID];
 
     for (let account of hierarchy) {
       for (let subAccount of account.subAccounts) {
@@ -161,7 +159,7 @@ export const searchHierarchyForPerformance = ({
               clientId = client.id;
               agencyId = client.agencyId
               campaignId = campaign.id;
-              jobGroupName = jobGroup.name
+              // jobGroupName = jobGroup.name
               break;
             }
           }
@@ -169,14 +167,93 @@ export const searchHierarchyForPerformance = ({
       }
     }
     return {
-      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
-      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-      jobGroupName
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId,
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
+      [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId,
+      [GLOBAL_FILTER_KEYS.AGENCY_ID]: agencyId,
+      [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+      [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+      // jobGroupName
     }
   }
+}
+
+const COMPANY_FILTER = { name: "Job Company", enabled: true, field: "jobCompany" }
+
+const getJobFields = () => [
+  ...JOB_DIMENSION_OPTIONS_HOME.flatMap((item) => item.options).map((item) => ({
+    ...item,
+    id: JSON.stringify(item),
+    name: item.name,
+    enabled: true,
+    field: item.key,
+  })),
+];
+
+const getAdvancedFilterOptions = (showPublisherFilter) => [
+  { id: 1, name: "Campaign name", enabled: true, field: "campaignName" },
+  { id: 2, name: "Job group name", enabled: true, field: "jobgroupName" },
+  {
+    id: 3,
+    name: "Publisher name",
+    enabled: showPublisherFilter,
+    field: "publisherName",
+  },
+  {
+    id: 4,
+    name: "Publisher type",
+    enabled: showPublisherFilter,
+    field: "publisherType",
+  },
+];
+
+
+export const buildAdvancedFilterOptions = ({
+  globalFilters,
+  publisherFilter,
+  cifFields
+}) => {
+  const params = globalFilters;
+  const { [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId = "" } = params || {};
+  if (!clientId) {
+    return getAdvancedFilterOptions(publisherFilter).map((item) => ({
+      ...item,
+      key: item.name,
+      filter: item.field,
+    }));
+  }
+  const cifs = Object.entries(cifFields || {});
+
+  let jobFilters = [
+    ...getAdvancedFilterOptions(publisherFilter).map((item) => ({
+      ...item,
+      key: item.name,
+      filter: item.field,
+    })),
+    ...getJobFields().map((item) => ({
+      ...item,
+      key: item.name,
+      filter: item.field,
+      suggestionsEnabled: true,
+    })),
+    {
+      ...COMPANY_FILTER,
+      key: COMPANY_FILTER.name,
+      filter: COMPANY_FILTER.field,
+      suggestionsEnabled: false
+    }
+  ];
+  if (!!cifs?.length) {
+    const cif = cifs.map(([key, value]) => ({
+      id: key,
+      name: key,
+      enabled: true,
+      filter: value,
+      key: key,
+      suggestionsEnabled: true,
+    }));
+    jobFilters = [...jobFilters, ...cif];
+  }
+  return jobFilters;
 }
 

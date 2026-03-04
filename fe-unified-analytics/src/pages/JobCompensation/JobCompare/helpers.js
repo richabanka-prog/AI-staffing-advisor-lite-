@@ -23,7 +23,6 @@ export const getChartDataOptions = ({
     chart: {
       margin: [50, 0, 50, 50],
       padding: [0, 30, 0, 30],
-      // width: window.innerWidth < DEVICE_SIZES_PX.MOBILE ? window.innerWidth * 0.9 : null,
       events: {
         load: function () {
           const seriesData = this.series[0].data;

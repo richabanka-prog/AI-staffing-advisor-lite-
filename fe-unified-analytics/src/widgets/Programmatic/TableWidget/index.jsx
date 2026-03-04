@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from "react";
 
-import { TableWidgetContainer, PaginationContainer, DownloadContainer } from "./styles";
+import { TableWidgetContainer, PaginationContainer, Header } from "./styles";
 
 import Table from "../../../components/common/Table";
 import Pagination from "../../../components/common/Pagination";
 import Icon from "../../../components/common/Icon";
-import Download from "../../../components/common/WidgetDownload";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 import SearchBox from "../../../components/common/SearchBox";
 
 import {
@@ -23,7 +23,7 @@ import {
 import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
 const RIGHT_ALIGN_TYPES = ["number", "percentage", "currency"];
 
@@ -128,10 +128,10 @@ const TableWidget = ({
 
   const handleLinkClick = ({ row, value, currency }) => {
     onClickJobCompareLink({ row, value, currency });
-    onTrackMixPanelEvent("Compensation Positioning Option Clicked", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]:
-        "Job compensation",
-      "Job Title": row?.["inbound_norm_jobs.job_title"]?.["value"],
+    Mixpanel.trackEvent("Compensation Positioning Option Clicked", {
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "Programmatic Analytics",
+      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: row?.["inbound_norm_jobs.job_title"]?.["value"],
     });
   };
 
@@ -288,14 +288,21 @@ const TableWidget = ({
 
   return (
     <TableWidgetContainer empty={!tableData?.length}>
-      {config?.search && (
-        <SearchBox
-          placeholder={getPlaceHolderText()}
-          value={searchText}
-          onChange={handleSearch}
-          searchBoxContainerStyle={{ padding: "0.5rem 1rem" }}
-        />
-      )}
+      <Header hasSearch={!!config?.search}>
+        {config?.search && (
+          <SearchBox
+            placeholder={getPlaceHolderText()}
+            value={searchText}
+            onChange={handleSearch}
+            searchBoxContainerStyle={{ padding: "0.5rem 1rem" }}
+          />
+        )}
+        {
+          !!onDownload && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
+      </Header>
       <Table
         columns={columnHeaders}
         data={tableData}
@@ -311,13 +318,6 @@ const TableWidget = ({
           />
         </PaginationContainer>
       )}
-      {
-        !!onDownload && (
-          <DownloadContainer>
-            <Download onDownload={onDownload} />
-          </DownloadContainer>
-        )
-      }
     </TableWidgetContainer>
   );
 };

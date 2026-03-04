@@ -1,100 +1,86 @@
-import { useQuery, useQueries } from 'react-query';
+import { useQuery, useQueries } from '@tanstack/react-query';
 
 import {
   getAccessToken,
-  getLookerAccessToken,
-  getLookerEmbeddedURL,
+  getLookerEmbedURL,
   getHierarchyData,
-  getEntityCount,
-  getLookerData,
-  getProductsForUser,
-  getUserMetadata
-} from '../services/apis';
-import { getItemFromLocalStorage, setItemInLocalStorage } from '../helpers/commonHelper';
+  getProducts,
+  getUserMetadata,
+  getWidgetData,
+  getUserDetails,
+  getDashboards,
+  getWidgetsForDashboard
+} from '../apiHandlers/common';
+import { getItemFromLocalStorage, setItemInLocalStorage } from '../helpers/localStorageHelpers';
 import {
-  ACCESS_TOKEN_LS_KEY,
-  LOOKER_ACCESS_TOKEN_LS_KEY,
-  MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
-  USERNAME_LS_KEY,
-  LOOKER_USER_ID_LS_KEY,
-  LOOKER_FILTER_KEYS
+  LOCAL_STORAGE_KEYS,
 } from '../constants/AppConstants';
 
 export const useFetchAccessToken = (params) => {
-  return useQuery(
-    ['accessToken', { ...params }],
-    () => (
+  return useQuery({
+    queryKey: ['accessToken', { ...params }],
+    queryFn: () => (
       getAccessToken(params)
     ),
-    {
-      staleTime: Infinity,
-      retry: 0,
-      enabled: !!params && (!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)),
-      onSuccess: (response) => {
-        if (response?.data?.accessToken) {
-          setItemInLocalStorage(ACCESS_TOKEN_LS_KEY, response.data.accessToken)
-        }
-      }
-    },
-  );
+    staleTime: Infinity,
+    retry: 0,
+    enabled: !!params && (!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)),
+  });
 }
 
-export const useFetchLookerAccessToken = () => {
-  return useQuery(
-    ['lookerAccessToken'],
-    getLookerAccessToken,
-    {
-      staleTime: Infinity,
-      retry: 0,
-      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
-      onSuccess: (response) => {
-        if (!!response?.data) {
-          if (!!response.data?.authToken) {
-            setItemInLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY, response.data.authToken)
-          }
-          if (!!response.data?.userId) {
-            setItemInLocalStorage(LOOKER_USER_ID_LS_KEY, response.data.userId)
-          }
-          if (!!response.data?.userName) {
-            setItemInLocalStorage(USERNAME_LS_KEY, response.data.userName)
-            setItemInLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.USER_NAME, response.data.userName)
-          }
-        }
-      }
-    },
-  );
+export const useFetchUserDetails = () => {
+  return useQuery({
+    queryKey: ["user-details"],
+    queryFn: () => (
+      getUserDetails()
+    ),
+    staleTime: Infinity,
+    retry: 1,
+    enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+  });
+}
+
+
+export const useFetchProducts = () => {
+  return useQuery({
+    queryKey: ["products"],
+    queryFn: () => (
+      getProducts()
+    ),
+    staleTime: Infinity,
+    retry: 1,
+    enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+  });
 }
 
 export const useFetchUserMetadata = () => {
-  return useQuery(
-    ['userMetadata'],
-    getUserMetadata,
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
-    },
-  );
+  return useQuery({
+    queryKey: ["user-metadata"],
+    queryFn: () => (
+      getUserMetadata()
+    ),
+    staleTime: Infinity,
+    retry: 1,
+    enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+  });
 }
 
-export const useFetchEmbeddedUrl = (productId, params, enabled = false) => {
-  return useQuery(
-    ['embedUrl', { productId, dashboardId: params?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || "" }],
-    () => (
-      getLookerEmbeddedURL(productId, params)
+export const useFetchDashboards = () => {
+  return useQuery({
+    queryKey: ["dashboards"],
+    queryFn: () => (
+      getDashboards()
     ),
-    {
-      staleTime: 0,
-      cacheTime: 0,
-      retry: 1,
-      enabled
-    },
-  );
+    staleTime: Infinity,
+    retry: 1,
+    enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+  });
 }
 
 export const useFetchHierarchies = (products = []) => {
-  const enabled = !!products?.length && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
-  const apis = products.map(product => ({
+  const productsWithHierarchy = products.filter(product => product?.fetchHierarchy ?? true)
+  const enabled = !!products?.length && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+  const queries = productsWithHierarchy.map(product => ({
     queryKey: ["hierarchy", product?.productKey],
     queryFn: () => getHierarchyData(product?.apiIdentifierKey),
     staleTime: Infinity,
@@ -102,29 +88,65 @@ export const useFetchHierarchies = (products = []) => {
     enabled
   }))
 
-  return useQueries(apis)
+  return useQueries({ queries })
 }
 
-export const useFetchFilterDataViewMore = (payload, filters) => {
-  return useQuery(
-    ["viewMoreFilters", { ...filters }],
-    () => getLookerData(payload),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
-    },
-  );
+export const useFetchEmbeddedUrl = (productId, params, enabled = false) => {
+  return useQuery({
+    queryKey: ["embedUrl", { productId, dashboardId: params?.dashboardId || "" }],
+    queryFn: () => (
+      getLookerEmbedURL(productId, params)
+    ),
+    staleTime: 0,
+    cacheTime: 0,
+    retry: 1,
+    enabled: !!productId && !!params?.dashboardId && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+  });
 }
 
-export const useFetchProducts = () => {
-  return useQuery(
-    ["products"],
-    getProductsForUser,
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
-    },
-  );
+export const useFetchWidgetsForDashboard = ({ productId, dashboardId }) => {
+  return useQuery({
+    queryKey: ["widgets", { productId, dashboardId }],
+    queryFn: () => getWidgetsForDashboard({ productId, dashboardId }),
+    staleTime: Infinity,
+    retry: 1,
+    enabled: !!productId && !!dashboardId && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+  });
+}
+
+
+export const useFetchWidgetsData = (apis) => {
+  const queries = apis.map(api => ({
+    queryKey: api.queryKey,
+    queryFn: () => getWidgetData({
+      productId: api.productId,
+      payload: api.payload,
+      apiIdentifier: api.apiIdentifier,
+      params: {
+        format: "json"
+      }
+    }),
+    staleTime: Infinity,
+    retry: 1,
+    enabled: !!api?.queryKey && !!api.payload && !!api.apiIdentifier && !!api.enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+  }))
+  return useQueries({ queries })
+}
+
+export const useFetchWidgetData = (api) => {
+  return useQuery({
+    queryKey: api.queryKey,
+    queryFn: () => getWidgetData({
+      productId: api.productId,
+      payload: api.payload,
+      apiIdentifier: api.apiIdentifier,
+      params: {
+        format: "json"
+      },
+      suffix: api.suffix
+    }),
+    staleTime: Infinity,
+    retry: 1,
+    enabled: !!api?.queryKey && !!api.payload && !!api.apiIdentifier && !!api.enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+  });
 }

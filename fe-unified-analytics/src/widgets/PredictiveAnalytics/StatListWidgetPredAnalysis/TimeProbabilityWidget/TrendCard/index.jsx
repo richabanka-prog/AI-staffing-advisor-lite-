@@ -29,7 +29,7 @@ const TrendCard = ({
           <Value>{value}</Value>
           {change && (
             <ChangeContainer>
-              <Icon name={change.icon} />
+              <Icon name={change.icon} height="5" width="10" />
               <ChangeText>{change.value}</ChangeText>
             </ChangeContainer>
           )}

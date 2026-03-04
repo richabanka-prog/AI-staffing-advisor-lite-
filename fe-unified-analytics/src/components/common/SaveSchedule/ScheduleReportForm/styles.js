@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../../constants/AppConstants";
 import { TooltipContainer } from "../../Tooltip/styles";
 import { FilterLabelContainer } from "../FilterLabel/styles";
 
@@ -13,10 +12,6 @@ export const ScheduleReportFormContainer = styled.div`
   max-width: 35vw;
   padding: 1.2rem;
   gap: 1rem;
-
-  @media screen and ${devices.mobile} {
-    max-width: 100%;
-  }
 `
 export const Header = styled.div`
   font-size: 1.1rem;
@@ -25,12 +20,6 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  @media screen and ${devices.mobile} {
-    img {
-      display: none;
-    }
-  }
 `
 export const FiltersContainer = styled.div`
   border: 1px solid #E2E8F0;
@@ -110,6 +99,8 @@ export const Footer = styled.div`
 
     img {
       animation: rotate 3s linear infinite;
+      width: 16px;
+      height: 16px;
     }
   }
 

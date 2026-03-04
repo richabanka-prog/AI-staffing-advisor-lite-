@@ -1,7 +1,7 @@
-import GeographicDistributionWidget from "../../../../widgets/Programmatic/GeographicDistributionWidget"
+import GeographicDistributionWidget from "../../../../widgets/common/GeographicDistributionWidget"
 import TableWidget from "../../../../widgets/Programmatic/TableWidget"
 
-import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants"
+import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants"
 
 const TITLE = "Geographic distribution"
 const MAIN_WIDGET_IDENTIFIER = "geographical_distribution"
@@ -22,9 +22,8 @@ export const buildQueryKey = ({
   if (!filters) return null
 
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -62,9 +61,8 @@ export const buildPayload = ({
   if (!filters) return null
 
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -139,24 +137,23 @@ export const FILTER_CONFIG = {
 
 export const WIDGET_CONFIG = {
   "showTitle": false,
-  "title": "Geographic distribution on",
-  "optionSelection": false,
-  "countrySelection": false,
   "viewMore": false,
   "countryKey": "Joveo Country",
   "stateKey": "Joveo State",
-  "hcKey": "HC Key",
+  "hcKey": "Hc Key",
   "countryFilter": true,
   "filterTargets": [
     {
-      "localKey": "metrics"
+      globalKey: "geographicDistributionCountryFilter",
+      localKey: "country"
+    },
+    {
+      globalKey: "geographicDistributionFilter",
+      localKey: "metric"
     }
   ],
-  filtersToUpdate: [
-    {
-      name: "geographicDistributionCountryFilter",
-    },
-  ],
+  countryFilterUpdateKey: "geographicDistributionCountryFilter",
+  chartHeight: 280,
 }
 
 export const TABLE_CONFIG = {

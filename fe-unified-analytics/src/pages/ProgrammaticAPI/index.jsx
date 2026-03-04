@@ -1,31 +1,30 @@
-import { useState, useMemo, useRef, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
 import {
   ProgrammaticAPIContainer,
-  SkeletonContainer,
   Row,
-  LoadingContainer,
+  EmptyContainer
 } from "./styles";
 
 import Modal from "../../components/common/Modal";
 import ReportDownloadForm from "../../pages/Reports/ReportDownloadForm";
 import { alert } from "../../components/common/Toast";
 import WidgetLoader from "../../components/common/WidgetLoader";
+import WidgetSkeleton from "../../components/common/WidgetSkeleton";
+import Loader from "../../components/common/Loader";
 
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
-
-import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
-import { buildPayload, getOrderedWidgets, parseDownloadedFile, PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER, HIRING_FUNNEL_WIDGET_IDENTIFIER, SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER } from "./helpers";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
+import { buildPayload, getOrderedWidgets, HIRING_FUNNEL_WIDGET_IDENTIFIER, parseDownloadedFile, PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER, SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER } from "./helpers";
 import { HIRING_ANALYTICS_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE, PUBLISHER_ANALYTICS_ROUTE, SOCIAL_ANALYTICS_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { downloadWidget } from "../../services/apis";
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
-
-import Mixpanel from "../../services/MixPanel";
+import { downloadWidget } from "../../apiHandlers/common";
+import { GLOBAL_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 import { JOB_COMPENSATION_CONFIG_MAP } from "../../pages/JobCompensation/apiBuilder";
 import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../JobQuality/helpers";
+import { getDashboardIdForProduct } from "../../utils/helpers";
 
 const ProgrammaticAPI = ({
   filters,
@@ -37,34 +36,36 @@ const ProgrammaticAPI = ({
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
 
-  const { apiDashboards, apiDurationTimer, setApiDurationTimer, demoAccounts, demoDashboards } = useGlobalDataStore(useShallow((state) => ({
-    apiDashboards: state.apiDashboards,
-    apiDurationTimer: state.apiDurationTimer,
-    setApiDurationTimer: state.setApiDurationTimer,
+  const {
+    dashboards,
+    demoAccounts,
+  } = useGlobalDataStore(useShallow((state) => ({
+    dashboards: state.dashboards,
     demoAccounts: state.demoAccounts,
-    demoDashboards: state.demoDashboards,
   })))
 
   const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
-    globalFilters: state.globalFilters
+    globalFilters: state.globalFilters,
   })))
 
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
   const [isDownloading, toggleDownloading] = useState(false);
-  const [isFirstRun, toggleFirstRun] = useState(true);
   const [loadAll, toggleLoadAll] = useState(false);
-  const runTimer = useRef(null);
+
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isPending: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PROGRAMMATIC_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters, productId: PROGRAMMATIC_IDENTIFIERS.productKey })
+  });
 
   const widgets = useMemo(() => {
-    if (!globalFilters || !demoAccounts?.length) return []
-    const accountId = globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID];
-    const isDemoAccount = demoAccounts.includes(accountId);
-    const dbs = isDemoAccount ? demoDashboards : apiDashboards;
-    const widgetList = dbs?.programmatic?.main || []
+    if (!widgetList?.length) return []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards, demoDashboards, demoAccounts, globalFilters])
+  }, [JSON.stringify(widgetList)])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -75,7 +76,7 @@ const ProgrammaticAPI = ({
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = useFetchProgrammaticWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters,
     advancedFilterOptions,
     widgets: widgets?.flatMap(row => row),
@@ -87,7 +88,7 @@ const ProgrammaticAPI = ({
     const allWidgets = widgets?.flatMap(row => row)
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isLoading
+        const isLoading = apiResponse[index]?.isPending
         return { ...acc, [widgetId]: !!isLoading }
       }, {})
     return widgetLoaders
@@ -145,12 +146,11 @@ const ProgrammaticAPI = ({
   }
 
   const isDemoAccount = useMemo(() => {
-    const accountId = globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID];
+    const accountId = globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID];
     return demoAccounts.includes(accountId);
   }, [globalFilters, demoAccounts]);
 
   const handleDetailedInisights = (id) => {
-    const config = DASHBOARD_MAP[id]
     if (id.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey)) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
@@ -166,84 +166,37 @@ const ProgrammaticAPI = ({
         pathname: JOB_QUALITY_ROUTE,
         search: urlSearchParams,
       });
+      return
     }
-    else if (id.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER) && !!isDemoAccount) {
+    else if (id.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER) && isDemoAccount) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
         pathname: HIRING_ANALYTICS_ROUTE,
         search: urlSearchParams,
       });
+      return
     }
-    else if (id.startsWith(PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER) && !!isDemoAccount) {
+    else if (id.startsWith(PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER) && isDemoAccount) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
         pathname: PUBLISHER_ANALYTICS_ROUTE,
         search: urlSearchParams,
       });
+      return
     }
-    else if (id.startsWith(SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER) && !!isDemoAccount) {
+    else if (id.startsWith(SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER) && isDemoAccount) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
         pathname: SOCIAL_ANALYTICS_ROUTE,
         search: urlSearchParams,
       });
-    }
-    else if (!!config) {
       return
     }
     onDetailedInsights(id)
   }
-
-  useEffect(() => {
-    const isLoading = Object.values(loaders).some(loader => !!loader)
-    if (isLoading && !runTimer.current) {
-      runTimer.current = performance.now()
-      return
-    }
-    if (!isLoading && runTimer.current) {
-      const apiRunTime = performance.now() - runTimer.current
-      if (isFirstRun) {
-        const { hierarchy, productsAPI } = apiDurationTimer
-        const total = hierarchy + productsAPI + apiRunTime
-        console.log("Programmatic dashboard API load profile:", {
-          hierarchy: `${(hierarchy / 1000).toFixed(2)}s`,
-          productsAPI: `${(productsAPI / 1000).toFixed(2)}s`,
-          apiRunTime: `${(apiRunTime / 1000).toFixed(2)}s`,
-          total: `${(total / 1000).toFixed(2)}s`,
-        })
-        setApiDurationTimer(apiDuration => ({
-          ...apiDuration,
-          programmaticAPI: total,
-        }))
-        Mixpanel.trackEvent('Programmatic dashboard API load profile:', {
-          hierarchy,
-          productsAPI,
-          apiRunTime,
-          total,
-        });
-        toggleFirstRun(false)
-      } else {
-        console.log("Programmatic dashboard API load time:", {
-          apiRunTime: `${(apiRunTime / 1000).toFixed(2)}s`,
-        })
-        Mixpanel.trackEvent('Programmatic dashboard API load time:', {
-          apiRunTime,
-        });
-      }
-      runTimer.current = null
-    }
-  }, [loaders, apiDurationTimer, isFirstRun, setApiDurationTimer])
-
-  const Load = (flex = "1") => (
-    <LoadingContainer style={{ flex }}>
-      <WidgetLoader />
-    </LoadingContainer>
-  )
-
-  if (!apiDashboards?.programmatic?.main?.length) return null
 
   return (
     <ProgrammaticAPIContainer onScroll={(e) => {
@@ -255,8 +208,10 @@ const ProgrammaticAPI = ({
           <Row key={row[0]?.widgetId}>
             {
               row.map(widget => (
-                loaders[widget.widgetId] ? Load(widget.widgetPosition.width) : (
-                  <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                loaders[widget.widgetId] ? (
+                  <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                ) : (
+                  <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                     <widget.Component
                       data={widgetDataMap[widget.widgetId]}
                       config={configs[widget.widgetId]}
@@ -266,12 +221,19 @@ const ProgrammaticAPI = ({
                       onDetailedInisights={() => handleDetailedInisights(widget.widgetId)}
                       onDownload={() => handleOnDownload(widget.widgetId)}
                     />
-                  </SkeletonContainer>
+                  </WidgetSkeleton>
                 )
               ))
             }
           </Row>
         ))
+      }
+      {
+        isWidgetsForDashboardLoading && !widgets?.length && (
+          <EmptyContainer>
+            <Loader size="medium" />
+          </EmptyContainer>
+        )
       }
       {
         isDownloadPopupOpen && (

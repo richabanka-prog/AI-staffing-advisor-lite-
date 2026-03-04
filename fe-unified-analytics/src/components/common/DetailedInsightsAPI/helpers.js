@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../../constants/AppConstants";
 import {
   COMPARISON_CONFIG_MAP,
   HIRING_FUNNEL_CONFIG_MAP,
@@ -118,6 +118,7 @@ export const buildPayload = ({
   enabled
 }) => {
   if (!filters) return []
+  const productId = PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const payload = Object.values(widgets).map((widget) => {
     const payload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions, type: widget.widgetId.includes("table") ? "table" : "graph" })
@@ -127,7 +128,8 @@ export const buildPayload = ({
       queryKey,
       payload,
       apiIdentifier: widget?.widgetId,
-      enabled
+      enabled,
+      productId,
     }
   })
 
@@ -138,7 +140,6 @@ export const buildFilterPayload = ({
   filters,
   widgetId,
   advancedFilterOptions,
-  filterWidgetApiKey
 }) => {
   if (!filters) {
     return {
@@ -154,7 +155,6 @@ export const buildFilterPayload = ({
   return {
     queryKey,
     payload,
-    apiIdentifier: filterWidgetApiKey
   }
 }
 

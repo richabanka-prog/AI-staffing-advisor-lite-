@@ -63,6 +63,10 @@ export const StatValue = styled.div`
   font-size: 0.9rem;
   white-space: nowrap;
   color: #252f3f;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  align-items: flex-end;
 `;
 export const Label = styled.div`
   font-style: normal;
@@ -85,11 +89,7 @@ export const EmptyData = styled.p`
 export const CalulatedInfo = styled.div`
   display: flex;
   align-items: center;
-  margin-top: 2px;
-`;
-
-export const DescriptionIcon = styled.img`
-  margin-right: 0.25rem;
+  gap: 0.25rem;
 `;
 
 export const Description = styled.span`
@@ -97,34 +97,4 @@ export const Description = styled.span`
   font-weight: 400;
   font-size: 0.75rem;
   line-height: 0.9rem;
-`;
-
-export const TooltipText = styled.div`
-  padding: 0 0.5rem;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: #fff;
-`;
-
-export const SubMetricValue = styled.span`
-  color: #6b7280;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 18px;
-  word-wrap: break-word;
-`;
-
-export const StatValueContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: end;
-  gap: 0.25rem;
-`;
-
-export const SubMetricValueBold = styled.span`
-  font-weight: 600;
-  color: #6b7280;
-  font-size: 12px;
-  line-height: 18px;
-  word-wrap: break-word;
 `;

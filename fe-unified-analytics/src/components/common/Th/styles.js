@@ -22,7 +22,7 @@ export const ThContainer = styled.div`
   color: #374151;
   padding: 0.6rem 0.5rem;
   position: ${props => props.isPinned ? "sticky" : "relative"};
-  white-space: wrap;
+  white-space: nowrap;
   min-height: 3rem;
 
   &:hover ${OptionsContainer} {
@@ -40,6 +40,12 @@ export const ThContainer = styled.div`
     right: 0.5rem;
   }
 
+`
+export const HeaderContainer = styled.div`
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 `
 export const ImageContainer = styled.div`
   cursor: pointer;

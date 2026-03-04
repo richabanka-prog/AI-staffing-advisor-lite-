@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -28,10 +27,9 @@ import ErrorMessage from '../../ErrorMessage';
 import FilterLabel from '../FilterLabel';
 
 import {
-  EMAIL_LS_KEY,
-  LOOKER_FILTER_KEYS,
+  LOCAL_STORAGE_KEYS,
+  GLOBAL_FILTER_KEYS,
   STRING_SEPARATOR,
-  TIMEZONE_LS_KEY
 } from '../../../../constants/AppConstants';
 import {
   DAYS,
@@ -51,7 +49,7 @@ import {
   formatOrdinalDate
 } from './helpers';
 import { generateScheduledEmailMessage } from '../../../../utils/helpers';
-import { getItemFromLocalStorage } from '../../../../helpers/commonHelper';
+import { getItemFromLocalStorage } from '../../../../helpers/localStorageHelpers';
 import { searchHierarchyData } from '../../../../utils/searchHelpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
 import { MULTISELECT_FILTERS } from '../../../AdvancedFilters';
@@ -68,12 +66,14 @@ const ScheduleReportForm = ({
   onClose,
   onSubmit
 }) => {
-  let [searchParams] = useSearchParams();
-
-  const { hierarchy, dashboards, products } = useGlobalDataStore(useShallow((state) => ({
+  const {
+    hierarchy,
+    products,
+    userDetails
+  } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
-    dashboards: state.dashboards,
     products: state.products,
+    userDetails: state.userDetails,
   })))
 
   const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
@@ -161,14 +161,14 @@ const ScheduleReportForm = ({
   };
 
   const handleSubmit = () => {
-    const email = getItemFromLocalStorage(EMAIL_LS_KEY)
-    const timezone = getItemFromLocalStorage(TIMEZONE_LS_KEY)
-    const username = getItemFromLocalStorage("username")
+    const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL)
+    const timezone = userDetails?.timezone
+    const username = userDetails?.name
 
     const payload = {
       name: formState.name,
       timezone,
-      [LOOKER_FILTER_KEYS.DATE]: formState?.dateRange?.value,
+      [GLOBAL_FILTER_KEYS.DATE]: formState?.dateRange?.value,
       scheduled_plan_destination: [
         {
           address: email,
@@ -220,7 +220,7 @@ const ScheduleReportForm = ({
         selectionText: defaultSelectionText
       }))
     }
-  }, [schedule, selection, currentProduct, hierarchy, dashboards, products])
+  }, [schedule, selection, currentProduct, hierarchy, products])
 
   useEffect(() => {
     if (!!formState.name && (schedule?.name !== formState.name)) {

@@ -17,6 +17,11 @@ export const FontStyles = createGlobalStyle`
     font-family: 'San Francisco';
     font-weight: 400;
     src: url(${Regular}) format('woff');
+    font-display: swap;
+    /* size-adjust: 60.85099821%;
+    ascent-override: 164.3358416%;
+    descent-override: 57.51754455%;
+    line-gap-override: 16.43358416%; */
   }
 
   /** Medium */
@@ -24,6 +29,7 @@ export const FontStyles = createGlobalStyle`
     font-family: 'San Francisco';
     font-weight: 500;
     src: url(${Medium}) format('woff');
+    font-display: swap;
   }
 
   /** Semi Bold */
@@ -31,6 +37,7 @@ export const FontStyles = createGlobalStyle`
     font-family: 'San Francisco';
     font-weight: 600;
     src: url(${SemiBold}) format('woff');
+    font-display: swap;
   }
 
   /** Bold */
@@ -38,6 +45,7 @@ export const FontStyles = createGlobalStyle`
     font-family: 'San Francisco';
     font-weight: 700;
     src: url(${Bold}) format('woff');
+    font-display: swap;
   }
 `;
 
@@ -49,8 +57,7 @@ export const GlobalStyle = createGlobalStyle`
       box-sizing: border-box;
   }
   body {
-    font-family: 'San Francisco';
-    /* font-family: 'San Francisco', Helvetica, Sans-Serif; */
+    font-family: 'San Francisco';    /* font-family: 'San Francisco', Helvetica, Sans-Serif; */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background: #FFFFFF;

@@ -22,21 +22,16 @@ import SaveOrSchedule from '../../components/common/SaveSchedule';
 
 import { ALL_PRODUCTS, EXCLUDED_PRODUCTS, TITLE_TEXT, getColumns } from './helpers';
 import { useDeleteScheduleReport, useFetchSchedules } from '../../api/schedules';
-import { LOOKER_USER_ID_KEY, PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
-import { getItemFromLocalStorage } from '../../helpers/commonHelper';
+import { PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
 import { useGlobalDataStore } from '../../stores/global';
 
 const Schedules = () => {
   const {
     hierarchy,
     products,
-    dashboards,
-    setDashboards
   } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
     products: state.products,
-    dashboards: state.dashboards,
-    setDashboards: state.setDashboards
   })))
 
   const [searchText, setSearchText] = useState("")
@@ -47,18 +42,12 @@ const Schedules = () => {
   const [scheduleToDelete, setScheduleToDelete] = useState(null)
   const [productFilter, setProductFilter] = useState()
 
-  useEffect(() => {
-    if (!!Object.keys(dashboards || {})?.length) {
-      setDashboards(dashboards);
-    }
-  }, [dashboards, setDashboards])
-
   const {
     data: { data: schedules = [] } = {},
-    isLoading: isSchedulesLoading
-  } = useFetchSchedules({ user_id: getItemFromLocalStorage(LOOKER_USER_ID_KEY) })
+    isPending: isSchedulesLoading
+  } = useFetchSchedules({})
 
-  const { mutateAsync: deleteSchedule, isLoading: isDeleteScheduleLoading } =
+  const { mutateAsync: deleteSchedule, isPending: isDeleteScheduleLoading } =
     useDeleteScheduleReport();
 
   const productFilterOptions = useMemo(() => {
@@ -70,12 +59,12 @@ const Schedules = () => {
         ?.map(product => ({
           ...product,
           key: product.id,
-          display: product.display
+          display: product.label
         }))] || []
   }, [products])
 
   const filteredSchedules = useMemo(() => {
-    if (!dashboards || !productFilterOptions?.length) return []
+    if (!productFilterOptions?.length) return []
     if (!productFilter?.key && !searchText) return schedules
     if (!!searchText) {
       return schedules.filter(schedule => schedule.name.toLocaleLowerCase().includes(searchText.toLocaleLowerCase()))
@@ -87,7 +76,7 @@ const Schedules = () => {
       return schedule?.product === product.productKey
     })
     return filtered
-  }, [schedules, searchText, productFilter, productFilterOptions, dashboards])
+  }, [schedules, searchText, productFilter, productFilterOptions])
 
   const handleOptionSelect = async (opt, payload) => {
     if (opt.title === "Edit") {
@@ -192,7 +181,6 @@ const Schedules = () => {
           <SaveOrSchedule
             mode="edit"
             schedule={scheduleToEdit}
-            type={!!scheduleToEdit?.lookml_dashboard_id ? "dashboard" : "reports"}
             onClose={() => {
               setScheduleToEdit(null)
               toggleScheduleEditing(false)

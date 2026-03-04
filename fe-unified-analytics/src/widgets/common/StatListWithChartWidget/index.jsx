@@ -1,12 +1,11 @@
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 
 import {
   StatListWithChartWidgetContainer,
   Header,
   StatsContainer,
-  ContentContainer,
-  Row,
-  ChartContainer
+  Body,
+  Row
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -28,10 +27,6 @@ const StatListWithChartWidget = ({
 
   const orientation = config?.orientation || "horizontal";
 
-  const isDescriptionRequired = Boolean(
-    config?.dataConfig?.[0]?.descriptionKey
-  );
-
   return (
     <StatListWithChartWidgetContainer isEmpty={!breakdownData?.length}>
       <Header>
@@ -42,47 +37,42 @@ const StatListWithChartWidget = ({
           )
         }
       </Header>
-      {!!breakdownData?.length && (
-        <ContentContainer>
-          {breakdownData.map((item, index) => (
-            <Row key={item.title} 
-              style={{ 
-                 flexDirection: orientation === "horizontal" ? "row" : "column" ,
-                 alignItems: "start",
-                 justifyContent: orientation === "horizontal" ? "space-between" : "start",
-                 gap: orientation === "horizontal" ? "1rem" : "0"
-                }}>
-              <StatsContainer
-                orientation={orientation}
-                isDescriptionRequired={isDescriptionRequired}
-              >
-                <StatsCard
-                  icon={item.icon}
-                  title={item.title}
-                  value={item.value}
-                  actualValue={item.actualValue}
-                  subMetricValue={item.subMetricValue}
-                  description={item.description}
-                  key={index}
-                  diffIcon={item.diffIcon || null}
-                  iconHeight={config?.iconHeight}
-                  iconWidth={config?.iconWidth}
-                  titleAtTop
-                  showActualValueOnHover={true}
-                  infoText={item.infoText}
-                  tooltipStyle={config?.tooltipStyle || {}}
-                />
-              </StatsContainer>
-              <ChartContainer orientation={orientation}>
-                <Chart options={item.chart} />
-              </ChartContainer>
-            </Row>
-          ))}
-        </ContentContainer>
-      )}
-      {!breakdownData?.length && (
-        <WidgetEmptyState />
-      )}
+      <Body>
+        {
+          !!breakdownData?.length && (
+            <>
+              {
+                breakdownData.map((item, index) => (
+                  <Row key={item.title}>
+                    <StatsContainer orientation={orientation}>
+                      <StatsCard
+                        icon={item.icon}
+                        title={item.title}
+                        value={item.value}
+                        actualValue={item.actualValue}
+                        diff={item.diff?.text}
+                        key={index}
+                        diffIcon={item.diff?.icon || null}
+                        iconHeight={config?.iconHeight}
+                        iconWidth={config?.iconWidth}
+                        titleAtTop
+                        showActualValueOnHover={true}
+                        showDiff={!!config?.parseDiffFromPrevious}
+                      />
+                    </StatsContainer>
+                    <Chart options={item.chart} />
+                  </Row>
+                ))
+              }
+            </>
+          )
+        }
+        {
+          !breakdownData?.length && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </StatListWithChartWidgetContainer>
   );
 };

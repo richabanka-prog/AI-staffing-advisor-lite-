@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../constants/AppConstants";
 import { ButtonContainer } from "../../common/Button/styles";
 
 export const NavbarFilterDropdownContainer = styled.div`
@@ -37,12 +36,6 @@ export const NavbarFilterDropdownContainer = styled.div`
     background-color: #F7FAFC;
     border: 1px solid #E2E6F1;
     width: 100%;
-  }
-
-  @media screen and ${devices.mobile} {
-    .Navbar__dropdown {
-      display: none;
-    }
   }
 `
 export const Header = styled.div`

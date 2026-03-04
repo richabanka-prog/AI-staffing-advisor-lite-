@@ -52,17 +52,19 @@ import {
   parseJobInsights,
 } from "./helpers";
 import {
-  LOOKER_FILTER_INITIAL_VALUES,
-  LOOKER_FILTER_KEYS,
+  GLOBAL_FILTERS_INITIAL_VALUES,
+  GLOBAL_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
+  PROGRAMMATIC_IDENTIFIERS,
   UNIFIED_ANALYTICS_FEEDBACK_EMAIL,
 } from "../../constants/AppConstants";
 import useOnClickOutside from "../../utils/useOnClickOutside";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
-import { useFetchProgrammaticWidgetData } from "../../api/programmatic";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
+import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../api/common";
+import { getDashboardIdForProduct } from "../../utils/helpers";
 
 const ICON_STYLE = { cursor: "pointer" };
 
@@ -80,15 +82,14 @@ const JobQuality = () => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
 
-  const { apiDashboards } = useGlobalDataStore(
+  const { dashboards } = useGlobalDataStore(
     useShallow((state) => ({
-      apiDashboards: state.apiDashboards,
+      dashboards: state.dashboards,
     }))
   );
 
-  const { setEmbedUrl, globalFilters } = useGlobalFiltersStore(
+  const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
-      setEmbedUrl: state.setEmbedUrl,
       globalFilters: state.globalFilters,
     }))
   );
@@ -103,9 +104,17 @@ const JobQuality = () => {
   const [isBetaPopupExpanded, toggleBetaPopup] = useState(false);
   const popupRef = useRef(null);
 
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isPending: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PROGRAMMATIC_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PROGRAMMATIC_IDENTIFIERS.productKey })
+  });
+
   const combinedFilters = useMemo(() => {
-    const date = globalFilters[LOOKER_FILTER_KEYS.DATE];
-    if (!Object.keys(globalFilters || {})?.length) return LOOKER_FILTER_INITIAL_VALUES;
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE];
+    if (!Object.keys(globalFilters || {})?.length) return GLOBAL_FILTERS_INITIAL_VALUES;
     let useOldNewTable = "OLD"
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
@@ -115,46 +124,46 @@ const JobQuality = () => {
       }
     }
     return {
-      ...globalFilters,
       useOldNewTable,
+      ...globalFilters,
     };
   }, [globalFilters]);
 
   const {
     data: { data: { data: jobsAggregated = [] } = {} } = {},
-    isLoading: isJobsAggregationLoading,
+    isPending: isJobsAggregationLoading,
     isIdle: isJobsAggregationIdle,
-  } = useFetchProgrammaticWidgetData(
+  } = useFetchWidgetData(
     buildPayload({
       filters: { ...combinedFilters, groupFilter: groupFilter },
       widgetId: JOB_QUALITY_JOBS_AGGREGATED_WIDGET_IDENTIFIER,
-      apiDashboards,
+      widgets: widgetList,
       addAdditionalFilters: true
     }),
   );
 
   const {
     data: { data: { data: jobScore = [] } = {} } = {},
-    isLoading: isJobsScoreLoading,
+    isPending: isJobsScoreLoading,
     isIdle: isJobsScoreIdle,
-  } = useFetchProgrammaticWidgetData(
+  } = useFetchWidgetData(
     buildPayload({
       filters: combinedFilters,
       widgetId: JOB_QUALITY_SCORE_WIDGET_IDENTIFIER,
-      apiDashboards,
+      widgets: widgetList,
       addAdditionalFilters: false
     }),
   );
 
   const {
     data: { data: { data: jobInsights = [] } = {} } = {},
-    isLoading: isJobsInsightsLoading,
+    isPending: isJobsInsightsLoading,
     isIdle: isJobsInsightsIdle,
-  } = useFetchProgrammaticWidgetData(
+  } = useFetchWidgetData(
     buildPayload({
       filters: combinedFilters,
       widgetId: JOB_QUALITY_JOB_INSIGHTS_WIDGET_IDENTIFIER,
-      apiDashboards,
+      widgets: widgetList,
       addAdditionalFilters: false
     }),
   );
@@ -162,7 +171,6 @@ const JobQuality = () => {
   const handleNavigateToHome = () => {
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
-    setEmbedUrl("")
     navigate({
       pathname: PROGRAMMATIC_ROUTE,
       search: urlSearchParams,
@@ -187,9 +195,9 @@ const JobQuality = () => {
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
     const {
-      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
-      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+      [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId = "",
     } = params || {};
     if (!(accountId && subAccountId && clientId)) {
       handleNavigateToHome();
@@ -213,6 +221,8 @@ const JobQuality = () => {
           <Icon
             name="arrow-circle-left"
             onClick={handleNavigateToHome}
+            height="20"
+            width="20"
             style={{ cursor: "pointer" }}
           />{" "}
           <HomeButtomText onClick={handleNavigateToHome}>Home</HomeButtomText>
@@ -279,6 +289,7 @@ const JobQuality = () => {
             </GroupFilter>
           </FiltersContainer>
           <JobDetails
+            widgets={widgetList}
             filters={combinedFilters}
             jobs={jobsAggregated?.filter((item) =>
               item[groupFilter]

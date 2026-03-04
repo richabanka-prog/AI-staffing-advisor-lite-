@@ -1,12 +1,26 @@
-import { CAREER_SITE_IDENTIFIERS, CHATBOT_ANALYTICS_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../constants/AppConstants";
+import {
+  CAREER_SITE_IDENTIFIERS,
+  CHATBOT_ANALYTICS_IDENTIFIERS,
+  CRM_IDENTIFIERS,
+  JOB_SITE_IDENTIFIERS,
+  GLOBAL_FILTER_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+  PROGRAMMATIC_IDENTIFIERS,
+  SOCIAL_ANALYTICS_IDENTIFIERS,
+  OVERVIEW_IDENTIFIERS,
+  MARKET_INSIGHTS_IDENTIFIERS,
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
+  REPORTS_IDENTIFIERS,
+} from "../constants/AppConstants";
+import { CAREER_SITE_ROUTE_IDENTIFIER, CRM_ROUTE_IDENTIFIER, PROGRAMMATIC_REPORT_ROUTE_IDENTIFIER, REPORTS_ROUTE_IDENTIFIER, SOCIAL_ANALYTICS_ROUTE_IDENTIFIER } from "../constants/AppRoutes";
 
 const searchProgrammatic = (hierarchy, filters) => {
   let {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobgroupId = "",
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+    [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId = "",
+    [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
+    [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: jobgroupId = "",
   } = filters || {};
   if (!!accountId && !!hierarchy) {
     for (const account of hierarchy) {
@@ -31,30 +45,30 @@ const searchProgrammatic = (hierarchy, filters) => {
           if (!!matchingSubAccount && !!matchingClient) {
             return {
               id: {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount.id,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: matchingClient.id,
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: matchingSubAccount?.agencyId,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: matchingCampaign?.id,
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.id,
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount.id,
+                [GLOBAL_FILTER_KEYS.CLIENT_ID]: matchingClient.id,
+                [GLOBAL_FILTER_KEYS.AGENCY_ID]: matchingSubAccount?.agencyId,
+                [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: matchingCampaign?.id,
+                [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.id,
               },
               name: {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount?.name,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: matchingClient.name,
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: matchingAgency?.name,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: matchingCampaign?.name,
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.name,
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount?.name,
+                [GLOBAL_FILTER_KEYS.CLIENT_ID]: matchingClient.name,
+                [GLOBAL_FILTER_KEYS.AGENCY_ID]: matchingAgency?.name,
+                [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: matchingCampaign?.name,
+                [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.name,
               },
             };
           }
         }
         return {
           id: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
           },
           name: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
           },
         }
       }
@@ -63,12 +77,12 @@ const searchProgrammatic = (hierarchy, filters) => {
         if (!clientId) {
           return {
             id: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
             },
             name: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
             },
           };
         }
@@ -77,15 +91,15 @@ const searchProgrammatic = (hierarchy, filters) => {
           if (!campaignId) {
             return {
               id: {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: client.agencyId
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.id,
+                [GLOBAL_FILTER_KEYS.AGENCY_ID]: client.agencyId
               },
               name: {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+                [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.name,
               },
             };
           }
@@ -95,17 +109,17 @@ const searchProgrammatic = (hierarchy, filters) => {
             if (!jobgroupId) {
               return {
                 id: {
-                  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-                  [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
-                  [LOOKER_FILTER_KEYS.AGENCY_ID]: client.agencyId,
-                  [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id
+                  [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                  [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                  [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.id,
+                  [GLOBAL_FILTER_KEYS.AGENCY_ID]: client.agencyId,
+                  [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: campaign.id
                 },
                 name: {
-                  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-                  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
-                  [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
-                  [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name
+                  [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+                  [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+                  [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.name,
+                  [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: campaign.name
                 }
               }
             }
@@ -114,19 +128,19 @@ const searchProgrammatic = (hierarchy, filters) => {
               if (!!jobgroupId && jobGroup.id !== jobgroupId) continue
               return {
                 id: {
-                  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-                  [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
-                  [LOOKER_FILTER_KEYS.AGENCY_ID]: client.agencyId,
-                  [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id,
-                  [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.id,
+                  [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                  [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                  [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.id,
+                  [GLOBAL_FILTER_KEYS.AGENCY_ID]: client.agencyId,
+                  [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: campaign.id,
+                  [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.id,
                 },
                 name: {
-                  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-                  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
-                  [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
-                  [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name,
-                  [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.name,
+                  [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+                  [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+                  [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.name,
+                  [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: campaign.name,
+                  [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.name,
                 },
               };
             }
@@ -140,9 +154,9 @@ const searchProgrammatic = (hierarchy, filters) => {
 
 const searchCareerSites = (hierarchy, filters) => {
   let {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
-    [LOOKER_FILTER_KEYS.SITE_ID]: siteId = "",
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+    [GLOBAL_FILTER_KEYS.SITE_ID]: siteId = "",
   } = filters || {};
   if (!!accountId && !!hierarchy) {
     for (const account of hierarchy) {
@@ -155,14 +169,14 @@ const searchCareerSites = (hierarchy, filters) => {
             if (!!site) {
               return {
                 id: {
-                  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-                  [LOOKER_FILTER_KEYS.SITE_ID]: site.id,
+                  [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                  [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                  [GLOBAL_FILTER_KEYS.SITE_ID]: site.id,
                 },
                 name: {
-                  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-                  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
-                  [LOOKER_FILTER_KEYS.SITE_ID]: site.name,
+                  [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+                  [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+                  [GLOBAL_FILTER_KEYS.SITE_ID]: site.name,
                 },
               };
             }
@@ -170,10 +184,10 @@ const searchCareerSites = (hierarchy, filters) => {
         }
         return {
           id: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
           },
           name: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
           },
         };
       }
@@ -182,12 +196,12 @@ const searchCareerSites = (hierarchy, filters) => {
         if (!siteId) {
           return {
             id: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
             },
             name: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
             },
           };
         }
@@ -195,14 +209,14 @@ const searchCareerSites = (hierarchy, filters) => {
           if (!!siteId && site.id !== siteId) continue
           return {
             id: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-              [LOOKER_FILTER_KEYS.SITE_ID]: site.id,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+              [GLOBAL_FILTER_KEYS.SITE_ID]: site.id,
             },
             name: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
-              [LOOKER_FILTER_KEYS.SITE_ID]: site.name,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+              [GLOBAL_FILTER_KEYS.SITE_ID]: site.name,
             },
           };
         }
@@ -214,9 +228,9 @@ const searchCareerSites = (hierarchy, filters) => {
 
 const searchCRM = (hierarchy, filters) => {
   let {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
-    [LOOKER_FILTER_KEYS.SITE_ID]: siteId = "",
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+    [GLOBAL_FILTER_KEYS.SITE_ID]: siteId = "",
   } = filters || {};
   if (!!accountId && !!hierarchy) {
     for (const account of hierarchy) {
@@ -224,10 +238,10 @@ const searchCRM = (hierarchy, filters) => {
       if (!subAccountId) {
         return {
           id: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
           },
           name: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
           },
         };
       }
@@ -236,12 +250,12 @@ const searchCRM = (hierarchy, filters) => {
         if (!siteId) {
           return {
             id: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
             },
             name: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
             },
           };
         }
@@ -253,9 +267,9 @@ const searchCRM = (hierarchy, filters) => {
 
 const searchUnifiedView = (hierarchy, filters) => {
   let {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
-    [LOOKER_FILTER_KEYS.SITE_ID]: siteId = "",
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+    [GLOBAL_FILTER_KEYS.SITE_ID]: siteId = "",
   } = filters || {};
   if (!!accountId && !!hierarchy) {
     for (const account of hierarchy) {
@@ -263,10 +277,10 @@ const searchUnifiedView = (hierarchy, filters) => {
       if (!subAccountId) {
         return {
           id: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
           },
           name: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
           },
         };
       }
@@ -274,12 +288,12 @@ const searchUnifiedView = (hierarchy, filters) => {
         if (!!subAccountId && subAccount.id !== subAccountId) continue;
         return {
           id: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
           },
           name: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+            [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
           },
         };
       }
@@ -290,9 +304,9 @@ const searchUnifiedView = (hierarchy, filters) => {
 
 const searchJobSite = (hierarchy, filters) => {
   let {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
-    [LOOKER_FILTER_KEYS.SITE_ID]: siteId = "",
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+    [GLOBAL_FILTER_KEYS.SITE_ID]: siteId = "",
   } = filters || {};
   if (!!accountId && !!hierarchy) {
     for (const account of hierarchy) {
@@ -312,24 +326,24 @@ const searchJobSite = (hierarchy, filters) => {
           if (!!matchingSubAccount && !!matchingSite) {
             return {
               id: {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount.id,
-                [LOOKER_FILTER_KEYS.SITE_ID]: matchingSite.id,
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount.id,
+                [GLOBAL_FILTER_KEYS.SITE_ID]: matchingSite.id,
               },
               name: {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount.name,
-                [LOOKER_FILTER_KEYS.SITE_ID]: matchingSite.name,
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount.name,
+                [GLOBAL_FILTER_KEYS.SITE_ID]: matchingSite.name,
               },
             };
           }
         }
         return {
           id: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
           },
           name: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
           },
         };
       }
@@ -338,12 +352,12 @@ const searchJobSite = (hierarchy, filters) => {
         if (!siteId) {
           return {
             id: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
             },
             name: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
             },
           };
         }
@@ -351,14 +365,14 @@ const searchJobSite = (hierarchy, filters) => {
           if (!!siteId && site.id !== siteId) continue;
           return {
             id: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-              [LOOKER_FILTER_KEYS.SITE_ID]: site.id,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+              [GLOBAL_FILTER_KEYS.SITE_ID]: site.id,
             },
             name: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
-              [LOOKER_FILTER_KEYS.SITE_ID]: site.name,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+              [GLOBAL_FILTER_KEYS.SITE_ID]: site.name,
             },
           };
         }
@@ -370,9 +384,9 @@ const searchJobSite = (hierarchy, filters) => {
 
 const searchSocialAnalytics = (hierarchy, filters) => {
   let {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+    [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId = "",
   } = filters || {};
   if (!!accountId && !!hierarchy) {
     for (const account of hierarchy) {
@@ -385,14 +399,14 @@ const searchSocialAnalytics = (hierarchy, filters) => {
             if (!!client) {
               return {
                 id: {
-                  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-                  [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                  [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                  [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                  [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.id,
                 },
                 name: {
-                  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-                  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
-                  [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
+                  [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+                  [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+                  [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.name,
                 },
               };
             }
@@ -400,10 +414,10 @@ const searchSocialAnalytics = (hierarchy, filters) => {
         }
         return {
           id: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
           },
           name: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
           },
         };
       }
@@ -412,12 +426,12 @@ const searchSocialAnalytics = (hierarchy, filters) => {
         if (!clientId) {
           return {
             id: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
             },
             name: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
             },
           };
         }
@@ -425,14 +439,14 @@ const searchSocialAnalytics = (hierarchy, filters) => {
           if (!!clientId && client.id !== clientId) continue
           return {
             id: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-              [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+              [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.id,
             },
             name: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
-              [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+              [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.name,
             },
           };
         }
@@ -444,11 +458,11 @@ const searchSocialAnalytics = (hierarchy, filters) => {
 
 const searchPredictiveAnalytics = (hierarchy, filters) => {
   let {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobgroupId = "",
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+    [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId = "",
+    [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
+    [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: jobgroupId = "",
   } = filters || {};
   if (!!accountId && !!hierarchy) {
     for (const account of hierarchy) {
@@ -473,30 +487,30 @@ const searchPredictiveAnalytics = (hierarchy, filters) => {
           if (!!matchingSubAccount && !!matchingClient) {
             return {
               id: {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount.id,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: matchingClient.id,
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: matchingSubAccount?.agencyId,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: matchingCampaign?.id,
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.id,
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount.id,
+                [GLOBAL_FILTER_KEYS.CLIENT_ID]: matchingClient.id,
+                [GLOBAL_FILTER_KEYS.AGENCY_ID]: matchingSubAccount?.agencyId,
+                [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: matchingCampaign?.id,
+                [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.id,
               },
               name: {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount?.name,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: matchingClient.name,
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: matchingAgency?.name,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: matchingCampaign?.name,
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.name,
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount?.name,
+                [GLOBAL_FILTER_KEYS.CLIENT_ID]: matchingClient.name,
+                [GLOBAL_FILTER_KEYS.AGENCY_ID]: matchingAgency?.name,
+                [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: matchingCampaign?.name,
+                [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.name,
               },
             };
           }
         }
         return {
           id: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
           },
           name: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
           },
         }
       }
@@ -505,12 +519,12 @@ const searchPredictiveAnalytics = (hierarchy, filters) => {
         if (!clientId) {
           return {
             id: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
             },
             name: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
             },
           };
         }
@@ -519,15 +533,15 @@ const searchPredictiveAnalytics = (hierarchy, filters) => {
           if (!campaignId) {
             return {
               id: {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: client.agencyId
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.id,
+                [GLOBAL_FILTER_KEYS.AGENCY_ID]: client.agencyId
               },
               name: {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+                [GLOBAL_FILTER_KEYS.CLIENT_ID]: client.name,
               },
             };
           }
@@ -540,9 +554,9 @@ const searchPredictiveAnalytics = (hierarchy, filters) => {
 
 const searchChatbotAnalytics = (hierarchy, filters) => {
   let {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
-    [LOOKER_FILTER_KEYS.SITE_ID]: siteId = "",
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+    [GLOBAL_FILTER_KEYS.SITE_ID]: siteId = "",
   } = filters || {};
   if (!!accountId && !!hierarchy) {
     for (const account of hierarchy) {
@@ -550,10 +564,10 @@ const searchChatbotAnalytics = (hierarchy, filters) => {
       if (!subAccountId) {
         return {
           id: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
           },
           name: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
           },
         };
       }
@@ -562,12 +576,12 @@ const searchChatbotAnalytics = (hierarchy, filters) => {
         if (!siteId) {
           return {
             id: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
             },
             name: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
             },
           };
         }
@@ -584,12 +598,27 @@ export const searchHierarchyData = (hierarchy, filters, product = PROGRAMMATIC_I
 
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
+    case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey: {
       return searchProgrammatic(hierarchyData, filters)
+    }
+    case REPORTS_IDENTIFIERS.productKey: {
+      if (window.location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${CAREER_SITE_ROUTE_IDENTIFIER}`)) {
+        return searchCareerSites(hierarchy[CAREER_SITE_IDENTIFIERS.productKey], filters)
+      }
+      if (window.location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${CRM_ROUTE_IDENTIFIER}`)) {
+        return searchCRM(hierarchy[CRM_IDENTIFIERS.productKey], filters)
+      }
+      if (window.location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${SOCIAL_ANALYTICS_ROUTE_IDENTIFIER}`)) {
+        return searchSocialAnalytics(hierarchy[SOCIAL_ANALYTICS_IDENTIFIERS.productKey], filters)
+      }
+      return searchProgrammatic(hierarchyData, filters)
+    }
     case CAREER_SITE_IDENTIFIERS.productKey:
       return searchCareerSites(hierarchyData, filters)
     case CRM_IDENTIFIERS.productKey:
       return searchCRM(hierarchyData, filters)
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+    case OVERVIEW_IDENTIFIERS.productKey:
       return searchUnifiedView(hierarchyData, filters)
     case JOB_SITE_IDENTIFIERS.productKey:
       return searchJobSite(hierarchyData, filters)
@@ -605,76 +634,80 @@ export const searchHierarchyData = (hierarchy, filters, product = PROGRAMMATIC_I
 }
 
 export const getSelectedEntityName = (hierarchy, filters, product) => {
-  if (!hierarchy || !filters) return ""
+  if (!hierarchy || !filters || !product) return ""
   const searchResults = searchHierarchyData(hierarchy, filters, product)
   if (!searchResults) return ""
   let entityName = "", entityType = ""
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
-      entityName = searchResults.name[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.CLIENT_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
-      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ? "Job Group" :
-        !!searchResults.name[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ? "Campaign" :
-          !!searchResults.name[LOOKER_FILTER_KEYS.CLIENT_ID] ? "Client" :
-            !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
-              !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
+    case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+    case REPORTS_IDENTIFIERS.productKey: {
+      entityName = searchResults.name[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || ""
+      entityType = !!searchResults.name[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] ? "Job Group" :
+        !!searchResults.name[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] ? "Campaign" :
+          !!searchResults.name[GLOBAL_FILTER_KEYS.CLIENT_ID] ? "Client" :
+            !!searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+              !!searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
+    }
     case CAREER_SITE_IDENTIFIERS.productKey:
-      entityName = searchResults.name[LOOKER_FILTER_KEYS.SITE_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
-      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.SITE_ID] ? "Site" :
-        !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
-          !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
+      entityName = searchResults.name[GLOBAL_FILTER_KEYS.SITE_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || ""
+      entityType = !!searchResults.name[GLOBAL_FILTER_KEYS.SITE_ID] ? "Site" :
+        !!searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+          !!searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     case CRM_IDENTIFIERS.productKey:
-      entityName = searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
-      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
-        !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
+      entityName = searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || ""
+      entityType = !!searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+        !!searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
-      entityName = searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
-      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
-        !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
+    case OVERVIEW_IDENTIFIERS.productKey:
+      entityName = searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || ""
+      entityType = !!searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+        !!searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     case JOB_SITE_IDENTIFIERS.productKey:
-      entityName = searchResults.name[LOOKER_FILTER_KEYS.SITE_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
-      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.SITE_ID] ? "Site" :
-        !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
-          !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
+      entityName = searchResults.name[GLOBAL_FILTER_KEYS.SITE_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || ""
+      entityType = !!searchResults.name[GLOBAL_FILTER_KEYS.SITE_ID] ? "Site" :
+        !!searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+          !!searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     case SOCIAL_ANALYTICS_IDENTIFIERS.productKey:
-      entityName = searchResults.name[LOOKER_FILTER_KEYS.CLIENT_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
-      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.CLIENT_ID] ? "Client" :
-        !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
-          !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
+      entityName = searchResults.name[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || ""
+      entityType = !!searchResults.name[GLOBAL_FILTER_KEYS.CLIENT_ID] ? "Client" :
+        !!searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+          !!searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     case PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey:
-      entityName = searchResults.name[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.CLIENT_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
-      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ? "Job Group" :
-        !!searchResults.name[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ? "Campaign" :
-          !!searchResults.name[LOOKER_FILTER_KEYS.CLIENT_ID] ? "Client" :
-            !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
-              !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
+      entityName = searchResults.name[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || ""
+      entityType = !!searchResults.name[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] ? "Job Group" :
+        !!searchResults.name[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] ? "Campaign" :
+          !!searchResults.name[GLOBAL_FILTER_KEYS.CLIENT_ID] ? "Client" :
+            !!searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+              !!searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     case CHATBOT_ANALYTICS_IDENTIFIERS.productKey:
-      entityName = searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
-      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
-        !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
+      entityName = searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || ""
+      entityType = !!searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+        !!searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     default:
       entityName = ""
@@ -690,7 +723,7 @@ export const searchHierarchyAcrossProducts = (hierarchy, filters) => {
     if (!results) {
       const results = searchHierarchyData(hierarchy, filters, CRM_IDENTIFIERS)
       if (!results) {
-        const results = searchHierarchyData(hierarchy, filters, UNIFIED_VIEW_IDENTIFIERS)
+        const results = searchHierarchyData(hierarchy, filters, OVERVIEW_IDENTIFIERS)
         if (!results) {
           return null
         }

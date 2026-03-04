@@ -10,10 +10,9 @@ import {
   getCurrencyKey,
   formatUAData,
   getYAxisLabel,
-  getChartHeight,
   formatNumberThousandSeparatedWithoutCurrency,
 } from "../../../utils/helpers";
-import { DATE_OPTIONS } from "../../../constants/AppConstants";
+import { CHART_X_AXIS_LABEL_STYLES, DATE_OPTIONS } from "../../../constants/AppConstants";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 export const TIME_OPTIONS = [
@@ -46,18 +45,18 @@ export const getDayDifference = (dateFilter) => {
   return diff;
 }
 
-export const getPeriodCompareLegend = (periodFilter, uiConfig) => {
+export const getPeriodCompareLegend = (periodFilter) => {
   return (
-    <Legend screenWidth={uiConfig?.width}>
+    <Legend>
       <div>
         <span className="l1" />
-        <PeriodFilterString screenWidth={uiConfig?.width}>{periodFilter}</PeriodFilterString>
+        <PeriodFilterString>{periodFilter}</PeriodFilterString>
       </div>
     </Legend>
   );
 };
 
-export const getCurrentDateLegend = (filters, uiConfig) => {
+export const getCurrentDateLegend = (filters) => {
   let dateRangeString = null
   if (!!filters?.date) {
     if (filters.date.includes("this month")) {
@@ -73,7 +72,7 @@ export const getCurrentDateLegend = (filters, uiConfig) => {
       dateRangeString = getDateRangeString(label, filters.date);
     }
     return (
-      <Legend screenWidth={uiConfig?.width}>
+      <Legend>
         <LegendContainer>
           <span className="l2" />
           <DateRangeString>{dateRangeString}</DateRangeString>
@@ -104,7 +103,6 @@ export const constructChart = ({
   filters,
   timeFilter,
   weekStartDay,
-  uiConfig,
 }) => {
   if (!data?.length || !config || !selectedOption) return null;
 
@@ -150,7 +148,7 @@ export const constructChart = ({
   return {
     chart: {
       type: "spline",
-      height: getChartHeight(uiConfig?.width, config, 150, 280, 280),
+      height: config?.chartHeight || 280,
     },
     title: false,
     xAxis: {
@@ -159,12 +157,7 @@ export const constructChart = ({
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
       labels: {
-        style: {
-          color: "#777777",
-          fontStyle: "normal",
-          fontWeight: "400",
-          fontSize: "0.8rem",
-        },
+        style: CHART_X_AXIS_LABEL_STYLES,
         useHTML: timeFilter?.display === "Weekly",
         formatter: function () {
           if (!timeFilter || timeFilter?.display === "Daily") {

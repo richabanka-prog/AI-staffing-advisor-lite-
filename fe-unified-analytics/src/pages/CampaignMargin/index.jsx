@@ -11,7 +11,7 @@ import { useAddCampaign, useFetchCampaigns, useUpdateCampaignsMargin } from "./a
 import "./index.css";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { useShallow } from "zustand/react/shallow";
-import { EMAIL_LS_KEY, LOOKER_FILTER_KEYS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../../constants/AppConstants";
+import { LOCAL_STORAGE_KEYS, GLOBAL_FILTER_KEYS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../../constants/AppConstants";
 import Locked from "../../components/common/Locked";
 
 const SOCIAL_ANALYTICS_BANNER = "SocialAnalytics.png";
@@ -39,7 +39,7 @@ const CampaignManager = () => {
       globalFilters: state.globalFilters,
     }))
   );
-  
+
   const [filters, setFilters] = useState({
     segment1: "all",
     segment2: "all",
@@ -49,9 +49,9 @@ const CampaignManager = () => {
     marginStatus: "all"
   });
 
-  const { data: campaignsResponse, isLoading } = useFetchCampaigns({
-    clientId: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID], // Pass actual clientId, not boolean
-    enabled: !!globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] // Only enable when clientId exists
+  const { data: campaignsResponse, isPending } = useFetchCampaigns({
+    clientId: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID], // Pass actual clientId, not boolean
+    enabled: !!globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] // Only enable when clientId exists
   });
   const campaigns = campaignsResponse?.data || [];
 
@@ -89,7 +89,7 @@ const CampaignManager = () => {
     });
   }, [campaigns, filters]);
 
-  const { mutate: updateMargin , isLoading: isUpdatingMargin } = useUpdateCampaignsMargin({
+  const { mutate: updateMargin, isPending: isUpdatingMargin } = useUpdateCampaignsMargin({
     onSuccess: () => {
       toast({
         title: "Success",
@@ -98,7 +98,7 @@ const CampaignManager = () => {
       setSelectedCampaigns([]);
     }
   });
-  const { mutate: addCampaign , isLoading: isAddingCampaign } = useAddCampaign({
+  const { mutate: addCampaign, isPending: isAddingCampaign } = useAddCampaign({
     onSuccess: () => {
       toast({
         title: "Success",
@@ -112,20 +112,20 @@ const CampaignManager = () => {
 
 
   useEffect(() => {
-    const updatedSelectedCampaigns = selectedCampaigns.filter(campaign => 
+    const updatedSelectedCampaigns = selectedCampaigns.filter(campaign =>
       filteredCampaigns.some((filteredCampaign) => filteredCampaign.campaign === campaign.campaign)
     );
     setSelectedCampaigns(updatedSelectedCampaigns);
   }, [filteredCampaigns]);
 
-  const userEmail = localStorage.getItem(EMAIL_LS_KEY);
+  const userEmail = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
 
   const isLocked = !products?.length ||
     !hierarchy ||
     !userEmail.endsWith("@joveo.com") ||
-    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || !globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || !globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
     !products.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey) ||
-    !hierarchy?.[SOCIAL_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+    !hierarchy?.[SOCIAL_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
 
   if (isLocked && !isLoading) {
     return (
@@ -147,7 +147,7 @@ const CampaignManager = () => {
               <h1 className="text-2xl font-bold text-foreground">Campaign Margin Manager</h1>
               <p className="text-muted-foreground">Manage margins for social media campaigns</p>
             </div>
-            <Button 
+            <Button
               onClick={() => setShowAddCampaignModal(true)}
               className="bg-primary hover:bg-primary-hover text-primary-foreground"
             >
@@ -161,10 +161,10 @@ const CampaignManager = () => {
         </div>
 
         {/* Filter Bar */}
-        <FilterBar 
+        <FilterBar
           campaigns={campaigns}
-          filters={filters} 
-          onFiltersChange={setFilters} 
+          filters={filters}
+          onFiltersChange={setFilters}
         />
       </div>
 
@@ -197,7 +197,7 @@ const CampaignManager = () => {
         open={showAddCampaignModal}
         onOpenChange={setShowAddCampaignModal}
         onSave={addCampaign}
-        clientId={globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID]}
+        clientId={globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID]}
       />
     </div>
   );

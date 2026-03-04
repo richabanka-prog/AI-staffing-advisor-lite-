@@ -120,7 +120,7 @@ const AdvancedFilters = ({
 
   return (
     <AdvancedFilterContainer className={className}>
-      <Icon name="filter" alt="filter" className="FilterIcon" />
+      <Icon name="filter" alt="filter" className="FilterIcon" height="25" width="15" />
       <FilterContainer ref={containerRef}>
         {
           selectedFilters?.map((item, index) => (

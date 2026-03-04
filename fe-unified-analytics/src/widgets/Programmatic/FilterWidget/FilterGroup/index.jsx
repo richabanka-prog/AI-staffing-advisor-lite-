@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
+import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 
 import RadioButton from "../../../../components/common/RadioButton";
 import Checkbox from "../../../../components/common/Checkbox";
@@ -99,6 +99,8 @@ const FilterGroup = ({
                                     : "dragAndDrop"
                                 }
                                 alt="Drag and Drop icon"
+                                height="7"
+                                width="14"
                               />
                             </DragAndDropIconContainer>
                           </Option>

@@ -1,5 +1,5 @@
 import GeographicalDistributionWidget from "../../../widgets/common/GeographicDistributionWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -9,7 +9,7 @@ const WIDGET_IDENTIFIER = "social_geographical_distribution"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 
@@ -34,7 +34,7 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 
@@ -80,7 +80,7 @@ export const geographicDistributionConfig = {
   "hcKey": "Hc Key",
   "viewMore": false,
   "showLegends": true,
-  "isPrevCurrent": true,
+  "parseFromPrevious": true,
   "prevCurrentKey": "Prev Current",
   "progressBarColor": "#3F51B5",
   "showBanner": true,
@@ -115,34 +115,34 @@ export const geographicDistributionConfig = {
   ],
   "options": [
     {
-      "metricKey": "Impressions",
+      "key": "Impressions",
       "display": "Impressions",
       "diffKey": "Impressions Diff",
       "type": "number"
     },
     {
-      "metricKey": "Clicks",
+      "key": "Clicks",
       "display": "Clicks",
       "diffKey": "Clicks Diff",
       "type": "number"
     },
     {
-      "metricKey": "Conversions",
+      "key": "Conversions",
       "display": "Conversions",
       "diffKey": "Conversions Diff",
       "type": "number"
     },
     {
-      "metricKey": "Total Spend",
+      "key": "Total Spend",
       "display": "Spend",
       "diffKey": "Spend Diff",
       "type": "currency"
     },
   ],
-  "lookerFilters": [
+  "filterTargets": [
     {
-      "key": "defaultCountry",
-      "filterKey": "Country"
+      "globalKey": "defaultCountry",
+      "localKey": "defaultCountry",
     }
   ],
   "chartHeight": 280

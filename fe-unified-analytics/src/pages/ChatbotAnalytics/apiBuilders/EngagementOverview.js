@@ -1,5 +1,5 @@
 import OverviewWidget from "../../../widgets/common/OverviewWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -9,9 +9,8 @@ const WIDGET_IDENTIFIER = "chatbot_analytics_engagement_overview"
 
 export const buildQueryKey = ({ advancedFilterOptions = [], filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -35,9 +34,8 @@ export const buildPayload = ({
   advancedFilterOptions = []
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -71,52 +69,38 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-const engagementOverviewConfig = {
+const config = {
   showTitle: true,
   title: "Engagement overview",
   prevCurrentKey: "Prev Current",
   parseDiffFromPrevious: false,
-  diffType: "normal",
   metrics: [
     {
       title: "Total conversations",
-      metricKey: "Total Conversations",
-      icon: "message",
+      key: "Total Conversations",
       diffKey: "Total Conversations Diff",
-      showDecimal: false,
-      showDiffIcon: true,
-      diffType: "percentage"
+      icon: "message",
     },
     {
       title: "Applies",
-      metricKey: "Applies",
+      key: "Applies",
       icon: "cpc",
       diffKey: "Applies Diff",
-      showDecimal: false,
-      showDiffIcon: true,
-      diffType: "percentage",
-      subMetricKey: "Percent of CS Applies",
-      subMetricSuffix: "of total career site applies",
-      subMetricType: "percentage"
+      descriptionKey: "Percent of CS Applies",
+      descriptionSuffix: "of total career site applies",
     },
     {
       title: "Average interaction time",
-      metricKey: "Average Interaction Time (sec)",
+      key: "Average Interaction Time (sec)",
       icon: "clock-blue",
       diffKey: "Avg Interaction Time Diff",
-      showDecimal: false,
-      showDiffIcon: true,
-      diffType: "percentage"
     },
     {
       title: "Time to complete application",
-      metricKey: "Time to Complete (sec)",
+      key: "Time to Complete",
       icon: "late",
       diffKey: "Time to Complete Diff",
-      showDecimal: false,
-      showDiffIcon: true,
-      isNormalDiff: false,
-      diffType: "percentage"
+      diffType: "reverse"
     }
   ],
 };
@@ -128,5 +112,5 @@ export const ENGAGEMENT_OVERVIEW_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: OverviewWidget,
   downloadedFileName: "Engagement overview",
-  config: engagementOverviewConfig
+  config
 }

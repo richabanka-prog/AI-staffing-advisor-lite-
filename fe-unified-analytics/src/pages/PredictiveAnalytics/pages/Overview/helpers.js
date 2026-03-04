@@ -1,3 +1,4 @@
+import { PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import {
   OVERVIEW_CONFIG_MAP,
   TIME_PROBABILITY_CONFIG_MAP,
@@ -43,7 +44,7 @@ export const WIDGETS_CONFIG_MAP = {
   [JOB_HEALTH_DISTRIBUTION_CONFIG_MAP.identifierKey]: JOB_HEALTH_DISTRIBUTION_CONFIG_MAP,
   [REGION_HEALTH_DISTRIBUTION_CONFIG_MAP.identifierKey]: REGION_HEALTH_DISTRIBUTION_CONFIG_MAP,
   [RECRUITER_CAPACITY_CONFIG_MAP.identifierKey]: RECRUITER_CAPACITY_CONFIG_MAP,
-  
+
   // Manager View widgets
   [MANAGER_OVERVIEW_CONFIG_MAP.identifierKey]: MANAGER_OVERVIEW_CONFIG_MAP,
   [MANAGER_ORDERS_OVERVIEW_CONFIG_MAP.identifierKey]: MANAGER_ORDERS_OVERVIEW_CONFIG_MAP,
@@ -111,6 +112,7 @@ export const buildPayload = ({
   suffix = ""
 }) => {
   if (!widgets?.length) return []
+  const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const payload = Object.values(widgets).map((widget) => {
     const payload = widget?.buildPayload({ filters: filtersWithoutDb })
@@ -122,7 +124,8 @@ export const buildPayload = ({
       // Use apiIdentifier from config if available, otherwise fall back to widgetId
       apiIdentifier: widget?.apiIdentifier || widget?.widgetId,
       enabled,
-      suffix
+      suffix,
+      productId,
     }
   })
 

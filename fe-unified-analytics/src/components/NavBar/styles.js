@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
 
 export const NavBarContainer = styled.div`
   height: 3.5rem;
@@ -25,21 +24,12 @@ export const TitleContainer = styled.div`
   gap: 1rem;
   padding-left: 2rem;
   width: 14rem;
-
-  @media screen and ${devices.mobile} {
-    display: none;
-  }
 `
 export const LogoContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 2rem;
   height: 100%;
-
-  @media screen and ${devices.mobile} {
-    gap: 1rem;
-    padding: 0 1rem;
-  }
 `;
 
 export const Title = styled.span`
@@ -47,10 +37,6 @@ export const Title = styled.span`
   font-weight: 500;
   font-size: 1rem;
   color: #e8eaf6;
-
-  @media screen and ${devices.mobile} {
-    display: none;
-  }
 `;
 
 export const ProfileContainer = styled.div`
@@ -88,17 +74,6 @@ export const ProfileContainer = styled.div`
   gap: 0.2rem;
 `;
 
-export const HamburgerMenuContainer = styled.span`
-  display: none;
-
-  @media screen and ${devices.mobile} {
-    display: block;
-    z-index: 3;
-    cursor: pointer;
-    margin-top: 0.3rem;
-  }
-`;
-
 export const AppSwitcher = styled.div`
 `;
 
@@ -127,9 +102,6 @@ export const RoadmapLogo = styled.div`
   position: relative;
   top: 3px;
   margin-right: 10px;
-  @media screen and ${devices.mobile} {
-      display: none;
-  }
 `;
 export const InsightIconContainer = styled.div`
   background-color:  ${({ animate }) => animate ? "transparent" : "#FFFFFF"};

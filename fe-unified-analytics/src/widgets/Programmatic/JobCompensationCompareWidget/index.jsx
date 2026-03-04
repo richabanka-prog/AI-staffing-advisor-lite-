@@ -23,7 +23,6 @@ const JobCompensationCompareWidget = ({
   data,
   config,
   filters,
-  uiConfig,
   onDownload,
 }) => {
   const chartOptions = useMemo(() => {
@@ -32,12 +31,11 @@ const JobCompensationCompareWidget = ({
         data,
         config,
         filters,
-        uiConfig
       });
       return options;
     }
     return null;
-  }, [config, data, uiConfig, filters?.metric]);
+  }, [config, data, filters?.metric]);
 
   return (
     <JobCompensationCompareContainer>

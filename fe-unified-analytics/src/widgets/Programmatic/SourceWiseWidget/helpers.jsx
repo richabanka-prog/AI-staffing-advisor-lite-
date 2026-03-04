@@ -4,16 +4,14 @@ import { endOfWeek, getWeek, startOfWeek, format } from "date-fns";
 
 import {
   formatUAData,
-  getChartHeight,
   getCurrencyKey,
   getFormattedDate,
   getYAxisLabel,
   formatNumberThousandSeparatedWithoutCurrency
 } from "../../../utils/helpers";
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { CURRENCY_KEY_TO_SIGN_MAP, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import { UNITS_CONFIG } from "../../../constants/Units";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 const colors = ["#5C6BC080", "#7FC48580", "#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
@@ -53,7 +51,6 @@ export const constructChartOptions = ({
   data,
   config,
   filter,
-  uiConfig,
   timeFilter,
   weekStartDay
 }) => {
@@ -63,7 +60,7 @@ export const constructChartOptions = ({
   return {
     chart: {
       type: "areaspline",
-      height: getChartHeight(uiConfig?.width, config, 240, 280, 300),
+      height: config?.chartHeight || 300,
     },
     title: {
       text: "",
@@ -80,12 +77,7 @@ export const constructChartOptions = ({
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
       labels: {
-        style: {
-          color: "#777777",
-          fontStyle: "normal",
-          fontWeight: "400",
-          fontSize: "0.8rem",
-        },
+        style: CHART_X_AXIS_LABEL_STYLES,
         useHTML: timeFilter?.display === "Weekly",
         formatter: function () {
           if (!timeFilter || timeFilter?.display === "Daily") {

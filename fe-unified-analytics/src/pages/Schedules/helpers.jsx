@@ -9,7 +9,13 @@ import Selection from './Selection';
 
 import { getReadableCronDescription } from '../../utils/helpers';
 import { getStateFromCronExpression } from '../../components/common/SaveSchedule/ScheduleReportForm/helpers';
-import { PREDICTIVE_ANALYTICS_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS } from '../../constants/AppConstants';
+import {
+  CHATBOT_ANALYTICS_IDENTIFIERS,
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
+  MARKET_INSIGHTS_IDENTIFIERS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+  SOCIAL_ANALYTICS_IDENTIFIERS,
+} from '../../constants/AppConstants';
 
 export const TITLE_TEXT = "Scheduled Reports"
 export const SUBTITLE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard"
@@ -21,7 +27,10 @@ export const ALL_PRODUCTS = {
 
 export const EXCLUDED_PRODUCTS = [
   SOCIAL_ANALYTICS_IDENTIFIERS.productKey,
-  PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey
+  PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+  MARKET_INSIGHTS_IDENTIFIERS.productKey,
+  COMPETITOR_INSIGHTS_IDENTIFIERS.productKey,
+  CHATBOT_ANALYTICS_IDENTIFIERS.productKey,
 ]
 
 export const getColumns = ({

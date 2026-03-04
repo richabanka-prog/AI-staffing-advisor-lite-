@@ -1,17 +1,16 @@
-import TimeDistributionWidget from "../../../widgets/Programmatic/TimeDistributionWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import TimeDistributionWidget from "../../../widgets/common/TimeDistributionWidget";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  "useOldNewTable",
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
 ]
 
 const WIDGET_IDENTIFIER = "time_distribution"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    ...ADDITIONAL_FILTERS
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -20,6 +19,12 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
     }
     return acc
   }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
 
   return [WIDGET_IDENTIFIER, filterMap]
 }
@@ -29,9 +34,8 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    ...ADDITIONAL_FILTERS
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -40,6 +44,12 @@ export const buildPayload = ({
     }
     return acc
   }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
 
   return {
     filters: filterMap,
@@ -65,5 +75,5 @@ export const TIME_DISTRIBUTION_CONFIG_MAP = {
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: TimeDistributionWidget,
-  downloadedFileName: "Time distribution"
+  downloadedFileName: "Time distribution",
 }

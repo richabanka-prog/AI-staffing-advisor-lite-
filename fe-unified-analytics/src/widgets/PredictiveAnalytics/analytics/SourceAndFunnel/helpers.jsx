@@ -179,7 +179,7 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
                   {formatNumberThousandSeparatedWithoutCurrency(entry?.[key], "compact")}
                 </Value>
                 <DropContainer>
-                  {!!entry?.[config.backfillDropKey] && <Icon name="redDown" />}
+                  {!!entry?.[config.backfillDropKey] && <Icon name="redDown" height="5" width="10" />}
                   <Stat>{entry?.[config.backfillDropKey]}</Stat>
                 </DropContainer>
               </StatContainer>
@@ -208,7 +208,7 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
                 {formatNumberThousandSeparatedWithoutCurrency(entry?.[key], "compact")}
               </Value>
               <DropContainer>
-                {!!entry?.[config.dropKey] && <Icon name="redDown" />}
+                {!!entry?.[config.dropKey] && <Icon name="redDown" height="5" width="10" />}
                 <Stat>{entry?.[config.dropKey]}</Stat>
               </DropContainer>
             </StatContainer>

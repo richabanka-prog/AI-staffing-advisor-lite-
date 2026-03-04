@@ -1,25 +1,40 @@
 import styled from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { TextContainer } from "../InfoPopup/styles";
+import { Text as EmptyText } from "../EmptyText/styles";
 
 export const StatsCardContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
   align-self: flex-start;
+  overflow: visible;
 `;
 export const StatsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+
+  ${EmptyText} {
+    color: #9FA6B2;
+    font-size: 0.8rem;
+    font-weight: 500;
+    width: max-content;
+  } 
 `;
 export const Title = styled.h4`
   color: #374151;
   font-size: 0.9rem;
   font-weight: 500;
-  width: ${(props) =>
-    !!props.screenWidth && props.screenWidth < DEVICE_SIZES_PX.MOBILE
-      ? "max-content"
-      : "auto"};
+`;
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  ${TextContainer} {
+    right: -3rem;
+    left: auto;
+  }
 `;
 export const ValueLabelContainer = styled.div`
   display: flex;
@@ -41,10 +56,6 @@ export const Value = styled.h2`
   color: #3D4759;
   font-size: 1.1rem;
   font-weight: 700;
-  width: ${(props) =>
-    !!props.screenWidth && props.screenWidth < DEVICE_SIZES_PX.MOBILE
-      ? "max-content"
-      : "auto"};
 `;
 export const AdditionalInfo = styled.span`
   color: #3D4759;
@@ -58,10 +69,6 @@ export const Description = styled.h4`
   font-weight: 400;
   display: flex;
   align-items: center;
-  width: ${(props) =>
-    !!props.screenWidth && props.screenWidth < DEVICE_SIZES_PX.MOBILE
-      ? "max-content"
-      : "auto"};
 `;
 
 export const TooltipText = styled.div`
@@ -69,12 +76,6 @@ export const TooltipText = styled.div`
   font-size: 0.8rem;
   font-weight: 500;
   color: #fff;
-`;
-
-export const TitleContainer = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
 `;
 
 export const InfoContainer = styled.div`
@@ -126,4 +127,10 @@ export const SubMetricValue = styled.span`
   font-weight: 500;
   color: #373F50;
   line-height: 20px;
+`;
+
+export const ValueContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 `;

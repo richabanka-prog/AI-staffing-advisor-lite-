@@ -1,4 +1,5 @@
 import React from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import {
   EntityCountSummaryContainer,
@@ -13,9 +14,11 @@ import { getStats } from "./helper";
 import { useGlobalFiltersStore } from "../../stores/global";
 
 const EntityCountSummary = ({ entityCountData }) => {
-  const globalFilters = useGlobalFiltersStore(state => state.globalFilters)
+  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
+  })))
 
-  const stats = getStats({ lookerFilter: globalFilters, entityCountData });
+  const stats = getStats({ globalFilters, entityCountData });
 
   if (!entityCountData) {
     return null;

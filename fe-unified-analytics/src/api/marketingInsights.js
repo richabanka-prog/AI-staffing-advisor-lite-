@@ -1,86 +1,33 @@
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 
-import { getLookerData } from "../services/apis";
-import { getItemFromLocalStorage } from "../helpers/commonHelper";
-import { LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
+import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
+import { getCategories, getMarketInsightsLocations } from "../apiHandlers/marketInsights";
 
 export const useFetchCategories = (payload, apiEnabled) => {
-  const enabled = apiEnabled && !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
+  const enabled = apiEnabled && !!payload?.filters && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
 
-  return useQuery(
-    ["categories", { ...payload?.filters }],
-    () => (
-      getLookerData(payload)
+  return useQuery({
+    queryKey: ["categories", { ...payload?.filters }],
+    queryFn: () => (
+      getCategories(payload)
     ),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled
-    },
-  );
+    staleTime: Infinity,
+    retry: 1,
+    enabled
+  });
 }
 
 export const useFetchMarketLocations = (payload, apiEnabled) => {
-  const enabled = apiEnabled && !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
+  const enabled = apiEnabled && !!payload?.filters && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN);
 
-  return useQuery(
-    ["marketLocations", { ...payload?.filters }],
-    () => (
-      getLookerData(payload)
+  return useQuery({
+    queryKey: ["marketLocations", { ...payload?.filters }],
+    queryFn: () => (
+      getMarketInsightsLocations(payload)
     ),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled
-    },
-  );
+    staleTime: Infinity,
+    retry: 1,
+    enabled
+  });
 }
-
-export const useFetchCompetitorsLocations = (payload, apiEnabled) => {
-  const enabled = apiEnabled && !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
-
-  return useQuery(
-    ["competitorsLocations", { ...payload?.filters }],
-    () => (
-      getLookerData(payload)
-    ),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled
-    },
-  );
-}
-
-export const useFetchCompetitors = (payload, apiEnabled) => {
-  const enabled = apiEnabled && !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
-
-  return useQuery(
-    ["competitors", { ...payload?.filters }],
-    () => (
-      getLookerData(payload)
-    ),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled
-    },
-  );
-}
-
-export const useFetchLastUpdatedAt = (payload) => {
-  const enabled = !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
-
-  return useQuery(
-    ["lastUpdatedAt", { ...payload?.filters }],
-    () => (
-      getLookerData(payload)
-    ),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled
-    },
-  );
-}
-
