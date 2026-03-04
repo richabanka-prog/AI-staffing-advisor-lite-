@@ -821,20 +821,25 @@ const Reports = ({
   ])
 
   useEffect(() => {
-    if (!!location.state) {
-      setLocationState(location.state)
-    }
-    if (!!locationState) {
-      const opt = advancedFilterOptions.find(item => item.name === locationState.key)
+    // console.log({ location })
+    // if (!!location.state && !locationState) {
+    //   console.log("setting location state", location.state)
+    //   setLocationState(location.state)
+    //   return
+    // }
+    if (!!location?.state) {
+      const opt = advancedFilterOptions.find(item => item.name === location?.state?.key)
       if (!!opt) {
+        // console.log("seting advanced filters", opt)
         setAdvancedFilters(af => [
           ...af,
-          ...[locationState]
+          ...[location.state]
         ])
       }
-      setLocationState(null)
+      // console.log("setting location state to null")
+      // setLocationState(null)
     }
-  }, [location.state, advancedFilterOptions, locationState])
+  }, [location.state, JSON.stringify(advancedFilterOptions), locationState])
 
   useEffect(() => {
     Mixpanel.trackEvent("Reports Screen Opened", {});
