@@ -36,7 +36,7 @@ import {
 import InsightsCard from "./InsightsCard";
 
 import Icon from "../../../../components/common/Icon";
-import { Info as InfoOutLinedIcon } from 'lucide-react';
+import { Info as InfoOutLinedIcon } from "lucide-react";
 
 // import Switch from "../../../../components/common/Switch";
 import { Box, Switch, Typography } from "@mui/material";
@@ -54,14 +54,18 @@ import {
   buildInsightsWidgetPayload,
 } from "./helpers";
 import { INSIGHT_TAG_MAP, PRIORITY_COLOR_MAP } from "../../constants";
-import { useGlobalFiltersStore, useGlobalDataStore } from "../../../../stores/global";
 import {
-  useFetchPredictiveAnalyticsSuggestions,
-} from "../../../../api/predictiveAnalytics";
+  useGlobalFiltersStore,
+  useGlobalDataStore,
+} from "../../../../stores/global";
+import { useFetchPredictiveAnalyticsSuggestions } from "../../../../api/predictiveAnalytics";
 import Mixpanel from "../../../../services/MixPanel";
 import EmptyStateWithSVG from "../../components/EmptyStateWithSVG";
 import { Check } from "lucide-react";
-import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../api/common";
+import {
+  useFetchWidgetData,
+  useFetchWidgetsForDashboard,
+} from "../../../../api/common";
 import { PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
@@ -131,6 +135,7 @@ const InsightsRecommendations = ({
   selectedPersonaType,
   selectedPersona,
 }) => {
+  console.log({ insight }, "insight");
   const [searchParams, setSearchParams] = useSearchParams();
   const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
@@ -174,7 +179,11 @@ const InsightsRecommendations = ({
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
-    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+    dashboardId: getDashboardIdForProduct({
+      dashboards,
+      filters: globalFilters,
+      productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    }),
   });
 
   // Check scroll position and update button visibility
@@ -199,9 +208,10 @@ const InsightsRecommendations = ({
 
   const {
     data: { data: suggestions = [] } = {},
-    isPending: isSuggestionsLoading
-  } =
-    useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
+    isPending: isSuggestionsLoading,
+  } = useFetchPredictiveAnalyticsSuggestions(
+    buildSuggestionsPayload({ filters: globalFilters }),
+  );
 
   // Get the insights widget from apiDashboards
   const insightsWidget = useMemo(() => {
@@ -232,13 +242,10 @@ const InsightsRecommendations = ({
   }, [combinedFilters, insightsWidget]);
 
   // Fetch insights using the widget API
-  const {
-    data: insightsResponse,
-    isLoading: isInsightsLoading,
-  } = useFetchWidgetData(widgetPayload);
+  const { data: insightsResponse, isLoading: isInsightsLoading } =
+    useFetchWidgetData(widgetPayload);
 
-  console.log({ widgetList, insightsWidget, widgetPayload, insightsResponse })
-
+  console.log({ widgetList, insightsWidget, widgetPayload, insightsResponse });
 
   // Parse the response data
   const insights = useMemo(() => {
@@ -259,7 +266,10 @@ const InsightsRecommendations = ({
 
   const filteredInsights = useMemo(() => {
     // For manager and recruiter, apply advanced filters (jobs/recruiter, priority, recruiter_bandwidth) via filterInsights with view "all"
-    if (selectedPersonaType === "manager" || selectedPersonaType === "recruiter") {
+    if (
+      selectedPersonaType === "manager" ||
+      selectedPersonaType === "recruiter"
+    ) {
       return filterInsights({
         insights: insights || [],
         advancedFilters,
@@ -276,7 +286,13 @@ const InsightsRecommendations = ({
       selectedView: effectiveView,
       sortOnPriority,
     });
-  }, [insights, advancedFilters, selectedView, sortOnPriority, selectedPersonaType]);
+  }, [
+    insights,
+    advancedFilters,
+    selectedView,
+    sortOnPriority,
+    selectedPersonaType,
+  ]);
 
   const tabs = useMemo(() => {
     if (!filteredInsights?.length) {
@@ -323,7 +339,11 @@ const InsightsRecommendations = ({
         let areas = insight.focus_areas;
         if (!areas) return false;
         if (!Array.isArray(areas)) {
-          try { areas = JSON.parse(areas); } catch { return false; }
+          try {
+            areas = JSON.parse(areas);
+          } catch {
+            return false;
+          }
         }
         return areas.some((area) => selectedFocusAreas.includes(area));
       });
@@ -340,8 +360,7 @@ const InsightsRecommendations = ({
   // Whether at least one insight in current tab has an immediate (Tangible) action
   const hasImmediateActionsInTab = useMemo(
     () =>
-      !!insightsByTab?.length &&
-      insightsByTab.some(insightHasImmediateAction),
+      !!insightsByTab?.length && insightsByTab.some(insightHasImmediateAction),
     [insightsByTab],
   );
 
@@ -438,12 +457,7 @@ const InsightsRecommendations = ({
         item?.id ||
         item?.insight_id ||
         item?.insightId ||
-        [
-          item?.Title,
-          item?.Entity,
-          item?.tag,
-          item?.["Insight Date"],
-        ]
+        [item?.Title, item?.Entity, item?.tag, item?.["Insight Date"]]
           .filter(Boolean)
           .join("|") ||
         `insight-${startIndex + index}`;
@@ -479,7 +493,10 @@ const InsightsRecommendations = ({
     if (!openInsightId || isInsightsLoading || !insights?.length) return;
 
     const fullInsight = insights.find(
-      (i) => i?.ID === openInsightId || i?.insight_id === openInsightId || i?.insightId === openInsightId
+      (i) =>
+        i?.ID === openInsightId ||
+        i?.insight_id === openInsightId ||
+        i?.insightId === openInsightId,
     );
     if (fullInsight && onDetailedInsights) {
       onDetailedInsights(fullInsight);
@@ -489,7 +506,13 @@ const InsightsRecommendations = ({
       next.delete("open_insight_id");
       return next;
     });
-  }, [insights, isInsightsLoading, searchParams, onDetailedInsights, setSearchParams]);
+  }, [
+    insights,
+    isInsightsLoading,
+    searchParams,
+    onDetailedInsights,
+    setSearchParams,
+  ]);
 
   const handlePageChange = (newPage) => {
     if (newPage >= 1 && newPage <= totalPages) {
@@ -538,7 +561,15 @@ const InsightsRecommendations = ({
       ]);
       setInsightFromOverview(null);
     },
-    [selectedPersonaType, selectedView, suggestions, insights, advancedFilters, onSelectedViewChange, onAdvancedFiltersChange],
+    [
+      selectedPersonaType,
+      selectedView,
+      suggestions,
+      insights,
+      advancedFilters,
+      onSelectedViewChange,
+      onAdvancedFiltersChange,
+    ],
   );
 
   useEffect(() => {
@@ -567,9 +598,7 @@ const InsightsRecommendations = ({
 
   useEffect(() => {
     if (insights?.length && selectedPersonaType === "ta_lead") {
-      onSelectedViewChange((sv) =>
-        !sv ? { key: "all", display: "All" } : sv,
-      );
+      onSelectedViewChange((sv) => (!sv ? { key: "all", display: "All" } : sv));
     }
   }, [insights, selectedPersonaType]);
 
@@ -603,7 +632,6 @@ const InsightsRecommendations = ({
   return (
     <Container>
       <TopHeader>
-
         <AdvancedFilters
           filters={advancedFilterOptions}
           disabled={false}
@@ -650,9 +678,7 @@ const InsightsRecommendations = ({
                       return TAB_TOOLTIPS[tab.key] ? (
                         <FocusAreaTooltip
                           key={tab.key}
-                          title={
-                            INSIGHT_TAG_MAP[tab.label]?.label || tab.label
-                          }
+                          title={INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
                           description={TAB_TOOLTIPS[tab.key]}
                         >
                           {tabButton}
@@ -679,7 +705,7 @@ const InsightsRecommendations = ({
                   valueKey="label"
                   options={[{ value: 0, label: "0" }]}
                   selected={{ value: 0, label: "0" }}
-                  onChange={() => { }}
+                  onChange={() => {}}
                 />
               </ItemsPerPage>
               <PaginationInfo>1 of 1</PaginationInfo>
@@ -694,7 +720,7 @@ const InsightsRecommendations = ({
             </PaginationContainer>
           </>
         )}
-        {!isInsightsLoading && !!insights?.length && (
+        {/* {!isInsightsLoading && !!insights?.length && (
           <PaginationContainer>
             <ItemsPerPage>
               Items per page:
@@ -703,7 +729,7 @@ const InsightsRecommendations = ({
                 valueKey="label"
                 options={[{ value: 0, label: "0" }]}
                 selected={{ value: 0, label: "0" }}
-                onChange={() => { }}
+                onChange={() => {}}
               />
             </ItemsPerPage>
             <PaginationInfo>1 of 1</PaginationInfo>
@@ -716,7 +742,7 @@ const InsightsRecommendations = ({
               </PaginationButton>
             </PaginationControls>
           </PaginationContainer>
-        )}
+        )} */}
         {!isInsightsLoading && !!filteredInsights?.length && (
           <>
             <Header>
@@ -745,19 +771,30 @@ const InsightsRecommendations = ({
                               tab.key === "All" ? null : tab.key;
                           }}
                         >
-                          <Box sx={{ display: "flex", alignItems: "center", gap: "4px", cursor: "pointer" }}>
+                          <Box
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "4px",
+                              cursor: "pointer",
+                            }}
+                          >
                             {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
                             {` (${tab.count})`}
-                            {tab.key !== "All" ? <InfoOutLinedIcon height={14} width={14} color="#718096" /> : null}
+                            {tab.key !== "All" ? (
+                              <InfoOutLinedIcon
+                                height={14}
+                                width={14}
+                                color="#718096"
+                              />
+                            ) : null}
                           </Box>
                         </Tab>
                       );
                       return TAB_TOOLTIPS[tab.key] ? (
                         <FocusAreaTooltip
                           key={tab.key}
-                          title={
-                            INSIGHT_TAG_MAP[tab.label]?.label || tab.label
-                          }
+                          title={INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
                           description={TAB_TOOLTIPS[tab.key]}
                         >
                           {tabButton}
@@ -769,7 +806,14 @@ const InsightsRecommendations = ({
                   </TabsRow>
                 )}
                 {selectedPersonaType === "ta_lead" && (
-                  <Box sx={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "0.5rem" }}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                      marginBottom: "0.5rem",
+                    }}
+                  >
                     <Typography variant="body2" color="text.secondary">
                       View by:
                     </Typography>
@@ -779,14 +823,23 @@ const InsightsRecommendations = ({
                       options={VIEW_OPTIONS}
                       selected={selectedView || VIEW_OPTIONS[0]}
                       onChange={(option) => onSelectedViewChange(option)}
-                      customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                      customOptionsContainerStyle={
+                        CUSTOM_OPTIONS_CONTAINER_STYLE
+                      }
                     />
                   </Box>
                 )}
               </FiltersContainer>
               {!!insightsByTab?.length && (
                 <FocusAreasContainer>
-                  <Box sx={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center" }}>
+                  <Box
+                    sx={{
+                      flex: 1,
+                      minWidth: 0,
+                      display: "flex",
+                      alignItems: "center",
+                    }}
+                  >
                     {!!uniqueFocusAreas?.length ? (
                       <FocusAreasLeft>
                         <FocusAreasLabel>Focus areas :</FocusAreasLabel>
@@ -804,28 +857,26 @@ const InsightsRecommendations = ({
                           )}
                           <FocusAreasChipsContainer ref={focusAreasRef}>
                             {uniqueFocusAreas.map((focusArea) => (
-                              <span
-                                key={focusArea}
-                                style={{ flexShrink: 0 }}
-                              >
+                              <span key={focusArea} style={{ flexShrink: 0 }}>
                                 <FocusAreaTooltip
                                   title={
-                                    (FOCUS_AREA_TOOLTIPS[focusArea] ||
-                                      FOCUS_AREA_TOOLTIPS_RECRUITER[focusArea])
+                                    FOCUS_AREA_TOOLTIPS[focusArea] ||
+                                    FOCUS_AREA_TOOLTIPS_RECRUITER[focusArea]
                                       ? INSIGHT_TAG_MAP[focusArea]?.label ||
-                                      focusArea
+                                        focusArea
                                       : undefined
                                   }
                                   description={
                                     focusArea === "Client Communication" &&
-                                      selectedPersonaType === "recruiter"
+                                    selectedPersonaType === "recruiter"
                                       ? FOCUS_AREA_TOOLTIPS_RECRUITER[focusArea]
-                                      : FOCUS_AREA_TOOLTIPS[focusArea] || undefined
+                                      : FOCUS_AREA_TOOLTIPS[focusArea] ||
+                                        undefined
                                   }
                                 >
                                   <FocusAreaChip
                                     selected={selectedFocusAreas.includes(
-                                      focusArea
+                                      focusArea,
                                     )}
                                     onClick={() =>
                                       handleFocusAreaClick(focusArea)
@@ -837,7 +888,11 @@ const InsightsRecommendations = ({
                                     {INSIGHT_TAG_MAP[focusArea]?.label ||
                                       focusArea}{" "}
                                     ({focusAreasWithCount.get(focusArea) ?? 0})
-                                    <InfoOutLinedIcon height={14} width={14} color="#718096" />
+                                    <InfoOutLinedIcon
+                                      height={14}
+                                      width={14}
+                                      color="#718096"
+                                    />
                                   </FocusAreaChip>
                                 </FocusAreaTooltip>
                               </span>
@@ -964,7 +1019,7 @@ const InsightsRecommendations = ({
           </EmptyContainer>
         )}
       </Body>
-    </Container >
+    </Container>
   );
 };
 

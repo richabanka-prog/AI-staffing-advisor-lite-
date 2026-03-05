@@ -42,7 +42,10 @@ import {
   useGlobalDataStore,
   useGlobalFiltersStore,
 } from "../../../../stores/global";
-import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
+import {
+  GLOBAL_FILTER_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+} from "../../../../constants/AppConstants";
 import Loader from "../../../../components/common/Loader";
 import WidgetLoader from "../../../../components/common/WidgetLoader";
 import Mixpanel from "../../../../services/MixPanel";
@@ -71,7 +74,10 @@ import PriorityChip from "../InsightsRecommendations/components/PriorityChip";
 import EmptyStateWithSVG from "../../components/EmptyStateWithSVG";
 import PredictedImpactIcon from "../../components/PredictedImpactIcon";
 import LightTooltip from "../../components/LightTooltip";
-import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../api/common";
+import {
+  useFetchWidgetData,
+  useFetchWidgetsForDashboard,
+} from "../../../../api/common";
 import { getDashboardIdForProduct } from "../../../../utils/helpers";
 const ICON_MAP = {
   Critical: "critical",
@@ -146,25 +152,31 @@ const DetailedInsights = ({
     })),
   );
 
-  const {
-    dashboards,
-  } = useGlobalDataStore(useShallow((state) => ({
-    dashboards: state.dashboards,
-  })));
+  const { dashboards } = useGlobalDataStore(
+    useShallow((state) => ({
+      dashboards: state.dashboards,
+    })),
+  );
 
   const {
-    data: { data: { nestedDashboard: widgetList = [], recruiterDashboard = [] } = {} } = {},
+    data: {
+      data: { nestedDashboard: widgetList = [], recruiterDashboard = [] } = {},
+    } = {},
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
-    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+    dashboardId: getDashboardIdForProduct({
+      dashboards,
+      filters: globalFilters,
+      productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    }),
   });
 
   const {
     data: { data: { data: table = [] } = {} } = {},
-    isPending: isDetailedInsightsTableLoading
-  } =
-    useFetchWidgetData(buildPayload({
+    isPending: isDetailedInsightsTableLoading,
+  } = useFetchWidgetData(
+    buildPayload({
       widgetId: getDetailedInsightsTableWidgetId(widgetList),
       filters: {
         insightId: data.ID,
@@ -179,7 +191,7 @@ const DetailedInsights = ({
           globalFilters[GLOBAL_FILTER_KEYS.CURRENCY_RATE],
       },
     }),
-    );
+  );
 
   // Funnel data API call for recruiter view (OrderFunnelAnalysis)
   const funnelPayloadFilters = useMemo(
@@ -229,7 +241,7 @@ const DetailedInsights = ({
   // Recruiter hiring funnel API (overview widget with single orderId) – used when recruiter and firstOrderId exist
   const recruiterHiringFunnelApi = useMemo(() => {
     const widgetId = getRecruiterHiringFunnelWidgetId(recruiterDashboard);
-    console.log({ widgetId, personaType })
+    console.log({ widgetId, personaType });
     if (personaType !== "recruiter" || !widgetId) {
       return {
         queryKey: ["recruiter-hiring-funnel-disabled"],
@@ -274,7 +286,12 @@ const DetailedInsights = ({
     isFetching: isRecruiterHiringFunnelFetching,
   } = useFetchWidgetData(recruiterHiringFunnelApi);
 
-  console.log({ recruiterHiringFunnelResponse, isRecruiterHiringFunnelLoading, isRecruiterHiringFunnelFetching, recruiterHiringFunnelApi })
+  console.log({
+    recruiterHiringFunnelResponse,
+    isRecruiterHiringFunnelLoading,
+    isRecruiterHiringFunnelFetching,
+    recruiterHiringFunnelApi,
+  });
 
   const recruiterHiringFunnelData =
     recruiterHiringFunnelResponse?.data?.data ?? [];
@@ -336,8 +353,8 @@ const DetailedInsights = ({
       fillProb != null ? parseFloat((Number(fillProb) * 100).toFixed(1)) : null;
     const fillProbColor = fillProbLabel
       ? Object.values(FILL_PROBABILITY_LABEL_MAP).find(
-        (item) => item?.label === fillProbLabel,
-      )?.color ?? "#E2E8F0"
+          (item) => item?.label === fillProbLabel,
+        )?.color ?? "#E2E8F0"
       : "#E2E8F0";
     const rawTimeToFill = firstTableRow["Average Time to Fill(in days)"];
     const timeToFill =
@@ -365,8 +382,9 @@ const DetailedInsights = ({
   const entityAffected = (() => {
     const entity = data.Category;
     if (entity === "client") {
-      return `${Object.keys(costCenterOrderMap).length
-        } active cost centers affected`;
+      return `${
+        Object.keys(costCenterOrderMap).length
+      } active cost centers affected`;
     } else {
       return `${Object.keys(clientOrderMap).length} clients affected`;
     }
@@ -414,7 +432,7 @@ const DetailedInsights = ({
         <BackContainer onClick={onClose}>
           <Icon name="arrow-circle-left" height="20" width="20" />
           <BackText>Back to insights list</BackText>
-        </BackContainer >
+        </BackContainer>
         {/* Manager View Header */}
         {personaType === "manager" && (
           <Box
@@ -573,8 +591,9 @@ const DetailedInsights = ({
                 <Box
                   sx={{
                     height: "100%",
-                    width: `${(data.affected_orders / data["Total Orders"]) * 100
-                      }%`,
+                    width: `${
+                      (data.affected_orders / data["Total Orders"]) * 100
+                    }%`,
                     backgroundColor: "#D32F2F",
                     borderRadius: "100px",
                   }}
@@ -810,86 +829,10 @@ const DetailedInsights = ({
                   </FocusAreaItem>
                 ))}
               </FocusAreasList>
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  padding: "8px 16px",
-                  border: "1px solid",
-                  borderColor: "border.main",
-                  borderRadius: "8px",
-                  cursor: "pointer",
-                  "&:hover": {
-                    backgroundColor: "action.hover",
-                  },
-                }}
-              >
-                <Typography variant="body2Medium" color="text.darker">
-                  View Order Details
-                </Typography>
-                <Icon name="chevron-down" />
-              </Box>
-            </Box>
-            <Box sx={{ display: "flex", gap: "8px" }}>
-              <TagWithIcon>
-                {TAG_ICON_MAP[data.tag] ?? null}
-                <Typography variant="body2Medium" color="text.dark">
-                  {INSIGHT_TAG_MAP[data.tag]?.label || data.tag}
-                </Typography>
-              </TagWithIcon>
-              <FocusAreasList>
-                {focusAreas?.map((focusArea) => (
-                  <FocusAreaItem key={focusArea}>
-                    <Typography variant="body2Medium" color="text.darker">
-                      {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
-                    </Typography>
-                  </FocusAreaItem>
-                ))}
-              </FocusAreasList>
             </Box>
           </Box>
         )}
-        {/* TA Lead View Header (default) */}
-        {
-          personaType === "ta_lead" && (
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "20px",
-                backgroundColor: "#ffffff",
-                padding: "16px",
-                borderRadius: "8px",
-              }}
-            >
-              <Box sx={{ display: "flex", gap: "8px" }}>
-                <Typography variant="subtitle2Medium" color="text.darker">
-                  {data.Title}
-                </Typography>
-                <PriorityChip insightPriority={data.Priority} />
-              </Box>
-              <Box sx={{ display: "flex", gap: "8px" }}>
-                <TagWithIcon>
-                  {TAG_ICON_MAP[data.tag] ?? null}
-                  <Typography variant="body2Medium" color="text.dark">
-                    {INSIGHT_TAG_MAP[data.tag]?.label || data.tag}
-                  </Typography>
-                </TagWithIcon>
-                <FocusAreasList>
-                  {focusAreas?.map((focusArea, index) => (
-                    <FocusAreaItem key={focusArea}>
-                      <Typography variant="body2Medium" color="text.darker">
-                        {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
-                      </Typography>
-                    </FocusAreaItem>
-                  ))}
-                </FocusAreasList>
-              </Box>
-            </Box>
-          )
-        }
-      </Header >
+      </Header>
       <Body>
         {personaType !== "recruiter" && (
           <Overview
@@ -1044,7 +987,7 @@ const DetailedInsights = ({
                         }}
                       >
                         {recruiterSummaryMetrics.timeToFill != null &&
-                          recruiterSummaryMetrics.timeToFill !== ""
+                        recruiterSummaryMetrics.timeToFill !== ""
                           ? `${recruiterSummaryMetrics.timeToFill} days`
                           : "—"}
                       </Typography>
@@ -1256,12 +1199,11 @@ const DetailedInsights = ({
                     </Box>
                   </Box>
                   {idx !== recommendations.length - 1 && <Divider />}
-                </React.Fragment >
+                </React.Fragment>
               );
-            })
-            }
-          </Box >
-        </Box >
+            })}
+          </Box>
+        </Box>
         <Box
           sx={{
             padding: "24px",

@@ -42,12 +42,14 @@ import { useGlobalFiltersStore, useGlobalDataStore } from "../../stores/global";
 import {
   GLOBAL_FILTER_KEYS,
   LOCAL_STORAGE_KEYS,
-  PREDICTIVE_ANALYTICS_IDENTIFIERS
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import {
+  useFetchPredictiveAnalyticsDateRange,
   useFetchPredictiveAnalyticsSuggestions,
 } from "../../api/predictiveAnalytics";
 import {
+  buildDateRangePayload,
   buildSuggestionsPayload,
   getAdvancedFilterOptions,
 } from "./pages/Analytics/helpers";
@@ -55,40 +57,49 @@ import {
   formatDate,
   parseDateToCurrentTimezone,
 } from "../../utils/dateHelpers";
-import { WIDGETS_CONFIG_MAP, buildDateRangeWidgetPayload, buildPayload, getDateRangeWidget } from "./pages/Overview/helpers";
+import {
+  WIDGETS_CONFIG_MAP,
+  buildDateRangeWidgetPayload,
+  buildPayload,
+  getDateRangeWidget,
+} from "./pages/Overview/helpers";
 import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
-import { useFetchWidgetData, useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
+import {
+  useFetchWidgetData,
+  useFetchWidgetsData,
+  useFetchWidgetsForDashboard,
+} from "../../api/common";
 
-const ADECCO_ACCOUNT_ID = "8c1874f4-6ea3-4142-aba6-9f88da695ce0"
-const ADECCO_SUBACCOUNT_ID = "0f432f4e-59ae-4ca8-a109-a984396a3150"
-const ADECCO_CLIENT_ID = ["5362df53-ad63-4c7a-9be1-f2b33fc83e74", "78a64614-9ca3-4b42-824c-4aac37237984"]
-const AMS_ACCOUNT_ID = "50630b15-4356-465d-a8ef-ea345c24ab35"
-const AMS_SUBACCOUNT_ID = "bde0e863-955b-4b17-bf6e-d2912d089eb3"
-const AMS_CLIENT_ID = ["a33582ae-024d-4ead-a666-3e78628758d3"]
-const KELLY_CLIENT_ID = ["d1a405ec-3c37-4615-9c27-c3e1e44b73dc"]
+const ADECCO_ACCOUNT_ID = "8c1874f4-6ea3-4142-aba6-9f88da695ce0";
+const ADECCO_SUBACCOUNT_ID = "0f432f4e-59ae-4ca8-a109-a984396a3150";
+const ADECCO_CLIENT_ID = [
+  "5362df53-ad63-4c7a-9be1-f2b33fc83e74",
+  "78a64614-9ca3-4b42-824c-4aac37237984",
+];
+const AMS_ACCOUNT_ID = "50630b15-4356-465d-a8ef-ea345c24ab35";
+const AMS_SUBACCOUNT_ID = "bde0e863-955b-4b17-bf6e-d2912d089eb3";
+const AMS_CLIENT_ID = ["a33582ae-024d-4ead-a666-3e78628758d3"];
+const KELLY_CLIENT_ID = ["d1a405ec-3c37-4615-9c27-c3e1e44b73dc"];
 import Mixpanel from "../../services/MixPanel";
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import { appTheme } from "../../styles/theme";
 import { getDashboardIdForProduct } from "../../utils/helpers";
+import { PERMISSIONS } from "../../constants/Permissions";
 
 const PredictiveAnalytics = () => {
   let [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const {
-    username,
-    dashboards,
-    canUpdatePredictiveAnalyticsSettings,
-    predictiveAnalyticsPermissions,
-  } = useGlobalDataStore(
-    useShallow((state) => ({
-      username: state.username,
-      dashboards: state.dashboards,
-      canUpdatePredictiveAnalyticsSettings:
-        state.canUpdatePredictiveAnalyticsSettings,
-      predictiveAnalyticsPermissions: state.predictiveAnalyticsPermissions,
-    })),
-  );
+  const { username, dashboards, permissions, predictiveAnalyticsPermissions } =
+    useGlobalDataStore(
+      useShallow((state) => ({
+        username: state.username,
+        dashboards: state.dashboards,
+        permissions: state.permissions,
+        predictiveAnalyticsPermissions:
+          state.canUpdatePredictiveAnalyticsSettings,
+      })),
+    );
 
   const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
@@ -112,22 +123,30 @@ const PredictiveAnalytics = () => {
   const hasInitializedPersonaRef = useRef(false);
 
   const {
-    data: { data: { managerDashboard = [], recruiterDashboard = [] } = {} } = {},
+    data: {
+      data: { managerDashboard = [], recruiterDashboard = [] } = {},
+    } = {},
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
-    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+    dashboardId: getDashboardIdForProduct({
+      dashboards,
+      filters: globalFilters,
+      productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    }),
   });
 
   const {
     data: { data: suggestions = {} } = {},
-    isPending: isSuggestionsLoading
-  } =
-    useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
+    isPending: isSuggestionsLoading,
+  } = useFetchPredictiveAnalyticsSuggestions(
+    buildSuggestionsPayload({ filters: globalFilters }),
+  );
 
   const dateRangeWidget = useMemo(() => {
     return getDateRangeWidget(dashboards);
   }, [dashboards]);
+  console.log({ dateRangeWidget }, "dateRangeWidget");
 
   const dateRangeWidgetPayload = useMemo(() => {
     return buildDateRangeWidgetPayload({
@@ -137,20 +156,28 @@ const PredictiveAnalytics = () => {
     });
   }, [globalFilters, dateRangeWidget]);
 
-  const { data: dateRangeResponse, isLoading: isDateRangeLoading } =
-    useFetchWidgetData(dateRangeWidgetPayload);
+  // const { data: dateRangeResponse, isLoading: isDateRangeLoading } =
+  //   useFetchWidgetData(dateRangeWidgetPayload);
 
-  const clientDateRange = useMemo(() => {
-    const data = dateRangeResponse?.data?.data || [];
-    if (data.length && typeof data[0] === "string") {
-      try {
-        return JSON.parse(data[0]);
-      } catch {
-        return data;
-      }
-    }
-    return data;
-  }, [dateRangeResponse]);
+  const {
+    data: { data: { data: clientDateRange = [] } = {} } = {},
+    isPending: isDateRangeLoading,
+  } = useFetchPredictiveAnalyticsDateRange(
+    buildDateRangePayload({ filters: globalFilters }),
+  );
+
+  // const clientDateRange = useMemo(() => {
+  //   console.log({ dateRangeResponse }, "dateRangeResponse");
+  //   const data = dateRangeResponse?.data?.data || [];
+  //   if (data.length && typeof data[0] === "string") {
+  //     try {
+  //       return JSON.parse(data[0]);
+  //     } catch {
+  //       return data;
+  //     }
+  //   }
+  //   return data;
+  // }, [dateRangeResponse]);
 
   // Find manager/recruiter data widgets from apiDashboards
   const dataWidgets = useMemo(() => {
@@ -322,9 +349,9 @@ const PredictiveAnalytics = () => {
   }, [globalFilters]);
 
   const isAvionteDummyClient = useMemo(() => {
-    return [
-      "10df07ef-6dff-4219-98ce-5064f8d6ebb3",
-    ].includes(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]);
+    return ["10df07ef-6dff-4219-98ce-5064f8d6ebb3"].includes(
+      globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
+    );
   }, [globalFilters]);
 
   const handlePersonaSelect = (personaType, persona) => {
@@ -355,21 +382,24 @@ const PredictiveAnalytics = () => {
   }, [JSON.stringify(clientDateRange)]);
 
   const USER_PERSONA_PERMISSION_MAP = {
-    "predictive_analytics_ta_lead_access": 'ta_lead',
-    "predictive_analytics_manager_access": 'manager',
-    "predictive_analytics_recruiter_access": 'recruiter',
-  }
+    predictive_analytics_ta_lead_access: "ta_lead",
+    predictive_analytics_manager_access: "manager",
+    predictive_analytics_recruiter_access: "recruiter",
+  };
   const PERSONA_LABEL_MAP = {
-    "ta_lead": 'Leadership View',
-    "manager": 'Manager View',
-    "recruiter": 'Recruiter View'
-  }
+    ta_lead: "Leadership View",
+    manager: "Manager View",
+    recruiter: "Recruiter View",
+  };
 
   useEffect(() => {
     // Only run initialization once
     if (hasInitializedPersonaRef.current) return;
 
-    if (predictiveAnalyticsPermissions?.length > 0 && predictiveAnalyticsPermissions?.length < 3) {
+    if (
+      predictiveAnalyticsPermissions?.length > 0 &&
+      predictiveAnalyticsPermissions?.length < 3
+    ) {
       const permissions = predictiveAnalyticsPermissions;
       const userEmail = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
 
@@ -377,33 +407,34 @@ const PredictiveAnalytics = () => {
       permissions.forEach((permission) => {
         if (USER_PERSONA_PERMISSION_MAP[permission]) {
           personaType = USER_PERSONA_PERMISSION_MAP[permission];
-
         }
       });
       // Find the user's ID from recruiters or managers list based on persona type and email
-      let personaId = '';
-      if (personaType === 'recruiter' && recruiters?.length === 0) return;
-      if (personaType === 'manager' && managers?.length === 0) return;
-      if (personaType === 'recruiter') {
-        const matchingRecruiter = recruiters.find(r => r.email?.toLowerCase() === userEmail?.toLowerCase());
-        personaId = matchingRecruiter?.id || '';
-      } else if (personaType === 'manager') {
-        const matchingManager = managers?.find(m => m.email?.toLowerCase() === userEmail?.toLowerCase());
-        personaId = matchingManager?.manager_id || '';
+      let personaId = "";
+      if (personaType === "recruiter" && recruiters?.length === 0) return;
+      if (personaType === "manager" && managers?.length === 0) return;
+      if (personaType === "recruiter") {
+        const matchingRecruiter = recruiters.find(
+          (r) => r.email?.toLowerCase() === userEmail?.toLowerCase(),
+        );
+        personaId = matchingRecruiter?.id || "";
+      } else if (personaType === "manager") {
+        const matchingManager = managers?.find(
+          (m) => m.email?.toLowerCase() === userEmail?.toLowerCase(),
+        );
+        personaId = matchingManager?.manager_id || "";
       }
       // Only mark as initialized when we have the ID (lists are loaded)
       if (personaId) {
         hasInitializedPersonaRef.current = true;
-
       }
       if (personaType === "ta_lead") {
         setSelectedPersona(null);
-      }
-      else {
+      } else {
         setSelectedPersona({
           id: personaId,
           email: userEmail,
-          name: username
+          name: username,
         });
       }
       setSelectedPersonaType(personaType);
@@ -417,29 +448,67 @@ const PredictiveAnalytics = () => {
       setPersonaLabel("Leadership View");
       setShowPersonaSelectionDropdown(true);
     }
-  }, [predictiveAnalyticsPermissions, recruiters, managers])
+  }, [predictiveAnalyticsPermissions, recruiters, managers]);
+  console.log("clientDateRange", permissions);
   return (
     <ThemeProvider theme={appTheme}>
       <CssBaseline />
       <PredictiveAnalyticsContainer>
         {!isDetailedInsightsOpen && !isSettings && (
           <>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", width: "100%" }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                width: "100%",
+              }}
+            >
               <Subheader
                 title={PREDICTIVE_ANALYTICS_IDENTIFIERS.label}
                 showSaveSchedule={false}
                 showDatepicker={false}
               />
-              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', backgroundColor: '#E2E8F0', padding: '8px 12px', borderRadius: '16px' }}>
-                <PersonOutlineOutlinedIcon style={{ fontSize: '16px', color: "#3D4759" }} />
-                <span style={{ fontSize: '14px', fontWeight: '500', color: "#3D4759" }}>{PersonalLabel}</span>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "4px",
+                  backgroundColor: "#E2E8F0",
+                  padding: "8px 12px",
+                  borderRadius: "16px",
+                }}
+              >
+                <PersonOutlineOutlinedIcon
+                  style={{ fontSize: "16px", color: "#3D4759" }}
+                />
+                <span
+                  style={{
+                    fontSize: "14px",
+                    fontWeight: "500",
+                    color: "#3D4759",
+                  }}
+                >
+                  {PersonalLabel}
+                </span>
               </div>
-              {activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER &&
+              {activeTab?.route ===
+                PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER &&
                 clientDateRange?.[0]?.["Max Date"] && (
-                  <div style={{ marginLeft: "auto", fontSize: "14px", display: "flex", alignItems: "center", gap: "4px" }}>
+                  <div
+                    style={{
+                      marginLeft: "auto",
+                      fontSize: "14px",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "4px",
+                    }}
+                  >
                     <span style={{ fontWeight: 400 }}>Last updated on: </span>
                     <span style={{ fontWeight: 500 }}>
-                      {new Date(clientDateRange[0]["Max Date"]).toLocaleDateString(undefined, {
+                      {new Date(
+                        clientDateRange[0]["Max Date"],
+                      ).toLocaleDateString(undefined, {
                         year: "numeric",
                         month: "short",
                         day: "numeric",
@@ -489,7 +558,9 @@ const PredictiveAnalytics = () => {
                     // </div>
                   )
                 }
-                {!!canUpdatePredictiveAnalyticsSettings && (
+                {!!permissions.includes(
+                  PERMISSIONS.PREDICTIVE_ANALYTICS_SETTINGS,
+                ) && (
                   <Tab
                     // style={{
                     //   marginLeft: activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER ? "0" : "auto",
@@ -513,13 +584,13 @@ const PredictiveAnalytics = () => {
                         display: "flex",
                         alignItems: "center",
                         gap: "0.5rem",
-                      }}>
+                      }}
+                    >
                       <Icon name="settings-filled" height={16} width={16} />
                       Settings
                     </div>
                   </Tab>
-                )
-                }
+                )}
               </SettingPersonaWrapper>
             </TabsContainer>
             <Body>
@@ -528,152 +599,157 @@ const PredictiveAnalytics = () => {
                 isKelly ||
                 isDemo ||
                 isInnerGroup ||
-                isVitaliaHealth || isAvionteDummyClient) && (
-                  <Routes>
-                    <Route
-                      path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER}
-                      element={
-                        <Overview
-                          selectedPersonaType={selectedPersonaType}
-                          selectedPersona={selectedPersona}
-                          onDetailedInsights={(insight) => {
-                            if (insight) {
-                              setInsightData(insight);
-                            }
-                            const params = Object.fromEntries([...searchParams]);
-                            if (insight?.["Insight Group"] === 'focus_area') {
-                              params.focus_area = insight["Insight Group Value"];
-                            }
-                            if (insight?.["Insight Group"] === 'tag') {
-                              params.tag = insight["Insight Group Value"];
-                            }
-                            if (insight?.openDetailedView === true && insight?.insight_id) {
-                              params.open_insight_id = insight.insight_id;
-                            }
-                            const urlSearchParams =
-                              "?" + new URLSearchParams(params).toString();
-                            const route = TABS.find(
-                              (t) => t.title === "Insights and recommendations",
-                            )?.route;
-                            navigate({
-                              pathname: route,
-                              search: urlSearchParams,
+                isVitaliaHealth ||
+                isAvionteDummyClient) && (
+                <Routes>
+                  <Route
+                    path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER}
+                    element={
+                      <Overview
+                        selectedPersonaType={selectedPersonaType}
+                        selectedPersona={selectedPersona}
+                        onDetailedInsights={(insight) => {
+                          if (insight) {
+                            setInsightData(insight);
+                          }
+                          const params = Object.fromEntries([...searchParams]);
+                          if (insight?.["Insight Group"] === "focus_area") {
+                            params.focus_area = insight["Insight Group Value"];
+                          }
+                          if (insight?.["Insight Group"] === "tag") {
+                            params.tag = insight["Insight Group Value"];
+                          }
+                          if (
+                            insight?.openDetailedView === true &&
+                            insight?.insight_id
+                          ) {
+                            params.open_insight_id = insight.insight_id;
+                          }
+                          const urlSearchParams =
+                            "?" + new URLSearchParams(params).toString();
+                          const route = TABS.find(
+                            (t) => t.title === "Insights and recommendations",
+                          )?.route;
+                          navigate({
+                            pathname: route,
+                            search: urlSearchParams,
+                          });
+                        }}
+                        onFilterChange={(filters) => {
+                          setLocalFilters(filters);
+                          const keys = Object.keys(filters);
+                          const values = Object.values(filters);
+                          const advancedFilters = advancedFilterOptions
+                            ?.filter(
+                              (item) =>
+                                keys.includes(item.field) &&
+                                !!item?.options?.length,
+                            )
+                            ?.map((item) => {
+                              const option = item.options?.find((option) =>
+                                values.includes(option.id),
+                              );
+                              return {
+                                key: item.name,
+                                matcher: "is",
+                                value: option?.name,
+                                field: item.field,
+                                label:
+                                  option?.label ||
+                                  option?.name.toLocaleLowerCase(),
+                              };
                             });
-                          }}
-                          onFilterChange={(filters) => {
-                            setLocalFilters(filters);
-                            const keys = Object.keys(filters);
-                            const values = Object.values(filters);
-                            const advancedFilters = advancedFilterOptions
-                              ?.filter(
-                                (item) =>
-                                  keys.includes(item.field) &&
-                                  !!item?.options?.length,
-                              )
-                              ?.map((item) => {
-                                const option = item.options?.find((option) =>
-                                  values.includes(option.id),
-                                );
-                                return {
-                                  key: item.name,
-                                  matcher: "is",
-                                  value: option?.name,
-                                  field: item.field,
-                                  label:
-                                    option?.label ||
-                                    option?.name.toLocaleLowerCase(),
-                                };
-                              });
-                            setAnalyticsAdvancedFilters(advancedFilters);
-                            const params = Object.fromEntries([...searchParams]);
-                            const urlSearchParams =
-                              "?" + new URLSearchParams(params).toString();
-                            const route = TABS.find(
-                              (t) => t.title === "Analytics",
-                            )?.route;
-                            navigate({
-                              pathname: route,
-                              search: urlSearchParams,
-                            });
-                          }}
-                        />
-                      }
-                    />
-                    <Route
-                      path={PREDICTIVE_ANALYTICS_ANALYTICS_ROUTE_IDENTIFIER}
-                      element={
-                        <Analytics
-                          // filters={localFilters}
-                          advancedFilters={analyticsAdvancedFilters}
-                          onAdvancedFiltersChange={(filters) => {
-                            setAnalyticsAdvancedFilters(filters);
-                            Mixpanel?.trackEvent?.("PA Filters Applied", {
-                              "Filter Name": filters
-                                ?.map((item) => item.key)
-                                .join(", "),
-                              "Filter Value": filters
-                                ?.map((item) => item.value)
-                                .join(", "),
-                              "Screen Name": "PA Analytics",
-                            });
-                          }}
-                        />
-                      }
-                    />
-                    <Route
-                      path={
-                        PREDICTIVE_ANALYTICS_INSIGHTS_RECOMMENDATIONS_ROUTE_IDENTIFIER
-                      }
-                      element={
-                        <InsightsRecommendations
-                          insight={insightData}
-                          onDetailedInsights={(insight) => {
-                            setInsightSelected(insight);
-                            toggleDetailedInsights(true);
-                          }}
-                          selectedView={selectedView}
-                          onSelectedViewChange={toggleSelectedView}
-                          onAdvancedFiltersChange={(filters) => {
-                            setInsightsAdvancedFilters(filters);
-                            Mixpanel?.trackEvent?.("PA Filters Applied", {
-                              "Filter Name": filters
-                                ?.map((item) => item.key)
-                                .join(", "),
-                              "Filter Value": filters
-                                ?.map((item) => item.value)
-                                .join(", "),
-                              "Screen Name": "PA Insights",
-                            });
-                          }}
-                          advancedFilters={insightsAdvancedFilters}
-                          selectedPersonaType={selectedPersonaType}
-                          selectedPersona={selectedPersona}
-                        />
-                      }
-                    />
-                    <Route
-                      path={PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER}
-                      element={<Settings />}
-                    />
-                    <Route
-                      path={""}
-                      element={
-                        <Nav
-                          to={`${PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE}?${createSearchParams(
-                            Object.fromEntries([...searchParams]),
-                          ).toString()}`}
-                        />
-                      }
-                    />
-                    <Route path="*" element={<Navigate to="/404" />} />
-                  </Routes>
-                )}
+                          setAnalyticsAdvancedFilters(advancedFilters);
+                          const params = Object.fromEntries([...searchParams]);
+                          const urlSearchParams =
+                            "?" + new URLSearchParams(params).toString();
+                          const route = TABS.find(
+                            (t) => t.title === "Analytics",
+                          )?.route;
+                          navigate({
+                            pathname: route,
+                            search: urlSearchParams,
+                          });
+                        }}
+                      />
+                    }
+                  />
+                  <Route
+                    path={PREDICTIVE_ANALYTICS_ANALYTICS_ROUTE_IDENTIFIER}
+                    element={
+                      <Analytics
+                        // filters={localFilters}
+                        advancedFilters={analyticsAdvancedFilters}
+                        onAdvancedFiltersChange={(filters) => {
+                          setAnalyticsAdvancedFilters(filters);
+                          Mixpanel?.trackEvent?.("PA Filters Applied", {
+                            "Filter Name": filters
+                              ?.map((item) => item.key)
+                              .join(", "),
+                            "Filter Value": filters
+                              ?.map((item) => item.value)
+                              .join(", "),
+                            "Screen Name": "PA Analytics",
+                          });
+                        }}
+                      />
+                    }
+                  />
+                  <Route
+                    path={
+                      PREDICTIVE_ANALYTICS_INSIGHTS_RECOMMENDATIONS_ROUTE_IDENTIFIER
+                    }
+                    element={
+                      <InsightsRecommendations
+                        insight={insightData}
+                        onDetailedInsights={(insight) => {
+                          setInsightSelected(insight);
+                          toggleDetailedInsights(true);
+                        }}
+                        selectedView={selectedView}
+                        onSelectedViewChange={toggleSelectedView}
+                        onAdvancedFiltersChange={(filters) => {
+                          setInsightsAdvancedFilters(filters);
+                          Mixpanel?.trackEvent?.("PA Filters Applied", {
+                            "Filter Name": filters
+                              ?.map((item) => item.key)
+                              .join(", "),
+                            "Filter Value": filters
+                              ?.map((item) => item.value)
+                              .join(", "),
+                            "Screen Name": "PA Insights",
+                          });
+                        }}
+                        advancedFilters={insightsAdvancedFilters}
+                        selectedPersonaType={selectedPersonaType}
+                        selectedPersona={selectedPersona}
+                      />
+                    }
+                  />
+                  <Route
+                    path={PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER}
+                    element={<Settings />}
+                  />
+                  <Route
+                    path={""}
+                    element={
+                      <Nav
+                        to={`${PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE}?${createSearchParams(
+                          Object.fromEntries([...searchParams]),
+                        ).toString()}`}
+                      />
+                    }
+                  />
+                  <Route path="*" element={<Navigate to="/404" />} />
+                </Routes>
+              )}
               {!isAdecco &&
                 !isAMS &&
                 !isKelly &&
                 !isDemo &&
                 !isInnerGroup &&
-                !isVitaliaHealth && !isAvionteDummyClient && (
+                !isVitaliaHealth &&
+                !isAvionteDummyClient && (
                   <EmptyContainer>
                     <h1>
                       Predictive analytics is not available for this

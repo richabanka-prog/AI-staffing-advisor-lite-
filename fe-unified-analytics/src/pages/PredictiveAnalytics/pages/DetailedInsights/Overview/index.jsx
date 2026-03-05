@@ -12,10 +12,10 @@ import {
   OverviewWrapper,
 } from "./styles";
 
-import Title from '../../../../../components/common/Title';
-import Loader from '../../../../../components/common/Loader';
-import WidgetEmptyState from '../../../../../components/common/WidgetEmptyState';
-import EmptyStateWithSVG from '../../../components/EmptyStateWithSVG';
+import Title from "../../../../../components/common/Title";
+import Loader from "../../../../../components/common/Loader";
+import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState";
+import EmptyStateWithSVG from "../../../components/EmptyStateWithSVG";
 
 import {
   getOverviewWidget,
@@ -27,13 +27,19 @@ import {
   useGlobalDataStore,
   useGlobalFiltersStore,
 } from "../../../../../stores/global";
-import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../../constants/AppConstants";
+import {
+  GLOBAL_FILTER_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+} from "../../../../../constants/AppConstants";
 import { TextContainer, TopCol, TopDivider, TopRow } from "../styles";
 import Icon from "../../../../../components/common/Icon";
 import { Typography } from "@mui/material";
 import JobOutlineIcon from "../../../../../components/common/icons/JobOutlineIcon";
 import { LandmarkIcon } from "../../../../../components/common/icons";
-import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../../api/common";
+import {
+  useFetchWidgetData,
+  useFetchWidgetsForDashboard,
+} from "../../../../../api/common";
 import { getDashboardIdForProduct } from "../../../../../utils/helpers";
 
 const Overview = ({
@@ -49,7 +55,7 @@ const Overview = ({
   const { dashboards } = useGlobalDataStore(
     useShallow((state) => ({
       dashboards: state.dashboards,
-    }))
+    })),
   );
 
   const { globalFilters } = useGlobalFiltersStore(
@@ -63,18 +69,23 @@ const Overview = ({
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
-    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+    dashboardId: getDashboardIdForProduct({
+      dashboards,
+      filters: globalFilters,
+      productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    }),
   });
 
   const overviewWidget = useMemo(() => {
-    if (!widgetList?.length || !insight) return null
-    return getOverviewWidget({ dashboards: widgetList, insight })
-  }, [JSON.stringify(widgetList), insight])
+    if (!widgetList?.length || !insight) return null;
+    console.log({ dashboards, widgetList, insight }, "widgetList, insight");
+    return getOverviewWidget({ dashboards: widgetList, insight });
+  }, [JSON.stringify(widgetList), insight]);
 
   const timelineWidget = useMemo(() => {
-    if (!widgetList?.length || !insight) return null
-    return getTimelineWidget({ dashboards: widgetList })
-  }, [JSON.stringify(widgetList), insight])
+    if (!widgetList?.length || !insight) return null;
+    return getTimelineWidget({ dashboards: widgetList });
+  }, [JSON.stringify(widgetList), insight]);
 
   const sections = useMemo(() => {
     if (!insight) return [];
@@ -87,31 +98,40 @@ const Overview = ({
 
   const {
     data: { data: { data: analytics = [] } = {} } = {},
-    isPending: isDetailedInsightsLoading
-  } =
-    useFetchWidgetData(buildPayload({
+    isLoading: isDetailedInsightsLoading,
+  } = useFetchWidgetData(
+    buildPayload({
       widgetId: overviewWidget?.widgetId,
       filters: {
         insightId: insight.ID,
-        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
-        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
-      }
-    }));
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]:
+          globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]:
+          globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]:
+          globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
+      },
+    }),
+  );
 
   const {
     data: { data: { data: timeline = [] } = {} } = {},
-    isPending: isTimelineLoading
-  } =
-    useFetchWidgetData(buildPayload({
+    isLoading: isTimelineLoading,
+  } = useFetchWidgetData(
+    buildPayload({
       widgetId: timelineWidget?.widgetId,
       filters: {
         insightId: insight.ID,
-        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
-        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
-      }
-    }));
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]:
+          globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]:
+          globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]:
+          globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
+      },
+    }),
+  );
+  console.log({ analytics, timeline }, "analytics, timeline");
 
   return (
     <OverviewContainer>
@@ -136,7 +156,11 @@ const Overview = ({
         )}
       <TopRow>
         <TopCol>
-          {insight.Category === "client" ? <LandmarkIcon width={24} height={24} /> : <Icon name="building" height={24} width={24} />}
+          {insight.Category === "client" ? (
+            <LandmarkIcon width={24} height={24} />
+          ) : (
+            <Icon name="building" height={24} width={24} />
+          )}
           <TextContainer>
             <Typography
               variant="subtitle2Regular"

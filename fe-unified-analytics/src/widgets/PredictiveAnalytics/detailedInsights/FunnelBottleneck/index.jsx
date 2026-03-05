@@ -40,6 +40,7 @@ import MagicAiIcon from "../../../../pages/PredictiveAnalytics/components/MagicA
 import LightTooltip from "../../../../pages/PredictiveAnalytics/components/LightTooltip";
 
 const FunnelBottleneck = ({ data, insight, config }) => {
+  console.log({ data, insight, config }, "data, insight, config");
   const [chartWidth, setChartWidth] = useState(0);
   const [isInfoHovering, toggleHovering] = useState(false);
 
