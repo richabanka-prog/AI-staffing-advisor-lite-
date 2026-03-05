@@ -28,8 +28,7 @@ import {
   useGlobalDataStore,
   useGlobalFiltersStore,
 } from "../../../../../stores/global";
-import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
-import EmptyStateWithSVG from "../../../components/EmptyStateWithSVG";
+import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
 import { TextContainer, TopCol, TopDivider, TopRow } from "../styles";
 import Icon from "../../../../../components/common/Icon";
 import { Typography } from "@mui/material";

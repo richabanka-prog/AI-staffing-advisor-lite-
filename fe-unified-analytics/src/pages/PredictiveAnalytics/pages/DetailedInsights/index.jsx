@@ -43,7 +43,7 @@ import {
   useGlobalDataStore,
   useGlobalFiltersStore,
 } from "../../../../stores/global";
-import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 import Loader from "../../../../components/common/Loader";
 import WidgetLoader from "../../../../components/common/WidgetLoader";
 import Mixpanel from "../../../../services/MixPanel";
@@ -168,14 +168,14 @@ const DetailedInsights = ({
       filters: {
         insightId: data.ID,
         orderParam: "all^_orders",
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]:
-          globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]:
-          globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.CLIENT_ID]:
-          globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
-        [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
-          globalFilters[LOOKER_FILTER_KEYS.CURRENCY_RATE],
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]:
+          globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]:
+          globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]:
+          globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
+        [GLOBAL_FILTER_KEYS.CURRENCY_RATE]:
+          globalFilters[GLOBAL_FILTER_KEYS.CURRENCY_RATE],
       },
     }),
     );
@@ -184,18 +184,18 @@ const DetailedInsights = ({
   const funnelPayloadFilters = useMemo(
     () => ({
       insightId: data.ID,
-      [LOOKER_FILTER_KEYS.ACCOUNT_ID]:
-        globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]:
-        globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-      [LOOKER_FILTER_KEYS.CLIENT_ID]:
-        globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]:
+        globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]:
+        globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.CLIENT_ID]:
+        globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
     }),
     [
       data.ID,
-      globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-      globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-      globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
+      globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
     ],
   );
 
@@ -237,12 +237,12 @@ const DetailedInsights = ({
       };
     }
     const filters = {
-      [LOOKER_FILTER_KEYS.ACCOUNT_ID]:
-        globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]:
-        globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-      [LOOKER_FILTER_KEYS.CLIENT_ID]:
-        globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]:
+        globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]:
+        globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.CLIENT_ID]:
+        globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
       recruiterId: selectedPersona?.id,
     };
     const payloadResult = buildRecruiterHiringFunnelPayload({
@@ -332,8 +332,8 @@ const DetailedInsights = ({
       fillProb != null ? parseFloat((Number(fillProb) * 100).toFixed(1)) : null;
     const fillProbColor = fillProbLabel
       ? Object.values(FILL_PROBABILITY_LABEL_MAP).find(
-          (item) => item?.label === fillProbLabel,
-        )?.color ?? "#E2E8F0"
+        (item) => item?.label === fillProbLabel,
+      )?.color ?? "#E2E8F0"
       : "#E2E8F0";
     const rawTimeToFill = firstTableRow["Average Time to Fill(in days)"];
     const timeToFill =
@@ -361,9 +361,8 @@ const DetailedInsights = ({
   const entityAffected = (() => {
     const entity = data.Category;
     if (entity === "client") {
-      return `${
-        Object.keys(costCenterOrderMap).length
-      } active cost centers affected`;
+      return `${Object.keys(costCenterOrderMap).length
+        } active cost centers affected`;
     } else {
       return `${Object.keys(clientOrderMap).length} clients affected`;
     }
@@ -570,9 +569,8 @@ const DetailedInsights = ({
                 <Box
                   sx={{
                     height: "100%",
-                    width: `${
-                      (data.affected_orders / data["Total Orders"]) * 100
-                    }%`,
+                    width: `${(data.affected_orders / data["Total Orders"]) * 100
+                      }%`,
                     backgroundColor: "#D32F2F",
                     borderRadius: "100px",
                   }}
@@ -1042,7 +1040,7 @@ const DetailedInsights = ({
                         }}
                       >
                         {recruiterSummaryMetrics.timeToFill != null &&
-                        recruiterSummaryMetrics.timeToFill !== ""
+                          recruiterSummaryMetrics.timeToFill !== ""
                           ? `${recruiterSummaryMetrics.timeToFill} days`
                           : "—"}
                       </Typography>

@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const WIDGET_IDENTIFIER = "predictive_analytics_insights_and_recommendation";
 
@@ -9,7 +9,7 @@ const ADDITIONAL_FILTERS = [
 ];
 
 export const buildQueryKey = ({ filters, suffix = "" }) => {
-  const keys = [...Object.values(LOOKER_FILTER_KEYS)];
+  const keys = [...Object.values(GLOBAL_FILTER_KEYS)];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
@@ -28,7 +28,7 @@ export const buildQueryKey = ({ filters, suffix = "" }) => {
 };
 
 export const buildPayload = ({ filters }) => {
-  const keys = [...Object.values(LOOKER_FILTER_KEYS)];
+  const keys = [...Object.values(GLOBAL_FILTER_KEYS)];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {

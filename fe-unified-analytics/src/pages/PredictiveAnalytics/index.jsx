@@ -67,7 +67,6 @@ const AMS_ACCOUNT_ID = "50630b15-4356-465d-a8ef-ea345c24ab35"
 const AMS_SUBACCOUNT_ID = "bde0e863-955b-4b17-bf6e-d2912d089eb3"
 const AMS_CLIENT_ID = ["a33582ae-024d-4ead-a666-3e78628758d3"]
 const KELLY_CLIENT_ID = ["d1a405ec-3c37-4615-9c27-c3e1e44b73dc"]
-import { getItemFromLocalStorage } from "../../helpers/commonHelper";
 import Mixpanel from "../../services/MixPanel";
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import { appTheme } from "../../styles/theme";
@@ -300,7 +299,7 @@ const PredictiveAnalytics = () => {
 
   const isDemo = useMemo(() => {
     return ["83939934-7213-456c-9afb-6275252bc907"].includes(
-      globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+      globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
     );
   }, [globalFilters]);
 
@@ -309,20 +308,20 @@ const PredictiveAnalytics = () => {
       "255610aa-b5b5-4847-811a-06f0561ef177",
       "132552b8-070f-486a-9abb-c55a51a8d23b",
       "8ee2d026-5a01-4b28-b9c4-bdcedf306918",
-    ].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+    ].includes(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]);
   }, [globalFilters]);
 
   const isVitaliaHealth = useMemo(() => {
     return [
       "132552b8-070f-486a-9abb-c55a51a8d23b",
       "8ee2d026-5a01-4b28-b9c4-bdcedf306918",
-    ].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+    ].includes(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]);
   }, [globalFilters]);
 
   const isAvionteDummyClient = useMemo(() => {
     return [
       "10df07ef-6dff-4219-98ce-5064f8d6ebb3",
-    ].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+    ].includes(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]);
   }, [globalFilters]);
 
   const handlePersonaSelect = (personaType, persona) => {

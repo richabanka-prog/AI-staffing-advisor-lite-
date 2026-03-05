@@ -83,7 +83,6 @@ const TabbedProgressSection = ({
 
 export { TabbedProgressSection };
 
-import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 import {
   QUICK_WINS_CONFIG_MAP,
   RISK_CONFIG_MAP,
