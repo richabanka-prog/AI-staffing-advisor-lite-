@@ -20,8 +20,8 @@ import {
   getOrderedWidgets,
 } from "../../helpers";
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../../../api/common";
-import { getDashboardIdForProduct } from "../../../../../../utils/helpers";
 import { RECRUITER_QUICK_INSIGHTS_CONFIG_MAP } from "../../apiBuilders/RecruiterBuilder/RecruiterQuickInsights";
+import { getDashboardIdForProduct } from "../../../../../../utils/helpers";
 
 const RecruiterViewContainer = styled.div`
   display: flex;
@@ -243,9 +243,6 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
       )
     );
   }, [recruiterDashboard]);
-    // Recruiter dashboard may use same quick_insights widgetId as TA Lead; force recruiter config so recruiterId is in payload
-    
-  
 
   // Build configs map
   const configs = useMemo(() => {
@@ -260,7 +257,7 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
     return widgets?.flatMap(row => row) || [];
   }, [widgets]);
 
-  const apiResponse = useFetchPredictiveAnalyticsWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: allWidgetsFlat,
     enabled: !isLoading && !!selectedPersona,

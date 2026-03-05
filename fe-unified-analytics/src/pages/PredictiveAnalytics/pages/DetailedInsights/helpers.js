@@ -12,9 +12,9 @@ export const getFunnelBottleneckWidgetId = (widgets) => {
   return widgets?.find(item => item?.widgetId.startsWith(FUNNEL_BOTTLENECK_WIDGET_IDENTIFIER))?.widgetId || ""
 }
 
-export const getRecruiterHiringFunnelWidgetId = (dashboards) => {
-  const recruiterDashboard = dashboards?.predictiveAnalytics?.recruiterDashboard
-  return recruiterDashboard?.find(item => item?.widgetId?.startsWith(RECRUITER_HIRING_FUNNEL_WIDGET_IDENTIFIER))?.widgetId || ""
+export const getRecruiterHiringFunnelWidgetId = (widgets) => {
+  console.log({ widgets })
+  return widgets?.find(item => item?.widgetId?.startsWith(RECRUITER_HIRING_FUNNEL_WIDGET_IDENTIFIER))?.widgetId || ""
 }
 
 export const FUNNEL_BOTTLENECK_CONFIG = {

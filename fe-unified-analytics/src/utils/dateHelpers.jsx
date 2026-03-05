@@ -93,6 +93,28 @@ export const parseSecondsForLabel = (secondsValue, decimalPlaces = 0) => {
 }
 
 export const parseMinutesForLabel = (minutesValue) => {
-  if(minutesValue <= 60) return `${(parseSecondsForLabel(minutesValue * 60))}`
+  if (minutesValue <= 60) return `${(parseSecondsForLabel(minutesValue * 60))}`
   return `${parseInt(minutesValue / 60)}h ${parseInt(minutesValue % 60)}m`
+}
+
+export const parseDaysForLabel = (daysValue) => {
+  if (daysValue === null || daysValue === undefined) return "-";
+
+  const days = parseFloat(daysValue);
+
+  if (days < 1) {
+    const hours = Math.round(days * 24);
+    return hours === 1 ? `${hours} hour` : `${hours} hours`;
+  }
+
+  const wholeDays = Math.floor(days);
+  const remainingHours = Math.round((days - wholeDays) * 24);
+
+  if (remainingHours === 0) {
+    return wholeDays === 1 ? `${wholeDays} day` : `${wholeDays} days`;
+  }
+  const daysLabel = wholeDays === 1 ? `${wholeDays} day` : `${wholeDays} days`;
+  const hoursLabel = remainingHours === 1 ? `${remainingHours} hour` : `${remainingHours} hours`;
+
+  return `${daysLabel} ${hoursLabel}`;
 }

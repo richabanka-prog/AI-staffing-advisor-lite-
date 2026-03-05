@@ -127,8 +127,10 @@ export const WIDGETS_CONFIG_MAP = {
 };
 
 export const getOverviewWidget = ({ dashboards, insight }) => {
-  const tag = JSON.parse(insight.Tags)?.[0]
-  const detailedInsightsWidget = dashboards?.find(dashboard => dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP[tag].identifierKey))
+  console.log({ dashboards, insight })
+  const tag = insight?.tag
+  const detailedInsightsWidget = dashboards?.find(dashboard => dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP[tag]))
+  console.log({ detailedInsightsWidget, tag })
   return {
     ...detailedInsightsWidget,
     ...WIDGETS_CONFIG_MAP[tag],

@@ -137,9 +137,8 @@ export const buildPayload = ({
   return payload;
 }
 
-export const getDateRangeWidget = (apiDashboards) => {
-  const overview = apiDashboards?.predictiveAnalytics?.overview || [];
-  const dateRangeWidget = overview.find((w) =>
+export const getDateRangeWidget = (widgets) => {
+  const dateRangeWidget = widgets.find((w) =>
     w.widgetId?.startsWith("predictive_analytics_date_range")
   );
 

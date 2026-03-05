@@ -22,18 +22,19 @@ import {
   constructSections,
   getTimelineWidget,
 } from "./helpers";
-import { useFetchPredictiveAnalyticsWidgetData } from "../../../../../api/predictiveAnalytics";
 import { buildPayload } from "./helpers";
 import {
   useGlobalDataStore,
   useGlobalFiltersStore,
 } from "../../../../../stores/global";
-import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../../constants/AppConstants";
 import { TextContainer, TopCol, TopDivider, TopRow } from "../styles";
 import Icon from "../../../../../components/common/Icon";
 import { Typography } from "@mui/material";
 import JobOutlineIcon from "../../../../../components/common/icons/JobOutlineIcon";
 import { LandmarkIcon } from "../../../../../components/common/icons";
+import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../../api/common";
+import { getDashboardIdForProduct } from "../../../../../utils/helpers";
 
 const Overview = ({
   insight,

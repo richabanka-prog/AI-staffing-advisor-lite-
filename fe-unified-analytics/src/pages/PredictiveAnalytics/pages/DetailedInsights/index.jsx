@@ -27,7 +27,6 @@ import {
   FILL_PROBABILITY_LABEL_MAP,
   RISK_LABEL_MAP,
 } from "../../constants";
-import { useFetchPredictiveAnalyticsWidgetData } from "../../../../api/predictiveAnalytics";
 import {
   buildPayload,
   getDetailedInsightsTableWidgetId,
@@ -43,7 +42,7 @@ import {
   useGlobalDataStore,
   useGlobalFiltersStore,
 } from "../../../../stores/global";
-import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import Loader from "../../../../components/common/Loader";
 import WidgetLoader from "../../../../components/common/WidgetLoader";
 import Mixpanel from "../../../../services/MixPanel";
@@ -72,6 +71,8 @@ import PriorityChip from "../InsightsRecommendations/components/PriorityChip";
 import EmptyStateWithSVG from "../../components/EmptyStateWithSVG";
 import PredictedImpactIcon from "../../components/PredictedImpactIcon";
 import LightTooltip from "../../components/LightTooltip";
+import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../api/common";
+import { getDashboardIdForProduct } from "../../../../utils/helpers";
 const ICON_MAP = {
   Critical: "critical",
   "Conversion drop": "trend-down-yellow",
@@ -152,7 +153,7 @@ const DetailedInsights = ({
   })));
 
   const {
-    data: { data: { nestedDashboard: widgetList = [] } = {} } = {},
+    data: { data: { nestedDashboard: widgetList = [], recruiterDashboard = [] } = {} } = {},
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
@@ -205,7 +206,7 @@ const DetailedInsights = ({
     isFetching: isFunnelDataFetching,
   } = useFetchWidgetData(
     buildPayload({
-      widgetId: getFunnelBottleneckWidgetId(apiDashboards),
+      widgetId: getFunnelBottleneckWidgetId(widgetList),
       filters: funnelPayloadFilters,
     }),
   );
@@ -227,7 +228,8 @@ const DetailedInsights = ({
 
   // Recruiter hiring funnel API (overview widget with single orderId) – used when recruiter and firstOrderId exist
   const recruiterHiringFunnelApi = useMemo(() => {
-    const widgetId = getRecruiterHiringFunnelWidgetId(apiDashboards);
+    const widgetId = getRecruiterHiringFunnelWidgetId(recruiterDashboard);
+    console.log({ widgetId, personaType })
     if (personaType !== "recruiter" || !widgetId) {
       return {
         queryKey: ["recruiter-hiring-funnel-disabled"],
@@ -260,7 +262,7 @@ const DetailedInsights = ({
     };
   }, [
     personaType,
-    apiDashboards,
+    widgetList,
     firstOrderId,
     globalFilters,
     selectedPersona?.id,
@@ -270,7 +272,9 @@ const DetailedInsights = ({
     data: recruiterHiringFunnelResponse,
     isLoading: isRecruiterHiringFunnelLoading,
     isFetching: isRecruiterHiringFunnelFetching,
-  } = useFetchPredictiveAnalyticsWidgetData(recruiterHiringFunnelApi);
+  } = useFetchWidgetData(recruiterHiringFunnelApi);
+
+  console.log({ recruiterHiringFunnelResponse, isRecruiterHiringFunnelLoading, isRecruiterHiringFunnelFetching, recruiterHiringFunnelApi })
 
   const recruiterHiringFunnelData =
     recruiterHiringFunnelResponse?.data?.data ?? [];
@@ -1341,7 +1345,7 @@ const DetailedInsights = ({
                 searchedTableText={searchedTableText}
                 setSearchedTableText={handleSearchTableTextChange}
                 insight={data}
-                widgetId={getDetailedInsightsTableWidgetId(apiDashboards)}
+                widgetId={getDetailedInsightsTableWidgetId(widgetList)}
               />
             )}
           </div>

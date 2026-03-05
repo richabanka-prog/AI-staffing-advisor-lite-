@@ -57,11 +57,13 @@ import { INSIGHT_TAG_MAP, PRIORITY_COLOR_MAP } from "../../constants";
 import { useGlobalFiltersStore, useGlobalDataStore } from "../../../../stores/global";
 import {
   useFetchPredictiveAnalyticsSuggestions,
-  useFetchPredictiveAnalyticsWidgetData,
 } from "../../../../api/predictiveAnalytics";
 import Mixpanel from "../../../../services/MixPanel";
 import EmptyStateWithSVG from "../../components/EmptyStateWithSVG";
 import { Check } from "lucide-react";
+import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../api/common";
+import { PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
+import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
 const FOCUS_AREA_TOOLTIPS = {
   "Order Management":
@@ -146,7 +148,6 @@ const InsightsRecommendations = ({
   const [insightFromOverview, setInsightFromOverview] = useState(null);
   const [selectedFocusAreas, setSelectedFocusAreas] = useState([]);
   const [immediateActionsOnly, setImmediateActionsOnly] = useState(false);
-
   // Capture focus_area query param from the URL on first render,
   // before any effects can modify the URL search params.
   const initialFocusAreaRef = useRef(
@@ -167,6 +168,14 @@ const InsightsRecommendations = ({
   const insightsBodyRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const {
+    data: { data: { insights: widgetList = [] } = {} } = {},
+    isPending: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+  });
 
   // Check scroll position and update button visibility
   const updateScrollButtons = useCallback(() => {
@@ -196,8 +205,8 @@ const InsightsRecommendations = ({
 
   // Get the insights widget from apiDashboards
   const insightsWidget = useMemo(() => {
-    return getInsightsWidget(apiDashboards);
-  }, [apiDashboards]);
+    return getInsightsWidget({ dashboards: widgetList });
+  }, [widgetList]);
 
   // Build combined filters with persona info
   const combinedFilters = useMemo(() => {
@@ -226,7 +235,10 @@ const InsightsRecommendations = ({
   const {
     data: insightsResponse,
     isLoading: isInsightsLoading,
-  } = useFetchPredictiveAnalyticsWidgetData(widgetPayload);
+  } = useFetchWidgetData(widgetPayload);
+
+  console.log({ widgetList, insightsWidget, widgetPayload, insightsResponse })
+
 
   // Parse the response data
   const insights = useMemo(() => {
@@ -733,10 +745,10 @@ const InsightsRecommendations = ({
                               tab.key === "All" ? null : tab.key;
                           }}
                         >
-                          <Box sx={{ display: "flex", alignItems: "center", gap: "4px" , cursor: "pointer" }}>
-                          {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
-                          {` (${tab.count})`}
-                          {tab.key !== "All" ?<InfoOutLinedIcon height={14} width={14} color="#718096" />: null}
+                          <Box sx={{ display: "flex", alignItems: "center", gap: "4px", cursor: "pointer" }}>
+                            {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
+                            {` (${tab.count})`}
+                            {tab.key !== "All" ? <InfoOutLinedIcon height={14} width={14} color="#718096" /> : null}
                           </Box>
                         </Tab>
                       );
@@ -820,8 +832,8 @@ const InsightsRecommendations = ({
                                     }
                                   >
                                     {selectedFocusAreas.includes(focusArea) && (
-                                        <Check size={14.6} />
-                                      )}
+                                      <Check size={14.6} />
+                                    )}
                                     {INSIGHT_TAG_MAP[focusArea]?.label ||
                                       focusArea}{" "}
                                     ({focusAreasWithCount.get(focusArea) ?? 0})

@@ -55,10 +55,9 @@ import {
   formatDate,
   parseDateToCurrentTimezone,
 } from "../../utils/dateHelpers";
-import { WIDGETS_CONFIG_MAP, buildPayload } from "./pages/Overview/helpers";
+import { WIDGETS_CONFIG_MAP, buildDateRangeWidgetPayload, buildPayload, getDateRangeWidget } from "./pages/Overview/helpers";
 import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
-import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
-import { getDashboardIdForProduct } from "../../utils/helpers";
+import { useFetchWidgetData, useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
 
 const ADECCO_ACCOUNT_ID = "8c1874f4-6ea3-4142-aba6-9f88da695ce0"
 const ADECCO_SUBACCOUNT_ID = "0f432f4e-59ae-4ca8-a109-a984396a3150"
@@ -70,6 +69,7 @@ const KELLY_CLIENT_ID = ["d1a405ec-3c37-4615-9c27-c3e1e44b73dc"]
 import Mixpanel from "../../services/MixPanel";
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import { appTheme } from "../../styles/theme";
+import { getDashboardIdForProduct } from "../../utils/helpers";
 
 const PredictiveAnalytics = () => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -84,7 +84,8 @@ const PredictiveAnalytics = () => {
     useShallow((state) => ({
       username: state.username,
       dashboards: state.dashboards,
-      canUpdatePredictiveAnalyticsSettings: state.canUpdatePredictiveAnalyticsSettings,
+      canUpdatePredictiveAnalyticsSettings:
+        state.canUpdatePredictiveAnalyticsSettings,
       predictiveAnalyticsPermissions: state.predictiveAnalyticsPermissions,
     })),
   );
@@ -125,8 +126,8 @@ const PredictiveAnalytics = () => {
     useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
 
   const dateRangeWidget = useMemo(() => {
-    return getDateRangeWidget(apiDashboards);
-  }, [apiDashboards]);
+    return getDateRangeWidget(dashboards);
+  }, [dashboards]);
 
   const dateRangeWidgetPayload = useMemo(() => {
     return buildDateRangeWidgetPayload({
@@ -137,7 +138,7 @@ const PredictiveAnalytics = () => {
   }, [globalFilters, dateRangeWidget]);
 
   const { data: dateRangeResponse, isLoading: isDateRangeLoading } =
-    useFetchPredictiveAnalyticsWidgetData(dateRangeWidgetPayload);
+    useFetchWidgetData(dateRangeWidgetPayload);
 
   const clientDateRange = useMemo(() => {
     const data = dateRangeResponse?.data?.data || [];
@@ -153,8 +154,10 @@ const PredictiveAnalytics = () => {
 
   // Find manager/recruiter data widgets from apiDashboards
   const dataWidgets = useMemo(() => {
-    // const managerDashboard = dashboards?.predictiveAnalytics?.managerDashboard || [];
-    // const recruiterDashboard = dashboards?.predictiveAnalytics?.recruiterDashboard || [];
+    // const managerDashboard =
+    //   managerDashboard || [];
+    // const recruiterDashboard =
+    //   recruiterDashboard || [];
     const allWidgets = [...managerDashboard, ...recruiterDashboard];
 
     const managerDataWidget = allWidgets.find((w) =>

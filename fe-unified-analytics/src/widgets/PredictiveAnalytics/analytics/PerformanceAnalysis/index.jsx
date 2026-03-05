@@ -19,6 +19,7 @@ import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 import EmptyStateWithSVG from '../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG';
 
 import { constructChart, LEGENDS } from './helpers';
+import EmptyStateWithSVG from '../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG';
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,

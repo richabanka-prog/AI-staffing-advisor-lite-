@@ -1,4 +1,4 @@
-import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import { PRIORITY_COLOR_MAP } from "../../constants";
 import { INSIGHTS_AND_RECOMMENDATIONS_CONFIG_MAP } from "./apiBuilders";
 
@@ -385,22 +385,23 @@ export const INSIGHTS_WIDGETS_CONFIG_MAP = {
   [INSIGHTS_AND_RECOMMENDATIONS_CONFIG_MAP.identifierKey]: INSIGHTS_AND_RECOMMENDATIONS_CONFIG_MAP,
 };
 
-export const getInsightsWidget = (apiDashboards) => {
-  const insightsDashboard = apiDashboards?.predictiveAnalytics?.insights || [];
-  
+export const getInsightsWidget = ({ dashboards }) => {
+  console.log({ dashboards })
+  const insightsDashboard = dashboards || [];
+
   if (!insightsDashboard.length) return null;
-  
+
   const widget = insightsDashboard.find((w) =>
     w.widgetId?.startsWith("predictive_analytics_insights_and_recommendation")
   );
-  
+
   if (!widget) return null;
-  
+
   const identifier = widget.widgetId?.replace(/_pre_prod$/, "");
   const config = INSIGHTS_WIDGETS_CONFIG_MAP[identifier];
-  
+
   if (!config) return null;
-  
+
   return {
     ...widget,
     ...config,
@@ -409,16 +410,21 @@ export const getInsightsWidget = (apiDashboards) => {
 };
 
 export const buildInsightsWidgetPayload = ({ filters, widget, enabled = true }) => {
-  if (!widget) return null;
-  
+  if (!widget) return {
+    queryKey: null,
+    payload: null,
+  }
+
   const { dashboardId, filterId, ...filtersWithoutDb } = filters;
+  const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey
   const payload = widget.buildPayload({ filters: filtersWithoutDb });
   const queryKey = widget.buildQueryKey({ filters: filtersWithoutDb });
-  
+
   return {
     queryKey,
     payload,
     apiIdentifier: widget.widgetId,
     enabled,
+    productId,
   };
 }
