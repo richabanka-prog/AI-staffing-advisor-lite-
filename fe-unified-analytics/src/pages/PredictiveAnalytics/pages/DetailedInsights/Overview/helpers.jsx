@@ -11,7 +11,10 @@ import {
 import Title from "../../../../../components/common/Title";
 import ClickableProgressBarList from "../../../../../widgets/PredictiveAnalytics/detailedInsights/ClickableProgressBarList";
 
-import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../../constants/AppConstants"
+import {
+  GLOBAL_FILTER_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+} from "../../../../../constants/AppConstants";
 // Tabbed Section Component for merged entity/category views
 const TabbedProgressSection = ({
   tag,
@@ -22,7 +25,9 @@ const TabbedProgressSection = ({
   setShouldScrollToTable,
 }) => {
   const [activeTab, setActiveTab] = useState("entity");
-  const helperText = "Click on clients / categories to see its orders details below"
+  const helperText = `Click on ${
+    entityLabel === "cost centers" ? "Cost Centers" : "Clients"
+  } / categories to see its orders details below`;
   return (
     <Section>
       <SectionHeader>
@@ -127,10 +132,12 @@ export const WIDGETS_CONFIG_MAP = {
 };
 
 export const getOverviewWidget = ({ dashboards, insight }) => {
-  console.log({ dashboards, insight })
-  const tag = insight?.tag
-  const detailedInsightsWidget = dashboards?.find(dashboard => dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP[tag]))
-  console.log({ detailedInsightsWidget, tag })
+  console.log({ dashboards, insight });
+  const tag = insight?.tag;
+  const detailedInsightsWidget = dashboards?.find((dashboard) =>
+    dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP[tag]),
+  );
+  console.log({ detailedInsightsWidget, tag });
   return {
     ...detailedInsightsWidget,
     ...WIDGETS_CONFIG_MAP[tag],
@@ -141,7 +148,9 @@ export const getOverviewWidget = ({ dashboards, insight }) => {
 };
 
 export const getTimelineWidget = ({ dashboards }) => {
-  const timelineWidget = dashboards?.find(dashboard => dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP["Timeline"].identifierKey))
+  const timelineWidget = dashboards?.find((dashboard) =>
+    dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP["Timeline"].identifierKey),
+  );
   return {
     ...timelineWidget,
     ...WIDGETS_CONFIG_MAP["Timeline"],
@@ -149,21 +158,18 @@ export const getTimelineWidget = ({ dashboards }) => {
   };
 };
 
-export const buildPayload = ({
-  filters,
-  widgetId
-}) => {
-  const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey
-  const queryKey = [widgetId, filters]
-  const payload = { filters }
+export const buildPayload = ({ filters, widgetId }) => {
+  const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey;
+  const queryKey = [widgetId, filters];
+  const payload = { filters };
   return {
     queryKey,
     payload,
     apiIdentifier: widgetId,
     enabled: !!filters?.insightId && !!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
     productId,
-  }
-}
+  };
+};
 
 export const constructEntityProgressBarList = ({ insight }) => {
   if (!insight) return [];
