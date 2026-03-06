@@ -41,6 +41,7 @@ import {
   TableHeaderContainer,
   ReportContentWrapper,
   PaginationTextContainer,
+  ButtonsContainer,
 } from './styles'
 
 import CampaignPerformanceReport from "./CampaignPerformance";
@@ -1124,13 +1125,17 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
                             ? setIsColumnSelectionBottomModalOpen(true)
                             : toggleColumnSelection(!isColumnSelectionOpen);
                         }}
+                        height="24"
+                        width="24"
                         style={{ cursor: "pointer" }}
                       />
                     )}
-                    <Button
-                      icon="download-dark"
+                    <Icon
+                      name="download-dark"
                       onClick={() => !isDownloadingReport && toggleReportDownloadForm(true)}
-                      style={{ cursor: isDownloadingReport ? "wait" : "pointer", border: "none", boxShadow: "none", padding: "0" }}
+                      height="18"
+                      width="18"
+                      style={{ cursor: "pointer" }}
                     />
                   </ButtonsContainer>
                 </>

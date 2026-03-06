@@ -16,7 +16,7 @@ import { useGlobalDataStore } from '../../../stores/global';
 import { parseColumnsForTable, parsePinnedColumns } from '../apiHelpers';
 import { formatDataToType } from "./helpers"
 import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
-import { calculateColumnSize } from '../../../helpers/commonHelper';
+import { calculateColumnSize } from '../../../utils/helpers';
 
 const CRMReport = ({
   filters,

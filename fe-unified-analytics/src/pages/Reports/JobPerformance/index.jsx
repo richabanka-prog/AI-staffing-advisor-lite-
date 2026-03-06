@@ -16,7 +16,7 @@ import { parseColumnsForTable, parsePinnedColumns } from '../apiHelpers';
 import { JOB_PERFORMANCE_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
 import { useGlobalDataStore } from '../../../stores/global';
-import { calculateColumnSize } from '../../../helpers/commonHelper';
+import { calculateColumnSize } from '../../../utils/helpers';
 
 const JOB_REQ_ID_KEY = "Job req ID";
 const EXPANSIONS_COLUMN = "No of expansions";

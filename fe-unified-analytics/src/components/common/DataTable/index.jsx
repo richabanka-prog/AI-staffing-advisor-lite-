@@ -62,6 +62,7 @@ const DataTable = ({
   const table = useReactTable({
     data,
     columns: cols,
+    enableColumnResizing: enableResizing,
     columnResizeMode: "onChange",
     columnResizeDirection: "ltr",
     getCoreRowModel: getCoreRowModel(),
@@ -185,7 +186,7 @@ const DataTable = ({
                 >
                   <Th
                     header={header}
-                    infoText={columns[index].infoText}
+                    infoText={cols[index]?.infoText}
                     isLastHeaderColumn={index === headers.length - 1}
                     render={flexRender}
                     sortingEnabled={sortingEnabled}
@@ -220,7 +221,7 @@ const DataTable = ({
           )}
           {!rows.length && !isLoading && (
             <tr>
-              <td colSpan={columns.length}>
+              <td colSpan={cols.length}>
                 {emptyStateWithSVG ? <EmptyContainer>
                   <EmptyStateWithSVG />
                 </EmptyContainer>

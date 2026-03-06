@@ -1,13 +1,16 @@
 import React from "react";
-import {
-  formatNumberThousandSeparated,
-  formatNumberThousandSeparatedWithoutCurrency,
-  getCurrencyKey,
-} from "../../../utils/helpers";
+import { calculateColumnSize, formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../utils/helpers";
 import { RightAlign } from "./styles";
 import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../constants/AppConstants";
 
 const NUMBER_TYPES = ["number", "percentage", "currency"];
+const RIGHT_ALIGN_TYPES = [...NUMBER_TYPES, "time"];
+
+const getColumnAlign = (col) => {
+  if (col.align && ["left", "right", "center"].includes(col.align)) return col.align;
+  if (RIGHT_ALIGN_TYPES.includes(col?.type) || col.alignRight) return "right";
+  return "left";
+};
 
 export const getOptionsFromFilters = ({ filters, filter }) => {
   const optionsString = filters?.[filter?.optionsKey] || "";
@@ -37,9 +40,11 @@ const parseSeconds = (secondsValue) => {
 
 export const getColumns = ({ data, config, filter }) => {
   if (!config || !config?.columns) return [];
-  if (!!config?.filters?.length && !filter) return [];
-  const currency = getCurrencyKey(data);
-  return config.columns.map((col) => ({
+  if (!!config?.filters?.length && !filter) return []
+  const currency = getCurrencyKey(data)
+  return config.columns.map((col) => {
+    const align = getColumnAlign(col);
+    return {
     header: () => {
       if (col.title.includes("$$")) {
         return (
@@ -60,6 +65,7 @@ export const getColumns = ({ data, config, filter }) => {
     },
     id: `${JSON.stringify(col)}`,
     backgroundColor: "#F9FAFB",
+    align,
     cell: (cell) => {
       if (!cell.getValue() && cell.getValue() !== 0) {
         if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
@@ -84,11 +90,9 @@ export const getColumns = ({ data, config, filter }) => {
       return <RightAlign>{formatted}</RightAlign>;
     },
     sortingFn: "alphanumeric",
-    size: !!col?.size
-      ? col.size
-      : col.type === "number"
-        ? SIMPLE_TABLE_WIDGET_COLUMN_SIZE.NUMBER
-        : "auto",
+    size: !!col?.size ? col.size : col.type === "number" ? SIMPLE_TABLE_WIDGET_COLUMN_SIZE.NUMBER : calculateColumnSize(col.title),
+    minSize: !!col?.size ? col.size : calculateColumnSize(col.title),
     infoText: col?.infoText || "",
-  }));
+  };
+  });
 };

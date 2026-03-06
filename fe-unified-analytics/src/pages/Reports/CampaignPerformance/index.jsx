@@ -15,7 +15,7 @@ import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers"
 import { CAMPAIGN_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
 import { useGlobalDataStore } from '../../../stores/global';
-import { calculateColumnSize } from '../../../helpers/commonHelper';
+import { calculateColumnSize } from '../../../utils/helpers';
 
 const CampaignPerformanceReport = ({
   filters,

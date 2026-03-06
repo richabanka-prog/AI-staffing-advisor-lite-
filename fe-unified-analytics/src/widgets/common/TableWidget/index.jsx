@@ -96,10 +96,28 @@ const TableWidget = ({ config, data, filters, onFilterChange, onDownload }) => {
       setSortSelection(config.sortOptions.find((item) => item.key === filters.sort));
   }, [filters, config?.sortOptions]);
 
+  useEffect(() => {
+    if (!config?.enableInfiniteScroll) setPage(1);
+  }, [data, config?.enableInfiniteScroll]);
+
+  useEffect(() => {
+    if (!!config && !!filters) {
+      const entityFilter = config?.filters?.find(f => f?.name === "entity")
+      const entityFilterOptions = options ? options : !!entityFilter?.getOptionsFromFilters ? filters?.[entityFilter?.optionsKey] : entityFilter?.options
+      const selected = entityFilterOptions?.find(o => o?.key === filters[entityFilter?.name])
+      if (!selected) return;
+      setSelectedFilter({
+        [entityFilter?.name]: selected
+      })
+    }
+  }, [filters, config, options])
+
   const totalRows = data?.[0]?.["Row Count"] || data?.length || 0;
 
+  const useInfiniteScrollMode = !!config?.enableInfiniteScroll;
+
   return (
-    <TableWidgetContainer showAllEntries={!!config?.showAllEntries}>
+    <TableWidgetContainer useInfiniteScrollMode={useInfiniteScrollMode}>
       <Header>
         <TitleSubtitleContainer>
           <TitleContainer>

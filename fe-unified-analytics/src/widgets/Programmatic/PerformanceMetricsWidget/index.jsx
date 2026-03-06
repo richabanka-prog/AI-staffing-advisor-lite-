@@ -24,15 +24,13 @@ import { parseMetricsData } from "./helpers";
 import {
   getDataTableColumns,
   getVisibleColumnDefaults,
-  PERF_METRICS_COLUMN_DEFAULTS,
   PERF_METRICS_DEFAULT_SELECTIONS,
   parseColumnOrderByColumns,
   parsePinnedColumns,
 } from "./columnHelpers";
-import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getCurrencyKey } from "../../../utils/helpers";
 import Mixpanel from "../../../services/MixPanel";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 import Button from "../../../components/common/Button";
 
 const PerformanceMetrics = ({
@@ -141,8 +139,7 @@ const PerformanceMetrics = ({
               selected={level}
               className="Table-dropdown"
               onChange={handleLevelChange}
-              customOptionStyle={getCustomOptionStyle()}
-              customOptionsContainerStyle={getCustomOptionsContainerStyle()}
+              customOptionsContainerStyle={{ minWidth: "100%" }}
             />
           </div>
           <PerformanceFilters
@@ -165,11 +162,15 @@ const PerformanceMetrics = ({
               name="columns"
               onClick={() => toggleColumnSelection(true)}
               style={{ cursor: "pointer" }}
+              height="24"
+              width="24"
             />
-            <Button
-              icon="download-dark"
+            <Icon
+              name="download-dark"
               onClick={onDownload}
-              style={{ cursor: "pointer", border: "none", boxShadow: "none", padding: "0" }}
+              height="18"
+              width="18"
+              style={{ cursor: "pointer" }}
             />
           </div>
         </SubHeaderContainer>

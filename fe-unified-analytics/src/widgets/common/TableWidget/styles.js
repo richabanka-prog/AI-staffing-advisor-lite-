@@ -42,7 +42,6 @@ export const FiltersContainer = styled.div`
   gap: 1rem;
 `;
 export const Body = styled.div`
-  height: 100%;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -62,7 +61,6 @@ export const TableContainer = styled.div`
 `;
 export const RightAlign = styled.div`
   text-align: right;
-  flex: 1;
 `;
 export const PaginationContainer = styled.div`
   display: flex;

@@ -68,12 +68,14 @@ export const buildFilterProps = ({ filters, config }) => {
 };
 
 export const CONFIG = {
-  showTitle: true,
-  title: "Page wise metrics",
-  sortSelection: true,
-  sortFilterKey: "pageWiseMetricsSort",
-  showAllEntries: true,
-  columns: [
+  "showTitle": true,
+  "title": "Page wise metrics",
+  "sortSelection": true,
+  "sortFilterKey": "pageWiseMetricsSort",
+  "tableHeight": "50vh",
+  "enableInfiniteScroll": true,
+  "enableResizing": true,
+  "columns": [
     {
       title: "Page",
       key: "Page Name",

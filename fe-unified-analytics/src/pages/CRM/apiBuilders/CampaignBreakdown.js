@@ -68,11 +68,14 @@ export const buildFilterProps = ({ filters, config }) => {
 };
 
 export const CONFIG = {
-  showTitle: true,
-  title: "Campaign breakdown",
-  sortSelection: true,
-  sortFilterKey: "campaignBreakdownSort",
-  columns: [
+  "showTitle": true,
+  "title": "Campaign breakdown",
+  "sortSelection": true,
+  "sortFilterKey": "campaignBreakdownSort",
+  "tableHeight": "50vh",
+  "enableInfiniteScroll": true,
+  "enableResizing": true,
+  "columns": [
     {
       title: "Campaign",
       key: "Campaign",

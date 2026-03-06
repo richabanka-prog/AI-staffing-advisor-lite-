@@ -70,8 +70,11 @@ const config = {
   subtitle: "Detailed breakdown of chatbot effectiveness across different categories",
   infoText: "Metrics are shown only for job categories with completed applications.",
   searchEnabled: true,
-  searchPlaceholder: "Search by job category",
-  columns: [
+  "searchPlaceholder": "Search by job category",
+  "tableHeight": "50vh",
+  "enableInfiniteScroll": true,
+  "enableResizing": true,
+  "columns": [
     {
       title: "Job category",
       key: "Job Category",

@@ -14,7 +14,7 @@ import { formatUAData } from "../../../utils/helpers";
 import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
 import { useGlobalDataStore } from "../../../stores/global";
-import { calculateColumnSize } from "../../../helpers/commonHelper";
+import { calculateColumnSize } from "../../../utils/helpers";
 
 const JobSponsorshipReport = ({
   filters,

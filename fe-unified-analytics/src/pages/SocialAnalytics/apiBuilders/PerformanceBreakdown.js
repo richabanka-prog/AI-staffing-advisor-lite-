@@ -69,10 +69,13 @@ export const buildFilterProps = ({ filters, config }) => {
 };
 
 export const CONFIG = {
-  showTitle: true,
-  title: "Performance breakdown by",
-  optionSelection: true,
-  columns: [
+  "showTitle": true,
+  "title": "Performance breakdown by",
+  "optionSelection": true,
+  "tableHeight": "50vh",
+  "enableInfiniteScroll": true,
+  "enableResizing": true,
+  "columns": [
     {
       title: "$$1",
       key: "$$1",

@@ -13,7 +13,7 @@ import {
 } from "./styles";
 import Icon from "../../../components/common/Icon";
 import { DATE_OPTIONS } from "../../../constants/AppConstants";
-import { calculateColumnSize } from "../../../helpers/commonHelper";
+import { calculateColumnSize } from "../../../utils/helpers";
 
 const BUDGET_PROGRESS_FILL_COLOR = "#303F9F";
 const BUDGET_PROGRESS_OVERFILL_COLOR = "#D32F2F";
