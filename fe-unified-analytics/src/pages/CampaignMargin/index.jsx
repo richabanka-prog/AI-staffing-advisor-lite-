@@ -13,6 +13,7 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { useShallow } from "zustand/react/shallow";
 import { LOCAL_STORAGE_KEYS, GLOBAL_FILTER_KEYS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../../constants/AppConstants";
 import Locked from "../../components/common/Locked";
+import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
 
 const SOCIAL_ANALYTICS_BANNER = "SocialAnalytics.png";
 
@@ -49,7 +50,7 @@ const CampaignManager = () => {
     marginStatus: "all"
   });
 
-  const { data: campaignsResponse, isPending } = useFetchCampaigns({
+  const { data: campaignsResponse, isLoading } = useFetchCampaigns({
     clientId: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID], // Pass actual clientId, not boolean
     enabled: !!globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] // Only enable when clientId exists
   });
