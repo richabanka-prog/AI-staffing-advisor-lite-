@@ -8,6 +8,7 @@ import {
   StatContainer,
 } from "./styles";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
+import { Box } from "@mui/material";
 
 const ClickableProgressBarList = ({
   data,
@@ -23,7 +24,7 @@ const ClickableProgressBarList = ({
 
   return (
     <ProgressBarListContainer>
-      {data.length > 0 ? (
+      {[].length > 0 ? (
         data.map((dataObj) => (
           <StatContainer
             key={dataObj.name}
@@ -51,7 +52,12 @@ const ClickableProgressBarList = ({
           </StatContainer>
         ))
       ) : (
-        <EmptyStateWithSVG />
+        <EmptyStateWithSVG
+          text="No orders to show here"
+          subtext="Looks like there are currently no orders available. Check back later for updates!"
+          height={110}
+          width={140}
+        />
       )}
     </ProgressBarListContainer>
   );

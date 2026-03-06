@@ -248,6 +248,7 @@ const DetailedInsights = ({
         payload: null,
         apiIdentifier: widgetId || "disabled",
         enabled: false,
+        productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
       };
     }
     const filters = {
@@ -271,6 +272,7 @@ const DetailedInsights = ({
       payload: payloadResult,
       apiIdentifier: widgetId,
       enabled: firstOrderId != null && firstOrderId !== "",
+      productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
     };
   }, [
     personaType,

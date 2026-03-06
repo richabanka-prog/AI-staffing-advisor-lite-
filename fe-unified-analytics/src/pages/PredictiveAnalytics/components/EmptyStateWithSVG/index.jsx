@@ -1,14 +1,18 @@
 import React from "react";
 import { EmptyContainer } from "./styles";
 
-const EmptyStateSVG = () => {
+const DEFAULT_WIDTH = 193;
+const DEFAULT_HEIGHT = 156;
+
+const EmptyStateSVG = ({ width = DEFAULT_WIDTH, height = DEFAULT_HEIGHT }) => {
   return (
     <svg
-      width="193"
-      height="156"
+      width={width}
+      height={height}
       viewBox="0 0 193 156"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      style={{ display: "block" }}
     >
       <path
         fillRule="evenodd"
@@ -92,7 +96,6 @@ const TITLE_STYLE = {
   color: "#1A202C",
   lineHeight: "28px",
   textAlign: "center",
-  width: "450px"
 };
 
 const SUBTEXT_STYLE = {
@@ -101,14 +104,31 @@ const SUBTEXT_STYLE = {
   color: "#718096",
   lineHeight: "20px",
   textAlign: "center",
-  width: "450px"
 };
 
-const EmptyStateWithSVG = ({ text = "No data to display", subtext }) => {
+const EmptyStateWithSVG = ({
+  text = "No data to display",
+  subtext,
+  width,
+  height,
+  containerHeight = "100%",
+  containerWidth = "100%",
+}) => {
+  const containerStyle = {
+    height: containerHeight,
+    width: containerWidth,
+  };
   return (
-    <EmptyContainer>
-      <EmptyStateSVG />
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
+    <EmptyContainer style={containerStyle}>
+      <EmptyStateSVG width={width} height={height} />
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: 16,
+        }}
+      >
         {text ? <div style={TITLE_STYLE}>{text}</div> : null}
         {subtext ? <div style={SUBTEXT_STYLE}>{subtext}</div> : null}
       </div>

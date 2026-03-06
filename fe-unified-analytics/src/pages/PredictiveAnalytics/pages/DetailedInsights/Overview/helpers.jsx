@@ -137,10 +137,6 @@ export const getOverviewWidget = ({ dashboards, insight }) => {
   const detailedInsightsWidget = dashboards?.find((dashboard) =>
     dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP[tag].identifierKey),
   );
-  console.log(
-    { dashboards, detailedInsightsWidget, tag },
-    "detailedInsightsWidget",
-  );
   return {
     ...detailedInsightsWidget,
     ...WIDGETS_CONFIG_MAP[tag],
@@ -163,6 +159,7 @@ export const getTimelineWidget = ({ dashboards }) => {
 
 export const buildPayload = ({ filters, widgetId }) => {
   const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey;
+  console.log({ productId, widgetId, filters }, "filtershhidgetId");
   const queryKey = [widgetId, filters];
   const payload = { filters };
   return {
@@ -217,6 +214,7 @@ export const constructSections = ({
   onSearchTableTextChange,
   setShouldScrollToTable,
 }) => {
+  console.log({ insight }, "insightjj");
   if (!insight) return [];
   const tag = insight.tag;
   const category = insight?.Category;

@@ -18,7 +18,7 @@ const constructMiniChart = (data, config) => {
   if (!data?.length || !config) return null;
 
   const sortedData = [...data].sort(
-    (a, b) => new Date(a[config.dateKey]) - new Date(b[config.dateKey])
+    (a, b) => new Date(a[config.dateKey]) - new Date(b[config.dateKey]),
   );
 
   const isEmpty = sortedData.every((item) => !item[config.key]);
@@ -57,8 +57,8 @@ const constructMiniChart = (data, config) => {
       // tickLength: 0,
       // visible: false,
       lineColor: "#C5CAE9",
-        lineWidth: 1,
-        tickLength: 0,
+      lineWidth: 1,
+      tickLength: 0,
     },
     tooltip: {
       // enabled: true,
@@ -77,7 +77,7 @@ const constructMiniChart = (data, config) => {
       style: {
         opacity: 1,
         fontSize: "10px",
-        zIndex: 999
+        zIndex: 999,
       },
       shape: "callout",
       formatter: function () {
@@ -129,7 +129,7 @@ const calculateChange = (data, config) => {
   if (!data?.length || data.length < 2) return null;
 
   const sortedData = [...data].sort(
-    (a, b) => new Date(a[config.dateKey]) - new Date(b[config.dateKey])
+    (a, b) => new Date(a[config.dateKey]) - new Date(b[config.dateKey]),
   );
 
   // Get the latest value
@@ -167,13 +167,13 @@ const calculateChange = (data, config) => {
       ? Math.abs(diff).toFixed(1)
       : Math.abs(Math.round(diff)).toString();
 
-  const compareValueString = () => { 
+  const compareValueString = () => {
     if (config.key === "Average Time to Fill(in days)") {
       return `(${Math.abs(Math.round(compareValue))}d)`;
     }
     if (config.key === "Fill Probability") {
       // Format as percentage with 1 decimal, strip trailing zeros
-      return `(${parseFloat((compareValue * 100).toFixed(1))})`;
+      return `(${parseFloat((compareValue * 100).toFixed(1))}%)`;
     }
     return "";
   };
@@ -182,8 +182,6 @@ const calculateChange = (data, config) => {
     icon,
   };
 };
-
-
 
 /**
  * Parses trend data for the Time & Probability widget
@@ -201,7 +199,7 @@ export const parseTrendStatList = ({ data, config }) => {
 
   // Sort by date
   const sortedData = [...currentData].sort(
-    (a, b) => new Date(a[config.dateKey]) - new Date(b[config.dateKey])
+    (a, b) => new Date(a[config.dateKey]) - new Date(b[config.dateKey]),
   );
 
   // Get the latest item for current values
