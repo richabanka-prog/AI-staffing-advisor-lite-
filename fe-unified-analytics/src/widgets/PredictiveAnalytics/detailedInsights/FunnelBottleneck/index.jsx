@@ -105,7 +105,7 @@ const FunnelBottleneck = ({
                       {
                         !!stat?.drop && (
                           <DropContainer>
-                            <Icon name="redDown" />
+                            <Icon name="redDown" height="6" width="10" />
                             <Drop>{stat.drop}</Drop>
                           </DropContainer>
                         )
@@ -116,7 +116,7 @@ const FunnelBottleneck = ({
                       {
                         !!stat?.overallDrop && (
                           <DropContainer>
-                            <Icon name="redDown" />
+                            <Icon name="redDown" height="6" width="10" />
                             <Drop>{stat.overallDrop}</Drop>
                           </DropContainer>
                         )
