@@ -18,7 +18,8 @@ export const StatContainer = styled.div`
 export const LabelContainer = styled.div`
   display: flex;
   width: 100%;
-  gap: 0.25rem;  
+  gap: 0.25rem;
+  align-items: center;
 `;
 
 export const ProgressBarContainer = styled.div`
