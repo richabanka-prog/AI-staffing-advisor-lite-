@@ -91,7 +91,7 @@ const AdvancedFilters = ({
 
   const {
     data: { data: { data: jobSuggestions = [] } = {} } = {},
-    isPending: isJobSuggestionsLoading
+    isLoading: isJobSuggestionsLoading
   } = useFetchJobsSuggestions(
     buildJobFilterPayload(globalFilters, currentFilter, jobSearchText)
   );
