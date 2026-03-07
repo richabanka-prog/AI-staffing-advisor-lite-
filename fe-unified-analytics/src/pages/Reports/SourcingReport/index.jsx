@@ -12,11 +12,11 @@ import { formatUAData, getCurrencySign } from '../../../utils/helpers'
 import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from "../apiHelpers"
 import { CAMPAIGN_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 import { useGlobalDataStore } from '../../../stores/global';
-import mainData from "../hca_sample_data.json"
-import inProgressData from "../in_progress_report.json"
-import scheduledHiresData from "../scheduled_hires_report.json"
-import weeklyData from "../weekly_report.json"
-import monthlyData from "../monthly_report.json"
+import mainData from "./hca_sample_data.json"
+import inProgressData from "./in_progress_report.json"
+import scheduledHiresData from "./scheduled_hires_report.json"
+import weeklyData from "./weekly_report.json"
+import monthlyData from "./monthly_report.json"
 import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 
 const SourcingReport = ({

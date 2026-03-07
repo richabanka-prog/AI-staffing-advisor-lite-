@@ -55,8 +55,6 @@ const getChartData = (data, config) => {
   const candleStickData = [];
   let maxDataValue = 0;
 
-  console.log({ data })
-
   data.forEach((item, index) => {
     const timestamp = Date.parse(item[config?.dateKey || "date"]) || index;
     const open = item[config?.openKey || "open"] || (48 + Math.random() * 8);

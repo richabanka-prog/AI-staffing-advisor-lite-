@@ -215,7 +215,7 @@ export const CRM_IDENTIFIERS = {
     productTitle: CRM_PRODUCT_TITLE,
     productText: CRM_PRODUCT_TEXT
   },
-  isActive: (location) => location.pathname === `${PLATFORM_ANALYTICS_ROUTE}/campaigns`,
+  isActive: (location) => location.pathname === CRM_ROUTE,
   isLocked: (products) => {
     return !products?.length ||
       !products.find(item => item.productKey === CRM_IDENTIFIERS.productKey)
