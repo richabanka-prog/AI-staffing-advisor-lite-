@@ -21,7 +21,7 @@ import Chart from "../../../../../components/common/Chart";
 import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState";
 
 import { constructChart, getLegends } from "./helpers";
-import DetailedInsights from "../../../../../components/common/DetailedInsights";
+import DetailedInsightsLink from "../../../../../components/common/DetailedInsightsLink";
 import Modal from "../../../../../components/common/Modal";
 import Dialog from "../../../../../components/common/Dialog";
 import WorkfrontDetailedInsight from "./WorkfrontDetailedInsight";
@@ -73,7 +73,7 @@ const WorkfrontTicketsWidget = ({ config, data }) => {
             toggleDetailedInsights(true);
           }}
         >
-          <DetailedInsights disabled={false} />
+          <DetailedInsightsLink disabled={false} />
         </DetailedInsightsContainer>
       </Footer>
       {detailedInsightsOpen && (

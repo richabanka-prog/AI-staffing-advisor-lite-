@@ -65,7 +65,7 @@ const DEMO_SUGGESTIONS = {
 const AdvancedFilters = ({
   tab = "overview",
   value = [],
-  onChange = () => {},
+  onChange = () => { },
   disabled = false,
 }) => {
 
@@ -125,7 +125,7 @@ const AdvancedFilters = ({
 
   return (
     <AdvancedFilterContainer>
-      <Icon name="filter" alt="filter" className="FilterIcon" />
+      <Icon name="filter" alt="filter" className="FilterIcon" height="24" width="16" />
       <FilterContainer ref={containerRef}>
         {
           selectedFilters?.map((item, index) => (
@@ -155,7 +155,7 @@ const AdvancedFilters = ({
             </MoreFilter>
           )
         }
-         {
+        {
           isFilterSelectionOpen && (
             <SearchFilter
               options={availableFilters}
@@ -172,21 +172,21 @@ const AdvancedFilters = ({
         {
           isExtendedFiltersOpen && (
             <AutocompleteSearch
-                suggestions={DEMO_SUGGESTIONS[currentFilter?.key]}
-                title={currentFilter?.title}
-                style={{ left: getPosition() }}
-                filters={EXTENDED_FILTERS}
-                selected={clickedLabel}
-                suggestionsEnabled={false}
-                className="ExtendedFilter"
-                isLoading={false}
-                onClose={() => {
-                  toggleExtendedFilters(false)
-                }}
-                onSubmit={handleExtendedFilterSelection}
-                onTextChange={(text) => setSearchText(text)}
-                onSelect={() => { }}
-              />
+              suggestions={DEMO_SUGGESTIONS[currentFilter?.key]}
+              title={currentFilter?.title}
+              style={{ left: getPosition() }}
+              filters={EXTENDED_FILTERS}
+              selected={clickedLabel}
+              suggestionsEnabled={false}
+              className="ExtendedFilter"
+              isLoading={false}
+              onClose={() => {
+                toggleExtendedFilters(false)
+              }}
+              onSubmit={handleExtendedFilterSelection}
+              onTextChange={(text) => setSearchText(text)}
+              onSelect={() => { }}
+            />
           )
         }
       </FilterContainer>

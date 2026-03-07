@@ -1,7 +1,7 @@
 import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from '../../../../../components/common/ChartTooltip';
-import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from '../../../../../utils/helpers';
+import { formatNumberThousandSeparatedWithoutCurrency } from '../../../../../utils/helpers';
 import { formatDateForWidget, parseDateToCurrentTimezone } from '../../../../../utils/dateHelpers';
 import { InnerText, SubInnerText } from './styles';
 
@@ -74,7 +74,7 @@ export const constructPieChartOptions = ({ data, config, totalQuestions, uiConfi
   return {
     chart: {
       type: "pie",
-      height: getChartHeight(uiConfig?.width, config, 120, 180, 160),
+      height: config?.chartHeight || 160,
       width: 200,
       spacing: [0, 40, 0, 0],
     },

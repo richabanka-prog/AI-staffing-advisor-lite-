@@ -3,9 +3,9 @@ import Highcharts from "highcharts";
 import HSMap from "highcharts/modules/map";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { isColorAxisRequired, formatUAData, getChartHeight, getCurrencyKey } from "../../../../../utils/helpers";
+import { isColorAxisRequired, formatUAData, getCurrencyKey } from "../../../../../utils/helpers";
 import ChartTooltip from "../../../../../components/common/ChartTooltip";
-import JOVEO_COUNTRIES_LIST from "../../../../../constants/countriesList";
+import JOVEO_COUNTRIES_LIST from "../../../../../constants/Countries";
 import { DEVICE_SIZES_PX } from "../../../../../constants/AppConstants";
 
 HSMap(Highcharts);
@@ -151,7 +151,7 @@ export const constructDemographicChart = async ({
     chart: {
       map: mapData,
       width: !!config?.showLegends ? 350 : null,
-      height: 280,
+      height: config?.chartHeight || 280,
       spacing:
         !!uiConfig &&
           !!uiConfig.width &&

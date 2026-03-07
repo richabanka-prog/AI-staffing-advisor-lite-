@@ -6,7 +6,6 @@ import ChartTooltip from "../../../../../components/common/ChartTooltip";
 import {
   formatNumberThousandSeparatedWithoutCurrency,
   formatUAData,
-  getChartHeight,
   getCurrencyKey,
   getYAxisLabel,
 } from "../../../../../utils/helpers";
@@ -31,29 +30,29 @@ export const getOthers = (data) => {
   const firstSeven = data.slice(0, 10);
   const others = data.slice(10);
 
-    const othersSummary = others.reduce((acc, division) => {
-      acc.applications += division.applications;
-      acc.rsvps += division.rsvps;
-      acc.leads += division.leads;
-      acc.hires += division.hires;
-      acc.costPerRsvp += division.costPerRsvp;
-      acc.costPerLead += division.costPerLead;
-      acc.eventsCount += division.eventsCount;
-      return acc;
-    }, {
-      name: "Others",
-      applications: 0,
-      rsvps: 0,
-      leads: 0,
-      hires: 0,
-      costPerRsvp: 0,
-      costPerLead: 0,
-      eventsCount: 0
-    });
-  
-    othersSummary.costPerRsvp /= others.length;
-    othersSummary.costPerLead /= others.length;
-  
+  const othersSummary = others.reduce((acc, division) => {
+    acc.applications += division.applications;
+    acc.rsvps += division.rsvps;
+    acc.leads += division.leads;
+    acc.hires += division.hires;
+    acc.costPerRsvp += division.costPerRsvp;
+    acc.costPerLead += division.costPerLead;
+    acc.eventsCount += division.eventsCount;
+    return acc;
+  }, {
+    name: "Others",
+    applications: 0,
+    rsvps: 0,
+    leads: 0,
+    hires: 0,
+    costPerRsvp: 0,
+    costPerLead: 0,
+    eventsCount: 0
+  });
+
+  othersSummary.costPerRsvp /= others.length;
+  othersSummary.costPerLead /= others.length;
+
   return [...firstSeven, othersSummary];
 }
 
@@ -282,29 +281,29 @@ export const constructChart = ({
       },
       ...(!!displayKey2
         ? [
-            {
-              min: 0,
-              type: "linear",
-              title: {
-                text: getYAxisLabel(displayKey2, currencyKey),
-                enabled: true,
-              },
-              labels: {
-                style: {
-                  color: "#777777",
-                  zIndex: 2,
-                },
-                formatter: function () {
-                  const val = this.value;
-                  return formatNumberThousandSeparatedWithoutCurrency(
-                    val,
-                    "compact"
-                  );
-                },
-              },
-              opposite: true,
+          {
+            min: 0,
+            type: "linear",
+            title: {
+              text: getYAxisLabel(displayKey2, currencyKey),
+              enabled: true,
             },
-          ]
+            labels: {
+              style: {
+                color: "#777777",
+                zIndex: 2,
+              },
+              formatter: function () {
+                const val = this.value;
+                return formatNumberThousandSeparatedWithoutCurrency(
+                  val,
+                  "compact"
+                );
+              },
+            },
+            opposite: true,
+          },
+        ]
         : []),
     ],
     legend: {
@@ -331,26 +330,26 @@ export const constructChart = ({
 };
 
 export const constructPieChart = ({ data, selectedFilter, config }) => {
-   if (!data?.length || !config) return null;
-   const colors = config.colors;
+  if (!data?.length || !config) return null;
+  const colors = config.colors;
 
-   const total = data.reduce((acc, item) => acc + item[config.eventsCountKey], 0);
- 
-   return {
-     chart: {
-       type: "pie",
-       height: 400,
-       width: 600,
+  const total = data.reduce((acc, item) => acc + item[config.eventsCountKey], 0);
+
+  return {
+    chart: {
+      type: "pie",
+      height: 400,
+      width: 600,
       //  spacing: [10, 140, 10, 0],
-       spacing: [0, 0, 0, 0],
-     },
-     credits: {
-       enabled: false,
-     },
-     title: {
-       text: null,
-     },
-     subtitle: {
+      spacing: [0, 0, 0, 0],
+    },
+    credits: {
+      enabled: false,
+    },
+    title: {
+      text: null,
+    },
+    subtitle: {
       useHTML: true,
       text: renderToStaticMarkup(
         <div>
@@ -366,44 +365,44 @@ export const constructPieChart = ({ data, selectedFilter, config }) => {
         overflowWrap: 'break-word'
       }
     },
-     tooltip: {
-       useHTML: true,
-       enabled: true,
-       backgroundColor: "rgba(31, 31, 31, 0.9)",
-       formatter: function () {
-         const name = this.key;
-         const value = formatNumberThousandSeparatedWithoutCurrency(this.y, "compact");
-         return renderToStaticMarkup(
-           <ChartTooltip title={name} value={value} />
-         );
-       },
-     },
-     plotOptions: {
-       series: {
-         dataLabels: [
-           {
-             enabled: true,
-             formatter: function () {
-               return `<p style="word-wrap: break-word;">
+    tooltip: {
+      useHTML: true,
+      enabled: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      formatter: function () {
+        const name = this.key;
+        const value = formatNumberThousandSeparatedWithoutCurrency(this.y, "compact");
+        return renderToStaticMarkup(
+          <ChartTooltip title={name} value={value} />
+        );
+      },
+    },
+    plotOptions: {
+      series: {
+        dataLabels: [
+          {
+            enabled: true,
+            formatter: function () {
+              return `<p style="word-wrap: break-word;">
                          <p style="font-size: 12px; font-weight: 500; color: #777777;">${this.key}</div>
                          <p style="font-size: 12px; font-weight: 500; color: #777777;">(${this.y})</div>
                        </p>`;
-             },
-           },
-         ],
-         size: "60%",
-         innerSize: "60%",
-       },
-     },
-     series: [{
-       name: "Events",
-       data: data.map((item) => {
-         return {
-         name: item[config.xAxisKey],
-         y: item[config.eventsCountKey],
-         color: colors[data.indexOf(item) % colors.length],
-       }
-       }),
-     }],
-   };
- };
+            },
+          },
+        ],
+        size: "60%",
+        innerSize: "60%",
+      },
+    },
+    series: [{
+      name: "Events",
+      data: data.map((item) => {
+        return {
+          name: item[config.xAxisKey],
+          y: item[config.eventsCountKey],
+          color: colors[data.indexOf(item) % colors.length],
+        }
+      }),
+    }],
+  };
+};

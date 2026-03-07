@@ -2,7 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../../../components/common/ChartTooltip";
-import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getChartHeight, getCurrencyKey } from "../../../../../utils/helpers";
+import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../../../utils/helpers";
 
 /**
  * Parse data for the pie chart using new flat API format
@@ -73,7 +73,7 @@ export const constructChartDataAndLegends = (data, selectedFilter, uiConfig, con
   if (!data?.length) return null;
   const currency = data[0]?.currency;
 
-  const chartHeight = config?.chartHeight || getChartHeight(uiConfig?.width, config, 180, 200, 200);
+  const chartHeight = config?.chartHeight || 200;
   const valueKey = config?.valueKey || "value";
   return {
     options: {

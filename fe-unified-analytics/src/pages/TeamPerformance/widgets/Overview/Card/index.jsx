@@ -53,6 +53,8 @@ const StatsCard = ({
                   <Icon
                     name={diffIcon}
                     alt={diffIcon}
+                    height="6"
+                    width="10"
                     style={{
                       marginRight: "0.25rem",
                     }}

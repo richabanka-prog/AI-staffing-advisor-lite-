@@ -7,7 +7,6 @@ import {
   formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
   formatUAData,
-  getChartHeight,
   getCurrencyKey,
 } from "../../../../../utils/helpers";
 import { formatDateForWidget } from "../../../../../utils/dateHelpers";
@@ -86,7 +85,7 @@ const getActualValueForCurrent = (data, config, dataMap, currency = "usd") => {
   }
   // type: number, currency
   if (dataMap?.type === "number") {
-    return formatNumberThousandSeparatedWithoutCurrency(parsed, "standard", 0 , 2);
+    return formatNumberThousandSeparatedWithoutCurrency(parsed, "standard", 0, 2);
   }
   if (dataMap?.type === "currency") {
     return formatNumberThousandSeparated(
@@ -97,7 +96,7 @@ const getActualValueForCurrent = (data, config, dataMap, currency = "usd") => {
       2
     )
   }
-  
+
 }
 
 const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
@@ -167,7 +166,7 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
   return {
     "chart": {
       "type": "areaspline",
-      "height": getChartHeight(uiConfig?.width, config, 70, 70, 70),
+      "height": config?.chartHeight || 70,
       "width": 120,
     },
     "credits": {

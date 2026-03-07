@@ -35,7 +35,6 @@ import WidgetDownload from "../../../../../components/common/WidgetDownload";
 import Icon from "../../../../../components/common/Icon";
 
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../../../helpers/eventHandler";
 
 const MAX_COUNTRIES = 7;
 
@@ -84,20 +83,10 @@ const GeographicDistributionWidget = ({
   const onFilterChange = (option) => {
     setFilter(option);
     setChartOptions(null);
-    onTrackMixPanelEvent("Geographic Distribution Option Selected", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Option Selected": option?.display,
-      "Country Selected": selectedCountry?.display,
-    });
   };
 
   const onCountryChangeLocal = (option) => {
     setSelectedCountry(option);
-    onTrackMixPanelEvent("Geographic Distribution Option Selected", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Option Selected": filter?.display,
-      "Country Selected": option?.display,
-    });
     setChartOptions(null);
   };
 
@@ -307,11 +296,6 @@ const GeographicDistributionWidget = ({
                 selected={isCountryDropdownOpen ? MORE_OPTION : selectedCountry}
                 onChange={(option) => {
                   onCountryFilterChange(option);
-                  onTrackMixPanelEvent("Geographic Distribution Option Selected", {
-                    [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-                    "Screen name": "Detailed Insights Page",
-                    "Country Selected": option?.display
-                  });
                 }}
                 uiConfig={uiConfig}
               />
@@ -325,14 +309,6 @@ const GeographicDistributionWidget = ({
                     options={dropdownOptions}
                     onChange={(option) => {
                       onCountryFilterChange(option);
-                      onTrackMixPanelEvent(
-                        "Geographic Distribution Option Selected",
-                        {
-                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-                          "Screen name": "Detailed Insights Page",
-                          "Country Selected": option?.display
-                        }
-                      );
                     }}
                     onClose={() => toggleCountryDropdown(false)}
                     customOptionsContainerStyle={{

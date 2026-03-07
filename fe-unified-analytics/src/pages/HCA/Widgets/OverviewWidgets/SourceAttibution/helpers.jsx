@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getChartHeight, getCurrencyKey, getYAxisLabel } from "../../../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getCurrencyKey, getYAxisLabel } from "../../../../../utils/helpers";
 
 const COLUMN_COLOR = "#6E78D9";
 const LINE_COLOR = "#30388D80";
@@ -26,7 +26,7 @@ export const constructChartOptions = ({
   return {
     chart: {
       type: "bar",
-      height: getChartHeight(uiConfig?.width, config, 300, 300, 300),
+      height: config?.chartHeight || 300,
       // width: uiConfig?.width || 400,
     },
     title: {
@@ -50,14 +50,14 @@ export const constructChartOptions = ({
     yAxis: {
       min: 0,
       title: {
-         enabled: false,
+        enabled: false,
       },
       opposite: true,
       labels: {
         style: {
           color: "#777777",
         },
-        formatter: function() {
+        formatter: function () {
           const val = this.value;
           return formatNumberThousandSeparatedWithoutCurrency(val, "compact");
         },
@@ -66,7 +66,7 @@ export const constructChartOptions = ({
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
-      formatter: function() {
+      formatter: function () {
         const categoryName = this.key;
         const value = formatUAData({
           column: selectedMetric.title,
@@ -74,7 +74,7 @@ export const constructChartOptions = ({
           currency: currencyKey,
           type: "standard",
         });
-        
+
         return renderToStaticMarkup(
           <ChartTooltip
             title={categoryName}
@@ -99,7 +99,7 @@ export const constructChartOptions = ({
             fontSize: "11px",
             color: "#6E78D9",
           },
-          formatter: function() {
+          formatter: function () {
             return formatNumberThousandSeparatedWithoutCurrency(this.y, "compact");
           },
         },

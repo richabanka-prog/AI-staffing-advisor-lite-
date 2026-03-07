@@ -83,8 +83,6 @@ import {
   SOCIAL_ANALYTICS_REPORT_TITLE,
   REPORTS_TABS_SELECTED_LS_KEY,
   CRM_REPORT_TITLE,
-  // TOTAL_STATS_VIEW,
-  // SOURCING_REPORT_TITLE
 } from "../../constants/ReportsConstants"
 
 import {
@@ -112,7 +110,6 @@ import {
   CAREER_SITE_REPORT_ROUTE_IDENTIFIER,
   CRM_REPORT_ROUTE_IDENTIFIER,
   SOCIAL_ANALYTICS_REPORT_ROUTE_IDENTIFIER,
-  SOURING_REPORT_ROUTE_IDENTIFIER,
 } from '../../constants/AppRoutes';
 import { downloadReport } from '../../apiHandlers/reports';
 import {
@@ -1036,79 +1033,6 @@ const Reports = ({
                   toggleColumnSelection(!isColumnSelectionOpen)
                 }}
                   disabled={isLoading}
-                  onExternalSearchChange={handleFilterSearchTextChange}
-                  suggestionsFromParent={suggestions}
-                  fetchSuggestionsFromParent={selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE}
-                  className="AdvancedFilters_Reports"
-                />
-                <MobileFiltersContainer viewMode={viewMode}>
-                  <ButtonContainer>
-                    <Button
-                      text="Download and schedule"
-                      icon={scheduleDownloadOption?.name === SCHEDULE_DOWNLOAD_OPTIONS[0].name ? (isDownloadingReport ? "loading" : "download") : ""}
-                      type="submit"
-                      className={`Report__button ${isDownloadingReport ? " loading-svg" : ""}`}
-                      onClick={() => {
-                        toggleScheduleDownloadOptions(!isScheduleDownloadOptionsOpen);
-                      }}
-                    />
-                    <Button
-                      icon="arrow-down-solid"
-                      className="Report__button Report__button_dropdown-arrow"
-                      type="submit"
-                      onClick={() => {
-                        toggleScheduleDownloadOptions(!isScheduleDownloadOptionsOpen);
-                      }}
-                    />
-                    {
-                      isScheduleDownloadOptionsOpen && (
-                        <ButtonsDropdownContainer>
-                          {
-                            SCHEDULE_DOWNLOAD_OPTIONS.map(opt => (
-                              <Button
-                                key={opt.name}
-                                text={opt.name}
-                                type="submit"
-                                className="Report__button"
-                                onClick={() => {
-                                  if (opt.name === SCHEDULE_DOWNLOAD_OPTIONS[0].name) {
-                                    toggleReportDownloadForm(true)
-                                  }
-                                  setScheduleDownloadOption(opt)
-                                  toggleScheduleDownloadOptions(false)
-                                }}
-                              />
-                            ))
-                          }
-                        </ButtonsDropdownContainer>
-                      )
-                    }
-                  </ButtonContainer>
-                </MobileFiltersContainer>
-              </LeftFilters>
-            <RightFilters>
-              <FiltersContainer>
-                <SaveOrSchedule
-                  type="reports"
-                  filters={combinedFilters}
-                  columnSelections={columnsSelected}
-                  selectedTab={selectedTab}
-                  advancedFilters={advancedFilters}
-                  advancedFilterOptions={advancedFilterOptions}
-                  showAdvancedFiltersInForm={true}
-                />
-              </FiltersContainer>
-              <Datepicker
-                selected={selectedDate}
-                onChange={onDateChange}
-                disabled={isLoading}
-              />
-              {
-                columnSelectionEnabled &&
-                <SelectColumnButton onClick={() => {
-                  window.innerWidth <= DEVICE_SIZES_PX.MOBILE ? setIsColumnSelectionBottomModalOpen(true) : toggleColumnSelection(!isColumnSelectionOpen)
-                }}
-                  disabled={isLoading}
                 >
                   <Icon name="column" />
                   <span>Manage columns</span>
@@ -1118,23 +1042,6 @@ const Reports = ({
           </FilterContainer>
           <WidgetContainer>
             <Routes>
-              <Route path={SOURING_REPORT_ROUTE_IDENTIFIER} element={
-                <SourcingReport
-                  lookFilters={lookFilters}
-                  advancedFilters={advancedFilterOptions}
-                  columnSelections={columnsSelected}
-                  pinnedColumns={pinnedColumns}
-                  isDownloading={isDownloadingReport}
-                  page={page}
-                  onPageCountChange={(count) => {
-                    setPageCount(count)
-                    setPage(1)
-                  }}
-                  onPinnedColumnsChange={setPinnedColumns}
-                  onLoad={toggleLoading}
-                  onDownload={() => toggleReportDownloadForm(true)}
-                />
-              } />
               <Route path={CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
                 <CampaignPerformanceReport
                   filters={combinedFilters}
@@ -1312,8 +1219,7 @@ const Reports = ({
               </DownloadContainer>
             )
           }
-        </Content>)
-      }
+        </Content>)}
       {
         isColumnSelectionOpen && (
           <Modal position="center" className="ColumnSelectionModal" onClose={toggleColumnSelection}>

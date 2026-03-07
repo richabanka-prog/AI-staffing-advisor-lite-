@@ -21,7 +21,7 @@ import Title from '../../../../../components/common/Title';
 import Chart from '../../../../../components/common/Chart';
 import { constructPieChartOptions, constructLineChartOptions, getLegends } from './helpers';
 import WidgetEmptyState from '../../../../../components/common/WidgetEmptyState';
-import DetailedInsights from '../../../../../components/common/DetailedInsights';
+// import DetailedInsights from '../../../../../components/common/DetailedInsights';
 import WidgetDownload from '../../../../../components/common/WidgetDownload';
 import Tooltip from '../../../../../components/common/Tooltip';
 import Icon from '../../../../../components/common/Icon';

@@ -31,9 +31,8 @@ import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState"
 import { constructChartDataAndLegends, getScore, parseData } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../../../constants/AppConstants";
 import { getDropdownOptionsStyles } from "../../../../../utils/helpers";
-import { onTrackMixPanelEvent } from "../../../../../helpers/eventHandler";
 import WidgetDownload from "../../../../../components/common/WidgetDownload";
-import DetailedInsights from "../../../../../components/common/DetailedInsights";
+// import DetailedInsights from "../../../../../components/common/DetailedInsights";
 
 const DEFAULT_VIEW_MORE_DISABLED_TEXT =
   "Kindly choose a specific client to access detailed analytics.";
@@ -81,11 +80,6 @@ const PieChartWithLegendsWidget = ({
       });
     }
 
-    onTrackMixPanelEvent("Pie chart Option Selected", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-      "Screen name": config?.screenName || "",
-      "Option Selected": updatedDropdownValue?.display || updatedDropdownValue?.key,
-    });
   };
 
   useEffect(() => {

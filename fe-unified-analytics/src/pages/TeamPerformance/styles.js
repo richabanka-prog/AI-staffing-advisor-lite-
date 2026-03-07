@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { Body, StatsContainer, Stat } from "../../widgets/Programmatic/OverviewWidget/styles";
+// import { Body, StatsContainer, Stat } from "../../widgets/Programmatic/OverviewWidget/styles";
 
 export const TeamPerformanceContainer = styled.div`
   display: flex;
@@ -71,14 +71,4 @@ export const SkeletonContainer = styled.div`
   overflow: hidden;
   background-color: #ffffff;
   min-height: 350px;
-
-  ${Body} {
-    flex: 1;
-  }
-  ${StatsContainer} {
-    flex: 1;
-  }
-  ${Stat} {
-    flex: 1;
-  }
 `;

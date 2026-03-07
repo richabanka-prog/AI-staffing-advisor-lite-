@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../../utils/helpers";
 
 export const VIEW_MORE_DISABLED_TEXT =
   "Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple Mojo clients or instances.";
@@ -140,7 +140,7 @@ export const constructFunnelChart = (data, config, uiConfig) => {
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, config, 180, 200, 220),
+      height: config?.chartHeight || 220,
       margin: 0,
     },
     title: {

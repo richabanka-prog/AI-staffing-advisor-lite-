@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { Body, StatsContainer, Stat } from "../../widgets/Programmatic/OverviewWidget/styles";
 
 export const SourcerPerformanceContainer = styled.div`
   display: flex;
