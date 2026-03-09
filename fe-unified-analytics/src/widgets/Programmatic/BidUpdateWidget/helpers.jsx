@@ -8,7 +8,6 @@ import {
   getCurrencyKey,
   getCurrencySign,
   formatUAData,
-  getChartHeight,
   formatNumberThousandSeparatedWithoutCurrency,
 } from "../../../utils/helpers";
 
@@ -16,10 +15,10 @@ StockChart(Highcharts);
 
 export const parseStatsData = (data, config) => {
   if (!data?.length) return null;
-  
+
   const latestData = data[0] || {};
   const currencyKey = getCurrencyKey(data);
-  
+
   return {
     marketCPA: formatUAData({
       value: latestData[config?.marketCPAKey || "marketCPA"] || 56,
@@ -52,35 +51,33 @@ export const parseStatsData = (data, config) => {
 
 const getChartData = (data, config) => {
   if (!data?.length) return { candleStickData: [], maxDataValue: 0 };
-  
+
   const candleStickData = [];
   let maxDataValue = 0;
 
-  console.log({data})
-  
   data.forEach((item, index) => {
     const timestamp = Date.parse(item[config?.dateKey || "date"]) || index;
     const open = item[config?.openKey || "open"] || (48 + Math.random() * 8);
     const close = item[config?.closeKey || "close"] || (48 + Math.random() * 8);
-    
+
     // Track the maximum value in the data
     maxDataValue = Math.max(maxDataValue, open, close);
-    
+
     // Since we removed high/low, use open/close values for high/low
     const high = Math.max(open, close);
     const low = Math.min(open, close);
-    
+
     // Candlestick data format: [timestamp, open, high, low, close]
     candleStickData.push([timestamp, open, high, low, close]);
   });
-  
+
   return { candleStickData, maxDataValue };
 };
 
 export const constructChart = ({ data, config, uiConfig }) => {
   const { candleStickData, maxDataValue } = getChartData(data, config);
   const currencyKey = getCurrencyKey(data);
-  
+
   if (!candleStickData.length) {
     return null;
   }
@@ -88,13 +85,13 @@ export const constructChart = ({ data, config, uiConfig }) => {
   // Get marketCPA from the first data point
   const marketCPA = data[0]?.marketCPA || 56;
   const targetCPA = data[0]?.targetCPA || 48;
-  
+
   // Calculate Y-axis maximum as the max of marketCPA and data values, with some padding
   const yAxisMax = Math.max(marketCPA, maxDataValue) * 1.1; // Add 10% padding
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, config, 220, 280, 320),
+      height: config?.chartHeight || 320,
       width: null, // Allow responsive width
       backgroundColor: "transparent",
       marginRight: 60,

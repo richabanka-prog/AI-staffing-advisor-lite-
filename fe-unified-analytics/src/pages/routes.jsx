@@ -25,6 +25,10 @@ import {
   NOT_FOUND_ROUTE,
   CHATBOT_ANALYTICS_ROUTE,
   ROADMAP_ROUTE,
+  PLATFORM_ANALYTICS_ROUTE,
+  SOURCER_PERFORMANCE_ROUTE,
+  TEAM_PERFORMANCE_ROUTE,
+  HCA_ROUTE,
 } from "../constants/AppRoutes";
 
 const JobFeedInjestion = lazy(() => import("./JobFeedInjestion"));
@@ -45,6 +49,10 @@ const Reports = lazy(() => import("./Reports"));
 const Programmatic = lazy(() => import("./Programmatic"));
 const ChatbotAnalytics = lazy(() => import("./ChatbotAnalytics"));
 const Roadmap = lazy(() => import("./Roadmap"));
+const HCA = lazy(() => import("./HCA"));
+const PlatformAnalytics = lazy(() => import("./PlatformAnalytics"));
+const SourcerPerformance = lazy(() => import("./SourcerPerformance"));
+const TeamPerformance = lazy(() => import("./TeamPerformance"));
 
 import Loader from "../components/common/Loader";
 import Nav from "./Reports/Nav";
@@ -121,6 +129,10 @@ const RoutesPage = ({
       <Route path={JOB_SITE_ROUTE} element={<SuspendedRoute><CareerAndJobSite /></SuspendedRoute>} />
       <Route path={CHATBOT_ANALYTICS_ROUTE} element={<SuspendedRoute><ChatbotAnalytics /></SuspendedRoute>} />
       <Route path={CONVERSATIONAL_AI_FEEDBACK_ROUTE} element={<ConvAIFeedback />} />
+      <Route path={HCA_ROUTE} element={<SuspendedRoute><HCA /></SuspendedRoute>} />
+      <Route path={`${PLATFORM_ANALYTICS_ROUTE}/*`} element={<SuspendedRoute><PlatformAnalytics /></SuspendedRoute>} />
+      <Route path={SOURCER_PERFORMANCE_ROUTE} element={<SuspendedRoute><SourcerPerformance /></SuspendedRoute>} />
+      <Route path={TEAM_PERFORMANCE_ROUTE} element={<SuspendedRoute><TeamPerformance /></SuspendedRoute>} />
       <Route path={ERROR_ROUTE} element={<SuspendedRoute><ErrorPage /></SuspendedRoute>} />
       <Route
         path={ROADMAP_ROUTE}

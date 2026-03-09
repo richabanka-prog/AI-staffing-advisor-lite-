@@ -13,7 +13,7 @@ import {
 } from "./apiBuilders"
 
 const WIDGET_LOCAL_FILTERS = {
-  diversity: "Gender",
+  diversity: "gender",
 }
 
 export const WIDGETS_CONFIG_MAP = {

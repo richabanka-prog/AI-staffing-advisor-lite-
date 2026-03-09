@@ -1,0 +1,677 @@
+{
+  "metadata": {
+    "view": "main_dashboard",
+    "generated": "2025-06-23",
+    "filters": [
+      {
+        "title": "Job class",
+        "options": [
+          {
+            "title": "Nursing"
+          },
+          {
+            "title": "Physicians assistant"
+          },
+          {
+            "title": "Pharmacy"
+          },
+          {
+            "title": "Laboratory"
+          },
+          {
+            "title": "Occupational therapists"
+          }
+        ]
+      },
+      {
+        "title": "Job type",
+        "options": [
+          {
+            "title": "Hard to fill"
+          },
+          {
+            "title": "Easy to fill"
+          }
+        ]
+      },
+      {
+        "title": "Hospital",
+        "options": [
+          {
+            "title": "Hospital 1"
+          },
+          {
+            "title": "Hospital 2"
+          },
+          {
+            "title": "Hospital 3"
+          },
+          {
+            "title": "Hospital 4"
+          }
+        ]
+      },
+      {
+        "title": "Location",
+        "options": [
+          {
+            "title": "New York"
+          },
+          {
+            "title": "Los Angeles"
+          },
+          {
+            "title": "Chicago"
+          },
+          {
+            "title": "Houston"
+          }
+        ]
+      },
+      {
+        "title": "Sourcer performance",
+        "radioOptions": [
+          "Top 10 performers",
+          "Bottom 10 performers"
+        ],
+        "options": [
+          {
+            "title": "By sourcing volume"
+          },
+          {
+            "title": "By outreach activity"
+          },
+          {
+            "title": "By engagement score"
+          },
+          {
+            "title": "By time to source"
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": {
+      "active_sourcers": {
+        "title": "Active sourcers",
+        "value": 40,
+        "icon": "demand"
+      },
+      "average_roles_per_sourcer": {
+        "title": "Average candidates per sourcer",
+        "value": 24,
+        "icon": "live-jobs"
+      },
+      "time_to_source": {
+        "title": "Average time to source",
+        "value": "19 days",
+        "icon": "calendar-fill"
+      }
+    },
+    "insight": "Our 40 sourcers are averaging 24 candidates sourced per person this month. Nursing and allied health teams are carrying the heaviest loads, but we're seeing good momentum in pharmacy and radiology."
+  },
+  "sourcing_summary": {
+    "candidates_outreached": {
+      "title": "Candidates outreached",
+      "current_month": "3,335/4,980",
+      "diff": 245,
+      "icon": "hires"
+    },
+    "candidates_sourced": {
+      "title": "Candidates sourced",
+      "current_month": "905/955",
+      "diff": 12,
+      "icon": "profile-round"
+    },
+    "recruiter_phone_screening": {
+      "title": "Recruiter phone screens",
+      "current_month": "620/720",
+      "diff": -20,
+      "icon": "phone-outgoing"
+    },
+    "hiring_manager_interview": {
+      "title": "Hiring manager interview",
+      "current_month": "460/530",
+      "diff": 45,
+      "icon": "laptop"
+    },
+    "offers_made": {
+      "title": "Offers made",
+      "current_month": "123/221",
+      "diff": -7,
+      "icon": "fill-rate"
+    },
+    "hired": {
+      "title": "Hires",
+      "current_month": "60/189",
+      "diff": 5,
+      "icon": "jobs"
+    }
+  },
+  "quality_and_engagement": {
+    "qualified_pipeline_ratio": {
+      "title": "Qualified pipeline ratio",
+      "value": "63%",
+      "diff": "-3%",
+      "remarks": "Good",
+      "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
+    },
+    "engagement_score": {
+      "title": "Engagement score",
+      "value": "81/100",
+      "diff": "-2%",
+      "remarks": "Excellent",
+      "tooltip": "A weighted score based on how candidates interact with your outreach, includes open, and response rates."
+    }
+  },
+  "sourced_comparison": {
+    "metrics": {
+      "Sourced vs outreached": {
+        "value": "905/3,335",
+        "diff": "27% outreach‑to‑source conversion"
+      },
+      "Sourced vs target": {
+        "value": "905/955",
+        "diff": "94.8% of goal achieved"
+      },
+      "Time to source": {
+        "value": "19 days"
+      }
+    },
+    "data": [
+      {
+        "department": "Nursing",
+        "sourced": 220,
+        "outreached": 770,
+        "target": 240,
+        "time_to_source": 16
+      },
+      {
+        "department": "Physicians",
+        "sourced": 130,
+        "outreached": 520,
+        "target": 150,
+        "time_to_source": 24
+      },
+      {
+        "department": "Administration",
+        "sourced": 95,
+        "outreached": 285,
+        "target": 90,
+        "time_to_source": 14
+      },
+      {
+        "department": "Medical Technologists",
+        "sourced": 95,
+        "outreached": 380,
+        "target": 100,
+        "time_to_source": 18
+      },
+      {
+        "department": "Radiology",
+        "sourced": 85,
+        "outreached": 300,
+        "target": 75,
+        "time_to_source": 17
+      },
+      {
+        "department": "Pharmacy",
+        "sourced": 80,
+        "outreached": 280,
+        "target": 75,
+        "time_to_source": 15
+      },
+      {
+        "department": "Respiratory Therapy",
+        "sourced": 70,
+        "outreached": 280,
+        "target": 75,
+        "time_to_source": 21
+      },
+      {
+        "department": "Laboratory",
+        "sourced": 65,
+        "outreached": 260,
+        "target": 75,
+        "time_to_source": 22
+      },
+      {
+        "department": "Occupational Therapy",
+        "sourced": 45,
+        "outreached": 180,
+        "target": 50,
+        "time_to_source": 20
+      },
+      {
+        "department": "Dietary",
+        "sourced": 20,
+        "outreached": 80,
+        "target": 25,
+        "time_to_source": 12
+      }
+    ],
+    "insights": {
+      "Sourced vs outreached": "Nursing is doing solid work with 220 sourced from 770 outreach, achieving a 29% conversion rate that others should study.",
+      "Sourced vs target": "Laboratory and Respiratory Therapy are both trailing their monthly targets by 10+ candidates. Time to double down on outreach volume.",
+      "Time to source": "Physicians taking 24 days on average due to specialty competition. Meanwhile, dietary team is performing well at 12 days."
+    }
+  },
+  "sourcing_quality": {
+    "data": [
+      {
+        "Department": "Administration",
+        "Sourced-to-screened conversion": 72,
+        "Sourced-to-interview conversion": 65,
+        "Sourced-to-offer conversion": 58
+      },
+      {
+        "Department": "Nursing",
+        "Sourced-to-screened conversion": 68,
+        "Sourced-to-interview conversion": 61,
+        "Sourced-to-offer conversion": 54
+      },
+      {
+        "Department": "Pharmacy",
+        "Sourced-to-screened conversion": 65,
+        "Sourced-to-interview conversion": 58,
+        "Sourced-to-offer conversion": 51
+      },
+      {
+        "Department": "Radiology",
+        "Sourced-to-screened conversion": 62,
+        "Sourced-to-interview conversion": 54,
+        "Sourced-to-offer conversion": 47
+      },
+      {
+        "Department": "Medical Technologists",
+        "Sourced-to-screened conversion": 61,
+        "Sourced-to-interview conversion": 53,
+        "Sourced-to-offer conversion": 46
+      },
+      {
+        "Department": "Dietary",
+        "Sourced-to-screened conversion": 60,
+        "Sourced-to-interview conversion": 52,
+        "Sourced-to-offer conversion": 45
+      },
+      {
+        "Department": "Occupational Therapy",
+        "Sourced-to-screened conversion": 58,
+        "Sourced-to-interview conversion": 50,
+        "Sourced-to-offer conversion": 43
+      },
+      {
+        "Department": "Laboratory",
+        "Sourced-to-screened conversion": 55,
+        "Sourced-to-interview conversion": 47,
+        "Sourced-to-offer conversion": 40
+      },
+      {
+        "Department": "Respiratory Therapy",
+        "Sourced-to-screened conversion": 54,
+        "Sourced-to-interview conversion": 46,
+        "Sourced-to-offer conversion": 39
+      },
+      {
+        "Department": "Physicians",
+        "Sourced-to-screened conversion": 48,
+        "Sourced-to-interview conversion": 40,
+        "Sourced-to-offer conversion": 33
+      }
+    ],
+    "insights": {
+      "Sourced-to-screened conversion": "Administration leads at 72% screening conversion with well-tuned sourcing criteria.",
+      "Sourced-to-interview conversion": "Physicians struggling with only 40% making it to interview stage. Worth reviewing if we're casting too wide a net.",
+      "Sourced-to-offer conversion": "Respiratory Therapy at 39% offer conversion suggests candidates are getting cold feet. Exit interview insights could help."
+    }
+  },
+  "bias_monitor": {
+    "dropdowns": [
+      "Gender",
+      "Age group",
+      "Ethnicity"
+    ],
+    "gender": {
+      "Female": 65,
+      "Male": 20,
+      "Non-binary": 10,
+      "Unknown": 5
+    },
+    "age_group": {
+      "20–29": 30,
+      "30–39": 40,
+      "40–49": 20,
+      "50+": 10
+    },
+    "ethnicity": {
+      "White": 50,
+      "Asian": 20,
+      "Black": 15,
+      "Hispanic": 10,
+      "Other": 5
+    }
+  },
+  "engagement_breakdown": {
+    "metrics": {
+      "engagement_score": "81/100",
+      "email_sms_sent": {
+        "display": "3,335",
+        "progress": 100
+      },
+      "open_rate": {
+        "display": "1,468 (44%)",
+        "progress": 44
+      },
+      "response_rate": {
+        "display": "467 (32%)",
+        "progress": 32
+      }
+    },
+    "data": [
+      {
+        "date": "2025-06-01",
+        "engagement_score": 81
+      },
+      {
+        "date": "2025-05-01",
+        "engagement_score": 86
+      },
+      {
+        "date": "2025-04-01",
+        "engagement_score": 85
+      },
+      {
+        "date": "2025-03-01",
+        "engagement_score": 82
+      },
+      {
+        "date": "2025-02-01",
+        "engagement_score": 83
+      },
+      {
+        "date": "2025-01-01",
+        "engagement_score": 85
+      }
+    ]
+  },
+  "compare_by_department": {
+    "title": "by department",
+    "data": [
+      {
+        "department": "Administration",
+        "engagement_score": 92,
+        "email_sms_sent": 285,
+        "open_rate": 142,
+        "response_rate": 48
+      },
+      {
+        "department": "Nursing",
+        "engagement_score": 78,
+        "email_sms_sent": 770,
+        "open_rate": 347,
+        "response_rate": 116
+      },
+      {
+        "department": "Pharmacy",
+        "engagement_score": 89,
+        "email_sms_sent": 280,
+        "open_rate": 134,
+        "response_rate": 45
+      },
+      {
+        "department": "Radiology",
+        "engagement_score": 85,
+        "email_sms_sent": 300,
+        "open_rate": 135,
+        "response_rate": 42
+      },
+      {
+        "department": "Medical Technologists",
+        "engagement_score": 74,
+        "email_sms_sent": 380,
+        "open_rate": 167,
+        "response_rate": 53
+      },
+      {
+        "department": "Dietary",
+        "engagement_score": 88,
+        "email_sms_sent": 80,
+        "open_rate": 32,
+        "response_rate": 10
+      },
+      {
+        "department": "Laboratory",
+        "engagement_score": 76,
+        "email_sms_sent": 260,
+        "open_rate": 109,
+        "response_rate": 34
+      },
+      {
+        "department": "Occupational Therapy",
+        "engagement_score": 81,
+        "email_sms_sent": 180,
+        "open_rate": 75,
+        "response_rate": 23
+      },
+      {
+        "department": "Respiratory Therapy",
+        "engagement_score": 73,
+        "email_sms_sent": 280,
+        "open_rate": 112,
+        "response_rate": 34
+      },
+      {
+        "department": "Physicians",
+        "engagement_score": 86,
+        "email_sms_sent": 520,
+        "open_rate": 218,
+        "response_rate": 62
+      }
+    ],
+    "insights": [
+      "Respiratory Therapy showing lowest engagement at 73 due to challenging night shift roles and certification requirements. Consider targeted outreach strategies for this specialized talent pool."
+    ]
+  },
+  "channel_breakdown": {
+    "dropdowns": [
+      "Sourced",
+      "Hired"
+    ],
+    "Sourced": {
+      "LinkedIn": 30,
+      "Indeed Resume DB": 25,
+      "Internal database": 25,
+      "Academic institutions": 15,
+      "Other": 5
+    },
+    "Hired": {
+      "LinkedIn": 30,
+      "Indeed Resume DB": 30,
+      "Internal database": 25,
+      "Academic institutions": 5,
+      "Other": 10
+    },
+    "insight": "Indeed delivers 30% of hires from 25% of sourcing effort, yielding the best hire efficiency. Consider reallocating budget from low-yield academic channels."
+  },
+  "missed_talent_pool": {
+    "dropdowns": [],
+    "candidates_sourced_externally": 89,
+    "estimated_wasted_spend_to_hires": "4,200",
+    "estimated_wasted_spend_to_agency_fees": "2,800",
+    "estimated_wasted_spend": "7,000",
+    "avg_time_lost_per_role_days": 4.1,
+    "insight": "Sourcing 89 candidates externally cost an estimated $7,000 and 4 extra days per role. Our internal database is underutilized for quick wins."
+  },
+  "pipeline_risk_alerts": {
+    "summary": "Departments with high-risk roles that may miss pipeline targets.",
+    "columns": [
+      "Department",
+      "No. of roles at risk",
+      "Average pipeline fill",
+      "Top issues"
+    ],
+    "data": [
+      {
+        "department": "Laboratory",
+        "roles_at_risk": 8,
+        "average_pipeline_fill": 31,
+        "top_issue": "Limited certified technologist pool and competing with reference labs on salary"
+      },
+      {
+        "department": "Respiratory Therapy",
+        "roles_at_risk": 6,
+        "average_pipeline_fill": 38,
+        "top_issue": "Night shift requirements and RRT certification gaps in local market"
+      },
+      {
+        "department": "Physicians",
+        "roles_at_risk": 5,
+        "average_pipeline_fill": 42,
+        "top_issue": "Specialty positions and visa sponsorship complexity for international candidates"
+      },
+      {
+        "department": "Occupational Therapy",
+        "roles_at_risk": 3,
+        "average_pipeline_fill": 45,
+        "top_issue": "Part-time preference conflicts and state licensing transfer delays"
+      }
+    ]
+  },
+  "performance_breakdown": {
+    "columns": [
+      "Department",
+      "Open requisitions",
+      "Outreached",
+      "Candidates sourced",
+      "Avg time to source (days)",
+      "Qualified pipeline ratio",
+      "Engagement score",
+      "Email/SMS sent",
+      "Open rate",
+      "Response rate"
+    ],
+    "rows": [
+      [
+        "Dietary",
+        25,
+        80,
+        20,
+        12,
+        "60%",
+        83,
+        80,
+        "40%",
+        "31%"
+      ],
+      [
+        "Occupational Therapy",
+        50,
+        180,
+        45,
+        20,
+        "58%",
+        81,
+        180,
+        "42%",
+        "32%"
+      ],
+      [
+        "Laboratory",
+        75,
+        260,
+        65,
+        22,
+        "55%",
+        82,
+        260,
+        "42%",
+        "31%"
+      ],
+      [
+        "Respiratory Therapy",
+        75,
+        280,
+        70,
+        21,
+        "54%",
+        80,
+        280,
+        "40%",
+        "30%"
+      ],
+      [
+        "Pharmacy",
+        75,
+        280,
+        80,
+        15,
+        "65%",
+        86,
+        280,
+        "48%",
+        "34%"
+      ],
+      [
+        "Radiology",
+        75,
+        300,
+        85,
+        17,
+        "62%",
+        85,
+        300,
+        "45%",
+        "32%"
+      ],
+      [
+        "Administration",
+        90,
+        285,
+        95,
+        14,
+        "72%",
+        89,
+        285,
+        "50%",
+        "34%"
+      ],
+      [
+        "Medical Technologists",
+        100,
+        380,
+        95,
+        18,
+        "61%",
+        84,
+        380,
+        "44%",
+        "32%"
+      ],
+      [
+        "Physicians",
+        150,
+        520,
+        130,
+        24,
+        "48%",
+        80,
+        520,
+        "42%",
+        "30%"
+      ],
+      [
+        "Nursing",
+        240,
+        770,
+        220,
+        16,
+        "68%",
+        87,
+        770,
+        "45%",
+        "33%"
+      ]
+    ]
+  }
+}

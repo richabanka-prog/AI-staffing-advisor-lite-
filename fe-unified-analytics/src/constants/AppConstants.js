@@ -20,14 +20,17 @@ import {
   COMPETITOR_INSIGHTS_ROUTE,
   JOB_COMPENSATION_ROUTE,
   STAFFING_ANALYTICS_ROUTE,
-  SOCIAL_ANALYTICS_ROUTE,
   PREDICTIVE_ANALYTICS_ROUTE,
   APPLY_ANALYTICS_ROUTE,
   CHATBOT_ANALYTICS_ROUTE,
   HIRING_ANALYTICS_ROUTE,
   PUBLISHER_ANALYTICS_ROUTE,
   REPORTS_ROUTE,
-  CUSTOM_DASHBOARDS_ROUTE
+  CUSTOM_DASHBOARDS_ROUTE,
+  SOCIAL_ANALYTICS_ROUTE,
+  TEAM_PERFORMANCE_ROUTE,
+  SOURCER_PERFORMANCE_ROUTE,
+  PLATFORM_ANALYTICS_ROUTE,
 } from "./AppRoutes";
 
 export const DEFAULT_COUNTRY_MAP_AMAZON = [
@@ -311,6 +314,21 @@ export const SOCIAL_ANALYTICS_IDENTIFIERS = {
   ],
   isActive: (location) => location.pathname.startsWith(SOCIAL_ANALYTICS_ROUTE),
   isLocked: false
+}
+
+export const TEAM_PERFORMANCE_IDENTIFIERS = {
+  productKey: "TEAM_PERFORMANCE",
+  apiIdentifierKey: "team-performance",
+  display: "Team performance",
+  dashboardMapIdentifierKey: "teamPerformance",
+  icon: "team-performance",
+  route: TEAM_PERFORMANCE_ROUTE,
+  globalFilters: [
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID
+  ],
+  isActive: (location) => location.pathname.includes(TEAM_PERFORMANCE_ROUTE)
 }
 
 export const PREDICTIVE_ANALYTICS_IDENTIFIERS = {

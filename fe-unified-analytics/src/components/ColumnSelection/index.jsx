@@ -188,7 +188,7 @@ const ColumnSelection = ({
           <Icon name="close" width="16" height="16" style={{ cursor: 'pointer' }} onClick={onClose} />
         </HeaderRow>
         <SubHeader>
-          You can select up to <span style={{fontWeight: '500'}}>50 columns</span> in total.
+          You can select up to <span style={{ fontWeight: '500' }}>50 columns</span> in total.
         </SubHeader>
       </Header>
       <Body>
