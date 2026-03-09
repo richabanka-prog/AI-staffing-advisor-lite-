@@ -127,11 +127,16 @@ const safeJsonParse = (jsonString, fallback = []) => {
 };
 
 const ORDER_DETAIL_FIELDS = [
-  { key: "Cost Center", label: "Cost Center" },
-  { key: "Region", label: "Region" },
-  { key: "Branch", label: "Branch" },
-  { key: "Order Location", label: "Location" },
-  { key: "Days Open", label: "Days open" },
+  { key: "Cost Center", label: "Cost Center", orderDetailsKey: "cost_center" },
+  { key: "Region", label: "Region", orderDetailsKey: "job_region" },
+  { key: "Branch", label: "Branch", orderDetailsKey: "branch" },
+  {
+    key: "Order Location",
+    label: "Location",
+    orderDetailsResolver: (od) =>
+      [od?.job_city, od?.job_state].filter(Boolean).join(", ") || null,
+  },
+  { key: "Days Open", label: "Days open", orderDetailsKey: "days_open" },
 ];
 
 const DetailedInsights = ({
@@ -237,6 +242,7 @@ const DetailedInsights = ({
   const orders = safeJsonParse(data["Order Ids"], []);
   const totalOrders = data?.["Total Orders"];
   const firstOrderId = orders?.[0];
+  const orderDetails = safeJsonParse(data?.order_details, {});
 
   // Recruiter hiring funnel API (overview widget with single orderId) – used when recruiter and firstOrderId exist
   const recruiterHiringFunnelApi = useMemo(() => {
@@ -348,22 +354,43 @@ const DetailedInsights = ({
   );
 
   const recruiterSummaryMetrics = useMemo(() => {
-    if (!firstTableRow) return null;
-    const fillProb = firstTableRow["Fill Probability"];
-    const fillProbLabel = firstTableRow["Fill Probability Label"];
+    const RISK_API_TO_LABEL = {
+      VERY_HIGH_RISK: "Very high risk",
+      HIGH_RISK: "High risk",
+      MEDIUM_RISK: "Medium risk",
+      LOW_RISK: "Low risk",
+      VERY_LOW_RISK: "Very low risk",
+    };
+
+    const hasOrderDetails =
+      orderDetails && Object.keys(orderDetails).length > 0;
+
+    if (!hasOrderDetails && !firstTableRow) return null;
+
+    const fillProb = hasOrderDetails
+      ? orderDetails.fill_probability
+      : firstTableRow?.["Fill Probability"];
     const fillProbPct =
       fillProb != null ? parseFloat((Number(fillProb) * 100).toFixed(1)) : null;
+
+    const fillProbLabel = firstTableRow?.["Fill Probability Label"] ?? null;
     const fillProbColor = fillProbLabel
       ? Object.values(FILL_PROBABILITY_LABEL_MAP).find(
           (item) => item?.label === fillProbLabel,
         )?.color ?? "#E2E8F0"
       : "#E2E8F0";
-    const rawTimeToFill = firstTableRow["Average Time to Fill(in days)"];
+
+    const rawTimeToFill = hasOrderDetails
+      ? orderDetails.ttf
+      : firstTableRow?.["Average Time to Fill(in days)"];
     const timeToFill =
       rawTimeToFill != null && rawTimeToFill !== ""
         ? Math.round(Number(rawTimeToFill))
         : rawTimeToFill;
-    const riskLabel = firstTableRow["Risk Group Label"];
+
+    const riskLabel = hasOrderDetails
+      ? RISK_API_TO_LABEL[orderDetails.risk] ?? orderDetails.risk
+      : firstTableRow?.["Risk Group Label"];
     const riskEntry =
       riskLabel &&
       (RISK_LABEL_MAP[riskLabel] ??
@@ -371,6 +398,7 @@ const DetailedInsights = ({
           (r) => r?.label?.toLowerCase() === String(riskLabel).toLowerCase(),
         ));
     const riskStyle = riskEntry ?? { bgColor: "#E2E8F0", color: "#718096" };
+
     return {
       fillProbPct,
       fillProbLabel,
@@ -379,7 +407,7 @@ const DetailedInsights = ({
       riskLabel,
       riskStyle,
     };
-  }, [firstTableRow]);
+  }, [orderDetails, firstTableRow]);
 
   const entityAffected = (() => {
     const entity = data.Category;
@@ -418,7 +446,9 @@ const DetailedInsights = ({
   }, [JSON.stringify(data)]);
 
   const copyOrderId = useCallback(() => {
-    const idToCopy = String(firstTableRow?.["Order ID"] ?? data.ID ?? "");
+    const idToCopy = String(
+      firstOrderId ?? orderDetails?.job_id ?? data.ID ?? "",
+    );
     if (idToCopy && navigator.clipboard?.writeText) {
       setIsOrderIdCopied(true);
       navigator.clipboard.writeText(idToCopy);
@@ -426,8 +456,8 @@ const DetailedInsights = ({
         setIsOrderIdCopied(false);
       }, 3000);
     }
-  }, [firstTableRow?.["Order ID"], data.ID]);
-
+  }, [firstOrderId, orderDetails?.job_id, data.ID]);
+  console.log({ data, firstTableRow }, "fghjkl");
   return (
     <DetailedInsightsContainer>
       <Header>
@@ -634,10 +664,10 @@ const DetailedInsights = ({
                     sx={{ display: "flex", gap: "8px", alignItems: "center" }}
                   >
                     <Typography variant="subtitle2Medium" color="text.darker">
-                      {firstTableRow?.["Order Title"] ?? data.Title}
+                      {orderDetails?.job_name || data.Title}
                     </Typography>
                     <Typography variant="body2Regular" color="text.main">
-                      (ID: {firstTableRow?.["Order ID"] ?? data.ID})
+                      (ID: {firstOrderId ?? orderDetails?.job_id ?? data.ID})
                     </Typography>
                     <LightTooltip
                       title={isOrderIdCopied ? "Copied!" : "Copy job ID"}
@@ -674,8 +704,8 @@ const DetailedInsights = ({
                     <PriorityChip insightPriority={data.Priority} />
                   </Box>
                   <Typography variant="body1Regular" color="text.main">
-                    {firstTableRow?.["Order Category"] ?? "N/A"} |&nbsp;
-                    {firstTableRow?.["Order Company"] ?? "N/A"}
+                    {orderDetails?.job_category || "N/A"} |&nbsp;
+                    {orderDetails?.job_company || "N/A"}
                   </Typography>
                 </Box>
                 <Box
@@ -754,8 +784,17 @@ const DetailedInsights = ({
                         justifyContent: "space-between",
                       }}
                     >
-                      {ORDER_DETAIL_FIELDS.map(({ key, label }) => {
-                        const value = firstTableRow?.[key];
+                      {ORDER_DETAIL_FIELDS.map(
+                        ({ key, label, orderDetailsKey, orderDetailsResolver }) => {
+                        const odValue = orderDetailsResolver
+                          ? orderDetailsResolver(orderDetails)
+                          : orderDetailsKey
+                            ? orderDetails?.[orderDetailsKey]
+                            : null;
+                        const value =
+                          odValue != null && odValue !== ""
+                            ? odValue
+                            : firstTableRow?.[key];
                         const displayValue =
                           value != null && value !== "" ? String(value) : "N/A";
                         return (
@@ -848,8 +887,7 @@ const DetailedInsights = ({
           />
         )}
         {personaType === "recruiter" &&
-          (isDetailedInsightsTableLoading ||
-            (firstTableRow && recruiterSummaryMetrics)) && (
+          (isDetailedInsightsTableLoading || recruiterSummaryMetrics) && (
             <Box
               sx={{
                 padding: "24px",
@@ -873,175 +911,129 @@ const DetailedInsights = ({
                     display: "flex",
                     alignItems: "flex-start",
                     width: "100%",
-                    justifyContent: "space-between",
+                    // justifyContent: "space-between",
                     gap: "32px",
                   }}
                 >
                   <Box
                     sx={{
+                      width: "33.33%",
                       display: "flex",
-                      alignItems: "flex-start",
-                      gap: "8px",
+                      alignItems: "center",
+                      justifyContent: "space-between",
                     }}
                   >
-                    <Target color="#718096" />
                     <Box
                       sx={{
-                        flex: "1 1 0",
-                        minWidth: 0,
                         display: "flex",
-                        flexDirection: "column",
+                        alignItems: "flex-start",
                         gap: "8px",
                       }}
                     >
-                      <Typography
-                        sx={{
-                          color: "#718096",
-                          fontSize: 14,
-                          fontWeight: 400,
-                          lineHeight: "20px",
-                        }}
-                      >
-                        Fill Probability
-                      </Typography>
+                      <Target color="#718096" />
                       <Box
                         sx={{
+                          flex: "1 1 0",
+                          minWidth: 0,
                           display: "flex",
-                          alignItems: "center",
-                          gap: "10px",
+                          flexDirection: "column",
+                          gap: "8px",
                         }}
                       >
                         <Typography
                           sx={{
-                            color: "#1A202C",
-                            fontSize: 16,
-                            fontWeight: 500,
-                            lineHeight: "24px",
+                            color: "#718096",
+                            fontSize: 14,
+                            fontWeight: 400,
+                            lineHeight: "20px",
                           }}
                         >
-                          {recruiterSummaryMetrics.fillProbPct != null
-                            ? `${recruiterSummaryMetrics.fillProbPct}%`
-                            : "—"}
-                          {recruiterSummaryMetrics.fillProbLabel
-                            ? ` | ${recruiterSummaryMetrics.fillProbLabel}`
-                            : ""}
+                          Fill Probability
                         </Typography>
                         <Box
                           sx={{
-                            width: 49,
-                            height: 6,
-                            borderRadius: "100px",
-                            backgroundColor: "#E2E8F0",
-                            overflow: "hidden",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "10px",
                           }}
                         >
+                          <Typography
+                            sx={{
+                              color: "#1A202C",
+                              fontSize: 16,
+                              fontWeight: 500,
+                              lineHeight: "24px",
+                            }}
+                          >
+                            {recruiterSummaryMetrics.fillProbPct != null
+                              ? `${recruiterSummaryMetrics.fillProbPct}%`
+                              : "—"}
+                            {recruiterSummaryMetrics.fillProbLabel
+                              ? ` | ${recruiterSummaryMetrics.fillProbLabel}`
+                              : ""}
+                          </Typography>
                           <Box
                             sx={{
-                              width: `${Math.min(
-                                100,
-                                recruiterSummaryMetrics.fillProbPct ?? 0,
-                              )}%`,
-                              height: "100%",
+                              width: 49,
+                              height: 6,
                               borderRadius: "100px",
-                              backgroundColor:
-                                recruiterSummaryMetrics.fillProbColor,
+                              backgroundColor: "#E2E8F0",
+                              overflow: "hidden",
                             }}
-                          />
+                          >
+                            <Box
+                              sx={{
+                                width: `${Math.min(
+                                  100,
+                                  recruiterSummaryMetrics.fillProbPct ?? 0,
+                                )}%`,
+                                height: "100%",
+                                borderRadius: "100px",
+                                backgroundColor:
+                                  recruiterSummaryMetrics.fillProbColor,
+                              }}
+                            />
+                          </Box>
                         </Box>
                       </Box>
                     </Box>
+                    <Divider orientation="vertical" flexItem />
                   </Box>
-                  <Divider orientation="vertical" flexItem />
-
                   <Box
                     sx={{
+                      width: "33.33%",
                       display: "flex",
-                      alignItems: "flex-start",
-                      gap: "8px",
+                      alignItems: "center",
+                      justifyContent: "space-between",
                     }}
                   >
-                    <Calendar color="#718096" />
                     <Box
                       sx={{
-                        flex: "1 1 0",
-                        minWidth: 0,
                         display: "flex",
-                        flexDirection: "column",
+                        alignItems: "flex-start",
                         gap: "8px",
                       }}
                     >
-                      <Typography
+                      <Calendar color="#718096" />
+                      <Box
                         sx={{
-                          color: "#718096",
-                          fontSize: 14,
-                          fontWeight: 400,
-                          lineHeight: "20px",
+                          flex: "1 1 0",
+                          minWidth: 0,
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: "8px",
                         }}
                       >
-                        Time to Fill
-                      </Typography>
-                      <Typography
-                        sx={{
-                          color: "#1A202C",
-                          fontSize: 16,
-                          fontWeight: 500,
-                          lineHeight: "24px",
-                        }}
-                      >
-                        {recruiterSummaryMetrics.timeToFill != null &&
-                        recruiterSummaryMetrics.timeToFill !== ""
-                          ? `${recruiterSummaryMetrics.timeToFill} days`
-                          : "—"}
-                      </Typography>
-                    </Box>
-                  </Box>
-                  <Divider orientation="vertical" flexItem />
-
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "flex-start",
-                      gap: "8px",
-                    }}
-                  >
-                    <MousePointerClick color="#718096" />
-                    <Box
-                      sx={{
-                        flex: "1 1 0",
-                        minWidth: 0,
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "8px",
-                      }}
-                    >
-                      <Typography
-                        sx={{
-                          color: "#718096",
-                          fontSize: 14,
-                          fontWeight: 400,
-                          lineHeight: "20px",
-                        }}
-                      >
-                        Risk
-                      </Typography>
-                      {recruiterSummaryMetrics.riskLabel ? (
-                        <Box
-                          component="span"
+                        <Typography
                           sx={{
-                            padding: "4px 8px",
-                            borderRadius: "8px",
-                            backgroundColor:
-                              recruiterSummaryMetrics.riskStyle.bgColor,
-                            color: recruiterSummaryMetrics.riskStyle.color,
-                            fontSize: 12,
-                            fontWeight: 500,
-                            lineHeight: "18px",
-                            alignSelf: "flex-start",
+                            color: "#718096",
+                            fontSize: 14,
+                            fontWeight: 400,
+                            lineHeight: "20px",
                           }}
                         >
-                          {recruiterSummaryMetrics.riskLabel}
-                        </Box>
-                      ) : (
+                          Time to Fill
+                        </Typography>
                         <Typography
                           sx={{
                             color: "#1A202C",
@@ -1050,9 +1042,73 @@ const DetailedInsights = ({
                             lineHeight: "24px",
                           }}
                         >
-                          —
+                          {recruiterSummaryMetrics.timeToFill != null &&
+                          recruiterSummaryMetrics.timeToFill !== ""
+                            ? `${recruiterSummaryMetrics.timeToFill} days`
+                            : "—"}
                         </Typography>
-                      )}
+                      </Box>
+                    </Box>
+                    <Divider orientation="vertical" flexItem />
+                  </Box>
+                  <Box sx={{ width: "33.33%" }}>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "flex-start",
+                        gap: "8px",
+                      }}
+                    >
+                      <MousePointerClick color="#718096" />
+                      <Box
+                        sx={{
+                          flex: "1 1 0",
+                          minWidth: 0,
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: "8px",
+                        }}
+                      >
+                        <Typography
+                          sx={{
+                            color: "#718096",
+                            fontSize: 14,
+                            fontWeight: 400,
+                            lineHeight: "20px",
+                          }}
+                        >
+                          Risk
+                        </Typography>
+                        {recruiterSummaryMetrics.riskLabel ? (
+                          <Box
+                            component="span"
+                            sx={{
+                              padding: "4px 8px",
+                              borderRadius: "8px",
+                              backgroundColor:
+                                recruiterSummaryMetrics.riskStyle.bgColor,
+                              color: recruiterSummaryMetrics.riskStyle.color,
+                              fontSize: 12,
+                              fontWeight: 500,
+                              lineHeight: "18px",
+                              alignSelf: "flex-start",
+                            }}
+                          >
+                            {recruiterSummaryMetrics.riskLabel}
+                          </Box>
+                        ) : (
+                          <Typography
+                            sx={{
+                              color: "#1A202C",
+                              fontSize: 16,
+                              fontWeight: 500,
+                              lineHeight: "24px",
+                            }}
+                          >
+                            —
+                          </Typography>
+                        )}
+                      </Box>
                     </Box>
                   </Box>
                 </Box>

@@ -69,9 +69,22 @@ import {
 import { PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
+// TA Lead / Manager persona – portfolio-level focus areas and tooltips
 const FOCUS_AREA_TOOLTIPS = {
   "Order Management":
     "Portfolio-level order lifecycle actions including untouched, stale, and requirement reviews.",
+  Sourcing:
+    "Team-wide sourcing strategy improvements targeting volume, quality, or specialized skills.",
+  Compensation:
+    "Market competitiveness analysis and Salary structure adjustments across portfolios.",
+  "Client Communication":
+    "Strategic client relationship management to improve processes and set realistic expectations.",
+  "Recruiter Management":
+    "Direct recruiter oversight including coaching, capacity planning, and performance optimization.",
+};
+
+// Recruiter persona – individual-level focus areas and tooltips
+const FOCUS_AREA_TOOLTIPS_RECRUITER = {
   "Untouched Order":
     "Orders with zero candidate activity requiring immediate sourcing initiation.",
   "Stale Order":
@@ -84,13 +97,6 @@ const FOCUS_AREA_TOOLTIPS = {
     "Actions to increase candidate volume or improve sourcing quality and targeting.",
   Compensation:
     "Salary transparency or market-rate adjustments needed to improve candidate attraction.",
-  "Client Communication":
-    "Strategic client relationship management to improve processes and set realistic expectations.",
-  "Recruiter Management":
-    "Direct recruiter oversight including coaching, capacity planning, and performance optimization.",
-};
-
-const FOCUS_AREA_TOOLTIPS_RECRUITER = {
   "Client Communication":
     "Client engagement required to accelerate approvals, feedback, or expectation alignment.",
 };
@@ -472,7 +478,7 @@ const InsightsRecommendations = ({
     });
   }, [paginatedInsights, startIndex]);
 
-  // Reset to first page when filters change
+  // Reset to first page when filters change (including advanced filters)
   useEffect(() => {
     setCurrentPage(1);
   }, [
@@ -480,6 +486,7 @@ const InsightsRecommendations = ({
     selectedFocusAreas,
     immediateActionsOnly,
     selectedPersonaType,
+    advancedFilters,
   ]);
 
   // Scroll insights area to top when page changes (e.g. after clicking pagination)
@@ -494,9 +501,9 @@ const InsightsRecommendations = ({
 
     const fullInsight = insights.find(
       (i) =>
-        i?.ID === openInsightId ||
         i?.insight_id === openInsightId ||
-        i?.insightId === openInsightId,
+        i?.insightId === openInsightId ||
+        i?.ID === openInsightId,
     );
     if (fullInsight && onDetailedInsights) {
       onDetailedInsights(fullInsight);
@@ -867,11 +874,10 @@ const InsightsRecommendations = ({
                                       : undefined
                                   }
                                   description={
-                                    focusArea === "Client Communication" &&
                                     selectedPersonaType === "recruiter"
-                                      ? FOCUS_AREA_TOOLTIPS_RECRUITER[focusArea]
-                                      : FOCUS_AREA_TOOLTIPS[focusArea] ||
-                                        undefined
+                                      ? FOCUS_AREA_TOOLTIPS_RECRUITER[focusArea] ??
+                                        FOCUS_AREA_TOOLTIPS[focusArea]
+                                      : FOCUS_AREA_TOOLTIPS[focusArea]
                                   }
                                 >
                                   <FocusAreaChip

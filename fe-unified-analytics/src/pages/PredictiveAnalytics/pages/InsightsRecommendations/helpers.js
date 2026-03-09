@@ -40,10 +40,16 @@ export const getAdvancedFilterOptions = (
     ];
   }
 
-  // Manager: Recruiter (from Entity), Priority, Recruiter bandwidth
+  // Manager: Recruiter (from "Recruiter Name" in API), Priority, Recruiter bandwidth
   if (selectedPersonaType === "manager") {
     if (!insights?.length) return [];
-    const uniqueEntities = [...new Set(insights.map((i) => i.Entity).filter(Boolean))].sort();
+    const uniqueRecruiterNames = [
+      ...new Set(
+        insights
+          .map((i) => i["Recruiter Name"] || i.recruiter_name || i.Entity)
+          .filter(Boolean),
+      ),
+    ].sort();
     const uniqueBandwidth = [
       ...new Set(insights.map((i) => i.recruiter_bandwidth).filter((v) => v != null && v !== "")),
     ].sort();
@@ -52,7 +58,7 @@ export const getAdvancedFilterOptions = (
         id: 10,
         name: "Recruiter",
         field: "recruiter",
-        options: uniqueEntities.map((item) => ({
+        options: uniqueRecruiterNames.map((item) => ({
           id: item,
           name: item,
           key: "recruiter",
@@ -271,7 +277,11 @@ const applyAdvancedFilters = ({ results, insights, advancedFilters, selectedView
 
   advancedFilters.forEach((filter) => {
     if (filter.field === "jobs" || filter.field === "recruiter") {
-      filtered = filtered.filter((insight) => insight.Entity === filter.value);
+      const recruiterValue = filter.value;
+      filtered = filtered.filter(
+        (insight) =>
+          (insight["Recruiter Name"] || insight.recruiter_name || insight.Entity) === recruiterValue,
+      );
       return;
     }
 

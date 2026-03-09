@@ -309,7 +309,7 @@ const OrdersOverviewWidget = ({ data }) => {
         return null;
       const angle = Math.atan2(dy, dx);
       const angleFromTop =
-        ((Math.PI / 2 - angle + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI);
+        ((angle + Math.PI / 2 + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI);
       let cum = 0;
       for (let i = 0; i < segments.length; i++) {
         const p = segments[i].value / totalOrders;
