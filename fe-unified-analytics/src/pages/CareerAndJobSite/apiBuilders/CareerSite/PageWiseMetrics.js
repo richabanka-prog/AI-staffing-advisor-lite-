@@ -75,6 +75,8 @@ export const CONFIG = {
   "tableHeight": "50vh",
   "enableInfiniteScroll": true,
   "enableResizing": true,
+  "searchEnabled": true,
+  "searchPlaceholder": "Search across all columns...",
   "columns": [
     {
       title: "Page",
@@ -112,29 +114,7 @@ export const CONFIG = {
       alignRight: true,
     },
   ],
-  sortOptions: [
-    {
-      key: "All",
-      display: "All",
-    },
-    {
-      key: "High bounce rate",
-      display: "High bounce rate",
-    },
-    {
-      key: "Low bounce rate",
-      display: "Low bounce rate",
-    },
-    {
-      key: "High visitors",
-      display: "High visitors",
-    },
-    {
-      key: "Low visitors",
-      display: "Low visitors",
-    },
-  ],
-  filterTargets: [
+  "filterTargets": [
     {
       globalKey: "pageWiseMetricsSort",
       localKey: "sort",

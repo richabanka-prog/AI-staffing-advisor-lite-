@@ -7,7 +7,6 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
 } from "@tanstack/react-table";
-import { compareAsc, parse } from "date-fns";
 
 import { EmptyContainer, TableContainer, Thead } from './styles'
 import Th from "../Th";
@@ -15,9 +14,8 @@ import Td from "../Td";
 import EmptyText from '../EmptyText';
 import Loader from '../Loader';
 import useInfiniteScroll from './useInfiniteScroll';
-
-import { DATE_SORT_TYPES } from "../../../constants/ReportsConstants";
-import EmptyStateWithSVG from "../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
+import { DATA_TABLE_SORTING_FNS } from '../../../utils/sortingHelpers';
+import EmptyStateWithSVG from '../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG';
 
 const DataTable = ({
   data,
@@ -83,44 +81,7 @@ const DataTable = ({
     },
     onSortingChange: setSorting,
     onColumnPinningChange: handleColumnPinningChange,
-    sortingFns: {
-      dateSortingFn: (rowA, rowB, columnId) => {
-        const { key, sortType } = JSON.parse(columnId);
-        if (!sortType) return 0;
-        try {
-          switch (sortType) {
-            case DATE_SORT_TYPES.DAY: {
-              const valueA = parse(rowA.original[key], "MM/dd/yyyy", new Date());
-              const valueB = parse(rowB.original[key], "MM/dd/yyyy", new Date());
-              return compareAsc(valueA, valueB);
-            }
-            case DATE_SORT_TYPES.WEEK: {
-              const valueA = parse(rowA.original[key].split(" - ")[0], "MM/dd/yyyy", new Date());
-              const valueB = parse(rowB.original[key].split(" - ")[0], "MM/dd/yyyy", new Date());
-              return compareAsc(valueA, valueB);
-            }
-            case DATE_SORT_TYPES.MONTH: {
-              const valueA = parse(rowA.original[key], "MMM", new Date());
-              const valueB = parse(rowB.original[key], "MMM", new Date());
-              return compareAsc(valueA, valueB);
-            }
-            default: {
-              return 0;
-            }
-          }
-        } catch (error) {
-          console.error("Error parsing date:", error);
-          return 0;
-        }
-      },
-      withdrawnSortingFn: (rowA, rowB) => {
-        const rowAStages = JSON.parse(rowA.original["Funnel Stages"])
-        const rowBStages = JSON.parse(rowB.original["Funnel Stages"])
-        const exp1 = rowAStages?.["Original Withdrawn"] || 0
-        const exp2 = rowBStages?.["Original Withdrawn"] || 0
-        return exp1 - exp2
-      }
-    }
+    sortingFns: DATA_TABLE_SORTING_FNS,
   });
 
   const allRows = table.getRowModel().rows;

@@ -107,32 +107,9 @@ export const PERF_METRICS_DEFAULT_SELECTIONS = {
 };
 
 const NUMERIC_COLUMN_KEYS = new Set([
-   "spend", "mediaSpend", "clicks", "cpc", "applies", "cpa", "targetCpa", "cta", "cph", "hires",
+   "spend", "mediaSpend", "budget", "clicks", "cpc", "applies", "cpa", "targetCpa", "cta", "cph", "hires",
    "projectedSpend", "applyStarts", "cpas", "ctas",
 ]);
-
-function parseNumericSortValue(value) {
-   if (value == null || value === "") return NaN;
-   if (typeof value === "number") return Number.isFinite(value) ? value : NaN;
-   const str = String(value)
-      .replace(/,/g, "")
-      .replace(/\$/g, "")
-      .replace(/%/g, "")
-      .trim();
-   const num = parseFloat(str);
-   return Number.isFinite(num) ? num : NaN;
-}
-
-function numericSortingFn(rowA, rowB, columnId) {
-   const a = parseNumericSortValue(rowA.getValue(columnId));
-   const b = parseNumericSortValue(rowB.getValue(columnId));
-   if (Number.isFinite(a) && Number.isFinite(b)) return a - b;
-   if (Number.isFinite(a)) return 1;
-   if (Number.isFinite(b)) return -1;
-   return String(rowA.getValue(columnId) ?? "").localeCompare(
-      String(rowB.getValue(columnId) ?? "")
-   );
-}
 
 function isThisMonth(filters) {
    if (!filters?.date) return false;
@@ -408,14 +385,16 @@ export function getDataTableColumns({
          accessorKey: key,
          header: customHeader != null ? customHeader : headerLabel,
          cell: cellRenderer,
-         backgroundColor: "#F9FAFB",
+         backgroundColor: "#F7FAFC",
          size: colDef?.size ? colDef?.size : calculateColumnSize(headerLabel),
          minSize: calculateColumnSize(headerLabel),
          align,
       };
 
-      if (NUMERIC_COLUMN_KEYS.has(key)) {
-         columnDef.sortingFn = numericSortingFn;
+      if (key === "projectedSpend") {
+         columnDef.sortingFn = "projectedSpendByPacingSortingFn";
+      } else if (NUMERIC_COLUMN_KEYS.has(key)) {
+         columnDef.sortingFn = "numericSortingFn";
       }
 
       return columnDef;

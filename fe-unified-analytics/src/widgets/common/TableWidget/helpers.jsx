@@ -64,7 +64,7 @@ export const getColumns = ({ data, config, filter }) => {
       return row[col.key];
     },
     id: `${JSON.stringify(col)}`,
-    backgroundColor: "#F9FAFB",
+    backgroundColor: "#F7FAFC",
     align,
     cell: (cell) => {
       if (!cell.getValue() && cell.getValue() !== 0) {
@@ -89,7 +89,7 @@ export const getColumns = ({ data, config, filter }) => {
       }
       return <RightAlign>{formatted}</RightAlign>;
     },
-    sortingFn: "alphanumeric",
+    sortingFn: col.sortingFn || "alphanumeric",
     size: !!col?.size ? col.size : col.type === "number" ? SIMPLE_TABLE_WIDGET_COLUMN_SIZE.NUMBER : calculateColumnSize(col.title),
     minSize: !!col?.size ? col.size : calculateColumnSize(col.title),
     infoText: col?.infoText || "",

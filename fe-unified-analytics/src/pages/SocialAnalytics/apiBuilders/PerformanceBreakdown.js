@@ -75,6 +75,8 @@ export const CONFIG = {
   "tableHeight": "50vh",
   "enableInfiniteScroll": true,
   "enableResizing": true,
+  "searchEnabled": true,
+  "searchPlaceholder": "Search across all columns...",
   "columns": [
     {
       title: "$$1",

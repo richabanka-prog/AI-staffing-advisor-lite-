@@ -150,8 +150,8 @@ const TableWidget = ({ config, data, filters, onFilterChange, onDownload }) => {
           {!!onDownload && <WidgetDownload onDownload={onDownload} />}
         </FiltersContainer>
       </Header>
-      <Body showAllEntries={!!config?.showAllEntries}>
-        {config?.searchEnabled && (
+      {
+        config?.searchEnabled && (
           <SearchBox
             placeholder={config?.searchPlaceholder}
             value={searchText}
@@ -160,42 +160,68 @@ const TableWidget = ({ config, data, filters, onFilterChange, onDownload }) => {
             onChange={setSearchText}
             searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "50%" }}
           />
-        )}
-        {!!columns?.length && (
-          <TableContainer showAllEntries={!!config?.showAllEntries}>
-            <DataTable
-              data={data}
-              columns={columns}
-              headerOptionsEnabled={false}
-              page={page}
-              searchText={searchText}
-              onPageCountChange={(count) => {
-                setPageCount(count);
-                setPage(1);
-              }}
-            />
-          </TableContainer>
-        )}
-        {pageCount > 1 && !!data?.length && (
-          <PaginationContainer>
-            <Note>
-              <strong>Note : </strong>
-              {(() => {
-                const pageSize = 10;
-                const displayedTotal = totalRows > 500 ? 500 : totalRows;
-                const startRecord = (page - 1) * pageSize + 1;
-                const endRecord = Math.min(page * pageSize, displayedTotal);
-
-                if (totalRows > 500) {
-                  return `Showing ${startRecord}-${endRecord} of first 500 records (${totalRows} total).`;
-                }
-                return `Showing ${startRecord}-${endRecord} of ${totalRows} records.`;
-              })()}
-            </Note>
-            <Pagination pageCount={pageCount} currentPage={page} onPageChange={setPage} />
-          </PaginationContainer>
-        )}
-        {!data?.length && !columns?.length && <WidgetEmptyState />}
+        )
+      }
+      <Body useInfiniteScrollMode={useInfiniteScrollMode}>
+        {
+          !!columns?.length && (
+            <TableContainer
+              useInfiniteScrollMode={useInfiniteScrollMode}
+              tableHeight={config?.tableHeight}
+            >
+              <DataTable
+                data={data}
+                columns={columns}
+                headerOptionsEnabled={false}
+                searchText={searchText}
+                enableInfiniteScroll={!!config?.enableInfiniteScroll}
+                enableResizing={!!config?.enableResizing}
+                page={useInfiniteScrollMode ? undefined : page}
+                pageSize={config?.pageSize ?? 10}
+                onPageCountChange={useInfiniteScrollMode ? undefined : setPageCount}
+                initialRowsToShow={config?.initialRowsToShow ?? 25}
+                rowsToLoadOnScroll={config?.rowsToLoadOnScroll ?? 25}
+              />
+            </TableContainer>
+          )
+        }
+        {/* For infinite scroll */}
+        {
+          !!data?.length && useInfiniteScrollMode && (
+            <PaginationContainer>
+              <Note>
+                <strong>Note : </strong>
+                {`Showing ${totalRows} rows`}
+              </Note>
+            </PaginationContainer>
+          )
+        }
+        {/*  For pagination */}
+        {
+          !!data?.length && !useInfiniteScrollMode && pageCount > 1 && (
+            <PaginationContainer>
+              <Note>
+                <strong>Note : </strong>
+                {(() => {
+                  const pageSize = config?.pageSize ?? 10;
+                  const startRecord = (page - 1) * pageSize + 1;
+                  const endRecord = Math.min(page * pageSize, totalRows);
+                  return `Showing ${startRecord}-${endRecord} of ${totalRows} records.`;
+                })()}
+              </Note>
+              <Pagination
+                currentPage={page}
+                pageCount={pageCount}
+                onPageChange={setPage}
+              />
+            </PaginationContainer>
+          )
+        }
+        {/* {
+          (!data?.length && !columns?.length) && (
+            <WidgetEmptyState />
+          )
+        } */}
       </Body>
     </TableWidgetContainer>
   );

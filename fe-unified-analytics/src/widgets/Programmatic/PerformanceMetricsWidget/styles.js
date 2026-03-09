@@ -5,7 +5,7 @@ import { ThContainer } from "../../../components/common/Th/styles";
 export const PerformanceMetricsContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
   width: 100%;
   flex: 1;
   background: #ffffff;
@@ -14,7 +14,7 @@ export const PerformanceMetricsContainer = styled.div`
 export const Header = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1.5rem;
 `;
 export const TitleContainer = styled.div`
   display: flex;

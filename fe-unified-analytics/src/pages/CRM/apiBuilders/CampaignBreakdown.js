@@ -75,10 +75,13 @@ export const CONFIG = {
   "tableHeight": "50vh",
   "enableInfiniteScroll": true,
   "enableResizing": true,
+  "searchEnabled": true,
+  "searchPlaceholder": "Search across all columns...",
   "columns": [
     {
-      title: "Campaign",
-      key: "Campaign",
+      "title": "Campaign",
+      "key": "Campaign",
+      "size": 250
     },
     {
       title: "Campaign type",
@@ -112,29 +115,7 @@ export const CONFIG = {
       type: "number",
     },
   ],
-  sortOptions: [
-    {
-      key: "All",
-      display: "All",
-    },
-    {
-      key: "Low Open rate",
-      display: "Low Open rate",
-    },
-    {
-      key: "High Open rate",
-      display: "High Open rate",
-    },
-    {
-      key: "Low Click rate",
-      display: "Low Click rate",
-    },
-    {
-      key: "High Click rate",
-      display: "High Click rate",
-    },
-  ],
-  filterTargets: [
+  "filterTargets": [
     {
       globalKey: "campaignBreakdownSort",
       localKey: "sort",

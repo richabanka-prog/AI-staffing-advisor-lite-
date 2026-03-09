@@ -80,7 +80,6 @@ export const REPORTS_TABS = [
     disabledText: JOB_PERFORMANCE_REPORT_DISABLED_TEXT,
     productKey: PROGRAMMATIC_IDENTIFIERS.productKey,
     identifier: "job_performance",
-    placeholder: "Search by job title, req ID ..."
   },
   {
     title: JOB_SPONSORSHIP_REPORT_TITLE,
@@ -141,8 +140,8 @@ export const REPORTS_TABS = [
     disabledText: SOCIAL_ANALYTICS_REPORT_DISABLED_TEXT,
     productKey: SOCIAL_ANALYTICS_IDENTIFIERS.productKey,
     identifier: "social_analytics_overview",
-  },
-];
+  }
+]
 
 export const CAMPAIGN_PERFORMANCE_ADVANCED_FILTERS = [
   { name: "Campaign name", field: "campaignName" },

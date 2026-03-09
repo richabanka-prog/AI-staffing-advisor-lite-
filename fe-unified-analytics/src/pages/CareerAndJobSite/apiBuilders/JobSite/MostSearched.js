@@ -65,9 +65,12 @@ export const buildFilterProps = ({ filters, config }) => {
 };
 
 export const CONFIG = {
-  showTitle: true,
-  title: "Most searched jobsite keywords",
-  columns: [
+  "showTitle": true,
+  "title": "Most searched jobsite keywords",
+  "tableHeight": "28vh",
+  "enableInfiniteScroll": true,
+  "enableResizing": true,
+  "columns": [
     {
       title: "Keywords",
       key: "Keywords",

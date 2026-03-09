@@ -142,11 +142,6 @@ const PerformanceMetrics = ({
               customOptionsContainerStyle={{ minWidth: "100%" }}
             />
           </div>
-          <PerformanceFilters
-            options={config?.sortOptions}
-            selected={filters?.sort}
-            onChange={onSortFilterChange}
-          />
         </TitleContainer>
         <SubHeaderContainer>
           <SearchBox
