@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { ButtonContainer as BC } from "../../components/common/Button/styles";
 
 export const ReportsContainer = styled.div`
   height: calc(100vh - 3.5rem);
@@ -133,7 +134,7 @@ export const DownloadContainer = styled.div`
     }
   }
 
-  img {
+  ${BC} > img {
       width: 8px;
       height: 13px;
     }

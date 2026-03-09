@@ -2,7 +2,7 @@ import PieChartWidget from "../../../widgets/common/PieChartWidget";
 import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "diversity", localKey: "diversity" },
+  { globalKey: "diversity", localKey: "diversityParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -76,6 +76,8 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Diversity",
+  labelKey: "Diversity",
+  valueKey: "Count",
   "colors": [
     "#7681E8",
     "#649EF5",
@@ -95,11 +97,11 @@ export const CONFIG = {
       "options": [
         {
           "display": "Gender",
-          "key": "Gender"
+          "key": "gender"
         },
         {
           "display": "Ethnicity",
-          "key": "Ethnicity"
+          "key": "ethnicity"
         }
       ],
     }
