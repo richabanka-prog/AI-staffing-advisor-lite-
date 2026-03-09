@@ -1,0 +1,1023 @@
+{
+    "metadata": {
+        "industry": "Healthcare",
+        "generated_on": "2025-06-20T10:02:59.748195Z",
+        "currency": "USD"
+    },
+    "overview": {
+        "candidates_outreached": {
+            "title": "Candidates outreached",
+            "current_month": "75/87",
+            "diff": 245,
+            "icon": "hires"
+        },
+        "candidates_sourced": {
+            "title": "Candidates sourced",
+            "current_month": "22/25",
+            "diff": 12,
+            "icon": "profile-round"
+        },
+        "recruiter_phone_screening": {
+            "title": "Recruiter phone screens",
+            "current_month": "11/21",
+            "diff": -20,
+            "icon": "phone-outgoing"
+        },
+        "hiring_manager_interview": {
+            "title": "Hiring manager interview",
+            "current_month": "10/17",
+            "diff": 45,
+            "icon": "laptop"
+        },
+        "offers_made": {
+            "title": "Offers made",
+            "current_month": "5/7",
+            "diff": -7,
+            "icon": "fill-rate"
+        },
+        "hired": {
+            "title": "Hires",
+            "current_month": "4/6",
+            "diff": 5,
+            "icon": "jobs"
+        },
+        "time_to_source": {
+            "title": "Time to source",
+            "current_month": "22 days",
+            "diff": -5,
+            "icon": "calendar-purple"
+        }
+    },
+    "quality_and_engagement": {
+        "dropdowns": [
+            "Qualified pipeline ratio",
+            "Engagement score"
+        ],
+        "qualified_pipeline_ratio": {
+            "current_month": 52,
+            "last_month_delta": "2%",
+            "remarks": "Average",
+            "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
+        },
+        "engagement_score": {
+            "current_month": 91,
+            "last_month_delta": "4%",
+            "remarks": "Excellent",
+            "tooltip": "A weighted score based on how candidates interact with your outreach, includes open, and response rates."
+        },
+        "insight": "Pipeline quality improved 2 ppts MoM to 52% (good) while engagement jumped to 91 (excellent). Your personalized messaging for emergency medicine roles is driving strong candidate response."
+    },
+    "updates": {
+        "count": 3,
+        "updates": [
+            {
+                "severity": "critical",
+                "message": "2 emergency medicine roles approaching 30-day mark without qualified candidates.",
+                "action_label": "Expand search criteria"
+            },
+            {
+                "severity": "medium",
+                "message": "Outreach-to-source conversion improved to 29%. Continue using current messaging templates.",
+                "action_label": "Maintain strategy"
+            },
+            {
+                "severity": "medium",
+                "message": "3 matching emergency physicians identified in talent pool for Hospital 2.",
+                "action_label": "Review profiles"
+            }
+        ],
+        "action": {
+            "candidates": [
+                {
+                    "name": "Dr. Amanda Foster",
+                    "experience": "8 years",
+                    "location": "Atlanta, GA",
+                    "match": 92,
+                    "notes": "Emergency medicine residency, currently working trauma level 1 center. Seeking opportunities with better work-life balance."
+                },
+                {
+                    "name": "Dr. Carlos Mendez",
+                    "experience": "12 years",
+                    "location": "Miami, FL",
+                    "match": 88,
+                    "notes": "Board certified emergency medicine, bilingual, extensive experience with cardiac emergencies."
+                },
+                {
+                    "name": "Dr. Jennifer Wong",
+                    "experience": "6 years",
+                    "location": "Dallas, TX",
+                    "match": 85,
+                    "notes": "Strong pediatric emergency background, fellowship trained, looking to relocate for family reasons."
+                },
+                {
+                    "name": "Dr. Michael O'Brien",
+                    "experience": "15 years",
+                    "location": "Phoenix, AZ",
+                    "match": 90,
+                    "notes": "Department chief experience, expertise in emergency procedures and team leadership."
+                },
+                {
+                    "name": "Dr. Priya Sharma",
+                    "experience": "9 years",
+                    "location": "Houston, TX",
+                    "match": 87,
+                    "notes": "Emergency medicine with toxicology expertise, research publications, seeks academic hospital environment."
+                }
+            ]
+        }
+    },
+    "my_performance": {
+        "dropdowns": [
+            "Sourced vs target",
+            "Sourced vs outreached",
+            "Time to source"
+        ],
+        "summary": {
+            "sourced_vs_target": {
+                "value": "22/25",
+                "diff": 3
+            },
+            "sourced_vs_outreached": {
+                "value": "22/75",
+                "diff": 3
+            },
+            "time_to_source": {
+                "value": "22 days",
+                "diff": -1
+            }
+        },
+        "series": {
+            "sourced": [
+                18,
+                21,
+                19,
+                24,
+                20,
+                22
+            ],
+            "target": [
+                22,
+                24,
+                23,
+                26,
+                24,
+                25
+            ],
+            "outreached": [
+                68,
+                72,
+                71,
+                78,
+                67,
+                75
+            ],
+            "time_to_source": [
+                25,
+                23,
+                24,
+                21,
+                23,
+                22
+            ]
+        },
+        "insight": "70% of qualified sourcing came from emergency medicine specialty networks launched in the first 15 days of each month. Your early relationship building pays off in physician market."
+    },
+    "sourcing_conversion": {
+        "dropdowns": [
+            "Sourced‑to‑screened conversion",
+            "Sourced‑to‑interview conversion",
+            "Sourced‑to‑offer conversion"
+        ],
+        "series": {
+            "screened": [
+                54,
+                51,
+                49,
+                53,
+                50,
+                52
+            ],
+            "interview": [
+                46,
+                44,
+                42,
+                47,
+                43,
+                45
+            ],
+            "offer": [
+                39,
+                37,
+                35,
+                40,
+                36,
+                38
+            ]
+        },
+        "current_month": {
+            "screened": 52,
+            "interview": 45,
+            "offer": 38
+        },
+        "last_month_delta": {
+            "screened": 2,
+            "interview": 2,
+            "offer": 2
+        },
+        "insight": "Screen-conversion improved to 52% (+2 ppts MoM) with offer-rate climbing to 38%. Your pre-screening for emergency medicine qualifications is improving pipeline quality."
+    },
+    "bias_monitor": {
+        "dropdowns": [
+            "Gender",
+            "Age group",
+            "Ethnicity"
+        ],
+        "gender": {
+            "Female": 45,
+            "Male": 50,
+            "Non-binary": 3,
+            "Unknown": 2
+        },
+        "age_group": {
+            "20–29": 15,
+            "30–39": 45,
+            "40–49": 30,
+            "50+": 10
+        },
+        "ethnicity": {
+            "White": 52,
+            "Asian": 22,
+            "Black": 12,
+            "Hispanic": 11,
+            "Other": 3
+        },
+        "insight": "Physician sourcing shows balanced gender mix (45% female, 50% male) with strong representation across age groups. Consider expanding outreach to underrepresented communities for diversity goals."
+    },
+    "engagement_breakdown": {
+        "summary": {
+            "engagement_score": 91,
+            "emails_sms_sent": 75,
+            "open_rate": 49,
+            "response_rate": 37
+        },
+        "insight": "Engagement reached 91, highest in team, with response-rate at 37%. Your personalized emergency medicine messaging continues to outperform standard templates."
+    },
+    "period_over_period": {
+        "period_over_period_dropdowns": [
+            "Engagement score",
+            "Email/SMS sent",
+            "Open rate",
+            "Response rate"
+        ],
+        "series": {
+            "engagement_score": [
+                87,
+                89,
+                85,
+                92,
+                87,
+                91
+            ],
+            "email_sms_sent": [
+                68,
+                72,
+                71,
+                78,
+                67,
+                75
+            ],
+            "open_rate": [
+                47,
+                50,
+                46,
+                52,
+                45,
+                49
+            ],
+            "response_rate": [
+                34,
+                36,
+                33,
+                39,
+                31,
+                37
+            ]
+        }
+    },
+    "channel_breakdown": {
+        "dropdowns": [
+            "Sourced",
+            "Hired"
+        ],
+        "Sourced": {
+            "LinkedIn": 40,
+            "Indeed Resume DB": 20,
+            "Internal database": 15,
+            "Academic institutions": 20,
+            "Other": 5
+        },
+        "Hired": {
+            "LinkedIn": 42,
+            "Indeed Resume DB": 18,
+            "Internal database": 12,
+            "Academic institutions": 25,
+            "Other": 3
+        },
+        "insight": "Academic institutions deliver 25% of physician hires from 20% of sourcing effort, yielding excellent ROI for specialty emergency medicine positions. LinkedIn remains primary for active candidates."
+    },
+    "missed_talent_pool": {
+        "dropdowns": [],
+        "candidates_sourced_externally": 4,
+        "estimated_wasted_spend_to_hires": "1,200",
+        "estimated_wasted_spend_to_agency_fees": "800",
+        "estimated_wasted_spend": "2,000",
+        "avg_time_lost_per_role_days": 4.2,
+        "insight": "4 external physician hires equated to $2,000 lost spend and 4.2 days per role. Your strong internal network reduces external dependency compared to team average."
+    },
+    "leaderboard": {
+        "filters": [
+            "High sourcing volume",
+            "High outreach",
+            "Low time to source",
+            "High pipeline quality",
+            "High engagement"
+        ],
+        "current_position": 3,
+        "columns": [
+            "Rank",
+            "Sourcer",
+            "Open requisitions",
+            "Candidates outreached",
+            "Candidates sourced",
+            "Avg time to source (days)",
+            "Qualified pipeline ratio",
+            "Engagement score",
+            "Email/SMS sent",
+            "Open rate",
+            "Response rate"
+        ],
+        "rows": {
+            "High sourcing volume": [
+                [
+                    1,
+                    "Marcus Rodriguez",
+                    55,
+                    185,
+                    52,
+                    20,
+                    "62%",
+                    88,
+                    185,
+                    "48%",
+                    "30%"
+                ],
+                [
+                    2,
+                    "Jennifer Kim",
+                    52,
+                    175,
+                    48,
+                    21,
+                    "60%",
+                    86,
+                    175,
+                    "46%",
+                    "29%"
+                ],
+                [
+                    3,
+                    "Daniel Foster",
+                    48,
+                    170,
+                    45,
+                    19,
+                    "59%",
+                    85,
+                    170,
+                    "46%",
+                    "29%"
+                ],
+                [
+                    4,
+                    "Priya Patel",
+                    45,
+                    162,
+                    42,
+                    22,
+                    "58%",
+                    84,
+                    162,
+                    "46%",
+                    "28%"
+                ],
+                [
+                    5,
+                    "Alessandro Rossi",
+                    42,
+                    155,
+                    38,
+                    24,
+                    "56%",
+                    83,
+                    155,
+                    "45%",
+                    "28%"
+                ],
+                [
+                    6,
+                    "Michael Chen",
+                    23,
+                    68,
+                    20,
+                    21,
+                    "50%",
+                    89,
+                    68,
+                    "47%",
+                    "29%"
+                ],
+                [
+                    7,
+                    "Sarah Mitchell",
+                    25,
+                    75,
+                    22,
+                    22,
+                    "52%",
+                    91,
+                    75,
+                    "65%",
+                    "49%"
+                ],
+                [
+                    8,
+                    "Rebecca Torres",
+                    21,
+                    62,
+                    18,
+                    23,
+                    "49%",
+                    87,
+                    62,
+                    "47%",
+                    "29%"
+                ],
+                [
+                    9,
+                    "David Kumar",
+                    20,
+                    70,
+                    17,
+                    26,
+                    "47%",
+                    84,
+                    70,
+                    "46%",
+                    "27%"
+                ],
+                [
+                    10,
+                    "Lisa Thompson",
+                    18,
+                    68,
+                    16,
+                    25,
+                    "46%",
+                    86,
+                    68,
+                    "46%",
+                    "26%"
+                ]
+            ],
+            "High outreach": [
+                [
+                    1,
+                    "Marcus Rodriguez",
+                    55,
+                    185,
+                    52,
+                    20,
+                    "62%",
+                    88,
+                    185,
+                    "48%",
+                    "30%"
+                ],
+                [
+                    2,
+                    "Jennifer Kim",
+                    52,
+                    175,
+                    48,
+                    21,
+                    "60%",
+                    86,
+                    175,
+                    "46%",
+                    "29%"
+                ],
+                [
+                    3,
+                    "Daniel Foster",
+                    48,
+                    170,
+                    45,
+                    19,
+                    "59%",
+                    85,
+                    170,
+                    "46%",
+                    "29%"
+                ],
+                [
+                    4,
+                    "Priya Patel",
+                    45,
+                    162,
+                    42,
+                    22,
+                    "58%",
+                    84,
+                    162,
+                    "46%",
+                    "28%"
+                ],
+                [
+                    5,
+                    "Alessandro Rossi",
+                    42,
+                    155,
+                    38,
+                    24,
+                    "56%",
+                    83,
+                    155,
+                    "45%",
+                    "28%"
+                ],
+                [
+                    6,
+                    "Chen Wei",
+                    38,
+                    148,
+                    35,
+                    23,
+                    "55%",
+                    82,
+                    148,
+                    "45%",
+                    "28%"
+                ],
+                [
+                    7,
+                    "Fatima Al-Zahra",
+                    35,
+                    138,
+                    32,
+                    25,
+                    "54%",
+                    81,
+                    138,
+                    "45%",
+                    "28%"
+                ],
+                [
+                    8,
+                    "Ryan Thompson",
+                    33,
+                    135,
+                    30,
+                    21,
+                    "53%",
+                    83,
+                    135,
+                    "45%",
+                    "27%"
+                ],
+                [
+                    9,
+                    "Sofia Andersson",
+                    32,
+                    128,
+                    28,
+                    26,
+                    "52%",
+                    80,
+                    128,
+                    "45%",
+                    "27%"
+                ],
+                [
+                    10,
+                    "Sarah Mitchell",
+                    25,
+                    75,
+                    22,
+                    22,
+                    "52%",
+                    91,
+                    75,
+                    "65%",
+                    "49%"
+                ]
+            ],
+            "Low time to source": [
+                [
+                    1,
+                    "Daniel Foster",
+                    48,
+                    170,
+                    45,
+                    19,
+                    "59%",
+                    85,
+                    170,
+                    "46%",
+                    "29%"
+                ],
+                [
+                    2,
+                    "Marcus Rodriguez",
+                    55,
+                    185,
+                    52,
+                    20,
+                    "62%",
+                    88,
+                    185,
+                    "48%",
+                    "30%"
+                ],
+                [
+                    3,
+                    "Jennifer Kim",
+                    52,
+                    175,
+                    48,
+                    21,
+                    "60%",
+                    86,
+                    175,
+                    "46%",
+                    "29%"
+                ],
+                [
+                    4,
+                    "Michael Chen",
+                    23,
+                    68,
+                    20,
+                    21,
+                    "50%",
+                    89,
+                    68,
+                    "47%",
+                    "29%"
+                ],
+                [
+                    5,
+                    "Ryan Thompson",
+                    33,
+                    135,
+                    30,
+                    21,
+                    "53%",
+                    83,
+                    135,
+                    "45%",
+                    "27%"
+                ],
+                [
+                    6,
+                    "Sarah Mitchell",
+                    25,
+                    75,
+                    22,
+                    22,
+                    "52%",
+                    91,
+                    75,
+                    "65%",
+                    "49%"
+                ],
+                [
+                    7,
+                    "Priya Patel",
+                    45,
+                    162,
+                    42,
+                    22,
+                    "58%",
+                    84,
+                    162,
+                    "46%",
+                    "28%"
+                ],
+                [
+                    8,
+                    "Rebecca Torres",
+                    21,
+                    62,
+                    18,
+                    23,
+                    "49%",
+                    87,
+                    62,
+                    "47%",
+                    "29%"
+                ],
+                [
+                    9,
+                    "Chen Wei",
+                    38,
+                    148,
+                    35,
+                    23,
+                    "55%",
+                    82,
+                    148,
+                    "45%",
+                    "28%"
+                ],
+                [
+                    10,
+                    "Alessandro Rossi",
+                    42,
+                    155,
+                    38,
+                    24,
+                    "56%",
+                    83,
+                    155,
+                    "45%",
+                    "28%"
+                ]
+            ],
+            "High pipeline quality": [
+                [
+                    1,
+                    "Marcus Rodriguez",
+                    55,
+                    185,
+                    52,
+                    20,
+                    "62%",
+                    88,
+                    185,
+                    "48%",
+                    "30%"
+                ],
+                [
+                    2,
+                    "Jennifer Kim",
+                    52,
+                    175,
+                    48,
+                    21,
+                    "60%",
+                    86,
+                    175,
+                    "46%",
+                    "29%"
+                ],
+                [
+                    3,
+                    "Daniel Foster",
+                    48,
+                    170,
+                    45,
+                    19,
+                    "59%",
+                    85,
+                    170,
+                    "46%",
+                    "29%"
+                ],
+                [
+                    4,
+                    "Priya Patel",
+                    45,
+                    162,
+                    42,
+                    22,
+                    "58%",
+                    84,
+                    162,
+                    "46%",
+                    "28%"
+                ],
+                [
+                    5,
+                    "Alessandro Rossi",
+                    42,
+                    155,
+                    38,
+                    24,
+                    "56%",
+                    83,
+                    155,
+                    "45%",
+                    "28%"
+                ],
+                [
+                    6,
+                    "Chen Wei",
+                    38,
+                    148,
+                    35,
+                    23,
+                    "55%",
+                    82,
+                    148,
+                    "45%",
+                    "28%"
+                ],
+                [
+                    7,
+                    "Fatima Al-Zahra",
+                    35,
+                    138,
+                    32,
+                    25,
+                    "54%",
+                    81,
+                    138,
+                    "45%",
+                    "28%"
+                ],
+                [
+                    8,
+                    "Ryan Thompson",
+                    33,
+                    135,
+                    30,
+                    21,
+                    "53%",
+                    83,
+                    135,
+                    "45%",
+                    "27%"
+                ],
+                [
+                    9,
+                    "Sarah Mitchell",
+                    25,
+                    75,
+                    22,
+                    22,
+                    "52%",
+                    91,
+                    75,
+                    "65%",
+                    "49%"
+                ],
+                [
+                    10,
+                    "Sofia Andersson",
+                    32,
+                    128,
+                    28,
+                    26,
+                    "52%",
+                    80,
+                    128,
+                    "45%",
+                    "27%"
+                ]
+            ],
+            "High engagement": [
+                [
+                    1,
+                    "Sarah Mitchell",
+                    25,
+                    75,
+                    22,
+                    22,
+                    "52%",
+                    91,
+                    75,
+                    "65%",
+                    "49%"
+                ],
+                [
+                    2,
+                    "Michael Chen",
+                    23,
+                    68,
+                    20,
+                    21,
+                    "50%",
+                    89,
+                    68,
+                    "47%",
+                    "29%"
+                ],
+                [
+                    3,
+                    "Marcus Rodriguez",
+                    55,
+                    185,
+                    52,
+                    20,
+                    "62%",
+                    88,
+                    185,
+                    "48%",
+                    "30%"
+                ],
+                [
+                    4,
+                    "Rebecca Torres",
+                    21,
+                    62,
+                    18,
+                    23,
+                    "49%",
+                    87,
+                    62,
+                    "47%",
+                    "29%"
+                ],
+                [
+                    5,
+                    "Jennifer Kim",
+                    52,
+                    175,
+                    48,
+                    21,
+                    "60%",
+                    86,
+                    175,
+                    "46%",
+                    "29%"
+                ],
+                [
+                    6,
+                    "Lisa Thompson",
+                    18,
+                    68,
+                    16,
+                    25,
+                    "46%",
+                    86,
+                    68,
+                    "46%",
+                    "26%"
+                ],
+                [
+                    7,
+                    "Daniel Foster",
+                    48,
+                    170,
+                    45,
+                    19,
+                    "59%",
+                    85,
+                    170,
+                    "46%",
+                    "29%"
+                ],
+                [
+                    8,
+                    "Ahmed Hassan",
+                    17,
+                    65,
+                    15,
+                    24,
+                    "45%",
+                    85,
+                    65,
+                    "45%",
+                    "25%"
+                ],
+                [
+                    9,
+                    "Priya Patel",
+                    45,
+                    162,
+                    42,
+                    22,
+                    "58%",
+                    84,
+                    162,
+                    "46%",
+                    "28%"
+                ],
+                [
+                    10,
+                    "David Kumar",
+                    20,
+                    70,
+                    17,
+                    26,
+                    "47%",
+                    84,
+                    70,
+                    "46%",
+                    "27%"
+                ]
+            ]
+        },
+        "insight": "Top performer Marcus Rodriguez leads with 52 sourced from hard-to-fill roles. You rank 3rd overall and 1st in engagement (91) - your personalized physician outreach sets the team standard."
+    }
+}

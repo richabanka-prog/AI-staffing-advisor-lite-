@@ -1,0 +1,692 @@
+{
+  "metadata": {
+    "industry": "Healthcare",
+    "generated_on": "2025-06-20T10:02:59.748195Z",
+    "currency": "USD",
+    "filters": [
+      {
+        "title": "Job class",
+        "options": [
+          {
+            "title": "Nursing"
+          },
+          {
+            "title": "Physicians assistant"
+          },
+          {
+            "title": "Pharmacy"
+          },
+          {
+            "title": "Laboratory"
+          },
+          {
+            "title": "Occupational therapists"
+          }
+        ]
+      },
+      {
+        "title": "Job type",
+        "options": [
+          {
+            "title": "Hard to fill"
+          },
+          {
+            "title": "Easy to fill"
+          }
+        ]
+      },
+      {
+        "title": "Hospital",
+        "options": [
+          {
+            "title": "Hospital 1"
+          },
+          {
+            "title": "Hospital 2"
+          },
+          {
+            "title": "Hospital 3"
+          },
+          {
+            "title": "Hospital 4"
+          }
+        ]
+      },
+      {
+        "title": "Location",
+        "options": [
+          {
+            "title": "New York"
+          },
+          {
+            "title": "Los Angeles"
+          },
+          {
+            "title": "Chicago"
+          },
+          {
+            "title": "Houston"
+          }
+        ]
+      },
+      {
+        "title": "Sourcer performance",
+        "radioOptions": [
+          "Top 10 performers",
+          "Bottom 10 performers"
+        ],
+        "options": [
+          {
+            "title": "By sourcing volume"
+          },
+          {
+            "title": "By outreach activity"
+          },
+          {
+            "title": "By engagement score"
+          },
+          {
+            "title": "By time to source"
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": {
+      "active_sourcers": {
+        "title": "Active sourcers",
+        "value": 10,
+        "icon": "demand"
+      },
+      "average_roles_per_sourcer": {
+        "title": "Average candidates per sourcer",
+        "value": 13,
+        "icon": "live-jobs"
+      },
+      "time_to_source": {
+        "title": "Average time to source",
+        "value": "26 days",
+        "icon": "calendar-fill"
+      }
+    },
+    "insight": "Bottom 10 sourcers are averaging 13 candidates sourced per person this month, significantly below team average. Focus needed on outreach volume, messaging optimization, and pipeline management skills."
+  },
+  "sourcing_summary": {
+    "candidates_outreached": {
+      "title": "Candidates outreached",
+      "current_month": "785/1,150",
+      "diff": 245,
+      "icon": "hires"
+    },
+    "candidates_sourced": {
+      "title": "Candidates sourced",
+      "current_month": "130/180",
+      "diff": 12,
+      "icon": "profile-round"
+    },
+    "recruiter_phone_screening": {
+      "title": "Recruiter phone screens",
+      "current_month": "103/140",
+      "diff": -20,
+      "icon": "phone-outgoing"
+    },
+    "hiring_manager_interview": {
+      "title": "Hiring manager interview",
+      "current_month": "76/105",
+      "diff": 45,
+      "icon": "laptop"
+    },
+    "offers_made": {
+      "title": "Offers made",
+      "current_month": "31/43",
+      "diff": -7,
+      "icon": "fill-rate"
+    },
+    "hired": {
+      "title": "Hires",
+      "current_month": "26/36",
+      "diff": 5,
+      "icon": "jobs"
+    }
+  },
+  "quality_and_engagement": {
+    "qualified_pipeline_ratio": {
+      "title": "Qualified pipeline ratio",
+      "value": "47%",
+      "diff": "-8%",
+      "remarks": "Good",
+      "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
+    },
+    "engagement_score": {
+      "title": "Engagement score",
+      "value": "74/100",
+      "diff": "-6%",
+      "remarks": "Excellent",
+      "tooltip": "A weighted score based on how candidates interact with your outreach, includes open, and response rates."
+    }
+  },
+  "sourced_comparison": {
+    "metrics": {
+      "Sourced vs outreached": {
+        "value": "130/785",
+        "diff": "17% outreach‑to‑source conversion"
+      },
+      "Sourced vs target": {
+        "value": "130/180",
+        "diff": "72.2% of goal achieved"
+      },
+      "Time to source": {
+        "value": "26 days"
+      }
+    },
+    "data": [
+      {
+        "department": "Kevin Thompson",
+        "sourced": 18,
+        "outreached": 125,
+        "target": 22,
+        "time_to_source": 24
+      },
+      {
+        "department": "Lisa Martinez",
+        "sourced": 16,
+        "outreached": 95,
+        "target": 20,
+        "time_to_source": 25
+      },
+      {
+        "department": "Mark Johnson",
+        "sourced": 15,
+        "outreached": 88,
+        "target": 19,
+        "time_to_source": 27
+      },
+      {
+        "department": "Nina Petrov",
+        "sourced": 14,
+        "outreached": 82,
+        "target": 18,
+        "time_to_source": 26
+      },
+      {
+        "department": "Omar Hassan",
+        "sourced": 13,
+        "outreached": 78,
+        "target": 17,
+        "time_to_source": 28
+      },
+      {
+        "department": "Paula Garcia",
+        "sourced": 12,
+        "outreached": 75,
+        "target": 16,
+        "time_to_source": 29
+      },
+      {
+        "department": "Raj Sharma",
+        "sourced": 11,
+        "outreached": 72,
+        "target": 15,
+        "time_to_source": 25
+      },
+      {
+        "department": "Sophie Chen",
+        "sourced": 10,
+        "outreached": 68,
+        "target": 14,
+        "time_to_source": 30
+      },
+      {
+        "department": "Tony Williams",
+        "sourced": 9,
+        "outreached": 55,
+        "target": 13,
+        "time_to_source": 31
+      },
+      {
+        "department": "Uma Patel",
+        "sourced": 8,
+        "outreached": 47,
+        "target": 12,
+        "time_to_source": 32
+      }
+    ],
+    "insights": {
+      "Sourced vs outreached": "Kevin Thompson leads bottom performers with 18 sourced from 125 outreach, achieving 14% conversion rate. Still below team benchmarks.",
+      "Sourced vs target": "Uma Patel at 8/12 sourced with 67% of quota. Low outreach volume of 47 indicates activity level concerns requiring immediate attention.",
+      "Time to source": "Average 26 days significantly above team standard. Sophie Chen and Tony Williams extending to 30+ days suggest process optimization needed."
+    }
+  },
+  "sourcing_quality": {
+    "data": [
+      {
+        "Department": "Kevin Thompson",
+        "Sourced-to-screened conversion": 52,
+        "Sourced-to-interview conversion": 44,
+        "Sourced-to-offer conversion": 36
+      },
+      {
+        "Department": "Lisa Martinez",
+        "Sourced-to-screened conversion": 50,
+        "Sourced-to-interview conversion": 42,
+        "Sourced-to-offer conversion": 34
+      },
+      {
+        "Department": "Mark Johnson",
+        "Sourced-to-screened conversion": 49,
+        "Sourced-to-interview conversion": 41,
+        "Sourced-to-offer conversion": 33
+      },
+      {
+        "Department": "Nina Petrov",
+        "Sourced-to-screened conversion": 48,
+        "Sourced-to-interview conversion": 40,
+        "Sourced-to-offer conversion": 32
+      },
+      {
+        "Department": "Omar Hassan",
+        "Sourced-to-screened conversion": 46,
+        "Sourced-to-interview conversion": 38,
+        "Sourced-to-offer conversion": 30
+      },
+      {
+        "Department": "Paula Garcia",
+        "Sourced-to-screened conversion": 45,
+        "Sourced-to-interview conversion": 37,
+        "Sourced-to-offer conversion": 29
+      },
+      {
+        "Department": "Raj Sharma",
+        "Sourced-to-screened conversion": 44,
+        "Sourced-to-interview conversion": 36,
+        "Sourced-to-offer conversion": 28
+      },
+      {
+        "Department": "Sophie Chen",
+        "Sourced-to-screened conversion": 42,
+        "Sourced-to-interview conversion": 34,
+        "Sourced-to-offer conversion": 26
+      },
+      {
+        "Department": "Tony Williams",
+        "Sourced-to-screened conversion": 40,
+        "Sourced-to-interview conversion": 32,
+        "Sourced-to-offer conversion": 24
+      },
+      {
+        "Department": "Uma Patel",
+        "Sourced-to-screened conversion": 38,
+        "Sourced-to-interview conversion": 30,
+        "Sourced-to-offer conversion": 22
+      }
+    ],
+    "insights": {
+      "Sourced-to-screened conversion": "Kevin Thompson leads at 52% screening conversion among bottom performers, suggesting targeting skills can be developed across the group.",
+      "Sourced-to-interview conversion": "Declining conversion rates through pipeline stages indicate both sourcing quality and candidate engagement challenges across bottom performers.",
+      "Sourced-to-offer conversion": "Uma Patel at 22% offer conversion requires immediate coaching on candidate preparation and expectation setting throughout interview process."
+    }
+  },
+  "bias_monitor": {
+    "dropdowns": [
+      "Gender",
+      "Age group",
+      "Ethnicity"
+    ],
+    "gender": {
+      "Female": 65,
+      "Male": 20,
+      "Non-binary": 10,
+      "Unknown": 5
+    },
+    "age_group": {
+      "20–29": 30,
+      "30–39": 40,
+      "40–49": 20,
+      "50+": 10
+    },
+    "ethnicity": {
+      "White": 50,
+      "Asian": 20,
+      "Black": 15,
+      "Hispanic": 10,
+      "Other": 5
+    }
+  },
+  "engagement_breakdown": {
+    "metrics": {
+      "engagement_score": "74/100",
+      "email_sms_sent": {
+        "progress": 100,
+        "display": "785"
+      },
+      "open_rate": {
+        "progress": 39,
+        "display": "306 (39%)"
+      },
+      "response_rate": {
+        "progress": 25,
+        "display": "196 (25%)"
+      }
+    },
+    "data": [
+      {
+        "date": "2025-06-01",
+        "engagement_score": 74
+      },
+      {
+        "date": "2025-05-01",
+        "engagement_score": 76
+      },
+      {
+        "date": "2025-04-01",
+        "engagement_score": 78
+      },
+      {
+        "date": "2025-03-01",
+        "engagement_score": 72
+      },
+      {
+        "date": "2025-02-01",
+        "engagement_score": 75
+      },
+      {
+        "date": "2025-01-01",
+        "engagement_score": 79
+      }
+    ]
+  },
+  "compare_by_department": {
+    "title": "by sourcer",
+    "data": [
+      {
+        "department": "Kevin Thompson",
+        "engagement_score": 78,
+        "email_sms_sent": 125,
+        "open_rate": 52,
+        "response_rate": 34
+      },
+      {
+        "department": "Lisa Martinez",
+        "engagement_score": 76,
+        "email_sms_sent": 95,
+        "open_rate": 39,
+        "response_rate": 26
+      },
+      {
+        "department": "Mark Johnson",
+        "engagement_score": 75,
+        "email_sms_sent": 88,
+        "open_rate": 36,
+        "response_rate": 23
+      },
+      {
+        "department": "Nina Petrov",
+        "engagement_score": 74,
+        "email_sms_sent": 82,
+        "open_rate": 33,
+        "response_rate": 21
+      },
+      {
+        "department": "Omar Hassan",
+        "engagement_score": 73,
+        "email_sms_sent": 78,
+        "open_rate": 31,
+        "response_rate": 19
+      },
+      {
+        "department": "Paula Garcia",
+        "engagement_score": 72,
+        "email_sms_sent": 75,
+        "open_rate": 29,
+        "response_rate": 18
+      },
+      {
+        "department": "Raj Sharma",
+        "engagement_score": 74,
+        "email_sms_sent": 72,
+        "open_rate": 28,
+        "response_rate": 17
+      },
+      {
+        "department": "Sophie Chen",
+        "engagement_score": 71,
+        "email_sms_sent": 68,
+        "open_rate": 25,
+        "response_rate": 15
+      },
+      {
+        "department": "Tony Williams",
+        "engagement_score": 70,
+        "email_sms_sent": 55,
+        "open_rate": 20,
+        "response_rate": 12
+      },
+      {
+        "department": "Uma Patel",
+        "engagement_score": 68,
+        "email_sms_sent": 47,
+        "open_rate": 17,
+        "response_rate": 9
+      }
+    ],
+    "filters": {
+      "Metric": [
+        "Engagement score",
+        "Email/SMS sent",
+        "Open rate",
+        "Response rate"
+      ]
+    },
+    "insights": [
+      "Kevin Thompson achieves highest engagement at 78 among bottom performers through consistent outreach volume. Uma Patel scoring 68 with minimal activity requires immediate coaching intervention."
+    ]
+  },
+  "channel_breakdown": {
+    "dropdowns": [
+      "Sourced",
+      "Hired"
+    ],
+    "Sourced": {
+      "LinkedIn": 25,
+      "Indeed Resume DB": 30,
+      "Internal database": 30,
+      "Academic institutions": 10,
+      "Other": 5
+    },
+    "Hired": {
+      "LinkedIn": 22,
+      "Indeed Resume DB": 33,
+      "Internal database": 32,
+      "Academic institutions": 8,
+      "Other": 5
+    },
+    "insight": "Bottom performers rely heavily on database sources (60% combined) versus proactive LinkedIn sourcing. Coaching needed on advanced search techniques and personalized outreach strategies."
+  },
+  "missed_talent_pool": {
+    "dropdowns": [],
+    "candidates_sourced_externally": 18,
+    "estimated_wasted_spend_to_hires": "2,100",
+    "estimated_wasted_spend_to_agency_fees": "1,400",
+    "estimated_wasted_spend": "3,500",
+    "avg_time_lost_per_role_days": 5.8,
+    "insight": "Bottom performers sourcing 18 candidates externally cost an estimated $3,500 and 6 extra days per role. Intensive coaching could reduce external dependency significantly."
+  },
+  "pipeline_risk_alerts": {
+    "summary": "Bottom performing sourcers with high-risk roles requiring immediate intervention.",
+    "columns": [
+      "Sourcer",
+      "No. of roles at risk",
+      "Average pipeline fill",
+      "Top issues"
+    ],
+    "data": [
+      {
+        "department": "Uma Patel",
+        "roles_at_risk": 8,
+        "average_pipeline_fill": 22,
+        "top_issue": "Low outreach activity and poor candidate qualification leading to pipeline gaps"
+      },
+      {
+        "department": "Tony Williams",
+        "roles_at_risk": 7,
+        "average_pipeline_fill": 28,
+        "top_issue": "Extended time to source and inconsistent follow-up cadence with prospects"
+      },
+      {
+        "department": "Sophie Chen",
+        "roles_at_risk": 6,
+        "average_pipeline_fill": 31,
+        "top_issue": "Low engagement scores and generic messaging failing to attract quality candidates"
+      },
+      {
+        "department": "Paula Garcia",
+        "roles_at_risk": 5,
+        "average_pipeline_fill": 34,
+        "top_issue": "Poor screening conversion and targeting candidates outside role requirements"
+      },
+      {
+        "department": "Omar Hassan",
+        "roles_at_risk": 5,
+        "average_pipeline_fill": 36,
+        "top_issue": "Weak candidate relationship building and limited networking within specialty areas"
+      }
+    ]
+  },
+  "performance_breakdown": {
+    "columns": [
+      "Sourcer",
+      "Open requisitions",
+      "Outreached",
+      "Candidates sourced",
+      "Avg time to source (days)",
+      "Qualified pipeline ratio",
+      "Engagement score",
+      "Email/SMS sent",
+      "Opens",
+      "Responses"
+    ],
+    "rows": [
+      [
+        "Kevin Thompson",
+        22,
+        125,
+        18,
+        24,
+        "52%",
+        78,
+        125,
+        52,
+        34
+      ],
+      [
+        "Lisa Martinez",
+        20,
+        95,
+        16,
+        25,
+        "50%",
+        76,
+        95,
+        39,
+        26
+      ],
+      [
+        "Mark Johnson",
+        19,
+        88,
+        15,
+        27,
+        "49%",
+        75,
+        88,
+        36,
+        23
+      ],
+      [
+        "Nina Petrov",
+        18,
+        82,
+        14,
+        26,
+        "48%",
+        74,
+        82,
+        33,
+        21
+      ],
+      [
+        "Omar Hassan",
+        17,
+        78,
+        13,
+        28,
+        "46%",
+        73,
+        78,
+        31,
+        19
+      ],
+      [
+        "Paula Garcia",
+        16,
+        75,
+        12,
+        29,
+        "45%",
+        72,
+        75,
+        29,
+        18
+      ],
+      [
+        "Raj Sharma",
+        15,
+        72,
+        11,
+        25,
+        "44%",
+        74,
+        72,
+        28,
+        17
+      ],
+      [
+        "Sophie Chen",
+        14,
+        68,
+        10,
+        30,
+        "42%",
+        71,
+        68,
+        25,
+        15
+      ],
+      [
+        "Tony Williams",
+        13,
+        55,
+        9,
+        31,
+        "40%",
+        70,
+        55,
+        20,
+        12
+      ],
+      [
+        "Uma Patel",
+        12,
+        47,
+        8,
+        32,
+        "38%",
+        68,
+        47,
+        17,
+        9
+      ]
+    ]
+  }
+}

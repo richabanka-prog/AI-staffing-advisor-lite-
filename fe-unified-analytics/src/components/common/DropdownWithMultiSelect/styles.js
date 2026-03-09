@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const DropdownContainer = styled.div`
   position: ${props => !!props.showSelected ? "relative" : "static"};
-  z-index: 1;
+  z-index: 5;
   ${(props) => props.style};
 `;
 export const Button = styled.button`
@@ -33,7 +33,7 @@ export const OptionsContainer = styled.div`
   border-radius: 0.4rem;
   border-top-left-radius: 0rem;
   border-top-right-radius: 0rem;
-  z-index: 2;
+  z-index: 5;
   width: 100%;
   word-wrap: break-word;
   min-height: 20vh;
