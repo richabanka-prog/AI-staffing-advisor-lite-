@@ -381,6 +381,7 @@ export const searchHierarchyAndViews = ({ hierarchyData, views = [], searchValue
       if (window.location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${SOCIAL_ANALYTICS_ROUTE_IDENTIFIER}`)) {
         return [...results, ...searchSocialAnalytics(hierarchy, searchValue, filters)]
       }
+      return [...results, ...searchProgrammatic(hierarchy, searchValue, filters)]
     }
     case CAREER_SITE_IDENTIFIERS.productKey:
       return [...results, ...searchCareerSites(hierarchy, searchValue, filters)]
