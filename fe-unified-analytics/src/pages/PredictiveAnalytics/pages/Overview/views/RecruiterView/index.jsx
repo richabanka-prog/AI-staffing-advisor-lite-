@@ -10,7 +10,7 @@ import {
 } from "date-fns";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../../../stores/global";
-import { GLOBAL_FILTER_KEYS } from "../../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../../../utils/dateHelpers";
 import { useFetchPredictiveAnalyticsSuggestionsV2 } from "../../../../../../api/predictiveAnalytics";
 import WidgetLoader from "../../../../../../components/common/WidgetLoader";
@@ -19,7 +19,8 @@ import {
   buildPayload,
   getOrderedWidgets,
 } from "../../helpers";
-import { useFetchWidgetsData } from "../../../../../../api/common";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../../../api/common";
+import { getDashboardIdForProduct } from "../../../../../../utils/helpers";
 
 const RecruiterViewContainer = styled.div`
   display: flex;
@@ -60,13 +61,13 @@ const RecruiterView = ({ selectedPersona }) => {
   const {
     hierarchy,
     products,
-    apiDashboards,
+    dashboards,
     weekStart,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
-      apiDashboards: state.apiDashboards,
+      dashboards: state.dashboards,
       weekStart: state.weekStart,
     }))
   );
@@ -81,6 +82,14 @@ const RecruiterView = ({ selectedPersona }) => {
 
   const [localFilters, setLocalFilters] = useState(null);
   const insightsWidgetRef = useRef(null);
+
+  const {
+    data: { data: { recruiterDashboard = [] } = {} } = {},
+    isPending: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+  });
 
   // Build combined filters with selected persona
   const combinedFilters = useMemo(() => {
@@ -139,11 +148,11 @@ const RecruiterView = ({ selectedPersona }) => {
     data: { data: suggestions = {} } = {},
   } = useFetchPredictiveAnalyticsSuggestionsV2(
     buildSuggestionsPayload({ filters: combinedFilters }),
-    { widgetId: apiDashboards.predictiveAnalytics.recruiterDashboard.find(widget => widget.widgetId?.startsWith('predictive_analytics_filter_value_catalog'))?.widgetId }
+    { widgetId: recruiterDashboard?.find(widget => widget.widgetId?.startsWith('predictive_analytics_filter_value_catalog'))?.widgetId }
   );
   // Get widgets dynamically from apiDashboards
   const widgets = useMemo(() => {
-    const widgetList = apiDashboards?.predictiveAnalytics?.recruiterDashboard || [];
+    const widgetList = recruiterDashboard || [];
     // Filter out data-only widgets (row < 0) and hiring funnel from row 3
     console.log("nishantMishra", widgetList)
     const renderableWidgets = widgetList.filter(
@@ -193,7 +202,7 @@ const RecruiterView = ({ selectedPersona }) => {
     const widgetMap = getOrderedWidgets(widgetsWithNewRow);
     console.log("renderableWidgets", { widgetList, renderableWidgets, widgetsWithNewRow, widgetMap })
     return widgetMap;
-  }, [apiDashboards]);
+  }, [recruiterDashboard]);
 
   // Build configs map
   const configs = useMemo(() => {

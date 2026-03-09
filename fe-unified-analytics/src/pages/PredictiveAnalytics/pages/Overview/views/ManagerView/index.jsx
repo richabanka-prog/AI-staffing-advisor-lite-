@@ -10,7 +10,7 @@ import {
 } from "date-fns";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../../../stores/global";
-import { GLOBAL_FILTER_KEYS } from "../../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../../../utils/dateHelpers";
 import { useFetchPredictiveAnalyticsSuggestionsV2 } from "../../../../../../api/predictiveAnalytics";
 import WidgetLoader from "../../../../../../components/common/WidgetLoader";
@@ -19,7 +19,8 @@ import {
   buildPayload,
   getOrderedWidgets,
 } from "../../helpers";
-import { useFetchWidgetsData } from "../../../../../../api/common";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../../../api/common";
+import { getDashboardIdForProduct } from "../../../../../../utils/helpers";
 
 const ManagerViewContainer = styled.div`
   display: flex;
@@ -60,13 +61,13 @@ const ManagerView = ({ selectedPersona }) => {
   const {
     hierarchy,
     products,
-    apiDashboards,
+    dashboards,
     weekStart,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
-      apiDashboards: state.apiDashboards,
+      dashboards: state.dashboards,
       weekStart: state.weekStart,
     }))
   );
@@ -80,6 +81,14 @@ const ManagerView = ({ selectedPersona }) => {
   );
 
   const [localFilters, setLocalFilters] = useState(null);
+
+  const {
+    data: { data: { managerDashboard = [] } = {} } = {},
+    isPending: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+  });
 
   // Build combined filters with selected persona
   const combinedFilters = useMemo(() => {
@@ -139,12 +148,12 @@ const ManagerView = ({ selectedPersona }) => {
     data: { data: suggestions = {} } = {},
   } = useFetchPredictiveAnalyticsSuggestionsV2(
     buildSuggestionsPayload({ filters: combinedFilters }),
-    { widgetId: apiDashboards.predictiveAnalytics.managerDashboard.find(widget => widget.widgetId?.startsWith('predictive_analytics_filter_value_catalog'))?.widgetId }
+    { widgetId: managerDashboard?.find(widget => widget.widgetId?.startsWith('predictive_analytics_filter_value_catalog'))?.widgetId }
   );
 
   // Get widgets dynamically from apiDashboards
   const widgets = useMemo(() => {
-    const widgetList = apiDashboards?.predictiveAnalytics?.managerDashboard || [];
+    const widgetList = managerDashboard || [];
     // Filter out data-only widgets (row < 0), but keep assignment_end_tracker for API calls
     const renderableWidgets = widgetList.filter(
       widget => widget.widgetPosition?.row >= 0 || widget.widgetId?.includes('assignment_end_tracker')
@@ -246,7 +255,7 @@ const ManagerView = ({ selectedPersona }) => {
     return widgetMap.filter(row =>
       row.length > 0 && row[0]?.widgetPosition?.row >= 0
     );
-  }, [apiDashboards]);
+  }, [managerDashboard]);
 
   // Build configs map
   const configs = useMemo(() => {
@@ -260,7 +269,7 @@ const ManagerView = ({ selectedPersona }) => {
   // Include assignment_end_tracker in API calls even though it's hidden from rendering
   // Get all widgets from apiDashboards and process them to get configs
   const widgetsForApi = useMemo(() => {
-    const widgetList = apiDashboards?.predictiveAnalytics?.managerDashboard || [];
+    const widgetList = managerDashboard || [];
     const allWidgets = widgets?.flatMap(row => row) || [];
 
     // Find assignment_end_tracker from original widgetList
@@ -282,7 +291,7 @@ const ManagerView = ({ selectedPersona }) => {
     }
 
     return apiWidgets;
-  }, [widgets, apiDashboards]);
+  }, [widgets, managerDashboard]);
 
   // Fetch widget data from API (including assignment_end_tracker)
   const apiResponse = useFetchWidgetsData(buildPayload({

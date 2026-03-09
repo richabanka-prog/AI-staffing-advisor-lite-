@@ -39,7 +39,7 @@ export const useFetchPredictiveAnalyticsSuggestionsV2 = (payload, params) => {
     queryFn: () => getPredictiveAnalyticsSuggestionsV2(payload, params),
     staleTime: Infinity,
     retry: 1,
-    enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!payload,
+    enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !!payload,
     keepPreviousData: true
   });
 }
