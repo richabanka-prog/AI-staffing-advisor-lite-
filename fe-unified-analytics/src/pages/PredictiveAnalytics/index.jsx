@@ -55,7 +55,8 @@ import { buildDateRangePayload, buildSuggestionsPayload, getAdvancedFilterOption
 import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { WIDGETS_CONFIG_MAP, buildPayload } from "./pages/Overview/helpers";
 import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
-import { useFetchWidgetsData } from "../../api/common";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
+import { getDashboardIdForProduct } from "../../utils/helpers";
 
 const ADECCO_ACCOUNT_ID = "8c1874f4-6ea3-4142-aba6-9f88da695ce0"
 const ADECCO_SUBACCOUNT_ID = "0f432f4e-59ae-4ca8-a109-a984396a3150"
@@ -71,13 +72,13 @@ const PredictiveAnalytics = () => {
 
   const {
     username,
-    apiDashboards,
+    dashboards,
     canUpdatePredictiveAnalyticsSettings,
     predictiveAnalyticsPermissions
   } = useGlobalDataStore(
     useShallow((state) => ({
       username: state.username,
-      apiDashboards: state.apiDashboards,
+      dashboards: state.dashboards,
       canUpdatePredictiveAnalyticsSettings: state.canUpdatePredictiveAnalyticsSettings,
       predictiveAnalyticsPermissions: state.predictiveAnalyticsPermissions,
     }))
@@ -104,6 +105,15 @@ const PredictiveAnalytics = () => {
   const [showPersonaSelectionDropdown, setShowPersonaSelectionDropdown] = useState(true);
   const [PersonalLabel, setPersonaLabel] = useState('Leadership View');
   const hasInitializedPersonaRef = useRef(false);
+
+  const {
+    data: { data: { managerDashboard = [], recruiterDashboard = [] } = {} } = {},
+    isPending: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+  });
+
   const {
     data: { data: suggestions = {} } = {},
     isPending: isSuggestionsLoading
@@ -118,8 +128,8 @@ const PredictiveAnalytics = () => {
 
   // Find manager/recruiter data widgets from apiDashboards
   const dataWidgets = useMemo(() => {
-    const managerDashboard = apiDashboards?.predictiveAnalytics?.managerDashboard || [];
-    const recruiterDashboard = apiDashboards?.predictiveAnalytics?.recruiterDashboard || [];
+    // const managerDashboard = dashboards?.predictiveAnalytics?.managerDashboard || [];
+    // const recruiterDashboard = dashboards?.predictiveAnalytics?.recruiterDashboard || [];
     const allWidgets = [...managerDashboard, ...recruiterDashboard];
 
     const managerDataWidget = allWidgets.find(
@@ -150,7 +160,7 @@ const PredictiveAnalytics = () => {
     }
 
     return widgets;
-  }, [apiDashboards]);
+  }, [managerDashboard, recruiterDashboard]);
 
   // Fetch manager/recruiter data from API
   const dataWidgetResponses = useFetchWidgetsData(
