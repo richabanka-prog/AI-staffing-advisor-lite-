@@ -141,7 +141,6 @@ const InsightsRecommendations = ({
   selectedPersonaType,
   selectedPersona,
 }) => {
-  console.log({ insight }, "insight");
   const [searchParams, setSearchParams] = useSearchParams();
   const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
@@ -250,8 +249,6 @@ const InsightsRecommendations = ({
   // Fetch insights using the widget API
   const { data: insightsResponse, isLoading: isInsightsLoading } =
     useFetchWidgetData(widgetPayload);
-
-  console.log({ widgetList, insightsWidget, widgetPayload, insightsResponse });
 
   // Parse the response data
   const insights = useMemo(() => {
@@ -875,8 +872,9 @@ const InsightsRecommendations = ({
                                   }
                                   description={
                                     selectedPersonaType === "recruiter"
-                                      ? FOCUS_AREA_TOOLTIPS_RECRUITER[focusArea] ??
-                                        FOCUS_AREA_TOOLTIPS[focusArea]
+                                      ? FOCUS_AREA_TOOLTIPS_RECRUITER[
+                                          focusArea
+                                        ] ?? FOCUS_AREA_TOOLTIPS[focusArea]
                                       : FOCUS_AREA_TOOLTIPS[focusArea]
                                   }
                                 >
