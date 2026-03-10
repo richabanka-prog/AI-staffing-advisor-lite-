@@ -167,24 +167,23 @@ export const getJobGroupOptions = (campaignFilter, campaignOptions) => {
   return JOB_GROUPS.concat(mappedJobGroupOptions);
 };
 
-export const getAccountSubAccountOptions = (hierarchy) => {
+export const getAccountSubAccountOptions = (hierarchy, accountSearchText = "") => {
   if (!hierarchy?.length) {
     return [];
   }
-  return hierarchy.map((account) => ({
-    id: account.id,
-    title: account.name,
-    options: [
-      { id: SUB_ACCOUNTS[0].id, display: SUB_ACCOUNTS[0].value, accountId: account.id },
-      ...account.subAccounts.map((subAccount) => ({
-        id: subAccount.id,
-        display: subAccount.name,
-        accountId: account.id,
-        agencyId: subAccount.agencyId,
-      })),
-    ],
-  }));
-};
+  return hierarchy
+    .filter(account => account.name.toLocaleLowerCase().includes(accountSearchText.toLocaleLowerCase()))
+    .map(account => ({
+      id: account.id,
+      title: account.name,
+      options: [
+        { id: SUB_ACCOUNTS[0].id, display: SUB_ACCOUNTS[0].value, accountId: account.id },
+        ...account.subAccounts
+          .filter(subAccount => subAccount.name.toLocaleLowerCase().includes(accountSearchText.toLocaleLowerCase()))
+          .map(subAccount => ({ id: subAccount.id, display: subAccount.name, accountId: account.id, agencyId: subAccount.agencyId })),
+      ]
+    }))
+}
 
 export const getCurrentLevel = (navFilters, product) => {
   if (!product) return "";

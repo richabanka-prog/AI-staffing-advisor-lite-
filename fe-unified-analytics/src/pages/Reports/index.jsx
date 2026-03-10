@@ -1001,8 +1001,6 @@ const Reports = ({ onAdvancedFilterChange = () => { } }) => {
     setTabsInDisplay(tabsToSet);
   }, [tabs]);
 
-  console.log({ tabs, selectedTab, tabsInDisplay })
-
   return (
     <ReportsContainer>
       <TabContainer>

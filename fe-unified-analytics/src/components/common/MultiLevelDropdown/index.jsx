@@ -37,6 +37,8 @@ const MultiLevelDropdown = ({
   disableAllHeadingText = "",
   disableAllHoverText = "",
   searchBoxAutoFocus = false,
+  fetchSuggestionsFromParent = false,
+  onSearch,
 }) => {
   const [searchText, setSearchText] = useState("");
   const [isOptionHover, toggleOptionHoverId] = useState(null);
@@ -44,7 +46,7 @@ const MultiLevelDropdown = ({
   const [position, setPosition] = useState("bottom");
 
   const filteredSections = useMemo(() => {
-    if (!searchText) return sections;
+    if (!searchText || !!fetchSuggestionsFromParent) return sections
     const filtered = sections
       ?.filter(
         (section) =>
@@ -53,14 +55,10 @@ const MultiLevelDropdown = ({
             option?.display?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase())
           )
       )
-      ?.map((section) => ({
-        ...section,
-        options: section?.options?.filter((option) =>
-          option?.display?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase())
-        ),
-      }));
-    return filtered;
-  }, [sections, searchText]);
+      ?.map(section => ({ ...section, options: section?.options?.filter(option => option?.display?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase())) }))
+    return filtered
+  }, [sections, searchText, fetchSuggestionsFromParent])
+
 
   useOnClickOutside(wrapperRef, () => {
     onClose();
@@ -75,7 +73,12 @@ const MultiLevelDropdown = ({
       <SearchBox
         placeholder={placeholder}
         clearIcon={false}
-        onChange={setSearchText}
+        onChange={(text) => {
+          setSearchText(text)
+          if (!!fetchSuggestionsFromParent && !!onSearch) {
+            onSearch(text)
+          }
+        }}
         searchBoxContainerStyle={searchBoxContainerStyle}
         autoFocus={searchBoxAutoFocus}
       />
@@ -87,7 +90,7 @@ const MultiLevelDropdown = ({
       <Sections>
         {!!filteredSections?.length &&
           filteredSections.map((section) => (
-            <SectionsContainer key={section.id} style={sectionsContainerStyle}>
+            <SectionsContainer key={section?.id || section?.title} style={sectionsContainerStyle}>
               <TitleContainer>
                 <Title>{section?.title || ""}</Title>
                 <Line />
