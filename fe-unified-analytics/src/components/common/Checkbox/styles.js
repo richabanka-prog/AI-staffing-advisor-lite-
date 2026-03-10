@@ -27,6 +27,14 @@ export const CheckboxContainer = styled.label`
     width: 1rem;
     display: inline-block;
   }
+
+  span {
+    text-transform: lowercase;
+
+    &:first-letter {
+      text-transform: uppercase;
+    }
+  }
 `;
 
 export const Label = styled.label`

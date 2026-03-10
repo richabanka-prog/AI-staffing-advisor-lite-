@@ -50,8 +50,8 @@ const ReportDownloadForm = ({
   return (
     <ReportDownloadFormContainer>
       <Header>
-        <span>Download Report</span>
-        <Icon name="close" width="14" height="14" style={{ cursor: "pointer" }} onClick={onClose} />
+        <span>Download report</span>
+        <Icon name="close" width="14" height="14" style={{ cursor: 'pointer' }} onClick={onClose} />
       </Header>
       <Body>
         <Selections>

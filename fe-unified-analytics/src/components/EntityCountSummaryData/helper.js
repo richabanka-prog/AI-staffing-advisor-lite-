@@ -43,15 +43,15 @@ const getInstanceStats = (entityCountData) => [
   {
     list: [
       {
-        label: "Total Clients",
+        label: "Total clients",
         value: getTotalClients(entityCountData),
       },
       {
-        label: "Active Clients",
+        label: "Active clients",
         value: getActiveClients(entityCountData),
       },
       {
-        label: "Paused Clients",
+        label: "Paused clients",
         value: getPausedClients(entityCountData),
       },
     ],
@@ -75,11 +75,11 @@ const getInstanceStats = (entityCountData) => [
   {
     list: [
       {
-        label: "Total Jobs",
+        label: "Total jobs",
         value: getTotalJobs(entityCountData),
       },
       {
-        label: "Sponsored Jobs",
+        label: "Sponsored jobs",
         value: getSponsoredJobs(entityCountData),
       },
     ],
@@ -114,7 +114,7 @@ const getClientStats = (entityCountData) => [
   {
     list: [
       {
-        label: "Total Jobs",
+        label: "Total jobs",
         value: getTotalJobs(entityCountData),
       },
       {
@@ -149,7 +149,7 @@ const getCampaignStats = (entityCountData) => [
         value: getTotalJobs(entityCountData),
       },
       {
-        label: "Sponsored Jobs",
+        label: "Sponsored jobs",
         value: getSponsoredJobs(entityCountData),
       },
     ],
@@ -160,11 +160,11 @@ const getJobGroupStats = (entityCountData) => [
   {
     list: [
       {
-        label: "Total Jobs",
+        label: "Total jobs",
         value: getTotalJobs(entityCountData),
       },
       {
-        label: "Sponsored Jobs",
+        label: "Sponsored jobs",
         value: getSponsoredJobs(entityCountData),
       },
     ],

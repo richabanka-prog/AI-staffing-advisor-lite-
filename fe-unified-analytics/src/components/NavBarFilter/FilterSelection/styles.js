@@ -21,11 +21,15 @@ export const FilterSelectionContainer = styled.div`
 export const Title = styled.span`
   font-size: 0.9rem;
   font-weight: 600;
-  color: #929aaf;
-  text-transform: uppercase;
+  color: #929AAF;
   padding-left: 0.5rem;
-  letter-spacing: 0.1rem;
-`;
+  /* letter-spacing: 0.1rem; */
+  text-transform: lowercase;
+
+  &:first-letter {
+    text-transform: uppercase;
+  }
+`
 export const OptionsContainer = styled.div`
   display: flex;
   flex-direction: column;
@@ -68,7 +72,7 @@ export const Option = styled.div`
 
   &:hover {
     background-color: ${(props) =>
-      props.isCurrentLevel && props.isSelected ? "rgba(170, 178, 232, 0.50)" : "#EDF2F7"};
+    props.isCurrentLevel && props.isSelected ? "rgba(170, 178, 232, 0.50)" : "#EDF2F7"};
     border-radius: 0.25rem;
   }
 `;

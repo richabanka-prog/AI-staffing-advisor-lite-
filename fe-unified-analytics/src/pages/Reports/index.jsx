@@ -143,7 +143,7 @@ import { getItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/lo
 import { searchHierarchyData } from "../../utils/searchHelpers";
 import { PERMISSIONS } from "../../constants/Permissions";
 
-const Reports = ({ onAdvancedFilterChange = () => {} }) => {
+const Reports = ({ onAdvancedFilterChange = () => { } }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation();
   const navigate = useNavigate();
@@ -988,8 +988,8 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
   };
 
   useEffect(() => {
-    if (!tabs?.length) return;
-    const savedTabs = JSON.parse(getItemFromLocalStorage(REPORTS_TABS_SELECTED_LS_KEY) || "[]");
+    if (!tabs?.length) return
+    const savedTabs = JSON.parse(getItemFromLocalStorage(REPORTS_TABS_SELECTED_LS_KEY) || "[]")?.map(tab => tab.toLowerCase());
 
     if (!savedTabs?.length) {
       const defaultTabs = tabs.slice(0, TABS_IN_DISPLAY_MAX_LIMIT);
@@ -997,9 +997,11 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
       return;
     }
 
-    const tabsToSet = tabs.filter((tab) => savedTabs.includes(tab.title));
+    const tabsToSet = tabs.filter(tab => savedTabs.includes(tab.title.toLowerCase()))
     setTabsInDisplay(tabsToSet);
   }, [tabs]);
+
+  console.log({ tabs, selectedTab, tabsInDisplay })
 
   return (
     <ReportsContainer>

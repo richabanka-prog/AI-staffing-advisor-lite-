@@ -17,17 +17,17 @@ import {
 
 const ACCOUNTS = [{ id: "", value: "All Accounts" }];
 
-const SUB_ACCOUNTS = [{ id: "", value: "All Subaccounts" }];
+const SUB_ACCOUNTS = [{ id: "", value: "All subaccounts" }];
 
-const SITES = [{ id: "", value: "All Sites" }];
+const SITES = [{ id: "", value: "All sites" }];
 
 const AGENCIES = [{ id: "", value: "All Instances" }];
 
-const CLIENTS = [{ id: "", value: "All Clients" }];
+const CLIENTS = [{ id: "", value: "All clients" }];
 
-const CAMPAIGNS = [{ id: "", value: "All Campaigns" }];
+const CAMPAIGNS = [{ id: "", value: "All campaigns" }];
 
-const JOB_GROUPS = [{ id: "", value: "All Job Groups" }];
+const JOB_GROUPS = [{ id: "", value: "All job groups" }];
 
 export const DROPDOWN_ENTITY = {
   ACCOUNTS: "Accounts",

@@ -208,7 +208,7 @@ export const constructChart = ({ data, config, onLoad }) => {
       legend: {
         enabled: false,
       },
-      type: !!config?.showLogScale ? "logarithmic" : "linear",
+      // type: !!config?.showLogScale ? "logarithmic" : "linear",
     },
     legend: {
       enabled: false,

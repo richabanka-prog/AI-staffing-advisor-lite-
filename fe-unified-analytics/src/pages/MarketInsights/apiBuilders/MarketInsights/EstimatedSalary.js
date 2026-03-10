@@ -77,9 +77,9 @@ export const CONFIG = {
   dateMonthKey: "Month Name",
   dateYearKey: "Year",
   yAxisKey: "Median Salary",
-  additionalText: "Median Salary",
-  chartHeight: 220,
-};
+  additionalText: "Median salary",
+  "chartHeight": 220
+}
 
 export const ESTIMATED_SALARY_CONFIG_MAP = {
   buildFilterProps,

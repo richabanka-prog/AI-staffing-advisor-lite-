@@ -49,6 +49,11 @@ export const Option = styled.div`
   color: #374151;
   cursor: pointer;
   width: auto;
+  text-transform: lowercase;
+
+  &:first-letter {
+    text-transform: uppercase;
+  }
   /* word-break: break-all; */
 
   &:hover {

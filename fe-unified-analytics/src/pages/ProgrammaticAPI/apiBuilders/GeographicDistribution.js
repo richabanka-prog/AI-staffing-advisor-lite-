@@ -65,21 +65,43 @@ export const buildFilterProps = ({ filters, config }) => {
 };
 
 const config = {
-  showTitle: true,
-  showLegends: false,
-  title: "Geographic distribution on",
-  optionSelection: true,
-  countrySelection: true,
-  countryKey: "Joveo Country",
-  stateKey: "Joveo State",
-  hcKey: "Hc Key",
-  viewMore: true,
-  chartWidth: 350,
-  chartHeight: 320,
-  options: [
+  "showTitle": true,
+  "showLegends": false,
+  "title": "Geographic distribution on",
+  "optionSelection": true,
+  "countrySelection": true,
+  "countryKey": "Joveo Country",
+  "stateKey": "Joveo State",
+  "hcKey": "Hc Key",
+  "viewMore": true,
+  "chartWidth": 350,
+  "chartHeight": 320,
+  showLegends: true,
+  "progressBarColor": "#3F51B5",
+  legendsTableColumns: [
     {
-      key: "Spend",
-      display: "Spend",
+      "display": "State",
+      "filterType": "normal",
+      "key": "Joveo State",
+      "type": "string",
+      "columnWidth": "50%",
+      "textAlign": "left"
+    },
+    {
+      "display": "dynamicTitle",
+      "filterType": "metricFilter",
+      key: "key",
+      "type": "dynamic",
+      "isProgressValue": true,
+      "columnWidth": "50%",
+      "textAlign": "right"
+    },
+  ],
+  "options": [
+    {
+      "key": "Spend",
+      "display": "Spend",
+      "type": "currency"
     },
     {
       key: "Clicks",

@@ -16,37 +16,37 @@ const CURRENCIES = {
   },
   cad: {
     currencyKey: "cad",
-    currencyName: "Canadian Dollar",
+    currencyName: "Canadian dollar",
     currencySymbol: "C$",
   },
   chf: {
     currencyKey: "chf",
-    currencyName: "Swiss Franc",
+    currencyName: "Swiss franc",
     currencySymbol: "CHF",
   },
   aud: {
     currencyKey: "aud",
-    currencyName: "Australian Dollar",
+    currencyName: "Australian dollar",
     currencySymbol: "A$",
   },
   inr: {
     currencyKey: "inr",
-    currencyName: "Indian Rupee",
+    currencyName: "Indian rupee",
     currencySymbol: "₹",
   },
   mxn: {
     currencyKey: "mxn",
-    currencyName: "Mexican Peso",
+    currencyName: "Mexican peso",
     currencySymbol: "Mex$",
   },
   sgd: {
     currencyKey: "sgd",
-    currencyName: "Singapore Dollar",
+    currencyName: "Singapore dollar",
     currencySymbol: "S$",
   },
   ars: {
     currencyKey: "ars",
-    currencyName: "Argentine Peso",
+    currencyName: "Argentine peso",
     currencySymbol: "Arg$",
   },
   // brl: {

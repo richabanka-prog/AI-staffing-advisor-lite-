@@ -65,23 +65,52 @@ export const buildFilterProps = ({ filters, config }) => {
 };
 
 export const CONFIG = {
-  showTitle: true,
-  title: "Talent geographic distribution",
-  optionSelection: false,
-  countrySelection: true,
-  filterType: "trigger",
-  countryKey: "Country",
-  stateKey: "State",
-  hcKey: "Hc Key",
-  metricKey: "Candidates",
-  metric: "Candidates",
-  viewMore: false,
-  checkNoLocation: true,
-  checkNoLocationSuffixText: " profiles with no location data",
-  screenName: "CRM Analytics",
-  chartHeight: 300,
-  infoText: "Based on campaigns providing location data",
-};
+  "showTitle": true,
+  "title": "Talent geographic distribution",
+  "optionSelection": false,
+  "countrySelection": true,
+  "filterType": "trigger",
+  "countryKey": "Country",
+  "stateKey": "State",
+  "hcKey": "Hc Key",
+  "metricKey": "Candidates",
+  "metric": "Candidates",
+  "viewMore": false,
+  "checkNoLocation": true,
+  "checkNoLocationSuffixText": " profiles with no location data",
+  "screenName": "CRM Analytics",
+  "chartHeight": 300,
+  "infoText": "Based on campaigns providing location data",
+  showLegends: true,
+  "progressBarColor": "#3F51B5",
+  legendsTableColumns: [
+    {
+      "display": "State",
+      "filterType": "normal",
+      "key": "State",
+      "type": "string",
+      "columnWidth": "50%",
+      "textAlign": "left"
+    },
+    {
+      "display": "Candidates",
+      key: "Candidates",
+      "type": "number",
+      "isProgressValue": true,
+      "columnWidth": "50%",
+      "textAlign": "right"
+    },
+    // {
+    //   "display": "Trend",
+    //   "filterType": "metricFilter",
+    //   "key": "Diff",
+    //   "type": "diff",
+    //   "diffType": "percentage",
+    //   "columnWidth": "30%",
+    //   "textAlign": "right"
+    // }
+  ],
+}
 
 export const GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP = {
   buildFilterProps,

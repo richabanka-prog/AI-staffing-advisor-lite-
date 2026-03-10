@@ -104,9 +104,9 @@ export const CONFIG = {
       type: "number",
     },
     {
-      title: "Cost per Conversion",
-      key: "Cost per Conversion",
-      type: "currency",
+      "title": "Cost per conversion",
+      "key": "Cost per Conversion",
+      "type": "currency",
     },
     {
       title: "CPM",
@@ -114,9 +114,9 @@ export const CONFIG = {
       type: "currency",
     },
     {
-      title: "Total Spend",
-      key: "Total Spend",
-      type: "currency",
+      "title": "Total spend",
+      "key": "Total Spend",
+      "type": "currency",
     },
   ],
   filterTargets: [

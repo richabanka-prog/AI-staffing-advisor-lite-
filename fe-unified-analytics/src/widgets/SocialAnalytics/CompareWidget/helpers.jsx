@@ -40,12 +40,12 @@ export const getLegendOption = (selectedOptions) => {
     <Legend>
       <div>
         <span className="l1" />
-        {legend1}
+        <span className="legend-text">{legend1}</span>
       </div>
       <span>vs</span>
       <div>
         <span className="l2" />
-        {legend2}
+        <span className="legend-text">{legend2}</span>
       </div>
     </Legend>
   );

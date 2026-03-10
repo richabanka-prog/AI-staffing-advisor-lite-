@@ -2,7 +2,7 @@ import { formatNumberThousandSeparatedWithoutCurrency, getDiffValue } from "../.
 import { formatDiff } from "../../../utils/formatters";
 
 const ALL_CAMPAIGNS = {
-  display: "All Campaigns",
+  display: "All campaigns",
   key: "",
 };
 

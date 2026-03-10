@@ -25,6 +25,11 @@ export const Title = styled.h4`
   color: #374151;
   font-size: 0.9rem;
   font-weight: 500;
+  text-transform: lowercase;
+
+  &:first-letter {
+    text-transform: uppercase;
+  }
 `;
 export const TitleContainer = styled.div`
   display: flex;
@@ -56,6 +61,11 @@ export const Value = styled.h2`
   color: #3d4759;
   font-size: 1.1rem;
   font-weight: 700;
+  text-transform: lowercase;
+
+  &:first-letter {
+    text-transform: uppercase;
+  }
 `;
 export const AdditionalInfo = styled.span`
   color: #3d4759;

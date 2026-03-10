@@ -472,11 +472,12 @@ export const getDropdownOptionsStyles = () => ({
 
 export const getYAxisLabel = (displayKey, currency) => {
   const type = UNITS_CONFIG.find((item) => item.name === displayKey.toLowerCase())?.type;
+  const formatted = displayKey.toLocaleLowerCase()
   if (type === "currency") {
-    return `${displayKey} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`;
+    return `${formatted.charAt(0).toUpperCase() + formatted.slice(1)} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`;
   }
   if (type === "percentage") {
-    return `${displayKey} (%)`;
+    return `${formatted.charAt(0).toUpperCase() + formatted.slice(1)} (%))`;
   }
-  return displayKey;
+  return formatted.charAt(0).toUpperCase() + formatted.slice(1);
 };
