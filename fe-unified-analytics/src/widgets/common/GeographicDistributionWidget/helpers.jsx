@@ -29,7 +29,7 @@ export const getCountriesList = (data, config) => {
 
   const countriesList = data
     .reduce((acc, curr) => {
-      const countryValue = curr[countryKey] || curr[config.stateKey];
+      const countryValue = curr[countryKey];
       if (!!countryValue && !acc.includes(countryValue)) {
         acc.push(countryValue);
       }
