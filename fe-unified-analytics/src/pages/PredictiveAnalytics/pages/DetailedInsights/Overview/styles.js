@@ -45,6 +45,7 @@ export const Section = styled.div`
   flex: 1;
   min-width: 220px;
   height: 100%;
+  max-height:564px;
   overflow: scroll;
 `;
 
