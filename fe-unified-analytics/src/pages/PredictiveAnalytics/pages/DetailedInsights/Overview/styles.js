@@ -43,13 +43,9 @@ export const Section = styled.div`
   flex-direction: column;
   gap: 32px;
   flex: 1;
-  max-height: 62vh;
   min-width: 220px;
-
-  @media (max-width: 1300px) {
-    max-height: calc(62vh);
-  }
-
+  height: 100%;
+  overflow: scroll;
 `;
 
 export const SectionHeader = styled.div`

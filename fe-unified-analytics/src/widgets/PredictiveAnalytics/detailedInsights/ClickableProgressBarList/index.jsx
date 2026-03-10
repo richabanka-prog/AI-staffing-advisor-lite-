@@ -24,7 +24,7 @@ const ClickableProgressBarList = ({
 
   return (
     <ProgressBarListContainer>
-      {[].length > 0 ? (
+      {data.length > 0 ? (
         data.map((dataObj) => (
           <StatContainer
             key={dataObj.name}
