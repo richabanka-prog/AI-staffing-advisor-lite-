@@ -27,7 +27,7 @@ export const getAdvancedFilterOptions = (
     return [
       {
         id: 9,
-        name: "Jobs",
+        name: "Orders",
         field: "jobs",
         options: uniqueEntities.map((item) => ({
           id: item,
@@ -276,11 +276,17 @@ const applyAdvancedFilters = ({ results, insights, advancedFilters, selectedView
   let filtered = [...results];
 
   advancedFilters.forEach((filter) => {
-    if (filter.field === "jobs" || filter.field === "recruiter") {
-      const recruiterValue = filter.value;
+    if (filter.field === "jobs") {
+      filtered = filtered.filter(
+        (insight) => insight.Entity === filter.value,
+      );
+      return;
+    }
+
+    if (filter.field === "recruiter") {
       filtered = filtered.filter(
         (insight) =>
-          (insight["Recruiter Name"] || insight.recruiter_name || insight.Entity) === recruiterValue,
+          (insight["Recruiter Name"] || insight.recruiter_name || insight.Entity) === filter.value,
       );
       return;
     }

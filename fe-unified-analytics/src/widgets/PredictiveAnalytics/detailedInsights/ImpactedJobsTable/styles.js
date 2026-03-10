@@ -52,11 +52,17 @@ export const RightAlign = styled.div`
 `;
 export const PaginationContainer = styled.div`
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
   padding: 0 0.6rem;
   justify-self: flex-end;
   margin-top: 1rem;
+`
+
+export const Note = styled.p`
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #6A7185;
 `
 
 export const Tag = styled.div`

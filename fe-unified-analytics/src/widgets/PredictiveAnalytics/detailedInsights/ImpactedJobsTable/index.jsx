@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState, useEffect, useRef } from "react";
 
 import {
   ImpactedJobsContainer,
@@ -9,6 +9,7 @@ import {
   SubHeaderContainer,
   ButtonsContainer,
   PerformanceButtonContainer,
+  Note,
 } from "./styles";
 
 import DataTable from "../../../../components/common/DataTable";
@@ -33,23 +34,31 @@ import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { useGlobalFiltersStore } from "../../../../stores/global";
 import { useShallow } from "zustand/react/shallow";
 import { InfoText } from "../../analytics/BreakdownTable/styles";
+import { useFetchWidgetData } from "../../../../api/common";
+import { buildPayload } from "../../../../pages/PredictiveAnalytics/pages/DetailedInsights/helpers";
+
+const DEFAULT_PAGE_SIZE = 10;
 
 const ImpactedJobs = ({
-  data,
   config,
   searchedTableText,
   setSearchedTableText,
   insight,
   widgetId
 }) => {
-  const [page, setPage] = useState(1)
-  const [pageCount, setPageCount] = useState(0)
+  const [impactedPage, setImpactedPage] = useState(1)
+  const [allOrdersPage, setAllOrdersPage] = useState(1)
+  const [pageSize] = useState(DEFAULT_PAGE_SIZE)
   const [isColumnSelectionOpen, toggleColumnSelection] = useState(false)
   const [isDownloadReportOpen, toggleDownloadReport] = useState(false)
   const [columnSelections, setColumnSelections] = useState(IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS)
-  const [selectedFilter, setSelectedFilter] = useState(null)
+  const [selectedFilter, setSelectedFilter] = useState(JOB_FILTERS[0])
   const [showBackfill, toggleBackfill] = useState(false)
   const [pinnedColumns, setPinnedColumns] = useState([])
+
+  const isImpactedSelected = selectedFilter?.key === "Impacted orders";
+  const activePage = isImpactedSelected ? impactedPage : allOrdersPage;
+  const setActivePage = isImpactedSelected ? setImpactedPage : setAllOrdersPage;
 
   const {
     globalFilters,
@@ -59,32 +68,61 @@ const ImpactedJobs = ({
     }))
   );
 
-  const filteredData = useMemo(() => {
-    let ordersBy = []
-    if (!!selectedFilter && insight && !!data?.length) {
-      if (selectedFilter?.key === JOB_FILTERS[0].key) {
-        const orderIds = JSON.parse(insight?.["Order Ids"])?.map(item => item?.toString())
-        const impacted = data?.filter(item => orderIds?.includes(item["Order ID"]))
-        ordersBy = impacted
-      } else {
-        ordersBy = data
-      }
-    }
-    if (!searchedTableText) return ordersBy
-    return ordersBy.filter(item =>
-      item?.["Order Title"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
-      item?.["Order Category"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
-      item?.["Order Company"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
-      item?.["Order Location"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
-      item?.["Order ID"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
-      item?.["Cost Center"]?.toLowerCase().includes(searchedTableText.toLowerCase())
-    )
-  }, [data, searchedTableText, selectedFilter, insight])
+  const commonFilters = {
+    insightId: insight?.ID,
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+    [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
+    [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: globalFilters[GLOBAL_FILTER_KEYS.CURRENCY_RATE],
+    searchFilter: searchedTableText || "",
+    pageSize,
+  };
+
+  const {
+    data: { data: { data: impactedData = [] } = {} } = {},
+    isPending: isImpactedPending,
+    isFetching: isImpactedFetching,
+  } = useFetchWidgetData(
+    buildPayload({
+      widgetId,
+      filters: { ...commonFilters, orderParam: "affected^_orders", pageNumber: impactedPage },
+    })
+  );
+
+  const {
+    data: { data: { data: allOrdersData = [] } = {} } = {},
+    isPending: isAllPending,
+    isFetching: isAllFetching,
+  } = useFetchWidgetData(
+    buildPayload({
+      widgetId,
+      filters: { ...commonFilters, orderParam: "all^_orders", pageNumber: allOrdersPage },
+    })
+  );
+
+  const tableData = isImpactedSelected ? (impactedData || []) : (allOrdersData || []);
+  const isTableLoading = isImpactedSelected ? isImpactedPending : isAllPending;
+  const isTableFetching = isImpactedSelected ? isImpactedFetching : isAllFetching;
+
+  const impactedCountRef = useRef(0);
+  const allOrdersCountRef = useRef(0);
+
+  if (!isImpactedFetching) {
+    impactedCountRef.current = impactedData?.[0]?.["Total Count"] ?? 0;
+  }
+  if (!isAllFetching) {
+    allOrdersCountRef.current = allOrdersData?.[0]?.["Total Count"] ?? 0;
+  }
+
+  const impactedTotalCount = impactedCountRef.current;
+  const allOrdersTotalCount = allOrdersCountRef.current;
+  const totalCount = isImpactedSelected ? impactedTotalCount : allOrdersTotalCount;
+  const pageCount = Math.ceil(totalCount / pageSize) || 1;
 
   const columns = useMemo(() => {
     if (!config) return []
-    return getColumnsFromSelections({ data: filteredData, source: config, selections: columnSelections, showBackfill, toggleBackfill });
-  }, [filteredData, config, columnSelections, showBackfill, toggleBackfill]);
+    return getColumnsFromSelections({ data: tableData, source: config, selections: columnSelections, showBackfill, toggleBackfill });
+  }, [tableData, config, columnSelections, showBackfill, toggleBackfill]);
 
   const columnsSelected = useMemo(() => {
     if (!columnSelections) {
@@ -116,17 +154,16 @@ const ImpactedJobs = ({
   };
 
   const tableFilters = useMemo(() => {
-    if (!data?.length || !insight) return JOB_FILTERS
-    const insightOrders = JSON.parse(insight?.["Order Ids"])
     return JOB_FILTERS.map(filter => ({
       ...filter,
-      count: filter.key === "Impacted orders" ? insightOrders?.length || 0 : data?.length || 0
-    }))
-  }, [data, globalFilters])
+      count: filter.key === "Impacted orders" ? impactedTotalCount : allOrdersTotalCount
+    }));
+  }, [impactedTotalCount, allOrdersTotalCount]);
 
   useEffect(() => {
-    setSelectedFilter(JOB_FILTERS[0])
-  }, [])
+    setImpactedPage(1);
+    setAllOrdersPage(1);
+  }, [searchedTableText, pageSize]);
 
   return (
     <ImpactedJobsContainer>
@@ -166,14 +203,10 @@ const ImpactedJobs = ({
         !!columns?.length && (
           <TableContainer>
             <DataTable
-              data={filteredData || []}
+              data={isTableFetching ? [] : tableData}
               columns={columns}
               headerOptionsEnabled={false}
-              page={page}
-              onPageCountChange={(count) => {
-                setPageCount(count)
-                setPage(1)
-              }}
+              isLoading={isTableLoading || isTableFetching}
               pinnedColumns={parsePinnedColumns(columnsSelected)}
               onPinnedColumnsChange={setPinnedColumns}
             />
@@ -181,12 +214,15 @@ const ImpactedJobs = ({
         )
       }
       {
-        (pageCount > 1 && !!filteredData?.length) && (
+        totalCount > 0 && (
           <PaginationContainer>
+            <Note>
+              {`Showing ${(activePage - 1) * pageSize + 1}-${Math.min(activePage * pageSize, totalCount)} of ${totalCount} records.`}
+            </Note>
             <Pagination
               pageCount={pageCount}
-              currentPage={page}
-              onPageChange={setPage}
+              currentPage={activePage}
+              onPageChange={setActivePage}
             />
           </PaginationContainer>
         )

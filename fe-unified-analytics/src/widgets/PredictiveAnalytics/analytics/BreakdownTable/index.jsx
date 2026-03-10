@@ -39,6 +39,8 @@ import { getDashboardIdForProduct } from "../../../../utils/helpers";
 import { PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import { useGlobalDataStore } from "../../../../stores/global";
 
+const DEFAULT_PAGE_SIZE = 10;
+
 const BreakdownTable = ({
   data,
   config,
@@ -49,14 +51,13 @@ const BreakdownTable = ({
   widgetId
 }) => {
   const [page, setPage] = useState(1)
-  const [pageCount, setPageCount] = useState(0)
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE)
   const [searchText, setSearchText] = useState("")
   const [isColumnSelectionOpen, toggleColumnSelection] = useState(false)
   const [isDownloadReportOpen, toggleDownloadReport] = useState(false)
   const [columnSelections, setColumnSelections] = useState(BREAKDOWN_TABLE_DEFAULT_SELECTIONS)
   const [showBackfill, setShowBackfill] = useState(false)
   const [pinnedColumns, setPinnedColumns] = useState([])
-  const [searchApiEnabled, toggleSearchApi] = useState(false)
   const [isInfoHovering, toggleHovering] = useState(false)
 
   const {
@@ -75,33 +76,28 @@ const BreakdownTable = ({
 
   const {
     data: { data: { data: table = [] } = {} } = {},
-    isPending: isDetailedInsightsTableLoading
+    isPending: isTableLoading,
+    isFetching: isTableFetching,
   } =
     useFetchWidgetData(buildPayload({
       widgetId,
       advancedFilterOptions: advancedFiltersOptions,
       filters: combinedFilters,
-      enabled: searchApiEnabled,
-      searchText
+      enabled: true,
+      searchText,
+      pageNumber: page,
+      pageSize,
     }));
 
-  const filteredData = useMemo(() => {
-    if (!searchText) return data;
-    const localResults = data.filter(
-      (item) =>
-        item?.["Job Title"]?.toLowerCase().includes(searchText.toLowerCase()) ||
-        item?.["Job Category"]?.toLowerCase().includes(searchText.toLowerCase()) ||
-        item?.["Job ID"]?.toLowerCase().includes(searchText.toLowerCase())
-    );
-    if (!localResults?.length) return table;
-    return localResults;
-  }, [JSON.stringify(data), searchText, JSON.stringify(table)]);
+  const tableData = table?.length ? table : data;
+  const totalCount = table?.[0]?.["Total Count"] ?? data?.[0]?.["Total Count"] ?? 0;
+  const pageCount = Math.ceil(totalCount / pageSize) || 1;
 
 
   const columns = useMemo(() => {
     if (!config) return []
-    return getColumnsFromSelections({ data, config, source: filters?.source, selections: columnSelections, showBackfill, toggleBackfill: setShowBackfill });
-  }, [data, config, filters?.source, columnSelections, showBackfill]);
+    return getColumnsFromSelections({ data: tableData, config, source: filters?.source, selections: columnSelections, showBackfill, toggleBackfill: setShowBackfill });
+  }, [tableData, config, filters?.source, columnSelections, showBackfill]);
 
   const columnsSelected = useMemo(() => {
     if (!columnSelections) {
@@ -114,7 +110,6 @@ const BreakdownTable = ({
         order: parseColumnOrderByColumns({ dimensions: defaultDimensions, metrics: defaultMetrics, order: columnSelections?.order })
       }
     }
-    // Use the actual columnSelections instead of defaults
     const selectedDimensions = columnSelections.dimensions || BREAKDOWN_TABLE_DEFAULT_SELECTIONS.dimensions
     let selectedMetrics = columnSelections.metrics || BREAKDOWN_TABLE_DEFAULT_SELECTIONS.metrics
     return {
@@ -125,19 +120,13 @@ const BreakdownTable = ({
   }, [columnSelections])
 
   useEffect(() => {
-    if (!!searchText && !filteredData?.length) {
-      toggleSearchApi(true)
-    } else {
-      toggleSearchApi(false)
-    }
-  }, [searchText, JSON.stringify(filteredData)])
+    setPage(1);
+  }, [searchText, pageSize]);
 
   const handleColumnSelection = (selections) => {
     setColumnSelections(selections);
     toggleColumnSelection(false);
   };
-
-  const totalRows = data?.[0]?.["Row Count"] || 0
 
   return (
     <BreakdownTableContainer>
@@ -185,15 +174,10 @@ const BreakdownTable = ({
         !!columns?.length && (
           <TableContainer>
             <DataTable
-              data={filteredData || []}
+              data={isTableFetching ? [] : (tableData || [])}
               columns={columns}
               headerOptionsEnabled={false}
-              page={page}
-              isLoading={isDetailedInsightsTableLoading}
-              onPageCountChange={(count) => {
-                setPageCount(count)
-                setPage(1)
-              }}
+              isLoading={isTableLoading || isTableFetching}
               pinnedColumns={parsePinnedColumns(columnsSelected)}
               onPinnedColumnsChange={setPinnedColumns}
             />
@@ -201,11 +185,10 @@ const BreakdownTable = ({
         )
       }
       {
-        (pageCount > 1 && !!data?.length) && (
+        totalCount > 0 && (
           <PaginationContainer>
             <Note>
-              <strong>Note : </strong>
-              {`Showing the first ${totalRows > 500 ? 500 : totalRows} out of ${totalRows} records. Download the report to see all records.`}
+              {`Showing ${(page - 1) * pageSize + 1}-${Math.min(page * pageSize, totalCount)} of ${totalCount} records.`}
             </Note>
             <Pagination
               pageCount={pageCount}

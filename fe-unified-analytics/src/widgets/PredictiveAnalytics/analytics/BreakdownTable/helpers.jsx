@@ -375,7 +375,9 @@ export const buildPayload = ({
   advancedFilterOptions,
   widgetId,
   searchText,
-  enabled = true
+  pageNumber = 1,
+  pageSize = 10,
+  enabled = true,
 }) => {
   const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey
   const keys = [
@@ -397,11 +399,16 @@ export const buildPayload = ({
   })
 
   const payload = {
-    filters: { ...filterMap, searchFilter: searchText },
+    filters: {
+      ...filterMap,
+      searchFilter: searchText || "",
+      pageNumber,
+      pageSize,
+    },
   }
 
   return {
-    queryKey: [widgetId, filters, searchText],
+    queryKey: [widgetId, filters, searchText, pageNumber, pageSize],
     payload,
     apiIdentifier: widgetId,
     enabled: !!enabled && !!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],

@@ -256,8 +256,6 @@ const InsightsRecommendations = ({
     return data;
   }, [insightsResponse]);
 
-  console.log("insights", { insights, widgetPayload, insightsWidget });
-
   const advancedFilterOptions = useMemo(() => {
     return getAdvancedFilterOptions(
       suggestions,
@@ -724,29 +722,6 @@ const InsightsRecommendations = ({
             </PaginationContainer>
           </>
         )}
-        {/* {!isInsightsLoading && !!insights?.length && (
-          <PaginationContainer>
-            <ItemsPerPage>
-              Items per page:
-              <Dropdown
-                idKey="value"
-                valueKey="label"
-                options={[{ value: 0, label: "0" }]}
-                selected={{ value: 0, label: "0" }}
-                onChange={() => {}}
-              />
-            </ItemsPerPage>
-            <PaginationInfo>1 of 1</PaginationInfo>
-            <PaginationControls>
-              <PaginationButton disabled>
-                <Icon name="arrow-left" height={14} width={14} />
-              </PaginationButton>
-              <PaginationButton disabled>
-                <Icon name="arrow-right" height={14} width={14} />
-              </PaginationButton>
-            </PaginationControls>
-          </PaginationContainer>
-        )} */}
         {!isInsightsLoading && !!filteredInsights?.length && (
           <>
             <Header>

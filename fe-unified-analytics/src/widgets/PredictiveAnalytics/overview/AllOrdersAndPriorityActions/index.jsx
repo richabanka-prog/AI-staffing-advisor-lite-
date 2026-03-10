@@ -70,7 +70,6 @@ const PRIORITY_BADGE_STYLES = {
   low: { backgroundColor: "#E3F2FD", color: "#1976D2" },
 };
 
-
 // Tag icons mapping
 export const TAG_ICON_MAP = {
   "Quick Win": <CircleCheckBig height={16} width={16} />,
@@ -82,7 +81,12 @@ export const TAG_ICON_MAP = {
 
 const getPriorityBadgeStyle = (level) => {
   const key = (level || "").toLowerCase();
-  return PRIORITY_BADGE_STYLES[key] || { backgroundColor: "#EFF3F8", color: "#718096" };
+  return (
+    PRIORITY_BADGE_STYLES[key] || {
+      backgroundColor: "#EFF3F8",
+      color: "#718096",
+    }
+  );
 };
 
 const formatPriorityLabel = (level) => {
@@ -109,17 +113,35 @@ const formatTimeToFill = (value) => {
 };
 
 const WarningIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0 }}>
-    <path d="M8 2L14 12H2L8 2Z" stroke="#1A202C" strokeWidth="1.5" strokeLinejoin="round" fill="none" />
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    style={{ flexShrink: 0 }}
+  >
+    <path
+      d="M8 2L14 12H2L8 2Z"
+      stroke="#1A202C"
+      strokeWidth="1.5"
+      strokeLinejoin="round"
+      fill="none"
+    />
     <path d="M8 6V9" stroke="#1A202C" strokeWidth="1.5" strokeLinecap="round" />
     <circle cx="8" cy="10.5" r="1" fill="#1A202C" />
   </svg>
 );
 
-const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) => {
+const AllOrders = ({
+  data,
+  priorityActionsData,
+  config,
+  onDetailedInsights,
+}) => {
   const [selectedOrderIndex, setSelectedOrderIndex] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(6);
+  const [itemsPerPage, setItemsPerPage] = useState(5);
   const [priorityFilter, setPriorityFilter] = useState("All");
 
   const priorityActions = useMemo(() => {
@@ -180,7 +202,8 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
     return orders.filter((o) => o.priorityActionCount > 0).length;
   }, [orders]);
 
-  const selectedOrder = selectedOrderIndex !== null ? orders[selectedOrderIndex] : null;
+  const selectedOrder =
+    selectedOrderIndex !== null ? orders[selectedOrderIndex] : null;
 
   const filteredActions = useMemo(() => {
     let actions = priorityActions;
@@ -189,14 +212,18 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
     }
     if (priorityFilter !== "All") {
       actions = actions.filter(
-        (a) => (a.priorityLevel || "").toLowerCase() === priorityFilter.toLowerCase()
+        (a) =>
+          (a.priorityLevel || "").toLowerCase() ===
+          priorityFilter.toLowerCase(),
       );
     }
     return actions;
   }, [selectedOrder, priorityActions, priorityFilter]);
 
   const handleOrderClick = (orderGlobalIndex) => {
-    setSelectedOrderIndex((prev) => (prev === orderGlobalIndex ? null : orderGlobalIndex));
+    setSelectedOrderIndex((prev) =>
+      prev === orderGlobalIndex ? null : orderGlobalIndex,
+    );
   };
 
   const handlePageChange = (page) => {
@@ -213,8 +240,12 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
   return (
     <WidgetContainer>
       <WidgetHeader>
-        <WidgetTitle>{config?.title || "All Orders and Priority Actions"}</WidgetTitle>
-        <WidgetSubtitle>Click on orders card to view their priority actions</WidgetSubtitle>
+        <WidgetTitle>
+          {config?.title || "All Orders and Priority Actions"}
+        </WidgetTitle>
+        <WidgetSubtitle>
+          Click on orders card to view their priority actions
+        </WidgetSubtitle>
       </WidgetHeader>
 
       <ContentArea>
@@ -226,7 +257,9 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
               {immediateActionCount > 0 && (
                 <>
                   <StatDot />
-                  <StatText>{immediateActionCount} require immediate action</StatText>
+                  <StatText>
+                    {immediateActionCount} require immediate action
+                  </StatText>
                 </>
               )}
             </StatsRow>
@@ -292,7 +325,7 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
             <PriorityTitleRow>
               <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                 <AIIconContainer>
-                  <Icon name="ai" style={{ width: 28, height: 28 }}/>
+                  <Icon name="ai" style={{ width: 28, height: 28 }} />
                 </AIIconContainer>
                 <PanelTitle>My Priority actions</PanelTitle>
               </div>
@@ -304,14 +337,16 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
                     setSelectedOrderIndex(null);
                   }}
                 >
-                  Clear Filter <X size={16}/>
+                  Clear Filter <X size={16} />
                 </ClearFilterButton>
               )}
             </PriorityTitleRow>
             {selectedOrder ? (
               <ShowingActionsContent>
                 <ShowingActionsLabel>Showing actions for:</ShowingActionsLabel>
-                <ShowingActionsOrderTitle>{selectedOrder.title}</ShowingActionsOrderTitle>
+                <ShowingActionsOrderTitle>
+                  {selectedOrder.title}
+                </ShowingActionsOrderTitle>
               </ShowingActionsContent>
             ) : (
               <PrioritySubtitle>
@@ -341,7 +376,9 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
                   <ActionItemHeader>
                     <BadgesContainer>
                       {action.priorityLevel && (
-                        <PriorityLevelBadge style={getPriorityBadgeStyle(action.priorityLevel)}>
+                        <PriorityLevelBadge
+                          style={getPriorityBadgeStyle(action.priorityLevel)}
+                        >
                           {formatPriorityLabel(action.priorityLevel)}
                         </PriorityLevelBadge>
                       )}
@@ -353,7 +390,9 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
                           }}
                         >
                           {TAG_ICON_MAP[action.tag]}
-                          <span>{INSIGHT_TAG_MAP[action.tag]?.label || action.tag}</span>
+                          <span>
+                            {INSIGHT_TAG_MAP[action.tag]?.label || action.tag}
+                          </span>
                         </Badge>
                       )}
                     </BadgesContainer>
@@ -371,10 +410,7 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
                       }}
                     >
                       <ViewDetailsText>View Details</ViewDetailsText>
-                      <Icon
-                        name="blueLeft"
-                        style={{ width: 12, height: 11 }}
-                      />
+                      <Icon name="blueLeft" style={{ width: 12, height: 11 }} />
                     </ViewDetailsLink>
                   </ActionItemHeader>
                   <ActionContentBlock>
@@ -388,9 +424,10 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
               ))
             ) : (
               <EmptyStateContainer>
-                <EmptyStateWithSVG 
+                <EmptyStateWithSVG
                   text="No priority actions to show here"
-                  subtext="There is no action required matching your selected order"/>
+                  subtext="There is no action required matching your selected order"
+                />
               </EmptyStateContainer>
             )}
           </ActionsList>

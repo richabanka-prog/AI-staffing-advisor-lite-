@@ -1334,20 +1334,13 @@ const DetailedInsights = ({
         {/* For TA Lead and Manager views: show ImpactedJobs table */}
         {(personaType === "ta_lead" || personaType === "manager") && (
           <div style={{ height: "100%" }} ref={tableRef}>
-            {!!isDetailedInsightsTableLoading ? (
-              <EmptyContainer>
-                <Loader size="medium" />
-              </EmptyContainer>
-            ) : (
-              <ImpactedJobs
-                data={table}
-                config={{}}
-                searchedTableText={searchedTableText}
-                setSearchedTableText={handleSearchTableTextChange}
-                insight={data}
-                widgetId={getDetailedInsightsTableWidgetId(widgetList)}
-              />
-            )}
+            <ImpactedJobs
+              config={{}}
+              searchedTableText={searchedTableText}
+              setSearchedTableText={handleSearchTableTextChange}
+              insight={data}
+              widgetId={getDetailedInsightsTableWidgetId(widgetList)}
+            />
           </div>
         )}
         {/* For Recruiter view: show recruiter hiring funnel (orderId API) in OrderFunnelAnalysis only */}
