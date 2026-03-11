@@ -85,7 +85,7 @@ const getPageType = ({ clientId, campaignId, jobgroupId: jobGroupId }) => {
 };
 
 export const buildEntityCountSummaryPayload = (params) => {
-  if (!params) return null
+  if (!params || !params?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return { payload: null, pageType: null };
   const { accountId, subAccountId, clientId, campaignId, jobgroupId } = params
   const payload = getEntityCountPayload({ accountId, subAccountId, clientId, campaignId, jobGroupId: jobgroupId });
   const pageType = getPageType(params);
