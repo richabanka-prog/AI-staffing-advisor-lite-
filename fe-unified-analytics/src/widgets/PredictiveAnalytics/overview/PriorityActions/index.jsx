@@ -44,12 +44,12 @@ const PriorityActionsWidget = ({ data, config, insightsData, onViewDetails, isLo
   // Transform insights API data to PriorityActions format
   const actionsData = useMemo(() => {
     if (!insightsData || !insightsData.length) return [];
-    
+
     try {
       return insightsData.map((item, index) => {
         // Parse JSON strings from API
         const tags = JSON.parse(item["Tags"] || "[]");
-        
+
         // Determine category based on tags
         let category = "Quick Wins"; // default
         if (tags.includes("Risk")) {
@@ -57,7 +57,7 @@ const PriorityActionsWidget = ({ data, config, insightsData, onViewDetails, isLo
         } else if (tags.includes("Quick Win")) {
           category = "Quick Wins";
         }
-        
+
         return {
           id: index,
           priority: (item["Priority"] || "medium").toLowerCase(),
@@ -82,7 +82,7 @@ const PriorityActionsWidget = ({ data, config, insightsData, onViewDetails, isLo
     }
     return actionsData.filter((action) => action.priority === selectedFilter);
   }, [actionsData, selectedFilter]);
-console.log("filteredActionsNishant", filteredActions.map((action) => action.recommendations.actions.filter((action) => action.action_type === "Immediate")[0].action));
+  console.log("filteredActionsNishant", filteredActions.map((action) => action?.recommendations.actions.filter((action) => action.action_type === "Immediate")[0]?.action));
   const handleViewDetails = (action) => {
     if (onViewDetails) {
       onViewDetails(action);
@@ -178,13 +178,13 @@ console.log("filteredActionsNishant", filteredActions.map((action) => action.rec
                     </ViewDetailsContainer> */}
                   </ActionCardHeader>
                   <ActionCardContentContainer>
-                  <ActionCardContentLeft>
-                    <ActionTitle>{action.recommendations.actions.filter((action) => action.action_type === "Immediate")[0].action}</ActionTitle>
-                    <ActionDescription>{action.title}</ActionDescription>
-                  </ActionCardContentLeft>
-                  <ActionCardContentRight>
-                    <Icon name="chevron-right-blue"/>
-                  </ActionCardContentRight>
+                    <ActionCardContentLeft>
+                      <ActionTitle>{action.recommendations.actions.filter((action) => action.action_type === "Immediate")[0]?.action || ""}</ActionTitle>
+                      <ActionDescription>{action.title}</ActionDescription>
+                    </ActionCardContentLeft>
+                    <ActionCardContentRight>
+                      <Icon name="chevron-right-blue" />
+                    </ActionCardContentRight>
                   </ActionCardContentContainer>
                 </ActionCard>
               );
