@@ -241,7 +241,7 @@ export const parseLegendData = ({
   metricFilter,
   countryFilter,
 }) => {
-  const mf = metricFilter || { key: config?.metricKey };
+  const mf = metricFilter || { key: config?.metricKey, diffKey: config?.diffKey };
   const filteredData = filterData(data, config, mf, countryFilter);
   const totalProgressValue = getTotalProgressValue(filteredData, config, mf, countryFilter);
   const currencyKey = getCurrencyKey(data);

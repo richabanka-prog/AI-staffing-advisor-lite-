@@ -74,6 +74,7 @@ export const CONFIG = {
   "stateKey": "State",
   "hcKey": "Hc Key",
   "metricKey": "Candidates",
+  "diffKey": "Candidates diff",
   "metric": "Candidates",
   "viewMore": false,
   "checkNoLocation": true,
@@ -81,6 +82,8 @@ export const CONFIG = {
   "screenName": "CRM Analytics",
   "chartHeight": 300,
   "infoText": "Based on campaigns providing location data",
+  "parseFromPrevious": true,
+  "prevCurrentKey": "Prev Current",
   showLegends: true,
   "progressBarColor": "#3F51B5",
   legendsTableColumns: [
@@ -97,18 +100,18 @@ export const CONFIG = {
       key: "Candidates",
       "type": "number",
       "isProgressValue": true,
-      "columnWidth": "50%",
+      "columnWidth": "20%",
       "textAlign": "right"
     },
-    // {
-    //   "display": "Trend",
-    //   "filterType": "metricFilter",
-    //   "key": "Diff",
-    //   "type": "diff",
-    //   "diffType": "percentage",
-    //   "columnWidth": "30%",
-    //   "textAlign": "right"
-    // }
+    {
+      "display": "Trend",
+      // "filterType": "metricFilter",
+      "key": "Candidates diff",
+      "type": "diff",
+      "diffType": "percentage",
+      "columnWidth": "30%",
+      "textAlign": "right"
+    }
   ],
 }
 
