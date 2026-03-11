@@ -184,7 +184,7 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
     ...(showBackfill
       ? [
           {
-            name: "Missed",
+            name: "Missed Events",
             data: categories.map((category) => {
               const item = data.find(
                 (item) => item[config.titleKey] === category,
@@ -335,7 +335,7 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
               value: p2.y.toLocaleString(),
             },
             {
-              label: "Backfill",
+              label: "Missed Events",
               value: p1.y.toLocaleString(),
             },
           ];

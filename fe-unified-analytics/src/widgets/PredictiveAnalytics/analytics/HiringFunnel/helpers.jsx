@@ -72,7 +72,7 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
   // Add backfill series (grey bars showing difference) if showBackfill is true
   if (showBackfill && config.backfillStatKey) {
     series.push({
-      name: "Missed",
+      name: "Missed Events",
       data: categories.map((category) => {
         const item = data.find((item) => item[config.titleKey] === category);
         const backfillValue = item?.[config.backfillStatKey] || 0;
