@@ -243,11 +243,11 @@ const DetailedInsights = ({
   const totalOrders = data?.["Total Orders"];
   const firstOrderId = orders?.[0];
   const orderDetails = safeJsonParse(data?.order_details, {});
+  const detailedInsightsContainerRef = useRef(null);
 
   // Recruiter hiring funnel API (overview widget with single orderId) – used when recruiter and firstOrderId exist
   const recruiterHiringFunnelApi = useMemo(() => {
     const widgetId = getRecruiterHiringFunnelWidgetId(recruiterDashboard);
-    console.log({ widgetId, personaType });
     if (personaType !== "recruiter" || !widgetId) {
       return {
         queryKey: ["recruiter-hiring-funnel-disabled"],
@@ -293,13 +293,6 @@ const DetailedInsights = ({
     isLoading: isRecruiterHiringFunnelLoading,
     isFetching: isRecruiterHiringFunnelFetching,
   } = useFetchWidgetData(recruiterHiringFunnelApi);
-
-  console.log({
-    recruiterHiringFunnelResponse,
-    isRecruiterHiringFunnelLoading,
-    isRecruiterHiringFunnelFetching,
-    recruiterHiringFunnelApi,
-  });
 
   const recruiterHiringFunnelData =
     recruiterHiringFunnelResponse?.data?.data ?? [];
@@ -427,7 +420,12 @@ const DetailedInsights = ({
 
   useEffect(() => {
     if (shouldScrollToTable && tableRef.current) {
-      tableRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+      detailedInsightsContainerRef.current.scrollTo({
+        top:
+          tableRef.current.offsetTop -
+          detailedInsightsContainerRef.current.offsetTop,
+        behavior: "smooth",
+      });
       setShouldScrollToTable(false);
     }
   }, [shouldScrollToTable]);
@@ -457,9 +455,8 @@ const DetailedInsights = ({
       }, 3000);
     }
   }, [firstOrderId, orderDetails?.job_id, data.ID]);
-  console.log({ data, firstTableRow }, "fghjkl");
   return (
-    <DetailedInsightsContainer>
+    <DetailedInsightsContainer ref={detailedInsightsContainerRef}>
       <Header>
         <BackContainer onClick={onClose}>
           <Icon name="arrow-circle-left" height="20" width="20" />
@@ -785,50 +782,58 @@ const DetailedInsights = ({
                       }}
                     >
                       {ORDER_DETAIL_FIELDS.map(
-                        ({ key, label, orderDetailsKey, orderDetailsResolver }) => {
-                        const odValue = orderDetailsResolver
-                          ? orderDetailsResolver(orderDetails)
-                          : orderDetailsKey
+                        ({
+                          key,
+                          label,
+                          orderDetailsKey,
+                          orderDetailsResolver,
+                        }) => {
+                          const odValue = orderDetailsResolver
+                            ? orderDetailsResolver(orderDetails)
+                            : orderDetailsKey
                             ? orderDetails?.[orderDetailsKey]
                             : null;
-                        const value =
-                          odValue != null && odValue !== ""
-                            ? odValue
-                            : firstTableRow?.[key];
-                        const displayValue =
-                          value != null && value !== "" ? String(value) : "N/A";
-                        return (
-                          <Box
-                            key={key}
-                            sx={{
-                              display: "flex",
-                              flexDirection: "column",
-                              gap: "8px",
-                            }}
-                          >
-                            <Typography
+                          const value =
+                            odValue != null && odValue !== ""
+                              ? odValue
+                              : firstTableRow?.[key];
+                          const displayValue =
+                            value != null && value !== ""
+                              ? String(value)
+                              : "N/A";
+                          return (
+                            <Box
+                              key={key}
                               sx={{
-                                color: "#718096",
-                                fontSize: 14,
-                                fontWeight: 400,
-                                lineHeight: "20px",
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: "8px",
                               }}
                             >
-                              {label}
-                            </Typography>
-                            <Typography
-                              sx={{
-                                color: "#1A202C",
-                                fontSize: 16,
-                                fontWeight: 500,
-                                lineHeight: "24px",
-                              }}
-                            >
-                              {displayValue}
-                            </Typography>
-                          </Box>
-                        );
-                      })}
+                              <Typography
+                                sx={{
+                                  color: "#718096",
+                                  fontSize: 14,
+                                  fontWeight: 400,
+                                  lineHeight: "20px",
+                                }}
+                              >
+                                {label}
+                              </Typography>
+                              <Typography
+                                sx={{
+                                  color: "#1A202C",
+                                  fontSize: 16,
+                                  fontWeight: 500,
+                                  lineHeight: "24px",
+                                }}
+                              >
+                                {displayValue}
+                              </Typography>
+                            </Box>
+                          );
+                        },
+                      )}
                     </Box>
                   </Box>
                 </Collapse>

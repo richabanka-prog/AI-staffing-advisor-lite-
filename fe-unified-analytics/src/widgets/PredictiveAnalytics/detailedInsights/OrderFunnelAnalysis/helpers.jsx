@@ -39,7 +39,12 @@ export const constructStats = ({ data, config }) => {
  * Build Highcharts options: main series (Original Values), optional second series (Total Values when showMissedEvents).
  * Vertical plot lines have high zIndex so they stay on top.
  */
-export const constructChart = ({ data, config, onLoad, showMissedEvents = false }) => {
+export const constructChart = ({
+  data,
+  config,
+  onLoad,
+  showMissedEvents = false,
+}) => {
   if (!data?.length || !config) return null;
 
   const toPoint = (item, valueKey) => {
@@ -133,7 +138,7 @@ export const constructChart = ({ data, config, onLoad, showMissedEvents = false 
       min: 0.01,
     },
     legend: { enabled: false },
-    shared: true, 
+    shared: true,
     tooltip: {
       useHTML: true,
       followPointer: true,
@@ -142,35 +147,40 @@ export const constructChart = ({ data, config, onLoad, showMissedEvents = false 
       formatter: function () {
         const chart = this.series.chart;
         const pointIndex = this.point.index;
-        
+
         // Get both series directly from the chart
-        const totalSeries = chart.series.find(s => s.name === "Total Values");
-        const originalSeries = chart.series.find(s => s.name === "Original Values");
-        
+        const totalSeries = chart.series.find((s) => s.name === "Total Values");
+        const originalSeries = chart.series.find(
+          (s) => s.name === "Original Values",
+        );
+
         // Get values at the current point index
         const totalValue = totalSeries?.data[pointIndex]?.y;
         const originalValue = originalSeries?.data[pointIndex]?.y;
-        
+
         // Handle the 0.02 placeholder for zero
-        const finalTotal = totalValue === 0.02 ? 0 : (totalValue ?? 0);
-        const finalOriginal = originalValue === 0.02 ? 0 : (originalValue ?? 0);
-        
+        const finalTotal = totalValue === 0.02 ? 0 : totalValue ?? 0;
+        const finalOriginal = originalValue === 0.02 ? 0 : originalValue ?? 0;
+
         // Calculate Missed Events
         const missedValue = finalTotal - finalOriginal;
-        
+
         // Build the list
         const multiSeriesList = [
-          { label: "Original", value: formatNumberThousandSeparatedWithoutCurrency(finalOriginal) },
+          {
+            label: "Original",
+            value: formatNumberThousandSeparatedWithoutCurrency(finalOriginal),
+          },
         ];
-        
+
         // Only show Missed Events if Total Values series exists
         if (totalSeries) {
-          multiSeriesList.push({ 
-            label: "Missed Events", 
-            value: formatNumberThousandSeparatedWithoutCurrency(missedValue) 
+          multiSeriesList.push({
+            label: "Missed Events",
+            value: formatNumberThousandSeparatedWithoutCurrency(missedValue),
           });
         }
-        
+
         const title = this.point?.name || this.key || "";
         return renderToStaticMarkup(
           <ChartTooltip title={title} multiSeriesList={multiSeriesList} />,
