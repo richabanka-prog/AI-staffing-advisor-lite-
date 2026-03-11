@@ -24,7 +24,7 @@ class DateInput extends PureComponent {
     if (!isEqual(value, this.props.value)) {
       const formatted = this.formatDate(this.props);
       const isValueValid = value && isValid(value);
-      this.setState({ 
+      this.setState({
         value: formatted,
         invalid: !isValueValid
       });
@@ -48,9 +48,9 @@ class DateInput extends PureComponent {
 
     const { onChange, dateDisplayFormat, dateOptions } = this.props;
     const parsed = parse(value, dateDisplayFormat, new Date(), dateOptions);
-    if(!isWithinInterval(value, {start: minDate, end: maxDate})){
-      this.setState({ 
-        invalid: true , 
+    if (!isWithinInterval(value, { start: minDate, end: maxDate })) {
+      this.setState({
+        invalid: true,
         invalidText: isBefore(parsed, minDate) ? `Select dates starting from ${format(minDate, dateDisplayFormat, dateOptions)} onward` : `Select a date up to ${format(maxDate, dateDisplayFormat, dateOptions)}`
       });
       toggleDateValidity(false);
@@ -59,7 +59,7 @@ class DateInput extends PureComponent {
     if (isValid(parsed)) {
       this.setState({ changed: false }, () => onChange(parsed, toggleDateValidity, minDate, maxDate));
     } else {
-      this.setState({ invalid: true , invalidText: "Invalid date format"}); 
+      this.setState({ invalid: true, invalidText: "Invalid date format" });
       toggleDateValidity(false);
     }
   }
@@ -78,13 +78,12 @@ class DateInput extends PureComponent {
   onChange = (toggleDateValidity, minDate, maxDate) => (e) => {
     this.setState({ value: e.target.value, changed: true, invalid: false });
     const parsedDate = parse(e.target.value, this.props.dateDisplayFormat, new Date(), this.props.dateOptions);
-    if(!e.target.value){
+    if (!e.target.value) {
       toggleDateValidity(false);
-    }else{
-      if(!isWithinInterval(e.target.value, {start: minDate, end: maxDate}) || !isValid(parsedDate)){
+    } else {
+      if (!isWithinInterval(e.target.value, { start: minDate, end: maxDate }) || !isValid(parsedDate)) {
         toggleDateValidity(false);
-      }else{
-        console.log("setting true");
+      } else {
         toggleDateValidity(true);
       }
     }
@@ -109,25 +108,25 @@ class DateInput extends PureComponent {
           placeholder={placeholder}
           aria-label={ariaLabel}
           onKeyDown={this.onKeyDown(minDate, maxDate, toggleDateValidity)}
-          onChange={this.onChange(toggleDateValidity,minDate, maxDate)}
+          onChange={this.onChange(toggleDateValidity, minDate, maxDate)}
           onBlur={this.onBlur(minDate, maxDate, toggleDateValidity)}
           onFocus={onFocus}
         />
-        {invalid && 
-        <div className='rdrWarningContainer' style={{ position: 'absolute', right: '10px', top: '6px'}}>
-          <Icon name="error-outline-red" height={16} width={16} 
-            onMouseOver={() => {
-              this.setState({ isErrorIconHovered: true });
-            }}
-            onMouseLeave={() => {
-              this.setState({ isErrorIconHovered: false });
-            }}
-          />
-          {isErrorIconHovered && <div className='rdrWarningTooltip'>
-            {this.state.invalidText}
-            <div className='rdrWarningTooltipArrow'></div>
+        {invalid &&
+          <div className='rdrWarningContainer' style={{ position: 'absolute', right: '10px', top: '6px' }}>
+            <Icon name="error-outline-red" height={16} width={16}
+              onMouseOver={() => {
+                this.setState({ isErrorIconHovered: true });
+              }}
+              onMouseLeave={() => {
+                this.setState({ isErrorIconHovered: false });
+              }}
+            />
+            {isErrorIconHovered && <div className='rdrWarningTooltip'>
+              {this.state.invalidText}
+              <div className='rdrWarningTooltipArrow'></div>
             </div>}
-        </div>
+          </div>
         }
       </span>
     );
