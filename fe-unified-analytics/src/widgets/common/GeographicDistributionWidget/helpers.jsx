@@ -12,10 +12,14 @@ HSMap(Highcharts);
 const MIN_COLOR = "#E8E8E8";
 
 const CUSTOM_MAPS = {
-  India:
-    "https://code.highcharts.com/mapdata/countries/in/custom/in-all-disputed.topo.json",
-  "United Kingdom":
-    "https://code.highcharts.com/mapdata/countries/gb/custom/gb-countries.topo.json",
+  "India": {
+    local: "/maps/in.json",
+    highcharts: "https://code.highcharts.com/mapdata/countries/in/in-all-disputed.topo.json",
+  },
+  "United Kingdom": {
+    local: "/maps/gb.json",
+    highcharts: "https://code.highcharts.com/mapdata/countries/gb/gb-countries.topo.json",
+  },
 };
 
 export const getCountriesList = (data, config) => {
@@ -25,7 +29,7 @@ export const getCountriesList = (data, config) => {
 
   const countriesList = data
     .reduce((acc, curr) => {
-      const countryValue = curr[countryKey] || curr[config.stateKey];
+      const countryValue = curr[countryKey];
       if (!!countryValue && !acc.includes(countryValue)) {
         acc.push(countryValue);
       }
@@ -72,12 +76,17 @@ const getCountryTopoJsonLink = (country) => {
     (countryData) => countryData.name === country
   );
 
-  if (!!CUSTOM_MAPS[country]) {
-    return CUSTOM_MAPS[country];
-  }
+  // if (!!CUSTOM_MAPS[country]) {
+  //   return CUSTOM_MAPS[country];
+  // }
 
-  const countryTopoJsonLink = `https://code.highcharts.com/mapdata/countries/${countryData.code.toLowerCase()}/${countryData.code.toLowerCase()}-all.topo.json`;
-  return countryTopoJsonLink;
+  const localCacheLink = !!CUSTOM_MAPS[country] ? CUSTOM_MAPS[country].local : `/maps/${countryData.code.toLowerCase()}.json`;
+  const highchartsLink = `https://code.highcharts.com/mapdata/countries/${countryData.code.toLowerCase()}/${countryData.code.toLowerCase()}-all.topo.json`;
+  const countryTopoJsonLink = !!CUSTOM_MAPS[country] ? CUSTOM_MAPS[country] : highchartsLink;
+  return {
+    local: localCacheLink,
+    highcharts: countryTopoJsonLink,
+  };
 };
 
 const parseDataForCountry = ({
@@ -139,23 +148,17 @@ export const constructDemographicChart = async ({
     return null;
   }
 
-  const countryTopoJsonLink = getCountryTopoJsonLink(selection?.country?.display);
+  const countryTopoJsonLinks = getCountryTopoJsonLink(selection?.country?.display);
 
   let mapData = null
 
   try {
-    const highchartsMapData = await fetch(countryTopoJsonLink)
-    mapData = await highchartsMapData.json()
+    const localMapData = await fetch(countryTopoJsonLinks.local)
+    mapData = await localMapData.json()
   } catch (error) {
     console.error("Error fetching map data", error)
-    const countryData = JOVEO_COUNTRIES_LIST.find(
-      (countryData) => countryData.name === selection?.country?.display
-    );
-
-    if (!!CUSTOM_MAPS[selection?.country?.display]) {
-      mapData = await fetch(CUSTOM_MAPS[selection?.country?.display]).then((response) => response.json())
-    }
-    mapData = await fetch(`/maps/${countryData.code.toLowerCase()}-all.topo.json`).then((response) => response.json())
+    const highchartsMapData = await fetch(countryTopoJsonLinks.highcharts)
+    mapData = await highchartsMapData.json()
   }
 
   const demographicData = parseDataForCountry({
