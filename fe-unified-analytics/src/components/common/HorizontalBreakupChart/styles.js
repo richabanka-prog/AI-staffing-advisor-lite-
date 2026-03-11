@@ -28,11 +28,13 @@ export const LabelContainer = styled.div`
 `;
 export const ProgressBarContainer = styled.div`
   position: relative;
+  width: 100%;
 `;
 export const BaseBar = styled.div`
   flex: 1;
   height: 0.7rem;
   border-radius: 0.3rem;
+  width: 100%;
 `;
 export const Progress = styled.div`
   background-color: ${(props) => props.color};

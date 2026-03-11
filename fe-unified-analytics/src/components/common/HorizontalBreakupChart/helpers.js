@@ -14,11 +14,11 @@ export const parseData = (data, scale, colors) => {
           ? `${Number(item.value)}`
           : `${Number(item.value)}%`),
         color: colors[index],
-        width: `${!!scale?.[index] ? scale[index] : item.value}%`,
+        width: `${!!scale?.[index] ? scale[index] : (isNaN(item.value) ? 100 : item.value)}%`,
         left: `${prevLeft}%`,
       };
       breakup.push(entry);
-      prevLeft += Number(item.value);
+      prevLeft += isNaN(Number(item.value)) ? 0 : Number(item.value);
     } else {
       const entry = {
         width: `${scale[index]}%`,
