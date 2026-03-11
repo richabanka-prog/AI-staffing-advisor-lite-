@@ -9,7 +9,6 @@ import {
 import Tooltip from '../Tooltip';
 import Icon from '../Icon';
 import { STRING_SEPARATOR } from '../../../constants/AppConstants';
-import zIndex from '@mui/material/styles/zIndex';
 
 const FilterLabel = ({
   label,

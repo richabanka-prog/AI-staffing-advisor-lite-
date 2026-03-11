@@ -188,7 +188,7 @@ const NavBar = ({
                       width="20"
                       style={{ filter: "brightness(2)" }}
                     />
-                    <InsightText animate={animateCopilot}>Copilot</InsightText>
+                    <InsightText animate={animateCopilot}>Ask Joveo</InsightText>
                   </InsightIconContainer>
                 </div>
               )

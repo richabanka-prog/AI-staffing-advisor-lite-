@@ -98,8 +98,8 @@ export const constructChart = ({
     return null;
   }
 
-  const xAxisKey = entityFilter?.xAxisKey;
-
+  const xAxisKey = entityFilter?.xAxisKey || config?.xAxisKey;
+  
   let series = [];
 
   if (!isRatio) {

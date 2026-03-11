@@ -66,7 +66,6 @@ export const REPORTS_TABS = [
     title: JOB_PERFORMANCE_REPORT_TITLE,
     redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
     route: `/reports/${JOB_PERFORMANCE_REPORT_ROUTE}`,
-    disabledText: JOB_PERFORMANCE_REPORT_DISABLED_TEXT,
     group: "Programmatic",
     disabledText: JOB_PERFORMANCE_REPORT_DISABLED_TEXT,
     productKey: PROGRAMMATIC_IDENTIFIERS.productKey,
@@ -84,7 +83,6 @@ export const REPORTS_TABS = [
     title: EXPANSIONS_REPORT_TITLE,
     redirect: EXPANSIONS_REPORT_ROUTE_IDENTIFIER,
     route: `/reports/${EXPANSIONS_REPORT_ROUTE}`,
-    disabledText: EXPANSIONS_REPORT_DISABLED_TEXT,
     group: "Programmatic",
     disabledText: EXPANSIONS_REPORT_DISABLED_TEXT,
     productKey: PROGRAMMATIC_IDENTIFIERS.productKey,
@@ -94,7 +92,6 @@ export const REPORTS_TABS = [
     title: EVENT_REPORT_TITLE,
     redirect: EVENT_REPORT_ROUTE_IDENTIFIER,
     route: `/reports/${EVENT_REPORT_ROUTE}`,
-    disabledText: EVENT_REPORT_DISABLED_TEXT,
     group: "Programmatic",
     disabledText: EVENT_REPORT_DISABLED_TEXT,
     productKey: PROGRAMMATIC_IDENTIFIERS.productKey,
@@ -104,7 +101,6 @@ export const REPORTS_TABS = [
     title: TOTAL_STATS_REPORT_TITLE,
     redirect: TOTAL_STATS_REPORT_ROUTE_IDENTIFIER,
     route: `/reports/${TOTAL_STATS_REPORT_ROUTE}`,
-    disabledText: TOTAL_STATS_REPORT_DISABLED_TEXT,
     group: "Programmatic",
     disabledText: TOTAL_STATS_REPORT_DISABLED_TEXT,
     productKey: PROGRAMMATIC_IDENTIFIERS.productKey,
@@ -178,6 +174,13 @@ export const TOTAL_STATS_ADVANCED_FILTERS = [
 
 export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
   {
+    title: "Subaccount",
+    options: [
+      { name: "Subaccount ID", key: "Subaccount ID" },
+      { name: "Subaccount name", key: "Subaccount name" },
+    ]
+  },
+  {
     title: "Client",
     options: [
       { name: "Client name", key: "Client name" },
@@ -221,6 +224,13 @@ export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
 ]
 
 export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
+  {
+    title: "Subaccount",
+    options: [
+      { name: "Subaccount ID", key: "Subaccount ID" },
+      { name: "Subaccount name", key: "Subaccount name" },
+    ]
+  },
   {
     title: "Job",
     options: [
