@@ -489,7 +489,7 @@ const Reports = ({
 
   const {
     data: { data: { data: conversionMetricKeys = [] } = {} } = {},
-    isPending: isConversionMetricsLoading,
+    isLoading: isConversionMetricsLoading,
     status: conversionMetricsStatus
   } = useFetchConversionMetrics(
     buildConversionMetricsPayload({ filters: combinedFilters, enabled: isConversionMetricsEnabled }),
@@ -610,7 +610,7 @@ const Reports = ({
       }
       setIsDownloadingReport(true);
       toggleReportDownloadForm(false)
-      if (!["success", "idle"].includes(conversionMetricsStatus)) {
+      if ((!["success", "idle"].includes(conversionMetricsStatus) && !!isConversionMetricsEnabled) || !columnsSelected) {
         toggleDownloadInQueue(true)
         setDownloadFormat(format)
         return
@@ -859,7 +859,7 @@ const Reports = ({
   }, [JSON.stringify(campaigns), JSON.stringify(conversionMetrics)])
 
   useInterval(() => {
-    if (conversionMetricsStatus === "success" && isDownloadInQueue && !!downloadFormat) {
+    if ((isConversionMetricsEnabled ? conversionMetricsStatus === "success" : true) && isDownloadInQueue && !!downloadFormat) {
       toggleDownloadInQueue(false)
       handleReportDownload(downloadFormat)
     }
