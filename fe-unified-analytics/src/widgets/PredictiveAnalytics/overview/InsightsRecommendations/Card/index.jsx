@@ -22,6 +22,7 @@ const Card = ({
   onClick
 }) => {
   const recommendations = JSON.parse(insight.Recommendations)
+  console.log("recommendations", recommendations);
   const clients = JSON.parse(insight["Client Order Map"]).clients
   const costCenters = JSON.parse(insight["Cost Center Order Map"]).cost_centers
   const tag = JSON.parse(insight.Tags)[0]
@@ -46,7 +47,7 @@ const Card = ({
       </SubtitleContainer>
       <Actions>
         {
-          recommendations.map(action => (
+          recommendations?.actions?.map(action => (
             <Action key={action.action}>
               {/* <Icon name="info" /> */}
               

@@ -114,7 +114,7 @@ export const Programmatic = ({
   const [localFilters, setLocalFilters] = useState(null)
   const [detailedInsightsDb, setDetailedInsightsDb] = useState(null)
   const [isDbLoading, toggleDbLoading] = useState(false);
-  const [isCopilotPromoOpen, toggleCopilotPromo] = useState(false);
+  const [isCopilotPromoOpen, toggleCopilotPromo] = useState(false)
   const prevFilters = useRef(null);
 
   const {

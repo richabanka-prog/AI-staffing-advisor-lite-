@@ -15,26 +15,8 @@ import {
 
 import Icon from "../../../../components/common/Icon";
 import { IrisTooltip } from "@joveo/react-iris";
-import { styled, Tooltip , tooltipClasses } from "@mui/material";
-
-const LightTooltip = styled(({ className, ...props }) => (
-  <Tooltip {...props} classes={{ popper: className }} />
-))(({ theme }) => ({
-  [`& .${tooltipClasses.tooltip}`]: {
-    backgroundColor: theme.palette.common.white,
-    color: '#718096',
-    boxShadow: "0px -1px 1px rgba(0, 0, 0, 0.09), 0px 4px 4px rgba(0, 0, 0, 0.11)",
-    fontSize: 10,
-  },
-  [`& .${tooltipClasses.arrow}`]: {
-    "&:before, &:after": {
-      border: "1px solid",
-      borderColor: theme.palette.coolGray?.[300],
-      boxShadow : "-1px 0px 1px 0px rgba(0, 0, 0, 0.09), 4px 0px 4px rgba(0, 0, 0, 0.11)",
-    },
-    color: theme.palette.common.white,
-  },
-}));
+import { styled, Tooltip, tooltipClasses } from "@mui/material";
+import LightTooltip from "../../../../pages/PredictiveAnalytics/components/LightTooltip";
 
 const Card = ({
   icon,
@@ -49,7 +31,7 @@ const Card = ({
   iconColor,
   backgroundColor,
 }) => {
-  console.log("PerformanceCard", {title , subtext, change, changeIcon});
+  console.log("PerformanceCard", { title, subtext, change, changeIcon });
   const hasSubtext = subtext || change;
   const subtextValue = subtext || change;
 
@@ -59,8 +41,8 @@ const Card = ({
       // If iconComponent is provided, render it directly
       const IconComponent = iconComponent;
       return (
-        <IconComponent 
-          width={iconWidth} 
+        <IconComponent
+          width={iconWidth}
           height={iconHeight}
           style={iconColor ? { color: iconColor } : undefined}
         />
@@ -68,10 +50,10 @@ const Card = ({
     } else if (icon) {
       // Otherwise, use the Icon component with the icon name
       return (
-        <Icon 
-          name={icon} 
-          alt={icon} 
-          height={iconHeight} 
+        <Icon
+          name={icon}
+          alt={icon}
+          height={iconHeight}
           width={iconWidth}
           style={iconColor ? { color: iconColor } : undefined}
         />
@@ -83,9 +65,7 @@ const Card = ({
   return (
     <CardContainer backgroundColor={backgroundColor}>
       <TopSection>
-        <IconWrapper>
-          {renderIcon()}
-        </IconWrapper>
+        <IconWrapper>{renderIcon()}</IconWrapper>
         <Title>{title}</Title>
       </TopSection>
       <BottomSection>
@@ -96,20 +76,22 @@ const Card = ({
           {hasSubtext && (
             <SubtextContainer>
               {changeIcon && (
-                <Icon 
-                  name={changeIcon} 
-                  height={12} 
+                <Icon
+                  name={changeIcon}
+                  height={12}
                   width={12}
-                  style={{ 
-                    color: '#718096',
-                    transform: changeIcon === 'arrow-down-solid' ? 'rotate(180deg)' : 'none'
+                  style={{
+                    color: "#718096",
+                    transform:
+                      changeIcon === "arrow-down-solid"
+                        ? "rotate(180deg)"
+                        : "none",
                   }}
                 />
               )}
               <LightTooltip title={"from last month"} arrow placement="right">
-              <Subtext>{subtextValue}</Subtext>
+                <Subtext>{subtextValue}</Subtext>
               </LightTooltip>
-              
             </SubtextContainer>
           )}
         </SubtextWrapper>

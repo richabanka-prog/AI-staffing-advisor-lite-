@@ -1,7 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import Icon from "../../../../../../../../components/common/Icon";
-
+import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 const WidgetContainer = styled.div`
   background: white;
   border-radius: 12px;
@@ -95,8 +95,12 @@ const PerformanceOverviewWidget = ({ data }) => {
     // Remove % if present and parse as float
     const numValue = parseFloat(String(value)?.replace('%', ''));
     if (isNaN(numValue)) return isPercentage ? "0%" : "0";
-    // For percentage: multiply first, then format to avoid floating point issues
-    return isPercentage ? `${(numValue * 100).toFixed(0)}%` : numValue.toFixed(2);
+    // For percentage: multiply first, then format to 1 decimal, strip trailing .0
+    if (isPercentage) {
+      const pctValue = parseFloat((numValue * 100).toFixed(1));
+      return `${pctValue}%`;
+    }
+    return numValue.toFixed(2);
   };
 
   const avgTTF = parsedData["Avg Time to Fill"] || "0";
@@ -110,26 +114,26 @@ const PerformanceOverviewWidget = ({ data }) => {
   const metrics = [
     {
       label: 'Avg time to fill',
-      value: `${parseFloat(avgTTF)?.toFixed(1)} days`,
-      companyAvg: `Company Avg. : ${Math.round(parseFloat(companyAvgTTF))} days`,
-      icon: 'target',
-      iconColor: '#6366F1',
+      value: `${Math.round(parseFloat(avgTTF))} days`,
+      companyAvg: `Benchmark : ${Math.round(parseFloat(companyAvgTTF))} days`,
+      icon: <VisibilityOutlinedIcon sx={{ fontSize: 18 , color:"#12919D"}} />,
+      // iconColor: '#6366F1',
       bgColor: '#fff'
     },
     {
       label: 'Fill probability',
       value: formatValue(avgFillProb, true),
-      companyAvg: `Company Avg. : ${formatValue(companyAvgFillProb, true)}`,
+      companyAvg: `Benchmark : ${formatValue(companyAvgFillProb, true)}`,
       icon: 'cpa',
-      iconColor: '#8B5CF6',
+      iconColor: '#9B1F7A',
       bgColor: '#F7FAFC'
     },
     {
       label: 'Risk score',
       value: formatValue(avgRiskScore, true),
-      companyAvg: `Company Avg. : ${formatValue(companyAvgRiskScore, true)}`,
+      companyAvg: `Benchmark : ${formatValue(companyAvgRiskScore, true)}`,
       icon: 'cpc',
-      iconColor: '#F59E0B',
+      iconColor: '#D77B26',
       bgColor: '#fff'
     }
   ];
@@ -140,12 +144,13 @@ const PerformanceOverviewWidget = ({ data }) => {
       <MetricsContainer>
         {metrics.map((metric, index) => (
           <MetricRow key={index} showBorder={index < metrics.length - 1} style={{ backgroundColor: metric.bgColor }}>
-              <Icon 
-                name={metric.icon} 
-                width={18} 
-                height={18}
-                style={{ color: metric.iconColor }}
-              />
+            {metric.label ==="Avg time to fill"? metric.icon :
+            <Icon 
+              name={metric.icon} 
+              width={18} 
+              height={18}
+              style={{ color: metric.iconColor }}
+            />  }
             <MetricContent>
               <MetricLabel>{metric.label}</MetricLabel>
               <CompanyAvg>{metric.companyAvg}</CompanyAvg>

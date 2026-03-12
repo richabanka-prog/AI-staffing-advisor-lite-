@@ -15,26 +15,29 @@ const COLORS = [
   "#47BAFB",
   "#85CB8B",
   "#B3D4FC",
-]
+];
 
 const isStageValid = (stage, config, index) => {
   if ([0, 1].includes(index)) {
-    return stage[config.titleKey] !== config.withdrawsKey && !!stage?.[config.statKey]
+    return (
+      stage[config.titleKey] !== config.withdrawsKey &&
+      !!stage?.[config.statKey]
+    );
   }
-  return stage[config.titleKey] !== config.withdrawsKey
-}
+  return stage[config.titleKey] !== config.withdrawsKey;
+};
 
 // Format drop value - handles both decimal (0.548) and string ("54.8%") formats
 const formatDropValue = (value) => {
   if (value === null || value === undefined) return null;
 
   // If already a string with %, return as is
-  if (typeof value === 'string' && value.includes('%')) {
+  if (typeof value === "string" && value.includes("%")) {
     return value;
   }
 
   // If it's a number, convert to percentage
-  if (typeof value === 'number') {
+  if (typeof value === "number") {
     // Handle negative values (shouldn't show as drop)
     if (value <= 0) return null;
     // Convert decimal to percentage string
@@ -45,13 +48,23 @@ const formatDropValue = (value) => {
 };
 
 export const constructChart = ({ data, config, showBackfill = false }) => {
-  if (!data?.length || !config) return null
+  if (!data?.length || !config) return null;
 
-  const categories = [...new Set(data.filter((item, index) => isStageValid(item, config, index)).map(item => item[config.titleKey]))].filter(Boolean)
+  const categories = [
+    ...new Set(
+      data
+        .filter((item, index) => isStageValid(item, config, index))
+        .map((item) => item[config.titleKey]),
+    ),
+  ].filter(Boolean);
 
   // Determine which keys to use based on showBackfill
-  const statKey = showBackfill ? (config.backfillStatKey || config.statKey) : config.statKey;
-  const dropKey = showBackfill ? (config.backfillDropKey || config.dropKey) : config.dropKey;
+  const statKey = showBackfill
+    ? config.backfillStatKey || config.statKey
+    : config.statKey;
+  const dropKey = showBackfill
+    ? config.backfillDropKey || config.dropKey
+    : config.dropKey;
 
   // Build series array
   const series = [];
@@ -59,7 +72,7 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
   // Add backfill series (grey bars showing difference) if showBackfill is true
   if (showBackfill && config.backfillStatKey) {
     series.push({
-      name: "Backfill",
+      name: "Missed Events",
       data: categories.map((category) => {
         const item = data.find((item) => item[config.titleKey] === category);
         const backfillValue = item?.[config.backfillStatKey] || 0;
@@ -72,8 +85,8 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
         };
       }),
       dataLabels: {
-        enabled: false // Values and drop-off shown in xAxis labels
-      }
+        enabled: false, // Values and drop-off shown in xAxis labels
+      },
     });
   }
 
@@ -81,18 +94,20 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
   series.push({
     name: showBackfill ? "Original" : config.title,
     data: categories.map((category, index) => ({
-      y: data.find(item => item[config.titleKey] === category)?.[config.statKey],
-      color: COLORS[index % COLORS.length]
+      y: data.find((item) => item[config.titleKey] === category)?.[
+        config.statKey
+      ],
+      color: COLORS[index % COLORS.length],
     })),
     dataLabels: {
-      enabled: false // Values and drop-off shown in xAxis labels
-    }
+      enabled: false, // Values and drop-off shown in xAxis labels
+    },
   });
 
   const chartOptions = {
     chart: {
-      type: 'bar',
-      backgroundColor: 'transparent',
+      type: "bar",
+      backgroundColor: "transparent",
       options3d: {
         enabled: true,
         viewDistance: 10,
@@ -110,7 +125,9 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
         useHTML: true,
         formatter: function () {
           // Get the value and drop-off based on showBackfill
-          const entry = data?.find((item) => item[config.titleKey] === this.value);
+          const entry = data?.find(
+            (item) => item[config.titleKey] === this.value,
+          );
           const displayValue = showBackfill
             ? entry?.[config.backfillStatKey]
             : entry?.[config.statKey];
@@ -123,19 +140,42 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
             <WidgetLabelText>
               {this.value}
               <br />
-              <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <strong>{formatNumberThousandSeparatedWithoutCurrency(displayValue, "compact")}</strong>
+              <span
+                style={{ display: "flex", alignItems: "center", gap: "8px" }}
+              >
+                <strong>
+                  {formatNumberThousandSeparatedWithoutCurrency(
+                    displayValue,
+                    "compact",
+                  )}
+                </strong>
                 {formattedDrop && (
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '2px', color: '#718096', fontSize: '14px', }}>
-                    <span style={{ height: '16px', width: '16px', color: '#D32F2F' }}>&#x2193;</span>
+                  <span
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "2px",
+                      color: "#718096",
+                      fontSize: "14px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        height: "16px",
+                        width: "16px",
+                        color: "#D32F2F",
+                      }}
+                    >
+                      &#x2193;
+                    </span>
                     {formattedDrop}
                   </span>
                 )}
               </span>
-            </WidgetLabelText>
-          )
-        }
-      }
+            </WidgetLabelText>,
+          );
+        },
+      },
     },
     yAxis: {
       title: {
@@ -156,12 +196,12 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
         stacking: showBackfill ? "normal" : undefined, // Stack bars when showing backfill
         states: {
           hover: {
-            brightness: 0.1
+            brightness: 0.1,
           },
           inactive: {
-            opacity: 1
-          }
-        }
+            opacity: 1,
+          },
+        },
       },
     },
     series,
@@ -171,6 +211,7 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
       style: {
         opacity: 1,
       },
+      outside: true,
       shared: true,
       formatter: function () {
         if (showBackfill && this.points?.length > 1) {
@@ -178,22 +219,22 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
           const multiSeriesList = [
             {
               label: "Original",
-              value: originalPoint?.y?.toLocaleString() || "0"
+              value: originalPoint?.y?.toLocaleString() || "0",
             },
             {
-              label: "Backfill",
-              value: backfillPoint?.y?.toLocaleString() || "0"
+              label: "Missed Events",
+              value: backfillPoint?.y?.toLocaleString() || "0",
             },
           ];
           return renderToStaticMarkup(
-            <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />
+            <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />,
           );
         }
         return renderToStaticMarkup(
           <ChartTooltip
             label={this.x}
             value={this.y?.toLocaleString() || "0"}
-          />
+          />,
         );
       },
     },
@@ -205,19 +246,19 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
     },
   };
 
-  return chartOptions
-}
+  return chartOptions;
+};
 
 export const constructStats = ({ data, config }) => {
-  if (!data?.length || !config) return null
+  if (!data?.length || !config) return null;
 
   const stats = data
-    .filter(item => isStageValid(item, config))
-    .map(item => ({
+    .filter((item) => isStageValid(item, config))
+    .map((item) => ({
       name: item[config.titleKey],
       value: item[config.statKey],
-      drop: item[config.dropKey]
-    }))
+      drop: item[config.dropKey],
+    }));
 
-  return stats
-}
+  return stats;
+};

@@ -1,5 +1,5 @@
 import { GLOBAL_FILTER_KEYS } from "../../../../../../constants/AppConstants";
-import HiringFunnelWidget from "../../../../../../widgets/PredictiveAnalytics/overview/HiringFunnelWrapper";
+import RecruiterHiringFunnelWrapper from "../../../../../../widgets/PredictiveAnalytics/overview/RecruiterHiringFunnelWrapper";
 
 const WIDGET_IDENTIFIER = "predictive_analytics_recruiter_hiring_funnel";
 
@@ -9,7 +9,7 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
 ];
 
-export const buildQueryKey = ({ filters }) => {
+export const buildQueryKey = ({ filters, orderId }) => {
   const keys = [...Object.values(GLOBAL_FILTER_KEYS)];
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) acc[key] = filters[key];
@@ -22,6 +22,11 @@ export const buildQueryKey = ({ filters }) => {
       filterMap[item.localKey] = filters[item.globalKey];
     }
   });
+
+  // Add orderId when present (e.g. DetailedInsights single-order view)
+  if (orderId != null && orderId !== undefined && orderId !== "") {
+    filterMap.orderId = orderId;
+  }
 
   // Add hiring funnel specific filters to query key (so React Query detects changes)
   const hiringFunnelFilters = [
@@ -43,7 +48,7 @@ export const buildQueryKey = ({ filters }) => {
   return [WIDGET_IDENTIFIER, filterMap];
 };
 
-export const buildPayload = ({ filters }) => {
+export const buildPayload = ({ filters, orderId }) => {
   const keys = [...Object.values(GLOBAL_FILTER_KEYS)];
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) acc[key] = filters[key];
@@ -56,6 +61,11 @@ export const buildPayload = ({ filters }) => {
       filterMap[item.localKey] = filters[item.globalKey];
     }
   });
+
+  // Add orderId when provided (e.g. DetailedInsights single-order view)
+  if (orderId != null && orderId !== undefined && orderId !== "") {
+    filterMap.orderId = orderId;
+  }
 
   // Add hiring funnel specific filters (only if they have values)
   const hiringFunnelFilters = [
@@ -144,7 +154,7 @@ export const RECRUITER_HIRING_FUNNEL_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: HiringFunnelWidget,
+  Component: RecruiterHiringFunnelWrapper,
   downloadedFileName: "RecruiterHiringFunnel",
   config: CONFIG,
 };

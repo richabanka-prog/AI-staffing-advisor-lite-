@@ -2,29 +2,32 @@ import styled from "styled-components";
 
 export const TrendCardContainer = styled.div`
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  align-items: strech;
   padding: 0;
   width:100%;
-  // gap:108px;
+  padding-top: 16px;
+  padding-bottom: 16px;
 `;
 
 export const LeftSection = styled.div`
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
+  align-items:stretch;
+  width: 100%;
+  gap: 4px;
   // flex: 1;
 `;
 export const RightSection = styled.div`
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  // align-items: center;
+  width: 100%;
+  // justify-content: flex-end;
   flex-shrink: 0;
 `;
 
 export const Subheading = styled.h4`
+width: 100%; 
   color: #718096;
   font-size: 14px;
   font-weight: 400;
@@ -41,6 +44,7 @@ export const ValueRow = styled.div`
 
 export const Value = styled.h2`
   color: #3D4759;
+  width: 100%;
   font-size: 20px;
   font-weight: 600;
   margin: 0;
@@ -64,7 +68,7 @@ export const ChangeText = styled.span`
 `;
 
 export const ChartWrapper = styled.div`
-  width: 156px;
+  width: 100%; 
   height: 86px;
   .highcharts-container {
     overflow: visible !important;

@@ -38,7 +38,7 @@ const Row = styled.div`
 
 const WidgetWrapper = styled.div`
   flex: ${props => props.flex || 1};
-  min-height: 300px;
+  min-height: ${props => props.$noMinHeight ? 'auto' : '300px'};
   height: ${props => props.fixedHeight ? `${props.fixedHeight}px` : 'auto'};
   display: flex;
   flex-direction: column;
@@ -57,7 +57,7 @@ const LoadingContainer = styled.div`
   flex: ${props => props.flex || 1};
 `;
 
-const ManagerView = ({ selectedPersona }) => {
+const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
   const {
     hierarchy,
     products,
@@ -159,40 +159,52 @@ const ManagerView = ({ selectedPersona }) => {
       widget => widget.widgetPosition?.row >= 0 || widget.widgetId?.includes('assignment_end_tracker')
     );
 
-    // Find the recruiter performance widget (recruiter bandwidth) - row 1
-    const recruiterPerformanceWidget = renderableWidgets.find(w =>
+    // Find and reposition quick insights widget to row 1 (below overview)
+    const quickInsightsWidget = renderableWidgets.find(w =>
+      w.widgetId?.includes('quick_insights')
+    );
+
+    let repositionedWidgets = renderableWidgets;
+    if (quickInsightsWidget) {
+      repositionedWidgets = renderableWidgets.map(widget => {
+        if (widget.widgetId === quickInsightsWidget.widgetId) {
+          return {
+            ...widget,
+            widgetPosition: { ...widget.widgetPosition, row: 1, column: 0 }
+          };
+        }
+        if (widget.widgetPosition.row >= 1) {
+          return {
+            ...widget,
+            widgetPosition: { ...widget.widgetPosition, row: widget.widgetPosition.row + 1 }
+          };
+        }
+        return widget;
+      });
+    }
+
+    // Find the recruiter performance widget (recruiter bandwidth)
+    const recruiterPerformanceWidget = repositionedWidgets.find(w =>
       w.widgetId?.includes('recruiters_performance')
     );
 
-    // Find the insights widget (quick wins) - row 2
-    const insightsWidget = renderableWidgets.find(w =>
-      w.widgetId?.includes('insights')
-    );
-
-    // Find the widgets that should be in the same row between recruiter bandwidth and quick wins
-    const hiringFunnelWidget = renderableWidgets.find(w =>
+    const hiringFunnelWidget = repositionedWidgets.find(w =>
       w.widgetId?.includes('hiring_funnel')
     );
-    const redeploymentRadarWidget = renderableWidgets.find(w =>
+    const redeploymentRadarWidget = repositionedWidgets.find(w =>
       w.widgetId?.includes('redeployment_radar')
     );
-    const assignmentEndTrackerWidget = renderableWidgets.find(w =>
+    const assignmentEndTrackerWidget = repositionedWidgets.find(w =>
       w.widgetId?.includes('assignment_end_tracker')
     );
 
-    // If recruiter performance and insights exist, place hiring_funnel and redeployment_radar between them
-    if (hiringFunnelWidget && redeploymentRadarWidget && recruiterPerformanceWidget && insightsWidget) {
-      // Target row: below recruiter performance (row 1), above insights (row 2)
+    if (hiringFunnelWidget && redeploymentRadarWidget && recruiterPerformanceWidget) {
       const targetRow = recruiterPerformanceWidget.widgetPosition.row + 1;
-      const insightsRow = insightsWidget.widgetPosition.row;
 
-      // Set widths to 40% (hiring_funnel) and 60% (redeployment_radar) - 2:3 ratio
-      const hiringFunnelWidth = 2; // 40% of total width
-      const redeploymentRadarWidth = 3; // 60% of total width
+      const hiringFunnelWidth = 2;
+      const redeploymentRadarWidth = 3;
 
-      // Update widget positions
-      const updatedWidgets = renderableWidgets.map(widget => {
-        // Place hiring_funnel and redeployment_radar at target row (row 2)
+      const updatedWidgets = repositionedWidgets.map(widget => {
         if (widget.widgetId === hiringFunnelWidget.widgetId) {
           return {
             ...widget,
@@ -215,20 +227,17 @@ const ManagerView = ({ selectedPersona }) => {
             }
           };
         }
-        // Hide assignment_end_tracker if it exists (it's combined in redeployment_radar widget)
         if (widget.widgetId === assignmentEndTrackerWidget?.widgetId) {
           return {
             ...widget,
             widgetPosition: {
               ...widget.widgetPosition,
-              row: -1, // Hide it by moving to negative row
+              row: -1,
               column: -1
             }
           };
         }
-        // Shift insights and all widgets at or below insights row down by 1
-        // But don't shift hiring_funnel or redeployment_radar (they're being moved to targetRow)
-        if (widget.widgetPosition.row >= insightsRow &&
+        if (widget.widgetPosition.row >= targetRow &&
           widget.widgetId !== hiringFunnelWidget.widgetId &&
           widget.widgetId !== redeploymentRadarWidget.widgetId &&
           widget.widgetId !== assignmentEndTrackerWidget?.widgetId) {
@@ -244,13 +253,12 @@ const ManagerView = ({ selectedPersona }) => {
       });
 
       const widgetMap = getOrderedWidgets(updatedWidgets);
-      // Filter out rows with row < 0 (like assignment_end_tracker) from rendering
       return widgetMap.filter(row =>
         row.length > 0 && row[0]?.widgetPosition?.row >= 0
       );
     }
 
-    const widgetMap = getOrderedWidgets(renderableWidgets);
+    const widgetMap = getOrderedWidgets(repositionedWidgets);
     // Filter out rows with row < 0 (like assignment_end_tracker) from rendering
     return widgetMap.filter(row =>
       row.length > 0 && row[0]?.widgetPosition?.row >= 0
@@ -423,6 +431,7 @@ const ManagerView = ({ selectedPersona }) => {
             // Set fixed height of 700px for hiring funnel and redeployment radar widgets
             const isHiringFunnel = widget.widgetId?.includes('hiring_funnel');
             const isRedeploymentRadar = widget.widgetId?.includes('redeployment_radar');
+            const isQuickInsights = widget.widgetId?.includes('quick_insights');
             const fixedHeight = (isHiringFunnel || isRedeploymentRadar) ? 700 : null;
 
             return (
@@ -430,6 +439,7 @@ const ManagerView = ({ selectedPersona }) => {
                 key={widget.widgetId}
                 flex={widgetWidth}
                 fixedHeight={fixedHeight}
+                $noMinHeight={isQuickInsights}
               >
                 {widget.Component && (
                   <widget.Component
@@ -446,6 +456,7 @@ const ManagerView = ({ selectedPersona }) => {
                     widgetId={widget.widgetId}
                     selectedPersona={selectedPersona}
                     onFilterChange={handleFilterChange}
+                    onDetailedInsights={onDetailedInsights}
                     suggestions={suggestions?.data?.[0]}
                   />
                 )}

@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useRef } from "react";
+import React, { useMemo, useState } from "react";
 import styled from "styled-components";
 
 import { useShallow } from "zustand/react/shallow";
@@ -20,6 +20,7 @@ import {
   getOrderedWidgets,
 } from "../../helpers";
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../../../api/common";
+import { RECRUITER_QUICK_INSIGHTS_CONFIG_MAP } from "../../apiBuilders/RecruiterBuilder/RecruiterQuickInsights";
 import { getDashboardIdForProduct } from "../../../../../../utils/helpers";
 
 const RecruiterViewContainer = styled.div`
@@ -38,7 +39,7 @@ const Row = styled.div`
 
 const WidgetWrapper = styled.div`
   flex: ${props => props.flex || 1};
-  min-height: 300px;
+  min-height: ${props => props.$noMinHeight ? 'auto' : '300px'};
   height: ${props => props.fixedHeight ? `${props.fixedHeight}px` : 'auto'};
   display: flex;
   flex-direction: column;
@@ -57,7 +58,7 @@ const LoadingContainer = styled.div`
   flex: ${props => props.flex || 1};
 `;
 
-const RecruiterView = ({ selectedPersona }) => {
+const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
   const {
     hierarchy,
     products,
@@ -81,7 +82,6 @@ const RecruiterView = ({ selectedPersona }) => {
   );
 
   const [localFilters, setLocalFilters] = useState(null);
-  const insightsWidgetRef = useRef(null);
 
   const {
     data: { data: { recruiterDashboard = [] } = {} } = {},
@@ -157,51 +157,91 @@ const RecruiterView = ({ selectedPersona }) => {
     console.log("nishantMishra", widgetList)
     const renderableWidgets = widgetList.filter(
       widget => widget.widgetPosition?.row >= 0 &&
-        !(widget.widgetId?.startsWith("predictive_analytics_recruiter_hiring_funnel") && widget.widgetPosition?.row === 3)
+        !(widget.widgetId?.startsWith("predictive_analytics_recruiter_hiring_funnel") && widget.widgetPosition?.row === 3) &&
+        !widget.widgetId?.startsWith("predictive_analytics_recruiter_order_details") &&
+        !widget.widgetId?.startsWith("predictive_analytics_recruiter_priority_actions")
     );
+
+    // Find quick insights widget to reposition to row 1 (below overview)
+    const quickInsightsWidget = renderableWidgets.find(w =>
+      w.widgetId?.includes('quick_insights')
+    );
+    const shiftAmount = quickInsightsWidget ? 2 : 1;
+    const allOrdersRow = quickInsightsWidget ? 2 : 1;
+    const hiringFunnelRow = allOrdersRow + 1;
+
     const hiringFunnelWidgetId = widgetList?.find(w => w.widgetId?.startsWith("predictive_analytics_recruiter_hiring_funnel"))?.widgetId
-    // Add Hiring Funnel and Priority Actions at row 1 (above Quick Wins/Insights)
+    const allOrdersWidgetId = widgetList?.find(w => w.widgetId?.startsWith("predictive_analytics_recruiter_order_details"))?.widgetId || "predictive_analytics_recruiter_order_details_pre_prod";
+    const priorityActionsWidgetId = widgetList?.find(w => w.widgetId?.startsWith("predictive_analytics_recruiter_priority_actions"))?.widgetId || "predictive_analytics_recruiter_priority_actions_pre_prod";
+
+    const allOrdersWidget = {
+      widgetId: allOrdersWidgetId,
+      widgetConfig: "string",
+      widgetPosition: {
+        height: 0,
+        width: 4,
+        row: allOrdersRow,
+        column: 0
+      }
+    };
+
+    const priorityActionsWidget = {
+      widgetId: priorityActionsWidgetId,
+      widgetConfig: "string",
+      widgetPosition: {
+        height: 0,
+        width: 0,
+        row: allOrdersRow,
+        column: 1
+      }
+    };
+
     const hiringFunnelWidget = {
       widgetId: hiringFunnelWidgetId,
       widgetConfig: "string",
       widgetPosition: {
         height: 0,
         width: 2,
-        row: 1,
+        row: hiringFunnelRow,
         column: 0
       }
     };
 
-    const priorityActionsWidget = {
-      widgetId: "predictive_analytics_recruiter_priority_actions",
-      widgetConfig: "string",
-      widgetPosition: {
-        height: 0,
-        width: 2,
-        row: 1,
-        column: 2
-      }
-    };
-
-    // Insert at row 1, and shift widgets at row 1 and above down by 1
+    const allOrdersShift = shiftAmount + 1;
     const widgetsWithNewRow = renderableWidgets.map(widget => {
+      if (quickInsightsWidget && widget.widgetId === quickInsightsWidget.widgetId) {
+        return {
+          ...widget,
+          widgetPosition: {
+            ...widget.widgetPosition,
+            row: 1,
+            column: 0
+          }
+        };
+      }
       if (widget.widgetPosition.row >= 1) {
         return {
           ...widget,
           widgetPosition: {
             ...widget.widgetPosition,
-            row: widget.widgetPosition.row + 1
+            row: widget.widgetPosition.row + allOrdersShift
           }
         };
       }
       return widget;
     });
 
-    // Add the new widgets at row 1
-    widgetsWithNewRow.push(hiringFunnelWidget, priorityActionsWidget);
+    // Add the new widgets: All Orders + Priority Actions first, then Hiring Funnel last
+    widgetsWithNewRow.push(allOrdersWidget, priorityActionsWidget, hiringFunnelWidget);
     const widgetMap = getOrderedWidgets(widgetsWithNewRow);
     console.log("renderableWidgets", { widgetList, renderableWidgets, widgetsWithNewRow, widgetMap })
-    return widgetMap;
+    return widgetMap.map((row) =>
+      row.map((widget) =>
+        widget.widgetId?.includes("quick_insights")
+          ? { ...widget, ...RECRUITER_QUICK_INSIGHTS_CONFIG_MAP }
+          : widget
+      )
+    );
   }, [recruiterDashboard]);
 
   // Build configs map
@@ -213,91 +253,34 @@ const RecruiterView = ({ selectedPersona }) => {
     return widgetsConfig;
   }, [widgets]);
 
-  // Filter out priority actions widget from API call (it's not in apiDashboards, keeping it in frontend only)
-  const widgetsForApi = useMemo(() => {
-    const allWidgets = widgets?.flatMap(row => row) || [];
-    return allWidgets.filter(widget =>
-      !widget.widgetId?.includes('priority_actions')
-    );
+  const allWidgetsFlat = useMemo(() => {
+    return widgets?.flatMap(row => row) || [];
   }, [widgets]);
 
-  // Fetch widget data from API (excluding priority actions)
   const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
-    widgets: widgetsForApi,
+    widgets: allWidgetsFlat,
     enabled: !isLoading && !!selectedPersona,
   }));
 
-  // Build loaders map (priority actions widget uses insights widget loading state)
   const loaders = useMemo(() => {
     if (!widgets?.length) return {};
-    const allWidgets = widgets?.flatMap(row => row);
-
-    // Find insights widget loading state
-    const insightsWidgetId = allWidgets.find(w => w.widgetId?.includes('recruiter_insights'))?.widgetId;
-    const insightsApiIndex = insightsWidgetId ? widgetsForApi.findIndex(w => w.widgetId === insightsWidgetId) : -1;
-    const isInsightsLoading = insightsApiIndex >= 0
-      ? (apiResponse[insightsApiIndex]?.isPending || apiResponse[insightsApiIndex]?.isIdle)
-      : false;
-
-    const widgetLoaders = allWidgets.reduce((acc, { widgetId }, index) => {
-      // Priority actions widget uses insights widget loading state
-      if (widgetId?.includes('priority_actions')) {
-        return { ...acc, [widgetId]: !!isInsightsLoading };
-      }
-
-      // Find the corresponding index in widgetsForApi
-      const apiIndex = widgetsForApi.findIndex(w => w.widgetId === widgetId);
-      if (apiIndex >= 0) {
-        const isWidgetLoading = apiResponse[apiIndex]?.isPending || apiResponse[apiIndex]?.isIdle;
-        return { ...acc, [widgetId]: !!isWidgetLoading };
-      }
-      return { ...acc, [widgetId]: false };
+    const widgetLoaders = allWidgetsFlat.reduce((acc, { widgetId }, apiIndex) => {
+      const isWidgetLoading = apiResponse[apiIndex]?.isLoading || apiResponse[apiIndex]?.isIdle;
+      return { ...acc, [widgetId]: !!isWidgetLoading };
     }, {});
     return widgetLoaders;
-  }, [apiResponse, widgets, widgetsForApi]);
+  }, [apiResponse, widgets, allWidgetsFlat]);
 
-  // Build widget data map (priority actions widget won't have data since it's not in API call)
   const widgetDataMap = useMemo(() => {
     if (!widgets?.length) return {};
-    const allWidgets = widgets?.flatMap(row => row);
-    const widgetData = allWidgets.reduce((acc, { widgetId }, index) => {
-      // Skip priority actions widget - it doesn't have an API call, uses insights data instead
-      if (widgetId?.includes('priority_actions')) {
-        return { ...acc, [widgetId]: [] }; // Empty array, widget will use insightsData prop
-      }
-
-      // Find the corresponding index in widgetsForApi
-      const apiIndex = widgetsForApi.findIndex(w => w.widgetId === widgetId);
-      if (apiIndex >= 0) {
-        const data = apiResponse[apiIndex]?.data;
-        if (!data) return { ...acc, [widgetId]: [] };
-        return { ...acc, [widgetId]: data?.data?.data || [] };
-      }
-      return { ...acc, [widgetId]: [] };
+    const widgetData = allWidgetsFlat.reduce((acc, { widgetId }, apiIndex) => {
+      const data = apiResponse[apiIndex]?.data;
+      if (!data) return { ...acc, [widgetId]: [] };
+      return { ...acc, [widgetId]: data?.data?.data || [] };
     }, {});
     return widgetData;
-  }, [apiResponse, widgets, widgetsForApi]);
-
-  // Extract insights data for PriorityActions widget
-  const insightsData = useMemo(() => {
-    const insightsWidgetId = widgets?.flatMap(row => row)
-      .find(w => w.widgetId?.includes('recruiter_insights'))?.widgetId;
-
-    if (insightsWidgetId) {
-      return widgetDataMap[insightsWidgetId] || [];
-    }
-    return [];
-  }, [widgetDataMap, widgets]);
-
-  // Handle view details from PriorityActions - scroll to and expand insight in InsightsWidget
-  const handleViewDetailsFromPriorityActions = (action) => {
-    if (insightsWidgetRef.current && action?.originalTitle) {
-      // Scroll to widget first
-      insightsWidgetRef.current.scrollToWidget();
-      insightsWidgetRef.current?.expandInsightByTitle(action.originalTitle);
-    }
-  };
+  }, [apiResponse, widgets, allWidgetsFlat]);
 
   // Handle local filter changes
   const handleFilterChange = (filters) => {
@@ -331,63 +314,71 @@ const RecruiterView = ({ selectedPersona }) => {
   // Dynamically render widgets by row
   return (
     <RecruiterViewContainer>
-      {widgets.map((row, rowIndex) => (
-        <Row key={`row-${rowIndex}`}>
-          {row.map((widget) => {
-            const widgetWidth = widget.widgetPosition?.width || 1;
+      {widgets.map((row, rowIndex) => {
+        const renderableRow = row.filter(w => w.Component);
+        if (!renderableRow.length) return null;
+        return (
+          <Row key={`row-${rowIndex}`}>
+            {renderableRow.map((widget) => {
+              const widgetWidth = widget.widgetPosition?.width || 1;
 
-            // Show loader if widget is loading
-            if (loaders[widget.widgetId]) {
+              // Show loader if widget is loading
+              if (loaders[widget.widgetId]) {
+                return (
+                  <LoadingContainer key={widget.widgetId} flex={widgetWidth}>
+                    <WidgetLoader />
+                  </LoadingContainer>
+                );
+              }
+
+              // Render widget component dynamically
+              // Set fixed height of 700px for hiring funnel widget
+              const isHiringFunnel = widget.widgetId?.includes('hiring_funnel');
+              const isQuickInsights = widget.widgetId?.includes('quick_insights');
+              const fixedHeight = isHiringFunnel ? 700 : null;
+
+
+
+              const isAllOrdersWidget = widget.widgetId?.startsWith('predictive_analytics_recruiter_order_details');
+              const priorityActionsId = allWidgetsFlat.find(
+                w => w.widgetId?.startsWith('predictive_analytics_recruiter_priority_actions')
+              )?.widgetId;
+
               return (
-                <LoadingContainer key={widget.widgetId} flex={widgetWidth}>
-                  <WidgetLoader />
-                </LoadingContainer>
+                <WidgetWrapper
+                  key={widget.widgetId}
+                  flex={widgetWidth}
+                  fixedHeight={fixedHeight}
+                  $noMinHeight={isQuickInsights}
+                >
+                  {widget.Component && (
+                    <widget.Component
+                      data={widgetDataMap[widget.widgetId]}
+                      config={configs[widget.widgetId]}
+                      filters={
+                        widget?.buildFilterProps
+                          ? widget.buildFilterProps({
+                            filters: combinedFilters,
+                            config: configs[widget.widgetId],
+                          })
+                          : null
+                      }
+                      widgetId={widget.widgetId}
+                      selectedPersona={selectedPersona}
+                      onFilterChange={handleFilterChange}
+                      onDetailedInsights={onDetailedInsights}
+                      suggestions={suggestions?.data?.[0]}
+                      {...(isAllOrdersWidget && priorityActionsId
+                        ? { priorityActionsData: widgetDataMap[priorityActionsId] }
+                        : {})}
+                    />
+                  )}
+                </WidgetWrapper>
               );
-            }
-
-            // Render widget component dynamically
-            // Set fixed height of 700px for hiring funnel widget
-            const isHiringFunnel = widget.widgetId?.includes('hiring_funnel');
-            const fixedHeight = isHiringFunnel ? 700 : null;
-
-            // Check if this is the Insights widget to pass ref
-            const isInsightsWidget = widget.widgetId?.includes('recruiter_insights');
-            // Check if this is PriorityActions widget to pass insights data
-            const isPriorityActionsWidget = widget.widgetId?.includes('priority_actions');
-
-            return (
-              <WidgetWrapper
-                key={widget.widgetId}
-                flex={widgetWidth}
-                fixedHeight={fixedHeight}
-              >
-                {widget.Component && (
-                  <widget.Component
-                    ref={isInsightsWidget ? insightsWidgetRef : undefined}
-                    data={widgetDataMap[widget.widgetId]}
-                    config={configs[widget.widgetId]}
-                    filters={
-                      widget?.buildFilterProps
-                        ? widget.buildFilterProps({
-                          filters: combinedFilters,
-                          config: configs[widget.widgetId],
-                        })
-                        : null
-                    }
-                    widgetId={widget.widgetId}
-                    selectedPersona={selectedPersona}
-                    onFilterChange={handleFilterChange}
-                    suggestions={suggestions?.data?.[0]}
-                    insightsData={isPriorityActionsWidget ? insightsData : undefined}
-                    onViewDetails={isPriorityActionsWidget ? handleViewDetailsFromPriorityActions : undefined}
-                    isLoading={isPriorityActionsWidget ? loaders[widget.widgetId] : undefined}
-                  />
-                )}
-              </WidgetWrapper>
-            );
-          })}
-        </Row>
-      ))}
+            })}
+          </Row>
+        );
+      })}
     </RecruiterViewContainer>
   );
 };

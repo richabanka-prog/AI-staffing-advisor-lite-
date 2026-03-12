@@ -82,7 +82,6 @@ const PriorityActionsWidget = ({ data, config, insightsData, onViewDetails, isLo
     }
     return actionsData.filter((action) => action.priority === selectedFilter);
   }, [actionsData, selectedFilter]);
-  console.log("filteredActionsNishant", filteredActions.map((action) => action?.recommendations.actions.filter((action) => action.action_type === "Immediate")[0]?.action));
   const handleViewDetails = (action) => {
     if (onViewDetails) {
       onViewDetails(action);

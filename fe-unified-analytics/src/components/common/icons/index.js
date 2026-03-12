@@ -1,4 +1,6 @@
 export { default as WorkOutlineIcon } from './WorkOutlineIcon';
+export { default as LandmarkIcon } from './LandmarkIcon';
+export { default as JobOutlineIcon } from './JobOutlineIcon';
 export { default as CPCIcon } from './CPCIcon';
 export { default as FileUserIcon } from './FileUserIcon';
 export { default as ClipboardListIcon } from './ClipboardListIcon';

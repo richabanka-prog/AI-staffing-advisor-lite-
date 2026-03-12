@@ -47,8 +47,8 @@ export const getPredictiveAnalyticsDateRange = (payload, params) => {
   });
 };
 
-export const downloadPredictiveAnalyticsTableReport = (payload, widgetId, format) => {
-  return unifiedServiceClient.post(`/predictive-analytics/widgets/${widgetId}/reports?format=${format}`, payload, {
+export const downloadPredictiveAnalyticsTableReport = (payload, widgetId, format, productId = "predictive-analytics") => {
+  return unifiedServiceClient.post(`/${productId}/widgets/${widgetId}/reports?format=${format}`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     },

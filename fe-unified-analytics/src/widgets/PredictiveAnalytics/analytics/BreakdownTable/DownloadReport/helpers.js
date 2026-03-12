@@ -1,4 +1,4 @@
-import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../../constants/AppConstants";
 import { downloadPredictiveAnalyticsTableReport } from "../../../../../apiHandlers/predictiveAnalytics";
 import Mixpanel from "../../../../../services/MixPanel";
 
@@ -81,9 +81,10 @@ export const handleDownload = async ({
       advancedFilterOptions: formData.dataSelection === "appliedFilters" ? advancedFiltersOptions : []
     });
 
-    const response = await downloadPredictiveAnalyticsTableReport(payload, widgetId, formData.fileFormat === "xlsx" ? "xlsx" : "csv")
-
     const format = formData.fileFormat === "xlsx" ? "xlsx" : "csv";
+    const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey;
+    const response = await downloadPredictiveAnalyticsTableReport(payload, widgetId, format, productId)
+
     downloadCSV(response, formData.fileName, format);
     Mixpanel.trackEvent("PA Orders Report Downloaded");
     onClose();

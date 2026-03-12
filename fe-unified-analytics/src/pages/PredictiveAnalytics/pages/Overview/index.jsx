@@ -219,18 +219,30 @@ const Overview = ({
 
     // Render based on selected persona type
     if (selectedPersonaType === 'recruiter') {
-      return <RecruiterView selectedPersona={selectedPersona} />;
+      return (
+        <RecruiterView
+          selectedPersona={selectedPersona}
+          onDetailedInsights={onDetailedInsights}
+        />
+      );
     }
 
     if (selectedPersonaType === 'manager') {
-      return <ManagerView selectedPersona={selectedPersona} />;
+      return (
+        <ManagerView
+          selectedPersona={selectedPersona}
+          onDetailedInsights={onDetailedInsights}
+        />
+      );
     }
 
     // Default: TA Lead View
     if (!isLoading && !!widgets?.length) {
+      // Filter out negative rows for rendering (those are data-only widgets)
+      const renderableWidgets = widgets.filter(row => row?.[0]?.widgetPosition?.row >= 0);
       return (
         <TALeadView
-          widgets={widgets}
+          widgets={renderableWidgets}
           loaders={loaders}
           widgetDataMap={widgetDataMap}
           configs={configs}

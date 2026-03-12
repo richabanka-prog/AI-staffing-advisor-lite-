@@ -3,7 +3,7 @@ import styled from 'styled-components';
 export const WithdrawalContainer = styled.div`
   background-color: #fff;
   border-radius: 8px;
-  padding: 16px 24px;
+  padding: 24px 24px;
   border: 1px solid #e0e0e0;
   width: 100%;
   height: 100%;
@@ -32,7 +32,12 @@ export const LegendsContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   align-self: center;
-  padding-top: 2rem;
+  padding: 8px;
+  background-color: #F7FAFC;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
 `;
 export const LegendItem = styled.div`
   display: flex;
@@ -42,7 +47,7 @@ export const LegendItem = styled.div`
 export const LegendLabel = styled.span`
   font-size: 14px;
   font-weight: 400;
-  color: #718096;
+  color: #3D4759;
 `;
 export const Bullet = styled.div` 
   width: 10px;
@@ -53,4 +58,21 @@ export const LegendValue = styled.span`
   font-size: 14px;
   font-weight: 400;
   color: #3D4759;
+`;
+
+export const ViewDetailsLink = styled.button`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #303F9F;
+  padding: 0;
+  
+  &:hover {
+    text-decoration: underline;
+  }
 `;

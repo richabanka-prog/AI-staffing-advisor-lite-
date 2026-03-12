@@ -2,9 +2,9 @@ import styled from 'styled-components';
 
 export const FunnelBottleneckContainer = styled.div`
   background-color: #fff;
-  border-radius: 8px;
-  padding: 16px 24px;
-  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
   width: 100%;
   height: 100%;
   flex: 1;
@@ -20,12 +20,13 @@ export const Header = styled.div`
 export const TitleContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 4px;
 `;
 export const Subtitle = styled.span`
   font-size: 14px;
   font-weight: 400;
-  color: #252F3F;
+  line-height: 20px;
+  color: #718096;
 `;
 export const Body = styled.div`
   display: flex;
@@ -46,8 +47,8 @@ export const Stats = styled.div`
   padding-left: 1rem;
   padding-right: 1rem;
   flex: 1 1 0%;
-  gap: 0.3rem;
-  border-right: 1px solid #CBD5E0;
+  gap: 4px;
+  border-right: 1px solid #EFF3F8;
   text-align: left;
   position: relative;
   overflow: visible;
@@ -72,9 +73,9 @@ export const DropContainer = styled.div`
   }
 `;
 export const Value = styled.span`
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 600;
-  color: #525DC2;
+  color: #3D5AFE;
   width: max-content;
   word-break: break-all;
 `;
@@ -88,7 +89,7 @@ export const OverallValue = styled.span`
 export const Drop = styled.span`
   font-size: 12px;
   font-weight: 400;
-  color: #6B7280;
+  color: #718096;
   word-break: break-all;
   width: max-content;
 `;
@@ -98,7 +99,7 @@ export const LegendsContainer = styled.div`
   display: flex;
   gap: 1rem;
   align-self: center;
-  padding-top: 2rem;
+  padding-top: 1rem;
 `;
 export const LegendItem = styled.div`
   display: flex;
@@ -106,13 +107,14 @@ export const LegendItem = styled.div`
   gap: 4px;
 `;
 export const LegendLabel = styled.span`
-  font-size: 14px;
+  font-size: 12px;
+  line-height: 18px;
   font-weight: 400;
   color: #718096;
 `;
 export const Bullet = styled.div` 
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background-color: ${props => props.color};
 `;

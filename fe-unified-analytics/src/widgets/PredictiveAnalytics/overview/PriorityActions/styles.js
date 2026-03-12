@@ -124,7 +124,21 @@ export const Body = styled.div`
   flex: 1;
   overflow-y: auto;
   min-height: 0;
-  max-height: calc(700px - 80px); /* 700px total - header height (approx 80px) */
+  max-height: calc(700px - 80px);
+
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E0 transparent;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #CBD5E0;
+    border-radius: 4px;
+  }
 `;
 
 export const ActionsList = styled.div`

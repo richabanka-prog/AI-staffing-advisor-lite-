@@ -64,7 +64,7 @@ export const RECRUITER_PRIORITY_ACTIONS_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: PriorityActionsWidget,
+  Component: null,
   downloadedFileName: "RecruiterPriorityActions",
   config: CONFIG,
 };

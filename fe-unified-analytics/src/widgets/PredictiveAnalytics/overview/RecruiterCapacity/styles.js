@@ -87,8 +87,8 @@ export const Table = styled.div`
   justify-content: flex-start;
   align-items: flex-start;
   display: flex;
-  min-width: 0;
-  max-width: 100%;
+  min-width: 200px;
+  width: 100%;
 `;
 
 export const TableHeader = styled.div`
@@ -212,7 +212,8 @@ export const TableCellRight = styled.div`
 `;
 
 export const UtilizationColumn = styled.div`
-  width: 203px;
+  flex-shrink: 0;
+  max-width: 140px;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
@@ -268,7 +269,17 @@ export const UtilizationPercentage = styled.span`
 `;
 
 export const OrdersColumn = styled.div`
-  width: 133px;
+  flex-shrink: 0;
+  max-width: 140px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+`;
+
+export const RecruitersColumn = styled.div`
+  flex-shrink: 0;
+  max-width: 140px;
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
@@ -276,7 +287,8 @@ export const OrdersColumn = styled.div`
 `;
 
 export const BandwidthColumn = styled.div`
-  flex: 1 1 0;
+  flex-shrink: 0;
+  max-width: 140px;
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;

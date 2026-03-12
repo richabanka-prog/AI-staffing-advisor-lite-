@@ -112,9 +112,11 @@ export const constructChart = ({
     name: label,
     data: categories.map((category) => {
       const categoryEntries = grouped[category];
-      const metricEntry = categoryEntries.find((item) => item[config.labelKey] === label)?.[config.countKey] || 0;
-      const total = categoryEntries.reduce((acc, item) => acc + item[config.countKey], 0);
-      return metricEntry > 0 ? (metricEntry / total) * 100 : 0
+      const metricEntry = categoryEntries
+        .filter((item) => item[config.labelKey] === label)
+        .reduce((acc, item) => acc + (item[config.countKey] || 0), 0);
+      const total = categoryEntries.reduce((acc, item) => acc + (item[config.countKey] || 0), 0);
+      return total > 0 ? (metricEntry / total) * 100 : 0;
     }),
     color: [...COLORS].reverse()[metric?.order?.indexOf(label)],
   }));

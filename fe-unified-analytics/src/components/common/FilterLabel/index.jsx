@@ -50,7 +50,7 @@ const FilterLabel = ({
       onMouseLeave={() => toggleHovering(false)}
     >
       <Text bold>{label}</Text>
-      <Tooltip text={text?.replaceAll(STRING_SEPARATOR, ", ")}>
+      <Tooltip text={text?.replaceAll(STRING_SEPARATOR, ", ")} position="bottom">
         <Text>{labelText}</Text>
       </Tooltip>
       <RemoveContainer show={!disabled && isHovering} onClick={(e) => {

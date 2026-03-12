@@ -223,7 +223,7 @@ const NavBar = ({
                 </RoadmapLogo>
               </Link>
             )}
-            <AppSwitcher id="app-switch" />
+            <AppSwitcher id="app-switch"/>
             <ProfileLogo />
           </>
         )}

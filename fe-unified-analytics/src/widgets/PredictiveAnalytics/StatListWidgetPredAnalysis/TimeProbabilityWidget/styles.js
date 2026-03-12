@@ -12,7 +12,7 @@ export const TimeProbabilityWidgetContainer = styled.div`
 export const Divider = styled.div`
   width: 1px;
   height: 100%;
-  background-color: #F1F1F1;
+  background-color: #E2E8F0;
 `;
 
 export const Header = styled.div`
@@ -26,7 +26,7 @@ export const ContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 16px 24px;
+  padding: 0px 24px;
 `;
 
 export const StatsContainer = styled.div`
@@ -34,5 +34,6 @@ export const StatsContainer = styled.div`
   flex-direction: row;
   width:100%;
   gap:24px;
+  height: 100%;
 `;
 

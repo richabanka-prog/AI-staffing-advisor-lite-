@@ -25,6 +25,8 @@ export const Body = styled.div`
   justify-content: center;
 `;
 export const ChartContainer = styled.div`
+  width: 100%;
+  min-width: 0;
 `;
 export const Footer = styled.div`
   display: flex;

@@ -421,7 +421,7 @@ const RecommendedReallocationWidget = ({ data }) => {
                         </StyledLabelDivWrapper>
                       </RecruiterInfo>
                       }
-                    <Tooltip text={recommendation.to_recruiters.slice(1).map((recruiter) => formatNameFromEmail(recruiter)).join(', ')}>  <div style={{ fontSize: '13px', fontWeight: 500, color: '#64748B' }}>+ {recommendation.to_recruiters.length - 1} more</div></Tooltip>
+                    <Tooltip text={recommendation.to_recruiters.slice(1).map((recruiter) => formatNameFromEmail(recruiter)).join(', ')} position="left">  <div style={{ fontSize: '13px', fontWeight: 500, color: '#64748B' }}>+ {recommendation.to_recruiters.length - 1} more</div></Tooltip>
                     </MultipleRecruiters>
                   )}
                   

@@ -20,8 +20,18 @@ import {
   formatNumberThousandSeparatedWithoutCurrency,
   getCurrencyKey,
 } from "../../../../utils/helpers";
-import { formatPredictiveMetrics, formatPredictiveMetricsRaw } from "../../../../utils/predictiveAnalyticsFormatters";
-import { DropContainer, DropdownLegend, DropdownLegendLabel, StatContainer, Value, Stat } from "./styles";
+import {
+  formatPredictiveMetrics,
+  formatPredictiveMetricsRaw,
+} from "../../../../utils/predictiveAnalyticsFormatters";
+import {
+  DropContainer,
+  DropdownLegend,
+  DropdownLegendLabel,
+  StatContainer,
+  Value,
+  Stat,
+} from "./styles";
 
 export const TABS = [
   { title: "All Sources", key: "" },
@@ -29,8 +39,10 @@ export const TABS = [
   { title: "Non sponsored", key: "Non sponsored" },
 ];
 
-export const UP_TO_DATE_FUNNEL_INFO_TEXT = "The funnel shows the cumulative performance at each stage for the full lifecycle of your orders."
-export const DATE_RANGE_FUNNEL_INFO_TEXT = "The funnel shows the performance at each stage for the date range selected above."
+export const UP_TO_DATE_FUNNEL_INFO_TEXT =
+  "The funnel shows the cumulative performance at each stage for the full lifecycle of your orders.";
+export const DATE_RANGE_FUNNEL_INFO_TEXT =
+  "The funnel shows the performance at each stage for the date range selected above.";
 
 const LINE_CHART_COLOR = "#82B2F9";
 
@@ -119,9 +131,16 @@ export const parseMetrics = ({ data, config, filters, type }) => {
     {
       name: filters[0].key === "Total Spend" ? "Total Spend" : filters[0].label,
       value: formatPredictiveMetrics({
-        value: filters[0].key === "Total Spend" ?
-          data.reduce((acc, item) => acc + parseFloat(item[filters[0].key] || 0), 0)
-          : data.reduce((acc, item) => acc + parseFloat(item[filters[0].key] || 0), 0) / data.length,
+        value:
+          filters[0].key === "Total Spend"
+            ? data.reduce(
+                (acc, item) => acc + parseFloat(item[filters[0].key] || 0),
+                0,
+              )
+            : data.reduce(
+                (acc, item) => acc + parseFloat(item[filters[0].key] || 0),
+                0,
+              ) / data.length,
         column: filters[0].display,
         currencyKey,
         type,
@@ -130,9 +149,16 @@ export const parseMetrics = ({ data, config, filters, type }) => {
     {
       name: filters[1].key === "Total Spend" ? "Total Spend" : filters[1].label,
       value: formatPredictiveMetrics({
-        value: filters[1].key === "Total Spend" ?
-          data.reduce((acc, item) => acc + parseFloat(item[filters[1].key] || 0), 0
-          ) : data.reduce((acc, item) => acc + parseFloat(item[filters[1].key] || 0), 0) / data.length,
+        value:
+          filters[1].key === "Total Spend"
+            ? data.reduce(
+                (acc, item) => acc + parseFloat(item[filters[1].key] || 0),
+                0,
+              )
+            : data.reduce(
+                (acc, item) => acc + parseFloat(item[filters[1].key] || 0),
+                0,
+              ) / data.length,
         column: filters[1].display,
         currencyKey,
         type,
@@ -148,50 +174,65 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
     ...new Set(
       data
         .filter((item, index) => isStageValid(item, config, index))
-        .map((item) => item[config.titleKey])
+        .map((item) => item[config.titleKey]),
     ),
   ].filter(Boolean);
 
   if (!categories?.length) return null;
 
   const series = [
-    ...(showBackfill ? [
-      {
-        name: "Backfill",
-        data: categories.map((category) => {
-          const item = data.find((item) => item[config.titleKey] === category)
-          return {
-            y: item?.[config.backfillStatKey] - item?.[config.statKey],
-            color: "#CBD5E0",
-          }
-        }),
-        dataLabels: {
-          enabled: true,
-          useHTML: true,
-          inside: false,
-          x: 10,
-          formatter: function () {
-            const entry = data?.find((item) => item[config.titleKey] === this.x)
-            const key = showBackfill ? config.backfillStatKey : config.statKey
-            return renderToStaticMarkup(
-              <StatContainer>
-                <Value>
-                  {formatNumberThousandSeparatedWithoutCurrency(entry?.[key], "compact")}
-                </Value>
-                <DropContainer>
-                  {!!entry?.[config.backfillDropKey] && <Icon name="redDown" height="5" width="10" />}
-                  <Stat>{entry?.[config.backfillDropKey]}</Stat>
-                </DropContainer>
-              </StatContainer>
-            )
-          }
-        }
-      },
-    ] : []),
+    ...(showBackfill
+      ? [
+          {
+            name: "Missed Events",
+            data: categories.map((category) => {
+              const item = data.find(
+                (item) => item[config.titleKey] === category,
+              );
+              return {
+                y: item?.[config.backfillStatKey] - item?.[config.statKey],
+                color: "#CBD5E0",
+              };
+            }),
+            dataLabels: {
+              enabled: true,
+              useHTML: true,
+              inside: false,
+              x: 10,
+              formatter: function () {
+                const entry = data?.find(
+                  (item) => item[config.titleKey] === this.x,
+                );
+                const key = showBackfill
+                  ? config.backfillStatKey
+                  : config.statKey;
+                return renderToStaticMarkup(
+                  <StatContainer>
+                    <Value>
+                      {formatNumberThousandSeparatedWithoutCurrency(
+                        entry?.[key],
+                        "compact",
+                      )}
+                    </Value>
+                    <DropContainer>
+                      {!!entry?.[config.backfillDropKey] && (
+                        <Icon name="redDown" height="5" width="10" />
+                      )}
+                      <Stat>{entry?.[config.backfillDropKey]}</Stat>
+                    </DropContainer>
+                  </StatContainer>,
+                );
+              },
+            },
+          },
+        ]
+      : []),
     {
       name: "Original",
       data: categories.map((category, index) => ({
-        y: data.find((item) => item[config.titleKey] === category)?.[config.statKey],
+        y: data.find((item) => item[config.titleKey] === category)?.[
+          config.statKey
+        ],
         color: COLORS[index % COLORS.length],
       })),
       dataLabels: {
@@ -200,21 +241,26 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
         inside: false,
         x: 10,
         formatter: function () {
-          const entry = data?.find((item) => item[config.titleKey] === this.x)
-          const key = config.statKey
+          const entry = data?.find((item) => item[config.titleKey] === this.x);
+          const key = config.statKey;
           return renderToStaticMarkup(
             <StatContainer>
               <Value>
-                {formatNumberThousandSeparatedWithoutCurrency(entry?.[key], "compact")}
+                {formatNumberThousandSeparatedWithoutCurrency(
+                  entry?.[key],
+                  "compact",
+                )}
               </Value>
               <DropContainer>
-                {!!entry?.[config.dropKey] && <Icon name="redDown" height="5" width="10" />}
+                {!!entry?.[config.dropKey] && (
+                  <Icon name="redDown" height="5" width="10" />
+                )}
                 <Stat>{entry?.[config.dropKey]}</Stat>
               </DropContainer>
-            </StatContainer>
-          )
-        }
-      }
+            </StatContainer>,
+          );
+        },
+      },
     },
   ];
 
@@ -232,7 +278,7 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
         viewDistance: 10,
       },
       animation: false,
-      paddingRight: 30
+      paddingRight: 30,
     },
     title: {
       text: null,
@@ -244,7 +290,7 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
         useHTML: true,
         formatter: function () {
           return renderToStaticMarkup(
-            <WidgetLabelText>{this.value.toLocaleLowerCase()}</WidgetLabelText>
+            <WidgetLabelText>{this.value.toLocaleLowerCase()}</WidgetLabelText>,
           );
         },
       },
@@ -282,24 +328,24 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
       shared: true,
       formatter: function () {
         if (showBackfill) {
-          const [p1, p2] = this.points
+          const [p1, p2] = this.points;
           const multiSeriesList = [
             {
               label: "Original",
-              value: p2.y.toLocaleString()
+              value: p2.y.toLocaleString(),
             },
             {
-              label: "Backfill",
-              value: p1.y.toLocaleString()
+              label: "Missed Events",
+              value: p1.y.toLocaleString(),
             },
           ];
           return renderToStaticMarkup(
-            <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />
+            <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />,
           );
         }
         return renderToStaticMarkup(
-          <ChartTooltip label={this.x} value={this.y.toLocaleString()} />
-        )
+          <ChartTooltip label={this.x} value={this.y.toLocaleString()} />,
+        );
       },
     },
     credits: {
@@ -308,7 +354,7 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
     legend: {
       enabled: false,
     },
-  }
+  };
 
   return chartOptions;
 };
@@ -333,7 +379,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
     data: categories.map(
       (category) =>
         data.find((item) => item[config.sourceKey] === category)?.[valueKey1] ||
-        0
+        0,
     ),
   });
 
@@ -345,7 +391,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
     data: categories.map(
       (category) =>
         data.find((item) => item[config.sourceKey] === category)?.[valueKey2] ||
-        0
+        0,
     ),
   });
 
@@ -358,7 +404,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
       scrollablePlotArea: {
         minWidth: data.length * 100,
         // scrollPositionX: 1,
-        opacity: 1
+        opacity: 1,
       },
     },
     title: {
@@ -374,7 +420,15 @@ export const constructSourceChart = ({ data, config, filters }) => {
         rotation: 0,
         formatter: function () {
           return renderToStaticMarkup(
-            <WidgetLabelText style={{ whiteSpace: "break-spaces", maxWidth: "100px", padding: "0 0.8rem" }}>{this.value.toLocaleLowerCase()}</WidgetLabelText>
+            <WidgetLabelText
+              style={{
+                whiteSpace: "break-spaces",
+                maxWidth: "100px",
+                padding: "0 0.8rem",
+              }}
+            >
+              {this.value.toLocaleLowerCase()}
+            </WidgetLabelText>,
           );
         },
       },
@@ -382,8 +436,9 @@ export const constructSourceChart = ({ data, config, filters }) => {
     yAxis: [
       {
         title: {
-          text: `${displayKey1} ${filters[0].suffix ? `(${filters[0].suffix})` : ""
-            }`,
+          text: `${displayKey1} ${
+            filters[0].suffix ? `(${filters[0].suffix})` : ""
+          }`,
         },
         gridLineWidth: 0.5,
         gridLineColor: "#E0E0E0",
@@ -403,29 +458,30 @@ export const constructSourceChart = ({ data, config, filters }) => {
       },
       ...(displayKey2
         ? [
-          {
-            min: 0,
-            title: {
-              text: `${displayKey2} ${filters[1].suffix ? `(${filters[1].suffix})` : ""
+            {
+              min: 0,
+              title: {
+                text: `${displayKey2} ${
+                  filters[1].suffix ? `(${filters[1].suffix})` : ""
                 }`,
-            },
-            labels: {
-              style: {
-                color: "#777777",
               },
-              formatter: function () {
-                const val = this.value;
-                const formatted = formatPredictiveMetricsRaw({
-                  value: val,
-                  column: displayKey2,
-                  currencyKey,
-                });
-                return formatted.toLocaleString();
+              labels: {
+                style: {
+                  color: "#777777",
+                },
+                formatter: function () {
+                  const val = this.value;
+                  const formatted = formatPredictiveMetricsRaw({
+                    value: val,
+                    column: displayKey2,
+                    currencyKey,
+                  });
+                  return formatted.toLocaleString();
+                },
               },
+              opposite: true,
             },
-            opposite: true,
-          },
-        ]
+          ]
         : []),
     ],
     plotOptions: {
@@ -442,7 +498,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
       shared: true,
       formatter: function () {
         const categoryData = data.find(
-          (item) => item[config.sourceKey] === this.x
+          (item) => item[config.sourceKey] === this.x,
         );
 
         if (!categoryData) return "";
@@ -470,7 +526,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
         ];
 
         return renderToStaticMarkup(
-          <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />
+          <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />,
         );
       },
     },

@@ -1,15 +1,12 @@
-import { renderToStaticMarkup } from 'react-dom/server';
-
-import ChartTooltip from '../../../../components/common/ChartTooltip';
-
-import { formatNumberThousandSeparatedWithoutCurrency } from '../../../../utils/helpers';
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../utils/helpers";
 
 export const LEGENDS = [
-  { label: "Orders with funnel bottleneck", color: "#7681E8" },
-  { label: "Orders without funnel bottleneck", color: "#C5CAE9" },
-]
+  { label: "Funnel bottleneck orders", color: "#7681E8" },
+  { label: "Healthy Orders", color: "#C5CAE9" },
+];
 
-export const BOTTLENECK_MESSAGE = " stage shows the largest drop-off compared to healthy orders, indicating a potential "
+export const BOTTLENECK_MESSAGE =
+  " stage shows the largest drop-off compared to healthy orders, indicating a potential ";
 
 // const STAGE_MAP = {
 //   "sourcing": "Sourced",
@@ -22,42 +19,63 @@ export const BOTTLENECK_MESSAGE = " stage shows the largest drop-off compared to
 
 export const constructStats = ({ data, config, insight }) => {
   return data.map((item) => {
-    const bottleneckStage = insight?.["Dimension Value"]
+    const bottleneckStage = insight?.["Dimension Value"];
     return {
       title: item[config.labelKey],
-      value: formatNumberThousandSeparatedWithoutCurrency(item[config.valueKey], "compact"),
+      value: formatNumberThousandSeparatedWithoutCurrency(
+        item[config.valueKey],
+        "compact",
+      ),
       drop: !!item[config.dropKey] ? item[config.dropKey] : null,
-      overallValue: formatNumberThousandSeparatedWithoutCurrency(item[config.overallValueKey], "compact"),
-      overallDrop: !!item[config.overallDropKey] ? item[config.overallDropKey] : null,
+      overallValue: formatNumberThousandSeparatedWithoutCurrency(
+        item[config.overallValueKey],
+        "compact",
+      ),
+      overallDrop: !!item[config.overallDropKey]
+        ? item[config.overallDropKey]
+        : null,
       isBottleneck: item[config.labelKey] === bottleneckStage,
-    }
-  })
-}
+    };
+  });
+};
 
 const getSeriesData = (data, config) => {
-  if (!data?.length || !config) return null
+  if (!data?.length || !config) return null;
 
   const entries = [
     ...data.map((item) => ({
       y: item[config.valueKey] === 0 ? 0.02 : item[config.valueKey],
       name: item[config.labelKey],
+      drop: item[config.dropKey] || null,
     })),
     {
-      y: data[data.length - 1][config.valueKey] === 0 ? 0.02 : data[data.length - 1][config.valueKey],
+      y:
+        data[data.length - 1][config.valueKey] === 0
+          ? 0.02
+          : data[data.length - 1][config.valueKey],
       name: data[data.length - 1][config.labelKey],
+      drop: data[data.length - 1][config.dropKey] || null,
     },
-  ]
+  ];
 
   const overallSeries = [
     ...data.map((item) => ({
-      y: item[config.overallValueKey] === 0 ? 0.02 : item[config.overallValueKey],
+      y:
+        item[config.overallValueKey] === 0
+          ? 0.02
+          : item[config.overallValueKey],
       name: item[config.labelKey],
+      drop: item[config.overallDropKey] || null,
     })),
     {
-      y: data[data.length - 1][config.overallValueKey] === 0 ? 0.02 : data[data.length - 1][config.overallValueKey],
+      y:
+        data[data.length - 1][config.overallValueKey] === 0
+          ? 0.02
+          : data[data.length - 1][config.overallValueKey],
       name: data[data.length - 1][config.labelKey],
+      drop: data[data.length - 1][config.overallDropKey] || null,
     },
-  ]
+  ];
 
   const seriesData = [
     {
@@ -86,7 +104,7 @@ const getSeriesData = (data, config) => {
 };
 
 export const constructChart = ({ data, config, onLoad }) => {
-  if (!data?.length || !config) return null
+  if (!data?.length || !config) return null;
 
   const chartOptions = {
     chart: {
@@ -96,9 +114,9 @@ export const constructChart = ({ data, config, onLoad }) => {
       plotBorderWidth: 0,
       events: {
         render() {
-          onLoad(this.plotSizeX)
+          onLoad(this.plotSizeX);
         },
-      }
+      },
     },
     title: {
       text: "",
@@ -112,7 +130,7 @@ export const constructChart = ({ data, config, onLoad }) => {
       },
       plotLines: data.map((item, index) => ({
         value: index + 1,
-        color: "#CBD5E0",
+        color: "#EFF3F8",
         width: 1,
       })),
       lineWidth: 0,
@@ -135,26 +153,75 @@ export const constructChart = ({ data, config, onLoad }) => {
     tooltip: {
       useHTML: true,
       followPointer: true,
-      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      backgroundColor: "transparent",
+      borderWidth: 0,
+      shadow: false,
+      padding: 0,
       shared: true,
+      style: {
+        color: "#3D4759",
+      },
       formatter: function () {
-        const [entry, overall] = this.points
-        const multiSeriesList = [
-          {
-            label: "Bottleneck orders average",
-            value: formatNumberThousandSeparatedWithoutCurrency(entry.y === 0.02 ? 0 : entry.y),
-          },
-          {
-            label: "Healthy orders average",
-            value: formatNumberThousandSeparatedWithoutCurrency(overall.y === 0.02 ? 0 : overall.y),
-          },
-        ]
-        return renderToStaticMarkup(
-          <ChartTooltip
-            title={this.key}
-            multiSeriesList={multiSeriesList}
-          />
+        const [entry, overall] = this.points;
+        const entryValue = formatNumberThousandSeparatedWithoutCurrency(
+          entry.y === 0.02 ? 0 : entry.y,
         );
+        const overallValue = formatNumberThousandSeparatedWithoutCurrency(
+          overall.y === 0.02 ? 0 : overall.y,
+        );
+        const entryDrop = entry.point.drop;
+        const overallDrop = overall.point.drop;
+
+        const rows = [
+          {
+            color: "#7681E8",
+            label: "Funnel bottleneck orders",
+            value: entryValue,
+            drop: entryDrop,
+          },
+          {
+            color: "#C5CAE9",
+            label: "Healthy orders",
+            value: overallValue,
+            drop: overallDrop,
+          },
+        ];
+
+        const rowsHtml = rows
+          .map(
+            (row) => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${
+                row.color
+              };flex-shrink:0;"></span>
+              <span style="font-size:10px;font-weight:400;color:#3D4759;line-height:16px;white-space:nowrap;">${
+                row.label
+              }</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:10px;font-weight:600;color:#3D4759;">${
+                row.value
+              }</span>
+              ${
+                row.drop !== null
+                  ? `<span style="font-size:10px;font-weight:500;color:#D32F2F;display:flex;align-items:center;gap:2px;">${row.drop} ↓</span>`
+                  : ""
+              }
+            </div>
+          </div>
+        `,
+          )
+          .join("");
+
+        return `
+          <div style="position:relative;background:#ffffff;border:1px solid #E2E8F0;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.08);padding:12px 12px 14px 12px;font-family:'SF Pro Text','San Francisco',sans-serif;">
+            <div style="font-size:13px;font-weight:600;color:#3D4759;margin-bottom:8px;text-transform:capitalize;">${this.key}</div>
+            ${rowsHtml}
+            <div style="position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:8px solid #E2E8F0;"></div>
+            <div style="position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid #ffffff;"></div>
+          </div>
+        `;
       },
     },
     credits: {
@@ -173,5 +240,5 @@ export const constructChart = ({ data, config, onLoad }) => {
     series: getSeriesData(data, config),
   };
 
-  return chartOptions
+  return chartOptions;
 };

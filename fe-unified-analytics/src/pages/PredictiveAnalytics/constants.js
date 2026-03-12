@@ -1,157 +1,143 @@
 export const HEALTH_ICON_MAP = {
-  "Excellent": {
+  Excellent: {
     label: "Excellent",
     bgColor: "#DFFFE2",
-    color: "#1B5E20"
+    color: "#1B5E20",
   },
-  "Good": {
+  Good: {
     label: "Good",
     bgColor: "#E8F5E9",
-    color: "#388E3C"
+    color: "#388E3C",
   },
-  "Fair": {
+  Fair: {
     label: "Fair",
     bgColor: "#FFF3E0",
-    color: "#F57C00"
+    color: "#F57C00",
   },
-  "Poor": {
+  Poor: {
     label: "Poor",
     bgColor: "#FFF2F4",
-    color: "#F85555"
+    color: "#F85555",
   },
-  "Critical": {
+  Critical: {
     label: "Critical",
     bgColor: "#FFEBEE",
-    color: "#D32F2F"
+    color: "#D32F2F",
   },
-}
+};
 
 export const PRIORITY_COLOR_MAP = {
-  "high": {
+  high: {
     bgColor: "#FFEBEE",
     color: "#D32F2F",
     label: "High priority",
-    order: 1
+    order: 1,
   },
-  "medium": {
+  medium: {
     bgColor: "#FFF3E0",
     color: "#F57C00",
     label: "Medium priority",
-    order: 2
+    order: 2,
   },
-  "low": {
+  low: {
     bgColor: "#E2E8F0",
     color: "#3D4759",
     label: "Low priority",
-    order: 3
-  }
-}
+    order: 3,
+  },
+};
 
 export const RISK_LABEL_MAP = {
   "Very high risk": {
     label: "Very high risk",
     color: "#D32F2F",
-    bgColor: "#FFEBEE"
+    bgColor: "#FFEBEE",
   },
   "High risk": {
     label: "High risk",
     color: "#F85555",
-    bgColor: "#FFF2F4"
+    bgColor: "#FFF2F4",
   },
   "Medium risk": {
     label: "Medium risk",
     color: "#F57C00",
-    bgColor: "#FFF3E0"
+    bgColor: "#FFF3E0",
   },
   "Low risk": {
     label: "Low risk",
     bgColor: "#E8F5E9",
-    color: "#388E3C"
+    color: "#388E3C",
   },
   "Very low risk": {
     label: "Very low risk",
     bgColor: "#DFFFE2",
-    color: "#1B5E20"
-  }
-}
+    color: "#1B5E20",
+  },
+};
 
 export const FILL_PROBABILITY_LABEL_MAP = {
   "Extremely possible": {
     label: "Extremely possible",
     bgColor: "#DFFFE2",
-    color: "#1B5E20"
+    color: "#1B5E20",
   },
   "Highly possible": {
     label: "Highly possible",
     bgColor: "#E8F5E9",
-    color: "#388E3C"
+    color: "#388E3C",
   },
-  "Possible": {
+  Possible: {
     label: "Possible",
     color: "#F57C00",
-    bgColor: "#FFF3E0"
+    bgColor: "#FFF3E0",
   },
   "Slightly possible": {
     label: "Slightly possible",
     color: "#F85555",
-    bgColor: "#FFF2F4"
+    bgColor: "#FFF2F4",
   },
-  "Doubful": {
+  Doubful: {
     label: "Doubful",
     color: "#D32F2F",
-    bgColor: "#FFEBEE"
+    bgColor: "#FFEBEE",
   },
-}
+};
 
 export const INSIGHT_TAG_MAP = {
   "Quick Win": {
     bgColor: "#E8F5E9",
     color: "#D32F2F",
     label: "Quick wins",
-    icon: "check-circle"
+    iconSvg: "QuickWin",
   },
-  "Risk": {
+  Risk: {
     bgColor: "#FFEBEE",
-    color: "#FFEBEE",
+    color: "#D32F2F",
     label: "Risk",
-    icon: "critical"
+    iconSvg: "Risk",
   },
   "Funnel Bottleneck": {
     bgColor: "#FFF3E0",
     color: "#D32F2F",
     label: "Funnel bottleneck",
-    icon: "funnel-yellow"
+    iconSvg: "FunnelBottleneck",
   },
-  "Withdrawal": {
+  Withdrawal: {
     bgColor: "#E6F0FF",
     color: "#D32F2F",
     label: "Withdrawal",
-    icon: "file-input"
+    iconSvg: "Withdrawal",
   },
   "Recruiter Overload": {
     bgColor: "#E8EAF6",
     color: "#D32F2F",
     label: "Recruiter overload",
-    icon: "people-block"
+    iconSvg: "RecruiterOverload",
   },
-  "Expansions Potential": {
-    bgColor: "#E8EAF6",
-    icon: "fullscreen"
-  },
-  "Salary Issues": {
-    bgColor: "#E8EAF6",
-    icon: "currency"
-  },
-  "Sourcing Efforts": {
-    bgColor: "#E8EAF6",
-    icon: "search_green"
-  },
-  "Client Relationship": {
-    bgColor: "#E8EAF6",
-    icon: "handshake"
-  },
-  "Process Issues": {
-    bgColor: "#E8EAF6",
-    icon: "settings"
+  "Focus Area": {
+    bgColor: "#FFEBEE",
+    color: "#D32F2F",
+    label: "Focus area",
+    iconSvg: "FocusArea",
   }
-}
+};

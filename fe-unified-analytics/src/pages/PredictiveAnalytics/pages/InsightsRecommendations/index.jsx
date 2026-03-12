@@ -1,6 +1,12 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
-import format from 'date-fns/format';
+import React, {
+  useState,
+  useMemo,
+  useEffect,
+  useCallback,
+  useRef,
+} from "react";
 import { useShallow } from "zustand/react/shallow";
+import { useSearchParams } from "react-router-dom";
 
 import {
   Container,
@@ -8,45 +14,110 @@ import {
   TabsRow,
   Tab,
   CardList,
-  Card,
-  CardIcon,
-  CardContent,
-  CardTitle,
-  CardDescription,
-  CardTag,
   FiltersContainer,
-  RightContainer,
-  InfoContainer,
   EmptyContainer,
+  RecruiterEmptyContent,
   Body,
   TopHeader,
-  TangibleHeader,
-  TangibleTitle,
-  CardWrapper,
-  ImmediateTag
-} from './styles';
+  FocusAreasContainer,
+  FocusAreasLeft,
+  FocusAreasLabel,
+  FocusAreasChipsWrapper,
+  FocusAreasChipsContainer,
+  FocusAreaChip,
+  ScrollButton,
+  SwitchesContainer,
+  PaginationContainer,
+  PaginationInfo,
+  PaginationControls,
+  PaginationButton,
+  ItemsPerPage,
+} from "./styles";
+import InsightsCard from "./InsightsCard";
 
-import Icon from '../../../../components/common/Icon';
-import Title from '../../../../components/common/Title';
-import Switch from '../../../../components/common/Switch';
-import Dropdown from '../../../../components/common/Dropdown';
-import AdvancedFilters from '../../components/AdvancedFilters';
-import Loader from '../../../../components/common/Loader';
-import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
-import Overview from './widgets/Overview';
+import Icon from "../../../../components/common/Icon";
+import { Info as InfoOutLinedIcon } from "lucide-react";
 
-import { buildInsightsPayload, getAdvancedFilterOptions, filterInsights, buildSuggestionsPayload } from "./helpers";
-import { INSIGHT_TAG_MAP, PRIORITY_COLOR_MAP } from '../../constants';
-import { useGlobalFiltersStore } from '../../../../stores/global';
-import { useFetchInsightsAndRecommendations, useFetchPredictiveAnalyticsSuggestions } from '../../../../api/predictiveAnalytics';
-import Mixpanel from '../../../../services/MixPanel';
+// import Switch from "../../../../components/common/Switch";
+import { Box, Switch, Typography } from "@mui/material";
+import Dropdown from "../../../../components/common/Dropdown";
+import AdvancedFilters from "../../components/AdvancedFilters";
+import Loader from "../../../../components/common/Loader";
+import FocusAreaTooltip from "../../components/FocusAreaTooltip";
+
+import {
+  getAdvancedFilterOptions,
+  filterInsights,
+  buildSuggestionsPayload,
+  insightHasImmediateAction,
+  getInsightsWidget,
+  buildInsightsWidgetPayload,
+} from "./helpers";
+import { INSIGHT_TAG_MAP, PRIORITY_COLOR_MAP } from "../../constants";
+import {
+  useGlobalFiltersStore,
+  useGlobalDataStore,
+} from "../../../../stores/global";
+import { useFetchPredictiveAnalyticsSuggestions } from "../../../../api/predictiveAnalytics";
+import Mixpanel from "../../../../services/MixPanel";
+import EmptyStateWithSVG from "../../components/EmptyStateWithSVG";
+import { Check } from "lucide-react";
+import {
+  useFetchWidgetData,
+  useFetchWidgetsForDashboard,
+} from "../../../../api/common";
+import { PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
+import { getDashboardIdForProduct } from "../../../../utils/helpers";
+
+// TA Lead / Manager persona – portfolio-level focus areas and tooltips
+const FOCUS_AREA_TOOLTIPS = {
+  "Order Management":
+    "Portfolio-level order lifecycle actions including untouched, stale, and requirement reviews.",
+  Sourcing:
+    "Team-wide sourcing strategy improvements targeting volume, quality, or specialized skills.",
+  Compensation:
+    "Market competitiveness analysis and Salary structure adjustments across portfolios.",
+  "Client Communication":
+    "Strategic client relationship management to improve processes and set realistic expectations.",
+  "Recruiter Management":
+    "Direct recruiter oversight including coaching, capacity planning, and performance optimization.",
+};
+
+// Recruiter persona – individual-level focus areas and tooltips
+const FOCUS_AREA_TOOLTIPS_RECRUITER = {
+  "Untouched Order":
+    "Orders with zero candidate activity requiring immediate sourcing initiation.",
+  "Stale Order":
+    "Orders open 180+ days needing strategic review for recovery or closure decision.",
+  "Funnel Bottleneck":
+    "Candidates stuck at specific stages requiring intervention to unblock progression.",
+  Withdrawal:
+    "High candidate drop-off rate requiring root cause analysis and pipeline replenishment.",
+  Sourcing:
+    "Actions to increase candidate volume or improve sourcing quality and targeting.",
+  Compensation:
+    "Salary transparency or market-rate adjustments needed to improve candidate attraction.",
+  "Client Communication":
+    "Client engagement required to accelerate approvals, feedback, or expectation alignment.",
+};
+
+const TAB_TOOLTIPS = {
+  "Funnel Bottleneck":
+    "Orders that have candidates stuck at specific funnel stage.",
+  Withdrawal: "Orders with high candidate drop-off.",
+  Risk: "Orders with high likelihood of unfilled positions.",
+  "Quick Win":
+    "Low-risk orders that can be closed quickly with focused attention.",
+  "Recruiter Overload":
+    "Recruiters managing significantly more orders than optimal capacity.",
+};
 
 const ICON_MAP = {
-  "Critical": "critical",
+  Critical: "critical",
   "Conversion drop": "trend-down-yellow",
   "Quick wins": "check-circle",
-  "Proactive": "proactive",
-}
+  Proactive: "proactive",
+};
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -54,147 +125,507 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
+const VIEW_OPTIONS = [
+  { key: "all", display: "All" },
+  { key: "client", display: "Client" },
+  { key: "costCenter", display: "Cost Center" },
+];
+
 const InsightsRecommendations = ({
   insight,
   onDetailedInsights,
   selectedView,
   onSelectedViewChange,
   onAdvancedFiltersChange,
-  advancedFilters
+  advancedFilters,
+  selectedPersonaType,
+  selectedPersona,
 }) => {
-  const {
-    globalFilters,
-  } = useGlobalFiltersStore(
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
-    }))
+    })),
   );
 
-  const [selectedTab, setSelectedTab] = useState('All');
+  const { dashboards } = useGlobalDataStore(
+    useShallow((state) => ({
+      dashboards: state.dashboards,
+    })),
+  );
+  const [selectedTab, setSelectedTab] = useState("All");
   const [sortOnPriority, setSortOnPriority] = useState(true);
   const [insightFromOverview, setInsightFromOverview] = useState(null);
+  const [selectedFocusAreas, setSelectedFocusAreas] = useState([]);
+  const [immediateActionsOnly, setImmediateActionsOnly] = useState(false);
+  // Capture focus_area query param from the URL on first render,
+  // before any effects can modify the URL search params.
+  const initialFocusAreaRef = useRef(
+    new URLSearchParams(window.location.search).get("focus_area"),
+  );
+  const hasAppliedFocusAreaParam = useRef(false);
+
+  const initialTagRef = useRef(
+    new URLSearchParams(window.location.search).get("tag"),
+  );
+  const hasAppliedTagParam = useRef(false);
+
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(10);
+
+  const focusAreasRef = useRef(null);
+  const insightsBodyRef = useRef(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const {
+    data: { data: { insights: widgetList = [] } = {} } = {},
+    isPending: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({
+      dashboards,
+      filters: globalFilters,
+      productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    }),
+  });
+
+  // Check scroll position and update button visibility
+  const updateScrollButtons = useCallback(() => {
+    if (focusAreasRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = focusAreasRef.current;
+      setCanScrollLeft(scrollLeft > 0);
+      setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 1);
+    }
+  }, []);
+
+  // Scroll focus areas container
+  const handleScrollFocusAreas = (direction) => {
+    if (focusAreasRef.current) {
+      const scrollAmount = direction === "left" ? -150 : 150;
+      focusAreasRef.current.scrollBy({
+        left: scrollAmount,
+        behavior: "smooth",
+      });
+    }
+  };
 
   const {
     data: { data: suggestions = [] } = {},
-    isPending: isSuggestionsLoading
-  } =
-    useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
-
-  const {
-    data: { data: { data: insights = [] } = {} } = {},
-    isPending: isInsightsLoading
-  } = useFetchInsightsAndRecommendations(
-    buildInsightsPayload({ filters: globalFilters }),
+    isPending: isSuggestionsLoading,
+  } = useFetchPredictiveAnalyticsSuggestions(
+    buildSuggestionsPayload({ filters: globalFilters }),
   );
 
-  const advancedFilterOptions = useMemo(() => {
-    return getAdvancedFilterOptions(suggestions, insights, advancedFilters)
-  }, [suggestions, insights, advancedFilters])
+  // Get the insights widget from apiDashboards
+  const insightsWidget = useMemo(() => {
+    return getInsightsWidget({ dashboards: widgetList });
+  }, [widgetList]);
 
-  const filteredInsights = useMemo(() => {
-    if (!selectedView) return []
-    const filtered = filterInsights({
+  // Build combined filters with persona info
+  const combinedFilters = useMemo(() => {
+    const filters = { ...globalFilters };
+
+    if (selectedPersonaType === "manager" && selectedPersona?.id) {
+      filters.managerId = selectedPersona.id;
+    }
+    if (selectedPersonaType === "recruiter" && selectedPersona?.id) {
+      filters.recruiterId = selectedPersona.id;
+    }
+
+    return filters;
+  }, [globalFilters, selectedPersonaType, selectedPersona]);
+
+  // Build widget payload
+  const widgetPayload = useMemo(() => {
+    return buildInsightsWidgetPayload({
+      filters: combinedFilters,
+      widget: insightsWidget,
+      enabled: !!insightsWidget,
+    });
+  }, [combinedFilters, insightsWidget]);
+
+  // Fetch insights using the widget API
+  const { data: insightsResponse, isLoading: isInsightsLoading } =
+    useFetchWidgetData(widgetPayload);
+
+  // Parse the response data
+  const insights = useMemo(() => {
+    const data = insightsResponse?.data?.data || [];
+    return data;
+  }, [insightsResponse]);
+
+  const advancedFilterOptions = useMemo(() => {
+    return getAdvancedFilterOptions(
+      suggestions,
       insights,
       advancedFilters,
-      selectedView,
-      sortOnPriority
-    })
-    return filtered
-  }, [insights, advancedFilters, selectedView, sortOnPriority])
+      selectedPersonaType,
+    );
+  }, [suggestions, insights, advancedFilters, selectedPersonaType]);
+
+  const filteredInsights = useMemo(() => {
+    // For manager and recruiter, apply advanced filters (jobs/recruiter, priority, recruiter_bandwidth) via filterInsights with view "all"
+    if (
+      selectedPersonaType === "manager" ||
+      selectedPersonaType === "recruiter"
+    ) {
+      return filterInsights({
+        insights: insights || [],
+        advancedFilters,
+        selectedView: { key: "all" },
+        sortOnPriority,
+      });
+    }
+
+    // For TA Lead view, apply full filtering (including when View by is "All")
+    const effectiveView = selectedView || VIEW_OPTIONS[0];
+    return filterInsights({
+      insights: insights || [],
+      advancedFilters,
+      selectedView: effectiveView,
+      sortOnPriority,
+    });
+  }, [
+    insights,
+    advancedFilters,
+    selectedView,
+    sortOnPriority,
+    selectedPersonaType,
+  ]);
 
   const tabs = useMemo(() => {
-    if (!filteredInsights?.length) return []
+    if (!filteredInsights?.length) {
+      return [{ label: "All", key: "All", count: 0 }];
+    }
     const all = {
       label: "All",
       key: "All",
-      count: filteredInsights.length
-    }
-    const uniqueTags = [...new Set(filteredInsights.flatMap(insight => JSON.parse(insight.Tags)))]
-    const mainTags = Object.entries(INSIGHT_TAG_MAP).slice(0, 5).reduce((acc, item) => {
-      acc[item[0]] = item[1]
-      return acc
-    }, {})
+      count: filteredInsights.length,
+    };
+    const uniqueTags = [
+      ...new Set(filteredInsights.map((insight) => insight.tag)),
+    ];
+    const mainTags = Object.entries(INSIGHT_TAG_MAP)
+      .slice(0, 5)
+      .reduce((acc, item) => {
+        acc[item[0]] = item[1];
+        return acc;
+      }, {});
     const tags = Object.entries(mainTags)
-      .filter(tag => !!uniqueTags?.includes(tag[0]))
-      .map(tag => ({
+      .filter((tag) => !!uniqueTags?.includes(tag[0]))
+      .map((tag) => ({
         label: tag[1].label,
         key: tag[0],
-        count: filteredInsights.filter(insight => insight.Tags.includes(tag[0])).length
-      }))
-    return [all, ...tags]
-  }, [filteredInsights])
+        count: filteredInsights.filter((insight) => insight.tag === tag[0])
+          .length,
+      }));
+    return [all, ...tags];
+  }, [filteredInsights]);
 
   const insightsByTab = useMemo(() => {
-    if (!filteredInsights?.length) return []
+    if (!filteredInsights?.length) return [];
+
+    let result = filteredInsights;
+
+    // Filter by selected tab
     if (selectedTab !== "All") {
-      return filteredInsights.filter(insight => JSON.parse(insight.Tags).includes(selectedTab))
+      result = result.filter((insight) => insight.tag === selectedTab);
     }
-    return filteredInsights
-  }, [filteredInsights, selectedTab])
+
+    // Filter by selected focus areas (if any selected)
+    if (selectedFocusAreas.length > 0) {
+      result = result.filter((insight) => {
+        let areas = insight.focus_areas;
+        if (!areas) return false;
+        if (!Array.isArray(areas)) {
+          try {
+            areas = JSON.parse(areas);
+          } catch {
+            return false;
+          }
+        }
+        return areas.some((area) => selectedFocusAreas.includes(area));
+      });
+    }
+
+    // Filter by immediate actions only
+    if (immediateActionsOnly) {
+      result = result.filter(insightHasImmediateAction);
+    }
+
+    return result;
+  }, [filteredInsights, selectedTab, selectedFocusAreas, immediateActionsOnly]);
+
+  // Whether at least one insight in current tab has an immediate (Tangible) action
+  const hasImmediateActionsInTab = useMemo(
+    () =>
+      !!insightsByTab?.length && insightsByTab.some(insightHasImmediateAction),
+    [insightsByTab],
+  );
+
+  // Get focus areas with counts from insights in the current tab (Map: focusArea -> count)
+  const focusAreasWithCount = useMemo(() => {
+    const allFocusAreas = insightsByTab.flatMap((insight) => {
+      if (Array.isArray(insight?.focus_areas)) {
+        return insight.focus_areas;
+      }
+      try {
+        return JSON.parse(insight?.focus_areas || "[]");
+      } catch {
+        return [];
+      }
+    });
+    const map = new Map();
+    allFocusAreas.forEach((area) => {
+      map.set(area, (map.get(area) ?? 0) + 1);
+    });
+    return map;
+  }, [insightsByTab]);
+
+  const uniqueFocusAreas = useMemo(
+    () => [...focusAreasWithCount.keys()],
+    [focusAreasWithCount],
+  );
+
+  // Apply focus_area query param when uniqueFocusAreas data becomes available
+  useEffect(() => {
+    if (hasAppliedFocusAreaParam.current) return;
+    const focusAreaParam = initialFocusAreaRef.current;
+    if (!focusAreaParam || uniqueFocusAreas.length === 0) return;
+
+    const matchingArea = uniqueFocusAreas.find(
+      (area) => area.toLowerCase() === focusAreaParam.toLowerCase(),
+    );
+    if (matchingArea) {
+      setSelectedFocusAreas((prev) =>
+        prev.includes(matchingArea) ? prev : [...prev, matchingArea],
+      );
+    }
+    hasAppliedFocusAreaParam.current = true;
+  }, [uniqueFocusAreas]);
+
+  useEffect(() => {
+    if (hasAppliedTagParam.current) return;
+    const tagParam = initialTagRef.current;
+    if (!tagParam || tabs.length === 0) return;
+
+    const matchingTab = tabs.find(
+      (tab) => tab.key.toLowerCase() === tagParam.toLowerCase(),
+    );
+    if (matchingTab) {
+      setSelectedTab(matchingTab.key);
+    }
+    hasAppliedTagParam.current = true;
+  }, [tabs]);
+
+  // Update scroll buttons on mount and when focus areas change
+  useEffect(() => {
+    updateScrollButtons();
+    const container = focusAreasRef.current;
+    if (container) {
+      container.addEventListener("scroll", updateScrollButtons);
+      window.addEventListener("resize", updateScrollButtons);
+      return () => {
+        container.removeEventListener("scroll", updateScrollButtons);
+        window.removeEventListener("resize", updateScrollButtons);
+      };
+    }
+  }, [uniqueFocusAreas, updateScrollButtons]);
+
+  // Handle focus area chip click
+  const handleFocusAreaClick = (focusArea) => {
+    setSelectedFocusAreas((prev) =>
+      prev.includes(focusArea)
+        ? prev.filter((area) => area !== focusArea)
+        : [...prev, focusArea],
+    );
+  };
+
+  // Pagination computed values
+  const totalItems = insightsByTab?.length || 0;
+  const totalPages = Math.ceil(totalItems / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+  const paginatedInsights = insightsByTab?.slice(startIndex, endIndex) || [];
+  const paginatedInsightsWithKeys = useMemo(() => {
+    const seenKeys = new Map();
+
+    return paginatedInsights.map((item, index) => {
+      const baseKey =
+        item?.ID ||
+        item?.id ||
+        item?.insight_id ||
+        item?.insightId ||
+        [item?.Title, item?.Entity, item?.tag, item?.["Insight Date"]]
+          .filter(Boolean)
+          .join("|") ||
+        `insight-${startIndex + index}`;
+
+      const duplicateCount = seenKeys.get(baseKey) || 0;
+      seenKeys.set(baseKey, duplicateCount + 1);
+
+      return {
+        insight: item,
+        key: duplicateCount === 0 ? baseKey : `${baseKey}-${duplicateCount}`,
+      };
+    });
+  }, [paginatedInsights, startIndex]);
+
+  // Reset to first page when filters change (including advanced filters)
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [
+    selectedTab,
+    selectedFocusAreas,
+    immediateActionsOnly,
+    selectedPersonaType,
+    advancedFilters,
+  ]);
+
+  // Scroll insights area to top when page changes (e.g. after clicking pagination)
+  useEffect(() => {
+    insightsBodyRef.current?.scrollTo({ top: 0, behavior: "auto" });
+  }, [currentPage]);
+
+  // Open Detailed Insights drawer when open_insight_id is in URL (e.g. from Priority Actions View Details)
+  useEffect(() => {
+    const openInsightId = searchParams.get("open_insight_id");
+    if (!openInsightId || isInsightsLoading || !insights?.length) return;
+
+    const fullInsight = insights.find(
+      (i) =>
+        i?.insight_id === openInsightId ||
+        i?.insightId === openInsightId ||
+        i?.ID === openInsightId,
+    );
+    if (fullInsight && onDetailedInsights) {
+      onDetailedInsights(fullInsight);
+    }
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete("open_insight_id");
+      return next;
+    });
+  }, [
+    insights,
+    isInsightsLoading,
+    searchParams,
+    onDetailedInsights,
+    setSearchParams,
+  ]);
+
+  const handlePageChange = (newPage) => {
+    if (newPage >= 1 && newPage <= totalPages) {
+      setCurrentPage(newPage);
+    }
+  };
+
+  const handleItemsPerPageChange = (newItemsPerPage) => {
+    setItemsPerPage(newItemsPerPage);
+    setCurrentPage(1);
+  };
 
   const handleViewSelection = (option) => {
     onSelectedViewChange(option);
     setInsightFromOverview(null);
   };
 
-  const handleFilterChange = useCallback((filters) => {
-    const view = selectedView.key
-    let newView = view
+  const handleFilterChange = useCallback(
+    (filters) => {
+      if (selectedPersonaType === "ta_lead") {
+        const view = selectedView.key;
+        if (view === "client" && filters.costCenter) {
+          onSelectedViewChange({ key: "costCenter", display: "Cost center" });
+        } else if (view === "costCenter" && filters.client) {
+          onSelectedViewChange({ key: "client", display: "Client" });
+        }
+      }
 
-    if (view === "client" && filters.costCenter) {
-      onSelectedViewChange({ key: "costCenter", display: "Cost center" })
-      newView = "costCenter"
-    } else if (view === "costCenter" && filters.client) {
-      onSelectedViewChange({ key: "client", display: "Client" })
-      newView = "client"
-    }
+      const updatedAdvancedFilterOptions = getAdvancedFilterOptions(
+        suggestions,
+        insights,
+        advancedFilters,
+        selectedPersonaType,
+      );
 
-    const updatedAdvancedFilterOptions = getAdvancedFilterOptions(suggestions, insights, advancedFilters)
-
-    onAdvancedFiltersChange([
-      ...updatedAdvancedFilterOptions
-        .filter(filter => Object.keys(filters).includes(filter.field))
-        .map(filter => ({
-          key: filter.name,
-          matcher: "is",
-          value: filters[filter.field],
-          field: filter.field,
-          label: filters[filter.field].toLocaleLowerCase()
-        })),
-    ])
-    setInsightFromOverview(null)
-  }, [selectedView, suggestions, insights, advancedFilters])
+      onAdvancedFiltersChange([
+        ...updatedAdvancedFilterOptions
+          .filter((filter) => Object.keys(filters).includes(filter.field))
+          .map((filter) => ({
+            key: filter.name,
+            matcher: "is",
+            value: filters[filter.field],
+            field: filter.field,
+            label: String(filters[filter.field] ?? "").toLowerCase(),
+          })),
+      ]);
+      setInsightFromOverview(null);
+    },
+    [
+      selectedPersonaType,
+      selectedView,
+      suggestions,
+      insights,
+      advancedFilters,
+      onSelectedViewChange,
+      onAdvancedFiltersChange,
+    ],
+  );
 
   useEffect(() => {
     if (insightFromOverview) {
-      const tag = JSON.parse(insightFromOverview.Tags)[0]
-      if (tabs.find(t => t.key === tag)) {
-        setSelectedTab(tag)
-        return
-      } else {
-        setSelectedTab("All")
+      const tag = insightFromOverview.tag;
+      if (tabs.find((t) => t.key === tag)) {
+        setSelectedTab(tag);
+        return;
       }
+
+      const tagParam = initialTagRef.current;
+      if (tagParam && tabs.length > 0) {
+        const matchingTab = tabs.find(
+          (t) => t.key.toLowerCase() === tagParam.toLowerCase(),
+        );
+        if (matchingTab) {
+          setSelectedTab(matchingTab.key);
+          hasAppliedTagParam.current = true;
+          return;
+        }
+      }
+
+      setSelectedTab("All");
     }
-  }, [insightFromOverview, JSON.stringify(tabs)])
+  }, [insightFromOverview, JSON.stringify(tabs)]);
 
   useEffect(() => {
-    if (insights?.length) {
-      onSelectedViewChange(sv => !sv ? { key: "client", display: "Client" } : sv)
+    if (insights?.length && selectedPersonaType === "ta_lead") {
+      onSelectedViewChange((sv) => (!sv ? { key: "all", display: "All" } : sv));
     }
-  }, [insights])
+  }, [insights, selectedPersonaType]);
+
+  const prevPersonaRef = useRef(selectedPersonaType);
+  useEffect(() => {
+    if (prevPersonaRef.current !== selectedPersonaType) {
+      prevPersonaRef.current = selectedPersonaType;
+      onAdvancedFiltersChange([]);
+    }
+  }, [selectedPersonaType, onAdvancedFiltersChange]);
 
   useEffect(() => {
-    const doesTabExist = tabs.find(tab => tab.key === selectedTab)
+    const doesTabExist = tabs.find((tab) => tab.key === selectedTab);
     if (!!filteredInsights?.length && !doesTabExist) {
-      setSelectedTab("All")
+      setSelectedTab("All");
+      setSelectedFocusAreas([]);
+      setImmediateActionsOnly(false);
     }
-  }, [JSON.stringify(filteredInsights), tabs, selectedTab])
+  }, [JSON.stringify(filteredInsights), tabs, selectedTab]);
 
   useEffect(() => {
     if (insight) {
-      setInsightFromOverview(insight)
+      setInsightFromOverview(insight);
     }
-  }, [JSON.stringify(insight)])
+  }, [JSON.stringify(insight)]);
 
   useEffect(() => {
     Mixpanel.trackEvent("PA Insights Page Opened");
@@ -208,152 +639,366 @@ const InsightsRecommendations = ({
           disabled={false}
           value={advancedFilters}
           onChange={(filters) => {
-            onAdvancedFiltersChange(filters)
-            setInsightFromOverview(null)
+            onAdvancedFiltersChange(filters);
+            setInsightFromOverview(null);
           }}
         />
       </TopHeader>
-      <Body>
-        {
-          (!isInsightsLoading && !!insights?.length) && (
-            <>
-              <Overview
-                data={insights}
-                config={{ clientFilterKey: "client", costCenterFilterKey: "costCenter", priorityFilterKey: "priority" }}
-                filters={advancedFilters}
-                onFilterChange={handleFilterChange}
+      <Body ref={insightsBodyRef}>
+        {!isInsightsLoading && filteredInsights?.length === 0 && (
+          <>
+            <Header>
+              <FiltersContainer>
+                {!!tabs?.length && (
+                  <TabsRow>
+                    {tabs.map((tab) => {
+                      const tabButton = (
+                        <Tab
+                          key={tab.key}
+                          selected={selectedTab === tab.key}
+                          onClick={() => {
+                            setSelectedTab(tab.key);
+                            setSelectedFocusAreas([]);
+                            setImmediateActionsOnly(false);
+                            setSearchParams((prev) => {
+                              const params = new URLSearchParams(prev);
+                              if (tab.key === "All") {
+                                params.delete("tag");
+                              } else {
+                                params.set("tag", tab.key);
+                              }
+                              return params;
+                            });
+                            initialTagRef.current =
+                              tab.key === "All" ? null : tab.key;
+                          }}
+                        >
+                          {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
+                          {` (${tab.count})`}
+                        </Tab>
+                      );
+                      return TAB_TOOLTIPS[tab.key] ? (
+                        <FocusAreaTooltip
+                          key={tab.key}
+                          title={INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
+                          description={TAB_TOOLTIPS[tab.key]}
+                        >
+                          {tabButton}
+                        </FocusAreaTooltip>
+                      ) : (
+                        tabButton
+                      );
+                    })}
+                  </TabsRow>
+                )}
+              </FiltersContainer>
+            </Header>
+            <RecruiterEmptyContent>
+              <EmptyStateWithSVG
+                text="No Insights and recommendations to show here"
+                subtext="Looks like there are currently no insights available for your orders. Check back later for updates!"
               />
-              <Header>
-                <FiltersContainer>
-                  {
-                    !!tabs?.length && (
-                      <TabsRow>
-                        {
-                          tabs.map(tab => (
-                            <Tab
-                              key={tab.key}
-                              selected={selectedTab === tab.key}
-                              onClick={() => setSelectedTab(tab.key)}
-                            >
-                              {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
-                              {` (${tab.count})`}
-                            </Tab>
-                          ))
-                        }
-                      </TabsRow>
-                    )
-                  }
-                  <RightContainer>
+            </RecruiterEmptyContent>
+            <PaginationContainer>
+              <ItemsPerPage>
+                Items per page:
+                <Dropdown
+                  idKey="value"
+                  valueKey="label"
+                  options={[{ value: 0, label: "0" }]}
+                  selected={{ value: 0, label: "0" }}
+                  onChange={() => {}}
+                />
+              </ItemsPerPage>
+              <PaginationInfo>1 of 1</PaginationInfo>
+              <PaginationControls>
+                <PaginationButton disabled>
+                  <Icon name="arrow-left" height={14} width={14} />
+                </PaginationButton>
+                <PaginationButton disabled>
+                  <Icon name="arrow-right" height={14} width={14} />
+                </PaginationButton>
+              </PaginationControls>
+            </PaginationContainer>
+          </>
+        )}
+        {!isInsightsLoading && !!filteredInsights?.length && (
+          <>
+            <Header>
+              <FiltersContainer>
+                {!!tabs?.length && (
+                  <TabsRow>
+                    {tabs.map((tab) => {
+                      const tabButton = (
+                        <Tab
+                          key={tab.key}
+                          selected={selectedTab === tab.key}
+                          onClick={() => {
+                            setSelectedTab(tab.key);
+                            setSelectedFocusAreas([]);
+                            setImmediateActionsOnly(false);
+                            setSearchParams((prev) => {
+                              const params = new URLSearchParams(prev);
+                              if (tab.key === "All") {
+                                params.delete("tag");
+                              } else {
+                                params.set("tag", tab.key);
+                              }
+                              return params;
+                            });
+                            initialTagRef.current =
+                              tab.key === "All" ? null : tab.key;
+                          }}
+                        >
+                          <Box
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "4px",
+                              cursor: "pointer",
+                            }}
+                          >
+                            {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
+                            {` (${tab.count})`}
+                            {tab.key !== "All" ? (
+                              <InfoOutLinedIcon
+                                height={14}
+                                width={14}
+                                color="#718096"
+                              />
+                            ) : null}
+                          </Box>
+                        </Tab>
+                      );
+                      return TAB_TOOLTIPS[tab.key] ? (
+                        <FocusAreaTooltip
+                          key={tab.key}
+                          title={INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
+                          description={TAB_TOOLTIPS[tab.key]}
+                        >
+                          {tabButton}
+                        </FocusAreaTooltip>
+                      ) : (
+                        tabButton
+                      );
+                    })}
+                  </TabsRow>
+                )}
+                {selectedPersonaType === "ta_lead" && (
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                      marginBottom: "0.5rem",
+                    }}
+                  >
+                    <Typography variant="body2" color="text.secondary">
+                      View by:
+                    </Typography>
                     <Dropdown
-                      idKey="display"
+                      idKey="key"
                       valueKey="display"
-                      options={[
-                        { key: "client", display: "Client", },
-                        { key: "costCenter", display: "Cost center", }
-                      ]}
-                      selected={selectedView}
-                      onChange={handleViewSelection}
-                      customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                      displayFormatter={(value) => <div style={{ display: "flex", alignItems: "center", gap: "4px", background: "#E8EAF6", padding: "4px 8px", borderRadius: "12px", color: "#303F9F" }}>View by : {value}</div>}
-                      dropdownButtonStyle={{
-                        background: "#E8EAF6",
-                        color: "#303F9F",
-                        padding: "4px 8px",
-                        fontSize: "14px",
-                      }}
+                      options={VIEW_OPTIONS}
+                      selected={selectedView || VIEW_OPTIONS[0]}
+                      onChange={(option) => onSelectedViewChange(option)}
+                      customOptionsContainerStyle={
+                        CUSTOM_OPTIONS_CONTAINER_STYLE
+                      }
                     />
-                    <Switch
-                      value={sortOnPriority}
-                      label="Sort on priority"
-                      onChange={() => setSortOnPriority(!sortOnPriority)}
-                    />
-                  </RightContainer>
-                </FiltersContainer>
-              </Header>
-            </>
-          )
-        }
-        {
-          !!insightsByTab?.length && (
-            <CardList>
-              {
-                insightsByTab.map((insight) => {
-                  const recommendations = JSON.parse(insight?.Recommendations || "[]")
-                  const isTangible = recommendations?.actions?.some(recommendation => recommendation.action_type === "Tangible")
-                  return (
-                    <Card
-                      key={insight?.Title}
-                      onClick={() => onDetailedInsights(insight)}
-                      isTangible={isTangible}
+                  </Box>
+                )}
+              </FiltersContainer>
+              {!!insightsByTab?.length && (
+                <FocusAreasContainer>
+                  <Box
+                    sx={{
+                      flex: 1,
+                      minWidth: 0,
+                      display: "flex",
+                      alignItems: "center",
+                    }}
+                  >
+                    {!!uniqueFocusAreas?.length ? (
+                      <FocusAreasLeft>
+                        <FocusAreasLabel>Focus areas :</FocusAreasLabel>
+                        <FocusAreasChipsWrapper>
+                          {canScrollLeft && (
+                            <ScrollButton
+                              onClick={() => handleScrollFocusAreas("left")}
+                            >
+                              <Icon
+                                name="chevron-left-black"
+                                height={14}
+                                width={14}
+                              />
+                            </ScrollButton>
+                          )}
+                          <FocusAreasChipsContainer ref={focusAreasRef}>
+                            {uniqueFocusAreas.map((focusArea) => (
+                              <span key={focusArea} style={{ flexShrink: 0 }}>
+                                <FocusAreaTooltip
+                                  title={
+                                    FOCUS_AREA_TOOLTIPS[focusArea] ||
+                                    FOCUS_AREA_TOOLTIPS_RECRUITER[focusArea]
+                                      ? INSIGHT_TAG_MAP[focusArea]?.label ||
+                                        focusArea
+                                      : undefined
+                                  }
+                                  description={
+                                    selectedPersonaType === "recruiter"
+                                      ? FOCUS_AREA_TOOLTIPS_RECRUITER[
+                                          focusArea
+                                        ] ?? FOCUS_AREA_TOOLTIPS[focusArea]
+                                      : FOCUS_AREA_TOOLTIPS[focusArea]
+                                  }
+                                >
+                                  <FocusAreaChip
+                                    selected={selectedFocusAreas.includes(
+                                      focusArea,
+                                    )}
+                                    onClick={() =>
+                                      handleFocusAreaClick(focusArea)
+                                    }
+                                  >
+                                    {selectedFocusAreas.includes(focusArea) && (
+                                      <Check size={14.6} />
+                                    )}
+                                    {INSIGHT_TAG_MAP[focusArea]?.label ||
+                                      focusArea}{" "}
+                                    ({focusAreasWithCount.get(focusArea) ?? 0})
+                                    <InfoOutLinedIcon
+                                      height={14}
+                                      width={14}
+                                      color="#718096"
+                                    />
+                                  </FocusAreaChip>
+                                </FocusAreaTooltip>
+                              </span>
+                            ))}
+                          </FocusAreasChipsContainer>
+                          {canScrollRight && (
+                            <ScrollButton
+                              onClick={() => handleScrollFocusAreas("right")}
+                            >
+                              <Icon
+                                name="chevron-right-blue"
+                                height={14}
+                                width={14}
+                              />
+                            </ScrollButton>
+                          )}
+                        </FocusAreasChipsWrapper>
+                      </FocusAreasLeft>
+                    ) : null}
+                  </Box>
+                  <SwitchesContainer>
+                    <Box
+                      sx={{ display: "flex", alignItems: "center", gap: "8px" }}
                     >
-                      {/* {
-                        isTangible && (
-                          <TangibleHeader>
-                            <Icon name="lightning" />
-                            <TangibleTitle>Immediate fix</TangibleTitle>
-                          </TangibleHeader>
-                        )
-                      } */}
-                      <CardWrapper>
-                        <CardIcon bgColor={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.bgColor}>
-                          <Icon name={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.icon || ICON_MAP[JSON.parse(insight.Tags)[0]]} />
-                        </CardIcon>
-                        <CardContent>
-                          <CardTitle>{insight.Title}</CardTitle>
-                          <CardDescription>{insight.Description}</CardDescription>
-                          <InfoContainer>
-                            <CardDescription style={{ color: "#718096", fontSize: "12px", whiteSpace: "nowrap" }}>{format(new Date(insight["Insight Date"]), "PP")}</CardDescription>
-                            {
-                              JSON.parse(insight.Tags).map((tag) => (
-                                <CardTag
-                                  key={tag}
-                                  bgColor="#E2E8F0"
-                                  color="#3D4759"
-                                >{INSIGHT_TAG_MAP[tag]?.label || tag}</CardTag>
-                              ))
-                            }
-                            {
-                              isTangible && (
-                                <ImmediateTag>
-                                  <Icon name="lightning" height={12} width={12} />
-                                  Immediate fix
-                                  {/* <TangibleTitle></TangibleTitle> */}
-                                </ImmediateTag>
-                              )
-                            }
-                          </InfoContainer>
-                        </CardContent>
-                        <RightContainer style={{ flex: "0" }}>
-                          <CardTag
-                            bgColor={PRIORITY_COLOR_MAP[insight.Priority]?.bgColor}
-                            color={PRIORITY_COLOR_MAP[insight.Priority]?.color}
-                          >{PRIORITY_COLOR_MAP[insight.Priority]?.label || insight.Priority}</CardTag>
-                          <Icon name="arrow-right" style={{ alignSelf: "flex-start" }} />
-                        </RightContainer>
-                      </CardWrapper>
-                    </Card>
-                  )
-                })
-              }
+                      <Switch
+                        checked={sortOnPriority}
+                        // value={sortOnPriority}
+                        label="Sort by Priority"
+                        onChange={() => setSortOnPriority(!sortOnPriority)}
+                      />
+                      <Typography variant="body1Regular" color="text.dark">
+                        Sort by Priority
+                      </Typography>
+                    </Box>
+                    {hasImmediateActionsInTab && (
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "8px",
+                        }}
+                      >
+                        <Switch
+                          checked={immediateActionsOnly}
+                          // value={immediateActionsOnly}
+                          label="Immediate actions only"
+                          onChange={() =>
+                            setImmediateActionsOnly(!immediateActionsOnly)
+                          }
+                        />
+                        <Typography variant="body1Regular" color="text.dark">
+                          Immediate fixes only
+                        </Typography>
+                      </Box>
+                    )}
+                  </SwitchesContainer>
+                </FocusAreasContainer>
+              )}
+            </Header>
+          </>
+        )}
+        {!isInsightsLoading &&
+          !!filteredInsights?.length &&
+          !insightsByTab?.length && (
+            <EmptyContainer>
+              <EmptyStateWithSVG text="No Insights and recommendations to show here" />
+            </EmptyContainer>
+          )}
+        {!!insightsByTab?.length && (
+          <>
+            <CardList>
+              {paginatedInsightsWithKeys.map(({ insight, key }) => (
+                <InsightsCard
+                  key={key}
+                  insight={insight}
+                  personaType={selectedPersonaType}
+                  onClick={() => onDetailedInsights(insight)}
+                />
+              ))}
             </CardList>
-          )
-        }
-        {
-          isInsightsLoading && (
-            <EmptyContainer>
-              <Loader size="medium" />
-            </EmptyContainer>
-          )
-        }
-        {
-          !isInsightsLoading && !filteredInsights?.length && (
-            <EmptyContainer>
-              <WidgetEmptyState />
-            </EmptyContainer>
-          )
-        }
+            <PaginationContainer>
+              <ItemsPerPage>
+                Items per page:
+                <Dropdown
+                  idKey="value"
+                  valueKey="label"
+                  options={[
+                    { value: 10, label: "10" },
+                    { value: 20, label: "20" },
+                    { value: 50, label: "50" },
+                  ]}
+                  selected={{ value: itemsPerPage, label: `${itemsPerPage}` }}
+                  onChange={(option) => handleItemsPerPageChange(option.value)}
+                  customOptionsContainerStyle={{
+                    bottom: "100%",
+                    top: "auto",
+                    marginBottom: "8px",
+                  }}
+                />
+              </ItemsPerPage>
+              <PaginationInfo>
+                {startIndex + 1} - {endIndex} of {totalItems}
+              </PaginationInfo>
+              <PaginationControls>
+                <PaginationButton
+                  onClick={() => handlePageChange(currentPage - 1)}
+                  disabled={currentPage === 1}
+                >
+                  <Icon name="arrow-left" height={14} width={14} />
+                </PaginationButton>
+                <PaginationButton
+                  onClick={() => handlePageChange(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                >
+                  <Icon name="arrow-right" height={14} width={14} />
+                </PaginationButton>
+              </PaginationControls>
+            </PaginationContainer>
+          </>
+        )}
+        {isInsightsLoading && (
+          <EmptyContainer>
+            <Loader size="medium" />
+          </EmptyContainer>
+        )}
       </Body>
-    </Container >
+    </Container>
   );
 };
 

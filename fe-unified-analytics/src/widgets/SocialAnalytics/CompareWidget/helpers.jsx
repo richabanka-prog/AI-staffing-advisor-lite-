@@ -99,7 +99,7 @@ export const constructChart = ({
   }
 
   const xAxisKey = entityFilter?.xAxisKey || config?.xAxisKey;
-
+  
   let series = [];
 
   if (!isRatio) {
