@@ -10,7 +10,7 @@
 # the repo. Unless a later match takes precedence,
 # @global-owner1 and @global-owner2 will be requested for
 # review when someone opens a pull request.
- *  @JhaRajesh @iamgurudayal @pH7-me @sagar122333 @sekhar2015 @sidv93 @RahulJoveo @aditya452 @Rahulx18
+ *  @JhaRajesh @iamgurudayal @pH7-me @sagar122333 @sekhar2015 @sidv93 @RahulJoveo @aditya452 @Rahulx18 @nishant1120 @maheshbabu-joveo
 
 # Order is important; the last matching pattern takes the most
 # precedence. When someone opens a pull request that only

@@ -402,7 +402,6 @@ export const INSIGHTS_WIDGETS_CONFIG_MAP = {
 };
 
 export const getInsightsWidget = ({ dashboards }) => {
-  console.log({ dashboards })
   const insightsDashboard = dashboards || [];
 
   if (!insightsDashboard.length) return null;
@@ -413,7 +412,7 @@ export const getInsightsWidget = ({ dashboards }) => {
 
   if (!widget) return null;
 
-  const identifier = widget.widgetId?.replace(/_pre_prod$/, "");
+  const identifier = widget.widgetId?.replace(/_(pre_prod|prod)$/, "");
   const config = INSIGHTS_WIDGETS_CONFIG_MAP[identifier];
 
   if (!config) return null;
