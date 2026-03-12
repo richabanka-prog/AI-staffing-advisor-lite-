@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 import {
   AutocompleteContainer,
@@ -7,15 +7,22 @@ import {
   Body,
   Footer,
   Submit,
-  FilterName,
   Banner,
-} from "./styles";
+  ControlsRow,
+  SearchWrap,
+  OptionsList,
+  OptionRow,
+  EmptyState,
+} from './styles'
 
-import Icon from "../Icon";
-import MultiselectArea from "../MultiselectArea";
-import Tooltip from "../Tooltip";
+import Icon from '../Icon'
+import Dropdown from '../Dropdown';
+import SearchBox from '../SearchBox';
+import Loader from '../Loader';
+import Tooltip from '../Tooltip';
 
-import useOnClickOutside from "../../../utils/useOnClickOutside";
+import useOnClickOutside from '../../../utils/useOnClickOutside';
+import useDebounce from '../../../utils/useDebounce.jsx';
 
 import { PUBLISHER_FILTERS, STRING_SEPARATOR } from "../../../constants/AppConstants";
 
@@ -35,9 +42,11 @@ const AutocompleteSearch = ({
   onSelect,
   ...props
 }) => {
-  const [expandedFilter, setExpandedFilter] = useState("");
-  const [selections, setSelections] = useState([]);
+  const [expandedFilter, setExpandedFilter] = useState("")
+  const [selections, setSelections] = useState([])
+  const [searchText, setSearchText] = useState("")
   const wrapperRef = useRef(null);
+  const debouncedSearchText = useDebounce(searchText, 600);
 
   const handleSubmit = () => {
     onSubmit({
@@ -47,15 +56,26 @@ const AutocompleteSearch = ({
     });
   };
 
-  const handleSelect = (option) => {
-    const doesExist = selections.find(
-      (item) => item.toLocaleLowerCase() === option.toLocaleLowerCase()
-    );
+  const handleToggleOption = (option) => {
+    const doesExist = selections.find(item => item.toLocaleLowerCase() === option.toLocaleLowerCase())
     if (!doesExist) {
-      setSelections((s) => [...s, option]);
+      setSelections(s => [...s, option])
+      onSelect()
+      return
     }
-    onSelect();
-  };
+    setSelections(s => s.filter(item => item.toLocaleLowerCase() !== option.toLocaleLowerCase()))
+  }
+
+  const normalizedSuggestions = useMemo(() => {
+    if (!Array.isArray(suggestions)) return []
+    return suggestions.map((item) => String(item))
+  }, [suggestions])
+
+  const displayedOptions = useMemo(() => {
+    if (normalizedSuggestions.length) return normalizedSuggestions
+    if (selections.length) return selections
+    return []
+  }, [normalizedSuggestions, selections])
 
   useEffect(() => {
     if (!!selected) {
@@ -66,6 +86,12 @@ const AutocompleteSearch = ({
     }
   }, [filters, selected]);
 
+  useEffect(() => {
+    if (AUTOCOMPLETE_FILTERS.includes(expandedFilter)) {
+      onTextChange(debouncedSearchText)
+    }
+  }, [debouncedSearchText, expandedFilter, onTextChange])
+
   useOnClickOutside(wrapperRef, () => {
     onClose();
   });
@@ -74,42 +100,65 @@ const AutocompleteSearch = ({
     <AutocompleteContainer className={className} ref={wrapperRef} {...props}>
       <Header>
         <Title>{title}</Title>
-        <Icon name="close" className="Close_Icon" onClick={onClose} />
+        <Icon name="close" className="Close_Icon" onClick={onClose} height="10" width="10"/>
       </Header>
       <Body isPublisher={PUBLISHER_FILTERS.includes(title)}>
-        {!!filters?.length &&
-          filters.map((item) => (
-            <div
-              key={JSON.stringify(item)}
-              style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}
-            >
-              <FilterName
-                selected={expandedFilter === item.title}
-                onClick={() => {
-                  setExpandedFilter(item.title);
-                  if (selected?.matcher !== item.title) {
-                    setSelections([]);
-                  } else {
-                    setSelections(selected.value.split(","));
-                  }
-                }}
+        <ControlsRow>
+          <Dropdown
+            options={filters?.map((item) => ({ id: item.title, value: item.title })) || []}
+            selected={{ id: expandedFilter, value: expandedFilter }}
+            placeholder="is"
+            onChange={(option) => {
+              setExpandedFilter(option.value)
+              setSearchText("")
+              if (selected?.matcher !== option.value) {
+                setSelections([])
+              } else {
+                setSelections(selected.value.split(STRING_SEPARATOR))
+              }
+            }}
+            dropdownButtonStyle={{ minWidth: "5.5rem", padding: "0.5rem 0.75rem" }}
+            customOptionsContainerStyle={{ minWidth: "8rem" }}
+          />
+          <SearchWrap>
+            <SearchBox
+              placeholder="Search"
+              value={searchText}
+              onChange={setSearchText}
+              autoFocus={false}
+            />
+          </SearchWrap>
+        </ControlsRow>
+        <OptionsList>
+          {isLoading && (
+            <EmptyState>
+              <Loader size="small" />
+            </EmptyState>
+          )}
+          {!isLoading && !displayedOptions.length && (
+            <EmptyState>
+              {searchText?.trim() ? "No results found" : "Type to search or select from list"}
+            </EmptyState>
+          )}
+          {!isLoading && displayedOptions.map((option) => {
+            const isSelected = selections.some((item) => item.toLocaleLowerCase() === option.toLocaleLowerCase())
+            return (
+              <OptionRow
+                key={option}
+                selected={isSelected}
+                onClick={() => handleToggleOption(option)}
               >
-                {item.title}
-              </FilterName>
-              {expandedFilter === item.title && (
-                <MultiselectArea
-                  suggestions={suggestions}
-                  type={AUTOCOMPLETE_FILTERS.includes(item.title) ? "autocomplete" : "input"}
-                  selections={selections}
-                  suggestionsEnabled={suggestionsEnabled}
-                  isLoading={isLoading}
-                  onSelect={handleSelect}
-                  onRemove={(opt) => setSelections((s) => s.filter((item) => item !== opt))}
-                  onTextChange={onTextChange}
+                <input
+                  type="checkbox"
+                  checked={isSelected}
+                  onClick={(e) => e.stopPropagation()}
+                  onChange={() => handleToggleOption(option)}
                 />
-              )}
-            </div>
-          ))}
+                <span>{option}</span>
+              </OptionRow>
+            )
+          })}
+        </OptionsList>
       </Body>
       {PUBLISHER_FILTERS.includes(title) && (
         <Banner>

@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { SearchBoxContainer } from "../SearchBox/styles";
 
 export const AutocompleteContainer = styled.div`
   box-shadow: 0px 8px 10px 0px #00000024;
@@ -12,8 +13,6 @@ export const AutocompleteContainer = styled.div`
   /* border: 1px solid #CED4DA; */
 
   .Close_Icon {
-    width: 1rem;
-    height: 1rem;
     cursor: pointer;
 
     &:hover {
@@ -22,27 +21,25 @@ export const AutocompleteContainer = styled.div`
   }
 `;
 export const Header = styled.div`
-  font-size: 1.1rem;
-  padding: 1.5rem 1.5rem 1rem 1.5rem;
-  font-weight: 600;
-  color: #252f3f;
+  padding: 0.75rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
 `;
 export const Title = styled.span`
-  font-size: 1.1rem;
+  color: #3D4759;
+  font-size: 14px;
   font-weight: 600;
-  color: #252f3f;
+  line-height: 20px;
 `;
 export const Body = styled.div`
   min-height: 30vh;
   max-height: ${(props) => (props.isPublisher ? "30vh" : "none")};
   overflow-y: scroll;
-  padding: 1rem 1.5rem;
+  padding: 0.75rem 1rem 1rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
   flex: 1;
 `;
 export const Footer = styled.div`
@@ -62,12 +59,6 @@ export const Submit = styled.span`
   font-weight: 500;
   color: #3f51b5;
 `;
-export const FilterName = styled.div`
-  font-size: 0.9rem;
-  font-weight: ${(props) => (props.selected ? "600" : "400")};
-  color: #252f3f;
-  cursor: pointer;
-`;
 export const Banner = styled.div`
   border: 1px solid #edf2f7;
   background-color: #f7fafc;
@@ -75,4 +66,52 @@ export const Banner = styled.div`
   color: #6b7280;
   font-weight: 400;
   font-size: 0.7rem;
+`;
+export const ControlsRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+export const SearchWrap = styled.div`
+  flex: 1;
+  min-width: 0;
+
+  ${SearchBoxContainer} {
+    border-radius: 0.25rem;
+  }
+`;
+export const OptionsList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-height: 12rem;
+`;
+export const OptionRow = styled.label`
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  color: #3d4759;
+  background-color: ${({ selected }) => (selected ? "#e8eaf6" : "transparent")};
+
+  &:hover {
+    background-color: #edf2f7;
+  }
+
+  input {
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+    accent-color: #3f51b5;
+  }
+`;
+export const EmptyState = styled.div`
+  min-height: 12rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9fa6b2;
+  font-size: 0.9rem;
 `;

@@ -1,0 +1,70 @@
+import styled from "styled-components";
+import { SearchBoxContainer } from "../../common/SearchBox/styles";
+
+const Section = styled.div`
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+`;
+
+export const FilterOnSection = styled(Section)`
+`;
+
+export const FilterOnSectionContentContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  border-right: 1px solid #e5e7eb;
+  padding-top: 0.5rem;
+`;
+
+export const SectionHeader = styled.div`
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid #E2E8F0;
+`;
+
+export const FilterOnSearchWrap = styled.div`
+  padding: 0 0.75rem;
+  margin-bottom: 0.5rem;
+  ${SearchBoxContainer} {
+    border-radius: 0.25rem;
+  }
+`;
+
+export const FilterList = styled.div`
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  max-height:20rem;
+  overflow: auto;
+`;
+
+export const FilterListItem = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+  background-color: ${({ selected }) => (selected ? "#f3f4f6" : "transparent")};
+  border: none;
+  border-radius: 0.3rem;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #f9fafb;
+  }
+`;
