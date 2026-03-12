@@ -1204,7 +1204,7 @@ export const SOCIAL_ANALYTICS_COLUMN_DEFAULTS = {
     {
       title: "Campaign",
       options: [
-        { name: "Campaign name", key: "Campaign Name", size: 280 },
+        { name: "Campaign name", key: "Campaign name", size: 280 },
       ]
     },
   ],
