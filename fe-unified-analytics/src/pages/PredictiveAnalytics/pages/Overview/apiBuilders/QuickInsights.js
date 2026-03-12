@@ -5,7 +5,7 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
 ]
 
-const WIDGET_IDENTIFIER = "predictive_analytics_quick_insights_pre_prod"
+const WIDGET_IDENTIFIER = "predictive_analytics_quick_insights"
 
 export const buildQueryKey = ({ filters }) => {
   const keys = [
