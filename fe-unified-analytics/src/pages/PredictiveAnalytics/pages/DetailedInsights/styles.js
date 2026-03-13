@@ -8,7 +8,6 @@ export const DetailedInsightsContainer = styled.div`
   /* height: 100%; */
   overflow: auto;
   padding-bottom: 1rem;
-  flex: 1;
 `;
 export const Header = styled.div`
   display: flex;

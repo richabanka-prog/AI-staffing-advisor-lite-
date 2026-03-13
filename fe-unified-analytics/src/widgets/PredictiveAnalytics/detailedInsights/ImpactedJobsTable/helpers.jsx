@@ -35,7 +35,6 @@ import { Tooltip, Box } from "@mui/material";
 import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import FunnelHeader from "./FunnelHeader";
-import { calculateColumnSize } from "../../../../utils/helpers";
 
 const CopyOrderId = ({ orderId, tooltipLabel = "Copy Order ID" }) => {
   const [copied, setCopied] = useState(false);

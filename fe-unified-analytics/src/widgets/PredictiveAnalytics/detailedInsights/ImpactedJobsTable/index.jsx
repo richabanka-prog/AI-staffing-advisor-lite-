@@ -3,7 +3,9 @@ import React, { useMemo, useState, useEffect, useRef, useCallback } from "react"
 import {
   ImpactedJobsContainer,
   Header,
+  TitleContainer,
   TableContainer,
+  PaginationContainer,
   SubHeaderContainer,
   ButtonsContainer,
   PerformanceButtonContainer,
@@ -13,6 +15,7 @@ import {
 import DataTable from "../../../../pages/PredictiveAnalytics/UAComponents/SADataTable";
 import Pagination from "../../../../components/common/Pagination";
 import SearchBox from "../../../../components/common/SearchBox";
+import Title from "../../../../components/common/Title";
 import Icon from "../../../../components/common/Icon";
 import Modal from "../../../../components/common/Modal";
 import ColumnSelection from "../../../../pages/PredictiveAnalytics/UAComponents/SAColumnSelection";
