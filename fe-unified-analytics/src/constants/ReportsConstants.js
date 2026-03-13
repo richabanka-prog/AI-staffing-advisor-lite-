@@ -199,6 +199,7 @@ export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Campaign",
     options: [
+      { name: "Campaign status", key: "Campaign status", size: 120 },
       { name: "Campaign name", key: "Campaign name", size: 180 },
       { name: "Campaign ID", key: "Campaign ID", size: 150 }
     ]
@@ -243,6 +244,7 @@ export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Job",
     options: [
+      { name: "Job status", key: "Job status", size: 120 },
       { name: "Job title", key: "Job title", mojoKey: "title", size: 250 },
       { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber", size: 300 },
       { name: "Job company", key: "Job company", mojoKey: "company" },
@@ -917,15 +919,16 @@ export const SOCIAL_ANALYTICS_METRIC_GROUPS = [
 export const CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS = {
   dimensions: [
     {
-      title: "Client",
+      title: "Campaign",
       options: [
-        { name: "Client name", key: "Client name" , size: 150},
+        { name: "Campaign status", key: "Campaign status", size: 120 },
+        { name: "Campaign name", key: "Campaign name" , size: 180},
       ]
     },
     {
-      title: "Campaign",
+      title: "Client",
       options: [
-        { name: "Campaign name", key: "Campaign name" , size: 180},
+        { name: "Client name", key: "Client name" , size: 150},
       ]
     },
     {
@@ -972,6 +975,7 @@ export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
     {
       title: "Job",
       options: [
+        { name: "Job status", key: "Job status", size: 120 },
         { name: "Job title", key: "Job title", mojoKey: "title" },
         { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber" },
       ],
