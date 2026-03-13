@@ -81,7 +81,7 @@ server {
     set ${DOLLAR}ds_location_endpoint http://${DS_LOCATION_SERVICE_URL}:${DS_LOCATION_SERVICE_PORT};
     set ${DOLLAR}ds_location_endpoint_host ${DS_LOCATION_SERVICE_URL};
 
-    location ~* \.(?:ico|css|js|gif|jpe?g|png|svg|mp4|woff2|woff|eot|ttf)${DOLLAR} {
+    location ~* \.(?:ico|css|js|gif|jpe?g|png|svg|mp4|woff2|woff|eot|ttf|json)${DOLLAR} {
         root /usr/share/nginx/html;
         expires 1y;
         access_log off;
