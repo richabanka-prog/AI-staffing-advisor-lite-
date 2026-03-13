@@ -472,9 +472,9 @@ const Pages = () => {
           redirect={
             isConvAIFeedbackRoute
               ? {
-                  conversationId: convAiRedirectParams?.conversationId || " ",
-                  messageId: convAiRedirectParams?.messageId || "",
-                }
+                conversationId: convAiRedirectParams?.conversationId || " ",
+                messageId: convAiRedirectParams?.messageId || "",
+              }
               : null
           }
           apiVersion={conversationChatbotAPIVersion}
@@ -490,8 +490,8 @@ const Pages = () => {
           }}
           isOpen={
             isConvAIFeedbackRoute &&
-            !!convAiRedirectParams?.conversationId &&
-            isChatbotOpenInitially
+              !!convAiRedirectParams?.conversationId &&
+              isChatbotOpenInitially
               ? true
               : isChatbotOpen
           }
