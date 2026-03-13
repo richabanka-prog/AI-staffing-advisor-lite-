@@ -99,18 +99,11 @@ export const buildPayload = ({ filters, widgets = [], enabled = true, suffix = "
 };
 
 export const buildPayloadForDashboard = ({ filters }) => {
-  if (
-    !filters ||
-    !filters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
-    !filters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]
-  )
-    return null;
-  let keys = [...COMMON_GLOBAL_FILTERS, ...CRM_IDENTIFIERS.globalFilters];
-  const payload = keys
-    .filter((item) => !!filters?.[item])
-    .reduce((acc, item) => ({ ...acc, [item]: filters[item] }), {});
-  return { filters: payload };
-};
+  if (!filters || !filters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return null
+  let keys = [...COMMON_GLOBAL_FILTERS, ...CRM_IDENTIFIERS.globalFilters]
+  const payload = keys.filter(item => !!filters?.[item]).reduce((acc, item) => ({ ...acc, [item]: filters[item] }), {})
+  return { filters: payload }
+}
 
 export const processCampaignsAndLocations = ({ entityList, key }) => {
   if (!entityList?.length) return null;
