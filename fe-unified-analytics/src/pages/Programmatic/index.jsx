@@ -220,7 +220,7 @@ export const Programmatic = ({
           ...details
         }
         navigate({
-          pathname: `/${REPORTS_ROUTE}/${JOB_PERFORMANCE_REPORT_ROUTE}`,
+          pathname: `${REPORTS_ROUTE}/${JOB_PERFORMANCE_REPORT_ROUTE}`,
           search: `?${new URLSearchParams(filters).toString()}`
         })
         return
