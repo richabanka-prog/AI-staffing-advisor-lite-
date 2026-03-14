@@ -17,6 +17,7 @@ import { JOB_PERFORMANCE_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../const
 import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
 import { useGlobalDataStore } from '../../../stores/global';
 import { calculateColumnSize } from '../../../utils/helpers';
+import Icon from '../../../components/common/Icon';
 
 const JOB_REQ_ID_KEY = "Job req ID";
 const EXPANSIONS_COLUMN = "No of expansions";
@@ -85,6 +86,11 @@ const JobPerformanceReport = ({
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`;
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>;
+          }
+          if (item.label === "Status") {
+            return <div style={{ display: "flex", alignItems: "center", paddingLeft: "0.75rem" }}>
+              <Icon name={cell.getValue() === "A" ? "statusActive" : "statusPaused"} />
+            </div>
           }
           return (index === 0 || index === 1) ? <div>{formatted}</div> : formatted
         },

@@ -16,6 +16,7 @@ import { CAMPAIGN_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/Re
 import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
 import { useGlobalDataStore } from '../../../stores/global';
 import { calculateColumnSize } from '../../../utils/helpers';
+import Icon from '../../../components/common/Icon';
 
 const CampaignPerformanceReport = ({
   filters,
@@ -76,7 +77,12 @@ const CampaignPerformanceReport = ({
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>;
           }
-          return formatted;
+          if (item.label === "Status") {
+            return <div style={{ display: "flex", alignItems: "center", paddingLeft: "0.75rem" }}>
+              <Icon name={cell.getValue() === "A" ? "statusActive" : "statusPaused"} />
+            </div>
+          }
+          return formatted
         },
         sortingFn: item.sortingFn || "alphanumeric",
       })),

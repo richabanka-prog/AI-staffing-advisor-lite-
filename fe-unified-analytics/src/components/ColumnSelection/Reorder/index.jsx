@@ -92,42 +92,61 @@ const Reorder = ({ title, valueKey = "name", frozen = [], scrolls = [], order, o
       </Header>
       <DragDropContext onDragEnd={onReorder}>
         <SectionContainer>
-          {!!options?.length &&
-            options.map((option, index) => (
-              <Droppable key={option.title} droppableId={option.title} index={index}>
-                {(provided) => (
-                  <Section key={option.title} ref={provided.innerRef} {...provided.droppableProps}>
-                    <SectionTitle>{option.title}</SectionTitle>
-                    <SectionBody>
-                      {!!option.options.length &&
-                        option.options.map((item, index) => (
-                          <Draggable
-                            key={item?.[valueKey]}
-                            draggableId={item?.[valueKey]}
-                            index={index}
-                          >
-                            {(provided, snapshot) => (
-                              <Option
-                                ref={provided.innerRef}
-                                {...provided.draggableProps}
-                                {...provided.dragHandleProps}
-                                // isDragging={snapshot.isDragging}
-                              >
-                                <Icon name="activeDragAndDrop" />
-                                {item?.[valueKey] || ""}
-                              </Option>
-                            )}
-                          </Draggable>
-                        ))}
-                      {!option.options?.length && (
-                        <EmptyContainer>
-                          <EmptyText text="No columns selected" />
-                        </EmptyContainer>
-                      )}
-                    </SectionBody>
-                    {provided.placeholder}
-                  </Section>
-                )}
+          {
+            !!options?.length && options.map((option, index) => (
+              <Droppable
+                key={option.title}
+                droppableId={option.title}
+                index={index}
+              >
+                {
+                  (provided) => (
+                    <Section
+                      key={option.title}
+                      ref={provided.innerRef}
+                      {...provided.droppableProps}
+                    >
+                      <SectionTitle>
+                        {option.title}
+                      </SectionTitle>
+                      <SectionBody>
+                        {
+                          !!option.options.length && option.options.map((item, index) => (
+                            <Draggable
+                              key={item?.[valueKey]}
+                              draggableId={item?.[valueKey]}
+                              index={index}
+                              isDragDisabled={item.isFrozen}
+                            >
+                              {
+                                (provided, snapshot) => (
+                                  <Option
+                                    ref={provided.innerRef}
+                                    {...provided.draggableProps}
+                                    {...provided.dragHandleProps}
+                                    // isDragging={snapshot.isDragging}
+                                    style={{ cursor: item.isFrozen ? "not-allowed" : "grab" }}
+                                  >
+                                    <Icon name={item.isFrozen ? "pin" : "activeDragAndDrop"} />
+                                    {item?.[valueKey] || ""}
+                                  </Option>
+                                )
+                              }
+                            </Draggable>
+                          ))
+                        }
+                        {
+                          !option.options?.length && (
+                            <EmptyContainer>
+                              <EmptyText text="No columns selected" />
+                            </EmptyContainer>
+                          )
+                        }
+                      </SectionBody>
+                      {provided.placeholder}
+                    </Section>
+                  )
+                }
               </Droppable>
             ))}
         </SectionContainer>

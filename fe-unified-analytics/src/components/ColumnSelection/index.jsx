@@ -42,20 +42,29 @@ const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose })
     });
   };
 
+  const groupsWithFrozenOptionsOnly = (groups) =>
+    (groups || [])
+      .map((group) => ({
+        ...group,
+        options: (group.options || []).filter((opt) => opt.isFrozen),
+      }))
+      .filter((group) => group.options.length > 0);
+
   const handleReset = () => {
-    setSelectedDimensions([]);
-    setSelectedMetrics([]);
-    let newOrder = [
+    const frozenDimensionGroups = groupsWithFrozenOptionsOnly(selectedDimensions);
+    const frozenMetricGroups = groupsWithFrozenOptionsOnly(selectedMetrics);
+    setSelectedDimensions(frozenDimensionGroups);
+    setSelectedMetrics(frozenMetricGroups);
+    setColumnOrder([
       {
         title: COLUMN_ORDER[0].title,
-        options: [],
+        options: frozenDimensionGroups.flatMap((item) => item.options),
       },
       {
         title: COLUMN_ORDER[1].title,
-        options: [],
+        options: frozenMetricGroups.flatMap((item) => item.options),
       },
-    ];
-    setColumnOrder(newOrder);
+    ]);
   };
 
   const handleDimensionSelection = (dimens) => {

@@ -109,39 +109,38 @@ const MultiselectList = ({
                 />
                 {option.title}
               </SectionTitle>
-              {openSections.includes(option.title) && (
-                <SectionBody>
-                  {!!option.options.length &&
-                    option.options.map((item) => {
-                      const checked = !!value
-                        .find((s) => s.title === option.title)
-                        ?.options.some((o) => o[valueKey] === item[valueKey]);
-                      const wouldExceedLimit = isAtLimit && !checked;
-                      const checkbox = (
-                        <Checkbox
-                          key={JSON.stringify(item)}
-                          id={JSON.stringify(item)}
-                          label={item[valueKey]}
-                          checked={checked}
-                          disabled={wouldExceedLimit}
-                          onChange={() => handleSelect(item, option.title)}
-                        />
-                      );
-                      return wouldExceedLimit ? (
-                        <Tooltip
-                          key={JSON.stringify(item)}
-                          text={MAX_COLUMNS_TOOLTIP}
-                          position="top"
-                          tooltipStyle={{ "--arrowLeft": "0.5rem" }}
-                        >
-                          {checkbox}
-                        </Tooltip>
-                      ) : (
-                        checkbox
-                      );
-                    })}
-                </SectionBody>
-              )}
+              {
+                openSections.includes(option.title) && (
+                  <SectionBody>
+                    {
+                      !!option.options.length && option.options.map(item => {
+                        const checked = !!value.find(s => s.title === option.title)?.options.some(o => o[valueKey] === item[valueKey])
+                        const wouldExceedLimit = isAtLimit && !checked
+                        const checkbox = (
+                          <Checkbox
+                            key={JSON.stringify(item)}
+                            id={JSON.stringify(item)}
+                            label={item[valueKey]}
+                            checked={checked}
+                            disabled={wouldExceedLimit || item.isFrozen}
+                            onChange={() => handleSelect(item, option.title)}
+                          />
+                        )
+                        return wouldExceedLimit ? (
+                          <Tooltip
+                            key={JSON.stringify(item)}
+                            text={MAX_COLUMNS_TOOLTIP}
+                            position="top"
+                            tooltipStyle={{ '--arrowLeft': '0.5rem'}}
+                          >
+                            {checkbox}
+                          </Tooltip>
+                        ) : checkbox
+                      })
+                    }
+                  </SectionBody>
+                )
+              }
             </Section>
           ))}
         {!options?.length && (
