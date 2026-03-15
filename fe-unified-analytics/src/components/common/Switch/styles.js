@@ -22,12 +22,13 @@ export const Base = styled.input`
     height: 1.1rem;
     width: 1.1rem;
     border-radius: 50%;
-    background-color: #3949ab;
+    background-color: #A0AEC0;
     transform: scale(1.2);
     transition: 0.4s ease all;
   }
   &:checked::before {
     left: 60%;
+    background-color: #3949AB;
   }
 `;
 export const Text = styled.span`

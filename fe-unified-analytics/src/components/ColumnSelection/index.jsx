@@ -21,10 +21,32 @@ import { COLUMN_ORDER, MAX_FREEZE_LENGTH } from "../../pages/Reports/helpers";
 
 const MAX_COLUMNS = 50;
 
-const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose }) => {
-  const [selectedDimensions, setSelectedDimensions] = useState([]);
-  const [selectedMetrics, setSelectedMetrics] = useState([]);
-  const [columnOrder, setColumnOrder] = useState([]);
+function normalizeOrder(order) {
+  if (!order?.length) return order;
+  const [section0, section1] = order;
+  const opts0 = section0?.options || [];
+  const opts1 = section1?.options || [];
+  const frozen = opts0.filter((o) => o.isFrozen);
+  const nonFrozen0 = opts0.filter((o) => !o.isFrozen);
+  const slotsAfterFrozen = Math.max(0, MAX_FREEZE_LENGTH - frozen.length);
+  const pinned = [...frozen, ...nonFrozen0.slice(0, slotsAfterFrozen)];
+  const scrollable = [...nonFrozen0.slice(slotsAfterFrozen), ...opts1];
+  return [
+    { title: section0?.title ?? COLUMN_ORDER[0].title, options: pinned },
+    { title: section1?.title ?? COLUMN_ORDER[1].title, options: scrollable },
+  ];
+}
+
+const ColumnSelection = ({
+  dimensions,
+  metrics,
+  selections,
+  onSubmit,
+  onClose
+}) => {
+  const [selectedDimensions, setSelectedDimensions] = useState([])
+  const [selectedMetrics, setSelectedMetrics] = useState([])
+  const [columnOrder, setColumnOrder] = useState([])
 
   const handleSubmit = () => {
     onSubmit({
@@ -245,7 +267,7 @@ const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose })
           frozen={selectedDimensions}
           scrolls={selectedMetrics}
           order={columnOrder}
-          onChange={setColumnOrder}
+          onChange={(newOrder) => setColumnOrder(normalizeOrder(newOrder))}
         />
       </Body>
       <Footer>

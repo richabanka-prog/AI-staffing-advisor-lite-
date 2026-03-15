@@ -47,8 +47,8 @@ export const PERF_METRICS_COLUMN_DEFAULTS = {
       {
          title: "Dimensions",
          options: [
-            { id: 0, name: "Status", key: "status" },
-            { id: 1, name: "Entity", key: "name" },
+            { id: 0, name: "Status", key: "status", isFrozen: true },
+            { id: 1, name: "Entity", key: "name", isFrozen: true },
          ],
       },
    ],

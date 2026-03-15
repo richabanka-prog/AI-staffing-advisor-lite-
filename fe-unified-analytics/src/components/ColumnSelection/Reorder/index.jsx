@@ -124,8 +124,15 @@ const Reorder = ({ title, valueKey = "name", frozen = [], scrolls = [], order, o
                                     ref={provided.innerRef}
                                     {...provided.draggableProps}
                                     {...provided.dragHandleProps}
-                                    // isDragging={snapshot.isDragging}
-                                    style={{ cursor: item.isFrozen ? "not-allowed" : "grab" }}
+                                    style={{
+                                      ...provided.draggableProps.style,
+                                      ...(provided.dragHandleProps?.style ?? {}),
+                                      cursor: item.isFrozen
+                                        ? "not-allowed"
+                                        : snapshot.isDragging
+                                          ? "grabbing"
+                                          : "grab",
+                                    }}
                                   >
                                     <Icon name={item.isFrozen ? "pin" : "activeDragAndDrop"} />
                                     {item?.[valueKey] || ""}
