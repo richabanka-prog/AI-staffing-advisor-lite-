@@ -6,7 +6,10 @@ export const AutocompleteContainer = styled.div`
   border-radius: 0.6rem;
   background-color: #ffffff;
   min-height: 40vh;
-  min-width: 25vw;
+  max-height: 60vh;
+  width: 20rem;
+  min-width: 20rem;
+  max-width: 20rem;
   display: flex;
   flex-direction: column;
   cursor: default;
@@ -86,14 +89,16 @@ export const OptionsList = styled.div`
   gap: 0.125rem;
   min-height: 12rem;
 `;
-export const OptionRow = styled.label`
+export const OptionRow = styled.div`
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.75rem;
-  padding: 0.5rem;
+  padding: 0.5rem 0.75rem;
   border-radius: 0.3rem;
   cursor: pointer;
-  color: #3d4759;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #374151;
   background-color: ${({ selected }) => (selected ? "#e8eaf6" : "transparent")};
 
   &:hover {
@@ -105,6 +110,14 @@ export const OptionRow = styled.label`
     height: 1rem;
     cursor: pointer;
     accent-color: #3f51b5;
+    flex-shrink: 0;
+  }
+
+  span {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 `;
 export const EmptyState = styled.div`

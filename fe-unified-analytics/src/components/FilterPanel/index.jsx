@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useRef } from "react";
 import useOnClickOutside from "../../utils/useOnClickOutside";
-import FilterOnSection from "./FilterOnSection";
+import FilterOnSection from "./FiltersSection";
 import OptionsSection from "./OptionsSection";
 import {
   FilterPanelContainer,
@@ -11,6 +11,7 @@ import {
   ApplyButton,
 } from "./styles";
 import { STRING_SEPARATOR } from "../../constants/AppConstants";
+import { removeDuplicateOptions } from "../../utils/helpers";
 
 const DEFAULT_MATCHER = "is";
 
@@ -18,25 +19,24 @@ const FilterPanel = ({
   isOpen,
   onClose,
   filterOptions,
-  initialFilter,
+  style,
   multiselectFiltersConfig,
   isJobFilter,
   suggestions,
   jobSuggestions,
   isJobSuggestionsLoading,
-  optionsSearchText,
   onOptionsSearchChange,
   onFilterSelect,
   onApply,
   onApplyMultiselect,
-  fetchSuggestionsFromParent,
   disabled,
 }) => {
   const panelRef = useRef(null);
   const [filterOnSearchText, setFilterOnSearchText] = useState("");
   const [selectedFilter, setSelectedFilter] = useState(null);
   const [matcher, setMatcher] = useState(DEFAULT_MATCHER);
-  const [pendingSelections, setPendingSelections] = useState([]);
+  const [selectedOptions, setSelectedOptions] = useState([]);
+  const [optionsSearchText, setOptionsSearchText] = useState("");
 
   const handleFilterSelect = (filter) => {
     setSelectedFilter(filter);
@@ -55,19 +55,22 @@ const FilterPanel = ({
   const options = useMemo(() => {
     if (!selectedFilter) return [];
     if (isMultiselectFilter && multiselectConfig?.options) {
-      const opts = multiselectConfig.options;
-      if (!optionsSearchText?.trim()) return opts;
-      const q = optionsSearchText.toLowerCase().trim();
-      return opts.filter(
-        (item) =>
-          (item.name || item.value || "").toLowerCase().includes(q)
-      );
+      let opts = multiselectConfig.options;
+      if (optionsSearchText?.trim()) {
+        const q = optionsSearchText.toLowerCase().trim();
+        opts = opts.filter(
+          (item) =>
+            (item.name || item.value || "").toLowerCase().includes(q)
+        );
+      }
+      return removeDuplicateOptions(opts);
     }
     const list = isJobFilter(selectedFilter) ? jobSuggestions : suggestions;
     if (!Array.isArray(list)) return [];
-    return list.map((item) =>
+    const mapped = list.map((item) =>
       typeof item === "object" && item !== null ? item : { value: item, name: item }
     );
+    return removeDuplicateOptions(mapped);
   }, [
     selectedFilter,
     isMultiselectFilter,
@@ -78,23 +81,20 @@ const FilterPanel = ({
     isJobFilter,
   ]);
 
+  const handleOptionsSearchChange = (text) => {
+    setOptionsSearchText(text);
+    onOptionsSearchChange?.(text);
+  };
+
   useEffect(() => {
     if (!isOpen) return;
-    if (initialFilter) {
-      const filter = filterOptions?.find((f) => f.name === initialFilter.key);
-      setSelectedFilter(filter || null);
-      setMatcher(initialFilter.matcher || DEFAULT_MATCHER);
-      setPendingSelections(
-        initialFilter.value ? initialFilter.value.split(STRING_SEPARATOR) : []
-      );
-    } else {
-      setSelectedFilter(null);
-      setMatcher(DEFAULT_MATCHER);
-      setPendingSelections([]);
-    }
+    setSelectedFilter(null);
+    setMatcher(DEFAULT_MATCHER);
+    setSelectedOptions([]);
     setFilterOnSearchText("");
-    onOptionsSearchChange("");
-  }, [isOpen, initialFilter?.key]);
+    setOptionsSearchText("");
+    onOptionsSearchChange?.("");
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -103,38 +103,33 @@ const FilterPanel = ({
 
   function whenSelectedFilterChanges() {
     if (!selectedFilter) {
-      setPendingSelections([]);
+      setSelectedOptions([]);
       setMatcher(DEFAULT_MATCHER);
-      onOptionsSearchChange("");
+      setOptionsSearchText("");
+      onOptionsSearchChange?.("");
       return;
     }
-    if (initialFilter && initialFilter.key === selectedFilter.name) {
-      setMatcher(initialFilter.matcher || DEFAULT_MATCHER);
-      setPendingSelections(
-        initialFilter.value ? initialFilter.value.split(STRING_SEPARATOR) : []
-      );
-    } else {
-      setPendingSelections([]);
-      setMatcher(DEFAULT_MATCHER);
-    }
-    onOptionsSearchChange("");
+    setSelectedOptions([]);
+    setMatcher(DEFAULT_MATCHER);
+    setOptionsSearchText("");
+    onOptionsSearchChange?.("");
   }
 
   useOnClickOutside(panelRef, () => {
     if (isOpen) onClose();
   });
 
-  const handleToggleOption = (keyValue, option, optionValue, displayLabel) => {
+  const handleToggleOption = (_index, option, optionValue, displayLabel) => {
     const valueToUse =
       optionValue ??
       (typeof option === "object" && option?.value) ??
       displayLabel ??
       String(option);
-  
-    setPendingSelections((prev) =>
-      prev.some((item) => item.keyValue === keyValue)
-        ? prev.filter((item) => item.keyValue !== keyValue)
-        : [...prev, { keyValue, value: valueToUse, label: displayLabel }]
+
+    setSelectedOptions((prev) =>
+      prev.includes(valueToUse)
+        ? prev.filter((v) => v !== valueToUse)
+        : [...prev, valueToUse]
     );
   };
 
@@ -142,14 +137,14 @@ const FilterPanel = ({
     if (!selectedFilter) return;
     if (isMultiselectFilter) {
       const optionObjects = multiselectConfig.options.filter((opt) =>
-        pendingSelections.includes(opt.value ?? opt.name)
+        selectedOptions.includes(opt.value ?? opt.name)
       );
       onApplyMultiselect(optionObjects);
     } else {
       onApply({
         key: selectedFilter.name,
         matcher,
-        value: pendingSelections.join(STRING_SEPARATOR),
+        value: selectedOptions.join(STRING_SEPARATOR),
       });
     }
     onClose();
@@ -157,13 +152,13 @@ const FilterPanel = ({
 
   const canApply =
     selectedFilter &&
-    pendingSelections.length > 0 &&
+    selectedOptions.length > 0 &&
     (isMultiselectFilter || true);
 
   if (!isOpen) return null;
 
   return (
-    <FilterPanelContainer ref={panelRef} data-filter-panel>
+    <FilterPanelContainer ref={panelRef} data-filter-panel style={style}>
       <PanelBody>
         <FilterOnSection
           filterOptions={filterOptions}
@@ -178,9 +173,9 @@ const FilterPanel = ({
           matcher={matcher}
           onMatcherChange={setMatcher}
           optionsSearchText={optionsSearchText}
-          onOptionsSearchChange={onOptionsSearchChange}
+          onOptionsSearchChange={handleOptionsSearchChange}
           options={options}
-          selectedValues={pendingSelections}
+          selectedValues={selectedOptions}
           onToggleOption={handleToggleOption}
           isLoading={!isMultiselectFilter && isJobSuggestionsLoading}
           showBanner={true}

@@ -4,7 +4,9 @@ export const FilterPanelContainer = styled.div`
   position: absolute;
   top: 100%;
   left: 0;
+  width: 36rem;
   min-width: 36rem;
+  max-width: 36rem;
   z-index: 10;
   display: flex;
   flex-direction: column;

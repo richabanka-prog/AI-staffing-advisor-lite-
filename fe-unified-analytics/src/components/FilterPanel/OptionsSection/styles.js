@@ -50,14 +50,15 @@ export const OptionsList = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
-  max-height:20rem;
+  min-height: 16rem;
+  max-height:16rem;
   overflow: auto;
   padding: 0 0.75rem 0.75rem 0.75rem;
 `;
 
-export const OptionCheckboxRow = styled.label`
+export const OptionCheckboxRow = styled.div`
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
   font-size: 0.9rem;
@@ -66,6 +67,7 @@ export const OptionCheckboxRow = styled.label`
   background-color: ${({ selected }) => (selected ? "#e8eaf6" : "transparent")};
   border-radius: 0.3rem;
   cursor: pointer;
+  min-width: 0;
 
   &:hover {
     background-color: #f3f4f6;
@@ -76,6 +78,14 @@ export const OptionCheckboxRow = styled.label`
     width: 1rem;
     height: 1rem;
     accent-color: #3f51b5;
+    flex-shrink: 0;
+  }
+
+  span {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 `;
 

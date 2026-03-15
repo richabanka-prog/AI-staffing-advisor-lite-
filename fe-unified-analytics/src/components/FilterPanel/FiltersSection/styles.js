@@ -45,7 +45,8 @@ export const FilterList = styled.div`
   flex-direction: column;
   gap: 0.5rem;
   padding: 0 0.75rem;
-  max-height:20rem;
+  min-height: 16rem;
+  max-height:16rem;
   overflow: auto;
 `;
 
@@ -63,8 +64,17 @@ export const FilterListItem = styled.button`
   border: none;
   border-radius: 0.3rem;
   cursor: pointer;
+  min-width: 0;
 
   &:hover {
     background-color: #f9fafb;
+  }
+
+  span {
+    flex: 1 1 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
   }
 `;

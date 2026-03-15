@@ -41,7 +41,6 @@ const OptionsSection = ({
   }
 
   const isPublisherFilter = PUBLISHER_FILTERS.includes(selectedFilter.name);
-
   return (
     <StyledOptionsSection>
       <SectionHeader>Options</SectionHeader>
@@ -80,27 +79,20 @@ const OptionsSection = ({
         {!isLoading &&
           options?.length > 0 &&
           options.map((option, index) => {
-            const displayLabel =
-              typeof option === "object" && option !== null
-                ? option.name ?? option.value ?? option.label ?? String(option)
-                : String(option);
-            const optionValue =
-              typeof option === "object" && option !== null
-                ? option.value ?? option.id ?? option.name ?? displayLabel
-                : option;
-            const selectionKey =
-              option?.keyValue ?? option?.id ?? `${optionValue}-${index}`;
-
-            const isSelected = selectedValues.includes(optionValue) || selectedValues.includes(displayLabel);
+            const optValue = option?.value ?? option?.name ?? option;
             return (
-              <OptionCheckboxRow key={selectionKey} selected={isSelected}>
+              <OptionCheckboxRow
+                key={index}
+                selected={selectedValues.includes(optValue)}
+                onClick={() => onToggleOption(index, option, option?.value, option?.name)}
+              >
                 <input
                   type="checkbox"
-                  checked={isSelected}
-                  onChange={() => onToggleOption(selectionKey, option, optionValue, displayLabel)}
-                  key={selectionKey}
+                  checked={selectedValues.includes(optValue)}
+                  onClick={(e) => e.stopPropagation()}
+                  onChange={() => onToggleOption(index, option, option?.value, option?.name)}
                 />
-                <span>{displayLabel}</span>
+                <span>{option?.name ?? option?.value ?? String(option)}</span>
               </OptionCheckboxRow>
             );
           })}

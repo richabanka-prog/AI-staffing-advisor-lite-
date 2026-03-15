@@ -3,16 +3,12 @@ import { DEVICE_TYPES } from "../../constants/ReportsConstants";
 
 const HIERARCHY_FIELDS = ["Campaign name", "Job group name"];
 
-const INITIAL_HIERARCHY_RESULTS_LIMIT = 10
-
 export const parseSuggestions = (suggestions, field) => {
   return suggestions?.map((item) => item[field]);
 };
 
 export const getSuggestionsFromHierarchy = (hierarchy, filters, search, type = "campaign") => {
   const results = []
-  const normalizedSearch = search?.toLocaleLowerCase?.() || ""
-  const shouldPreload = !normalizedSearch
   const {
     [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
     [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
@@ -26,27 +22,21 @@ export const getSuggestionsFromHierarchy = (hierarchy, filters, search, type = "
         if (!!clientId && client.id !== clientId) continue;
         for (const campaign of client.campaigns) {
           if (type.startsWith("campaign")) {
-            if (shouldPreload) {
-              if (results.length >= INITIAL_HIERARCHY_RESULTS_LIMIT) {
-                return results
-              }
+            if (!search || search.trim() === "") {
               results.push(campaign)
               continue
             }
-            if (campaign.name.toLocaleLowerCase().includes(normalizedSearch)) {
+            else if (campaign.name.toLocaleLowerCase().includes(search.toLocaleLowerCase())) {
               results.push(campaign)
             }
           }
           if (type.startsWith("job")) {
             for (const jobGroup of campaign.jobGroups) {
-              if (shouldPreload) {
-                if (results.length >= INITIAL_HIERARCHY_RESULTS_LIMIT) {
-                  return results
-                }
+              if (!search || search.trim() === "") {
                 results.push(jobGroup)
                 continue
               }
-              if (jobGroup.name.toLocaleLowerCase().includes(normalizedSearch)) {
+              else if (jobGroup.name.toLocaleLowerCase().includes(search.toLocaleLowerCase())) {
                 results.push(jobGroup)
               }
             }

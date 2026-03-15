@@ -374,6 +374,20 @@ export const chunkArray = (array, size) => {
   return chunkedArray;
 };
 
+export const removeDuplicateOptions = (array) => {
+  if (!Array.isArray(array)) return [];
+  const seen = new Set();
+  return array.filter((item) => {
+    const key = typeof item === "object" && item !== null
+      ? item?.value ?? item?.name ?? item
+      : item;
+    const keyStr = key != null ? String(key) : "";
+    if (seen.has(keyStr)) return false;
+    seen.add(keyStr);
+    return true;
+  });
+};
+
 export const getUserAndOtherAttributes = () => {
   return {
     [MIXPANEL_ATTRIBUTES_KEY.USER_NAME]: getItemFromLocalStorage(

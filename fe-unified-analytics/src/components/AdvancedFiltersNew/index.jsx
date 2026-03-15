@@ -11,6 +11,7 @@ import FilterLabel from "../common/FilterLabel";
 import Icon from "../common/Icon";
 import FilterPanel from "../FilterPanel";
 import AutocompleteSearch from "../common/AutocompleteSearch";
+import MultiSelect from "../common/Multiselect";
 
 import {
   EXPANSIONS_TYPES,
@@ -26,7 +27,7 @@ import {
 import { useFetchPublishers } from "../../api/publishers";
 import { useFetchJobsSuggestions } from "../../api/jobs";
 import Mixpanel from "../../services/MixPanel";
-import { getScreenName } from "../../utils/helpers";
+import { getScreenName, removeDuplicateOptions } from "../../utils/helpers";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
 const MULTISELECT_FILTERS = [
@@ -73,17 +74,68 @@ const AdvancedFiltersNew = ({
     }))
   );
 
-  const [isPanelOpen, setPanelOpen] = useState(false);
-  const [isAutoCompleteSearchOpen, setAutoCompleteSearchOpen] = useState(false);
+  const filterOptions = useMemo(
+    () => filters?.filter((item) => !!item.enabled) || [],
+    [filters]
+  );
+
+  const selectedFilters = value ?? [];
+
+  const multiselectSelections = useMemo(() => {
+    const multiSelects = (value ?? []).filter((item) =>
+      !!MULTISELECT_FILTERS.find((i) => i.name === item.key)
+    );
+    if (!multiSelects?.length) return {};
+    return multiSelects.reduce((acc, item) => {
+      const entry = MULTISELECT_FILTERS.find((i) => i.name === item.key);
+      const options = entry.options.filter((option) =>
+        item.value.split(STRING_SEPARATOR).includes(option.value)
+      );
+      return { ...acc, [item.key]: options };
+    }, {});
+  }, [value]);
+
+  const availableFilterOptions = useMemo(
+    () =>
+      filterOptions.filter(
+        (f) => !selectedFilters.some((s) => s.key === f.name)
+      ),
+    [filterOptions, selectedFilters]
+  );
+
+  const [panelMode, setPanelMode] = useState(null);
   const [currentFilter, setCurrentFilter] = useState(null);
-  const [selectedFilters, setSelectedFilters] = useState([]);
-  const [multiselectSelections, setMultiselectSelections] = useState({});
   const [suggestions, setSuggestions] = useState([]);
-  const [searchText, setSearchText] = useState("");
+  const [optionsSearchText, setOptionsSearchText] = useState("");
   const [clickedLabel, setClickedLabel] = useState(null);
-  const [jobSearchText, setJobSearchText] = useState("");
+  const [clickedLabelIndex, setClickedLabelIndex] = useState(0);
 
   const containerRef = useRef(null);
+
+  const PANEL_WIDTH_REM = 36;
+  const VIEWPORT_PADDING_PX = 16;
+
+  const getPanelPosition = () => {
+    const nodes = containerRef.current?.childNodes;
+    if (!nodes?.length || clickedLabelIndex >= nodes.length) return { left: 0 };
+    const node = nodes[clickedLabelIndex];
+    const baseLeft = node?.offsetLeft ?? 0;
+
+    const container = containerRef.current;
+    if (!container) return { left: baseLeft };
+
+    const containerRect = container.getBoundingClientRect();
+    const remInPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const panelWidthPx = PANEL_WIDTH_REM * remInPx;
+    const panelRightOnScreen = containerRect.left + baseLeft + panelWidthPx;
+
+    if (panelRightOnScreen > window.innerWidth - VIEWPORT_PADDING_PX) {
+      const adjustedLeft = window.innerWidth - VIEWPORT_PADDING_PX - panelWidthPx - containerRect.left;
+      return { left: Math.max(0, adjustedLeft) };
+    }
+
+    return { left: baseLeft };
+  };
 
   const {
     data: { data: { data: publishers = [] } = {} } = {},
@@ -93,34 +145,29 @@ const AdvancedFiltersNew = ({
     data: { data: { data: jobSuggestions = [] } = {} } = {},
     isLoading: isJobSuggestionsLoading,
   } = useFetchJobsSuggestions(
-    buildJobFilterPayload(globalFilters, currentFilter, jobSearchText)
+    buildJobFilterPayload(globalFilters, currentFilter, optionsSearchText)
   );
 
   const closePanels = () => {
-    setPanelOpen(false);
-    setAutoCompleteSearchOpen(false);
+    setPanelMode(null);
     setClickedLabel(null);
     setCurrentFilter(null);
-    setSearchText("");
-    setJobSearchText("");
+    setOptionsSearchText("");
   };
 
   const openCreateFilterPanel = () => {
-    setAutoCompleteSearchOpen(false);
     setClickedLabel(null);
     setCurrentFilter(null);
-    setPanelOpen(true);
-    setSearchText("");
-    setJobSearchText("");
+    setPanelMode("create");
+    setOptionsSearchText("");
   };
 
-  const openEditFilterPanel = (item) => {
-    setPanelOpen(false);
+  const openEditFilterPanel = (item, index) => {
     setClickedLabel(item);
+    setClickedLabelIndex(index);
     setCurrentFilter(filterOptions.find((option) => option.name === item.key));
-    setAutoCompleteSearchOpen(true);
-    setSearchText("");
-    setJobSearchText("");
+    setPanelMode("edit");
+    setOptionsSearchText("");
   };
 
   const handleExtendedFilterSelection = (payload) => {
@@ -179,8 +226,8 @@ const AdvancedFiltersNew = ({
     onChange(filterValue);
   };
 
-  const handleLabelClick = (item) => {
-    openEditFilterPanel(item);
+  const handleLabelClick = (item, index) => {
+    openEditFilterPanel(item, index);
   };
 
   const filtersToDisplay = useMemo(() => {
@@ -202,42 +249,15 @@ const AdvancedFiltersNew = ({
   }, [selectedFilters, multiselectSelections]);
 
   useEffect(() => {
-    setSelectedFilters(value);
-
-    const multiSelects = value.filter((item) =>
-      !!MULTISELECT_FILTERS.find((i) => i.name === item.key)
-    );
-
-    if (multiSelects?.length) {
-      const multiSelectValue = multiSelects.reduce((acc, item) => {
-        const entry = MULTISELECT_FILTERS.find((i) => i.name === item.key);
-        const options = entry.options.filter((option) =>
-          item.value.split(STRING_SEPARATOR).includes(option.value)
-        );
-
-        return { ...acc, [item.key]: options };
-      }, {});
-
-      setMultiselectSelections(multiSelectValue);
-    } else {
-      setMultiselectSelections([]);
-    }
-  }, [value]);
-
-  useEffect(() => {
     const fetchSuggestions = async (search) => {
       if (!currentFilter) {
         setSuggestions([]);
-        setJobSearchText("");
         return;
       }
 
       if (isJobFilter(currentFilter)) {
-        setJobSearchText(search);
         return;
       }
-
-      setJobSearchText("");
 
       try {
         const suggestionsFromApi = await getSuggestions({
@@ -255,7 +275,7 @@ const AdvancedFiltersNew = ({
     };
 
     if (currentFilter) {
-      const nextSearchText = searchText || "";
+      const nextSearchText = optionsSearchText || "";
 
       if (!fetchSuggestionsFromParent) {
         fetchSuggestions(nextSearchText);
@@ -266,7 +286,7 @@ const AdvancedFiltersNew = ({
       setSuggestions([]);
     }
   }, [
-    searchText,
+    optionsSearchText,
     JSON.stringify(hierarchy),
     JSON.stringify(globalFilters),
     currentFilter,
@@ -278,19 +298,12 @@ const AdvancedFiltersNew = ({
   useEffect(() => {
     if (!!fetchSuggestionsFromParent && !!suggestionsFromParent?.length) {
       setSuggestions(suggestionsFromParent);
-      setSearchText("");
+      setOptionsSearchText("");
     }
   }, [fetchSuggestionsFromParent, suggestionsFromParent]);
 
-  const filterOptions = useMemo(
-    () => filters?.filter((item) => !!item.enabled) || [],
-    [filters]
-  );
-
-  const shouldShowCreateFilterPanel =
-    isPanelOpen && !isAutoCompleteSearchOpen && !clickedLabel;
-  const shouldShowEditAutoCompleteSearch =
-    isAutoCompleteSearchOpen && !!clickedLabel;
+  const shouldShowCreateFilterPanel = panelMode === "create";
+  const shouldShowEditAutoCompleteSearch = panelMode === "edit" && !!clickedLabel;
 
   if (!filters?.length) return null;
   return (
@@ -314,6 +327,7 @@ const AdvancedFiltersNew = ({
             disabled={disabled}
             onClick={() => {
               if (!disabled) {
+                setClickedLabelIndex(filtersToDisplay?.length ?? 0);
                 openCreateFilterPanel();
                 Mixpanel.trackEvent(
                   `${filtersToDisplay?.length >= 1 ? "More" : "Add"} Filters Clicked`,
@@ -329,40 +343,41 @@ const AdvancedFiltersNew = ({
         {shouldShowCreateFilterPanel && (
           <FilterPanel
             isOpen={shouldShowCreateFilterPanel}
+            style={{ left: `${getPanelPosition().left}px` }}
             onClose={closePanels}
-            filterOptions={filterOptions}
-            initialFilter={clickedLabel}
+            filterOptions={availableFilterOptions}
             multiselectFiltersConfig={MULTISELECT_FILTERS}
             isJobFilter={isJobFilter}
             suggestions={suggestions}
             jobSuggestions={jobSuggestions}
             isJobSuggestionsLoading={isJobSuggestionsLoading}
-            optionsSearchText={
-              isJobFilter(currentFilter) ? jobSearchText : searchText
-            }
-            onOptionsSearchChange={(text) => {
-              if (isJobFilter(currentFilter)) {
-                setJobSearchText(text);
-              } else {
-                setSearchText(text);
-              }
-            }}
+            onOptionsSearchChange={setOptionsSearchText}
             onFilterSelect={setCurrentFilter}
             onApply={handleExtendedFilterSelection}
             onApplyMultiselect={handleMultiselectSelection}
-            fetchSuggestionsFromParent={fetchSuggestionsFromParent}
             disabled={disabled}
           />
         )}
 
-        {shouldShowEditAutoCompleteSearch && (
-          !MULTISELECT_FILTERS.find((item) => item.name === currentFilter?.name) ? (
+        {shouldShowEditAutoCompleteSearch &&
+          (MULTISELECT_FILTERS.find((item) => item.name === currentFilter?.name) ? (
+            <MultiSelect
+              title={currentFilter?.name}
+              options={MULTISELECT_FILTERS.find((item) => item.name === currentFilter?.name).options}
+              selected={multiselectSelections[currentFilter?.name] ?? []}
+              onSubmit={handleMultiselectSelection}
+              onClose={closePanels}
+              className="Multiselect"
+              style={{ left: `${getPanelPosition().left}px` }}
+              data-filter-panel
+            />
+          ) : (
             <AutocompleteSearch
-              suggestions={
-                isJobFilter(currentFilter) && !fetchSuggestionsFromParent
+              suggestions={removeDuplicateOptions(
+                (isJobFilter(currentFilter) && !fetchSuggestionsFromParent)
                   ? jobSuggestions
                   : suggestions
-              }
+              )}
               title={currentFilter?.name}
               filters={EXTENDED_FILTERS}
               selected={clickedLabel}
@@ -370,12 +385,12 @@ const AdvancedFiltersNew = ({
               isLoading={isJobSuggestionsLoading}
               onClose={closePanels}
               onSubmit={handleExtendedFilterSelection}
-              onTextChange={(text) => setSearchText(text)}
+              onTextChange={setOptionsSearchText}
               onSelect={() => {}}
+              style={{ left: `${getPanelPosition().left}px` }}
               data-filter-panel
             />
-          ) : null
-        )}
+          ))}
       </FilterContainerWithPanel>
     </AdvancedFilterContainer>
   );
