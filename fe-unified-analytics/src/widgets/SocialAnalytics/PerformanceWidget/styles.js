@@ -123,7 +123,7 @@ export const LegendContainer = styled.div`
 `;
 
 export const DropdownContainer = styled.div`
-  z-index: 4;
+  z-index: 6;
   display: flex;
   align-items: center;
   gap: 1rem;
