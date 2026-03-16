@@ -28,6 +28,7 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+  border-bottom: 1px solid #e5e7eb;
 `;
 export const Title = styled.span`
   color: #3D4759;
@@ -38,7 +39,6 @@ export const Title = styled.span`
 export const Body = styled.div`
   min-height: 30vh;
   max-height: ${(props) => (props.isPublisher ? "30vh" : "none")};
-  overflow-y: scroll;
   padding: 0.75rem 1rem 1rem 1rem;
   display: flex;
   flex-direction: column;
@@ -88,6 +88,7 @@ export const OptionsList = styled.div`
   flex-direction: column;
   gap: 0.125rem;
   min-height: 12rem;
+  overflow-y: scroll;
 `;
 export const OptionRow = styled.div`
   display: flex;

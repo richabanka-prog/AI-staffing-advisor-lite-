@@ -73,7 +73,7 @@ const AutocompleteSearch = ({
 
   const displayedOptions = useMemo(() => {
     if (normalizedSuggestions.length) return normalizedSuggestions
-    if (selections.length) return selections
+    // if (selections.length) return selections
     return []
   }, [normalizedSuggestions, selections])
 
