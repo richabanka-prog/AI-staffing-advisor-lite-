@@ -87,7 +87,7 @@ const JobPerformanceReport = ({
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>;
           }
-          if (item.label === "Status") {
+          if (item.label === "Job status") {
             return <div style={{ display: "flex", alignItems: "center", paddingLeft: "0.75rem" }}>
               <Icon name={cell.getValue() === "A" ? "statusActive" : "statusPaused"} />
             </div>
