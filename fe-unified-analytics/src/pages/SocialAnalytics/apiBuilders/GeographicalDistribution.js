@@ -87,7 +87,7 @@ export const geographicDistributionConfig = {
   "legendsTableColumns": [
     {
       "display": "State",
-      "metricKey": "State",
+      "key": "State",
       "filterType": "normal",
       "type": "string",
       "columnWidth": "40%",
