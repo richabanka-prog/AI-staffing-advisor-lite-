@@ -5,7 +5,7 @@ import { useShallow } from "zustand/react/shallow";
 import { ProgrammaticAPIContainer, Row, EmptyContainer } from "./styles";
 
 import Modal from "../../components/common/Modal";
-import ReportDownloadForm from "../../pages/Reports/ReportDownloadForm";
+import ReportDownloadForm from "../../components/common/ReportDownloadForm";
 import { alert } from "../../components/common/Toast";
 import WidgetLoader from "../../components/common/WidgetLoader";
 import WidgetSkeleton from "../../components/common/WidgetSkeleton";

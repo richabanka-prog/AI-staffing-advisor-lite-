@@ -19,7 +19,7 @@ import Title from "../../components/common/Title";
 import FilterWidget from "../../widgets/Programmatic/FilterWidget";
 import WidgetLoader from "../../components/common/WidgetLoader";
 import Modal from "../../components/common/Modal";
-import ReportDownloadForm from "../Reports/ReportDownloadForm";
+import ReportDownloadForm from "../../components/common/ReportDownloadForm";
 import { alert } from "../../components/common/Toast";
 import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 

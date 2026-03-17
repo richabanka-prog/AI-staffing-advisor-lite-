@@ -15,7 +15,7 @@ import {
 import Loader from "../../components/common/Loader";
 import Tab from "../../components/common/Tab";
 import WidgetLoader from "../../components/common/WidgetLoader";
-import ReportDownloadForm from "../Reports/ReportDownloadForm";
+import ReportDownloadForm from "../../components/common/ReportDownloadForm";
 import Modal from "../../components/common/Modal";
 import Upgrade from "../Upgrade";
 import { alert } from "../../components/common/Toast";

@@ -3,12 +3,12 @@ import { useShallow } from "zustand/react/shallow";
 
 import { DetailedInsightsAPIContainer, Row, Body, EmptyContainer } from "./styles";
 
-import Modal from "../../../components/common/Modal";
-import { alert } from "../../../components/common/Toast";
-import WidgetLoader from "../../../components/common/WidgetLoader";
-import ReportDownloadForm from "../../../pages/Reports/ReportDownloadForm";
-import WidgetSkeleton from "../../../components/common/WidgetSkeleton";
-import Loader from "../../../components/common/Loader";
+import Modal from '../../../components/common/Modal';
+import { alert } from '../../../components/common/Toast';
+import WidgetLoader from '../../../components/common/WidgetLoader';
+import ReportDownloadForm from '../../../components/common/ReportDownloadForm';
+import WidgetSkeleton from '../../../components/common/WidgetSkeleton';
+import Loader from '../../../components/common/Loader';
 
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../api/common";
 import { downloadWidget } from "../../../apiHandlers/common";
@@ -181,9 +181,9 @@ const ChatbotDetailedInsights = ({ filters, dashboardId = "chatbot_analytics" })
                       filters={
                         !!widget?.buildFilterProps
                           ? widget?.buildFilterProps({
-                              filters: combinedFilters,
-                              config: configs[widget.widgetId],
-                            })
+                            filters: combinedFilters,
+                            config: configs[widget.widgetId],
+                          })
                           : null
                       }
                       onFilterChange={handleFilterChange}

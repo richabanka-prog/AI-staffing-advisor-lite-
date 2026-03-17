@@ -28,7 +28,7 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 import JobCompare from "./JobCompare";
 import Modal from "../../components/common/Modal";
-import ReportDownloadForm from "../Reports/ReportDownloadForm";
+import ReportDownloadForm from "../../components/common/ReportDownloadForm";
 import Loader from "../../components/common/Loader";
 
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";

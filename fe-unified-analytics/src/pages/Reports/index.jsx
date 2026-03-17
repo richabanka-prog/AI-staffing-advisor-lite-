@@ -45,25 +45,25 @@ import {
 import CampaignPerformanceReport from "./CampaignPerformance";
 import Tab from "../../components/common/Tab";
 import Datepicker from "../../components/common/Datepicker";
-import Modal from "../../components/common/Modal";
-import Icon from "../../components/common/Icon";
-import ColumnSelection from "../../components/ColumnSelection";
-import AdvancedFilters from "../../components/AdvancedFilters";
-import JobPerformanceReport from "./JobPerformance";
-import JobSponsorshipReport from "./JobSponsorship";
-import Expansions from "./Expansions";
-import EventReport from "./Event";
-import TotalStatsReport from "./TotalStats";
-import Button from "../../components/common/Button";
-import Pagination from "../../components/common/Pagination";
-import ReportDownloadForm from "./ReportDownloadForm";
-import SaveOrSchedule from "../../components/common/SaveSchedule";
-import CareerSiteReport from "./CareerSite";
-import Nav from "./Nav";
-import MultiLevelDropdown from "../../components/common/MultiLevelDropdown";
-import DisabledReportState from "./DisabledReportState";
-import CRMReport from "./CRM";
-import SocialAnalyticsReport from "./SocialAnalytics";
+import Modal from '../../components/common/Modal';
+import Icon from '../../components/common/Icon';
+import ColumnSelection from '../../components/ColumnSelection';
+import AdvancedFilters from '../../components/AdvancedFilters';
+import JobPerformanceReport from './JobPerformance';
+import JobSponsorshipReport from './JobSponsorship';
+import Expansions from './Expansions';
+import EventReport from './Event';
+import TotalStatsReport from './TotalStats';
+import Button from '../../components/common/Button';
+import Pagination from '../../components/common/Pagination';
+import ReportDownloadForm from '../../components/common/ReportDownloadForm';
+import SaveOrSchedule from '../../components/common/SaveSchedule';
+import CareerSiteReport from './CareerSite';
+import Nav from './Nav';
+import MultiLevelDropdown from '../../components/common/MultiLevelDropdown';
+import DisabledReportState from './DisabledReportState';
+import CRMReport from './CRM';
+import SocialAnalyticsReport from './SocialAnalytics';
 
 import {
   CAMPAIGN_REPORT_TITLE,
