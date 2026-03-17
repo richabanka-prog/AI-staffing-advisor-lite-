@@ -867,20 +867,12 @@ const Reports = ({ onAdvancedFilterChange = () => { } }) => {
   ]);
 
   useEffect(() => {
-    // console.log({ location })
-    // if (!!location.state && !locationState) {
-    //   console.log("setting location state", location.state)
-    //   setLocationState(location.state)
-    //   return
-    // }
     if (!!location?.state) {
       const opt = advancedFilterOptions.find((item) => item.name === location?.state?.key);
       if (!!opt) {
         // console.log("seting advanced filters", opt)
         setAdvancedFilters((af) => [...af, ...[location.state]]);
       }
-      // console.log("setting location state to null")
-      // setLocationState(null)
     }
   }, [location.state, JSON.stringify(advancedFilterOptions), locationState]);
 
@@ -921,7 +913,7 @@ const Reports = ({ onAdvancedFilterChange = () => { } }) => {
     if (clientId) return false;
     if (selectedTab === CAMPAIGN_REPORT_TITLE) return false;
     const isManagedServiceAccount = accountId === MANAGED_SERVICE_ACCOUNT_ID;
-    return selectedTab === EVENT_REPORT_TITLE || isManagedServiceAccount;
+    return selectedTab === EVENT_REPORT_TITLE || selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE || isManagedServiceAccount;
   }, [globalFilters, selectedTab]);
 
   const tabsDropdownOptions = useMemo(() => {
