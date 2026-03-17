@@ -193,7 +193,7 @@ const ApplicantOverviewWidget = ({
           {columns?.length > 0 && data?.length > 0 ? (
             <TableWrapper>
               <DataTable
-                data={data}
+                data={data?.filter(item => !!item?.[config?.mapConfig?.stateKey])}
                 columns={columns}
                 headerOptionsEnabled={false}
                 isLoading={false}

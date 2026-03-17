@@ -32,7 +32,7 @@ export const StatsContainer = styled.div`
   width: 100%;
   display: flex;
   justify-content: space-between;
-  margin-bottom: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
+  /* margin-bottom: ${(props) => (props.isNormalWidget ? "1rem" : "0")}; */
   margin-top: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
   overflow: auto;
 `;

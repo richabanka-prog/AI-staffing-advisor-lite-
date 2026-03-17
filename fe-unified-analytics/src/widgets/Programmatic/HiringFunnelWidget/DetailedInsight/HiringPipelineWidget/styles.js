@@ -57,7 +57,6 @@ export const StatValue = styled.h3`
 
 export const TableContainer = styled.div`
   background: #ffffff;
-  border: 1px solid #e8eaee;
   border-top: none;
   flex: 1;
   height: 100%;

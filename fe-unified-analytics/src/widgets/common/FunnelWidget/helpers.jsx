@@ -116,7 +116,7 @@ const getSeriesData = (data, config) => {
     },
   ]
 
-  const seriesData = [
+  let seriesData = [
     {
       type: "areaspline",
       data: entries,
@@ -166,9 +166,29 @@ const getSeriesData = (data, config) => {
         inactive: {
           opacity: 1,
         },
+        hover: {
+          enabled: false,
+        }
       },
     });
   }
+
+  seriesData = [
+    {
+      type: "areaspline",
+      data: seriesData[0].data.map(item => ({ ...item, y: item.y + 15 })),
+      fillColor: "#4F5BC026",
+      fillOpacity: 0.3,
+      lineWidth: 0,
+      enableMouseTracking: false,
+      states: {
+        inactive: {
+          opacity: 1,
+        },
+      },
+    },
+    ...seriesData,
+  ];
 
   return seriesData;
 };
@@ -193,11 +213,11 @@ export const constructChart = ({ data, config, onLoad }) => {
       text: "",
     },
     xAxis: {
-      // plotLines: data.map((item, index) => ({
-      //   value: index + 1,
-      //   color: "#CBD5E0",
-      //   width: 1,
-      // })),
+      plotLines: data.map((item, index) => ({
+        value: index + 1,
+        color: "#CBD5E0",
+        width: 1,
+      })),
       lineWidth: 0,
       tickLength: 0,
       minPadding: 0,
@@ -209,7 +229,7 @@ export const constructChart = ({ data, config, onLoad }) => {
     },
     yAxis: {
       visible: false,
-      min: !!config?.showLogScale ? 0.01 : 0 - seriesMaxValue / 20,
+      // min: !!config?.showLogScale ? 0.01 : 0 - seriesMaxValue / 20,
       legend: {
         enabled: false,
       },
@@ -239,7 +259,11 @@ export const constructChart = ({ data, config, onLoad }) => {
         marker: {
           enabled: false,
         },
+        stacking: "normal",
       },
+      area: {
+        stacking: "normal",
+      }
     },
     series: getSeriesData(data, config),
   };

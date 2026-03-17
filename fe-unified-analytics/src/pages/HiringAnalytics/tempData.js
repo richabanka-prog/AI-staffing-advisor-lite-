@@ -117,7 +117,7 @@ export const historicHiringFunnelConfig = {
   funnelConfig: {
     isWidgetCombined: true,
     showTitle: false,
-    showLogScale: true,
+    // showLogScale: true,
     viewMore: false,
     dataConfig: {
       titleKey: "Attribute",
