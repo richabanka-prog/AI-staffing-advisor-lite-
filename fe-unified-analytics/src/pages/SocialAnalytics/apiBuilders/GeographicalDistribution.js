@@ -89,23 +89,49 @@ export const geographicDistributionConfig = {
       textAlign: "left",
     },
     {
-      display: "dynamicTitle",
-      filterType: "metricFilter",
-      key: "key",
-      isProgressValue: true,
-      type: "dynamic",
-      columnWidth: "20%",
-      textAlign: "right",
+      "display": "dynamicTitle",
+      "filterType": "metricFilter",
+      "key": "key",
+      "isProgressValue": true,
+      "type": "dynamic",
+      "columnWidth": "30%",
+      "textAlign": "right"
     },
     {
-      display: "Trend",
-      filterType: "metricFilter",
-      key: "Diff",
-      diffType: "percentage",
-      type: "diff",
-      isProgressValue: true,
-      columnWidth: "40%",
-      textAlign: "right",
+      "display": "Trend",
+      "filterType": "metricFilter",
+      "key": "diffKey",
+      "diffType": "percentage",
+      "type": "diff",
+      "isProgressValue": true,
+      "columnWidth": "30%",
+      "textAlign": "right"
+    }
+  ],
+  "options": [
+    {
+      "key": "Impressions",
+      "display": "Impressions",
+      "diffKey": "Impressions Diff",
+      "type": "number"
+    },
+    {
+      "key": "Clicks",
+      "display": "Clicks",
+      "diffKey": "Clicks Diff",
+      "type": "number"
+    },
+    {
+      "key": "Conversions",
+      "display": "Conversions",
+      "diffKey": "Conversions Diff",
+      "type": "number"
+    },
+    {
+      "key": "Total Spend",
+      "display": "Spend",
+      "diffKey": "Spend Diff",
+      "type": "currency"
     },
   ],
   options: [
