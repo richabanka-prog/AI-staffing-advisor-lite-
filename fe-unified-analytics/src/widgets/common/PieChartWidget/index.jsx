@@ -109,7 +109,7 @@ const PieChartWidget = ({
 
   const orientation = config?.orientation || "horizontal"
   const justify = (() => {
-    if (config?.orientation != "horizontal") return "center"
+    if (orientation != "horizontal") return "center"
     if (!!bodyRef?.current) {
       const { clientWidth } = bodyRef?.current
       const minWidth = (config?.chartWidth || 220) + 100
