@@ -47,9 +47,9 @@ export const getColumns = (config, data) => {
 
       // Check if this cell should be highlighted (low values)
       const shouldHighlight = (() => {
-        const values = data.map(item => col.type === "percentage" ? parseFloat(item[col.key].replace("%", "")) : item[col.key]);
+        const values = data.map(item => col.type === "percentage" ? parseFloat(item?.[col.key]?.replace("%", "") || 0) : item?.[col.key] || 0);
         const median = values.reduce((acc, val) => acc + parseFloat(val || 0), 0) / values.length;
-        const value = col.type === "percentage" ? parseFloat(cell.getValue().replace("%", "")) : cell.getValue();
+        const value = col.type === "percentage" ? parseFloat(cell.getValue()?.replace("%", "") || 0) : cell.getValue() || 0;
         return value <= (0.5 * median);
       })()
 
