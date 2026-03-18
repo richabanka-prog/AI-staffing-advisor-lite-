@@ -118,7 +118,7 @@ const getClientStats = (entityCountData) => [
         value: getTotalJobs(entityCountData),
       },
       {
-        label: "Sponsored Jobs",
+        label: "Sponsored jobs",
         value: getSponsoredJobs(entityCountData),
       },
     ],
@@ -145,7 +145,7 @@ const getCampaignStats = (entityCountData) => [
   {
     list: [
       {
-        label: "Total Jobs",
+        label: "Total jobs",
         value: getTotalJobs(entityCountData),
       },
       {
