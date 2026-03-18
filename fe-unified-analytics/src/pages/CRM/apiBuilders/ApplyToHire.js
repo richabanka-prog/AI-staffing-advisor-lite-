@@ -82,7 +82,7 @@ export const CONFIG = {
     "dropKey": "Drop from previous stage",
   },
   "chartHeight": 240,
-  "showLogScale": true
+  "showLogScale": false
 }
 
 export const APPLY_TO_HIRE_CONFIG_MAP = {

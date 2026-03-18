@@ -77,11 +77,26 @@ export const buildFilterProps = ({ filters, config }) => {
   return { ...filterProps, isViewMoreDisabled }
 }
 
+const config = {
+  showTitle: true,
+  showLogScale: false,
+  title: "Hiring funnel",
+  viewMore: true,
+  dataConfig: {
+    titleKey: "Metric",
+    statKey: "Values",
+    conversionKey: "Conversion from previous state",
+    dropKey: "Drop from previous state"
+  },
+  viewMoreDisabled: false,
+}
+
 export const HIRING_FUNNEL_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   buildFilterProps,
   identifierKey: WIDGET_IDENTIFIER,
   Component: HiringFunnelWidget,
-  downloadedFileName: "Hiring funnel"
+  downloadedFileName: "Hiring funnel",
+  config,
 }
