@@ -108,15 +108,17 @@ const PieChartWidget = ({
   }, [JSON.stringify(config)])
 
   const orientation = config?.orientation || "horizontal"
-  const justify = (() => {
+
+  const justify = useMemo(() => {
     if (orientation != "horizontal") return "center"
+    if (!config) return null
     if (!!bodyRef?.current) {
       const { clientWidth } = bodyRef?.current
       const minWidth = (config?.chartWidth || 220) + 100
       return clientWidth > minWidth ? "center" : "flex-start"
     }
-    return "center"
-  })()
+    return null
+  }, [config?.chartWidth, bodyRef?.current])
 
   return (
     <PieChartWidgetContainer isEmpty={!data?.length || !chartOptions || isEmptyData}>
@@ -159,7 +161,7 @@ const PieChartWidget = ({
           )
         }
         {
-          (!!chartOptions && !!data?.length && !isEmptyData) && (
+          (!!chartOptions && !!data?.length && !isEmptyData && !!justify) && (
             <>
               <ChartContainer>
                 <Chart options={chartOptions} />
