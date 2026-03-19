@@ -12,6 +12,8 @@ import {
 } from "./styles";
 import { STRING_SEPARATOR } from "../../constants/AppConstants";
 import { removeDuplicateOptions } from "../../utils/helpers";
+import { MULTISELECT_FILTERS } from "../AdvancedFilters";
+import { isJobFilter } from "../AdvancedFilters/helpers";
 
 const DEFAULT_MATCHER = "is";
 
@@ -20,140 +22,146 @@ const FilterPanel = ({
   onClose,
   filterOptions,
   style,
-  multiselectFiltersConfig,
-  isJobFilter,
   suggestions,
   jobSuggestions,
   isJobSuggestionsLoading,
+  fetchSuggestionsFromParent,
   onOptionsSearchChange,
   onFilterSelect,
   onApply,
-  onApplyMultiselect,
   disabled,
 }) => {
   const panelRef = useRef(null);
   const [filterOnSearchText, setFilterOnSearchText] = useState("");
-  const [selectedFilter, setSelectedFilter] = useState(null);
-  const [matcher, setMatcher] = useState(DEFAULT_MATCHER);
-  const [selectedOptions, setSelectedOptions] = useState([]);
+  const [selectedFilters, setSelectedFilters] = useState([]);
+  const [activeFilter, setActiveFilter] = useState(null);
+  const [selectedOptionsByFilter, setSelectedOptionsByFilter] = useState({});
+  const [matcherByFilter, setMatcherByFilter] = useState({});
   const [optionsSearchText, setOptionsSearchText] = useState("");
 
-  const handleFilterSelect = (filter) => {
-    setSelectedFilter(filter);
+  const displayFilter = activeFilter;
+  const isMultiSelectFilter = !!MULTISELECT_FILTERS?.find((item) => item.name === displayFilter?.name);
+  const currentMatcher = matcherByFilter[displayFilter?.name] ?? DEFAULT_MATCHER;
+  const currentSelectedOptions = selectedOptionsByFilter[displayFilter?.name] ?? [];
+
+
+  const handleFilterToggle = (filter) => {
+    setActiveFilter(filter);
+    setOptionsSearchText("");
+    onOptionsSearchChange?.("");
     onFilterSelect?.(filter);
   };
 
-  const multiselectConfig = useMemo(
-    () =>
-      selectedFilter
-        ? multiselectFiltersConfig?.find((c) => c.name === selectedFilter.name)
-        : null,
-    [selectedFilter, multiselectFiltersConfig]
-  );
-  const isMultiselectFilter = !!multiselectConfig;
-
   const options = useMemo(() => {
-    if (!selectedFilter) return [];
-    if (isMultiselectFilter && multiselectConfig?.options) {
-      let opts = multiselectConfig.options;
-      if (optionsSearchText?.trim()) {
-        const q = optionsSearchText.toLowerCase().trim();
-        opts = opts.filter(
-          (item) =>
-            (item.name || item.value || "").toLowerCase().includes(q)
-        );
-      }
-      return removeDuplicateOptions(opts);
+    if (!displayFilter) return [];
+    if (isMultiSelectFilter) {
+      const opts = MULTISELECT_FILTERS.find((item) => item.name === displayFilter.name).options;
+      return opts;
     }
-    const list = isJobFilter(selectedFilter) ? jobSuggestions : suggestions;
+    const list = (isJobFilter(displayFilter) && !fetchSuggestionsFromParent) ? jobSuggestions : suggestions;
     if (!Array.isArray(list)) return [];
     const mapped = list.map((item) =>
       typeof item === "object" && item !== null ? item : { value: item, name: item }
     );
     return removeDuplicateOptions(mapped);
   }, [
-    selectedFilter,
-    isMultiselectFilter,
-    multiselectConfig,
+    displayFilter,
     optionsSearchText,
     jobSuggestions,
     suggestions,
-    isJobFilter,
+    isMultiSelectFilter,
   ]);
-
+  
   const handleOptionsSearchChange = (text) => {
     setOptionsSearchText(text);
     onOptionsSearchChange?.(text);
   };
 
-  useEffect(() => {
-    if (!isOpen) return;
-    setSelectedFilter(null);
-    setMatcher(DEFAULT_MATCHER);
-    setSelectedOptions([]);
-    setFilterOnSearchText("");
-    setOptionsSearchText("");
-    onOptionsSearchChange?.("");
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    whenSelectedFilterChanges();
-  }, [selectedFilter?.name]);
-
-  function whenSelectedFilterChanges() {
-    if (!selectedFilter) {
-      setSelectedOptions([]);
-      setMatcher(DEFAULT_MATCHER);
-      setOptionsSearchText("");
-      onOptionsSearchChange?.("");
-      return;
-    }
-    setSelectedOptions([]);
-    setMatcher(DEFAULT_MATCHER);
-    setOptionsSearchText("");
-    onOptionsSearchChange?.("");
-  }
-
-  useOnClickOutside(panelRef, () => {
-    if (isOpen) onClose();
-  });
+  const handleMatcherChange = (newMatcher) => {
+    if (!displayFilter) return;
+    setMatcherByFilter((prev) => ({ ...prev, [displayFilter.name]: newMatcher }));
+  };
 
   const handleToggleOption = (_index, option, optionValue, displayLabel) => {
+    if (!displayFilter) return;
     const valueToUse =
       optionValue ??
       (typeof option === "object" && option?.value) ??
       displayLabel ??
       String(option);
 
-    setSelectedOptions((prev) =>
-      prev.includes(valueToUse)
-        ? prev.filter((v) => v !== valueToUse)
-        : [...prev, valueToUse]
+    setSelectedOptionsByFilter((prev) => {
+      const current = prev[displayFilter.name] ?? [];
+      const next = current.includes(valueToUse)
+        ? current.filter((v) => v !== valueToUse)
+        : [...current, valueToUse];
+      return { ...prev, [displayFilter.name]: next };
+    });
+  };
+
+  const handleSelectAll = () => {
+    if (!displayFilter || !options?.length) return;
+    const allValues = options.map((opt) =>
+      (typeof opt === "object" && opt !== null ? opt?.value ?? opt?.name : opt) ?? String(opt)
     );
+    setSelectedOptionsByFilter((prev) => {
+      const current = prev[displayFilter.name] ?? [];
+      const merged = [...new Set([...current, ...allValues])];
+      return { ...prev, [displayFilter.name]: merged };
+    });
   };
 
   const handleApply = () => {
-    if (!selectedFilter) return;
-    if (isMultiselectFilter) {
-      const optionObjects = multiselectConfig.options.filter((opt) =>
-        selectedOptions.includes(opt.value ?? opt.name)
-      );
-      onApplyMultiselect(optionObjects);
-    } else {
-      onApply({
-        key: selectedFilter.name,
-        matcher,
-        value: selectedOptions.join(STRING_SEPARATOR),
-      });
-    }
+    const payloads = selectedFilters
+      .map((filter) => {
+        const opts = selectedOptionsByFilter[filter.name] ?? [];
+        if (opts.length === 0) return null;
+        const matcherVal = matcherByFilter[filter.name] ?? DEFAULT_MATCHER;
+        return {
+          key: filter.name,
+          matcher: matcherVal,
+          value: opts.join(STRING_SEPARATOR),
+        };
+      })
+      .filter(Boolean);
+
+    if (payloads.length === 0) return;
+
+    onApply?.(payloads);
     onClose();
   };
 
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setSelectedFilters([]);
+    setActiveFilter(null);
+    setSelectedOptionsByFilter({});
+    setMatcherByFilter({});
+    setFilterOnSearchText("");
+    setOptionsSearchText("");
+    onOptionsSearchChange?.("");
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!displayFilter) return;
+    setOptionsSearchText("");
+    onOptionsSearchChange?.("");
+  }, [displayFilter?.name]);
+
+  useEffect(() => {
+    setSelectedFilters(
+      filterOptions.filter((f) => (selectedOptionsByFilter[f.name] ?? []).length > 0)
+    );
+  }, [selectedOptionsByFilter, filterOptions]);
+
+  useOnClickOutside(panelRef, () => {
+    if (isOpen) onClose();
+  });
+
   const canApply =
-    selectedFilter &&
-    selectedOptions.length > 0 &&
-    (isMultiselectFilter || true);
+    selectedFilters.length > 0 &&
+    selectedFilters.every((f) => (selectedOptionsByFilter[f.name] ?? []).length > 0);
 
   if (!isOpen) return null;
 
@@ -162,22 +170,23 @@ const FilterPanel = ({
       <PanelBody>
         <FilterOnSection
           filterOptions={filterOptions}
-          selectedFilter={selectedFilter}
+          selectedFilters={selectedFilters}
           searchText={filterOnSearchText}
           onSearchChange={setFilterOnSearchText}
-          onFilterSelect={handleFilterSelect}
+          onFilterToggle={handleFilterToggle}
           disabled={disabled}
         />
         <OptionsSection
-          selectedFilter={selectedFilter}
-          matcher={matcher}
-          onMatcherChange={setMatcher}
+          selectedFilter={displayFilter}
+          matcher={currentMatcher}
+          onMatcherChange={handleMatcherChange}
           optionsSearchText={optionsSearchText}
           onOptionsSearchChange={handleOptionsSearchChange}
           options={options}
-          selectedValues={selectedOptions}
+          selectedValues={currentSelectedOptions}
           onToggleOption={handleToggleOption}
-          isLoading={!isMultiselectFilter && isJobSuggestionsLoading}
+          onSelectAll={handleSelectAll}
+          isLoading={!isMultiSelectFilter && isJobSuggestionsLoading}
           showBanner={true}
         />
       </PanelBody>

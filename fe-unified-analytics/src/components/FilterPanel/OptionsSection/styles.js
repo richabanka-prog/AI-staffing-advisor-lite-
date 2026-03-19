@@ -11,6 +11,9 @@ const Section = styled.div`
 export const OptionsSection = styled(Section)`
   display: flex;
   flex-direction: column;
+  width: 20rem;
+  min-width: 20rem;
+  max-width: 20rem;
 `;
 
 export const SectionHeader = styled.div`

@@ -9,6 +9,9 @@ const Section = styled.div`
 `;
 
 export const FilterOnSection = styled(Section)`
+  width: 15rem;
+  min-width: 15rem;
+  max-width: 15rem;
 `;
 
 export const FilterOnSectionContentContainer = styled.div`

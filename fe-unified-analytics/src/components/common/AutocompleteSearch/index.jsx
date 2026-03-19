@@ -40,6 +40,8 @@ const AutocompleteSearch = ({
   onSubmit,
   onTextChange,
   onSelect,
+  displayKey = "name",
+  valueKey = "value",
   ...props
 }) => {
   const [expandedFilter, setExpandedFilter] = useState("")
@@ -47,6 +49,16 @@ const AutocompleteSearch = ({
   const [searchText, setSearchText] = useState("")
   const wrapperRef = useRef(null);
   const debouncedSearchText = useDebounce(searchText, 600);
+
+  const getOptionValue = (option) =>
+    typeof option === "object" && option !== null
+      ? (option[valueKey] ?? option[displayKey] ?? "")
+      : String(option);
+
+  const getOptionDisplay = (option) =>
+    typeof option === "object" && option !== null
+      ? (option[displayKey] ?? option[valueKey] ?? "")
+      : String(option);
 
   const handleSubmit = () => {
     onSubmit({
@@ -57,25 +69,32 @@ const AutocompleteSearch = ({
   };
 
   const handleToggleOption = (option) => {
-    const doesExist = selections.find(item => item.toLocaleLowerCase() === option.toLocaleLowerCase())
+    const valueToUse = getOptionValue(option);
+    const doesExist = selections.some(
+      (item) => String(item).toLocaleLowerCase() === String(valueToUse).toLocaleLowerCase()
+    );
     if (!doesExist) {
-      setSelections(s => [...s, option])
-      onSelect()
-      return
+      setSelections((s) => [...s, valueToUse]);
+      onSelect?.();
+      return;
     }
-    setSelections(s => s.filter(item => item.toLocaleLowerCase() !== option.toLocaleLowerCase()))
-  }
-
-  const normalizedSuggestions = useMemo(() => {
-    if (!Array.isArray(suggestions)) return []
-    return suggestions.map((item) => String(item))
-  }, [suggestions])
+    setSelections((s) =>
+      s.filter((item) => String(item).toLocaleLowerCase() !== String(valueToUse).toLocaleLowerCase())
+    );
+  };
 
   const displayedOptions = useMemo(() => {
-    if (normalizedSuggestions.length) return normalizedSuggestions
-    // if (selections.length) return selections
-    return []
-  }, [normalizedSuggestions, selections])
+    if (!Array.isArray(suggestions)) return [];
+    if (!searchText?.trim()) return suggestions;
+    const q = searchText.toLowerCase().trim();
+    return suggestions.filter((option) => {
+      const display =
+        typeof option === "object" && option !== null
+          ? (option[displayKey] ?? option[valueKey] ?? "")
+          : String(option);
+      return String(display).toLowerCase().includes(q);
+    });
+  }, [suggestions, searchText, displayKey, valueKey]);
 
   useEffect(() => {
     if (!!selected) {
@@ -140,24 +159,29 @@ const AutocompleteSearch = ({
               {searchText?.trim() ? "No results found" : "Type to search or select from list"}
             </EmptyState>
           )}
-          {!isLoading && displayedOptions.map((option) => {
-            const isSelected = selections.some((item) => item.toLocaleLowerCase() === option.toLocaleLowerCase())
-            return (
-              <OptionRow
-                key={option}
-                selected={isSelected}
-                onClick={() => handleToggleOption(option)}
-              >
-                <input
-                  type="checkbox"
-                  checked={isSelected}
-                  onClick={(e) => e.stopPropagation()}
-                  onChange={() => handleToggleOption(option)}
-                />
-                <span>{option}</span>
-              </OptionRow>
-            )
-          })}
+          {!isLoading &&
+            displayedOptions.map((option) => {
+              const optionValue = getOptionValue(option);
+              const isSelected = selections.some(
+                (item) =>
+                  String(item).toLocaleLowerCase() === String(optionValue).toLocaleLowerCase()
+              );
+              return (
+                <OptionRow
+                  key={optionValue ?? getOptionDisplay(option)}
+                  selected={isSelected}
+                  onClick={() => handleToggleOption(option)}
+                >
+                  <input
+                    type="checkbox"
+                    checked={isSelected}
+                    onClick={(e) => e.stopPropagation()}
+                    onChange={() => handleToggleOption(option)}
+                  />
+                  <span>{getOptionDisplay(option)}</span>
+                </OptionRow>
+              );
+            })}
         </OptionsList>
       </Body>
       {PUBLISHER_FILTERS.includes(title) && (

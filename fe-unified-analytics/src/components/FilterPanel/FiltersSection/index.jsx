@@ -12,10 +12,10 @@ import {
 
 const FilterOnSection = ({
   filterOptions,
-  selectedFilter,
+  selectedFilters,
   searchText,
   onSearchChange,
-  onFilterSelect,
+  onFilterToggle,
   disabled,
 }) => {
   const filteredOptions = React.useMemo(() => {
@@ -25,6 +25,8 @@ const FilterOnSection = ({
       (item.name || "").toLowerCase().includes(q)
     );
   }, [filterOptions, searchText]);
+
+  const isSelected = (item) => selectedFilters.some((f) => f.name === item.name);
 
   return (
     <StyledFilterOnSection>
@@ -38,8 +40,8 @@ const FilterOnSection = ({
             <FilterListItem
               key={item.name}
               type="button"
-              selected={selectedFilter?.name === item.name}
-              onClick={() => !disabled && onFilterSelect(item)}
+              selected={isSelected(item)}
+              onClick={() => !disabled && onFilterToggle(item)}
             >
               <span>{item.name}</span>
               <Icon name="arrow-right" height="12" width="12" />

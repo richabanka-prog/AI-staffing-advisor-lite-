@@ -28,6 +28,7 @@ const OptionsSection = ({
   options,
   selectedValues,
   onToggleOption,
+  onSelectAll,
   isLoading,
   showBanner,
 }) => {
@@ -76,9 +77,22 @@ const OptionsSection = ({
               : "Type to search or select from list"}
           </EmptyOptions>
         )}
-        {!isLoading &&
-          options?.length > 0 &&
-          options.map((option, index) => {
+        {!isLoading && options?.length > 0 && (
+          <>
+            {!!optionsSearchText?.trim() && <OptionCheckboxRow
+              key="select-all"
+              selected={false}
+              onClick={onSelectAll}
+            >
+              <input
+                type="checkbox"
+                checked={false}
+                readOnly
+                onClick={(e) => e.stopPropagation()}
+              />
+              <span>Select all matching results ({options.length})</span>
+            </OptionCheckboxRow>}
+            {options.map((option, index) => {
             const optValue = option?.value ?? option?.name ?? option;
             return (
               <OptionCheckboxRow
@@ -96,6 +110,8 @@ const OptionsSection = ({
               </OptionCheckboxRow>
             );
           })}
+          </>
+        )}
       </OptionsList>
       {showBanner && isPublisherFilter && (
         <Banner>
