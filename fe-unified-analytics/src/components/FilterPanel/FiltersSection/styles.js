@@ -63,7 +63,7 @@ export const FilterListItem = styled.button`
   font-size: 0.9rem;
   font-weight: 500;
   color: #374151;
-  background-color: ${({ selected }) => (selected ? "#f3f4f6" : "transparent")};
+  background-color: ${({ selected }) => (selected ? "#e8eaf6" : "transparent")};
   border: none;
   border-radius: 0.3rem;
   cursor: pointer;

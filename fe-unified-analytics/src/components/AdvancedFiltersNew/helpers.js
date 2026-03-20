@@ -7,6 +7,7 @@ import {
 import { DEVICE_TYPES } from "../../constants/ReportsConstants";
 
 export const HIERARCHY_FIELDS = [
+  "Client name",
   "Campaign name",
   "Job group name",
 ];
@@ -24,6 +25,16 @@ const getSuggestionsFromHierarchy = (hierarchy, filters, search, type = "campaig
       if (!!subAccountId && subAccount.id !== subAccountId) continue;
       for (const client of subAccount.clients) {
         if (!!clientId && client.id !== clientId) continue;
+        if (type.startsWith("client")) {
+         if (!search || search.trim() === "") {
+           results.push(client);
+           continue;
+         }
+         if (client.name?.toLocaleLowerCase().includes(search.toLocaleLowerCase())) {
+           results.push(client);
+         }
+         continue;
+       }
         for (const campaign of client.campaigns) {
           if (type.startsWith("campaign")) {
             if (!search || search.trim() === "") {

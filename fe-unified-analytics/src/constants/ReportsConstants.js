@@ -144,6 +144,7 @@ export const REPORTS_TABS = [
 ];
 
 export const CAMPAIGN_PERFORMANCE_ADVANCED_FILTERS = [
+  { name: "Client name", field: "clientName" },
   { name: "Campaign name", field: "campaignName" },
   { name: "Job group name", field: "jobgroupName" },
   { name: "Publisher name", field: "publisherName" },
@@ -151,6 +152,7 @@ export const CAMPAIGN_PERFORMANCE_ADVANCED_FILTERS = [
 ];
 
 export const JOB_PERFORMANCE_ADVANCED_FILTERS = [
+  { name: "Client name", field: "clientName" },
   { name: "Campaign name", field: "campaignName" },
   { name: "Job group name", field: "jobgroupName" },
   { name: "Publisher name", field: "publisherName" },
@@ -159,6 +161,7 @@ export const JOB_PERFORMANCE_ADVANCED_FILTERS = [
 ];
 
 export const JOB_SPONSORSHIP_ADVANCED_FILTERS = [
+  { name: "Client name", field: "clientName" },
   { name: "Campaign name", field: "campaignName" },
   { name: "Job group name", field: "jobgroupName" },
 ];

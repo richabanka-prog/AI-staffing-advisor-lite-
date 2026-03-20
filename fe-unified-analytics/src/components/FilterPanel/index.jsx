@@ -13,7 +13,7 @@ import {
 import { STRING_SEPARATOR } from "../../constants/AppConstants";
 import { removeDuplicateOptions } from "../../utils/helpers";
 import { MULTISELECT_FILTERS } from "../AdvancedFilters";
-import { isJobFilter } from "../AdvancedFilters/helpers";
+import { isJobFilter } from "../AdvancedFiltersNew/helpers";
 
 const DEFAULT_MATCHER = "is";
 
