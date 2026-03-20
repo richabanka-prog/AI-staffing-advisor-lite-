@@ -120,7 +120,7 @@ const PieChartWidget = ({
     return null
   }, [config?.chartWidth, bodyRef?.current])
 
-  console.log({ justify })
+  console.log({ justify, title: config?.title })
 
   return (
     <PieChartWidgetContainer isEmpty={!data?.length || !chartOptions || isEmptyData}>
