@@ -101,11 +101,11 @@ const getSeriesData = (data, config) => {
 
   const entries = [
     ...data.map((item) => ({
-      y: !config?.showLogScale ? Math.max(seriesMaxValue / 20, item.value) : Math.max(0.02, item.value),
+      y: !config?.showLogScale ? item.value + (seriesMaxValue / 5) : Math.max(0.02, item.value),
       name: item.name,
     })),
     {
-      y: !config?.showLogScale ? Math.max(seriesMaxValue / 20, data[data.length - 1].value) : Math.max(0.02, data[data.length - 1].value),
+      y: !config?.showLogScale ? data[data.length - 1].value + (seriesMaxValue / 5) : Math.max(0.02, data[data.length - 1].value),
       name: data[data.length - 1].name,
     },
   ]
@@ -117,7 +117,6 @@ const getSeriesData = (data, config) => {
       zoneAxis: "x",
       zones: data.map((_, index) => ({
         value: index + 1,
-        className: 'zone-shadow',
         color:
           data.length <= 4
             ? PARTIAL_DATA_COLORS[index]
@@ -131,70 +130,35 @@ const getSeriesData = (data, config) => {
     },
   ];
 
-  // seriesData = [
-  //   {
-  //     type: "areaspline",
-  //     data: [
-  //       ...data.map((item) => ({
-  //         y: Math.min(seriesMaxValue / 10, item.value),
-  //         name: item.name,
-  //       })),
-  //     ],
-  //     fillColor: '#4F5BC0',
-  //     fillOpacity: 0.3,
-  //     opacity: 0.3,
-  //     lineWidth: 0,
-  //     marker: {
-  //       enabled: false,
-  //     },
-  //     enableMouseTracking: false,
-  //     states: {
-  //       inactive: {
-  //         opacity: 1,
-  //       },
-  //     },
+  seriesData = [
+    {
+      type: "areaspline",
+      name: "Shadow",
+      data: entries.map(entry => {
+        const y = entry.y
+        return {
+          ...entry,
+          y: seriesMaxValue / 10
+        }
+      }),
+      fillColor: '#4F5BC0',
+      fillOpacity: 0.3,
+      opacity: 0.3,
+      lineWidth: 0,
+      marker: {
+        enabled: false,
+      },
+      enableMouseTracking: false,
+      states: {
+        inactive: {
+          opacity: 0.3,
+        },
+      },
 
-  //   },
-  //   ...seriesData,
-  // ]
+    },
+    ...seriesData,
+  ]
 
-  // if (seriesMinValue <= 0) {
-  //   seriesData.push({
-  //     type: "areaspline",
-  //     data: [
-  //       ...data.map((item) => ({
-  //         y: -seriesMaxValue / 20,
-  //         name: item.name,
-  //       })),
-  //       {
-  //         y: -seriesMaxValue / 20,
-  //         name: data[data.length - 1].name,
-  //       },
-  //     ],
-  //     enableMouseTracking: false,
-  //     zoneAxis: "x",
-  //     zones: data.map((_, index) => ({
-  //       value: index + 1,
-  //       color:
-  //         data.length <= 4
-  //           ? PARTIAL_DATA_COLORS[index]
-  //           : COMPLETE_DATA_COLORS[index],
-  //     })),
-  //     states: {
-  //       inactive: {
-  //         opacity: 1,
-  //       },
-  //     },
-  //     shadow: {
-  //       color: '#4F5BC0',
-  //       width: 10,
-  //       offsetY: -5,
-  //       opacity: 1,
-  //     },
-  //   });
-  // }
-
-  console.log({ seriesData })
   return seriesData;
 };
 
@@ -235,6 +199,7 @@ export const constructChart = ({ data, config, onLoad }) => {
     yAxis: {
       visible: false,
       min: !!config?.showLogScale ? 0.02 : 0,
+      max: seriesMaxValue * 1.23,
       legend: {
         enabled: false,
       },
@@ -248,10 +213,12 @@ export const constructChart = ({ data, config, onLoad }) => {
       followPointer: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
+        const key = this.key
+        const value = data.find(item => item.name === key).value
         return renderToStaticMarkup(
           <ChartTooltip
-            title={this.key}
-            label={formatNumberThousandSeparatedWithoutCurrency(config?.showLogScale ? this.y === 0.02 ? 0 : this.y : this.y)}
+            title={key}
+            label={formatNumberThousandSeparatedWithoutCurrency(config?.showLogScale ? this.y === 0.02 ? 0 : this.y : value)}
           />
         );
       },
@@ -261,7 +228,6 @@ export const constructChart = ({ data, config, onLoad }) => {
     },
     plotOptions: {
       series: {
-        shadow: true,
         stacking: 'normal',
       },
       areaspline: {

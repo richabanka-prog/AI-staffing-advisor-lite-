@@ -22,12 +22,6 @@ export const TitleContainer = styled.div`
 `
 export const Body = styled.div`
   flex: 1;
-
-  .highcharts-series .zone-shadow {
-    height: 20px;
-    /* filter: drop-shadow(0 -2px 12px #4F5BC0); */
-   filter: drop-shadow(0 -2px 4px #4F5BC0);
-  }
 `;
 export const Footer = styled.div`
   display: flex;
