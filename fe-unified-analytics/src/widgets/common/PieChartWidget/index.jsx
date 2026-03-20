@@ -115,7 +115,7 @@ const PieChartWidget = ({
     if (!!bodyRef?.current) {
       const { clientWidth } = bodyRef?.current
       const minWidth = (config?.chartWidth || 220) + 100
-      return clientWidth > minWidth ? "center" : "flex-start"
+      return clientWidth > ((config?.chartWidth || 220) * 2) ? "center" : "flex-start"
     }
     return null
   }, [config?.chartWidth, bodyRef?.current])
