@@ -31,7 +31,7 @@ const MultiDimensionTableHeader = ({
    return (
       <TableHeaderTitle align={align}>
          <div style={{ display: "flex", flexDirection: "column", gap: "0.15rem" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.25rem", justifyContent:align === "left" ? "flex-start" : "flex-end" }}>
                <OptionsContainer isActive={!!getSortState(dimensions[0]?.id)}>
                   <ImageContainer
                      sort={getSortState(dimensions[0]?.id)}
@@ -43,7 +43,7 @@ const MultiDimensionTableHeader = ({
                <TableHeaderTitleText>{mainLabel}</TableHeaderTitleText>
             </div>
             {dimensions[1] && (
-               <div style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
+               <div style={{ display: "flex", alignItems: "center", gap: "0.25rem", justifyContent:align === "left" ? "flex-start" : "flex-end" }}>
                   <OptionsContainer isActive={!!getSortState(dimensions[1]?.id)}>
                      <ImageContainer
                         sort={getSortState(dimensions[1]?.id)}
