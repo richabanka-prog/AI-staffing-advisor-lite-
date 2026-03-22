@@ -105,7 +105,7 @@ const PerformanceMetrics = ({
     };
   }, [columnSelections]);
 
-  const columns = useMemo(() => {
+  const { columns } = useMemo(() => {
     return getDataTableColumns({
       config,
       filters,

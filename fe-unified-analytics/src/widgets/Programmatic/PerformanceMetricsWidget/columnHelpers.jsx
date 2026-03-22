@@ -2,14 +2,12 @@ import React from "react";
 import { getValueFromCurrencyValue } from "../../../utils/helpers";
 import ProgressBar from "../../../components/common/ProgressBar";
 import Dimension from "./Dimension";
+import MultiDimensionTableHeader from "../../../components/common/MultiDimensionTableHeader";
 import {
    ProjectedSpend,
    Pacing,
    BudgetUtilization,
    SpendValue,
-   TableHeaderTitle,
-   TableHeaderTitleText,
-   TableHeaderSubText,
 } from "./styles";
 import Icon from "../../../components/common/Icon";
 import { DATE_OPTIONS } from "../../../constants/AppConstants";
@@ -110,6 +108,46 @@ const NUMERIC_COLUMN_KEYS = new Set([
    "spend", "mediaSpend", "budget", "clicks", "cpc", "applies", "cpa", "targetCpa", "cta", "cph", "hires",
    "projectedSpend", "applyStarts", "cpas", "ctas",
 ]);
+
+const MULTI_SORT_DIMENSIONS = {
+   spend: [
+      {
+         id: "value",
+         label: "Spend",
+         accessorFn: (originalRow) => originalRow?.spend,
+         sortingFn: "numericSortingFn",
+      },
+      {
+         id: "budgetUtil",
+         label: "Budget utilization %",
+         accessorFn: (originalRow) => {
+            const spend = getValueFromCurrencyValue(originalRow?.spend);
+            const budget = getValueFromCurrencyValue(originalRow?.budget);
+            return Number.isFinite(budget) && budget > 0 ? (spend / budget) * 100 : 0;
+         },
+         sortingFn: "numericSortingFn",
+      },
+   ],
+   projectedSpend: [
+      {
+         id: "value",
+         label: "Monthly projected spend",
+         accessorFn: (originalRow) => originalRow?.projectedSpend,
+         sortingFn: "numericSortingFn",
+      },
+      {
+         id: "pacing",
+         label: "Pacing %",
+         accessorFn: (originalRow) => originalRow?.pacing,
+         sortingFn: "projectedSpendByPacingSortingFn",
+      },
+   ],
+};
+
+const MULTI_DIM_HEADER_CONFIG = {
+   spend: { mainLabel: "Spend", subLabel: "Budget utilization %" },
+   projectedSpend: { mainLabel: "Monthly projected spend", subLabel: "Pacing %" },
+};
 
 function isThisMonth(filters) {
    if (!filters?.date) return false;
@@ -288,6 +326,97 @@ function getBudgetSpendCell(entity) {
    );
 }
 
+function getHeaderLabelForColumn(key, config, entityLabel) {
+   if (key === "status") return "Status";
+   if (key === "name") return entityLabel;
+   if (key === "spend") return "Spend";
+   if (key === "projectedSpend") return "Monthly projected spend";
+   return getHeaderLabel(key, { ...config, entityLabel });
+}
+
+function buildMultiDimHeader(key, multiDimConfig, align) {
+   const config = MULTI_DIM_HEADER_CONFIG[key];
+   if (!config) return null;
+   return (info) => (
+      <MultiDimensionTableHeader
+         table={info.table}
+         parentColumnId={`col-${key}`}
+         dimensions={multiDimConfig}
+         align={align}
+         mainLabel={config.mainLabel}
+         subLabel={config.subLabel}
+      />
+   );
+}
+
+function getBaseColumnProps(key, headerLabel, colDef, align) {
+   const size = colDef?.size ?? calculateColumnSize(headerLabel);
+   return {
+      id: `col-${key}`,
+      accessorKey: key,
+      backgroundColor: "#F7FAFC",
+      size,
+      minSize: calculateColumnSize(headerLabel),
+      align,
+   };
+}
+
+function renderStatusCell(row) {
+   if (row.status == null) return null;
+   return (
+      <div className="Table__left-align Table__text" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+         <Icon name={row.status === "A" ? "statusActive" : "statusPaused"} />
+      </div>
+   );
+}
+
+function renderDefaultCell(value, align) {
+   return (
+      <div className={`Table__${align}-align Table__text`}>
+         {value != null && value !== "" ? value : "-"}
+      </div>
+   );
+}
+
+function buildMultiDimColumns(key, multiDimConfig, customHeader, cellRenderer, headerLabel, colDef, align) {
+   const baseProps = getBaseColumnProps(key, headerLabel, colDef, align);
+   const displayColumn = {
+      ...baseProps,
+      header: customHeader,
+      cell: cellRenderer,
+      enableSorting: false,
+      meta: { multiSortDimensions: true },
+   };
+
+   const dimensionColumns = multiDimConfig.map((dim) => {
+      const dimColumnId = `col-${key}__${dim.id}`;
+      return {
+         id: dimColumnId,
+         accessorFn: dim.accessorFn,
+         sortingFn: dim.sortingFn,
+         header: () => null,
+         cell: () => null,
+         size: 0,
+         minSize: 0,
+         meta: { isSortDimension: true },
+      };
+   });
+
+   return [displayColumn, ...dimensionColumns];
+}
+
+function buildSingleColumn(key, customHeader, headerLabel, cellRenderer, colDef, align) {
+   const baseProps = getBaseColumnProps(key, headerLabel, colDef, align);
+   const column = {
+      ...baseProps,
+      header: customHeader ?? headerLabel,
+      cell: cellRenderer,
+   };
+   if (key === "projectedSpend") column.sortingFn = "projectedSpendByPacingSortingFn";
+   else if (NUMERIC_COLUMN_KEYS.has(key)) column.sortingFn = "numericSortingFn";
+   return column;
+}
+
 export function getDataTableColumns({
    config,
    filters,
@@ -295,7 +424,7 @@ export function getDataTableColumns({
    selections,
    onFilterChange,
 }) {
-   if (!level?.display) return [];
+   if (!level?.display) return { columns: [] };
    const visibleKeys = getVisibleColumnKeys(config, filters, level);
    const visibleSet = new Set(visibleKeys);
    const entityLabel = level?.display ?? "Entity";
@@ -323,48 +452,18 @@ export function getDataTableColumns({
 
    const columnList = orderedOptions.filter((opt) => visibleSet.has(opt.key));
 
-   return columnList.map((opt, index) => {
+   const builtColumns = columnList.flatMap((opt, index) => {
       const key = opt.key;
       const colDef = PERF_METRICS_COLUMNS.find((c) => c.key === key) || { key, size: 100 };
       const align = index < 2 ? "left" : "right";
-      let headerLabel;
-      let customHeader = null;
-      if (key === "status") {
-         headerLabel = "Status";
-      } else if (key === "name") {
-         headerLabel = entityLabel;
-      } else if (key === "spend") {
-         headerLabel = "Spend";
-         customHeader = () => (
-            <TableHeaderTitle align={align}>
-               <TableHeaderTitleText>{headerLabel}</TableHeaderTitleText>
-               <TableHeaderSubText>Budget utilization %</TableHeaderSubText>
-            </TableHeaderTitle>
-         );
-      } else if (key === "projectedSpend") {
-         headerLabel = "Monthly projected spend";
-         customHeader = () => (
-            <TableHeaderTitle align={align}>
-               <TableHeaderTitleText>{headerLabel}</TableHeaderTitleText>
-               <TableHeaderSubText>Pacing %</TableHeaderSubText>
-            </TableHeaderTitle>
-         );
-      }
-      else {
-         headerLabel = getHeaderLabel(key, { ...config, entityLabel });
-      }
+      const multiDimConfig = MULTI_SORT_DIMENSIONS[key];
+
+      const headerLabel = getHeaderLabelForColumn(key, config, entityLabel);
+      const customHeader = buildMultiDimHeader(key, multiDimConfig, align);
 
       const cellRenderer = (info) => {
          const row = info.row.original;
-         if (key === "status") {
-            const status = row.status;
-            if (status == null) return null;
-            return (
-               <div className="Table__left-align Table__text" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <Icon name={status === "A" ? "statusActive" : "statusPaused"} />
-               </div>
-            );
-         }
+         if (key === "status") return renderStatusCell(row);
          if (key === "name") {
             return (
                <div className="Table__left-align Table__text">
@@ -374,31 +473,14 @@ export function getDataTableColumns({
          }
          if (key === "spend") return getBudgetSpendCell(row);
          if (key === "projectedSpend") return getProjectedSpendCell(row);
-         const value = row[key];
-         return (
-            <div className={`Table__${align}-align Table__text`}>
-               {value != null && value !== "" ? value : "-"}
-            </div>
-         );
+         return renderDefaultCell(row[key], align);
       };
 
-      const columnDef = {
-         id: `col-${key}`,
-         accessorKey: key,
-         header: customHeader != null ? customHeader : headerLabel,
-         cell: cellRenderer,
-         backgroundColor: "#F7FAFC",
-         size: colDef?.size ? colDef?.size : calculateColumnSize(headerLabel),
-         minSize: calculateColumnSize(headerLabel),
-         align,
-      };
-
-      if (key === "projectedSpend") {
-         columnDef.sortingFn = "projectedSpendByPacingSortingFn";
-      } else if (NUMERIC_COLUMN_KEYS.has(key)) {
-         columnDef.sortingFn = "numericSortingFn";
+      if (multiDimConfig) {
+         return buildMultiDimColumns(key, multiDimConfig, customHeader, cellRenderer, headerLabel, colDef, align);
       }
-
-      return columnDef;
+      return [buildSingleColumn(key, customHeader, headerLabel, cellRenderer, colDef, align)];
    });
+
+   return { columns: builtColumns };
 }

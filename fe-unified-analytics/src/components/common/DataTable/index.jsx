@@ -74,6 +74,7 @@ const DataTable = ({
     enableColumnResizing: enableResizing,
     columnResizeMode: "onChange",
     columnResizeDirection: "ltr",
+    enableMultiSort: true,
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     ...(!enableInfiniteScroll && { getPaginationRowModel: getPaginationRowModel() }),
