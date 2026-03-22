@@ -199,7 +199,7 @@ export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Campaign",
     options: [
-      { name: "Campaign status", key: "Campaign status", size: 120, isFrozen: true },
+      { name: "Status", key: "Status", size: 80, isFrozen: true },
       { name: "Campaign name", key: "Campaign name", size: 180, isFrozen: true },
       { name: "Campaign ID", key: "Campaign ID", size: 150 }
     ]
@@ -244,7 +244,7 @@ export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Job",
     options: [
-      { name: "Job status", key: "Job status", size: 120, isFrozen: true },
+      { name: "Status", key: "Status", size: 80, isFrozen: true },
       { name: "Job title", key: "Job title", mojoKey: "title", size: 250, isFrozen: true },
       { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber", size: 300 },
       { name: "Job company", key: "Job company", mojoKey: "company" },
@@ -921,7 +921,7 @@ export const CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS = {
     {
       title: "Campaign",
       options: [
-        { name: "Campaign status", key: "Campaign status", size: 120, isFrozen: true },
+        { name: "Status", key: "Status", size: 80, isFrozen: true },
         { name: "Campaign name", key: "Campaign name" , size: 180, isFrozen: true },
       ]
     },
@@ -975,7 +975,7 @@ export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
     {
       title: "Job",
       options: [
-        { name: "Job status", key: "Job status", size: 120 , isFrozen: true},
+        { name: "Status", key: "Status", size: 80 , isFrozen: true},
         { name: "Job title", key: "Job title", mojoKey: "title", isFrozen: true },
         { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber" }
       ]

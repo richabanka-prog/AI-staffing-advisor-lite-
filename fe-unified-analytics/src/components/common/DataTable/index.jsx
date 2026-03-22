@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useState, useRef } from 'react';
 import {
   useReactTable,
   getCoreRowModel,
@@ -8,7 +8,7 @@ import {
   getSortedRowModel,
 } from "@tanstack/react-table";
 
-import { EmptyContainer, TableContainer, Thead } from './styles'
+import { EmptyContainer, TableContainer, Thead, TotalRowTr } from './styles'
 import Th from "../Th";
 import Td from "../Td";
 import EmptyText from '../EmptyText';
@@ -37,6 +37,7 @@ const DataTable = ({
   infiniteScrollThreshold = 100,
   initialRowsToShow = 25,
   rowsToLoadOnScroll = 10,
+  showTotalRow = false,
 }) => {
   const [sorting, setSorting] = useState([]);
   const [columnPinning, setColumnPinning] = useState({ left: pinnedColumns, right: [] });
@@ -57,8 +58,18 @@ const DataTable = ({
     });
   }, [onPinnedColumnsChange]);
 
+  const { dataRows, totalRow } = useMemo(() => {
+    if (showTotalRow && data?.length > 1) {
+      return {
+        dataRows: data.slice(0, -1),
+        totalRow: data[data.length - 1],
+      };
+    }
+    return { dataRows: data, totalRow: null };
+  }, [data, showTotalRow]);
+
   const table = useReactTable({
-    data,
+    data: dataRows,
     columns: cols,
     enableColumnResizing: enableResizing,
     columnResizeMode: "onChange",
@@ -82,6 +93,7 @@ const DataTable = ({
     onSortingChange: setSorting,
     onColumnPinningChange: handleColumnPinningChange,
     sortingFns: DATA_TABLE_SORTING_FNS,
+    meta: showTotalRow ? { totalRow } : undefined,
   });
 
   const allRows = table.getRowModel().rows;
@@ -171,6 +183,37 @@ const DataTable = ({
               ))}
             </tr>
           ))}
+          {showTotalRow && totalRow && (
+            <TotalRowTr>
+              {table.getLeafHeaders().map((header, index, leafHeaders) => {
+                const column = header.column;
+                const accessorFn = column.columnDef.accessorFn;
+                const value = accessorFn ? accessorFn(totalRow) : totalRow[column.id];
+                const totalCell = column.columnDef.totalCell;
+                const cellContent = totalCell
+                  ? totalCell({ value, column, table })
+                  : (value == null || value === '' ? '-' : String(value));
+
+                return (
+                  <Td
+                    key={header.id}
+                    style={{
+                      width: column.getSize(),
+                      border: '1px solid #EDF2F7',
+                      borderLeft: 'none',
+                      borderRight: index === leafHeaders.length - 1 ? 'none' : '1px solid #EDF2F7',
+                      overflow: 'hidden',
+                      ...getPinningStyles(column, false),
+                    }}
+                    isPinned={!!column.getIsPinned()}
+                    isLast={index === leafHeaders.length - 1}
+                  >
+                    {cellContent}
+                  </Td>
+                );
+              })}
+            </TotalRowTr>
+          )}
         </Thead>
         <tbody>
           {isLoading && !rows.length && (

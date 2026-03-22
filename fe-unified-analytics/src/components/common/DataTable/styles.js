@@ -112,6 +112,14 @@ export const Thead = styled.thead`
   }
 `;
 
+export const TotalRowTr = styled.tr`
+  position: sticky;
+  top: 30px;
+  z-index: 2;
+  background: #FFFFFF;
+  font-weight: 600;
+`;
+
 export const InfiniteScrollLoader = styled.div`
   display: flex;
   align-items: center;

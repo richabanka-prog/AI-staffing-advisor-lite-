@@ -77,14 +77,21 @@ const CampaignPerformanceReport = ({
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>;
           }
-          if (item.label === "Campaign status") {
-            return <div style={{ display: "flex", alignItems: "center", paddingLeft: "0.75rem" }}>
-              <Icon name={cell.getValue() === "A" ? "statusActive" : "statusPaused"} />
+          if (item.label === "Status") {
+            const status = cell.getValue();
+            if (status == null) return null;
+            return <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Icon name={status === "A" ? "statusActive" : "statusPaused"} />
             </div>
           }
           return formatted
         },
-        sortingFn: item.sortingFn || "alphanumeric",
+        totalCell: () => {
+          if(item.label === "Campaign name") {
+            return <div style={{ textAlign: "left" , fontWeight: 600}}>Total</div>
+          }
+        },
+        sortingFn: item.sortingFn || "alphanumeric"
       })),
       ...metrics.map((item, index) => ({
         header: item.label,
@@ -98,10 +105,14 @@ const CampaignPerformanceReport = ({
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: metrics[index].label, placeholder: "-", type: "standard" })}`;
           return <div style={{ textAlign: "right" }}>{formatted}</div>;
         },
-        sortingFn: "alphanumeric",
-      })),
-    ];
-  }, [data, columnSelections]);
+        totalCell: ({ value }) => {
+          const formatted = `${formatUAData({ value, currency, column: item.label, placeholder: "-", type: "standard" })}`
+          return <div style={{ textAlign: "right", fontWeight: 600}}>{formatted}</div>
+        },
+        sortingFn: "alphanumeric"
+      }))
+    ]
+  }, [data, columnSelections])
 
   useEffect(() => {
     window.dataLayer.push({
@@ -140,6 +151,7 @@ const CampaignPerformanceReport = ({
             pinnedColumns={parsePinnedColumns(columnSelections)}
             enableResizing={true}
             searchText={tableSearchText}
+            showTotalRow={true}
           />
         )
       }

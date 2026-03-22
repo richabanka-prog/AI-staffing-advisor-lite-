@@ -87,14 +87,21 @@ const JobPerformanceReport = ({
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>;
           }
-          if (item.label === "Job status") {
+          if (item.label === "Status") {
+            const status = cell.getValue();
+            if (status == null) return null;
             return <div style={{ display: "flex", alignItems: "center", paddingLeft: "0.75rem" }}>
-              <Icon name={cell.getValue() === "A" ? "statusActive" : "statusPaused"} />
+              <Icon name={status === "A" ? "statusActive" : "statusPaused"} />
             </div>
           }
           return (index === 0 || index === 1) ? <div>{formatted}</div> : formatted
         },
-        sortingFn: item.sortingFn || "alphanumeric",
+        totalCell: () => {
+          if(item.label === "Job title") {
+            return <div style={{ textAlign: "left" , fontWeight: 600}}>Total</div>
+          }
+        },
+        sortingFn: item.sortingFn || "alphanumeric"
       })),
       ...metrics.map(item => ({
         header: item.label,
@@ -140,10 +147,14 @@ const JobPerformanceReport = ({
           }
           return <div style={{ textAlign: "right" }}>{formatted}</div>;
         },
-        sortingFn: "alphanumeric",
-      })),
-    ];
-  }, [data, columnSelections, searchParams]);
+        totalCell: ({ value }) => {
+          const formatted = `${formatUAData({ value, currency, column: item.label, placeholder: "-", type: "standard" })}`
+          return <div style={{ textAlign: "right", fontWeight: 600}}>{formatted}</div>
+        },
+        sortingFn: "alphanumeric"
+      }))
+    ]
+  }, [data, columnSelections, searchParams])
 
   useEffect(() => {
     window.dataLayer.push({
@@ -182,6 +193,7 @@ const JobPerformanceReport = ({
             pinnedColumns={parsePinnedColumns(columnSelections)}
             enableResizing={true}
             searchText={tableSearchText}
+            showTotalRow={true}
           />
         )
       }

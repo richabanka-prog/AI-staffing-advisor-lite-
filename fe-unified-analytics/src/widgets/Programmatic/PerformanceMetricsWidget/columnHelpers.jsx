@@ -357,9 +357,11 @@ export function getDataTableColumns({
       const cellRenderer = (info) => {
          const row = info.row.original;
          if (key === "status") {
+            const status = row.status;
+            if (status == null) return null;
             return (
-               <div className="Table__left-align Table__text" style={{ display: "flex", alignItems: "center", paddingLeft: "0.75rem" }}>
-                  <Icon name={row.status === "A" ? "statusActive" : "statusPaused"} />
+               <div className="Table__left-align Table__text" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Icon name={status === "A" ? "statusActive" : "statusPaused"} />
                </div>
             );
          }
