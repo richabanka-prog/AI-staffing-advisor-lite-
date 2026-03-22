@@ -17,7 +17,6 @@ export const FilterPanelContainer = styled.div`
 export const PanelBody = styled.div`
   display: flex;
   flex-direction: row;
-  padding: 0 12px;
 `;
 
 export const PanelFooter = styled.div`
@@ -27,7 +26,7 @@ export const PanelFooter = styled.div`
   gap: 0.5rem;
   padding: 0.75rem 1rem;
   border-top: 1px solid #e5e7eb;
-  background-color: #fafafa;
+  background-color: #fff;
   border-radius: 0 0 0.5rem 0.5rem;
 `;
 

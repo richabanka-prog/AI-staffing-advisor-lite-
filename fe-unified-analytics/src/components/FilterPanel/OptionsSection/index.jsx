@@ -28,7 +28,7 @@ const OptionsSection = ({
   options,
   selectedValues,
   onToggleOption,
-  onSelectAll,
+  onToggleSelectAll,
   isLoading,
   showBanner,
 }) => {
@@ -54,6 +54,7 @@ const OptionsSection = ({
           placeholder="Is"
           onChange={(option) => onMatcherChange(option.value)}
           showSelected={true}
+          dropdownButtonStyle={{minWidth: "0.5rem"}}
         />
         <OptionsSearchWrap>
           <SearchBox
@@ -79,19 +80,29 @@ const OptionsSection = ({
         )}
         {!isLoading && options?.length > 0 && (
           <>
-            {!!optionsSearchText?.trim() && <OptionCheckboxRow
-              key="select-all"
-              selected={false}
-              onClick={onSelectAll}
-            >
-              <input
-                type="checkbox"
-                checked={false}
-                readOnly
-                onClick={(e) => e.stopPropagation()}
-              />
-              <span>Select all matching results ({options.length})</span>
-            </OptionCheckboxRow>}
+            {!!optionsSearchText?.trim() && (() => {
+              const allDisplayedSelected = options.every((opt) =>
+                selectedValues.includes(opt?.value ?? opt?.name ?? opt)
+              );
+              return (
+                <OptionCheckboxRow
+                  key="select-all"
+                  selected={allDisplayedSelected}
+                  onClick={onToggleSelectAll}
+                >
+                  <input
+                    type="checkbox"
+                    checked={allDisplayedSelected}
+                    readOnly
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleSelectAll();
+                    }}
+                  />
+                  <span>Select all matching results ({options.length})</span>
+                </OptionCheckboxRow>
+              );
+            })()}
             {options.map((option, index) => {
             const optValue = option?.value ?? option?.name ?? option;
             return (

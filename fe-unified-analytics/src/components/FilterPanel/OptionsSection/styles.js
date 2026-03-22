@@ -17,11 +17,9 @@ export const OptionsSection = styled(Section)`
 `;
 
 export const SectionHeader = styled.div`
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 600;
   color: #718096;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   margin-bottom: 0.5rem;
   padding: 0.75rem 1.5rem;
   border-bottom: 1px solid #E2E8F0;
@@ -66,7 +64,7 @@ export const OptionCheckboxRow = styled.div`
   padding: 0.5rem 0.75rem;
   font-size: 0.9rem;
   font-weight: 400;
-  color: #374151;
+  color: #3D4759;
   background-color: ${({ selected }) => (selected ? "#e8eaf6" : "transparent")};
   border-radius: 0.3rem;
   cursor: pointer;

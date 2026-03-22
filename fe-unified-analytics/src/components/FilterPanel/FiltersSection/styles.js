@@ -24,11 +24,9 @@ export const FilterOnSectionContentContainer = styled.div`
 `;
 
 export const SectionHeader = styled.div`
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 600;
   color: #718096;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   padding: 0.75rem 1.5rem;
   border-bottom: 1px solid #E2E8F0;
 `;
@@ -62,7 +60,7 @@ export const FilterListItem = styled.button`
   text-align: left;
   font-size: 0.9rem;
   font-weight: 500;
-  color: #374151;
+  color: #252F3F;
   background-color: ${({ selected }) => (selected ? "#e8eaf6" : "transparent")};
   border: none;
   border-radius: 0.3rem;
@@ -70,7 +68,7 @@ export const FilterListItem = styled.button`
   min-width: 0;
 
   &:hover {
-    background-color: #f9fafb;
+    background-color: ${({ selected }) => (selected ? "#e8eaf6" : "#f9fafb")};
   }
 
   span {

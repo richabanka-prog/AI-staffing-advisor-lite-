@@ -85,16 +85,25 @@ const AutocompleteSearch = ({
 
   const displayedOptions = useMemo(() => {
     if (!Array.isArray(suggestions)) return [];
-    if (!searchText?.trim()) return suggestions;
-    const q = searchText.toLowerCase().trim();
-    return suggestions.filter((option) => {
-      const display =
-        typeof option === "object" && option !== null
-          ? (option[displayKey] ?? option[valueKey] ?? "")
-          : String(option);
-      return String(display).toLowerCase().includes(q);
-    });
-  }, [suggestions, searchText, displayKey, valueKey]);
+    const filtered = !searchText?.trim()
+      ? suggestions
+      : suggestions.filter((option) => {
+          const display =
+            typeof option === "object" && option !== null
+              ? (option[displayKey] ?? option[valueKey] ?? "")
+              : String(option);
+          return String(display).toLowerCase().includes(searchText.toLowerCase().trim());
+        });
+    const isOptionSelected = (opt) => {
+      const val = getOptionValue(opt);
+      return selections.some(
+        (s) => String(s).toLocaleLowerCase() === String(val).toLocaleLowerCase()
+      );
+    };
+    const selected = filtered.filter(isOptionSelected);
+    const unselected = filtered.filter((opt) => !isOptionSelected(opt));
+    return [...selected, ...unselected];
+  }, [suggestions, searchText, displayKey, valueKey, selections]);
 
   useEffect(() => {
     if (!!selected) {
@@ -136,7 +145,7 @@ const AutocompleteSearch = ({
                 setSelections(selected.value.split(STRING_SEPARATOR))
               }
             }}
-            dropdownButtonStyle={{ minWidth: "5.5rem", padding: "0.5rem 0.75rem" }}
+            dropdownButtonStyle={{ minWidth: "0.5rem", padding: "0.5rem 0.75rem" }}
             customOptionsContainerStyle={{ minWidth: "8rem" }}
           />
           <SearchWrap>

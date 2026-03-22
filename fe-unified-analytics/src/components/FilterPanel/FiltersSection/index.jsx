@@ -13,6 +13,7 @@ import {
 const FilterOnSection = ({
   filterOptions,
   selectedFilters,
+  activeFilter,
   searchText,
   onSearchChange,
   onFilterToggle,
@@ -26,7 +27,9 @@ const FilterOnSection = ({
     );
   }, [filterOptions, searchText]);
 
-  const isSelected = (item) => selectedFilters.some((f) => f.name === item.name);
+  const isSelected = (item) =>
+    activeFilter?.name === item.name ||
+    selectedFilters.some((f) => f.name === item.name);
 
   return (
     <StyledFilterOnSection>

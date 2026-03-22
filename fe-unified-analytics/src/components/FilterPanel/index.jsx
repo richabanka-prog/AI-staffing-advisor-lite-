@@ -99,15 +99,18 @@ const FilterPanel = ({
     });
   };
 
-  const handleSelectAll = () => {
+  const handleToggleSelectAll = () => {
     if (!displayFilter || !options?.length) return;
     const allValues = options.map((opt) =>
       (typeof opt === "object" && opt !== null ? opt?.value ?? opt?.name : opt) ?? String(opt)
     );
     setSelectedOptionsByFilter((prev) => {
       const current = prev[displayFilter.name] ?? [];
-      const merged = [...new Set([...current, ...allValues])];
-      return { ...prev, [displayFilter.name]: merged };
+      const allDisplayedSelected = allValues.every((val) => current.includes(val));
+      const next = allDisplayedSelected
+        ? current.filter((v) => !allValues.includes(v))
+        : [...new Set([...current, ...allValues])];
+      return { ...prev, [displayFilter.name]: next };
     });
   };
 
@@ -171,6 +174,7 @@ const FilterPanel = ({
         <FilterOnSection
           filterOptions={filterOptions}
           selectedFilters={selectedFilters}
+          activeFilter={activeFilter}
           searchText={filterOnSearchText}
           onSearchChange={setFilterOnSearchText}
           onFilterToggle={handleFilterToggle}
@@ -185,7 +189,7 @@ const FilterPanel = ({
           options={options}
           selectedValues={currentSelectedOptions}
           onToggleOption={handleToggleOption}
-          onSelectAll={handleSelectAll}
+          onToggleSelectAll={handleToggleSelectAll}
           isLoading={!isMultiSelectFilter && isJobSuggestionsLoading}
           showBanner={true}
         />
