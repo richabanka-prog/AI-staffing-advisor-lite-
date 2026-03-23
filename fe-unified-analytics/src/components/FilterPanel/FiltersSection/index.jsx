@@ -12,7 +12,7 @@ import {
 
 const FilterOnSection = ({
   filterOptions,
-  selectedFilters,
+  selectedOptionsByFilter = {},
   activeFilter,
   searchText,
   onSearchChange,
@@ -27,10 +27,6 @@ const FilterOnSection = ({
     );
   }, [filterOptions, searchText]);
 
-  const isSelected = (item) =>
-    activeFilter?.name === item.name ||
-    selectedFilters.some((f) => f.name === item.name);
-
   return (
     <StyledFilterOnSection>
       <SectionHeader>Filter on</SectionHeader>
@@ -39,17 +35,20 @@ const FilterOnSection = ({
           <SearchBox placeholder="Search" value={searchText} onChange={onSearchChange} />
         </FilterOnSearchWrap>
         <FilterList>
-          {filteredOptions.map((item) => (
-            <FilterListItem
-              key={item.name}
-              type="button"
-              selected={isSelected(item)}
-              onClick={() => !disabled && onFilterToggle(item)}
-            >
-              <span>{item.name}</span>
-              <Icon name="arrow-right" height="12" width="12" />
-            </FilterListItem>
-          ))}
+          {filteredOptions.map((item) => {
+            const count = (selectedOptionsByFilter[item.name] ?? []).length;
+            return (
+              <FilterListItem
+                key={item.name}
+                type="button"
+                active={activeFilter?.name === item.name}
+                onClick={() => !disabled && onFilterToggle(item)}
+              >
+                <span>{item.name}{count > 0 ? ` (${count})` : ""}</span>
+                <Icon name="arrow-right" height="12" width="12" />
+              </FilterListItem>
+            );
+          })}
         </FilterList>
       </FilterOnSectionContentContainer>
     </StyledFilterOnSection>

@@ -173,7 +173,7 @@ const FilterPanel = ({
       <PanelBody>
         <FilterOnSection
           filterOptions={filterOptions}
-          selectedFilters={selectedFilters}
+          selectedOptionsByFilter={selectedOptionsByFilter}
           activeFilter={activeFilter}
           searchText={filterOnSearchText}
           onSearchChange={setFilterOnSearchText}

@@ -61,14 +61,14 @@ export const FilterListItem = styled.button`
   font-size: 0.9rem;
   font-weight: 500;
   color: #252F3F;
-  background-color: ${({ selected }) => (selected ? "#e8eaf6" : "transparent")};
+  background-color: ${({ active }) => (active ? "#e8eaf6" : "transparent")};
   border: none;
   border-radius: 0.3rem;
   cursor: pointer;
   min-width: 0;
 
   &:hover {
-    background-color: ${({ selected }) => (selected ? "#e8eaf6" : "#f9fafb")};
+    background-color: ${({ active }) => (active ? "#e8eaf6" : "#f9fafb")};
   }
 
   span {
