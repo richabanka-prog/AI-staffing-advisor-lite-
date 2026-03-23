@@ -421,8 +421,8 @@ const Pages = () => {
 
   const conversationChatbotAPIVersion = (() => {
     if (!demoAccounts?.length || !globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return "v1";
-    return demoAccounts.includes(globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) ? "v4" : "v1";
-  })();
+    return demoAccounts.includes(globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) ? "v6" : "v6";
+  })()
 
   const isError = isUserDetailsError || isProductsError || isUserMetadataError || isDashboardsError;
   const isLoading =
@@ -472,9 +472,9 @@ const Pages = () => {
           redirect={
             isConvAIFeedbackRoute
               ? {
-                  conversationId: convAiRedirectParams?.conversationId || " ",
-                  messageId: convAiRedirectParams?.messageId || "",
-                }
+                conversationId: convAiRedirectParams?.conversationId || " ",
+                messageId: convAiRedirectParams?.messageId || "",
+              }
               : null
           }
           apiVersion={conversationChatbotAPIVersion}
@@ -490,8 +490,8 @@ const Pages = () => {
           }}
           isOpen={
             isConvAIFeedbackRoute &&
-            !!convAiRedirectParams?.conversationId &&
-            isChatbotOpenInitially
+              !!convAiRedirectParams?.conversationId &&
+              isChatbotOpenInitially
               ? true
               : isChatbotOpen
           }
