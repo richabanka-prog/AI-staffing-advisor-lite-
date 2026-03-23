@@ -84,9 +84,9 @@ export const parseFunnelData = ({ data, config, sortOrder }) => {
         drop,
         diff: !!config?.parseDiffFromPrevious
           ? formatDiff({
-              diff: getDiffValue(item[dataConfig.diffKey]),
-              suffix: diffSuffix,
-            })
+            diff: getDiffValue(item[dataConfig.diffKey]),
+            suffix: diffSuffix,
+          })
           : null,
       };
     }),
@@ -147,7 +147,7 @@ const getSeriesData = (data, config) => {
           y: seriesMaxValue / 10,
         };
       }),
-      fillColor: "#4F5BC0",
+      fillColor: '#4F5BC099',
       fillOpacity: 0.3,
       opacity: 0.3,
       lineWidth: 0,

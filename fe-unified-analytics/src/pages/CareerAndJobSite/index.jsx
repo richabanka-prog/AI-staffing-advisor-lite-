@@ -60,11 +60,17 @@ const CareerAndJobSite = () => {
   let location = useLocation();
   let navigate = useNavigate();
 
-  const { hierarchy, products, dashboards } = useGlobalDataStore(
+  const {
+    hierarchy,
+    products,
+    dashboards,
+    demoAccounts,
+  } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
       dashboards: state.dashboards,
+      demoAccounts: state.demoAccounts,
     }))
   );
 
@@ -124,16 +130,16 @@ const CareerAndJobSite = () => {
       ...localFilters,
       ...(!!campaigns?.length &&
         selectedTab === TAB_OPTIONS[0]?.title && {
-          campaigns: JSON.stringify(
-            processCampaignsAndSources({ entityList: campaigns, key: CAREER_SITE_CAMPAIGNS_KEY })
-          ),
-        }),
+        campaigns: JSON.stringify(
+          processCampaignsAndSources({ entityList: campaigns, key: CAREER_SITE_CAMPAIGNS_KEY })
+        ),
+      }),
       ...(!!sources?.length &&
         selectedTab === TAB_OPTIONS[0]?.title && {
-          sources: JSON.stringify(
-            processCampaignsAndSources({ entityList: sources, key: CAREER_SITE_SOURCES_KEY })
-          ),
-        }),
+        sources: JSON.stringify(
+          processCampaignsAndSources({ entityList: sources, key: CAREER_SITE_SOURCES_KEY })
+        ),
+      }),
       ...(selectedTab === TAB_OPTIONS[0]?.title && { defaultCountry }),
     };
     return combined;
@@ -262,15 +268,26 @@ const CareerAndJobSite = () => {
   }, [location.pathname]);
 
   useEffect(() => {
+    const accountId = globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID];
+    const isDemoAccount = demoAccounts.includes(accountId);
+    if (isDemoAccount && selectedTab === TAB_OPTIONS[1]?.title) {
+      handleTabChange(TAB_OPTIONS[0]);
+    }
+  }, [demoAccounts, globalFilters, selectedTab])
+
+  useEffect(() => {
     Mixpanel.trackEvent("Career and Job Site Analytics Opened", {});
   }, []);
 
-  const doesBothCsJsExist =
-    products?.filter((item) =>
-      [CAREER_SITE_IDENTIFIERS.productKey, JOB_SITE_IDENTIFIERS.productKey].includes(
-        item.productKey
-      )
-    )?.length == 2;
+  const doesBothCsJsExist = (() => {
+    const accountId = globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID];
+    const isDemoAccount = demoAccounts.includes(accountId);
+    if (!isDemoAccount) {
+      return products?.filter(item => [CAREER_SITE_IDENTIFIERS.productKey, JOB_SITE_IDENTIFIERS.productKey].includes(item.productKey))?.length == 2
+    } else {
+      return false
+    }
+  })()
 
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters);
@@ -330,9 +347,9 @@ const CareerAndJobSite = () => {
                       filters={
                         !!widget?.buildFilterProps
                           ? widget?.buildFilterProps({
-                              filters: combinedFilters,
-                              config: configs[widget.widgetId],
-                            })
+                            filters: combinedFilters,
+                            config: configs[widget.widgetId],
+                          })
                           : null
                       }
                       onFilterChange={handleFilterChange}
