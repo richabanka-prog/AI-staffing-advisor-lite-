@@ -39,7 +39,7 @@ const EmbeddedDashboard = ({
     let lookerUrl = LOOKER_URL || "";
     lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
     if (!!embedURL && !inInit && !dashboard) {
-      console.log("Initialising dashboard with embed url", embedURL, inInit, dashboard);
+      console.log("Initialising dashboard with embedurl", embedURL, inInit, dashboard);
       toggleInInit(true)
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithUrl(embedURL)

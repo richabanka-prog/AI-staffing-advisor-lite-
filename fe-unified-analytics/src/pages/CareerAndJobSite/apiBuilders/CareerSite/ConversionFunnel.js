@@ -108,7 +108,7 @@ export const CONFIG = {
     }
   ],
   "chartHeight": 220,
-  "showLogScale": true
+  "showLogScale": false
 }
 
 export const CONVERSION_FUNNEL_CONFIG_MAP = {

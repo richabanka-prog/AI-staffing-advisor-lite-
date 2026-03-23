@@ -111,7 +111,9 @@ export const CONFIG = {
       "globalKey": "diversity",
       "localKey": "diversity"
     },
-  ]
+  ],
+  "chartHeight": 250,
+  "chartWidth": 250,
 }
 
 export const DIVERSITY_CONFIG_MAP = {

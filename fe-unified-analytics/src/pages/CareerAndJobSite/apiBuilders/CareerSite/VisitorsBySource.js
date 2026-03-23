@@ -96,8 +96,8 @@ export const CONFIG = {
     }
   ],
   "orientation": "horizontal",
-  "chartHeight": 150,
-  chartWidth: 150,
+  "chartHeight": 200,
+  chartWidth: 200,
 }
 
 export const VISITORS_BY_SOURCE_CONFIG_MAP = {

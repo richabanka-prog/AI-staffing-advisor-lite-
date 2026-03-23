@@ -164,7 +164,7 @@ export const TABLE_CONFIG = {
   "currencyKey": "Currency",
   "columns": [
     {
-      "title": "Joveo State",
+      "title": "State",
       "key": "Joveo State",
     },
     {

@@ -156,10 +156,10 @@ export const constructTimeChart = ({
     colorAxis: {
       stops: [
         [0, "#E8E8E8"],
-        [0.25, "#CED5FF"],
-        [0.5, "#9FAEFF"],
-        [0.75, "#6C7FEE"],
-        [1, "#485ABB"],
+        [0.25, "#9FAEFF"],
+        [0.5, "#6C7FEE"],
+        [0.75, "#485ABB"],
+        [1, "#3F51B5"],
       ],
       visible: colorAxisRequired,
       min: 0,

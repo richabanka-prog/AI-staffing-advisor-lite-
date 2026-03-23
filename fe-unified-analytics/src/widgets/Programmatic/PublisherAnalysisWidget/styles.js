@@ -70,7 +70,7 @@ export const Circle = styled.div`
     margin: 0 auto;
     font-weight: 400;
     font-size: 0.8rem;
-    color: rgba(0, 0, 0, 0.7);
+    color: rgba(255, 255, 255, 1);
     z-index: 0;
     text-align: center;
   }

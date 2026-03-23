@@ -31,7 +31,7 @@ export const Body = styled.div`
   }
 
   ${LineChartWithBreakupContent} {
-    gap: 1.5rem;
+    gap: 3.5rem;
   }
 
   ${BreakupChartContainer} {
