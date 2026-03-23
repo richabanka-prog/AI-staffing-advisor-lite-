@@ -96,7 +96,7 @@ export const geographicDistributionConfig = {
     {
       "display": "dynamicTitle",
       "filterType": "metricFilter",
-      "metricKey": "metricKey",
+      "key": "key",
       "isProgressValue": true,
       "type": "dynamic",
       "columnWidth": "20%",
@@ -105,7 +105,7 @@ export const geographicDistributionConfig = {
     {
       "display": "Trend",
       "filterType": "metricFilter",
-      "metricKey": "diffKey",
+      "key": "Diff",
       "diffType": "percentage",
       "type": "diff",
       "isProgressValue": true,

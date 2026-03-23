@@ -130,7 +130,7 @@ export const WIDGET_CONFIG = {
   showTitle: true,
   title: "Hiring funnel",
   viewMore: false,
-  showLogScale: true,
+  showLogScale: false,
   "currencyKey": "Currency",
   dataConfig: {
     "titleKey": "Metric",

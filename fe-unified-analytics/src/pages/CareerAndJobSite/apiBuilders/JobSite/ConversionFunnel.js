@@ -82,7 +82,7 @@ export const CONFIG = {
     "dropKey": "Drop from previous state",
   },
   "chartHeight": 240,
-  "showLogScale": true
+  "showLogScale": false
 }
 
 export const CONVERSION_FUNNEL_CONFIG_MAP = {

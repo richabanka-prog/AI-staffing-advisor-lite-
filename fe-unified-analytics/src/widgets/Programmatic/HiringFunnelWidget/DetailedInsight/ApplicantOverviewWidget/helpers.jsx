@@ -8,8 +8,8 @@ const RightAlign = ({ children }) => (
 );
 
 const HighlightCell = ({ children, highlight }) => (
-  <div style={{ 
-    textAlign: "right", 
+  <div style={{
+    textAlign: "right",
     flex: 1,
     color: highlight ? "#DC2626" : "inherit",
     fontWeight: highlight ? 500 : 400
@@ -37,7 +37,7 @@ export const getColumns = (config, data) => {
     cell: (cell) => {
       const value = cell.getValue();
       const rowData = cell.row.original;
-      
+
       if (value === null || value === undefined || value === "") {
         if (NUMBER_TYPES.includes(col.type)) {
           return <RightAlign>-</RightAlign>;
@@ -46,10 +46,20 @@ export const getColumns = (config, data) => {
       }
 
       // Check if this cell should be highlighted (low values)
-      const shouldHighlight = col.highlight && 
-        typeof value === "number" && 
-        value < (col.highlightThreshold || 150);
+      const shouldHighlight = (() => {
+        const values = data.map(item => col.type === "percentage" ? parseFloat(item?.[col.key]?.replace("%", "") || 0) : item?.[col.key] || 0);
+        const median = values.reduce((acc, val) => acc + parseFloat(val || 0), 0) / values.length;
+        const value = col.type === "percentage" ? parseFloat(cell.getValue()?.replace("%", "") || 0) : cell.getValue() || 0;
+        return value <= (0.5 * median);
+      })()
 
+      if (shouldHighlight) {
+        return (
+          <HighlightCell highlight={true}>
+            {formatNumberThousandSeparatedWithoutCurrency(cell.getValue())}
+          </HighlightCell>
+        );
+      }
       if (col.type === "percentage") {
         const displayValue = typeof value === "string" ? value : `${value}%`;
         return <RightAlign>{displayValue}</RightAlign>;
@@ -58,14 +68,7 @@ export const getColumns = (config, data) => {
       if (col.type === "number") {
         const numValue = parseFloat(value);
         if (isNaN(numValue)) return <RightAlign>-</RightAlign>;
-        
-        if (shouldHighlight) {
-          return (
-            <HighlightCell highlight={true}>
-              {formatNumberThousandSeparatedWithoutCurrency(numValue)}
-            </HighlightCell>
-          );
-        }
+
         return <RightAlign>{formatNumberThousandSeparatedWithoutCurrency(numValue)}</RightAlign>;
       }
 
@@ -77,7 +80,7 @@ export const getColumns = (config, data) => {
 
 export const getCountriesList = (data, countryKey) => {
   if (!data?.length || !countryKey) return [];
-  
+
   const countries = [...new Set(data.map(item => item[countryKey]))].filter(Boolean);
   return countries.map(country => ({
     key: country,

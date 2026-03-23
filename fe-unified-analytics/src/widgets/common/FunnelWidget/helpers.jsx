@@ -95,28 +95,22 @@ const getSeriesData = (data, config) => {
     return null;
   }
 
+  const seriesMinValue = Math.min(...data.map((dataObj) => dataObj.value));
+
+  const seriesMaxValue = Math.max(...data.map((dataObj) => dataObj.value));
+
   const entries = [
     ...data.map((item) => ({
-      y:
-        item.value === 0
-          ? config?.showLogScale
-            ? 0.02
-            : item.value
-          : item.value,
+      y: !config?.showLogScale ? item.value + (seriesMaxValue / 5) : Math.max(0.02, item.value),
       name: item.name,
     })),
     {
-      y:
-        data[data.length - 1].value === 0
-          ? config?.showLogScale
-            ? 0.02
-            : data[data.length - 1].value
-          : data[data.length - 1].value,
+      y: !config?.showLogScale ? data[data.length - 1].value + (seriesMaxValue / 5) : Math.max(0.02, data[data.length - 1].value),
       name: data[data.length - 1].name,
     },
   ]
 
-  const seriesData = [
+  let seriesData = [
     {
       type: "areaspline",
       data: entries,
@@ -136,39 +130,34 @@ const getSeriesData = (data, config) => {
     },
   ];
 
-  const seriesMinValue = Math.min(...data.map((dataObj) => dataObj.value));
-
-  const seriesMaxValue = Math.max(...data.map((dataObj) => dataObj.value));
-
-  if (seriesMinValue <= 0) {
-    seriesData.push({
+  seriesData = [
+    {
       type: "areaspline",
-      data: [
-        ...data.map((item) => ({
-          y: -seriesMaxValue / 20,
-          name: item.name,
-        })),
-        {
-          y: -seriesMaxValue / 20,
-          name: data[data.length - 1].name,
-        },
-      ],
-      enableMouseTracking: false, // Disable hover for this series
-      zoneAxis: "x",
-      zones: data.map((_, index) => ({
-        value: index + 1,
-        color:
-          data.length <= 4
-            ? PARTIAL_DATA_COLORS[index]
-            : COMPLETE_DATA_COLORS[index],
-      })),
+      name: "Shadow",
+      data: entries.map(entry => {
+        const y = entry.y
+        return {
+          ...entry,
+          y: seriesMaxValue / 10
+        }
+      }),
+      fillColor: '#4F5BC0',
+      fillOpacity: 0.3,
+      opacity: 0.3,
+      lineWidth: 0,
+      marker: {
+        enabled: false,
+      },
+      enableMouseTracking: false,
       states: {
         inactive: {
-          opacity: 1,
+          opacity: 0.3,
         },
       },
-    });
-  }
+
+    },
+    ...seriesData,
+  ]
 
   return seriesData;
 };
@@ -193,11 +182,11 @@ export const constructChart = ({ data, config, onLoad }) => {
       text: "",
     },
     xAxis: {
-      // plotLines: data.map((item, index) => ({
-      //   value: index + 1,
-      //   color: "#CBD5E0",
-      //   width: 1,
-      // })),
+      plotLines: data.map((item, index) => ({
+        value: index + 1,
+        color: "#CBD5E0",
+        width: 1,
+      })),
       lineWidth: 0,
       tickLength: 0,
       minPadding: 0,
@@ -209,7 +198,8 @@ export const constructChart = ({ data, config, onLoad }) => {
     },
     yAxis: {
       visible: false,
-      min: !!config?.showLogScale ? 0.01 : 0 - seriesMaxValue / 20,
+      min: !!config?.showLogScale ? 0.02 : 0,
+      max: seriesMaxValue * 1.23,
       legend: {
         enabled: false,
       },
@@ -223,10 +213,12 @@ export const constructChart = ({ data, config, onLoad }) => {
       followPointer: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
+        const key = this.key
+        const value = data.find(item => item.name === key).value
         return renderToStaticMarkup(
           <ChartTooltip
-            title={this.key}
-            label={formatNumberThousandSeparatedWithoutCurrency(config?.showLogScale ? this.y === 0.02 ? 0 : this.y : this.y)}
+            title={key}
+            label={formatNumberThousandSeparatedWithoutCurrency(config?.showLogScale ? this.y === 0.02 ? 0 : this.y : value)}
           />
         );
       },
@@ -235,6 +227,9 @@ export const constructChart = ({ data, config, onLoad }) => {
       enabled: false,
     },
     plotOptions: {
+      series: {
+        stacking: 'normal',
+      },
       areaspline: {
         marker: {
           enabled: false,

@@ -18,7 +18,7 @@ export const Header = styled.div`
 export const Body = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 3.5rem;
   flex: 1;
   height: 100%;
 `;

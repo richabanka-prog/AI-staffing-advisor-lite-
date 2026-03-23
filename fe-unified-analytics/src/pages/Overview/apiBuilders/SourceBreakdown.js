@@ -102,8 +102,8 @@ export const CONFIG = {
     }
   ],
   "orientation": "vertical",
-  "chartHeight": 220,
-  "chartWidth": 220,
+  "chartHeight": 250,
+  "chartWidth": 250,
 }
 
 export const SOURCE_BREAKDOWN_CONFIG_MAP = {

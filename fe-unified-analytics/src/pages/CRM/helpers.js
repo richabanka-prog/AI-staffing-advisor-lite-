@@ -17,7 +17,7 @@ const CRM_LOCATIONS_KEY = "Country"
 const WIDGET_LOCAL_FILTERS = {
   campaigns: "",
   breakdownByMetric: "total^_candidates",
-  talentPoolTrendMetric: "total^_candidates",
+  talentPoolTrendMetric: "new^_candidates",
   talentPoolTrendLocation: "",
   outreachToApplyCampaign: "-NULL",
   campaignBreakdownSort: "All",
