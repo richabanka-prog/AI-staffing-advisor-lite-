@@ -85,25 +85,15 @@ const AutocompleteSearch = ({
 
   const displayedOptions = useMemo(() => {
     if (!Array.isArray(suggestions)) return [];
-    const filtered = !searchText?.trim()
-      ? suggestions
-      : suggestions.filter((option) => {
-          const display =
-            typeof option === "object" && option !== null
-              ? (option[displayKey] ?? option[valueKey] ?? "")
-              : String(option);
-          return String(display).toLowerCase().includes(searchText.toLowerCase().trim());
-        });
-    const isOptionSelected = (opt) => {
-      const val = getOptionValue(opt);
-      return selections.some(
-        (s) => String(s).toLocaleLowerCase() === String(val).toLocaleLowerCase()
-      );
-    };
-    const selected = filtered.filter(isOptionSelected);
-    const unselected = filtered.filter((opt) => !isOptionSelected(opt));
-    return [...selected, ...unselected];
-  }, [suggestions, searchText, displayKey, valueKey, selections]);
+    if (!searchText?.trim()) return suggestions;
+    return suggestions.filter((option) => {
+      const display =
+        typeof option === "object" && option !== null
+          ? (option[displayKey] ?? option[valueKey] ?? "")
+          : String(option);
+      return String(display).toLowerCase().includes(searchText.toLowerCase().trim());
+    });
+  }, [suggestions, searchText, displayKey, valueKey]);
 
   useEffect(() => {
     if (!!selected) {

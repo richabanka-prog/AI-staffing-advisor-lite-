@@ -17,6 +17,7 @@ import { useFetchJobsSuggestions } from "../../api/jobs";
 import Mixpanel from "../../services/MixPanel";
 import { getScreenName, removeDuplicateOptions } from "../../utils/helpers";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { STRING_SEPARATOR } from "../../constants/AppConstants";
 import {
   getSuggestions,
   buildParams,
@@ -205,15 +206,30 @@ const AdvancedFiltersNew = ({
 
   const getSuggestionsForFilter = (filter) => {
     if (!filter?.name) return [];
+    let list = [];
     if (MULTISELECT_FILTERS?.find((item) => item.name === filter.name)) {
-      const opts = MULTISELECT_FILTERS.find((item) => item.name === filter.name).options;
-      return opts;
+      list = MULTISELECT_FILTERS.find((item) => item.name === filter.name).options;
+    } else if (isJobFilter(filter) && !fetchSuggestionsFromParent) {
+      list = removeDuplicateOptions(jobSuggestions);
+    } else {
+      list = removeDuplicateOptions(suggestions);
     }
-    if (isJobFilter(filter) && !fetchSuggestionsFromParent) {
-      return removeDuplicateOptions(jobSuggestions);
-    }
-    return removeDuplicateOptions(suggestions);
-  }
+    if (!list?.length || !clickedLabel?.value?.trim()) return list;
+    // Keeping the selected values at top for AutoCompleteSearch
+    const selectedValues = clickedLabel.value
+      .split(STRING_SEPARATOR)
+      .map((v) => String(v).toLowerCase().trim())
+      .filter(Boolean);
+    if (!selectedValues.length) return list;
+    const getVal = (opt) => {
+      const v = typeof opt === "object" && opt != null ? (opt.value ?? opt.name ?? "") : String(opt);
+      return String(v).toLowerCase();
+    };
+    const isSelected = (opt) => selectedValues.includes(getVal(opt));
+    const selected = list.filter(isSelected);
+    const unselected = list.filter((opt) => !isSelected(opt));
+    return [...selected, ...unselected];
+  };
 
   return (
     <AdvancedFilterContainer className={className}>

@@ -100,7 +100,7 @@ export const OptionRow = styled.div`
   font-size: 0.9rem;
   font-weight: 400;
   color: #3D4759;
-  background-color: ${({ selected }) => (selected ? "#e8eaf6" : "transparent")};
+  background-color: ${({ selected }) => (selected ? "#EFF3F8" : "transparent")};
 
   &:hover {
     background-color: #edf2f7;

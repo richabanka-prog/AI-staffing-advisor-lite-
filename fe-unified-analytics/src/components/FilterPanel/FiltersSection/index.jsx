@@ -8,6 +8,8 @@ import {
   FilterList,
   FilterListItem,
   FilterOnSectionContentContainer,
+  OptionsSelectedCountCell,
+  FilterListItemTitleContainer,
 } from "./styles";
 
 const FilterOnSection = ({
@@ -44,7 +46,10 @@ const FilterOnSection = ({
                 active={activeFilter?.name === item.name}
                 onClick={() => !disabled && onFilterToggle(item)}
               >
-                <span>{item.name}{count > 0 ? ` (${count})` : ""}</span>
+                <FilterListItemTitleContainer>
+                  <span>{item.name}</span>
+                  {count > 0 && <OptionsSelectedCountCell>{count}</OptionsSelectedCountCell>}
+                </FilterListItemTitleContainer>
                 <Icon name="arrow-right" height="12" width="12" />
               </FilterListItem>
             );

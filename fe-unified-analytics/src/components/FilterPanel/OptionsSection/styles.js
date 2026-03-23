@@ -65,7 +65,7 @@ export const OptionCheckboxRow = styled.div`
   font-size: 0.9rem;
   font-weight: 400;
   color: #3D4759;
-  background-color: ${({ selected }) => (selected ? "#e8eaf6" : "transparent")};
+  background-color: ${({ selected }) => (selected ? "#EFF3F8" : "transparent")};
   border-radius: 0.3rem;
   cursor: pointer;
   min-width: 0;

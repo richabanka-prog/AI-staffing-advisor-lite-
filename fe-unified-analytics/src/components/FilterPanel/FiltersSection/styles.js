@@ -61,14 +61,14 @@ export const FilterListItem = styled.button`
   font-size: 0.9rem;
   font-weight: 500;
   color: #252F3F;
-  background-color: ${({ active }) => (active ? "#e8eaf6" : "transparent")};
+  background-color: ${({ active }) => (active ? "#EFF3F8" : "transparent")};
   border: none;
   border-radius: 0.3rem;
   cursor: pointer;
   min-width: 0;
 
   &:hover {
-    background-color: ${({ active }) => (active ? "#e8eaf6" : "#f9fafb")};
+    background-color: ${({ active }) => (active ? "#EFF3F8" : "#f9fafb")};
   }
 
   span {
@@ -78,4 +78,23 @@ export const FilterListItem = styled.button`
     white-space: nowrap;
     min-width: 0;
   }
+`;
+
+export const FilterListItemTitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+
+export const OptionsSelectedCountCell = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.3rem;
+  background-color: #E8EAF6;
+  padding: 0.25rem 0.5rem;
+  color: #303F9F;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
 `;

@@ -1,5 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { useRef } from "react";
+import React, { useEffect, useMemo, useState, useRef } from "react";
 import useOnClickOutside from "../../utils/useOnClickOutside";
 import FilterOnSection from "./FiltersSection";
 import OptionsSection from "./OptionsSection";
