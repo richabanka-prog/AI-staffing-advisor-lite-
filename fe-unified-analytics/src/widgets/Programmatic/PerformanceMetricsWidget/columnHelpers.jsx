@@ -270,7 +270,7 @@ function getProjectedSpendCell(data, isTotalRow = false) {
       <div className="Table__right-align Table__text">
          <ProjectedSpend style={{ fontWeight: isTotalRow ? 600 : undefined }}>
             {projectedSpend}&nbsp;
-            {projectedSpendValue > 0 && !!pacing && (
+            {projectedSpendValue > 0 && !!pacing && !isTotalRow && (
                <span>
                   <Pacing color={color}>{`${getPacingText(pacingNum)} ${pacingNum}%`}</Pacing>
                </span>
@@ -364,8 +364,8 @@ function getBaseColumnProps(key, headerLabel, colDef, align) {
    };
 }
 
-function renderStatusCell(row) {
-   if (row.status == null) return null;
+function renderStatusCell(row, isTotalRow = false) {
+   if (row.status == null || isTotalRow) return null;
    return (
       <div className="Table__left-align Table__text" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
          <Icon name={row.status === "A" ? "statusActive" : "statusPaused"} />
@@ -382,16 +382,17 @@ function renderDefaultCell(value, align, isTotalRow = false) {
 }
 
 function buildTotalCellRenderer(key, align, showBudgetMargin) {
+   const isTotalRow = true;
    return ({ value, table }) => {
       const totalRow = table?.options?.meta?.totalRow;
       if (key === "name") {
          return <div className="Table__left-align Table__text" style={{ fontWeight: 600 }}>Total</div>;
       }
       if (!totalRow) return renderDefaultCell(value, align);
-      if (key === "status") return renderStatusCell(totalRow);
-      if (key === "spend") return getBudgetSpendCell(totalRow, showBudgetMargin, true);
-      if (key === "projectedSpend") return getProjectedSpendCell(totalRow, true);
-      return renderDefaultCell(totalRow[key], align, true);
+      if (key === "status") return renderStatusCell(totalRow, isTotalRow);
+      if (key === "spend") return getBudgetSpendCell(totalRow, showBudgetMargin, isTotalRow);
+      if (key === "projectedSpend") return getProjectedSpendCell(totalRow, isTotalRow);
+      return renderDefaultCell(totalRow[key], align, isTotalRow);
    };
 }
 
