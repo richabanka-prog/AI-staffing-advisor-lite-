@@ -86,7 +86,9 @@ const AdvancedFiltersNew = ({
     data: { data: { data: jobSuggestions = [] } = {} } = {},
     isLoading: isJobSuggestionsLoading,
   } = useFetchJobsSuggestions(
-    buildJobFilterPayload(globalFilters, currentFilter, optionsSearchText)
+    (isJobFilter(currentFilter) && !fetchSuggestionsFromParent)
+      ? buildJobFilterPayload(globalFilters, currentFilter, optionsSearchText)
+      : null
   );
 
   const closePanels = () => {
@@ -193,9 +195,8 @@ const AdvancedFiltersNew = ({
   ]);
 
   useEffect(() => {
-    if (!!fetchSuggestionsFromParent && !!suggestionsFromParent?.length) {
-      setSuggestions(suggestionsFromParent);
-      setOptionsSearchText("");
+    if (!!fetchSuggestionsFromParent) {
+      setSuggestions(Array.isArray(suggestionsFromParent) ? suggestionsFromParent : []);
     }
   }, [fetchSuggestionsFromParent, suggestionsFromParent]);
 

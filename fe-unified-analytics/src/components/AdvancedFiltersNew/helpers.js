@@ -109,6 +109,7 @@ export const buildJobFilterPayload = (globalFilters, currentFilter, search) => {
   const params = globalFilters;
   if (!params[GLOBAL_FILTER_KEYS.CLIENT_ID]) return null;
   const filterKey = currentFilter?.mojoKey || currentFilter?.name || "";
+  if (!String(filterKey).trim()) return null;
   const payload = {
     clientId: params[GLOBAL_FILTER_KEYS.CLIENT_ID],
     query: `${filterKey}:${search}`,
