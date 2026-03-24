@@ -14,10 +14,7 @@ const PriorityChip = ({ insightPriority }) => {
         backgroundColor: PRIORITY_COLOR_MAP[insightPriority]?.bgColor,
       }}
     >
-      <Typography
-        variant="body2Medium"
-        color={PRIORITY_COLOR_MAP[insightPriority]?.color}
-      >
+      <Typography variant="body2Medium" color={PRIORITY_COLOR_MAP[insightPriority]?.color}>
         {PRIORITY_COLOR_MAP[insightPriority]?.label || insightPriority}
       </Typography>
     </Box>

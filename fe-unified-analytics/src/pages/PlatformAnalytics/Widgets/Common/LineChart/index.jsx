@@ -17,9 +17,7 @@ const InsightAreaChartWidget = ({ config, data }) => {
   return (
     <WidgetContainer>
       <Header>
-        <TitleContainer>
-          {!!config?.showTitle && <Title text={config?.title} />}
-        </TitleContainer>
+        <TitleContainer>{!!config?.showTitle && <Title text={config?.title} />}</TitleContainer>
       </Header>
       <ContentContainer>
         {chartOptions ? <Chart options={chartOptions} /> : <div>No Data Available</div>}

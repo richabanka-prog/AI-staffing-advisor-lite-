@@ -19,10 +19,7 @@ const COLORS = [
 
 const isStageValid = (stage, config, index) => {
   if ([0, 1].includes(index)) {
-    return (
-      stage[config.titleKey] !== config.withdrawsKey &&
-      !!stage?.[config.statKey]
-    );
+    return stage[config.titleKey] !== config.withdrawsKey && !!stage?.[config.statKey];
   }
   return stage[config.titleKey] !== config.withdrawsKey;
 };
@@ -54,17 +51,13 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
     ...new Set(
       data
         .filter((item, index) => isStageValid(item, config, index))
-        .map((item) => item[config.titleKey]),
+        .map((item) => item[config.titleKey])
     ),
   ].filter(Boolean);
 
   // Determine which keys to use based on showBackfill
-  const statKey = showBackfill
-    ? config.backfillStatKey || config.statKey
-    : config.statKey;
-  const dropKey = showBackfill
-    ? config.backfillDropKey || config.dropKey
-    : config.dropKey;
+  const statKey = showBackfill ? config.backfillStatKey || config.statKey : config.statKey;
+  const dropKey = showBackfill ? config.backfillDropKey || config.dropKey : config.dropKey;
 
   // Build series array
   const series = [];
@@ -94,9 +87,7 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
   series.push({
     name: showBackfill ? "Original" : config.title,
     data: categories.map((category, index) => ({
-      y: data.find((item) => item[config.titleKey] === category)?.[
-        config.statKey
-      ],
+      y: data.find((item) => item[config.titleKey] === category)?.[config.statKey],
       color: COLORS[index % COLORS.length],
     })),
     dataLabels: {
@@ -125,9 +116,7 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
         useHTML: true,
         formatter: function () {
           // Get the value and drop-off based on showBackfill
-          const entry = data?.find(
-            (item) => item[config.titleKey] === this.value,
-          );
+          const entry = data?.find((item) => item[config.titleKey] === this.value);
           const displayValue = showBackfill
             ? entry?.[config.backfillStatKey]
             : entry?.[config.statKey];
@@ -140,14 +129,9 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
             <WidgetLabelText>
               {this.value}
               <br />
-              <span
-                style={{ display: "flex", alignItems: "center", gap: "8px" }}
-              >
+              <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <strong>
-                  {formatNumberThousandSeparatedWithoutCurrency(
-                    displayValue,
-                    "compact",
-                  )}
+                  {formatNumberThousandSeparatedWithoutCurrency(displayValue, "compact")}
                 </strong>
                 {formattedDrop && (
                   <span
@@ -172,7 +156,7 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
                   </span>
                 )}
               </span>
-            </WidgetLabelText>,
+            </WidgetLabelText>
           );
         },
       },
@@ -227,14 +211,11 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
             },
           ];
           return renderToStaticMarkup(
-            <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />,
+            <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />
           );
         }
         return renderToStaticMarkup(
-          <ChartTooltip
-            label={this.x}
-            value={this.y?.toLocaleString() || "0"}
-          />,
+          <ChartTooltip label={this.x} value={this.y?.toLocaleString() || "0"} />
         );
       },
     },

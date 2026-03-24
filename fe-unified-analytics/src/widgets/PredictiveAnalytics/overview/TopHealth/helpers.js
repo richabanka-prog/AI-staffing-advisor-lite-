@@ -1,9 +1,19 @@
-import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters"
+import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
 
 export const TABS = [
-  { title: "Top 10 client\'s health", filterKey: "client", columnHeader: "Client", updateKey: "clientFilterKey" },
-  { title: 'Top 10 cost center\'s health', filterKey: "cost^_center", columnHeader: "Cost center", updateKey: "costCenterFilterKey" },
-]
+  {
+    title: "Top 10 client\'s health",
+    filterKey: "client",
+    columnHeader: "Client",
+    updateKey: "clientFilterKey",
+  },
+  {
+    title: "Top 10 cost center's health",
+    filterKey: "cost^_center",
+    columnHeader: "Cost center",
+    updateKey: "costCenterFilterKey",
+  },
+];
 
 export const METRICS = [
   {
@@ -21,30 +31,34 @@ export const METRICS = [
     title: "Risky orders",
     key: "riskyJobsKey",
   },
-]
+];
 
 export const parseTopHealthEntities = ({ data, config }) => {
-  if (!data?.length || !config) return []
+  if (!data?.length || !config) return [];
   const clients = data
-    .filter(client => !!client[config?.healthStatusKey])
-    .map(client => {
-      const name = client[config?.titleKey].toLocaleLowerCase()
-      const healthStatus = client[config?.healthStatusKey]
-      const healthExplanation = client[config?.healthExplanationKey]
-      const totalJobs = client[config?.totalJobsKey]
-      const riskyJobs = `${formatPredictiveMetrics({ value: client[config?.riskyJobsKey], column: "Risky positions", type: "compact" })}/${totalJobs.toLocaleString()}`
+    .filter((client) => !!client[config?.healthStatusKey])
+    .map((client) => {
+      const name = client[config?.titleKey].toLocaleLowerCase();
+      const healthStatus = client[config?.healthStatusKey];
+      const healthExplanation = client[config?.healthExplanationKey];
+      const totalJobs = client[config?.totalJobsKey];
+      const riskyJobs = `${formatPredictiveMetrics({ value: client[config?.riskyJobsKey], column: "Risky positions", type: "compact" })}/${totalJobs.toLocaleString()}`;
       const metrics = [
-        ...METRICS.slice(0, 2).map(item => ({
+        ...METRICS.slice(0, 2).map((item) => ({
           title: item.title,
-          value: formatPredictiveMetrics({ value: client[config?.[item.key]], column: item.title, type: "compact" }),
+          value: formatPredictiveMetrics({
+            value: client[config?.[item.key]],
+            column: item.title,
+            type: "compact",
+          }),
           icon: item.icon,
         })),
         {
           title: "Risky orders",
           value: riskyJobs,
           icon: "warning",
-        }
-      ]
+        },
+      ];
 
       return {
         title: name,
@@ -52,7 +66,7 @@ export const parseTopHealthEntities = ({ data, config }) => {
         totalJobs,
         healthExplanation,
         metrics,
-      }
-    })
-  return clients
-}
+      };
+    });
+  return clients;
+};

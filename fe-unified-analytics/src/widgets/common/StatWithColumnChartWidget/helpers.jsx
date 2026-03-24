@@ -1,118 +1,123 @@
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
-import { formatDateForWidget, parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
-import { CHART_X_AXIS_LABEL_STYLES } from '../../../constants/AppConstants';
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { formatDateForWidget, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
-const TICK_INTERVAL_PER_DAY = 24 * 3600 * 1000
+const TICK_INTERVAL_PER_DAY = 24 * 3600 * 1000;
 
 export const parseOptions = (optionsStr, config) => {
-  const defaultOpt = config.defaultOption
+  const defaultOpt = config.defaultOption;
   try {
-    const optArr = JSON.parse(optionsStr)
-    if (!optArr || !optArr?.length === 0) return [defaultOpt]
+    const optArr = JSON.parse(optionsStr);
+    if (!optArr || !optArr?.length === 0) return [defaultOpt];
     return [
       defaultOpt,
-      ...optArr
-        .map(item => ({
-          display: item,
-          key: item
-        }))
-    ]
+      ...optArr.map((item) => ({
+        display: item,
+        key: item,
+      })),
+    ];
   } catch (e) {
-    return [defaultOpt]
+    return [defaultOpt];
   }
-}
+};
 
 const getDesciptionFields = (diff, config) => {
   if (diff === Infinity) {
     return {
-      text: ""
-    }
+      text: "",
+    };
   }
   if (diff === 0) {
     return {
-      text: "No change from previous period"
-    }
+      text: "No change from previous period",
+    };
   } else if (!!diff) {
-    const img = diff >= 0 ? "greenUp" : "redDown"
+    const img = diff >= 0 ? "greenUp" : "redDown";
     return {
       icon: img,
-      text: `${Math.abs(diff.toFixed(2))}% from previous period`
-    }
+      text: `${Math.abs(diff.toFixed(2))}% from previous period`,
+    };
   }
-}
+};
 
 const getCurrentData = (data, config) => {
-  if (!data?.length || !config) return []
-  return data?.filter(item => item?.[config.prevCurrentKey] === "Current")
-}
+  if (!data?.length || !config) return [];
+  return data?.filter((item) => item?.[config.prevCurrentKey] === "Current");
+};
 
 const getPreviousData = (data, config) => {
-  if (!data?.length || !config) return []
-  return data?.filter(item => item?.[config.prevCurrentKey] === "Previous")
-}
+  if (!data?.length || !config) return [];
+  return data?.filter((item) => item?.[config.prevCurrentKey] === "Previous");
+};
 
 export const getStats = (data, config, selection, filter) => {
-  if (!data?.length || !config || !filter) return null
+  if (!data?.length || !config || !filter) return null;
 
-  const isTrigger = config?.filters?.find(item => item?.name === config?.statTargetFilter)?.type === "trigger"
+  const isTrigger =
+    config?.filters?.find((item) => item?.name === config?.statTargetFilter)?.type === "trigger";
 
-  const plotKey = isTrigger ? config?.plotKey : selection?.key
+  const plotKey = isTrigger ? config?.plotKey : selection?.key;
 
-  const currentData = getCurrentData(data, config)
-  const previousData = getPreviousData(data, config)
+  const currentData = getCurrentData(data, config);
+  const previousData = getPreviousData(data, config);
 
-  const totalVisitorsCurrent = currentData.reduce((acc, item) => acc += parseInt(item?.[plotKey] || 0), 0)
-  const totalVisitorsPrevious = previousData.reduce((acc, item) => acc += parseInt(item?.[plotKey] || 0), 0)
+  const totalVisitorsCurrent = currentData.reduce(
+    (acc, item) => (acc += parseInt(item?.[plotKey] || 0)),
+    0
+  );
+  const totalVisitorsPrevious = previousData.reduce(
+    (acc, item) => (acc += parseInt(item?.[plotKey] || 0)),
+    0
+  );
 
-  const diffPercent = ((totalVisitorsCurrent - totalVisitorsPrevious) / totalVisitorsPrevious) * 100
+  const diffPercent =
+    ((totalVisitorsCurrent - totalVisitorsPrevious) / totalVisitorsPrevious) * 100;
 
   const title = (() => {
-    if (!config.statPrefix) return selection?.display || ""
-    if (selection?.display?.toLocaleLowerCase()?.includes(config.statPrefix.toLocaleLowerCase())) return selection.display
-    return `${config.statPrefix} ${selection?.display || ""}`
-  })()
+    if (!config.statPrefix) return selection?.display || "";
+    if (selection?.display?.toLocaleLowerCase()?.includes(config.statPrefix.toLocaleLowerCase()))
+      return selection.display;
+    return `${config.statPrefix} ${selection?.display || ""}`;
+  })();
 
   const stats = {
     title,
     value: formatNumberThousandSeparatedWithoutCurrency(totalVisitorsCurrent),
-    description: getDesciptionFields(diffPercent, config)
-  }
+    description: getDesciptionFields(diffPercent, config),
+  };
 
-  return stats
-}
+  return stats;
+};
 
 const parseChartData = (data, config, selection, filter) => {
-  if (!data?.length || !config || !filter || !selection) return []
+  if (!data?.length || !config || !filter || !selection) return [];
 
-  const {
-    xAxisKey,
-  } = config
+  const { xAxisKey } = config;
 
-  const isTrigger = config?.filters?.find(item => item?.name === config?.statTargetFilter)?.type === "trigger"
+  const isTrigger =
+    config?.filters?.find((item) => item?.name === config?.statTargetFilter)?.type === "trigger";
 
-  const plotKey = isTrigger ? config?.plotKey : selection?.key
+  const plotKey = isTrigger ? config?.plotKey : selection?.key;
 
-  let chartData = data
+  let chartData = data;
   if (!!config?.parsePeriods) {
-    chartData = getCurrentData(data, config)
+    chartData = getCurrentData(data, config);
   }
-  return chartData.map(item => ({
+  return chartData.map((item) => ({
     x: Date.parse(item[xAxisKey]),
     y: item[plotKey] || 0,
     color: config?.chartColor || "#6E78D9",
-  }))
-}
+  }));
+};
 
-export const constructChart = ({
-  data, config, selection, filter,
-}) => {
-  if (!data?.length || !config) return null
+export const constructChart = ({ data, config, selection, filter }) => {
+  if (!data?.length || !config) return null;
 
-  const chartData = parseChartData(data, config, selection, filter)
+  const chartData = parseChartData(data, config, selection, filter);
 
   return {
     chart: {
@@ -196,4 +201,4 @@ export const constructChart = ({
       },
     },
   };
-}
+};

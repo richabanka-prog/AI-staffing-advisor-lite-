@@ -21,7 +21,6 @@ export const EmptyContainer = styled.div`
   align-items: center;
   height: 100%;
   flex: 1;
-  
 `;
 
 export const Row = styled.div`

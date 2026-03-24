@@ -5,7 +5,7 @@ export const TotalInterviewsData = {
   diff: "25% from last month",
   diffValue: 25,
   showDiffIcon: true,
-}
+};
 
 export const JobsActiveData = {
   title: "Jobs Active",
@@ -14,7 +14,7 @@ export const JobsActiveData = {
   diff: "25% from last month",
   diffValue: 25,
   showDiffIcon: true,
-}
+};
 
 export const PassRateData = {
   title: "Pass Rate",
@@ -23,7 +23,7 @@ export const PassRateData = {
   diff: "25% from last month",
   diffValue: 25,
   showDiffIcon: true,
-}
+};
 
 export const AverageScoreData = {
   title: "Average Score",
@@ -32,7 +32,7 @@ export const AverageScoreData = {
   diff: "25% from last month",
   diffValue: 25,
   showDiffIcon: true,
-}
+};
 
 export const TimeSavedData = {
   title: "Time Saved",
@@ -41,7 +41,7 @@ export const TimeSavedData = {
   diff: "25% from last month",
   diffValue: 25,
   showDiffIcon: true,
-}
+};
 
 export const AIQualityCheckData = {
   title: "AI Quality Check",
@@ -50,7 +50,7 @@ export const AIQualityCheckData = {
   diff: "25% from last month",
   diffValue: 25,
   showDiffIcon: true,
-}
+};
 
 export const AverageDurationData = {
   title: "Average Duration",
@@ -59,7 +59,7 @@ export const AverageDurationData = {
   diff: "25% from last month",
   diffValue: 25,
   showDiffIcon: true,
-}
+};
 
 export const CompletionRateData = {
   title: "Completion Rate",
@@ -68,14 +68,15 @@ export const CompletionRateData = {
   diff: "25% from last month",
   diffValue: 25,
   showDiffIcon: true,
-}
+};
 
 export const CompetencyPredictorConfig = {
   showTitle: true,
   title: "Competency Predictor",
   heroText: "91% vs 54%",
   color: "rgb(34, 197, 94)",
-  subTitle: "Candidates scoring 4+ on Client Focus have 91% human-round pass rate vs. 54% for those below 3. This is the strongest predictor of hiring success for nursing roles.",
+  subTitle:
+    "Candidates scoring 4+ on Client Focus have 91% human-round pass rate vs. 54% for those below 3. This is the strongest predictor of hiring success for nursing roles.",
 };
 
 export const KBCoverageGapConfig = {
@@ -83,7 +84,8 @@ export const KBCoverageGapConfig = {
   title: "KB Coverage Gap",
   heroText: "14% unanswered",
   color: "rgb(239, 68, 68)",
-  subTitle: "Top gaps: Shift differential pay (38 queries), Tuition reimbursement (27), Weekend rotation policy (19). Adding these 3 topics would resolve 84 candidate questions/month.",
+  subTitle:
+    "Top gaps: Shift differential pay (38 queries), Tuition reimbursement (27), Weekend rotation policy (19). Adding these 3 topics would resolve 84 candidate questions/month.",
 };
 
 export const CertificationDropOffConfig = {
@@ -91,7 +93,8 @@ export const CertificationDropOffConfig = {
   title: "Certification Drop-off",
   heroText: "18% drop at Q3",
   color: "rgb(239, 68, 68)",
-  subTitle: "Question 3 (certification verification) causes 18% of all drop-offs. Consider simplifying the question wording or adding clarifying prompts for Medical Assistant interviews.",
+  subTitle:
+    "Question 3 (certification verification) causes 18% of all drop-offs. Consider simplifying the question wording or adding clarifying prompts for Medical Assistant interviews.",
 };
 
 export const HiringFunnelData = [
@@ -234,7 +237,6 @@ export const DropOffByQuestionConfig = {
   label: "Drops",
 };
 
-
 export const PostInterviewSatisfactionConfig = {
   showTitle: true,
   title: "Post-Interview Satisfaction",
@@ -282,7 +284,7 @@ export const PassRateByJobCategoryData = [
     title: "Physician",
     drop: 45,
   },
-]
+];
 
 export const PassRateByJobCategoryConfig = {
   showTitle: true,
@@ -301,7 +303,7 @@ export const InterviewModeData = [
     name: "Video",
     count: 32,
   },
-]
+];
 
 export const InterviewModeConfig = {
   showTitle: true,
@@ -310,7 +312,7 @@ export const InterviewModeConfig = {
   valueKey: "count",
   innerText: "Total interviews",
   colors: ["#6E78D9", "#649EF5"],
-}
+};
 
 export const DeviceSplitData = [
   {
@@ -325,7 +327,7 @@ export const DeviceSplitData = [
     name: "Tablet",
     count: 10,
   },
-]
+];
 
 export const DeviceSplitConfig = {
   showTitle: true,
@@ -334,8 +336,7 @@ export const DeviceSplitConfig = {
   valueKey: "count",
   innerText: "Total interviews",
   colors: ["#6E78D9", "#649EF5"],
-}
-
+};
 
 export const PreferredInterviewTimeData = [
   {
@@ -374,7 +375,7 @@ export const PreferredInterviewTimeData = [
     title: "10PM",
     drop: 45,
   },
-]
+];
 
 export const PreferredInterviewTimeConfig = {
   showTitle: true,
@@ -391,17 +392,17 @@ export const ConnectionAndTechnicalIssuesData = {
   text: "↓ from 5.1% last month",
   textColor: "rgb(34, 197, 94)",
   color: "rgb(34, 197, 94)",
-}
+};
 
 export const AverageDurationVsExpectedData = {
   title: "Average Duration vs Expected",
   stats: [
-    { value: "11 min", label: "Actual avg", color: "rgb(67, 97, 238)", },
+    { value: "11 min", label: "Actual avg", color: "rgb(67, 97, 238)" },
     { value: "15 min", label: "Expected", color: "#9ca3af" },
   ],
   text: "27% faster than configured",
   textColor: "rgb(34, 197, 94)",
-}
+};
 
 export const IncompleteInterviewReasonsData = [
   {
@@ -424,7 +425,7 @@ export const IncompleteInterviewReasonsData = [
     title: "Browser issue",
     drop: 45,
   },
-]
+];
 
 export const IncompleteInterviewReasonsConfig = {
   showTitle: true,
@@ -442,7 +443,7 @@ export const KnowledgeBaseCoverageConfig = {
     backgroundColor: "#FFF",
     arrowColor: "#FFF",
     color: "#718096",
-    position: "bottom"
+    position: "bottom",
   },
   viewMore: true,
   // widgetId: WIDGET_IDENTIFIER,
@@ -469,8 +470,8 @@ export const KnowledgeBaseCoverageConfig = {
     showBottomStats: false,
     yAxisSuffix: "%",
     chartHeight: 120,
-  }
-}
+  },
+};
 
 export const KnowledgeBaseCoverageData = [
   {
@@ -478,219 +479,219 @@ export const KnowledgeBaseCoverageData = [
     "Questions uncovered": 10,
     "Questions covered": 5,
     "Questions uncovered percent": 0.666667,
-    "Questions covered percent": 0.333333
+    "Questions covered percent": 0.333333,
   },
   {
     "Event Date": "2026-01-02",
     "Questions uncovered": 11,
     "Questions covered": 12,
     "Questions uncovered percent": 0.478261,
-    "Questions covered percent": 0.521739
+    "Questions covered percent": 0.521739,
   },
   {
     "Event Date": "2026-01-03",
     "Questions uncovered": 8,
     "Questions covered": 7,
     "Questions uncovered percent": 0.533333,
-    "Questions covered percent": 0.466667
+    "Questions covered percent": 0.466667,
   },
   {
     "Event Date": "2026-01-04",
     "Questions uncovered": 10,
     "Questions covered": 14,
     "Questions uncovered percent": 0.416667,
-    "Questions covered percent": 0.583333
+    "Questions covered percent": 0.583333,
   },
   {
     "Event Date": "2026-01-05",
     "Questions uncovered": 11,
     "Questions covered": 10,
     "Questions uncovered percent": 0.52381,
-    "Questions covered percent": 0.47619
+    "Questions covered percent": 0.47619,
   },
   {
     "Event Date": "2026-01-06",
     "Questions uncovered": 24,
     "Questions covered": 30,
     "Questions uncovered percent": 0.444444,
-    "Questions covered percent": 0.555556
+    "Questions covered percent": 0.555556,
   },
   {
     "Event Date": "2026-01-07",
     "Questions uncovered": 13,
     "Questions covered": 28,
     "Questions uncovered percent": 0.317073,
-    "Questions covered percent": 0.682927
+    "Questions covered percent": 0.682927,
   },
   {
     "Event Date": "2026-01-08",
     "Questions uncovered": 26,
     "Questions covered": 37,
     "Questions uncovered percent": 0.412698,
-    "Questions covered percent": 0.587302
+    "Questions covered percent": 0.587302,
   },
   {
     "Event Date": "2026-01-09",
     "Questions uncovered": 16,
     "Questions covered": 31,
     "Questions uncovered percent": 0.340426,
-    "Questions covered percent": 0.659574
+    "Questions covered percent": 0.659574,
   },
   {
     "Event Date": "2026-01-10",
     "Questions uncovered": 18,
     "Questions covered": 48,
     "Questions uncovered percent": 0.272727,
-    "Questions covered percent": 0.727273
+    "Questions covered percent": 0.727273,
   },
   {
     "Event Date": "2026-01-11",
     "Questions uncovered": 8,
     "Questions covered": 17,
     "Questions uncovered percent": 0.32,
-    "Questions covered percent": 0.68
+    "Questions covered percent": 0.68,
   },
   {
     "Event Date": "2026-01-12",
     "Questions uncovered": 19,
     "Questions covered": 20,
     "Questions uncovered percent": 0.487179,
-    "Questions covered percent": 0.512821
+    "Questions covered percent": 0.512821,
   },
   {
     "Event Date": "2026-01-13",
     "Questions uncovered": 6,
     "Questions covered": 18,
     "Questions uncovered percent": 0.25,
-    "Questions covered percent": 0.75
+    "Questions covered percent": 0.75,
   },
   {
     "Event Date": "2026-01-14",
     "Questions uncovered": 12,
     "Questions covered": 27,
     "Questions uncovered percent": 0.307692,
-    "Questions covered percent": 0.692308
+    "Questions covered percent": 0.692308,
   },
   {
     "Event Date": "2026-01-15",
     "Questions uncovered": 10,
     "Questions covered": 16,
     "Questions uncovered percent": 0.384615,
-    "Questions covered percent": 0.615385
+    "Questions covered percent": 0.615385,
   },
   {
     "Event Date": "2026-01-16",
     "Questions uncovered": 9,
     "Questions covered": 20,
     "Questions uncovered percent": 0.310345,
-    "Questions covered percent": 0.689655
+    "Questions covered percent": 0.689655,
   },
   {
     "Event Date": "2026-01-17",
     "Questions uncovered": 7,
     "Questions covered": 4,
     "Questions uncovered percent": 0.636364,
-    "Questions covered percent": 0.363636
+    "Questions covered percent": 0.363636,
   },
   {
     "Event Date": "2026-01-18",
     "Questions uncovered": 5,
     "Questions covered": 32,
     "Questions uncovered percent": 0.135135,
-    "Questions covered percent": 0.864865
+    "Questions covered percent": 0.864865,
   },
   {
     "Event Date": "2026-01-19",
     "Questions uncovered": 10,
     "Questions covered": 19,
     "Questions uncovered percent": 0.344828,
-    "Questions covered percent": 0.655172
+    "Questions covered percent": 0.655172,
   },
   {
     "Event Date": "2026-01-20",
     "Questions uncovered": 10,
     "Questions covered": 28,
     "Questions uncovered percent": 0.263158,
-    "Questions covered percent": 0.736842
+    "Questions covered percent": 0.736842,
   },
   {
     "Event Date": "2026-01-21",
     "Questions uncovered": 9,
     "Questions covered": 15,
     "Questions uncovered percent": 0.375,
-    "Questions covered percent": 0.625
+    "Questions covered percent": 0.625,
   },
   {
     "Event Date": "2026-01-22",
     "Questions uncovered": 14,
     "Questions covered": 22,
     "Questions uncovered percent": 0.388889,
-    "Questions covered percent": 0.611111
+    "Questions covered percent": 0.611111,
   },
   {
     "Event Date": "2026-01-23",
     "Questions uncovered": 18,
     "Questions covered": 24,
     "Questions uncovered percent": 0.428571,
-    "Questions covered percent": 0.571429
+    "Questions covered percent": 0.571429,
   },
   {
     "Event Date": "2026-01-24",
     "Questions uncovered": 23,
     "Questions covered": 34,
     "Questions uncovered percent": 0.403509,
-    "Questions covered percent": 0.596491
+    "Questions covered percent": 0.596491,
   },
   {
     "Event Date": "2026-01-25",
     "Questions uncovered": 7,
     "Questions covered": 20,
     "Questions uncovered percent": 0.259259,
-    "Questions covered percent": 0.740741
+    "Questions covered percent": 0.740741,
   },
   {
     "Event Date": "2026-01-26",
     "Questions uncovered": 20,
     "Questions covered": 33,
     "Questions uncovered percent": 0.377358,
-    "Questions covered percent": 0.622642
+    "Questions covered percent": 0.622642,
   },
   {
     "Event Date": "2026-01-27",
     "Questions uncovered": 21,
     "Questions covered": 25,
     "Questions uncovered percent": 0.456522,
-    "Questions covered percent": 0.543478
+    "Questions covered percent": 0.543478,
   },
   {
     "Event Date": "2026-01-28",
     "Questions uncovered": 15,
     "Questions covered": 16,
     "Questions uncovered percent": 0.483871,
-    "Questions covered percent": 0.516129
+    "Questions covered percent": 0.516129,
   },
   {
     "Event Date": "2026-01-29",
     "Questions uncovered": 13,
     "Questions covered": 22,
     "Questions uncovered percent": 0.371429,
-    "Questions covered percent": 0.628571
+    "Questions covered percent": 0.628571,
   },
   {
     "Event Date": "2026-01-30",
     "Questions uncovered": 9,
     "Questions covered": 12,
     "Questions uncovered percent": 0.428571,
-    "Questions covered percent": 0.571429
+    "Questions covered percent": 0.571429,
   },
   {
     "Event Date": "2026-01-31",
     "Questions uncovered": 12,
     "Questions covered": 5,
     "Questions uncovered percent": 0.705882,
-    "Questions covered percent": 0.294118
-  }
-]
+    "Questions covered percent": 0.294118,
+  },
+];
 
 export const BreadownByTableData = {
   title: "Breakdown by",
@@ -739,26 +740,8 @@ export const BreadownByTableData = {
       "42 Days",
       "ICU RNs, OR Techs...",
     ],
-    [
-      "FL Health Fair",
-      51,
-      "589 (734)",
-      "80%",
-      "On-Track",
-      967,
-      "38 Days",
-      "ER Nurses",
-    ],
-    [
-      "Gulf Coast RN",
-      32,
-      "423 (567)",
-      "75%",
-      "Critical",
-      834,
-      "51 Days",
-      "ICU RNs, Med/Surg...",
-    ],
+    ["FL Health Fair", 51, "589 (734)", "80%", "On-Track", 967, "38 Days", "ER Nurses"],
+    ["Gulf Coast RN", 32, "423 (567)", "75%", "Critical", 834, "51 Days", "ICU RNs, Med/Surg..."],
     [
       "NC Health Unite",
       23,
@@ -781,12 +764,3 @@ export const BreadownByTableData = {
     ],
   ],
 };
-
-
-
-
-
-
-
-
-

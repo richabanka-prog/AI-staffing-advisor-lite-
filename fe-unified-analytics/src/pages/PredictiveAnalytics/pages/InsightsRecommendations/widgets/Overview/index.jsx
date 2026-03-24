@@ -27,11 +27,17 @@ const LEGENDS = [
   { label: "High priority", color: "#7681E8" },
   { label: "Medium priority", color: "#ADB4F1" },
   { label: "Low priority", color: "#D6D9F8" },
-]
+];
 
 const Overview = ({ data, config, filters, onFilterChange }) => {
-  const clientChart = useMemo(() => getClientChart(data, config, filters, onFilterChange), [JSON.stringify(data), filters, onFilterChange]);
-  const costCenterChart = useMemo(() => getCostCenterChart(data, config, filters, onFilterChange), [JSON.stringify(data), filters, onFilterChange]);
+  const clientChart = useMemo(
+    () => getClientChart(data, config, filters, onFilterChange),
+    [JSON.stringify(data), filters, onFilterChange]
+  );
+  const costCenterChart = useMemo(
+    () => getCostCenterChart(data, config, filters, onFilterChange),
+    [JSON.stringify(data), filters, onFilterChange]
+  );
 
   return (
     <Container>
@@ -42,35 +48,23 @@ const Overview = ({ data, config, filters, onFilterChange }) => {
         <Section style={{ borderLeft: "none" }}>
           <SectionHeader>Clients</SectionHeader>
           <Body>
-            {
-              !!clientChart && (
-                <ChartContainer>
-                  <Chart options={clientChart} />
-                </ChartContainer>
-              )
-            }
-            {
-              !clientChart && (
-                <EmptyStateWithSVG />
-              )
-            }
+            {!!clientChart && (
+              <ChartContainer>
+                <Chart options={clientChart} />
+              </ChartContainer>
+            )}
+            {!clientChart && <EmptyStateWithSVG />}
           </Body>
         </Section>
         <Section style={{ borderLeft: "none", borderRight: "none" }}>
           <SectionHeader>Cost centers</SectionHeader>
           <Body>
-            {
-              !!costCenterChart && (
-                <ChartContainer>
-                  <Chart options={costCenterChart} />
-                </ChartContainer>
-              )
-            }
-            {
-              !costCenterChart && (
-                <EmptyStateWithSVG />
-              )
-            }
+            {!!costCenterChart && (
+              <ChartContainer>
+                <Chart options={costCenterChart} />
+              </ChartContainer>
+            )}
+            {!costCenterChart && <EmptyStateWithSVG />}
           </Body>
         </Section>
       </Content>
@@ -86,6 +80,6 @@ const Overview = ({ data, config, filters, onFilterChange }) => {
       </Footer>
     </Container>
   );
-}
+};
 
 export default Overview;

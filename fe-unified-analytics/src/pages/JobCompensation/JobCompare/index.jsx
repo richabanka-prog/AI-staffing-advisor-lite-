@@ -3,7 +3,6 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import HCBellcurve from "highcharts/modules/histogram-bellcurve";
 
-
 import Modal from "../../../components/common/Modal";
 import Dialog from "../../../components/common/Dialog";
 

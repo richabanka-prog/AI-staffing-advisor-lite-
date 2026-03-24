@@ -4,11 +4,7 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { IrisTextField } from "@joveo/react-iris";
 
 const ManualMapping = (props) => {
-  const {
-    feedSchemaMappingMetadata,
-    handleFeedMapInputChange,
-    isDateFieldMapped,
-  } = props;
+  const { feedSchemaMappingMetadata, handleFeedMapInputChange, isDateFieldMapped } = props;
 
   return (
     <Box
@@ -100,8 +96,7 @@ const ManualMapping = (props) => {
                   }}
                 >
                   {field?.label}
-                  {(field?.mandatory ||
-                    (isDateFieldMapped && field?.dbField === "dateFormat")) &&
+                  {(field?.mandatory || (isDateFieldMapped && field?.dbField === "dateFormat")) &&
                     "*"}
                 </Typography>
                 <ArrowForwardIcon

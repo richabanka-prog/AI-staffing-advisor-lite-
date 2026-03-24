@@ -54,7 +54,7 @@ export const MANAGER_ORDERS_OVERVIEW_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: OrdersOverviewWidget,  // Add your component here
+  Component: OrdersOverviewWidget, // Add your component here
   downloadedFileName: "ManagerOrdersOverview",
   config: CONFIG,
 };

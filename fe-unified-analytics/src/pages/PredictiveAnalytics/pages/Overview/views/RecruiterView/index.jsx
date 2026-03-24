@@ -2,23 +2,18 @@ import React, { useMemo, useState } from "react";
 import styled from "styled-components";
 
 import { useShallow } from "zustand/react/shallow";
-import {
-  isAfter,
-  isSameDay,
-  startOfMonth,
-  subMonths
-} from "date-fns";
+import { isAfter, isSameDay, startOfMonth, subMonths } from "date-fns";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../../../stores/global";
-import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../../../constants/AppConstants";
+import {
+  GLOBAL_FILTER_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+} from "../../../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../../../utils/dateHelpers";
 import { useFetchPredictiveAnalyticsSuggestionsV2 } from "../../../../../../api/predictiveAnalytics";
 import WidgetLoader from "../../../../../../components/common/WidgetLoader";
 
-import {
-  buildPayload,
-  getOrderedWidgets,
-} from "../../helpers";
+import { buildPayload, getOrderedWidgets } from "../../helpers";
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../../../api/common";
 import { RECRUITER_QUICK_INSIGHTS_CONFIG_MAP } from "../../apiBuilders/RecruiterBuilder/RecruiterQuickInsights";
 import { getDashboardIdForProduct } from "../../../../../../utils/helpers";
@@ -38,9 +33,9 @@ const Row = styled.div`
 `;
 
 const WidgetWrapper = styled.div`
-  flex: ${props => props.flex || 1};
-  min-height: ${props => props.$noMinHeight ? 'auto' : '300px'};
-  height: ${props => props.fixedHeight ? `${props.fixedHeight}px` : 'auto'};
+  flex: ${(props) => props.flex || 1};
+  min-height: ${(props) => (props.$noMinHeight ? "auto" : "300px")};
+  height: ${(props) => (props.fixedHeight ? `${props.fixedHeight}px` : "auto")};
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -55,16 +50,11 @@ const LoadingContainer = styled.div`
   background: white;
   border-radius: 12px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  flex: ${props => props.flex || 1};
+  flex: ${(props) => props.flex || 1};
 `;
 
 const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
-  const {
-    hierarchy,
-    products,
-    dashboards,
-    weekStart,
-  } = useGlobalDataStore(
+  const { hierarchy, products, dashboards, weekStart } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
@@ -73,9 +63,7 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
     }))
   );
 
-  const {
-    globalFilters,
-  } = useGlobalFiltersStore(
+  const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
     }))
@@ -88,7 +76,11 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
-    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+    dashboardId: getDashboardIdForProduct({
+      dashboards,
+      filters: globalFilters,
+      productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    }),
   });
 
   // Build combined filters with selected persona
@@ -126,10 +118,17 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
   const buildSuggestionsPayload = ({ filters }) => {
     if (!filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return null;
     // Extract only hierarchy filters, exclude second filter keys
-    const secondFilterKeys = ['costCenter', 'jobCategory', 'jobType', 'region', 'branch', 'recruiterId'];
+    const secondFilterKeys = [
+      "costCenter",
+      "jobCategory",
+      "jobType",
+      "region",
+      "branch",
+      "recruiterId",
+    ];
     const filteredFilters = { ...filters };
     // Remove second filter keys from the filters object
-    secondFilterKeys.forEach(key => {
+    secondFilterKeys.forEach((key) => {
       delete filteredFilters[key];
     });
 
@@ -139,40 +138,54 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
         [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filteredFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
         [GLOBAL_FILTER_KEYS.CLIENT_ID]: filteredFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
         [GLOBAL_FILTER_KEYS.RECRUITER]: filteredFilters?.[GLOBAL_FILTER_KEYS.ENTITY],
-      }
+      },
     };
   };
 
   // Fetch suggestions for dropdown options
-  const {
-    data: { data: suggestions = {} } = {},
-  } = useFetchPredictiveAnalyticsSuggestionsV2(
+  const { data: { data: suggestions = {} } = {} } = useFetchPredictiveAnalyticsSuggestionsV2(
     buildSuggestionsPayload({ filters: combinedFilters }),
-    { widgetId: recruiterDashboard?.find(widget => widget.widgetId?.startsWith('predictive_analytics_filter_value_catalog'))?.widgetId }
+    {
+      widgetId: recruiterDashboard?.find((widget) =>
+        widget.widgetId?.startsWith("predictive_analytics_filter_value_catalog")
+      )?.widgetId,
+    }
   );
   // Get widgets dynamically from apiDashboards
   const widgets = useMemo(() => {
     const widgetList = recruiterDashboard || [];
     // Filter out data-only widgets (row < 0) and hiring funnel from row 3
-    console.log("nishantMishra", widgetList)
+    console.log("nishantMishra", widgetList);
     const renderableWidgets = widgetList.filter(
-      widget => widget.widgetPosition?.row >= 0 &&
-        !(widget.widgetId?.startsWith("predictive_analytics_recruiter_hiring_funnel") && widget.widgetPosition?.row === 3) &&
+      (widget) =>
+        widget.widgetPosition?.row >= 0 &&
+        !(
+          widget.widgetId?.startsWith("predictive_analytics_recruiter_hiring_funnel") &&
+          widget.widgetPosition?.row === 3
+        ) &&
         !widget.widgetId?.startsWith("predictive_analytics_recruiter_order_details") &&
         !widget.widgetId?.startsWith("predictive_analytics_recruiter_priority_actions")
     );
 
     // Find quick insights widget to reposition to row 1 (below overview)
-    const quickInsightsWidget = renderableWidgets.find(w =>
-      w.widgetId?.includes('quick_insights')
+    const quickInsightsWidget = renderableWidgets.find((w) =>
+      w.widgetId?.includes("quick_insights")
     );
     const shiftAmount = quickInsightsWidget ? 2 : 1;
     const allOrdersRow = quickInsightsWidget ? 2 : 1;
     const hiringFunnelRow = allOrdersRow + 1;
 
-    const hiringFunnelWidgetId = widgetList?.find(w => w.widgetId?.startsWith("predictive_analytics_recruiter_hiring_funnel"))?.widgetId
-    const allOrdersWidgetId = widgetList?.find(w => w.widgetId?.startsWith("predictive_analytics_recruiter_order_details"))?.widgetId || "predictive_analytics_recruiter_order_details_pre_prod";
-    const priorityActionsWidgetId = widgetList?.find(w => w.widgetId?.startsWith("predictive_analytics_recruiter_priority_actions"))?.widgetId || "predictive_analytics_recruiter_priority_actions_pre_prod";
+    const hiringFunnelWidgetId = widgetList?.find((w) =>
+      w.widgetId?.startsWith("predictive_analytics_recruiter_hiring_funnel")
+    )?.widgetId;
+    const allOrdersWidgetId =
+      widgetList?.find((w) =>
+        w.widgetId?.startsWith("predictive_analytics_recruiter_order_details")
+      )?.widgetId || "predictive_analytics_recruiter_order_details_pre_prod";
+    const priorityActionsWidgetId =
+      widgetList?.find((w) =>
+        w.widgetId?.startsWith("predictive_analytics_recruiter_priority_actions")
+      )?.widgetId || "predictive_analytics_recruiter_priority_actions_pre_prod";
 
     const allOrdersWidget = {
       widgetId: allOrdersWidgetId,
@@ -181,8 +194,8 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
         height: 0,
         width: 4,
         row: allOrdersRow,
-        column: 0
-      }
+        column: 0,
+      },
     };
 
     const priorityActionsWidget = {
@@ -192,8 +205,8 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
         height: 0,
         width: 0,
         row: allOrdersRow,
-        column: 1
-      }
+        column: 1,
+      },
     };
 
     const hiringFunnelWidget = {
@@ -203,20 +216,20 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
         height: 0,
         width: 2,
         row: hiringFunnelRow,
-        column: 0
-      }
+        column: 0,
+      },
     };
 
     const allOrdersShift = shiftAmount + 1;
-    const widgetsWithNewRow = renderableWidgets.map(widget => {
+    const widgetsWithNewRow = renderableWidgets.map((widget) => {
       if (quickInsightsWidget && widget.widgetId === quickInsightsWidget.widgetId) {
         return {
           ...widget,
           widgetPosition: {
             ...widget.widgetPosition,
             row: 1,
-            column: 0
-          }
+            column: 0,
+          },
         };
       }
       if (widget.widgetPosition.row >= 1) {
@@ -224,8 +237,8 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
           ...widget,
           widgetPosition: {
             ...widget.widgetPosition,
-            row: widget.widgetPosition.row + allOrdersShift
-          }
+            row: widget.widgetPosition.row + allOrdersShift,
+          },
         };
       }
       return widget;
@@ -234,7 +247,12 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
     // Add the new widgets: All Orders + Priority Actions first, then Hiring Funnel last
     widgetsWithNewRow.push(allOrdersWidget, priorityActionsWidget, hiringFunnelWidget);
     const widgetMap = getOrderedWidgets(widgetsWithNewRow);
-    console.log("renderableWidgets", { widgetList, renderableWidgets, widgetsWithNewRow, widgetMap })
+    console.log("renderableWidgets", {
+      widgetList,
+      renderableWidgets,
+      widgetsWithNewRow,
+      widgetMap,
+    });
     return widgetMap.map((row) =>
       row.map((widget) =>
         widget.widgetId?.includes("quick_insights")
@@ -248,20 +266,22 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
   const configs = useMemo(() => {
     if (!widgets?.length) return {};
     const widgetsConfig = widgets
-      ?.flatMap(row => row)
+      ?.flatMap((row) => row)
       ?.reduce((acc, widget) => ({ ...acc, [widget.widgetId]: widget.config }), {});
     return widgetsConfig;
   }, [widgets]);
 
   const allWidgetsFlat = useMemo(() => {
-    return widgets?.flatMap(row => row) || [];
+    return widgets?.flatMap((row) => row) || [];
   }, [widgets]);
 
-  const apiResponse = useFetchWidgetsData(buildPayload({
-    filters: combinedFilters,
-    widgets: allWidgetsFlat,
-    enabled: !isLoading && !!selectedPersona,
-  }));
+  const apiResponse = useFetchWidgetsData(
+    buildPayload({
+      filters: combinedFilters,
+      widgets: allWidgetsFlat,
+      enabled: !isLoading && !!selectedPersona,
+    })
+  );
 
   const loaders = useMemo(() => {
     if (!widgets?.length) return {};
@@ -286,11 +306,11 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
   const handleFilterChange = (filters) => {
     if (Array.isArray(filters)) {
       const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {});
-      setLocalFilters(lf => ({ ...lf, ...final }));
+      setLocalFilters((lf) => ({ ...lf, ...final }));
     } else {
-      setLocalFilters(lf => ({
+      setLocalFilters((lf) => ({
         ...lf,
-        [filters.field]: filters.value
+        [filters.field]: filters.value,
       }));
     }
   };
@@ -298,13 +318,15 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
   if (!selectedPersona) {
     return (
       <RecruiterViewContainer>
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          height: '100%',
-          color: '#666'
-        }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            height: "100%",
+            color: "#666",
+          }}
+        >
           Please select a recruiter from the dropdown
         </div>
       </RecruiterViewContainer>
@@ -315,7 +337,7 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
   return (
     <RecruiterViewContainer>
       {widgets.map((row, rowIndex) => {
-        const renderableRow = row.filter(w => w.Component);
+        const renderableRow = row.filter((w) => w.Component);
         if (!renderableRow.length) return null;
         return (
           <Row key={`row-${rowIndex}`}>
@@ -333,15 +355,15 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
 
               // Render widget component dynamically
               // Set fixed height of 700px for hiring funnel widget
-              const isHiringFunnel = widget.widgetId?.includes('hiring_funnel');
-              const isQuickInsights = widget.widgetId?.includes('quick_insights');
+              const isHiringFunnel = widget.widgetId?.includes("hiring_funnel");
+              const isQuickInsights = widget.widgetId?.includes("quick_insights");
               const fixedHeight = isHiringFunnel ? 700 : null;
 
-
-
-              const isAllOrdersWidget = widget.widgetId?.startsWith('predictive_analytics_recruiter_order_details');
-              const priorityActionsId = allWidgetsFlat.find(
-                w => w.widgetId?.startsWith('predictive_analytics_recruiter_priority_actions')
+              const isAllOrdersWidget = widget.widgetId?.startsWith(
+                "predictive_analytics_recruiter_order_details"
+              );
+              const priorityActionsId = allWidgetsFlat.find((w) =>
+                w.widgetId?.startsWith("predictive_analytics_recruiter_priority_actions")
               )?.widgetId;
 
               return (
@@ -358,9 +380,9 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
                       filters={
                         widget?.buildFilterProps
                           ? widget.buildFilterProps({
-                            filters: combinedFilters,
-                            config: configs[widget.widgetId],
-                          })
+                              filters: combinedFilters,
+                              config: configs[widget.widgetId],
+                            })
                           : null
                       }
                       widgetId={widget.widgetId}

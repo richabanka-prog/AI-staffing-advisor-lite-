@@ -219,12 +219,8 @@ export const constructChart = ({ data, source, showBackfill }) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         if (!showBackfill) {
-          const value = formatNumberThousandSeparatedWithoutCurrency(
-            this.y === 0.02 ? 0 : this.y,
-          );
-          return renderToStaticMarkup(
-            <ChartTooltip label={this.key} value={value} />,
-          );
+          const value = formatNumberThousandSeparatedWithoutCurrency(this.y === 0.02 ? 0 : this.y);
+          return renderToStaticMarkup(<ChartTooltip label={this.key} value={value} />);
         }
         const [p1, p2] = this.points;
         const multiSeriesList = [
@@ -238,7 +234,7 @@ export const constructChart = ({ data, source, showBackfill }) => {
           },
         ];
         return renderToStaticMarkup(
-          <ChartTooltip title={this.key} multiSeriesList={multiSeriesList} />,
+          <ChartTooltip title={this.key} multiSeriesList={multiSeriesList} />
         );
       },
     },

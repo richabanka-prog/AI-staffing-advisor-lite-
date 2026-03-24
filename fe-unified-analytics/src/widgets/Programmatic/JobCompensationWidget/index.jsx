@@ -1,16 +1,7 @@
 import React, { useMemo } from "react";
 
-import {
-  JobCompensationContainer,
-  Header,
-  Body,
-  Footer,
-  TextContainer,
-} from "./styles";
-import {
-  constructChartOptions,
-  getCompensationData,
-} from "./helpers";
+import { JobCompensationContainer, Header, Body, Footer, TextContainer } from "./styles";
+import { constructChartOptions, getCompensationData } from "./helpers";
 
 import Title from "../../../components/common/Title";
 import DetailedInsightsLink from "../../../components/common/DetailedInsightsLink";
@@ -20,13 +11,7 @@ import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
-const JobCompensation = ({
-  data,
-  config,
-  filters,
-  onDetailedInisights,
-  onDownload
-}) => {
+const JobCompensation = ({ data, config, filters, onDetailedInisights, onDownload }) => {
   const totalJobsData = getCompensationData(data?.[0], config?.jobCountKey);
 
   const isSalaryDataAvailable = useMemo(() => {
@@ -41,7 +26,10 @@ const JobCompensation = ({
       return false;
     }
 
-    const jobsWithNoSalaryData = getCompensationData(jobCompensationData, config?.jobWithoutSalaryKey);
+    const jobsWithNoSalaryData = getCompensationData(
+      jobCompensationData,
+      config?.jobWithoutSalaryKey
+    );
 
     return totalJobsData !== jobsWithNoSalaryData;
   }, [data, totalJobsData]);
@@ -61,41 +49,28 @@ const JobCompensation = ({
   return (
     <JobCompensationContainer>
       <Header>
-        {
-          !!config?.showTitle && <Title text={config.title} />
-        }
-        {
-          (!!onDownload) && (
-            <WidgetDownload onDownload={onDownload} />
-          )
-        }
+        {!!config?.showTitle && <Title text={config.title} />}
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Body>
-        {
-          !totalJobsData && <WidgetEmptyState />
-        }
-        {
-          (!isSalaryDataAvailable && totalJobsData > 0) && (
-            <TextContainer>
-              Salary details are unavailable for all &nbsp;
-              <span className="span">
-                {formatNumberThousandSeparatedWithoutCurrency(totalJobsData)}
-                &nbsp;jobs
-              </span>
-            </TextContainer>
-          )}
-        {
-          !!chartOptions && isSalaryDataAvailable && !!data?.length && (
-            <Chart options={chartOptions} />
-          )
-        }
+        {!totalJobsData && <WidgetEmptyState />}
+        {!isSalaryDataAvailable && totalJobsData > 0 && (
+          <TextContainer>
+            Salary details are unavailable for all &nbsp;
+            <span className="span">
+              {formatNumberThousandSeparatedWithoutCurrency(totalJobsData)}
+              &nbsp;jobs
+            </span>
+          </TextContainer>
+        )}
+        {!!chartOptions && isSalaryDataAvailable && !!data?.length && (
+          <Chart options={chartOptions} />
+        )}
       </Body>
       <Footer>
-        {
-          (!!config?.viewMore && !!chartOptions && !!data?.length) && (
-            <DetailedInsightsLink onClick={() => onDetailedInisights()} />
-          )
-        }
+        {!!config?.viewMore && !!chartOptions && !!data?.length && (
+          <DetailedInsightsLink onClick={() => onDetailedInisights()} />
+        )}
       </Footer>
     </JobCompensationContainer>
   );

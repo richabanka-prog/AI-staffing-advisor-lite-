@@ -15,7 +15,7 @@ const WidgetContainer = styled.div`
 const Title = styled.div`
   font-size: 16px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
   margin-bottom: 0.75rem;
 `;
 
@@ -41,7 +41,7 @@ const IconWrapper = styled.div`
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background-color: ${props => props.bgColor || '#F3F4F6'};
+  background-color: ${(props) => props.bgColor || "#F3F4F6"};
   flex-shrink: 0;
 `;
 
@@ -55,19 +55,19 @@ const MetricContent = styled.div`
 const MetricLabel = styled.div`
   font-size: 14px;
   font-weight: 500;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 const MetricValue = styled.div`
   font-size: 20px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
   line-height: 1;
 `;
 
 const SubText = styled.div`
   font-size: 12px;
-  color: #64748B;
+  color: #64748b;
 `;
 
 const RecruiterOverviewWidget = ({ data }) => {
@@ -78,21 +78,21 @@ const RecruiterOverviewWidget = ({ data }) => {
 
   const metrics = [
     {
-      label: 'Active recruiters',
+      label: "Active recruiters",
       value: activeRecruiters,
-      subText: `${overloadedRecruiters} overloaded ${overloadedRecruiters === 1 ? 'recruiter' : 'recruiters'}`,
-      icon: 'CRM__hire',
-      iconColor: '#6366F1',
-      bgColor: '#EEF2FF'
+      subText: `${overloadedRecruiters} overloaded ${overloadedRecruiters === 1 ? "recruiter" : "recruiters"}`,
+      icon: "CRM__hire",
+      iconColor: "#6366F1",
+      bgColor: "#EEF2FF",
     },
     {
-      label: 'Avg Orders per Recruiter',
+      label: "Avg Orders per Recruiter",
       value: avgOrdersPerRecruiter?.toFixed(1),
       subText: `Benchmark : ${Math.round(companyAvgOrders)}`,
-      icon: 'warning',
-      iconColor: '#F59E0B',
-      bgColor: '#FEF3C7'
-    }
+      icon: "warning",
+      iconColor: "#F59E0B",
+      bgColor: "#FEF3C7",
+    },
   ];
 
   return (
@@ -101,12 +101,7 @@ const RecruiterOverviewWidget = ({ data }) => {
       <MetricsContainer>
         {metrics.map((metric, index) => (
           <MetricRow key={index}>
-              <Icon 
-                name={metric.icon} 
-                width={24} 
-                height={24}
-                style={{ color: metric.iconColor }}
-              />
+            <Icon name={metric.icon} width={24} height={24} style={{ color: metric.iconColor }} />
             <MetricContent>
               <MetricLabel>{metric.label}</MetricLabel>
               <MetricValue>{metric.value}</MetricValue>
@@ -120,4 +115,3 @@ const RecruiterOverviewWidget = ({ data }) => {
 };
 
 export default RecruiterOverviewWidget;
-

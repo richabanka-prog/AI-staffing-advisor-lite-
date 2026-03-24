@@ -1,17 +1,13 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef } from "react";
 
-import {
-  AdvancedFilterContainer,
-  FilterContainer,
-  MoreFilter,
-} from './styles';
+import { AdvancedFilterContainer, FilterContainer, MoreFilter } from "./styles";
 
-import FilterLabel from '../../../../components/common/FilterLabel';
-import Icon from '../../../../components/common/Icon';
+import FilterLabel from "../../../../components/common/FilterLabel";
+import Icon from "../../../../components/common/Icon";
 
-import { HCA_ADVANCED_FILTERS } from '../../constants';
-import SearchFilter from '../../../../components/common/SearchFilter';
-import AutocompleteSearch from '../../../../components/common/AutocompleteSearch';
+import { HCA_ADVANCED_FILTERS } from "../../constants";
+import SearchFilter from "../../../../components/common/SearchFilter";
+import AutocompleteSearch from "../../../../components/common/AutocompleteSearch";
 
 const EXTENDED_FILTERS = [
   { title: "is" },
@@ -20,7 +16,7 @@ const EXTENDED_FILTERS = [
   { title: "doesn't contain" },
   { title: "starts with" },
   { title: "ends with" },
-]
+];
 
 // Static demo data for suggestions
 const DEMO_SUGGESTIONS = {
@@ -60,138 +56,134 @@ const DEMO_SUGGESTIONS = {
     { id: 3, name: "Holiday Campaign", value: "Holiday Campaign" },
     { id: 4, name: "Spring Campaign", value: "Spring Campaign" },
   ],
-}
+};
 
 const AdvancedFilters = ({
   tab = "overview",
   value = [],
-  onChange = () => { },
+  onChange = () => {},
   disabled = false,
 }) => {
-
-  const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
-  const [isExtendedFiltersOpen, toggleExtendedFilters] = useState(false)
-  const [currentFilter, setCurrentFilter] = useState(null)
-  const [selectedFilters, setSelectedFilters] = useState(value)
-  const [clickedLabelIndex, setClickedLabelIndex] = useState(0)
-  const [clickedLabel, setClickedLabel] = useState(null)
-  const [searchText, setSearchText] = useState("")
+  const [isFilterSelectionOpen, toggleFilterSelection] = useState(false);
+  const [isExtendedFiltersOpen, toggleExtendedFilters] = useState(false);
+  const [currentFilter, setCurrentFilter] = useState(null);
+  const [selectedFilters, setSelectedFilters] = useState(value);
+  const [clickedLabelIndex, setClickedLabelIndex] = useState(0);
+  const [clickedLabel, setClickedLabel] = useState(null);
+  const [searchText, setSearchText] = useState("");
 
   const containerRef = useRef(null);
 
   // Get available filters based on current tab
-  const availableFilters = HCA_ADVANCED_FILTERS[tab] || []
+  const availableFilters = HCA_ADVANCED_FILTERS[tab] || [];
 
   const handleFilterSelection = (option) => {
-    setCurrentFilter(option)
-    toggleFilterSelection(false)
-    toggleExtendedFilters(true)
-  }
+    setCurrentFilter(option);
+    toggleFilterSelection(false);
+    toggleExtendedFilters(true);
+  };
 
   const handleExtendedFilterSelection = (payload) => {
-    const doesExist = !!selectedFilters.find(item => item.key === payload.key)
+    const doesExist = !!selectedFilters.find((item) => item.key === payload.key);
     if (doesExist) {
-      const index = selectedFilters.findIndex(item => item.key === payload.key)
-      const filterValue = [...selectedFilters.slice(0, index), payload, ...selectedFilters.slice(index + 1)]
-      setSelectedFilters(filterValue)
-      onChange(filterValue)
+      const index = selectedFilters.findIndex((item) => item.key === payload.key);
+      const filterValue = [
+        ...selectedFilters.slice(0, index),
+        payload,
+        ...selectedFilters.slice(index + 1),
+      ];
+      setSelectedFilters(filterValue);
+      onChange(filterValue);
     } else {
-      const newFilters = [...selectedFilters, payload]
-      setSelectedFilters(newFilters)
-      onChange(newFilters)
+      const newFilters = [...selectedFilters, payload];
+      setSelectedFilters(newFilters);
+      onChange(newFilters);
     }
-    toggleExtendedFilters(false)
-  }
+    toggleExtendedFilters(false);
+  };
 
   const handleRemoveFilter = (filter) => {
-    const filterValue = selectedFilters.filter(item => item.key !== filter.key)
-    setSelectedFilters(filterValue)
-    onChange(filterValue)
-  }
+    const filterValue = selectedFilters.filter((item) => item.key !== filter.key);
+    setSelectedFilters(filterValue);
+    onChange(filterValue);
+  };
 
   const handleLabelClick = (item, index) => {
-    toggleExtendedFilters(!isExtendedFiltersOpen)
-    setClickedLabelIndex(index)
-    setClickedLabel(item)
-    setCurrentFilter(availableFilters.find(i => i.key === item.key))
-  }
+    toggleExtendedFilters(!isExtendedFiltersOpen);
+    setClickedLabelIndex(index);
+    setClickedLabel(item);
+    setCurrentFilter(availableFilters.find((i) => i.key === item.key));
+  };
 
   const getPosition = () => {
-    const nodes = [...containerRef.current?.childNodes]
-    return `${nodes[clickedLabelIndex]?.offsetLeft || 0}px`
-  }
+    const nodes = [...containerRef.current?.childNodes];
+    return `${nodes[clickedLabelIndex]?.offsetLeft || 0}px`;
+  };
 
-  if (!availableFilters?.length) return null
+  if (!availableFilters?.length) return null;
 
   return (
     <AdvancedFilterContainer>
       <Icon name="filter" alt="filter" className="FilterIcon" height="24" width="16" />
       <FilterContainer ref={containerRef}>
-        {
-          selectedFilters?.map((item, index) => (
-            <FilterLabel
-              key={item.key}
-              label={`${item.key} ${item.matcher}`}
-              text={item.value}
-              disabled={disabled}
-              onClick={() => handleLabelClick(item, index)}
-              onRemove={() => handleRemoveFilter(item)}
-            />
-          ))
-        }
-        {
-          (selectedFilters.length !== availableFilters.length) && (
-            <MoreFilter
-              active={isFilterSelectionOpen || isExtendedFiltersOpen}
-              disabled={disabled}
-              onClick={() => {
-                if (!disabled) {
-                  toggleFilterSelection(true)
-                  setClickedLabelIndex(selectedFilters.length)
-                  setClickedLabel(null);
-                }
-              }}>
-              + {selectedFilters?.length >= 1 ? "More" : "Add"} filters
-            </MoreFilter>
-          )
-        }
-        {
-          isFilterSelectionOpen && (
-            <SearchFilter
-              options={availableFilters}
-              style={{ left: getPosition() }}
-              idKey="key"
-              valueKey="title"
-              className="SearchFilter"
-              placeholder="Search filter"
-              onSelect={handleFilterSelection}
-              onClose={() => toggleFilterSelection(false)}
-            />
-          )
-        }
-        {
-          isExtendedFiltersOpen && (
-            <AutocompleteSearch
-              suggestions={DEMO_SUGGESTIONS[currentFilter?.key]}
-              title={currentFilter?.title}
-              style={{ left: getPosition() }}
-              filters={EXTENDED_FILTERS}
-              selected={clickedLabel}
-              suggestionsEnabled={false}
-              className="ExtendedFilter"
-              isLoading={false}
-              onClose={() => {
-                toggleExtendedFilters(false)
-              }}
-              onSubmit={handleExtendedFilterSelection}
-              onTextChange={(text) => setSearchText(text)}
-              onSelect={() => { }}
-            />
-          )
-        }
+        {selectedFilters?.map((item, index) => (
+          <FilterLabel
+            key={item.key}
+            label={`${item.key} ${item.matcher}`}
+            text={item.value}
+            disabled={disabled}
+            onClick={() => handleLabelClick(item, index)}
+            onRemove={() => handleRemoveFilter(item)}
+          />
+        ))}
+        {selectedFilters.length !== availableFilters.length && (
+          <MoreFilter
+            active={isFilterSelectionOpen || isExtendedFiltersOpen}
+            disabled={disabled}
+            onClick={() => {
+              if (!disabled) {
+                toggleFilterSelection(true);
+                setClickedLabelIndex(selectedFilters.length);
+                setClickedLabel(null);
+              }
+            }}
+          >
+            + {selectedFilters?.length >= 1 ? "More" : "Add"} filters
+          </MoreFilter>
+        )}
+        {isFilterSelectionOpen && (
+          <SearchFilter
+            options={availableFilters}
+            style={{ left: getPosition() }}
+            idKey="key"
+            valueKey="title"
+            className="SearchFilter"
+            placeholder="Search filter"
+            onSelect={handleFilterSelection}
+            onClose={() => toggleFilterSelection(false)}
+          />
+        )}
+        {isExtendedFiltersOpen && (
+          <AutocompleteSearch
+            suggestions={DEMO_SUGGESTIONS[currentFilter?.key]}
+            title={currentFilter?.title}
+            style={{ left: getPosition() }}
+            filters={EXTENDED_FILTERS}
+            selected={clickedLabel}
+            suggestionsEnabled={false}
+            className="ExtendedFilter"
+            isLoading={false}
+            onClose={() => {
+              toggleExtendedFilters(false);
+            }}
+            onSubmit={handleExtendedFilterSelection}
+            onTextChange={(text) => setSearchText(text)}
+            onSelect={() => {}}
+          />
+        )}
       </FilterContainer>
     </AdvancedFilterContainer>
   );
-}
+};
 
 export default AdvancedFilters;

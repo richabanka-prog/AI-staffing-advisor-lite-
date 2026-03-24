@@ -1,71 +1,66 @@
 import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 import PieChartWidget from "../../../widgets/common/PieChartWidget";
 
-const ADDITIONAL_FILTERS = [
-  "useOldNewTable",
-]
+const ADDITIONAL_FILTERS = ["useOldNewTable"];
 
-const WIDGET_IDENTIFIER = "sales_demo_social_performance"
+const WIDGET_IDENTIFIER = "sales_demo_social_performance";
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    ...ADDITIONAL_FILTERS
-  ]
+    ...ADDITIONAL_FILTERS,
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
-  return [WIDGET_IDENTIFIER, filterMap]
-}
+  return [WIDGET_IDENTIFIER, filterMap];
+};
 
-export const buildPayload = ({
-  filters,
-  advancedFilterOptions
-}) => {
+export const buildPayload = ({ filters, advancedFilterOptions }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    ...ADDITIONAL_FILTERS
-  ]
+    ...ADDITIONAL_FILTERS,
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   return {
-    filters: filterMap
-  }
-}
+    filters: filterMap,
+  };
+};
 
 export const buildFilterProps = ({ filters, config }) => {
-  const filterTargets = config?.filterTargets || []
+  const filterTargets = config?.filterTargets || [];
 
   const filterProps = filterTargets.reduce((acc, item) => {
     if (filters[item.globalKey]) {
-      acc[item.localKey] = filters[item.globalKey]
+      acc[item.localKey] = filters[item.globalKey];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   const isViewMoreDisabled = (() => {
     const clientId = filters[GLOBAL_FILTER_KEYS.CLIENT_ID];
     if (!clientId) {
-      return true
+      return true;
     }
-    return false
-  })()
+    return false;
+  })();
 
-  return { ...filterProps, isViewMoreDisabled }
-}
+  return { ...filterProps, isViewMoreDisabled };
+};
 
 export const config = {
   showTitle: true,
@@ -103,7 +98,7 @@ export const config = {
           key: "Apply Starts",
         },
       ],
-    }
+    },
   ],
   orientation: "vertical",
   chartHeight: 180,
@@ -117,5 +112,5 @@ export const SOCIAL_PERFORMANCE_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: PieChartWidget,
   downloadedFileName: "Social performance",
-  config
-}
+  config,
+};

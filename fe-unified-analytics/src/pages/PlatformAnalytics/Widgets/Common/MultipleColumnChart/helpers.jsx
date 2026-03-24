@@ -3,12 +3,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getYAxisLabel } from "../../../../../utils/helpers";
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  formatUAData,
+  getYAxisLabel,
+} from "../../../../../utils/helpers";
 
-export const constructChart = ({
-  data,
-  config,
-}) => {
+export const constructChart = ({ data, config }) => {
   if (!data?.length || !config) return null;
 
   return {
@@ -25,7 +26,7 @@ export const constructChart = ({
     },
     xAxis: {
       type: "category",
-      categories: data.map(item => item[config?.labelKey]),
+      categories: data.map((item) => item[config?.labelKey]),
       labels: {
         style: {
           fontSize: "12px",
@@ -66,10 +67,7 @@ export const constructChart = ({
         }));
 
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={categoryName}
-            multiSeriesList={multiSeriesList}
-          />
+          <ChartTooltip title={categoryName} multiSeriesList={multiSeriesList} />
         );
       },
     },
@@ -79,7 +77,7 @@ export const constructChart = ({
     plotOptions: {
       column: {
         borderRadius: {
-          radius: 5
+          radius: 5,
         },
         dataLabels: {
           enabled: false,
@@ -91,12 +89,12 @@ export const constructChart = ({
             opacity: 1,
           },
         },
-      }
+      },
     },
     series: config?.valueKeys.map((valueKey, index) => ({
       name: valueKey,
       data: data.map((item) => item[valueKey]),
       color: config?.colors?.[index] || "#6E78D9",
-    }))
-  }
-}
+    })),
+  };
+};

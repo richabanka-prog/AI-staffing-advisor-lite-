@@ -1,5 +1,9 @@
 import React from "react";
-import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../utils/helpers";
+import {
+  formatNumberThousandSeparated,
+  formatNumberThousandSeparatedWithoutCurrency,
+  getCurrencyKey,
+} from "../../../utils/helpers";
 import { RightAlign } from "./styles";
 import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../constants/AppConstants";
 
@@ -8,37 +12,45 @@ const NUMBER_TYPES = ["number", "percentage", "currency"];
 export const getOptionsFromFilters = ({ filters, filter }) => {
   const optionsString = filters?.[filter?.optionsKey] || "";
   if (!optionsString) return [];
-  const parsed = typeof optionsString === "string" ? JSON.parse(optionsString) : !!optionsString?.length ? optionsString : [];
+  const parsed =
+    typeof optionsString === "string"
+      ? JSON.parse(optionsString)
+      : !!optionsString?.length
+        ? optionsString
+        : [];
   if (!parsed || !parsed?.length) return [filter?.defaultOption];
   const options = [
     ...(filter?.defaultOption ? [filter?.defaultOption] : []),
-    ...parsed.map(item => ({
+    ...parsed.map((item) => ({
       [filter?.optionIdKey || "key"]: typeof item === "string" ? item : item?.key,
       [filter?.optionValueKey || "display"]: typeof item === "string" ? item : item?.value,
     })),
-  ]
+  ];
   return options;
 };
 
 const parseSeconds = (secondsValue) => {
   const date = new Date(secondsValue * 1000);
   const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
-  return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`
-}
+  return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`;
+};
 
 export const getColumns = ({ data, config, filter }) => {
   if (!config || !config?.columns) return [];
-  if (!!config?.filters?.length && !filter) return []
-  const currency = getCurrencyKey(data)
+  if (!!config?.filters?.length && !filter) return [];
+  const currency = getCurrencyKey(data);
   return config.columns.map((col) => ({
     header: () => {
       if (col.title.includes("$$")) {
-        return filter?.entity?.value || config?.filters?.find(f => f?.name === "entity")?.defaultOption?.value
+        return (
+          filter?.entity?.value ||
+          config?.filters?.find((f) => f?.name === "entity")?.defaultOption?.value
+        );
       }
       if (NUMBER_TYPES.includes(col.type) || col.alignRight) {
-        return <RightAlign>{col.title}</RightAlign>
+        return <RightAlign>{col.title}</RightAlign>;
       }
-      return col.title
+      return col.title;
     },
     accessorFn: (row) => {
       if (col.key.includes("$$")) {
@@ -62,9 +74,7 @@ export const getColumns = ({ data, config, filter }) => {
       if (!NUMBER_TYPES.includes(col?.type)) {
         return col.alignRight ? <RightAlign>{cell.getValue()}</RightAlign> : cell.getValue();
       }
-      let formatted = `${formatNumberThousandSeparatedWithoutCurrency(
-        cell.getValue()
-      )}`;
+      let formatted = `${formatNumberThousandSeparatedWithoutCurrency(cell.getValue())}`;
       if (col.type === "currency") {
         formatted = formatNumberThousandSeparated(cell.getValue(), currency, "standard", 2, 2, "-");
       }
@@ -74,7 +84,11 @@ export const getColumns = ({ data, config, filter }) => {
       return <RightAlign>{formatted}</RightAlign>;
     },
     sortingFn: "alphanumeric",
-    size: !!col?.size ? col.size : col.type === "number" ? SIMPLE_TABLE_WIDGET_COLUMN_SIZE.NUMBER : "auto",
+    size: !!col?.size
+      ? col.size
+      : col.type === "number"
+        ? SIMPLE_TABLE_WIDGET_COLUMN_SIZE.NUMBER
+        : "auto",
     infoText: col?.infoText || "",
   }));
 };

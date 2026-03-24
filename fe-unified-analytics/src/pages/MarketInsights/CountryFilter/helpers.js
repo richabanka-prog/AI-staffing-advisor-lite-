@@ -1,15 +1,17 @@
 export const getCountries = (locations) => {
   if (!locations?.length) return [];
-  return [...new Set(locations.map((location) => location.countryLabel)
-    .filter((country) => !!country))].map(item => ({ id: item, value: item }))
+  return [
+    ...new Set(locations.map((location) => location.countryLabel).filter((country) => !!country)),
+  ]
+    .map((item) => ({ id: item, value: item }))
     .sort((a, b) => a.value.localeCompare(b.value));
-}
+};
 
 export const getMSAs = (locations, country) => {
   if (!locations?.length) return [];
   if (!country) return locations;
-  return locations.filter((location) => location.countryLabel === country)
-}
+  return locations.filter((location) => location.countryLabel === country);
+};
 
 export const getCountryMSAMetadata = ({
   locations,
@@ -31,13 +33,13 @@ export const getCountryMSAMetadata = ({
       onSelect: (opt) => {
         setSelections({
           country: opt,
-          msa: null
-        })
-        setSearchText("")
+          msa: null,
+        });
+        setSearchText("");
         if (!!opt) {
-          setCurrentEntity("msa")
+          setCurrentEntity("msa");
         }
-      }
+      },
     },
     msa: {
       title: "MSA",
@@ -45,17 +47,17 @@ export const getCountryMSAMetadata = ({
       options: msas,
       selected: selections.msa,
       onSelect: (opt) => {
-        setSearchText("")
-        onChange(opt.id)
+        setSearchText("");
+        onChange(opt.id);
       },
       onBack: () => {
-        setSearchText("")
-        setCurrentEntity("country")
-        setSelections(selections => ({
+        setSearchText("");
+        setCurrentEntity("country");
+        setSelections((selections) => ({
           ...selections,
-          msa: null
-        }))
-      }
+          msa: null,
+        }));
+      },
     },
-  }
-}
+  };
+};

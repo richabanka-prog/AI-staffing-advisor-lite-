@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
   EngagementComparisionWidgetContainer,
@@ -10,29 +10,23 @@ import {
   ChartTitle,
   ChartHeader,
   Header,
-  ChartContainer
-} from './styles';
+  ChartContainer,
+} from "./styles";
 
-import Title from '../../../components/common/Title';
-import Dropdown from '../../../components/common/Dropdown';
-import Chart from '../../../components/common/Chart';
-import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
-import WidgetDownload from '../../../components/common/WidgetDownload';
+import Title from "../../../components/common/Title";
+import Dropdown from "../../../components/common/Dropdown";
+import Chart from "../../../components/common/Chart";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import {
   constructBarChartOptions,
   constructLineChartOptions,
   getBarChartData,
-  getLineChartData
-} from './helpers';
+  getLineChartData,
+} from "./helpers";
 
-const EngagementComparisionWidget = ({
-  config,
-  data,
-  filters,
-  onFilterChange,
-  onDownload,
-}) => {
+const EngagementComparisionWidget = ({ config, data, filters, onFilterChange, onDownload }) => {
   const [selectedMetric, setSelectedMetric] = useState(config?.metrics?.[0] || null);
   const [selectedDayFilter, setSelectedDayFilter] = useState(config?.dayFilters?.[0] || null);
 
@@ -40,8 +34,8 @@ const EngagementComparisionWidget = ({
     onFilterChange({
       field: config?.filterTargets[0]?.globalKey,
       value: option.key,
-    })
-  }
+    });
+  };
 
   const barChartData = useMemo(() => {
     return getBarChartData({ data, config, selectedMetric });
@@ -56,14 +50,20 @@ const EngagementComparisionWidget = ({
   }, [barChartData, config, selectedMetric]);
 
   const lineChartOptions = useMemo(() => {
-    return constructLineChartOptions({ data: lineChartData, config, selectedMetric, selectedDayFilter, filters });
+    return constructLineChartOptions({
+      data: lineChartData,
+      config,
+      selectedMetric,
+      selectedDayFilter,
+      filters,
+    });
   }, [lineChartData, config, selectedMetric, selectedDayFilter, filters]);
 
   useEffect(() => {
     if (!!config?.filterTargets && !!filters?.timeFilter) {
-      setSelectedDayFilter(config?.["dayFilters"]?.find(item => item.key === filters.timeFilter))
+      setSelectedDayFilter(config?.["dayFilters"]?.find((item) => item.key === filters.timeFilter));
     }
-  }, [config?.filterTargets, filters?.timeFilter])
+  }, [config?.filterTargets, filters?.timeFilter]);
 
   return (
     <EngagementComparisionWidgetContainer>
@@ -81,11 +81,7 @@ const EngagementComparisionWidget = ({
             />
           )}
         </Header>
-        {
-          (!!onDownload) && (
-            <WidgetDownload onDownload={onDownload} />
-          )
-        }
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </HeaderContainer>
       <Body>
         <ChartsContainer>
@@ -99,7 +95,14 @@ const EngagementComparisionWidget = ({
             </ChartContainer>
           </BarChartSection>
           <LineChartSection>
-            <ChartHeader style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0px 24px" }}>
+            <ChartHeader
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "0px 24px",
+              }}
+            >
               <ChartTitle>{config?.lineChartTitle || ""}</ChartTitle>
               {config?.dayFilters?.length > 0 && (
                 <Dropdown

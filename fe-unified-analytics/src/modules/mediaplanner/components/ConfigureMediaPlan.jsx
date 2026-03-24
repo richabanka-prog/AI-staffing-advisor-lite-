@@ -25,12 +25,7 @@ const mapDurationValueToOption = (value) => {
 
 const StyledDivider = (props) => {
   return (
-    <Divider
-      {...props}
-      orientation="vertical"
-      flexItem
-      sx={{ ...props.sx, height: "40px" }}
-    />
+    <Divider {...props} orientation="vertical" flexItem sx={{ ...props.sx, height: "40px" }} />
   );
 };
 
@@ -69,8 +64,7 @@ const ConfigureMediaPlan = (props) => {
 
   const getAvailableGoals = () => {
     const primaryGoalType = formState?.perfomanceGoalsinput?.primaryGoalType;
-    const secondaryGoalType =
-      formState?.perfomanceGoalsinput?.secondaryGoalType;
+    const secondaryGoalType = formState?.perfomanceGoalsinput?.secondaryGoalType;
 
     // If both primary and secondary goals are set, no more goals can be added
     if (primaryGoalType && secondaryGoalType) {
@@ -86,36 +80,27 @@ const ConfigureMediaPlan = (props) => {
     switch (primaryGoalType) {
       case "BUDGET":
         // All goals are available except the primary goal itself
-        return PerfomanceGoalMap.filter(
-          (goal) => goal.value !== primaryGoalType
-        );
+        return PerfomanceGoalMap.filter((goal) => goal.value !== primaryGoalType);
       case "CPA_GOAL":
         // Only Budget and Applies are allowed as secondary
         return PerfomanceGoalMap.filter(
           (goal) =>
-            ["BUDGET", "APPLIES_GOAL"].includes(goal.value) &&
-            goal.value !== primaryGoalType
+            ["BUDGET", "APPLIES_GOAL"].includes(goal.value) && goal.value !== primaryGoalType
         );
       case "APPLIES_GOAL":
         // Only Budget and CPA Goal are allowed as secondary
         return PerfomanceGoalMap.filter(
-          (goal) =>
-            ["BUDGET", "CPA_GOAL"].includes(goal.value) &&
-            goal.value !== primaryGoalType
+          (goal) => ["BUDGET", "CPA_GOAL"].includes(goal.value) && goal.value !== primaryGoalType
         );
       case "CPH_GOAL":
         // Only Budget and Hires are allowed as secondary
         return PerfomanceGoalMap.filter(
-          (goal) =>
-            ["BUDGET", "HIRES"].includes(goal.value) &&
-            goal.value !== primaryGoalType
+          (goal) => ["BUDGET", "HIRES"].includes(goal.value) && goal.value !== primaryGoalType
         );
       case "HIRES":
         // Only Budget and CPH Goal are allowed as secondary
         return PerfomanceGoalMap.filter(
-          (goal) =>
-            ["BUDGET", "CPH_GOAL"].includes(goal.value) &&
-            goal.value !== primaryGoalType
+          (goal) => ["BUDGET", "CPH_GOAL"].includes(goal.value) && goal.value !== primaryGoalType
         );
       default:
         return [];
@@ -124,9 +109,7 @@ const ConfigureMediaPlan = (props) => {
 
   const handleAddGoal = (goalType) => {
     // Create a copy of the current performance goals
-    const updatedGoals = JSON.parse(
-      JSON.stringify(formState?.perfomanceGoalsinput || {})
-    );
+    const updatedGoals = JSON.parse(JSON.stringify(formState?.perfomanceGoalsinput || {}));
 
     // If there's no primary goal yet, add it as primary
     if (!updatedGoals.primaryGoalType) {
@@ -149,9 +132,7 @@ const ConfigureMediaPlan = (props) => {
 
   const handleDeleteGoal = (goalType) => {
     // Create a copy of the current performance goals
-    const updatedGoals = JSON.parse(
-      JSON.stringify(formState?.perfomanceGoalsinput)
-    );
+    const updatedGoals = JSON.parse(JSON.stringify(formState?.perfomanceGoalsinput));
 
     if (goalType === "perfomanceGoalsinput.primaryGoalValue") {
       setFormErrors((prev) => ({
@@ -226,8 +207,7 @@ const ConfigureMediaPlan = (props) => {
             Configure your media plan
           </Typography>
           <Typography variant="body1Medium" color="text.main">
-            Choose a performance goal to see real-time adjustments to your media
-            plan.
+            Choose a performance goal to see real-time adjustments to your media plan.
           </Typography>
         </Box>
         <Box
@@ -256,11 +236,7 @@ const ConfigureMediaPlan = (props) => {
             CONVERSION METRICS
           </Typography>
 
-          <Typography
-            variant="body2SemiBold"
-            color="text.main"
-            sx={{ px: 3, py: 1 }}
-          >
+          <Typography variant="body2SemiBold" color="text.main" sx={{ px: 3, py: 1 }}>
             PERFORMANCE GOALS
           </Typography>
         </Box>
@@ -325,11 +301,7 @@ const ConfigureMediaPlan = (props) => {
                 key="ctaPercentage"
                 className="CTA%_BOX"
                 placeholder="Enter CTA%"
-                value={
-                  formState?.ctaPercentage !== undefined
-                    ? formState.ctaPercentage
-                    : ""
-                }
+                value={formState?.ctaPercentage !== undefined ? formState.ctaPercentage : ""}
                 onChange={(e) => handleInputChange(e, "ctaPercentage")}
                 mergeHelperTextElement={false}
                 fieldLabelVariant="body2Medium"
@@ -362,9 +334,7 @@ const ConfigureMediaPlan = (props) => {
                   ...textFieldMPStyle,
 
                   "& .MuiOutlinedInput-notchedOutline": {
-                    borderColor: formErrors?.ctaPercentage
-                      ? "error.main"
-                      : "coolGray.200",
+                    borderColor: formErrors?.ctaPercentage ? "error.main" : "coolGray.200",
                   },
 
                   "& .Mui-focused fieldset": {
@@ -417,19 +387,13 @@ const ConfigureMediaPlan = (props) => {
                 key="athPercentage"
                 className="ATH%_BOX"
                 placeholder="Enter ATH%"
-                value={
-                  formState?.athPercentage !== undefined
-                    ? formState.athPercentage
-                    : ""
-                }
+                value={formState?.athPercentage !== undefined ? formState.athPercentage : ""}
                 onChange={(e) => handleInputChange(e, "athPercentage")}
                 sx={{
                   ...textFieldMPStyle,
 
                   "& .MuiOutlinedInput-notchedOutline": {
-                    borderColor: formErrors?.athPercentage
-                      ? "error.main"
-                      : "coolGray.200",
+                    borderColor: formErrors?.athPercentage ? "error.main" : "coolGray.200",
                   },
 
                   "& .Mui-focused fieldset": {
@@ -488,9 +452,7 @@ const ConfigureMediaPlan = (props) => {
                 <Typography variant="body2Medium" color="text.dark">
                   {
                     PerfomanceGoalMap.find(
-                      (goal) =>
-                        goal.value ===
-                        formState?.perfomanceGoalsinput?.primaryGoalType
+                      (goal) => goal.value === formState?.perfomanceGoalsinput?.primaryGoalType
                     )?.display
                   }
                 </Typography>
@@ -498,32 +460,20 @@ const ConfigureMediaPlan = (props) => {
                   key={formState?.perfomanceGoalsinput?.primaryGoalType}
                   placeholder={`Enter ${
                     PerfomanceGoalMap.find(
-                      (goal) =>
-                        goal.value ===
-                        formState?.perfomanceGoalsinput?.primaryGoalType
+                      (goal) => goal.value === formState?.perfomanceGoalsinput?.primaryGoalType
                     )?.display
                   }`}
                   value={
-                    formState?.perfomanceGoalsinput?.primaryGoalValue !==
-                    undefined
+                    formState?.perfomanceGoalsinput?.primaryGoalValue !== undefined
                       ? formState.perfomanceGoalsinput.primaryGoalValue
                       : ""
                   }
-                  onChange={(e) =>
-                    handleInputChange(
-                      e,
-                      "perfomanceGoalsinput.primaryGoalValue"
-                    )
-                  }
-                  onMouseEnter={() =>
-                    setHoveredField("perfomanceGoalsinput.primaryGoalValue")
-                  }
+                  onChange={(e) => handleInputChange(e, "perfomanceGoalsinput.primaryGoalValue")}
+                  onMouseEnter={() => setHoveredField("perfomanceGoalsinput.primaryGoalValue")}
                   onMouseLeave={() => setHoveredField(null)}
                   InputProps={{
                     startAdornment: PerfomanceGoalMap.find(
-                      (goal) =>
-                        goal.value ===
-                        formState?.perfomanceGoalsinput?.primaryGoalType
+                      (goal) => goal.value === formState?.perfomanceGoalsinput?.primaryGoalType
                     )?.isCurrency ? (
                       <InputAdornment position="start">
                         <Typography variant="body1SemiBold" color="icon.main">
@@ -532,8 +482,7 @@ const ConfigureMediaPlan = (props) => {
                       </InputAdornment>
                     ) : null,
                     endAdornment:
-                      hoveredField ===
-                      "perfomanceGoalsinput.primaryGoalValue" ? (
+                      hoveredField === "perfomanceGoalsinput.primaryGoalValue" ? (
                         <InputAdornment position="end">
                           <DeleteOutlineOutlinedIcon
                             sx={{
@@ -543,9 +492,7 @@ const ConfigureMediaPlan = (props) => {
                               cursor: "pointer",
                             }}
                             onClick={() =>
-                              handleDeleteGoal(
-                                "perfomanceGoalsinput.primaryGoalValue"
-                              )
+                              handleDeleteGoal("perfomanceGoalsinput.primaryGoalValue")
                             }
                           />
                         </InputAdornment>
@@ -555,15 +502,13 @@ const ConfigureMediaPlan = (props) => {
                     ...textFieldMPStyle,
 
                     "& .MuiOutlinedInput-notchedOutline": {
-                      borderColor: formErrors?.perfomanceGoalsinput
-                        ?.primaryGoalValue
+                      borderColor: formErrors?.perfomanceGoalsinput?.primaryGoalValue
                         ? "error.main"
                         : "coolGray.200",
                     },
 
                     "& .Mui-focused fieldset": {
-                      borderColor: formErrors?.perfomanceGoalsinput
-                        ?.primaryGoalValue
+                      borderColor: formErrors?.perfomanceGoalsinput?.primaryGoalValue
                         ? "#E35141 !important"
                         : "primary.main !important",
                     },
@@ -603,8 +548,7 @@ const ConfigureMediaPlan = (props) => {
               <>
                 <StyledDivider
                   sx={{
-                    alignSelf: formErrors?.perfomanceGoalsinput
-                      ?.primaryGoalValue
+                    alignSelf: formErrors?.perfomanceGoalsinput?.primaryGoalValue
                       ? "center"
                       : "flex-end",
                   }}
@@ -614,17 +558,13 @@ const ConfigureMediaPlan = (props) => {
                     display: "flex",
                     flexDirection: "column",
                     gap: 0.5,
-                    mb: formErrors?.perfomanceGoalsinput?.primaryGoalValue
-                      ? 3
-                      : 0,
+                    mb: formErrors?.perfomanceGoalsinput?.primaryGoalValue ? 3 : 0,
                   }}
                 >
                   <Typography variant="body2Medium" color="text.dark">
                     {
                       PerfomanceGoalMap.find(
-                        (goal) =>
-                          goal.value ===
-                          formState?.perfomanceGoalsinput?.secondaryGoalType
+                        (goal) => goal.value === formState?.perfomanceGoalsinput?.secondaryGoalType
                       )?.display
                     }
                   </Typography>
@@ -632,32 +572,22 @@ const ConfigureMediaPlan = (props) => {
                     key={formState?.perfomanceGoalsinput?.secondaryGoalType}
                     placeholder={`Enter ${
                       PerfomanceGoalMap.find(
-                        (goal) =>
-                          goal.value ===
-                          formState?.perfomanceGoalsinput?.secondaryGoalType
+                        (goal) => goal.value === formState?.perfomanceGoalsinput?.secondaryGoalType
                       )?.display
                     }`}
                     value={
-                      formState?.perfomanceGoalsinput?.secondaryGoalValue !==
-                      undefined
+                      formState?.perfomanceGoalsinput?.secondaryGoalValue !== undefined
                         ? formState.perfomanceGoalsinput.secondaryGoalValue
                         : ""
                     }
                     onChange={(e) =>
-                      handleInputChange(
-                        e,
-                        "perfomanceGoalsinput.secondaryGoalValue"
-                      )
+                      handleInputChange(e, "perfomanceGoalsinput.secondaryGoalValue")
                     }
-                    onMouseEnter={() =>
-                      setHoveredField("perfomanceGoalsinput.secondaryGoalValue")
-                    }
+                    onMouseEnter={() => setHoveredField("perfomanceGoalsinput.secondaryGoalValue")}
                     onMouseLeave={() => setHoveredField(null)}
                     InputProps={{
                       startAdornment: PerfomanceGoalMap.find(
-                        (goal) =>
-                          goal.value ===
-                          formState?.perfomanceGoalsinput?.secondaryGoalType
+                        (goal) => goal.value === formState?.perfomanceGoalsinput?.secondaryGoalType
                       )?.isCurrency ? (
                         <InputAdornment position="start">
                           <Typography variant="body1SemiBold" color="icon.main">
@@ -666,8 +596,7 @@ const ConfigureMediaPlan = (props) => {
                         </InputAdornment>
                       ) : null,
                       endAdornment:
-                        hoveredField ===
-                        "perfomanceGoalsinput.secondaryGoalValue" ? (
+                        hoveredField === "perfomanceGoalsinput.secondaryGoalValue" ? (
                           <InputAdornment position="end">
                             <DeleteOutlineOutlinedIcon
                               sx={{
@@ -677,9 +606,7 @@ const ConfigureMediaPlan = (props) => {
                                 cursor: "pointer",
                               }}
                               onClick={() =>
-                                handleDeleteGoal(
-                                  "perfomanceGoalsinput.secondaryGoalValue"
-                                )
+                                handleDeleteGoal("perfomanceGoalsinput.secondaryGoalValue")
                               }
                             />
                           </InputAdornment>
@@ -709,11 +636,7 @@ const ConfigureMediaPlan = (props) => {
             >
               <Typography
                 variant="body2Medium"
-                color={
-                  getAvailableGoals().length === 0
-                    ? "primary.light"
-                    : "primary.main"
-                }
+                color={getAvailableGoals().length === 0 ? "primary.light" : "primary.main"}
               >
                 + Add goal
               </Typography>
@@ -732,19 +655,12 @@ const ConfigureMediaPlan = (props) => {
             },
           }}
         >
-          <Typography
-            variant="body2SemiBold"
-            sx={{ px: 2, py: 1, color: "text.main" }}
-          >
+          <Typography variant="body2SemiBold" sx={{ px: 2, py: 1, color: "text.main" }}>
             Add Performance Goal
           </Typography>
           <Divider />
           {getAvailableGoals().map((goal) => (
-            <MenuItem
-              key={goal.value}
-              onClick={() => handleAddGoal(goal.value)}
-              sx={{ py: 1 }}
-            >
+            <MenuItem key={goal.value} onClick={() => handleAddGoal(goal.value)} sx={{ py: 1 }}>
               <Typography variant="body1Medium">{goal.display}</Typography>
             </MenuItem>
           ))}
@@ -840,9 +756,7 @@ const ConfigureMediaPlan = (props) => {
                       sx={{
                         width: 40,
                         height: 20,
-                        bgcolor: formState?.mojoApply
-                          ? "primary.main"
-                          : "grey.300",
+                        bgcolor: formState?.mojoApply ? "primary.main" : "grey.300",
                         borderRadius: 10,
                         position: "relative",
                         cursor: "pointer",
@@ -879,15 +793,13 @@ const ConfigureMediaPlan = (props) => {
                     }}
                   >
                     <Typography variant="body1Medium" color="text.dark">
-                    Easyapply
+                      Easyapply
                     </Typography>
                     <Box
                       sx={{
                         width: 40,
                         height: 20,
-                        bgcolor: formState?.easyApply
-                          ? "primary.main"
-                          : "grey.300",
+                        bgcolor: formState?.easyApply ? "primary.main" : "grey.300",
                         borderRadius: 10,
                         position: "relative",
                         cursor: "pointer",
@@ -999,9 +911,7 @@ const ConfigureMediaPlan = (props) => {
                         sx={{
                           width: 40,
                           height: 20,
-                          bgcolor: formState?.titleExpansion
-                            ? "primary.main"
-                            : "grey.300",
+                          bgcolor: formState?.titleExpansion ? "primary.main" : "grey.300",
                           borderRadius: 10,
                           position: "relative",
                           cursor: "pointer",
@@ -1044,9 +954,7 @@ const ConfigureMediaPlan = (props) => {
                         sx={{
                           width: 40,
                           height: 20,
-                          bgcolor: formState?.locationExpansion
-                            ? "primary.main"
-                            : "grey.300",
+                          bgcolor: formState?.locationExpansion ? "primary.main" : "grey.300",
                           borderRadius: 10,
                           position: "relative",
                           cursor: "pointer",

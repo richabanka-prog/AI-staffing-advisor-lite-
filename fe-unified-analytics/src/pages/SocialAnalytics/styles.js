@@ -15,11 +15,11 @@ export const SocialAnalyticsContainer = styled.div`
     justify-content: center;
     align-items: center;
   }
-`
+`;
 export const FiltersContainer = styled.div`
   display: flex;
   align-items: center;
-`
+`;
 
 export const ContentContainer = styled.div`
   display: flex;
@@ -28,12 +28,12 @@ export const ContentContainer = styled.div`
   padding-bottom: 2rem;
   height: 100%;
   overflow-y: scroll;
-`
+`;
 export const HeaderContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-`
+`;
 export const EmptyContainer = styled.div`
   min-height: 70vh;
   width: 100%;

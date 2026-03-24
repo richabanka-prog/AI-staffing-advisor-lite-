@@ -20,7 +20,9 @@ export const TooltipPanel = styled.div`
   max-width: 100%;
   padding: 12px;
   background: white;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.04), 0 0 20px rgba(0, 0, 0, 0.06),
+  box-shadow:
+    0 0 10px rgba(0, 0, 0, 0.04),
+    0 0 20px rgba(0, 0, 0, 0.06),
     0 4px 12px rgba(0, 0, 0, 0.08);
   border-radius: 4px;
   display: flex;

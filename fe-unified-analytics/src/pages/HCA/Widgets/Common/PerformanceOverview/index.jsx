@@ -5,7 +5,7 @@ import {
   Header,
   Row,
   StatListWithChartWidgetContainer,
-  StatsContainer
+  StatsContainer,
 } from "./styles";
 
 import Chart from "../../../../../components/common/Chart";
@@ -15,25 +15,18 @@ import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState"
 
 import { parseData } from "./helpers";
 
-const PerformanceOverviewWidget = ({
-  data,
-  config
-}) => {
+const PerformanceOverviewWidget = ({ data, config }) => {
   const breakdownData = useMemo(() => {
     return parseData(data, config);
   }, [data, config]);
 
   const orientation = config?.orientation || "horizontal";
 
-  const isDescriptionRequired = Boolean(
-    config?.dataConfig?.[0]?.descriptionKey
-  );
+  const isDescriptionRequired = Boolean(config?.dataConfig?.[0]?.descriptionKey);
 
   return (
     <StatListWithChartWidgetContainer isEmpty={!breakdownData?.length}>
-      <Header>
-        {!!config?.showTitle && <Title text={config?.title || ""} />}
-      </Header>
+      <Header>{!!config?.showTitle && <Title text={config?.title || ""} />}</Header>
       {!!breakdownData?.length && (
         <ContentContainer>
           {breakdownData.map((item, index) => (
@@ -61,9 +54,7 @@ const PerformanceOverviewWidget = ({
           ))}
         </ContentContainer>
       )}
-      {!breakdownData?.length && (
-        <WidgetEmptyState />
-      )}
+      {!breakdownData?.length && <WidgetEmptyState />}
     </StatListWithChartWidgetContainer>
   );
 };

@@ -1,11 +1,6 @@
 import React, { useMemo } from "react";
 
-import {
-  BudgetSpendContainer,
-  TextContainer,
-  Text,
-  ProgressBarContainer,
-} from "./styles";
+import { BudgetSpendContainer, TextContainer, Text, ProgressBarContainer } from "./styles";
 
 import { formatUAData } from "../../../../utils/helpers";
 
@@ -25,10 +20,7 @@ const BudgetSpend = ({ budget, spend }) => {
     return (
       <ProgressBarContainer>
         <div className="budget" style={{ width: `${budgetWidth}%` }} />
-        <div
-          className="overspend"
-          style={{ width: `${spendWidth}%`, left: `${budgetWidth}%` }}
-        />
+        <div className="overspend" style={{ width: `${spendWidth}%`, left: `${budgetWidth}%` }} />
       </ProgressBarContainer>
     );
   }, [budget, spend]);

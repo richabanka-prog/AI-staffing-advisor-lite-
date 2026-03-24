@@ -17,7 +17,6 @@ import Chart from "../../../../../components/common/Chart";
 import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState";
 import { constructPieChart, getLegends } from "./helpers";
 
-
 const InsightPieChartWidget = ({ config, data }) => {
   const chartOptions = useMemo(() => {
     if (!data?.length || !config) return null;
@@ -37,8 +36,7 @@ const InsightPieChartWidget = ({ config, data }) => {
         <ContentContainer orientation={config.orientation}>
           <Chart options={chartOptions} />
           <LegendsContainer>
-            {
-              !!legends?.length &&
+            {!!legends?.length &&
               legends.map((legend) => (
                 <Legend key={legend.label}>
                   <Marker color={legend.color} />
@@ -54,9 +52,7 @@ const InsightPieChartWidget = ({ config, data }) => {
       )}
       {!!config?.showSubtitle && (
         <SubtitleContainer style={{ width: "fit-content" }}>
-          <SubtitleText
-            dangerouslySetInnerHTML={{ __html: config?.subTitle || "" }}
-          />
+          <SubtitleText dangerouslySetInnerHTML={{ __html: config?.subTitle || "" }} />
         </SubtitleContainer>
       )}
     </WidgetContainer>

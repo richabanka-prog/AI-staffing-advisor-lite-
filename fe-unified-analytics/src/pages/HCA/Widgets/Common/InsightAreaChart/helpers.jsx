@@ -1,7 +1,10 @@
 // helpers.js
 import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../../../components/common/ChartTooltip";
-import { formatNumberThousandSeparatedWithoutCurrency, formatUAData } from "../../../../../utils/helpers";
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  formatUAData,
+} from "../../../../../utils/helpers";
 
 export const constructAreaChart = ({ data, config }) => {
   if (!data?.length || !config) return null;
@@ -41,7 +44,7 @@ export const constructAreaChart = ({ data, config }) => {
       visible: false,
       labels: {
         enabled: false,
-      }
+      },
     },
     tooltip: {
       useHTML: true,
@@ -56,9 +59,7 @@ export const constructAreaChart = ({ data, config }) => {
           type: "standard",
         });
 
-        return renderToStaticMarkup(
-          <ChartTooltip title={categoryName} value={value} />
-        );
+        return renderToStaticMarkup(<ChartTooltip title={categoryName} value={value} />);
       },
     },
     plotOptions: {
@@ -73,7 +74,7 @@ export const constructAreaChart = ({ data, config }) => {
             fontSize: "11px",
             color: "#6E78D9",
           },
-          formatter: function() {
+          formatter: function () {
             return formatNumberThousandSeparatedWithoutCurrency(this.y, "compact");
           },
         },
@@ -95,12 +96,12 @@ export const constructAreaChart = ({ data, config }) => {
         },
         lineWidth: 4,
         fillColor: {
-         linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
-         stops: [
-          [0, 'rgba(56, 142, 60, 0.16)'],
-          [1, 'rgba(56, 142, 60, 0.04)']
-         ]
-       },
+          linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
+          stops: [
+            [0, "rgba(56, 142, 60, 0.16)"],
+            [1, "rgba(56, 142, 60, 0.04)"],
+          ],
+        },
       },
     ],
   };

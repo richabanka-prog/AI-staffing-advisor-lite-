@@ -1,8 +1,16 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { differenceInDays, format, subDays, startOfMonth, isSameDay, isAfter, subMonths } from "date-fns";
+import {
+  differenceInDays,
+  format,
+  subDays,
+  startOfMonth,
+  isSameDay,
+  isAfter,
+  subMonths,
+} from "date-fns";
 
-import { Legend, LegendContainer, DateRangeString, PeriodFilterString } from "./styles"
+import { Legend, LegendContainer, DateRangeString, PeriodFilterString } from "./styles";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
@@ -18,8 +26,8 @@ import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../u
 export const TIME_OPTIONS = [
   { key: "Daily", display: "Daily" },
   { key: "Weekly", display: "Weekly" },
-  { key: "Monthly", display: "Monthly" }
-]
+  { key: "Monthly", display: "Monthly" },
+];
 
 const getDateRangeString = (label, dateFilterString) => {
   const [d1, d2] = dateFilterString.split(" to ");
@@ -43,7 +51,7 @@ export const getDayDifference = (dateFilter) => {
   const date2 = new Date(d2.split(" ")[0]);
   const diff = differenceInDays(date2, date1) + 1;
   return diff;
-}
+};
 
 export const getPeriodCompareLegend = (periodFilter) => {
   return (
@@ -57,7 +65,7 @@ export const getPeriodCompareLegend = (periodFilter) => {
 };
 
 export const getCurrentDateLegend = (filters) => {
-  let dateRangeString = null
+  let dateRangeString = null;
   if (!!filters?.date) {
     if (filters.date.includes("this month")) {
       const option = DATE_OPTIONS.find((item) => item.key === "this month");
@@ -65,9 +73,7 @@ export const getCurrentDateLegend = (filters) => {
       const dateFilterString = option.getDateFilterString();
       dateRangeString = getDateRangeString(label, dateFilterString);
     } else {
-      const option = DATE_OPTIONS.find(
-        (item) => item.getDateFilterString() === filters.date
-      );
+      const option = DATE_OPTIONS.find((item) => item.getDateFilterString() === filters.date);
       let label = option ? option.display : "Custom";
       dateRangeString = getDateRangeString(label, filters.date);
     }
@@ -78,10 +84,10 @@ export const getCurrentDateLegend = (filters) => {
           <DateRangeString>{dateRangeString}</DateRangeString>
         </LegendContainer>
       </Legend>
-    )
+    );
   }
-  return null
-}
+  return null;
+};
 
 const formatNumber = (num) => {
   if (Number.isInteger(num)) {
@@ -93,8 +99,8 @@ const formatNumber = (num) => {
 
 const decreaseDate = (originalDate, daysToDecrease) => {
   const date = new Date(originalDate);
-  return format(subDays(date, daysToDecrease), "yyyy-MM-dd")
-}
+  return format(subDays(date, daysToDecrease), "yyyy-MM-dd");
+};
 
 export const constructChart = ({
   data,
@@ -106,42 +112,42 @@ export const constructChart = ({
 }) => {
   if (!data?.length || !config || !selectedOption) return null;
 
-  const weekStart = parseInt(weekStartDay || 1)
-  const daysDifference = getDayDifference(filters?.date)
+  const weekStart = parseInt(weekStartDay || 1);
+  const daysDifference = getDayDifference(filters?.date);
 
-  data.sort(
-    (a, b) =>
-      new Date(a[config.dateKey]) -
-      new Date(b[config.dateKey])
-  );
+  data.sort((a, b) => new Date(a[config.dateKey]) - new Date(b[config.dateKey]));
 
-  let currentData = data.filter(item => item[config.periodKey] === "Current")
-  let previousData = data.filter(item => item[config.periodKey] === "Previous")
+  let currentData = data.filter((item) => item[config.periodKey] === "Current");
+  let previousData = data.filter((item) => item[config.periodKey] === "Previous");
 
   if (currentData?.length !== previousData?.length) {
-    previousData = previousData.filter(item => {
-      const doesCurrentExist = currentData?.find(curr => curr[config.modifiedDateKey] === item[config.modifiedDateKey])
-      return !!doesCurrentExist
-    })
+    previousData = previousData.filter((item) => {
+      const doesCurrentExist = currentData?.find(
+        (curr) => curr[config.modifiedDateKey] === item[config.modifiedDateKey]
+      );
+      return !!doesCurrentExist;
+    });
   }
 
   currentData = currentData.map((item) => ({
     x: Date.parse(item[config.modifiedDateKey]),
     y: formatNumber(
-      ((selectedOption.key.toLocaleLowerCase().includes("cta") || selectedOption.key.toLocaleLowerCase().includes("ath"))
+      (selectedOption.key.toLocaleLowerCase().includes("cta") ||
+      selectedOption.key.toLocaleLowerCase().includes("ath")
         ? Number(item[selectedOption.key]?.split("%")[0])
         : item[selectedOption.key]) || 0
     ),
-  }))
+  }));
 
   previousData = previousData.map((item) => ({
     x: Date.parse(item[config.modifiedDateKey]),
     y: formatNumber(
-      ((selectedOption.key.toLocaleLowerCase().includes("cta") || selectedOption.key.toLocaleLowerCase().includes("ath"))
+      (selectedOption.key.toLocaleLowerCase().includes("cta") ||
+      selectedOption.key.toLocaleLowerCase().includes("ath")
         ? Number(item[selectedOption.key]?.split("%")[0])
         : item[selectedOption.key]) || 0
     ),
-  }))
+  }));
 
   const currencyKey = getCurrencyKey(data);
 
@@ -169,7 +175,12 @@ export const constructChart = ({
             });
             return `${day} ${month}`;
           }
-          return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html", weekStartDay: weekStart });
+          return formatDateWithTimeFilter({
+            value: this.value,
+            timeFilter,
+            returnType: "html",
+            weekStartDay: weekStart,
+          });
         },
       },
     },
@@ -198,12 +209,13 @@ export const constructChart = ({
         const currentDate = this.x;
         const prevDateEntry = data.find(
           (item) =>
-            item[config.periodKey] ===
-            "Previous" &&
+            item[config.periodKey] === "Previous" &&
             Date.parse(item[config.modifiedDateKey]) === this.x
-        )
-        const previousDate = !!prevDateEntry ? prevDateEntry[config.dateKey] : decreaseDate(this.x, daysDifference);
-        const prevDate = Date.parse(previousDate)
+        );
+        const previousDate = !!prevDateEntry
+          ? prevDateEntry[config.dateKey]
+          : decreaseDate(this.x, daysDifference);
+        const prevDate = Date.parse(previousDate);
         const multiSeriesList = this.points.map((point) => ({
           label: point.series.name.startsWith("Previous")
             ? formatDateWithTimeFilter({ value: prevDate, timeFilter, weekStartDay: weekStart })
@@ -217,7 +229,11 @@ export const constructChart = ({
         }));
         if (multiSeriesList?.length === 1) {
           multiSeriesList.unshift({
-            label: formatDateWithTimeFilter({ value: prevDate, timeFilter, weekStartDay: weekStart }),
+            label: formatDateWithTimeFilter({
+              value: prevDate,
+              timeFilter,
+              weekStartDay: weekStart,
+            }),
             value: "N/A",
           });
         }
@@ -265,7 +281,7 @@ export const constructChart = ({
         color: "#4DCFE1",
         dashStyle: "ShortDash",
         showInLegend: false,
-        data: previousData
+        data: previousData,
       },
       {
         name: "Current period",
@@ -276,7 +292,7 @@ export const constructChart = ({
         },
         color: "#5C6BC0",
         showInLegend: false,
-        data: currentData
+        data: currentData,
       },
     ],
     credits: {
@@ -286,33 +302,39 @@ export const constructChart = ({
 };
 
 export const getCacheTableValue = (option, filters) => {
-  if (!option || !filters?.date) return ""
-  const startDate = parseDateToCurrentTimezone(filters.date?.split(" ")?.[0] || "")
-  const endDate = parseDateToCurrentTimezone(filters.date.split(" to ")[1].split(" ")?.[0] || "")
-  const threeMonthsAgo = subMonths(new Date(), 3)
+  if (!option || !filters?.date) return "";
+  const startDate = parseDateToCurrentTimezone(filters.date?.split(" ")?.[0] || "");
+  const endDate = parseDateToCurrentTimezone(filters.date.split(" to ")[1].split(" ")?.[0] || "");
+  const threeMonthsAgo = subMonths(new Date(), 3);
 
   switch (option.value) {
     case "pp": {
-      const dataStartMonth = startOfMonth(threeMonthsAgo)
-      const diff = differenceInDays(endDate, startDate)
-      const startDateWithDiff = subDays(startDate, diff)
-      if (isSameDay(startDateWithDiff, dataStartMonth) || isAfter(startDateWithDiff, dataStartMonth)) {
-        return "NEW"
+      const dataStartMonth = startOfMonth(threeMonthsAgo);
+      const diff = differenceInDays(endDate, startDate);
+      const startDateWithDiff = subDays(startDate, diff);
+      if (
+        isSameDay(startDateWithDiff, dataStartMonth) ||
+        isAfter(startDateWithDiff, dataStartMonth)
+      ) {
+        return "NEW";
       } else {
-        return "OLD"
+        return "OLD";
       }
     }
     case "ppmdw": {
-      const dataStartMonth = startOfMonth(threeMonthsAgo)
-      const diff = differenceInDays(endDate, startDate)
-      const startDateWithDiff = subDays(startDate, diff + 7)
-      if (isSameDay(startDateWithDiff, dataStartMonth) || isAfter(startDateWithDiff, dataStartMonth)) {
-        return "NEW"
+      const dataStartMonth = startOfMonth(threeMonthsAgo);
+      const diff = differenceInDays(endDate, startDate);
+      const startDateWithDiff = subDays(startDate, diff + 7);
+      if (
+        isSameDay(startDateWithDiff, dataStartMonth) ||
+        isAfter(startDateWithDiff, dataStartMonth)
+      ) {
+        return "NEW";
       } else {
-        return "OLD"
+        return "OLD";
       }
     }
     default:
-      return "OLD"
+      return "OLD";
   }
-}
+};

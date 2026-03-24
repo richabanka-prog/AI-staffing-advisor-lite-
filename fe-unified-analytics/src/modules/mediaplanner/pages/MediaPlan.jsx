@@ -3,15 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useGlobalDataStore } from "../../../stores/global";
 import { useShallow } from "zustand/react/shallow";
 import { mediaPlannerClient } from "../../../helpers/axiosClient";
-import {
-  Box,
-  Typography,
-  Divider,
-  Button,
-  Snackbar,
-  Alert,
-  InputAdornment,
-} from "@mui/material";
+import { Box, Typography, Divider, Button, Snackbar, Alert, InputAdornment } from "@mui/material";
 import {
   IrisTable,
   formatNumber,
@@ -27,10 +19,7 @@ import EmptyTableResults from "../components/EmptyTableResults";
 import BooleanSelect from "../components/BooleanSelect";
 import PieChart from "../components/PieChart";
 import ConfigureSekleton from "../components/ConfigureSekleton";
-import {
-  tableColumnsCampaign,
-  tableColumnsPublisher,
-} from "../components/TableColumnsMediaPlan";
+import { tableColumnsCampaign, tableColumnsPublisher } from "../components/TableColumnsMediaPlan";
 import ConfigureMediaPlan from "../components/ConfigureMediaPlan";
 import ExpectedClickIcon from "../components/LeftClickIcon";
 import AdsClickOutlinedIcon from "@mui/icons-material/AdsClickOutlined";
@@ -140,11 +129,7 @@ const MediaPlanSMP = () => {
   });
   const [clientDetails, setClientDetails] = useState(null);
   const [publisherSearch, setPublisherSearch] = useState("");
-  const formatCurrencyNoDecimals = (
-    value,
-    currency = "USD",
-    locale = "en-US"
-  ) => {
+  const formatCurrencyNoDecimals = (value, currency = "USD", locale = "en-US") => {
     // Round the value to 0 decimal places
     const uptoTwoDecimalPlaces = Math.round(value * 100) / 100;
     return formatCurrency(uptoTwoDecimalPlaces, currency, locale);
@@ -153,14 +138,11 @@ const MediaPlanSMP = () => {
     const primaryGoalType = formState.perfomanceGoalsinput.primaryGoalType;
     const secondaryGoalType = formState.perfomanceGoalsinput.secondaryGoalType;
     const primaryGoalValue = formState.perfomanceGoalsinput.primaryGoalValue;
-    const secondaryGoalValue =
-      formState.perfomanceGoalsinput.secondaryGoalValue;
+    const secondaryGoalValue = formState.perfomanceGoalsinput.secondaryGoalValue;
 
     // Initialize variables to track if each goal requires ATH and if its value is missing
-    let primaryRequiresATH =
-      primaryGoalType === "CPH_GOAL" || primaryGoalType === "HIRES";
-    let secondaryRequiresATH =
-      secondaryGoalType === "CPH_GOAL" || secondaryGoalType === "HIRES";
+    let primaryRequiresATH = primaryGoalType === "CPH_GOAL" || primaryGoalType === "HIRES";
+    let secondaryRequiresATH = secondaryGoalType === "CPH_GOAL" || secondaryGoalType === "HIRES";
 
     // Check if primary goal requires ATH and has missing/invalid value
     const isPrimaryValueMissing =
@@ -186,11 +168,9 @@ const MediaPlanSMP = () => {
   const handleInputChange = (e, field) => {
     const { value } = e.target;
     const primaryGoalType = formState?.perfomanceGoalsinput?.primaryGoalType;
-    const secondaryGoalType =
-      formState?.perfomanceGoalsinput?.secondaryGoalType;
+    const secondaryGoalType = formState?.perfomanceGoalsinput?.secondaryGoalType;
     const primaryGoalValue = formState?.perfomanceGoalsinput?.primaryGoalValue;
-    const secondaryGoalValue =
-      formState?.perfomanceGoalsinput?.secondaryGoalValue;
+    const secondaryGoalValue = formState?.perfomanceGoalsinput?.secondaryGoalValue;
 
     // Check if input is empty
     // Handle percentage fields (ctaPercentage, athPercentage)
@@ -285,9 +265,7 @@ const MediaPlanSMP = () => {
         // For performance goals, get the goal type to check min/max values
         if (field === "perfomanceGoalsinput.primaryGoalValue") {
           const goalType = formState?.perfomanceGoalsinput?.primaryGoalType;
-          const goalConfig = PerfomanceGoalMap.find(
-            (goal) => goal.value === goalType
-          );
+          const goalConfig = PerfomanceGoalMap.find((goal) => goal.value === goalType);
 
           // Check if value is within min/max range
           if (goalConfig) {
@@ -295,10 +273,7 @@ const MediaPlanSMP = () => {
             const maxValue = goalConfig.maxValue;
 
             // Validate within range (if maxValue is defined)
-            if (
-              (maxValue === undefined || numValue <= maxValue) &&
-              numValue >= minValue
-            ) {
+            if ((maxValue === undefined || numValue <= maxValue) && numValue >= minValue) {
               const [parent, child] = field.split(".");
               setFormErrors((prev) => ({
                 ...prev,
@@ -325,18 +300,13 @@ const MediaPlanSMP = () => {
         // Similar check for secondary goal value
         if (field === "perfomanceGoalsinput.secondaryGoalValue") {
           const goalType = formState?.perfomanceGoalsinput?.secondaryGoalType;
-          const goalConfig = PerfomanceGoalMap.find(
-            (goal) => goal.value === goalType
-          );
+          const goalConfig = PerfomanceGoalMap.find((goal) => goal.value === goalType);
 
           if (goalConfig) {
             const minValue = goalConfig.minValue || 0;
             const maxValue = goalConfig.maxValue;
 
-            if (
-              (maxValue === undefined || numValue <= maxValue) &&
-              numValue >= minValue
-            ) {
+            if ((maxValue === undefined || numValue <= maxValue) && numValue >= minValue) {
               const [parent, child] = field.split(".");
               setFormErrors((prev) => ({
                 ...prev,
@@ -610,15 +580,9 @@ const MediaPlanSMP = () => {
   const generateTableRows = (type = "row") => {
     let tableRowsData = [];
 
-    if (
-      !tableViewMode.isGraphView &&
-      tableViewMode.tableDataMode === "CAMPAIGN"
-    ) {
+    if (!tableViewMode.isGraphView && tableViewMode.tableDataMode === "CAMPAIGN") {
       // Use filtered data if available, otherwise use original data
-      tableRowsData =
-        filteredCampaignData ||
-        mediaPlanData?.campaignData?.campaignWiseData ||
-        [];
+      tableRowsData = filteredCampaignData || mediaPlanData?.campaignData?.campaignWiseData || [];
       const summaryData = mediaPlanData?.campaignData?.campaignDataSummary;
       if (type === "row") {
         let rows = [];
@@ -632,22 +596,14 @@ const MediaPlanSMP = () => {
             expectedCPA: row?.expectedCPA
               ? formatCurrencyNoDecimals(row?.expectedCPA, "USD", "en-US")
               : "N/A",
-            expectedApplies: row?.expectedApplies
-              ? formatNumber(row?.expectedApplies)
-              : "N/A",
+            expectedApplies: row?.expectedApplies ? formatNumber(row?.expectedApplies) : "N/A",
             totalJobs: row?.totalJobs ? formatNumber(row?.totalJobs) : "N/A",
-            expandedJobs: row?.jobs?.expandedJobs
-              ? formatNumber(row?.jobs?.expandedJobs)
-              : "N/A",
-            originalJobs: row?.jobs?.originalJobs
-              ? formatNumber(row?.jobs?.originalJobs)
-              : "N/A",
+            expandedJobs: row?.jobs?.expandedJobs ? formatNumber(row?.jobs?.expandedJobs) : "N/A",
+            originalJobs: row?.jobs?.originalJobs ? formatNumber(row?.jobs?.originalJobs) : "N/A",
             expectedCPH: row?.expectedCPH
               ? formatCurrencyNoDecimals(row?.expectedCPH, "USD", "en-US")
               : "N/A",
-            expectedHires: row?.expectedHires
-              ? formatNumber(row?.expectedHires)
-              : "N/A",
+            expectedHires: row?.expectedHires ? formatNumber(row?.expectedHires) : "N/A",
             _rawBudgetAllocated: row?.budgetAllocated || 0,
             _rawExpectedCPA: row?.expectedCPA || 0,
             _rawExpectedApplies: row?.expectedApplies || 0,
@@ -712,11 +668,7 @@ const MediaPlanSMP = () => {
         return {
           campaignName: "Total",
           budgetAllocated: summaryData?.budgetAllocated
-            ? formatCurrencyNoDecimals(
-                summaryData?.budgetAllocated,
-                "USD",
-                "en-US"
-              )
+            ? formatCurrencyNoDecimals(summaryData?.budgetAllocated, "USD", "en-US")
             : "N/A",
           expectedCPA: summaryData?.expectedCPA
             ? formatCurrencyNoDecimals(summaryData?.expectedCPA, "USD", "en-US")
@@ -724,9 +676,7 @@ const MediaPlanSMP = () => {
           expectedApplies: summaryData?.expectedApplies
             ? formatNumber(summaryData?.expectedApplies)
             : "N/A",
-          totalJobs: summaryData?.totalJobs
-            ? formatNumber(summaryData?.totalJobs)
-            : "N/A",
+          totalJobs: summaryData?.totalJobs ? formatNumber(summaryData?.totalJobs) : "N/A",
           originalJobs: summaryData?.jobs?.originalJobs
             ? formatNumber(summaryData?.jobs?.originalJobs)
             : "N/A",
@@ -741,18 +691,13 @@ const MediaPlanSMP = () => {
             : "N/A",
         };
       }
-    } else if (
-      !tableViewMode.isGraphView &&
-      tableViewMode.tableDataMode === "PUBLISHER"
-    ) {
+    } else if (!tableViewMode.isGraphView && tableViewMode.tableDataMode === "PUBLISHER") {
       tableRowsData = mediaPlanData?.publisherData?.publisherWise || [];
 
       // Filter publisher data based on search string
       if (publisherSearch.trim() !== "") {
         tableRowsData = tableRowsData.filter((publisher) =>
-          publisher.publisherName
-            ?.toLowerCase()
-            .includes(publisherSearch.toLowerCase())
+          publisher.publisherName?.toLowerCase().includes(publisherSearch.toLowerCase())
         );
       }
 
@@ -770,15 +715,11 @@ const MediaPlanSMP = () => {
             expectedCPA: row?.expectedCPA
               ? formatCurrencyNoDecimals(row?.expectedCPA, "USD", "en-US")
               : "N/A",
-            expectedApplies: row?.expectedApplies
-              ? formatNumber(row?.expectedApplies)
-              : "N/A",
+            expectedApplies: row?.expectedApplies ? formatNumber(row?.expectedApplies) : "N/A",
             expectedCPH: row?.expectedCPH
               ? formatCurrencyNoDecimals(row?.expectedCPH, "USD", "en-US")
               : "N/A",
-            expectedHires: row?.expectedHires
-              ? formatNumber(row?.expectedHires)
-              : "N/A",
+            expectedHires: row?.expectedHires ? formatNumber(row?.expectedHires) : "N/A",
             _rawPqs: row?.pqs || 0,
             _rawBudgetAllocated: row?.budgetAllocated || 0,
             _rawExpectedCPA: row?.expectedCPA || 0,
@@ -837,22 +778,10 @@ const MediaPlanSMP = () => {
         return {
           publisherName: "Total",
           pqs: formatNumber(summaryData.pqs),
-          budgetAllocated: formatCurrencyNoDecimals(
-            summaryData.budgetAllocated,
-            "USD",
-            "en-US"
-          ),
-          expectedCPA: formatCurrencyNoDecimals(
-            summaryData.expectedCPA,
-            "USD",
-            "en-US"
-          ),
+          budgetAllocated: formatCurrencyNoDecimals(summaryData.budgetAllocated, "USD", "en-US"),
+          expectedCPA: formatCurrencyNoDecimals(summaryData.expectedCPA, "USD", "en-US"),
           expectedApplies: formatNumber(summaryData.expectedApplies),
-          expectedCPH: formatCurrencyNoDecimals(
-            summaryData.expectedCPH,
-            "USD",
-            "en-US"
-          ),
+          expectedCPH: formatCurrencyNoDecimals(summaryData.expectedCPH, "USD", "en-US"),
           expectedHires: formatNumber(summaryData.expectedHires),
         };
       }
@@ -939,13 +868,11 @@ const MediaPlanSMP = () => {
     const postData = {
       performanceInput: {
         primaryGoalType: formState.perfomanceGoalsinput.primaryGoalType || null,
-        primaryGoalValue:
-          Number(formState?.perfomanceGoalsinput?.primaryGoalValue) || null,
+        primaryGoalValue: Number(formState?.perfomanceGoalsinput?.primaryGoalValue) || null,
         secondaryGoalType: formState?.perfomanceGoalsinput?.secondaryGoalValue
           ? formState?.perfomanceGoalsinput?.secondaryGoalType
           : null,
-        secondaryGoalValue:
-          Number(formState?.perfomanceGoalsinput?.secondaryGoalValue) || null,
+        secondaryGoalValue: Number(formState?.perfomanceGoalsinput?.secondaryGoalValue) || null,
       },
       conversionInput: {
         ctaPercentage: Number(formState?.ctaPercentage) || null,
@@ -964,10 +891,7 @@ const MediaPlanSMP = () => {
   const generateMediaPlanAPI = async (postData) => {
     setIsMediaPlanLoading(true);
     try {
-      const response = await mediaPlannerClient.post(
-        `/generate-report/${customerId}`,
-        postData
-      );
+      const response = await mediaPlannerClient.post(`/generate-report/${customerId}`, postData);
 
       if (response.status === 200) {
         // Handle successful response
@@ -981,45 +905,27 @@ const MediaPlanSMP = () => {
         setFormState({
           ...formState,
           ctaPercentage:
-            apiResponse?.generateReportInput?.conversionInput?.ctaPercentage?.toFixed(
-              2
-            ),
-          athPercentage: apiResponse?.generateReportInput?.conversionInput
-            ?.athPercentage
-            ? apiResponse?.generateReportInput?.conversionInput?.athPercentage.toFixed(
-                2
-              )
+            apiResponse?.generateReportInput?.conversionInput?.ctaPercentage?.toFixed(2),
+          athPercentage: apiResponse?.generateReportInput?.conversionInput?.athPercentage
+            ? apiResponse?.generateReportInput?.conversionInput?.athPercentage.toFixed(2)
             : null,
           perfomanceGoalsinput: {
-            primaryGoalType:
-              apiResponse?.generateReportInput?.performanceInput
-                ?.primaryGoalType,
+            primaryGoalType: apiResponse?.generateReportInput?.performanceInput?.primaryGoalType,
             primaryGoalValue:
-              apiResponse?.generateReportInput?.performanceInput
-                ?.primaryGoalType === "BUDGET" ||
-              apiResponse?.generateReportInput?.performanceInput
-                ?.primaryGoalType === "APPLIES_GOAL" ||
-              apiResponse?.generateReportInput?.performanceInput
-                ?.primaryGoalType === "HIRES"
-                ? apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(
-                    0
-                  )
-                : apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(
-                    2
-                  ),
+              apiResponse?.generateReportInput?.performanceInput?.primaryGoalType === "BUDGET" ||
+              apiResponse?.generateReportInput?.performanceInput?.primaryGoalType ===
+                "APPLIES_GOAL" ||
+              apiResponse?.generateReportInput?.performanceInput?.primaryGoalType === "HIRES"
+                ? apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(0)
+                : apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(2),
             secondaryGoalType:
-              apiResponse?.generateReportInput?.performanceInput
-                ?.secondaryGoalType,
+              apiResponse?.generateReportInput?.performanceInput?.secondaryGoalType,
             secondaryGoalValue:
-              apiResponse?.generateReportInput?.performanceInput
-                ?.secondaryGoalType === "BUDGET" ||
-              apiResponse?.generateReportInput?.performanceInput
-                ?.secondaryGoalType === "APPLIES_GOAL" ||
-              apiResponse?.generateReportInput?.performanceInput
-                ?.secondaryGoalType === "HIRES"
-                ? apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(
-                    0
-                  )
+              apiResponse?.generateReportInput?.performanceInput?.secondaryGoalType === "BUDGET" ||
+              apiResponse?.generateReportInput?.performanceInput?.secondaryGoalType ===
+                "APPLIES_GOAL" ||
+              apiResponse?.generateReportInput?.performanceInput?.secondaryGoalType === "HIRES"
+                ? apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(0)
                 : apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(
                     2
                   ),
@@ -1033,16 +939,11 @@ const MediaPlanSMP = () => {
           campaignDuration: mapDurationValueToOption(
             apiResponse?.generateReportInput?.campaignDuration || "MONTHLY"
           ),
-          mojoApply:
-            apiResponse?.generateReportInput?.additionalSettings?.mojoApply,
-          easyApply:
-            apiResponse?.generateReportInput?.additionalSettings?.easyApply,
-          titleExpansion:
-            apiResponse.generateReportInput?.additionalSettings
-              ?.titleExpansions,
+          mojoApply: apiResponse?.generateReportInput?.additionalSettings?.mojoApply,
+          easyApply: apiResponse?.generateReportInput?.additionalSettings?.easyApply,
+          titleExpansion: apiResponse.generateReportInput?.additionalSettings?.titleExpansions,
           locationExpansion:
-            apiResponse?.generateReportInput?.additionalSettings
-              ?.locationExpansions,
+            apiResponse?.generateReportInput?.additionalSettings?.locationExpansions,
         });
 
         setFormErrors({});
@@ -1136,54 +1037,34 @@ const MediaPlanSMP = () => {
   const getMediaPlanForCustomerId = async () => {
     setIsMediaPlanLoading(true);
     try {
-      const response = await mediaPlannerClient.get(
-        `/fetch-report/${customerId}`
-      );
+      const response = await mediaPlannerClient.get(`/fetch-report/${customerId}`);
       if (response.status === 200) {
         let apiResponse = response.data.data;
         setMediaPlanData(apiResponse);
         setFormState({
           ...formState,
           ctaPercentage:
-            apiResponse?.generateReportInput?.conversionInput?.ctaPercentage?.toFixed(
-              2
-            ),
-          athPercentage: apiResponse?.generateReportInput?.conversionInput
-            ?.athPercentage
-            ? apiResponse?.generateReportInput?.conversionInput?.athPercentage.toFixed(
-                2
-              )
+            apiResponse?.generateReportInput?.conversionInput?.ctaPercentage?.toFixed(2),
+          athPercentage: apiResponse?.generateReportInput?.conversionInput?.athPercentage
+            ? apiResponse?.generateReportInput?.conversionInput?.athPercentage.toFixed(2)
             : null,
           perfomanceGoalsinput: {
-            primaryGoalType:
-              apiResponse?.generateReportInput?.performanceInput
-                ?.primaryGoalType,
+            primaryGoalType: apiResponse?.generateReportInput?.performanceInput?.primaryGoalType,
             primaryGoalValue:
-              apiResponse?.generateReportInput?.performanceInput
-                ?.primaryGoalType === "BUDGET" ||
-              apiResponse?.generateReportInput?.performanceInput
-                ?.primaryGoalType === "APPLIES_GOAL" ||
-              apiResponse?.generateReportInput?.performanceInput
-                ?.primaryGoalType === "HIRES"
-                ? apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(
-                    0
-                  )
-                : apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(
-                    2
-                  ),
+              apiResponse?.generateReportInput?.performanceInput?.primaryGoalType === "BUDGET" ||
+              apiResponse?.generateReportInput?.performanceInput?.primaryGoalType ===
+                "APPLIES_GOAL" ||
+              apiResponse?.generateReportInput?.performanceInput?.primaryGoalType === "HIRES"
+                ? apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(0)
+                : apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(2),
             secondaryGoalType:
-              apiResponse?.generateReportInput?.performanceInput
-                ?.secondaryGoalType,
+              apiResponse?.generateReportInput?.performanceInput?.secondaryGoalType,
             secondaryGoalValue:
-              apiResponse?.generateReportInput?.performanceInput
-                ?.secondaryGoalType === "BUDGET" ||
-              apiResponse?.generateReportInput?.performanceInput
-                ?.secondaryGoalType === "APPLIES_GOAL" ||
-              apiResponse?.generateReportInput?.performanceInput
-                ?.secondaryGoalType === "HIRES"
-                ? apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(
-                    0
-                  )
+              apiResponse?.generateReportInput?.performanceInput?.secondaryGoalType === "BUDGET" ||
+              apiResponse?.generateReportInput?.performanceInput?.secondaryGoalType ===
+                "APPLIES_GOAL" ||
+              apiResponse?.generateReportInput?.performanceInput?.secondaryGoalType === "HIRES"
+                ? apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(0)
                 : apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(
                     2
                   ),
@@ -1197,19 +1078,13 @@ const MediaPlanSMP = () => {
           campaignDuration: mapDurationValueToOption(
             apiResponse?.generateReportInput?.campaignDuration || "MONTHLY"
           ),
-          mojoApply:
-            apiResponse?.generateReportInput?.additionalSettings?.mojoApply,
-          easyApply:
-            apiResponse?.generateReportInput?.additionalSettings?.easyApply,
-          titleExpansion:
-            apiResponse.generateReportInput?.additionalSettings
-              ?.titleExpansions,
+          mojoApply: apiResponse?.generateReportInput?.additionalSettings?.mojoApply,
+          easyApply: apiResponse?.generateReportInput?.additionalSettings?.easyApply,
+          titleExpansion: apiResponse.generateReportInput?.additionalSettings?.titleExpansions,
           locationExpansion:
-            apiResponse?.generateReportInput?.additionalSettings
-              ?.locationExpansions,
+            apiResponse?.generateReportInput?.additionalSettings?.locationExpansions,
           defaultCtaPercentage:
-            apiResponse?.generateReportInput?.conversionInput
-              ?.defaultCtaPercentage,
+            apiResponse?.generateReportInput?.conversionInput?.defaultCtaPercentage,
         });
         setTableViewMode({
           tableDataMode: "PUBLISHER",
@@ -1245,9 +1120,7 @@ const MediaPlanSMP = () => {
   };
   const getClientDetails = async (clientId) => {
     try {
-      const response = await mediaPlannerClient.get(
-        `/client?clientId=${clientId}`
-      );
+      const response = await mediaPlannerClient.get(`/client?clientId=${clientId}`);
       if (response.status === 200 && response?.data) {
         setClientDetails({
           customerName: response.data?.customerName,
@@ -1434,11 +1307,7 @@ const MediaPlanSMP = () => {
                       Spend
                     </Typography>
                     <Typography variant="subtitle1Semibold" color="text.darker">
-                      {formatCurrencyNoDecimals(
-                        overallNumbers?.budgetAllocated,
-                        "USD",
-                        "en-US"
-                      )}
+                      {formatCurrencyNoDecimals(overallNumbers?.budgetAllocated, "USD", "en-US")}
                     </Typography>
                   </Box>
                   <Divider
@@ -1457,11 +1326,7 @@ const MediaPlanSMP = () => {
                 }}
               >
                 <ExpectedClickIcon color="#F57C00" />
-                <Typography
-                  variant="body1Regular"
-                  color="text.main"
-                  sx={{ whiteSpace: "nowrap" }}
-                >
+                <Typography variant="body1Regular" color="text.main" sx={{ whiteSpace: "nowrap" }}>
                   Expected clicks
                 </Typography>
                 <Typography variant="subtitle1Semibold" color="text.darker">
@@ -1483,19 +1348,11 @@ const MediaPlanSMP = () => {
                 }}
               >
                 <AdsClickOutlinedIcon sx={{ color: "#673AB7", fontSize: 24 }} />
-                <Typography
-                  variant="body1Regular"
-                  color="text.main"
-                  sx={{ whiteSpace: "nowrap" }}
-                >
+                <Typography variant="body1Regular" color="text.main" sx={{ whiteSpace: "nowrap" }}>
                   Expected CPC
                 </Typography>
                 <Typography variant="subtitle1Semibold" color="text.darker">
-                  {formatCurrency(
-                    overallNumbers?.expectedCPC ?? 0,
-                    "USD",
-                    "en-US"
-                  )}
+                  {formatCurrency(overallNumbers?.expectedCPC ?? 0, "USD", "en-US")}
                 </Typography>
               </Box>
 
@@ -1515,9 +1372,7 @@ const MediaPlanSMP = () => {
                       gap: 1,
                     }}
                   >
-                    <AssignmentOutlinedIcon
-                      sx={{ color: "success.main", fontSize: 24 }}
-                    />
+                    <AssignmentOutlinedIcon sx={{ color: "success.main", fontSize: 24 }} />
                     <Typography
                       variant="body1Regular"
                       color="text.main"
@@ -1548,9 +1403,7 @@ const MediaPlanSMP = () => {
                       gap: 1,
                     }}
                   >
-                    <PaymentsOutlinedIcon
-                      sx={{ color: "info.dark", fontSize: 24 }}
-                    />
+                    <PaymentsOutlinedIcon sx={{ color: "info.dark", fontSize: 24 }} />
                     <Typography
                       variant="body1Regular"
                       color="text.main"
@@ -1559,11 +1412,7 @@ const MediaPlanSMP = () => {
                       Expected CPA
                     </Typography>
                     <Typography variant="subtitle1Semibold" color="text.darker">
-                      {formatCurrencyNoDecimals(
-                        overallNumbers?.expectedCPA,
-                        "USD",
-                        "en-US"
-                      )}
+                      {formatCurrencyNoDecimals(overallNumbers?.expectedCPA, "USD", "en-US")}
                     </Typography>
                   </Box>
                 </>
@@ -1583,9 +1432,7 @@ const MediaPlanSMP = () => {
                       gap: 1,
                     }}
                   >
-                    <GroupOutlinedIcon
-                      sx={{ color: "#283593", fontSize: 24 }}
-                    />
+                    <GroupOutlinedIcon sx={{ color: "#283593", fontSize: 24 }} />
                     <Typography
                       variant="body1Regular"
                       color="text.main"
@@ -1617,9 +1464,7 @@ const MediaPlanSMP = () => {
                       gap: 1,
                     }}
                   >
-                    <AttachMoneyIcon
-                      sx={{ color: "error.main", fontSize: 24 }}
-                    />
+                    <AttachMoneyIcon sx={{ color: "error.main", fontSize: 24 }} />
                     <Typography
                       variant="body1Regular"
                       color="text.main"
@@ -1628,11 +1473,7 @@ const MediaPlanSMP = () => {
                       Expected CPH
                     </Typography>
                     <Typography variant="subtitle1Semibold" color="text.darker">
-                      {formatCurrencyNoDecimals(
-                        overallNumbers?.expectedCPH,
-                        "USD",
-                        "en-US"
-                      )}
+                      {formatCurrencyNoDecimals(overallNumbers?.expectedCPH, "USD", "en-US")}
                     </Typography>
                   </Box>
                 </>
@@ -1704,9 +1545,7 @@ const MediaPlanSMP = () => {
                       { display: "Graphical data", value: true },
                     ]}
                     value={{
-                      display: tableViewMode.isGraphView
-                        ? "Graphical data"
-                        : "Tabular data",
+                      display: tableViewMode.isGraphView ? "Graphical data" : "Tabular data",
                       value: tableViewMode.isGraphView,
                     }}
                     onChange={(option) => {
@@ -1734,15 +1573,10 @@ const MediaPlanSMP = () => {
                     borderRight: "1px solid",
                     borderColor: "border.light",
                     borderRadius: "4px 0 0 4px",
-                    color:
-                      tableViewMode.tableDataMode === "PUBLISHER"
-                        ? "text.dark"
-                        : "text.main",
+                    color: tableViewMode.tableDataMode === "PUBLISHER" ? "text.dark" : "text.main",
                     px: 2,
                     backgroundColor:
-                      tableViewMode.tableDataMode === "PUBLISHER"
-                        ? "background.light"
-                        : "white",
+                      tableViewMode.tableDataMode === "PUBLISHER" ? "background.light" : "white",
                   }}
                   onClick={() =>
                     setTableViewMode({
@@ -1753,15 +1587,9 @@ const MediaPlanSMP = () => {
                 >
                   <Typography
                     variant={
-                      tableViewMode.tableDataMode === "PUBLISHER"
-                        ? "body1SemiBold"
-                        : "body1Medium"
+                      tableViewMode.tableDataMode === "PUBLISHER" ? "body1SemiBold" : "body1Medium"
                     }
-                    color={
-                      tableViewMode.tableDataMode === "PUBLISHER"
-                        ? "text.dark"
-                        : "text.main"
-                    }
+                    color={tableViewMode.tableDataMode === "PUBLISHER" ? "text.dark" : "text.main"}
                   >
                     Publisher
                   </Typography>
@@ -1771,9 +1599,7 @@ const MediaPlanSMP = () => {
                   sx={{
                     px: 2,
                     backgroundColor:
-                      tableViewMode.tableDataMode === "CAMPAIGN"
-                        ? "background.light"
-                        : "white",
+                      tableViewMode.tableDataMode === "CAMPAIGN" ? "background.light" : "white",
                   }}
                   onClick={() =>
                     setTableViewMode({
@@ -1784,15 +1610,9 @@ const MediaPlanSMP = () => {
                 >
                   <Typography
                     variant={
-                      tableViewMode.tableDataMode === "CAMPAIGN"
-                        ? "body1SemiBold"
-                        : "body1Medium"
+                      tableViewMode.tableDataMode === "CAMPAIGN" ? "body1SemiBold" : "body1Medium"
                     }
-                    color={
-                      tableViewMode.tableDataMode === "CAMPAIGN"
-                        ? "text.dark"
-                        : "text.main"
-                    }
+                    color={tableViewMode.tableDataMode === "CAMPAIGN" ? "text.dark" : "text.main"}
                   >
                     Campaign
                   </Typography>
@@ -1806,8 +1626,7 @@ const MediaPlanSMP = () => {
                   alignItems: "center",
                   justifyContent:
                     tableViewMode.tableDataMode === "CAMPAIGN" ||
-                    (tableViewMode.tableDataMode === "PUBLISHER" &&
-                      !tableViewMode.isGraphView)
+                    (tableViewMode.tableDataMode === "PUBLISHER" && !tableViewMode.isGraphView)
                       ? "space-between"
                       : "flex-end",
                   width: "100%",
@@ -1815,37 +1634,33 @@ const MediaPlanSMP = () => {
                 }}
               >
                 {tableViewMode.tableDataMode === "CAMPAIGN" && (
-                  <Filter
-                    mediaPlanData={mediaPlanData}
-                    setFilteredData={setFilteredCampaignData}
+                  <Filter mediaPlanData={mediaPlanData} setFilteredData={setFilteredCampaignData} />
+                )}
+                {tableViewMode.tableDataMode === "PUBLISHER" && !tableViewMode.isGraphView && (
+                  <IrisTextField
+                    InputProps={{
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <SearchIcon />
+                        </InputAdornment>
+                      ),
+                    }}
+                    placeholder="Search publisher"
+                    value={publisherSearch}
+                    onChange={(e) => setPublisherSearch(e.target.value)}
+                    sx={{
+                      width: "304px",
+                      "& .MuiInputBase-root": {
+                        paddingLeft: "12px",
+                        backgroundColor: "white",
+                      },
+                      "& .MuiInputBase-input": {
+                        paddingLeft: "0px",
+                      },
+                    }}
+                    mergeHelperTextElement={false}
                   />
                 )}
-                {tableViewMode.tableDataMode === "PUBLISHER" &&
-                  !tableViewMode.isGraphView && (
-                    <IrisTextField
-                      InputProps={{
-                        startAdornment: (
-                          <InputAdornment position="start">
-                            <SearchIcon />
-                          </InputAdornment>
-                        ),
-                      }}
-                      placeholder="Search publisher"
-                      value={publisherSearch}
-                      onChange={(e) => setPublisherSearch(e.target.value)}
-                      sx={{
-                        width: "304px",
-                        "& .MuiInputBase-root": {
-                          paddingLeft: "12px",
-                          backgroundColor: "white",
-                        },
-                        "& .MuiInputBase-input": {
-                          paddingLeft: "0px",
-                        },
-                      }}
-                      mergeHelperTextElement={false}
-                    />
-                  )}
                 <DownloadReport
                   selectedSMPCustomerID={customerId}
                   setSnackBarState={setSnackBarState}

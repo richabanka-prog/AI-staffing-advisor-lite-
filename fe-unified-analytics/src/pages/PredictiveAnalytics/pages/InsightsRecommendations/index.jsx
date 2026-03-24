@@ -1,10 +1,4 @@
-import React, {
-  useState,
-  useMemo,
-  useEffect,
-  useCallback,
-  useRef,
-} from "react";
+import React, { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useSearchParams } from "react-router-dom";
 
@@ -54,18 +48,12 @@ import {
   buildInsightsWidgetPayload,
 } from "./helpers";
 import { INSIGHT_TAG_MAP, PRIORITY_COLOR_MAP } from "../../constants";
-import {
-  useGlobalFiltersStore,
-  useGlobalDataStore,
-} from "../../../../stores/global";
+import { useGlobalFiltersStore, useGlobalDataStore } from "../../../../stores/global";
 import { useFetchPredictiveAnalyticsSuggestions } from "../../../../api/predictiveAnalytics";
 import Mixpanel from "../../../../services/MixPanel";
 import EmptyStateWithSVG from "../../components/EmptyStateWithSVG";
 import { Check } from "lucide-react";
-import {
-  useFetchWidgetData,
-  useFetchWidgetsForDashboard,
-} from "../../../../api/common";
+import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../api/common";
 import { PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
@@ -85,16 +73,13 @@ const FOCUS_AREA_TOOLTIPS = {
 
 // Recruiter persona – individual-level focus areas and tooltips
 const FOCUS_AREA_TOOLTIPS_RECRUITER = {
-  "Untouched Order":
-    "Orders with zero candidate activity requiring immediate sourcing initiation.",
-  "Stale Order":
-    "Orders open 180+ days needing strategic review for recovery or closure decision.",
+  "Untouched Order": "Orders with zero candidate activity requiring immediate sourcing initiation.",
+  "Stale Order": "Orders open 180+ days needing strategic review for recovery or closure decision.",
   "Funnel Bottleneck":
     "Candidates stuck at specific stages requiring intervention to unblock progression.",
   Withdrawal:
     "High candidate drop-off rate requiring root cause analysis and pipeline replenishment.",
-  Sourcing:
-    "Actions to increase candidate volume or improve sourcing quality and targeting.",
+  Sourcing: "Actions to increase candidate volume or improve sourcing quality and targeting.",
   Compensation:
     "Salary transparency or market-rate adjustments needed to improve candidate attraction.",
   "Client Communication":
@@ -102,14 +87,11 @@ const FOCUS_AREA_TOOLTIPS_RECRUITER = {
 };
 
 const TAB_TOOLTIPS = {
-  "Funnel Bottleneck":
-    "Orders that have candidates stuck at specific funnel stage.",
+  "Funnel Bottleneck": "Orders that have candidates stuck at specific funnel stage.",
   Withdrawal: "Orders with high candidate drop-off.",
   Risk: "Orders with high likelihood of unfilled positions.",
-  "Quick Win":
-    "Low-risk orders that can be closed quickly with focused attention.",
-  "Recruiter Overload":
-    "Recruiters managing significantly more orders than optimal capacity.",
+  "Quick Win": "Low-risk orders that can be closed quickly with focused attention.",
+  "Recruiter Overload": "Recruiters managing significantly more orders than optimal capacity.",
 };
 
 const ICON_MAP = {
@@ -145,13 +127,13 @@ const InsightsRecommendations = ({
   const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
-    })),
+    }))
   );
 
   const { dashboards } = useGlobalDataStore(
     useShallow((state) => ({
       dashboards: state.dashboards,
-    })),
+    }))
   );
   const [selectedTab, setSelectedTab] = useState("All");
   const [sortOnPriority, setSortOnPriority] = useState(true);
@@ -160,14 +142,10 @@ const InsightsRecommendations = ({
   const [immediateActionsOnly, setImmediateActionsOnly] = useState(false);
   // Capture focus_area query param from the URL on first render,
   // before any effects can modify the URL search params.
-  const initialFocusAreaRef = useRef(
-    new URLSearchParams(window.location.search).get("focus_area"),
-  );
+  const initialFocusAreaRef = useRef(new URLSearchParams(window.location.search).get("focus_area"));
   const hasAppliedFocusAreaParam = useRef(false);
 
-  const initialTagRef = useRef(
-    new URLSearchParams(window.location.search).get("tag"),
-  );
+  const initialTagRef = useRef(new URLSearchParams(window.location.search).get("tag"));
   const hasAppliedTagParam = useRef(false);
 
   // Pagination state
@@ -211,12 +189,8 @@ const InsightsRecommendations = ({
     }
   };
 
-  const {
-    data: { data: suggestions = [] } = {},
-    isPending: isSuggestionsLoading,
-  } = useFetchPredictiveAnalyticsSuggestions(
-    buildSuggestionsPayload({ filters: globalFilters }),
-  );
+  const { data: { data: suggestions = [] } = {}, isPending: isSuggestionsLoading } =
+    useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
 
   // Get the insights widget from apiDashboards
   const insightsWidget = useMemo(() => {
@@ -257,20 +231,12 @@ const InsightsRecommendations = ({
   }, [insightsResponse]);
 
   const advancedFilterOptions = useMemo(() => {
-    return getAdvancedFilterOptions(
-      suggestions,
-      insights,
-      advancedFilters,
-      selectedPersonaType,
-    );
+    return getAdvancedFilterOptions(suggestions, insights, advancedFilters, selectedPersonaType);
   }, [suggestions, insights, advancedFilters, selectedPersonaType]);
 
   const filteredInsights = useMemo(() => {
     // For manager and recruiter, apply advanced filters (jobs/recruiter, priority, recruiter_bandwidth) via filterInsights with view "all"
-    if (
-      selectedPersonaType === "manager" ||
-      selectedPersonaType === "recruiter"
-    ) {
+    if (selectedPersonaType === "manager" || selectedPersonaType === "recruiter") {
       return filterInsights({
         insights: insights || [],
         advancedFilters,
@@ -287,13 +253,7 @@ const InsightsRecommendations = ({
       selectedView: effectiveView,
       sortOnPriority,
     });
-  }, [
-    insights,
-    advancedFilters,
-    selectedView,
-    sortOnPriority,
-    selectedPersonaType,
-  ]);
+  }, [insights, advancedFilters, selectedView, sortOnPriority, selectedPersonaType]);
 
   const tabs = useMemo(() => {
     if (!filteredInsights?.length) {
@@ -304,9 +264,7 @@ const InsightsRecommendations = ({
       key: "All",
       count: filteredInsights.length,
     };
-    const uniqueTags = [
-      ...new Set(filteredInsights.map((insight) => insight.tag)),
-    ];
+    const uniqueTags = [...new Set(filteredInsights.map((insight) => insight.tag))];
     const mainTags = Object.entries(INSIGHT_TAG_MAP)
       .slice(0, 5)
       .reduce((acc, item) => {
@@ -318,8 +276,7 @@ const InsightsRecommendations = ({
       .map((tag) => ({
         label: tag[1].label,
         key: tag[0],
-        count: filteredInsights.filter((insight) => insight.tag === tag[0])
-          .length,
+        count: filteredInsights.filter((insight) => insight.tag === tag[0]).length,
       }));
     return [all, ...tags];
   }, [filteredInsights]);
@@ -360,9 +317,8 @@ const InsightsRecommendations = ({
 
   // Whether at least one insight in current tab has an immediate (Tangible) action
   const hasImmediateActionsInTab = useMemo(
-    () =>
-      !!insightsByTab?.length && insightsByTab.some(insightHasImmediateAction),
-    [insightsByTab],
+    () => !!insightsByTab?.length && insightsByTab.some(insightHasImmediateAction),
+    [insightsByTab]
   );
 
   // Get focus areas with counts from insights in the current tab (Map: focusArea -> count)
@@ -384,10 +340,7 @@ const InsightsRecommendations = ({
     return map;
   }, [insightsByTab]);
 
-  const uniqueFocusAreas = useMemo(
-    () => [...focusAreasWithCount.keys()],
-    [focusAreasWithCount],
-  );
+  const uniqueFocusAreas = useMemo(() => [...focusAreasWithCount.keys()], [focusAreasWithCount]);
 
   // Apply focus_area query param when uniqueFocusAreas data becomes available
   useEffect(() => {
@@ -396,11 +349,11 @@ const InsightsRecommendations = ({
     if (!focusAreaParam || uniqueFocusAreas.length === 0) return;
 
     const matchingArea = uniqueFocusAreas.find(
-      (area) => area.toLowerCase() === focusAreaParam.toLowerCase(),
+      (area) => area.toLowerCase() === focusAreaParam.toLowerCase()
     );
     if (matchingArea) {
       setSelectedFocusAreas((prev) =>
-        prev.includes(matchingArea) ? prev : [...prev, matchingArea],
+        prev.includes(matchingArea) ? prev : [...prev, matchingArea]
       );
     }
     hasAppliedFocusAreaParam.current = true;
@@ -411,9 +364,7 @@ const InsightsRecommendations = ({
     const tagParam = initialTagRef.current;
     if (!tagParam || tabs.length === 0) return;
 
-    const matchingTab = tabs.find(
-      (tab) => tab.key.toLowerCase() === tagParam.toLowerCase(),
-    );
+    const matchingTab = tabs.find((tab) => tab.key.toLowerCase() === tagParam.toLowerCase());
     if (matchingTab) {
       setSelectedTab(matchingTab.key);
     }
@@ -437,9 +388,7 @@ const InsightsRecommendations = ({
   // Handle focus area chip click
   const handleFocusAreaClick = (focusArea) => {
     setSelectedFocusAreas((prev) =>
-      prev.includes(focusArea)
-        ? prev.filter((area) => area !== focusArea)
-        : [...prev, focusArea],
+      prev.includes(focusArea) ? prev.filter((area) => area !== focusArea) : [...prev, focusArea]
     );
   };
 
@@ -458,9 +407,7 @@ const InsightsRecommendations = ({
         item?.id ||
         item?.insight_id ||
         item?.insightId ||
-        [item?.Title, item?.Entity, item?.tag, item?.["Insight Date"]]
-          .filter(Boolean)
-          .join("|") ||
+        [item?.Title, item?.Entity, item?.tag, item?.["Insight Date"]].filter(Boolean).join("|") ||
         `insight-${startIndex + index}`;
 
       const duplicateCount = seenKeys.get(baseKey) || 0;
@@ -476,13 +423,7 @@ const InsightsRecommendations = ({
   // Reset to first page when filters change (including advanced filters)
   useEffect(() => {
     setCurrentPage(1);
-  }, [
-    selectedTab,
-    selectedFocusAreas,
-    immediateActionsOnly,
-    selectedPersonaType,
-    advancedFilters,
-  ]);
+  }, [selectedTab, selectedFocusAreas, immediateActionsOnly, selectedPersonaType, advancedFilters]);
 
   // Scroll insights area to top when page changes (e.g. after clicking pagination)
   useEffect(() => {
@@ -496,9 +437,7 @@ const InsightsRecommendations = ({
 
     const fullInsight = insights.find(
       (i) =>
-        i?.insight_id === openInsightId ||
-        i?.insightId === openInsightId ||
-        i?.ID === openInsightId,
+        i?.insight_id === openInsightId || i?.insightId === openInsightId || i?.ID === openInsightId
     );
     if (fullInsight && onDetailedInsights) {
       onDetailedInsights(fullInsight);
@@ -508,13 +447,7 @@ const InsightsRecommendations = ({
       next.delete("open_insight_id");
       return next;
     });
-  }, [
-    insights,
-    isInsightsLoading,
-    searchParams,
-    onDetailedInsights,
-    setSearchParams,
-  ]);
+  }, [insights, isInsightsLoading, searchParams, onDetailedInsights, setSearchParams]);
 
   const handlePageChange = (newPage) => {
     if (newPage >= 1 && newPage <= totalPages) {
@@ -547,7 +480,7 @@ const InsightsRecommendations = ({
         suggestions,
         insights,
         advancedFilters,
-        selectedPersonaType,
+        selectedPersonaType
       );
 
       onAdvancedFiltersChange([
@@ -571,7 +504,7 @@ const InsightsRecommendations = ({
       advancedFilters,
       onSelectedViewChange,
       onAdvancedFiltersChange,
-    ],
+    ]
   );
 
   useEffect(() => {
@@ -584,9 +517,7 @@ const InsightsRecommendations = ({
 
       const tagParam = initialTagRef.current;
       if (tagParam && tabs.length > 0) {
-        const matchingTab = tabs.find(
-          (t) => t.key.toLowerCase() === tagParam.toLowerCase(),
-        );
+        const matchingTab = tabs.find((t) => t.key.toLowerCase() === tagParam.toLowerCase());
         if (matchingTab) {
           setSelectedTab(matchingTab.key);
           hasAppliedTagParam.current = true;
@@ -669,8 +600,7 @@ const InsightsRecommendations = ({
                               }
                               return params;
                             });
-                            initialTagRef.current =
-                              tab.key === "All" ? null : tab.key;
+                            initialTagRef.current = tab.key === "All" ? null : tab.key;
                           }}
                         >
                           {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
@@ -746,8 +676,7 @@ const InsightsRecommendations = ({
                               }
                               return params;
                             });
-                            initialTagRef.current =
-                              tab.key === "All" ? null : tab.key;
+                            initialTagRef.current = tab.key === "All" ? null : tab.key;
                           }}
                         >
                           <Box
@@ -761,11 +690,7 @@ const InsightsRecommendations = ({
                             {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
                             {` (${tab.count})`}
                             {tab.key !== "All" ? (
-                              <InfoOutLinedIcon
-                                height={14}
-                                width={14}
-                                color="#718096"
-                              />
+                              <InfoOutLinedIcon height={14} width={14} color="#718096" />
                             ) : null}
                           </Box>
                         </Tab>
@@ -802,9 +727,7 @@ const InsightsRecommendations = ({
                       options={VIEW_OPTIONS}
                       selected={selectedView || VIEW_OPTIONS[0]}
                       onChange={(option) => onSelectedViewChange(option)}
-                      customOptionsContainerStyle={
-                        CUSTOM_OPTIONS_CONTAINER_STYLE
-                      }
+                      customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
                     />
                   </Box>
                 )}
@@ -824,14 +747,8 @@ const InsightsRecommendations = ({
                         <FocusAreasLabel>Focus areas :</FocusAreasLabel>
                         <FocusAreasChipsWrapper>
                           {canScrollLeft && (
-                            <ScrollButton
-                              onClick={() => handleScrollFocusAreas("left")}
-                            >
-                              <Icon
-                                name="chevron-left-black"
-                                height={14}
-                                width={14}
-                              />
+                            <ScrollButton onClick={() => handleScrollFocusAreas("left")}>
+                              <Icon name="chevron-left-black" height={14} width={14} />
                             </ScrollButton>
                           )}
                           <FocusAreasChipsContainer ref={focusAreasRef}>
@@ -841,51 +758,34 @@ const InsightsRecommendations = ({
                                   title={
                                     FOCUS_AREA_TOOLTIPS[focusArea] ||
                                     FOCUS_AREA_TOOLTIPS_RECRUITER[focusArea]
-                                      ? INSIGHT_TAG_MAP[focusArea]?.label ||
-                                        focusArea
+                                      ? INSIGHT_TAG_MAP[focusArea]?.label || focusArea
                                       : undefined
                                   }
                                   description={
                                     selectedPersonaType === "recruiter"
-                                      ? FOCUS_AREA_TOOLTIPS_RECRUITER[
-                                          focusArea
-                                        ] ?? FOCUS_AREA_TOOLTIPS[focusArea]
+                                      ? (FOCUS_AREA_TOOLTIPS_RECRUITER[focusArea] ??
+                                        FOCUS_AREA_TOOLTIPS[focusArea])
                                       : FOCUS_AREA_TOOLTIPS[focusArea]
                                   }
                                 >
                                   <FocusAreaChip
-                                    selected={selectedFocusAreas.includes(
-                                      focusArea,
-                                    )}
-                                    onClick={() =>
-                                      handleFocusAreaClick(focusArea)
-                                    }
+                                    selected={selectedFocusAreas.includes(focusArea)}
+                                    onClick={() => handleFocusAreaClick(focusArea)}
                                   >
                                     {selectedFocusAreas.includes(focusArea) && (
                                       <Check size={14.6} />
                                     )}
-                                    {INSIGHT_TAG_MAP[focusArea]?.label ||
-                                      focusArea}{" "}
-                                    ({focusAreasWithCount.get(focusArea) ?? 0})
-                                    <InfoOutLinedIcon
-                                      height={14}
-                                      width={14}
-                                      color="#718096"
-                                    />
+                                    {INSIGHT_TAG_MAP[focusArea]?.label || focusArea} (
+                                    {focusAreasWithCount.get(focusArea) ?? 0})
+                                    <InfoOutLinedIcon height={14} width={14} color="#718096" />
                                   </FocusAreaChip>
                                 </FocusAreaTooltip>
                               </span>
                             ))}
                           </FocusAreasChipsContainer>
                           {canScrollRight && (
-                            <ScrollButton
-                              onClick={() => handleScrollFocusAreas("right")}
-                            >
-                              <Icon
-                                name="chevron-right-blue"
-                                height={14}
-                                width={14}
-                              />
+                            <ScrollButton onClick={() => handleScrollFocusAreas("right")}>
+                              <Icon name="chevron-right-blue" height={14} width={14} />
                             </ScrollButton>
                           )}
                         </FocusAreasChipsWrapper>
@@ -893,9 +793,7 @@ const InsightsRecommendations = ({
                     ) : null}
                   </Box>
                   <SwitchesContainer>
-                    <Box
-                      sx={{ display: "flex", alignItems: "center", gap: "8px" }}
-                    >
+                    <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
                       <Switch
                         checked={sortOnPriority}
                         // value={sortOnPriority}
@@ -918,9 +816,7 @@ const InsightsRecommendations = ({
                           checked={immediateActionsOnly}
                           // value={immediateActionsOnly}
                           label="Immediate actions only"
-                          onChange={() =>
-                            setImmediateActionsOnly(!immediateActionsOnly)
-                          }
+                          onChange={() => setImmediateActionsOnly(!immediateActionsOnly)}
                         />
                         <Typography variant="body1Regular" color="text.dark">
                           Immediate fixes only
@@ -933,13 +829,11 @@ const InsightsRecommendations = ({
             </Header>
           </>
         )}
-        {!isInsightsLoading &&
-          !!filteredInsights?.length &&
-          !insightsByTab?.length && (
-            <EmptyContainer>
-              <EmptyStateWithSVG text="No Insights and recommendations to show here" />
-            </EmptyContainer>
-          )}
+        {!isInsightsLoading && !!filteredInsights?.length && !insightsByTab?.length && (
+          <EmptyContainer>
+            <EmptyStateWithSVG text="No Insights and recommendations to show here" />
+          </EmptyContainer>
+        )}
         {!!insightsByTab?.length && (
           <>
             <CardList>

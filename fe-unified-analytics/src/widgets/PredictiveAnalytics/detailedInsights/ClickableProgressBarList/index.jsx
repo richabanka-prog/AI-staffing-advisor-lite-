@@ -1,12 +1,7 @@
 import React from "react";
 import ProgressBar from "../../../../components/common/ProgressBar";
 
-import {
-  LabelContainer,
-  LabelText,
-  ProgressBarListContainer,
-  StatContainer,
-} from "./styles";
+import { LabelContainer, LabelText, ProgressBarListContainer, StatContainer } from "./styles";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 import { Box } from "@mui/material";
 
@@ -26,15 +21,10 @@ const ClickableProgressBarList = ({
     <ProgressBarListContainer>
       {data.length > 0 ? (
         data.map((dataObj) => (
-          <StatContainer
-            key={dataObj.name}
-            onClick={() => handleStatContainerClick(dataObj.name)}
-          >
+          <StatContainer key={dataObj.name} onClick={() => handleStatContainerClick(dataObj.name)}>
             <LabelContainer>
               <LabelText>{dataObj.name}</LabelText>
-              <LabelText isValue>
-                {dataObj.displayValue || dataObj.value}
-              </LabelText>
+              <LabelText isValue>{dataObj.displayValue || dataObj.value}</LabelText>
             </LabelContainer>
             <ProgressBar
               value={dataObj.value}

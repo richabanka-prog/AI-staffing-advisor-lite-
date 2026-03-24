@@ -26,13 +26,7 @@ import {
 
 import Icon from "../../../../components/common/Icon";
 import { INSIGHT_TAG_MAP, PRIORITY_COLOR_MAP } from "../../constants";
-import {
-  TriangleAlert,
-  FileInput,
-  Filter,
-  User,
-  CircleCheckBig,
-} from "lucide-react";
+import { TriangleAlert, FileInput, Filter, User, CircleCheckBig } from "lucide-react";
 import Avatar from "@mui/material/Avatar";
 import PriorityChip from "./components/PriorityChip";
 
@@ -105,13 +99,11 @@ const InsightsCard = ({ insight, personaType = "ta_lead", onClick }) => {
   // Handle both field naming conventions: action_type (API) and actionType (mock)
   const isTangible = recommendations?.some(
     (recommendation) =>
-      recommendation.action_type === "Tangible" ||
-      recommendation.actionType === "Tangible",
+      recommendation.action_type === "Tangible" || recommendation.actionType === "Tangible"
   );
   const tangibleCount = recommendations?.filter(
     (recommendation) =>
-      recommendation.action_type === "Tangible" ||
-      recommendation.actionType === "Tangible",
+      recommendation.action_type === "Tangible" || recommendation.actionType === "Tangible"
   ).length;
 
   const getInitials = (name) => {
@@ -135,9 +127,7 @@ const InsightsCard = ({ insight, personaType = "ta_lead", onClick }) => {
       >
         <Icon name="lightning" height={12} width={12} />
         <Typography variant="body2Medium" color="primary.main">
-          {tangibleCount > 1
-            ? `${tangibleCount} Immediate fixes`
-            : "Immediate fix"}
+          {tangibleCount > 1 ? `${tangibleCount} Immediate fixes` : "Immediate fix"}
         </Typography>
       </Box>
     );
@@ -186,26 +176,21 @@ const InsightsCard = ({ insight, personaType = "ta_lead", onClick }) => {
                     </Typography>
                   </Avatar>
                   <Typography variant="subtitle2SemiBold" color="text.darker">
-                    {insight.Category == 'recruiter' ? insight.recruiter_name : insight.Entity}
+                    {insight.Category == "recruiter" ? insight.recruiter_name : insight.Entity}
                   </Typography>
                   <BandwidthChip type={insight.recruiter_bandwidth}>
-                    <Typography variant="body2Medium">
-                      {insight.recruiter_bandwidth}
-                    </Typography>
+                    <Typography variant="body2Medium">{insight.recruiter_bandwidth}</Typography>
                   </BandwidthChip>
                   {isTangible ? <ImmediateTagChip /> : null}
                 </CardRow>
                 <CardRow gap="12px">
                   <OrdersAffected>
                     <OrdersText>
-                      {insight.affected_orders}/{insight["Total Orders"]} Orders
-                      Affected
+                      {insight.affected_orders}/{insight["Total Orders"]} Orders Affected
                     </OrdersText>
                     <ProgressBar>
                       <ProgressFill
-                        percentage={
-                          (insight.affected_orders / insight["Total Orders"]) * 100
-                        }
+                        percentage={(insight.affected_orders / insight["Total Orders"]) * 100}
                       />
                     </ProgressBar>
                   </OrdersAffected>

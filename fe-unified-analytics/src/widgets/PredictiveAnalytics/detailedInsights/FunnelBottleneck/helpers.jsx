@@ -22,18 +22,13 @@ export const constructStats = ({ data, config, insight }) => {
     const bottleneckStage = insight?.["Dimension Value"];
     return {
       title: item[config.labelKey],
-      value: formatNumberThousandSeparatedWithoutCurrency(
-        item[config.valueKey],
-        "compact",
-      ),
+      value: formatNumberThousandSeparatedWithoutCurrency(item[config.valueKey], "compact"),
       drop: !!item[config.dropKey] ? item[config.dropKey] : null,
       overallValue: formatNumberThousandSeparatedWithoutCurrency(
         item[config.overallValueKey],
-        "compact",
+        "compact"
       ),
-      overallDrop: !!item[config.overallDropKey]
-        ? item[config.overallDropKey]
-        : null,
+      overallDrop: !!item[config.overallDropKey] ? item[config.overallDropKey] : null,
       isBottleneck: item[config.labelKey] === bottleneckStage,
     };
   });
@@ -60,10 +55,7 @@ const getSeriesData = (data, config) => {
 
   const overallSeries = [
     ...data.map((item) => ({
-      y:
-        item[config.overallValueKey] === 0
-          ? 0.02
-          : item[config.overallValueKey],
+      y: item[config.overallValueKey] === 0 ? 0.02 : item[config.overallValueKey],
       name: item[config.labelKey],
       drop: item[config.overallDropKey] || null,
     })),
@@ -164,10 +156,10 @@ export const constructChart = ({ data, config, onLoad }) => {
       formatter: function () {
         const [entry, overall] = this.points;
         const entryValue = formatNumberThousandSeparatedWithoutCurrency(
-          entry.y === 0.02 ? 0 : entry.y,
+          entry.y === 0.02 ? 0 : entry.y
         );
         const overallValue = formatNumberThousandSeparatedWithoutCurrency(
-          overall.y === 0.02 ? 0 : overall.y,
+          overall.y === 0.02 ? 0 : overall.y
         );
         const entryDrop = entry.point.drop;
         const overallDrop = overall.point.drop;
@@ -200,9 +192,7 @@ export const constructChart = ({ data, config, onLoad }) => {
               }</span>
             </div>
             <div style="display:flex;align-items:center;gap:8px;">
-              <span style="font-size:10px;font-weight:600;color:#3D4759;">${
-                row.value
-              }</span>
+              <span style="font-size:10px;font-weight:600;color:#3D4759;">${row.value}</span>
               ${
                 row.drop !== null
                   ? `<span style="font-size:10px;font-weight:500;color:#D32F2F;display:flex;align-items:center;gap:2px;">${row.drop} ↓</span>`
@@ -210,7 +200,7 @@ export const constructChart = ({ data, config, onLoad }) => {
               }
             </div>
           </div>
-        `,
+        `
           )
           .join("");
 

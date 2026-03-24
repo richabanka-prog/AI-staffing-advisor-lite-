@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const StatWithLineChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "1.3rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "1.3rem")};
   padding: 1rem 1.5rem;
   background: #ffffff;
   flex: 1;
@@ -19,7 +19,7 @@ export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-`
+`;
 export const Body = styled.div`
   flex: 1;
 `;
@@ -28,7 +28,7 @@ export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  border : ${props => props.isBorder ? "1px solid #EDF2F7" : "none"};
+  border: ${(props) => (props.isBorder ? "1px solid #EDF2F7" : "none")};
   border-radius: 0.5rem;
 `;
 
@@ -41,17 +41,17 @@ export const ChartContainer = styled.div``;
 
 export const ChartScoreContainer = styled.div`
   display: flex;
-  flex-direction: ${props => props?.isIconPresent ? "row" : "column"};
-  padding-left: ${props => (props?.isIconPresent || !props?.isBorder) ? "" : "2rem"};
-  padding-top: ${props => (props?.isIconPresent || !props?.isBorder) ? "" : "1rem"};
-  padding-bottom: ${props => (props?.isMulti) ? "0.8rem" : ""};
-  gap : ${props => props?.isIconPresent ? "0.5rem" : "0"};
+  flex-direction: ${(props) => (props?.isIconPresent ? "row" : "column")};
+  padding-left: ${(props) => (props?.isIconPresent || !props?.isBorder ? "" : "2rem")};
+  padding-top: ${(props) => (props?.isIconPresent || !props?.isBorder ? "" : "1rem")};
+  padding-bottom: ${(props) => (props?.isMulti ? "0.8rem" : "")};
+  gap: ${(props) => (props?.isIconPresent ? "0.5rem" : "0")};
 `;
 export const ScoreText = styled.h3`
   color: #374151;
-  font-weight: ${props => props?.isIconPresent ? "600" : "700"};
-  font-size: ${props => props?.isIconPresent ? "1.1rem" : "1.5rem"};
-`
+  font-weight: ${(props) => (props?.isIconPresent ? "600" : "700")};
+  font-size: ${(props) => (props?.isIconPresent ? "1.1rem" : "1.5rem")};
+`;
 export const LabelText = styled.span`
   color: #374151;
   font-size: 0.8rem;

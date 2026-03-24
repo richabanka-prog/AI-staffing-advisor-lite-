@@ -19,12 +19,7 @@ import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { chunkArray } from "../../../utils/helpers";
 
-const JobCompensationCompareWidget = ({
-  data,
-  config,
-  filters,
-  onDownload,
-}) => {
+const JobCompensationCompareWidget = ({ data, config, filters, onDownload }) => {
   const chartOptions = useMemo(() => {
     if (!!data?.length) {
       const options = constructChartOptions({
@@ -41,55 +36,37 @@ const JobCompensationCompareWidget = ({
     <JobCompensationCompareContainer>
       <Header>
         <TitleContainer>
-          {
-            config?.showTitle && <Title text={getTitle(config, filters)} />
-          }
-          {
-            !!onDownload && <WidgetDownload onDownload={onDownload} />
-          }
+          {config?.showTitle && <Title text={getTitle(config, filters)} />}
+          {!!onDownload && <WidgetDownload onDownload={onDownload} />}
         </TitleContainer>
-        {
-          !!chartOptions && (
-            <SubText>
-              Job compensation variations across {ENTITY_PLURAL[filters.metric]},
-              revealing salary trends and potential inequalities.
-            </SubText>
-          )}
+        {!!chartOptions && (
+          <SubText>
+            Job compensation variations across {ENTITY_PLURAL[filters.metric]}, revealing salary
+            trends and potential inequalities.
+          </SubText>
+        )}
       </Header>
       <Body>
-        {
-          !chartOptions && <WidgetEmptyState />
-        }
-        {
-          !!chartOptions && (
-            <HighchartsReact
-              highcharts={Highcharts}
-              options={chartOptions}
-              immutable
-            />
-          )
-        }
+        {!chartOptions && <WidgetEmptyState />}
+        {!!chartOptions && (
+          <HighchartsReact highcharts={Highcharts} options={chartOptions} immutable />
+        )}
       </Body>
       <Footer>
-        {
-          !!chartOptions && (
-            <LegendsContainer>
-              {chunkArray(config?.dataColumns, 2).map((row, rowIndex) => (
-                <div key={rowIndex} className="legend-row">
-                  {row.map(({ name, color }) => (
-                    <span className="legend-div" key={name}>
-                      <span
-                        style={{ backgroundColor: color }}
-                        className="legend-color-span"
-                      />
-                      <span className="legend-text">{name}</span>
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </LegendsContainer>
-          )
-        }
+        {!!chartOptions && (
+          <LegendsContainer>
+            {chunkArray(config?.dataColumns, 2).map((row, rowIndex) => (
+              <div key={rowIndex} className="legend-row">
+                {row.map(({ name, color }) => (
+                  <span className="legend-div" key={name}>
+                    <span style={{ backgroundColor: color }} className="legend-color-span" />
+                    <span className="legend-text">{name}</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </LegendsContainer>
+        )}
       </Footer>
     </JobCompensationCompareContainer>
   );

@@ -25,11 +25,7 @@ const ColumnStepWidget = ({ data, config, uiConfig }) => {
           <Header>
             <Title text={config?.title} />
           </Header>
-          <Body>
-            {!!columnStepData?.options && (
-              <Chart options={columnStepData.options} />
-            )}
-          </Body>
+          <Body>{!!columnStepData?.options && <Chart options={columnStepData.options} />}</Body>
         </>
       )}
     </ColumnStepWidgetContainer>

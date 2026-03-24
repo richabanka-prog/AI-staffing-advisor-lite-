@@ -14,7 +14,7 @@ export const GlobalFiltersContainer = styled.div`
   z-index: 1000;
 
   ${Option} {
-    color: #3D4759;
+    color: #3d4759;
     font-size: 14px;
     font-weight: 400;
     padding: 0.8rem 1rem;
@@ -65,7 +65,7 @@ export const RadioList = styled.div`
   padding: 0.8rem 1rem;
 
   span {
-    color: #3D4759;
+    color: #3d4759;
     font-size: 14px;
     font-weight: 400;
   }

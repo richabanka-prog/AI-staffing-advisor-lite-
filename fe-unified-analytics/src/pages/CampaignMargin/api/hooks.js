@@ -9,7 +9,7 @@ export const useFetchCampaigns = ({ clientId, enabled = true } = {}) => {
     queryFn: () => fetchCampaigns(clientId),
     staleTime: Infinity,
     retry: 1,
-    enabled: enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !!clientId
+    enabled: enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !!clientId,
   });
 };
 
@@ -20,9 +20,9 @@ export const useUpdateCampaignsMargin = ({ onSuccess }) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["campaigns"] });
       onSuccess();
-    }
-  })
-}
+    },
+  });
+};
 
 export const useAddCampaign = ({ onSuccess }) => {
   const queryClient = useQueryClient();
@@ -32,6 +32,6 @@ export const useAddCampaign = ({ onSuccess }) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["campaigns"] });
       onSuccess();
-    }
-  })
-}
+    },
+  });
+};

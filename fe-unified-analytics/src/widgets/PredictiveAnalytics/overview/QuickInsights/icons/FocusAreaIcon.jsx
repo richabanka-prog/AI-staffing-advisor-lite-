@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 const FocusAreaIcon = ({ width = 20, height = 20, ...props }) => (
   <svg

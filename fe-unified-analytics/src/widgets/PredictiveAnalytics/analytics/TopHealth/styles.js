@@ -1,7 +1,7 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const TopHealthContainer = styled.div`
-  background: #FFFFFF;
+  background: #ffffff;
   padding: 16px 24px;
   display: flex;
   flex-direction: column;
@@ -29,7 +29,7 @@ export const ColumnHeader = styled.div`
   flex: 1;
   font-size: 12px;
   font-weight: 400;
-  color: #1A202C;
+  color: #1a202c;
   width: 15%;
   text-align: center;
 
@@ -57,7 +57,7 @@ export const Card = styled.div`
   display: flex;
   gap: 1rem;
   border-radius: 12px;
-  border: 1px solid #F1F1F1;
+  border: 1px solid #f1f1f1;
   padding: 1rem;
   box-shadow: 0 1px 2px rgba(16, 30, 54, 0.04);
 `;
@@ -79,12 +79,12 @@ export const CardContent = styled.div`
 export const CardTitle = styled.div`
   font-size: 16px;
   font-weight: 500;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const CardDescription = styled.div`
   font-size: 12px;
-  color: #3D4759;
+  color: #3d4759;
   font-weight: 400;
 `;
 
@@ -122,6 +122,6 @@ export const CardValueContainer = styled.div`
 export const CardValue = styled.div`
   font-size: 14px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
   white-space: nowrap;
 `;

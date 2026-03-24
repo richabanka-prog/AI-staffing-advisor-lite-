@@ -4,23 +4,23 @@ import { getIconUrl } from "../../../../../../constants/ApiRoutes";
 import SimpleTableWidget from "../../SimpleTableWidget";
 import { getLegends } from "../helpers";
 import {
-   BreadownByTableData,
-   StatsData,
-   constructStackedAreaChart,
-   getStackedAreaChartData,
+  BreadownByTableData,
+  StatsData,
+  constructStackedAreaChart,
+  getStackedAreaChartData,
 } from "./helpers";
 import {
-   ChartContainer,
-   ContentContainer,
-   DescriptionIcon,
-   DetailedInsightContainer,
-   Row,
-   SkeletonContainer,
-   StatCard,
-   StatDiff,
-   StatTitle,
-   StatValue,
-   StatsContainer
+  ChartContainer,
+  ContentContainer,
+  DescriptionIcon,
+  DetailedInsightContainer,
+  Row,
+  SkeletonContainer,
+  StatCard,
+  StatDiff,
+  StatTitle,
+  StatValue,
+  StatsContainer,
 } from "./styles";
 
 const WorkfrontDetailedInsight = () => {
@@ -56,19 +56,15 @@ const WorkfrontDetailedInsight = () => {
         ))}
       </StatsContainer>
       <ContentContainer className="content-container">
-          <Row>
-              <SkeletonContainer
-                style={{ flex: 1 }}
-              >
-                <Chart options={chartOptions} />
-              </SkeletonContainer>
-          </Row>
+        <Row>
+          <SkeletonContainer style={{ flex: 1 }}>
+            <Chart options={chartOptions} />
+          </SkeletonContainer>
+        </Row>
       </ContentContainer>
       <ContentContainer>
         <Row>
-          <SkeletonContainer
-            style={{ flex: 1 }}
-          >
+          <SkeletonContainer style={{ flex: 1 }}>
             <SimpleTableWidget data={BreadownByTableData} />
           </SkeletonContainer>
         </Row>

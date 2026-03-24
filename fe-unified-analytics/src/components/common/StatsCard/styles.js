@@ -15,11 +15,11 @@ export const StatsContainer = styled.div`
   gap: 0.3rem;
 
   ${EmptyText} {
-    color: #9FA6B2;
+    color: #9fa6b2;
     font-size: 0.8rem;
     font-weight: 500;
     width: max-content;
-  } 
+  }
 `;
 export const Title = styled.h4`
   color: #374151;
@@ -53,12 +53,12 @@ export const LabelText = styled.div`
   font-weight: 600;
 `;
 export const Value = styled.h2`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 1.1rem;
   font-weight: 700;
 `;
 export const AdditionalInfo = styled.span`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 0.9rem;
   font-weight: 400;
   margin-left: 0.5rem;
@@ -104,10 +104,7 @@ export const InfoTextContainer = styled.div`
   background-color: #ffffff;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    "width: 12rem;"}
+  ${(props) => !!props.screenWidth && props.screenWidth < DEVICE_SIZES_PX.MOBILE && "width: 12rem;"}
 `;
 
 export const InfoArrow = styled.div`
@@ -125,7 +122,7 @@ export const InfoArrow = styled.div`
 export const SubMetricValue = styled.span`
   font-size: 14px;
   font-weight: 500;
-  color: #373F50;
+  color: #373f50;
   line-height: 20px;
 `;
 

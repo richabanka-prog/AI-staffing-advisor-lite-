@@ -21,19 +21,18 @@ const COMPLETE_DATA_COLORS = [
 ];
 
 export const getTitleStyles = (count) => {
-  if (count <= 4) return {}
+  if (count <= 4) return {};
   return {
     wordBreak: "break-all",
     width: "110px",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
   };
-}
+};
 
 export const parseFunnelData = (data, config, sortOrder) => {
   if (sortOrder) {
     const customSortOrder = sortOrder.split(",");
-
 
     data.sort((a, b) => {
       const titleA = a[config.titleKey];
@@ -47,7 +46,12 @@ export const parseFunnelData = (data, config, sortOrder) => {
     stats: data.map((item) => ({
       title: item[config.titleKey],
       value: item[config.statKey],
-      drop: typeof (item?.[config.dropKey]) === "string" ? (item?.[config.dropKey]?.includes("%") ? `${item[config.dropKey]} drop` : item[config.dropKey]) : item?.[config.dropKey],
+      drop:
+        typeof item?.[config.dropKey] === "string"
+          ? item?.[config.dropKey]?.includes("%")
+            ? `${item[config.dropKey]} drop`
+            : item[config.dropKey]
+          : item?.[config.dropKey],
     })),
     parsedData: data.map((item) => ({
       name: item[config.titleKey],
@@ -63,20 +67,14 @@ const getSeriesData = (data, config) => {
 
   const entries = [
     ...data.map((item) => ({
-      y:
-        item.value === 0
-          ? 1
-          : item.value,
+      y: item.value === 0 ? 1 : item.value,
       name: item.name,
     })),
     {
-      y:
-        data[data.length - 1].value === 0
-          ? 1
-          : data[data.length - 1].value,
+      y: data[data.length - 1].value === 0 ? 1 : data[data.length - 1].value,
       name: data[data.length - 1].name,
     },
-  ]
+  ];
 
   const seriesData = [
     {
@@ -85,10 +83,7 @@ const getSeriesData = (data, config) => {
       zoneAxis: "x",
       zones: data.map((_, index) => ({
         value: index + 1,
-        color:
-          data.length <= 4
-            ? PARTIAL_DATA_COLORS[index]
-            : COMPLETE_DATA_COLORS[index],
+        color: data.length <= 4 ? PARTIAL_DATA_COLORS[index] : COMPLETE_DATA_COLORS[index],
       })),
       states: {
         inactive: {
@@ -119,10 +114,7 @@ const getSeriesData = (data, config) => {
       zoneAxis: "x",
       zones: data.map((_, index) => ({
         value: index + 1,
-        color:
-          data.length <= 4
-            ? PARTIAL_DATA_COLORS[index]
-            : COMPLETE_DATA_COLORS[index],
+        color: data.length <= 4 ? PARTIAL_DATA_COLORS[index] : COMPLETE_DATA_COLORS[index],
       })),
       states: {
         inactive: {
@@ -170,7 +162,9 @@ export const constructFunnelChart = (data, config, uiConfig) => {
         return renderToStaticMarkup(
           <ChartTooltip
             title={this.key}
-            label={formatNumberThousandSeparatedWithoutCurrency(config?.showLogScale ? this.y === 0.02 ? 0 : this.y : this.y)}
+            label={formatNumberThousandSeparatedWithoutCurrency(
+              config?.showLogScale ? (this.y === 0.02 ? 0 : this.y) : this.y
+            )}
           />
         );
       },
@@ -194,10 +188,7 @@ export const isNullData = (data, config) => {
     return true;
   }
 
-  const funnelValues = data.map(
-    (item) =>
-      item[config?.["dataConfig"]?.statKey]
-  );
+  const funnelValues = data.map((item) => item[config?.["dataConfig"]?.statKey]);
 
   const allValuesNull = funnelValues.every(
     (value) => value === 0 || value === null || value === undefined

@@ -1,34 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import {
-  CountryFilterContainer,
-  Selection,
-  SelectionText,
-  Content
-} from "./styles";
+import { CountryFilterContainer, Selection, SelectionText, Content } from "./styles";
 
 import Icon from "../../../components/common/Icon";
 import MSASelection from "./MSASelection";
 import SearchMSA from "./SearchMSA";
 import SearchBox from "../../../components/common/SearchBox";
 
-import {
-  getCountries,
-  getCountryMSAMetadata,
-  getMSAs
-} from "./helpers";
+import { getCountries, getCountryMSAMetadata, getMSAs } from "./helpers";
 import useOnClickOutside from "../../../utils/useOnClickOutside";
 
-const CountryFilter = ({
-  locations,
-  selected,
-  onChange
-}) => {
+const CountryFilter = ({ locations, selected, onChange }) => {
   const [isDropdownOpen, toggleDropdown] = useState(false);
   const [searchText, setSearchText] = useState("");
   const [selections, setSelections] = useState({
     country: null,
-    msa: null
+    msa: null,
   });
   const [currentEntity, setCurrentEntity] = useState("country");
 
@@ -43,9 +30,9 @@ const CountryFilter = ({
       setCurrentEntity,
       setSearchText,
       onChange: (id) => {
-        onChange(id)
-        toggleDropdown(false)
-      }
+        onChange(id);
+        toggleDropdown(false);
+      },
     });
     return metadata;
   }, [
@@ -55,60 +42,60 @@ const CountryFilter = ({
     onChange,
     setCurrentEntity,
     setSearchText,
-    setSelections
+    setSelections,
   ]);
 
   const searchResults = useMemo(() => {
     if (!searchText) return [];
     return locations?.filter((item) => {
       return item.value.toLowerCase().includes(searchText.toLowerCase());
-    })
-  }, [locations, searchText])
+    });
+  }, [locations, searchText]);
 
   const countries = useMemo(() => {
-    return getCountries(locations)
-  }, [locations])
+    return getCountries(locations);
+  }, [locations]);
 
   const msas = useMemo(() => {
-    return getMSAs(locations)
-  }, [locations])
+    return getMSAs(locations);
+  }, [locations]);
 
   useEffect(() => {
     if (locations?.length > 1 && !!countries?.length && !!msas?.length) {
-      setSelections(sel => {
+      setSelections((sel) => {
         if (!!selected) {
-          const msa = msas.find(item => item.id === selected)
-          const country = countries.find(item => item.id === msa?.countryLabel)
+          const msa = msas.find((item) => item.id === selected);
+          const country = countries.find((item) => item.id === msa?.countryLabel);
           return {
             country,
-            msa
-          }
+            msa,
+          };
         }
         return sel;
-      })
+      });
     }
-  }, [locations, selected, countries, msas, setSelections])
+  }, [locations, selected, countries, msas, setSelections]);
 
   useOnClickOutside(contentRef, () => {
-    setSearchText("")
-    toggleDropdown(false)
+    setSearchText("");
+    toggleDropdown(false);
     if (!selections.country || !selections.msa) {
-      const msa = msas.find(item => item.id === selected)
-      const country = countries.find(item => item.id === msa?.countryLabel)
+      const msa = msas.find((item) => item.id === selected);
+      const country = countries.find((item) => item.id === msa?.countryLabel);
       setSelections({
         country,
-        msa
-      })
+        msa,
+      });
     }
-  })
+  });
 
   return (
     <CountryFilterContainer ref={contentRef}>
       <Selection
         active={isDropdownOpen}
         onClick={() => {
-          toggleDropdown(!isDropdownOpen)
-          setSearchText("")
+          toggleDropdown(!isDropdownOpen);
+          setSearchText("");
         }}
       >
         <SelectionText>
@@ -119,45 +106,38 @@ const CountryFilter = ({
         </SelectionText>
         <Icon name="arrow-down-solid" height="6" width="10" />
       </Selection>
-      {
-        isDropdownOpen && (
-          <Content>
-            <SearchBox
-              placeholder="Search"
-              onChange={setSearchText}
+      {isDropdownOpen && (
+        <Content>
+          <SearchBox placeholder="Search" onChange={setSearchText} />
+          {!!searchText ? (
+            <SearchMSA
+              className="search-msa"
+              results={searchResults}
+              selected={selections.msa?.id}
+              onSelect={(option) => {
+                setSelections({
+                  country: {
+                    id: option.countryLabel,
+                    value: option.countryLabel,
+                  },
+                  msa: option,
+                });
+                onChange(option.id);
+                toggleDropdown(false);
+              }}
             />
-            {
-              !!searchText ? (
-                <SearchMSA
-                  className="search-msa"
-                  results={searchResults}
-                  selected={selections.msa?.id}
-                  onSelect={(option) => {
-                    setSelections({
-                      country: {
-                        id: option.countryLabel,
-                        value: option.countryLabel
-                      },
-                      msa: option
-                    })
-                    onChange(option.id)
-                    toggleDropdown(false)
-                  }}
-                />
-              ) : (
-                <MSASelection
-                  metadata={Object.values(countryMSAMetadata || {})}
-                  currentEntity={currentEntity}
-                  setCurrentEntity={setCurrentEntity}
-                  className="msaselection"
-                />
-              )
-            }
-          </Content>
-        )
-      }
+          ) : (
+            <MSASelection
+              metadata={Object.values(countryMSAMetadata || {})}
+              currentEntity={currentEntity}
+              setCurrentEntity={setCurrentEntity}
+              className="msaselection"
+            />
+          )}
+        </Content>
+      )}
     </CountryFilterContainer>
   );
-}
+};
 
 export default CountryFilter;

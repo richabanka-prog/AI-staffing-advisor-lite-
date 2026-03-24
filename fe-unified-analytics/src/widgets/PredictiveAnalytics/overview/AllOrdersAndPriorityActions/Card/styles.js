@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const CardContainer = styled.div`
   position: relative;
-  background: #FFFFFF;
+  background: #ffffff;
   border: 1px solid ${({ $selected }) => ($selected ? "#303F9F" : "#CBD5E0")};
   border-radius: 8px;
   display: flex;
@@ -26,7 +26,7 @@ export const SelectedBadge = styled.div`
   width: 25px;
   height: 25px;
   border-radius: 50%;
-  background: #303F9F;
+  background: #303f9f;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -44,14 +44,14 @@ export const TitleSection = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding-right: 35px; 
+  padding-right: 35px;
 `;
 
 export const JobTitle = styled.p`
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  color: #1A202C;
+  color: #1a202c;
   margin: 0;
 `;
 
@@ -104,7 +104,7 @@ export const MetricValue = styled.span`
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  color: #1A202C;
+  color: #1a202c;
 `;
 
 export const RiskChip = styled.div`
@@ -145,7 +145,7 @@ export const ActionFooterText = styled.span`
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  color: #303F9F;
+  color: #303f9f;
 `;
 
 export const ChevronButton = styled.div`
@@ -155,5 +155,5 @@ export const ChevronButton = styled.div`
   width: 20px;
   height: 20px;
   position: relative;
-  color: #303F9F;
+  color: #303f9f;
 `;

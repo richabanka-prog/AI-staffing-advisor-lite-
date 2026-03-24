@@ -21,13 +21,13 @@ export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-`
+`;
 
 export const DropdownContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-`
+`;
 
 export const Filters = styled.div`
   display: flex;
@@ -121,8 +121,7 @@ export const Label = styled.div`
 
 export const ContentContainer = styled.div`
   display: flex;
-  flex-direction: ${(props) =>
-    props.orientation === "horizontal" ? "row" : "column"};
+  flex-direction: ${(props) => (props.orientation === "horizontal" ? "row" : "column")};
   align-items: center;
   gap: 2.5rem;
   justify-content: center;

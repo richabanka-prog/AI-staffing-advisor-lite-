@@ -92,15 +92,15 @@ const TALeadView = ({
 
   return (
     <TALeadViewContainer>
-        <Row>
-          {widgets?.[0]?.slice(2, 3)?.filter(w => w.Component)?.map((widget) =>
+      <Row>
+        {widgets?.[0]
+          ?.slice(2, 3)
+          ?.filter((w) => w.Component)
+          ?.map((widget) =>
             loaders[widget.widgetId] ? (
               Load(3, widget.widgetId, { minHeight: "200px" })
             ) : (
-              <SkeletonContainer
-                style={{ flex: 3, minHeight: "200px" }}
-                key={widget.widgetId}
-              >
+              <SkeletonContainer style={{ flex: 3, minHeight: "200px" }} key={widget.widgetId}>
                 <widget.Component
                   data={widgetDataMap[widget.widgetId]}
                   config={configs[widget.widgetId]}
@@ -108,50 +108,53 @@ const TALeadView = ({
               </SkeletonContainer>
             )
           )}
-          {timeProbabilityWidget && (
-            loaders[timeProbabilityWidget.widgetId] ? (
-              Load(2, timeProbabilityWidget.widgetId, { minHeight: "200px" })
-            ) : (
-              <SkeletonContainer
-                style={{ flex: 2, minHeight: "200px" }}
-                key={timeProbabilityWidget.widgetId}
-              >
-                <timeProbabilityWidget.Component
-                  data={widgetDataMap[timeProbabilityWidget.widgetId]}
-                  config={configs[timeProbabilityWidget.widgetId]}
-                />
-              </SkeletonContainer>
-            )
+        {timeProbabilityWidget &&
+          (loaders[timeProbabilityWidget.widgetId] ? (
+            Load(2, timeProbabilityWidget.widgetId, { minHeight: "200px" })
+          ) : (
+            <SkeletonContainer
+              style={{ flex: 2, minHeight: "200px" }}
+              key={timeProbabilityWidget.widgetId}
+            >
+              <timeProbabilityWidget.Component
+                data={widgetDataMap[timeProbabilityWidget.widgetId]}
+                config={configs[timeProbabilityWidget.widgetId]}
+              />
+            </SkeletonContainer>
+          ))}
+      </Row>
+      {quickInsightsWidget && (
+        <Row>
+          {loaders[quickInsightsWidget.widgetId] ? (
+            Load(1, quickInsightsWidget.widgetId, { minHeight: "200px" })
+          ) : (
+            <SkeletonContainer
+              style={{ flex: 1, minHeight: "auto" }}
+              key={quickInsightsWidget.widgetId}
+            >
+              <quickInsightsWidget.Component
+                data={widgetDataMap[quickInsightsWidget.widgetId]}
+                config={configs[quickInsightsWidget.widgetId]}
+                onDetailedInsights={onDetailedInsights}
+              />
+            </SkeletonContainer>
           )}
         </Row>
-        {quickInsightsWidget && (
-          <Row>
-            {loaders[quickInsightsWidget.widgetId] ? (
-              Load(1, quickInsightsWidget.widgetId, { minHeight: "200px" })
-            ) : (
-              <SkeletonContainer
-                style={{ flex: 1, minHeight: "auto" }}
-                key={quickInsightsWidget.widgetId}
-              >
-                <quickInsightsWidget.Component
-                  data={widgetDataMap[quickInsightsWidget.widgetId]}
-                  config={configs[quickInsightsWidget.widgetId]}
-                  onDetailedInsights={onDetailedInsights}
-                />
-              </SkeletonContainer>
-            )}
-          </Row>
-        )}
-        <ColumnsWrapper>
-          <LeftColumn>
-            {widgets?.[1]?.filter((w) => w.Component && !w.widgetId?.includes(QUICK_INSIGHTS_IDENTIFIER) && !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER))?.map((widget) =>
+      )}
+      <ColumnsWrapper>
+        <LeftColumn>
+          {widgets?.[1]
+            ?.filter(
+              (w) =>
+                w.Component &&
+                !w.widgetId?.includes(QUICK_INSIGHTS_IDENTIFIER) &&
+                !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER)
+            )
+            ?.map((widget) =>
               loaders[widget.widgetId] ? (
                 Load(1, widget.widgetId, { minHeight: "520px" })
               ) : (
-                <SkeletonContainer
-                  style={{ maxHeight: "520px" }}
-                  key={widget.widgetId}
-                >
+                <SkeletonContainer style={{ maxHeight: "520px" }} key={widget.widgetId}>
                   <widget.Component
                     data={widgetDataMap[widget.widgetId]}
                     config={configs[widget.widgetId]}
@@ -170,7 +173,9 @@ const TALeadView = ({
                 </SkeletonContainer>
               )
             )}
-            {widgets?.[2]?.filter((w) => w.Component && !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER))?.map((widget) =>
+          {widgets?.[2]
+            ?.filter((w) => w.Component && !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER))
+            ?.map((widget) =>
               loaders[widget.widgetId] ? (
                 Load(1, widget.widgetId, { minHeight: "488px" })
               ) : (
@@ -195,40 +200,40 @@ const TALeadView = ({
                 </SkeletonContainer>
               )
             )}
-            <HealthTabsCard>
-              <HealthTabsHeader>
-                {HEALTH_TABS.map((tab) => (
-                  <HealthTab
-                    key={tab.key}
-                    isActive={activeHealthTab === tab.key}
-                    onClick={() => setActiveHealthTab(tab.key)}
-                  >
-                    {tab.title}
-                  </HealthTab>
-                ))}
-              </HealthTabsHeader>
-              {activeHealthTab === "order" && renderHealthWidget(orderHealthWidget)}
-              {activeHealthTab === "region" && renderHealthWidget(regionHealthWidget)}
-            </HealthTabsCard>
-          </LeftColumn>
-          <RightColumn>
-            {widgets?.[0]?.slice(3)?.filter((w) => w.Component && !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER))?.map((widget) =>
+          <HealthTabsCard>
+            <HealthTabsHeader>
+              {HEALTH_TABS.map((tab) => (
+                <HealthTab
+                  key={tab.key}
+                  isActive={activeHealthTab === tab.key}
+                  onClick={() => setActiveHealthTab(tab.key)}
+                >
+                  {tab.title}
+                </HealthTab>
+              ))}
+            </HealthTabsHeader>
+            {activeHealthTab === "order" && renderHealthWidget(orderHealthWidget)}
+            {activeHealthTab === "region" && renderHealthWidget(regionHealthWidget)}
+          </HealthTabsCard>
+        </LeftColumn>
+        <RightColumn>
+          {widgets?.[0]
+            ?.slice(3)
+            ?.filter((w) => w.Component && !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER))
+            ?.map((widget) =>
               loaders[widget.widgetId] ? (
                 Load(1, widget.widgetId, { height: "100%" })
               ) : (
-                <SkeletonContainer
-                  style={{ flex: 1,maxHeight: "1100px" }}
-                  key={widget.widgetId}
-                >
+                <SkeletonContainer style={{ flex: 1, maxHeight: "1100px" }} key={widget.widgetId}>
                   <widget.Component
                     data={widgetDataMap[widget.widgetId]}
                     config={configs[widget.widgetId]}
                     filters={
                       !!widget?.buildFilterProps
                         ? widget?.buildFilterProps({
-                          filters: combinedFilters,
-                          config: configs[widget.widgetId],
-                        })
+                            filters: combinedFilters,
+                            config: configs[widget.widgetId],
+                          })
                         : null
                     }
                     onFilterChange={handleFilterChange}
@@ -237,11 +242,10 @@ const TALeadView = ({
                 </SkeletonContainer>
               )
             )}
-          </RightColumn>
-        </ColumnsWrapper>
+        </RightColumn>
+      </ColumnsWrapper>
     </TALeadViewContainer>
   );
 };
 
 export default TALeadView;
-

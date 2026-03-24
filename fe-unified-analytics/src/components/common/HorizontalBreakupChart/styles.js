@@ -11,10 +11,8 @@ export const LabelContainer = styled.div`
   flex-direction: column;
   position: absolute;
   top: 0;
-  border-left: ${(props) =>
-    !props.lastItem ? `2px solid ${props.color}` : "none"};
-  border-right: ${(props) =>
-    props.lastItem ? `2px solid ${props.color}` : "none"};
+  border-left: ${(props) => (!props.lastItem ? `2px solid ${props.color}` : "none")};
+  border-right: ${(props) => (props.lastItem ? `2px solid ${props.color}` : "none")};
   left: ${(props) => props.left};
   width: ${(props) => props.width};
   padding: 1rem;
@@ -93,5 +91,10 @@ export const ScaleText = styled.p`
 export const CardContainer = styled.div`
   position: absolute;
   bottom: 40px;
-  left: ${props => props.value <= 15 ? `0%` : props.value >= 85 ? "calc(100% - 100px)" : `calc(${props.value}% - 50px)`}
+  left: ${(props) =>
+    props.value <= 15
+      ? `0%`
+      : props.value >= 85
+        ? "calc(100% - 100px)"
+        : `calc(${props.value}% - 50px)`};
 `;

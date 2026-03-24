@@ -12,13 +12,13 @@ const Modal = ({
   children,
   onClose,
   modalDialogStyle = {},
-  modalContentStyle = {}
+  modalContentStyle = {},
 }) => {
   const modalRef = useRef(null);
   useLockScroll();
   useOnClickOutside(modalRef, () => {
     if (modalRef.current.getBoundingClientRect().height > 0) {
-      onClose()
+      onClose();
     }
   });
 

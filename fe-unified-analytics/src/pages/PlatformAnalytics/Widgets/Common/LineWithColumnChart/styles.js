@@ -15,5 +15,4 @@ export const Header = styled.div`
   align-items: center;
 `;
 
-export const Content = styled.div`
-`;
+export const Content = styled.div``;

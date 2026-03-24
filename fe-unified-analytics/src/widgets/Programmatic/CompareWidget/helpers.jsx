@@ -3,7 +3,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  formatUAData,
+  getCurrencyKey,
+  getYAxisLabel,
+} from "../../../utils/helpers";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
@@ -25,28 +30,21 @@ const LINE_COLOR = "#30388D80";
 export const TIME_OPTIONS = [
   { key: "Daily", display: "Daily" },
   { key: "Weekly", display: "Weekly" },
-  { key: "Monthly", display: "Monthly" }
-]
+  { key: "Monthly", display: "Monthly" },
+];
 
 const isDataNull = (data, key) => {
   return data.every((item) => item[key] === null);
 };
 
-export const constructChart = ({
-  data,
-  config,
-  selectedOption,
-  isRatio,
-  filters,
-  timeFilter,
-}) => {
+export const constructChart = ({ data, config, selectedOption, isRatio, filters, timeFilter }) => {
   let valueKey1, valueKey2, displayKey1, displayKey2;
-  if (!filters || !filters?.metrics?.length && selectedOption) {
+  if (!filters || (!filters?.metrics?.length && selectedOption)) {
     valueKey1 = selectedOption.keys[0];
     valueKey2 = selectedOption.keys[1];
     displayKey1 = selectedOption.display.split(" vs ")[0];
     displayKey2 = selectedOption.display.split(" vs ")[1];
-  };
+  }
   if (filters?.metrics?.length) {
     valueKey1 = filters?.metrics[0];
     valueKey2 = filters?.metrics[1];
@@ -67,7 +65,7 @@ export const constructChart = ({
       : a[config?.xAxisKey] - b[config?.xAxisKey]
   );
 
-  const weekStart = parseInt(filters?.weekStartDay || 1)
+  const weekStart = parseInt(filters?.weekStartDay || 1);
 
   let series = [];
 
@@ -102,7 +100,9 @@ export const constructChart = ({
           }),
           y:
             (valueKey2.includes("CTA")
-              ? typeof (item?.[valueKey2]) === "string" && item?.[valueKey2]?.includes("%") ? Number(item?.[valueKey2]?.split("%")?.[0]) : item?.[valueKey2]
+              ? typeof item?.[valueKey2] === "string" && item?.[valueKey2]?.includes("%")
+                ? Number(item?.[valueKey2]?.split("%")?.[0])
+                : item?.[valueKey2]
               : item[valueKey2]) || 0,
           name: item[config?.xAxisKey],
         })),
@@ -126,9 +126,11 @@ export const constructChart = ({
           y:
             item[valueKey1] && item[valueKey2]
               ? item[valueKey1] /
-              (valueKey2.includes("CTA")
-                ? typeof (item?.[valueKey2]) === "string" && item?.[valueKey2]?.includes("%") ? Number(item?.[valueKey2]?.split("%")?.[0]) : item?.[valueKey2]
-                : item[valueKey2])
+                (valueKey2.includes("CTA")
+                  ? typeof item?.[valueKey2] === "string" && item?.[valueKey2]?.includes("%")
+                    ? Number(item?.[valueKey2]?.split("%")?.[0])
+                    : item?.[valueKey2]
+                  : item[valueKey2])
               : 0,
         })),
       },
@@ -155,7 +157,9 @@ export const constructChart = ({
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const formattedDate =
-          config?.xAxisKeyType === "date" ? formatDateWithTimeFilter({ value: this.x, timeFilter, weekStartDay: weekStart }) : this.key;
+          config?.xAxisKeyType === "date"
+            ? formatDateWithTimeFilter({ value: this.x, timeFilter, weekStartDay: weekStart })
+            : this.key;
         const value1 = Number(this.y.toFixed(2));
         if (this.series.name.includes("ratio") || !(displayKey2 && valueKey2)) {
           return renderToStaticMarkup(
@@ -198,10 +202,7 @@ export const constructChart = ({
         ];
 
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={formattedDate}
-            multiSeriesList={multiSeriesList}
-          />
+          <ChartTooltip title={formattedDate} multiSeriesList={multiSeriesList} />
         );
       },
     },
@@ -209,7 +210,9 @@ export const constructChart = ({
       {
         type: config?.xAxisKeyType === "date" ? "datetime" : "category",
         ...(config?.xAxisKeyType !== "date" && {
-          categories: sortedData.map((item) => !!valueKey2 ? item[config?.xAxisKey] : item[filters?.dimensions?.[0]]),
+          categories: sortedData.map((item) =>
+            !!valueKey2 ? item[config?.xAxisKey] : item[filters?.dimensions?.[0]]
+          ),
         }),
         tickLength: 0.8,
         labels: {
@@ -226,7 +229,12 @@ export const constructChart = ({
               });
               return `${day} ${month}`;
             }
-            return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html", weekStartDay: weekStart });
+            return formatDateWithTimeFilter({
+              value: this.value,
+              timeFilter,
+              returnType: "html",
+              weekStartDay: weekStart,
+            });
           },
         },
         lineColor: "rgba(0, 0, 0, 0.12)",
@@ -247,29 +255,29 @@ export const constructChart = ({
           formatter: function () {
             const val = this.value;
             return formatNumberThousandSeparatedWithoutCurrency(val, "compact", 0, 0);
-          }
+          },
         },
       },
       ...(!!displayKey2
         ? [
-          {
-            min: 0,
-            title: {
-              text: getYAxisLabel(displayKey2, currencyKey),
-              enabled: !isRatio,
-            },
-            labels: {
-              style: {
-                color: "#777777",
+            {
+              min: 0,
+              title: {
+                text: getYAxisLabel(displayKey2, currencyKey),
+                enabled: !isRatio,
               },
-              formatter: function () {
-                const val = this.value;
-                return formatNumberThousandSeparatedWithoutCurrency(val, "compact", 0, 0);
+              labels: {
+                style: {
+                  color: "#777777",
+                },
+                formatter: function () {
+                  const val = this.value;
+                  return formatNumberThousandSeparatedWithoutCurrency(val, "compact", 0, 0);
+                },
               },
+              opposite: true,
             },
-            opposite: true,
-          },
-        ]
+          ]
         : []),
     ],
     legend: {
@@ -280,7 +288,7 @@ export const constructChart = ({
       series: {
         lineWidth: 1,
         borderRadius: {
-          radius: 5
+          radius: 5,
         },
         states: {
           inactive: {

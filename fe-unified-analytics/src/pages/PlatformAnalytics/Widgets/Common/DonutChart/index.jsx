@@ -1,11 +1,6 @@
 import { useMemo } from "react";
 
-import {
-  DonutChartContainer,
-  Header,
-  Body,
-  ChartContainer,
-} from "./styles";
+import { DonutChartContainer, Header, Body, ChartContainer } from "./styles";
 
 import Title from "../../../../../components/common/Title";
 import Chart from "../../../../../components/common/Chart";
@@ -19,16 +14,12 @@ const DonutChart = ({ config, data }) => {
 
   return (
     <DonutChartContainer>
-      <Header>
-        {!!config?.showTitle && <Title text={config.title} />}
-      </Header>
+      <Header>{!!config?.showTitle && <Title text={config.title} />}</Header>
       <Body>
-        <ChartContainer>
-          {!!chartOptions && <Chart options={chartOptions} />}
-        </ChartContainer>
+        <ChartContainer>{!!chartOptions && <Chart options={chartOptions} />}</ChartContainer>
       </Body>
     </DonutChartContainer>
   );
-}
+};
 
 export default DonutChart;

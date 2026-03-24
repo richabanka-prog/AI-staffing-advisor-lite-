@@ -1,9 +1,5 @@
 import { useMemo } from "react";
-import {
-  LineWithColumnChartContainer,
-  Header,
-  Content,
-} from "./styles";
+import { LineWithColumnChartContainer, Header, Content } from "./styles";
 
 import Title from "../../../../../components/common/Title";
 import Chart from "../../../../../components/common/Chart";
@@ -25,6 +21,6 @@ const LineWithColumnChart = ({ data, config }) => {
       </Content>
     </LineWithColumnChartContainer>
   );
-}
+};
 
 export default LineWithColumnChart;

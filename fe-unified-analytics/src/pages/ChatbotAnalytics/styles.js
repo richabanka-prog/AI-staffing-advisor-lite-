@@ -15,7 +15,7 @@ export const ChatbotAnalyticsContainer = styled.div`
     justify-content: center;
     align-items: center;
   }
-`
+`;
 export const Body = styled.div`
   display: flex;
   flex-direction: column;
@@ -23,12 +23,12 @@ export const Body = styled.div`
   padding-bottom: 2rem;
   height: 100%;
   overflow-y: scroll;
-`
+`;
 export const HeaderContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-`
+`;
 export const EmptyContainer = styled.div`
   min-height: 70vh;
   width: 100%;

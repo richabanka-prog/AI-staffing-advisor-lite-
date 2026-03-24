@@ -52,8 +52,7 @@ export const EmptyContainer = styled.div`
     font-size: 1rem;
   }
 `;
-export const DetailedInsightsContainer = styled.a`
-`;
+export const DetailedInsightsContainer = styled.a``;
 export const CountryFilterContainer = styled.div`
   padding: 1rem;
   margin-right: 1rem;
@@ -81,7 +80,7 @@ export const ContentContainer = styled.div`
   align-items: center;
   justify-content: space-evenly;
   gap: 2rem;
-`
+`;
 export const ChartContainer = styled.div``;
 
 export const TitleTextContainer = styled.div`

@@ -25,7 +25,6 @@ export const Row = styled.div`
   display: flex;
   gap: 1.5rem;
 
-
   & > * {
     width: 100%;
     min-height: 350px;

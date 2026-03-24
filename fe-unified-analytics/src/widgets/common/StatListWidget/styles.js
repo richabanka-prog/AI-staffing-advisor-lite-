@@ -1,11 +1,14 @@
 import styled from "styled-components";
-import { StatsContainer as StatsCardContainer, StatsCardContainer as StatsCardContainerWrapper } from "../../../components/common/StatsCard/styles";
+import {
+  StatsContainer as StatsCardContainer,
+  StatsCardContainer as StatsCardContainerWrapper,
+} from "../../../components/common/StatsCard/styles";
 
 export const StatListWidgetContainer = styled.div`
   background: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "1.4rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "1.4rem")};
   padding: 1rem 1.5rem;
   height: 100%;
 `;
@@ -18,8 +21,7 @@ export const Header = styled.div`
 
 export const Body = styled.div`
   display: flex;
-  flex-direction: ${(props) =>
-    props.orientation === "horizontal" ? "row" : "column"};
+  flex-direction: ${(props) => (props.orientation === "horizontal" ? "row" : "column")};
   gap: ${(props) => (props.isDescriptionRequired ? "1.5rem" : "1.3rem")};
   align-items: ${(props) => (props.orientation === "horizontal" ? "center" : "flex-start")};
   flex: 1;
@@ -42,4 +44,4 @@ export const Insight = styled.p`
   color: #718096;
   font-weight: 400;
   align-self: flex-start;
-`
+`;

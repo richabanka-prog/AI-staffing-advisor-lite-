@@ -20,7 +20,7 @@ export const getTitle = (config, filters) => {
   return title;
 };
 
-const getRangeData = (key, data) => key ? data.map((obj) => obj[key]) : [];
+const getRangeData = (key, data) => (key ? data.map((obj) => obj[key]) : []);
 
 const getSeries = (config, data) => {
   const series = config?.dataColumns.map(({ name, key, color }) => ({
@@ -31,12 +31,8 @@ const getSeries = (config, data) => {
   return series;
 };
 
-export const constructChartOptions = ({
-  data,
-  config,
-  filters
-}) => {
-  if (!data?.length || !config || !filters?.metric) return null
+export const constructChartOptions = ({ data, config, filters }) => {
+  if (!data?.length || !config || !filters?.metric) return null;
   return {
     chart: {
       type: "column",
@@ -51,10 +47,7 @@ export const constructChartOptions = ({
     subtitle: false,
     xAxis: {
       type: "category",
-      categories: getRangeData(
-        filters?.metric,
-        data
-      ),
+      categories: getRangeData(filters?.metric, data),
       offset: 10,
       min: 0,
       max: Math.min(data.length - 1, 7),
@@ -118,9 +111,7 @@ export const constructChartOptions = ({
               }}
             >
               <span> {this.series.name}</span>{" "}
-              <span style={{ marginLeft: "0.7rem" }}>
-                {Math.trunc(this.percentage)}%
-              </span>{" "}
+              <span style={{ marginLeft: "0.7rem" }}>{Math.trunc(this.percentage)}%</span>{" "}
             </div>
           </div>
         );

@@ -11,11 +11,11 @@ import {
   MetricItem,
   MetricValue,
   ChevronButton,
-} from './styles';
+} from "./styles";
 
-import Icon from '../../../../../components/common/Icon';
-import { LandmarkIcon, JobOutlineIcon } from '../../../../../components/common/icons';
-import Tooltip from '../../../../../components/common/Tooltip';
+import Icon from "../../../../../components/common/Icon";
+import { LandmarkIcon, JobOutlineIcon } from "../../../../../components/common/icons";
+import Tooltip from "../../../../../components/common/Tooltip";
 import {
   QuickWinIcon,
   RiskIcon,
@@ -23,7 +23,7 @@ import {
   FunnelBottleneckIcon,
   FocusAreaIcon,
   RecruiterOverloadIcon,
-} from '../icons';
+} from "../icons";
 import { INSIGHT_TAG_MAP } from "../../../../../pages/PredictiveAnalytics/constants";
 
 const INSIGHT_TAG_ICON_MAP = {
@@ -64,7 +64,7 @@ const Card = ({ insight, onClick, cardWidth }) => {
 
   const redirectToDetailedInsightsWithTag = () => {
     onClick?.(insight);
-  }
+  };
 
   return (
     <CardContainer $width={cardWidth} onClick={redirectToDetailedInsightsWithTag}>

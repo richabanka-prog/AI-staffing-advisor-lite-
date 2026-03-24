@@ -34,7 +34,7 @@ export const LabelText = styled.div`
   font-weight: 600;
 `;
 export const Value = styled.h2`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 1.1rem;
   font-weight: 700;
   width: auto;

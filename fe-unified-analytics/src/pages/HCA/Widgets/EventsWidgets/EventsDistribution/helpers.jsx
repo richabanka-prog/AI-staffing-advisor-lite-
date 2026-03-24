@@ -30,38 +30,37 @@ export const getOthers = (data) => {
   const firstSeven = data.slice(0, 10);
   const others = data.slice(10);
 
-  const othersSummary = others.reduce((acc, division) => {
-    acc.applications += division.applications;
-    acc.rsvps += division.rsvps;
-    acc.leads += division.leads;
-    acc.hires += division.hires;
-    acc.costPerRsvp += division.costPerRsvp;
-    acc.costPerLead += division.costPerLead;
-    acc.eventsCount += division.eventsCount;
-    return acc;
-  }, {
-    name: "Others",
-    applications: 0,
-    rsvps: 0,
-    leads: 0,
-    hires: 0,
-    costPerRsvp: 0,
-    costPerLead: 0,
-    eventsCount: 0
-  });
+  const othersSummary = others.reduce(
+    (acc, division) => {
+      acc.applications += division.applications;
+      acc.rsvps += division.rsvps;
+      acc.leads += division.leads;
+      acc.hires += division.hires;
+      acc.costPerRsvp += division.costPerRsvp;
+      acc.costPerLead += division.costPerLead;
+      acc.eventsCount += division.eventsCount;
+      return acc;
+    },
+    {
+      name: "Others",
+      applications: 0,
+      rsvps: 0,
+      leads: 0,
+      hires: 0,
+      costPerRsvp: 0,
+      costPerLead: 0,
+      eventsCount: 0,
+    }
+  );
 
   othersSummary.costPerRsvp /= others.length;
   othersSummary.costPerLead /= others.length;
 
   return [...firstSeven, othersSummary];
-}
+};
 
 export const getLegendOption = (selectedOptions) => {
-  if (
-    !selectedOptions ||
-    !Array.isArray(selectedOptions) ||
-    selectedOptions.length < 2
-  ) {
+  if (!selectedOptions || !Array.isArray(selectedOptions) || selectedOptions.length < 2) {
     return "Please select 2 options";
   }
 
@@ -111,30 +110,17 @@ export const normaliseData = ({ data, filters }) => {
   const percentageFilters = filters.filter((f) => f?.type === "percentage");
   return data.map((item) => {
     percentageFilters.forEach((filter) => {
-      item[`${filter?.key}_converted`] =
-        +item[filter?.key]?.split("%")?.[0] || 0;
+      item[`${filter?.key}_converted`] = +item[filter?.key]?.split("%")?.[0] || 0;
     });
     return item;
   });
 };
 
-export const constructChart = ({
-  data,
-  config,
-  metricFilter,
-  isRatio
-}) => {
+export const constructChart = ({ data, config, metricFilter, isRatio }) => {
   const [valueKey1, valueKey2] = metricFilter.map((option) => option.value);
-  const [displayKey1, displayKey2] = metricFilter.map(
-    (option) => option.display
-  );
+  const [displayKey1, displayKey2] = metricFilter.map((option) => option.display);
 
-  if (
-    !!valueKey1 &&
-    isDataNull(data, valueKey1) &&
-    !!valueKey2 &&
-    isDataNull(data, valueKey2)
-  ) {
+  if (!!valueKey1 && isDataNull(data, valueKey1) && !!valueKey2 && isDataNull(data, valueKey2)) {
     return null;
   }
 
@@ -202,16 +188,11 @@ export const constructChart = ({
 
         if (this.series.name.includes("ratio") || !(displayKey2 && valueKey2)) {
           return renderToStaticMarkup(
-            <ChartTooltip
-              title={categoryName}
-              label={this.series.name}
-              value={value1.toString()}
-            />
+            <ChartTooltip title={categoryName} label={this.series.name} value={value1.toString()} />
           );
         }
         const key = this.series.name === displayKey1 ? valueKey2 : valueKey1;
-        const value2 =
-          data.find((item) => item[xAxisKey] === this.key)[key] || 0;
+        const value2 = data.find((item) => item[xAxisKey] === this.key)[key] || 0;
         const seriesValue1 = key === valueKey2 ? value1 : value2;
         const seriesValue2 = key === valueKey1 ? value1 : value2;
 
@@ -237,10 +218,7 @@ export const constructChart = ({
         ];
 
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={categoryName}
-            multiSeriesList={multiSeriesList}
-          />
+          <ChartTooltip title={categoryName} multiSeriesList={multiSeriesList} />
         );
       },
     },
@@ -281,29 +259,26 @@ export const constructChart = ({
       },
       ...(!!displayKey2
         ? [
-          {
-            min: 0,
-            type: "linear",
-            title: {
-              text: getYAxisLabel(displayKey2, currencyKey),
-              enabled: true,
-            },
-            labels: {
-              style: {
-                color: "#777777",
-                zIndex: 2,
+            {
+              min: 0,
+              type: "linear",
+              title: {
+                text: getYAxisLabel(displayKey2, currencyKey),
+                enabled: true,
               },
-              formatter: function () {
-                const val = this.value;
-                return formatNumberThousandSeparatedWithoutCurrency(
-                  val,
-                  "compact"
-                );
+              labels: {
+                style: {
+                  color: "#777777",
+                  zIndex: 2,
+                },
+                formatter: function () {
+                  const val = this.value;
+                  return formatNumberThousandSeparatedWithoutCurrency(val, "compact");
+                },
               },
+              opposite: true,
             },
-            opposite: true,
-          },
-        ]
+          ]
         : []),
     ],
     legend: {
@@ -355,15 +330,16 @@ export const constructPieChart = ({ data, selectedFilter, config }) => {
         <div>
           <SubInnerText>{`Total events`}</SubInnerText>
           <CountText>{formatNumberThousandSeparatedWithoutCurrency(total, "compact")}</CountText>
-        </div>),
+        </div>
+      ),
       floating: true,
       verticalAlign: "middle",
       y: 10,
       style: {
-        width: '200px',
-        wordWrap: 'break-word',
-        overflowWrap: 'break-word'
-      }
+        width: "200px",
+        wordWrap: "break-word",
+        overflowWrap: "break-word",
+      },
     },
     tooltip: {
       useHTML: true,
@@ -372,9 +348,7 @@ export const constructPieChart = ({ data, selectedFilter, config }) => {
       formatter: function () {
         const name = this.key;
         const value = formatNumberThousandSeparatedWithoutCurrency(this.y, "compact");
-        return renderToStaticMarkup(
-          <ChartTooltip title={name} value={value} />
-        );
+        return renderToStaticMarkup(<ChartTooltip title={name} value={value} />);
       },
     },
     plotOptions: {
@@ -394,15 +368,17 @@ export const constructPieChart = ({ data, selectedFilter, config }) => {
         innerSize: "60%",
       },
     },
-    series: [{
-      name: "Events",
-      data: data.map((item) => {
-        return {
-          name: item[config.xAxisKey],
-          y: item[config.eventsCountKey],
-          color: colors[data.indexOf(item) % colors.length],
-        }
-      }),
-    }],
+    series: [
+      {
+        name: "Events",
+        data: data.map((item) => {
+          return {
+            name: item[config.xAxisKey],
+            y: item[config.eventsCountKey],
+            color: colors[data.indexOf(item) % colors.length],
+          };
+        }),
+      },
+    ],
   };
 };

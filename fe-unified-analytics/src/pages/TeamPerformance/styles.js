@@ -27,7 +27,7 @@ export const SelectedFilters = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #3D4759;
+  color: #3d4759;
   font-size: 14px;
 
   img {

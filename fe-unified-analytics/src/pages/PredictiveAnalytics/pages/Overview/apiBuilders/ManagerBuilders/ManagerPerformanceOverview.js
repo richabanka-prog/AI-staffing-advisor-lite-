@@ -54,7 +54,7 @@ export const MANAGER_PERFORMANCE_OVERVIEW_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: PerformanceOverviewWidget,  // Add your component here
+  Component: PerformanceOverviewWidget, // Add your component here
   downloadedFileName: "ManagerPerformanceOverview",
   config: CONFIG,
 };

@@ -1,11 +1,4 @@
-import {
-  StatWithListWidgetContainer,
-  Header,
-  Body,
-  StatContainer,
-  Stat,
-  StatText,
-} from "./styles";
+import { StatWithListWidgetContainer, Header, Body, StatContainer, Stat, StatText } from "./styles";
 
 import Title from "../../../../../components/common/Title";
 import { StatsContainer } from "./styles";
@@ -18,12 +11,12 @@ const VsStat = ({ data }) => {
       </Header>
       <Body>
         <StatsContainer>
-          <StatContainer >
+          <StatContainer>
             <Stat color={data?.stats[0]?.color}>{data?.stats[0]?.value}</Stat>
             <StatText>{data?.stats[0]?.label}</StatText>
           </StatContainer>
           vs
-          <StatContainer >
+          <StatContainer>
             <Stat color={data?.stats[1]?.color}>{data?.stats[1]?.value}</Stat>
             <StatText>{data?.stats[1]?.label}</StatText>
           </StatContainer>
@@ -32,6 +25,6 @@ const VsStat = ({ data }) => {
       </Body>
     </StatWithListWidgetContainer>
   );
-}
+};
 
 export default VsStat;

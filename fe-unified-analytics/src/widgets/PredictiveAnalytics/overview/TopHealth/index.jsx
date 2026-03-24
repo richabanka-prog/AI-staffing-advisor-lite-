@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from "react";
 import {
   TopHealthContainer,
   Header,
@@ -18,15 +18,15 @@ import {
   MetricValue,
   ExplanationPanel,
   ExplanationLine,
-} from './styles';
+} from "./styles";
 
-import Icon from '../../../../components/common/Icon';
+import Icon from "../../../../components/common/Icon";
 
-import { METRICS, parseTopHealthEntities, TABS } from './helpers';
-import { HEALTH_ICON_MAP } from '../../../../pages/PredictiveAnalytics/constants';
-import EmptyStateWithSVG from '../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG';
+import { METRICS, parseTopHealthEntities, TABS } from "./helpers";
+import { HEALTH_ICON_MAP } from "../../../../pages/PredictiveAnalytics/constants";
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
-const ALL_FILTER = 'All';
+const ALL_FILTER = "All";
 
 const SparkleIcon = () => (
   <svg
@@ -35,12 +35,9 @@ const SparkleIcon = () => (
     viewBox="0 0 12 12"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    style={{ flexShrink: 0, marginTop: '4px' }}
+    style={{ flexShrink: 0, marginTop: "4px" }}
   >
-    <path
-      d="M6 0L7.41 4.59L12 6L7.41 7.41L6 12L4.59 7.41L0 6L4.59 4.59L6 0Z"
-      fill="#303F9F"
-    />
+    <path d="M6 0L7.41 4.59L12 6L7.41 7.41L6 12L4.59 7.41L0 6L4.59 4.59L6 0Z" fill="#303F9F" />
   </svg>
 );
 
@@ -48,18 +45,12 @@ const splitExplanation = (text) => {
   if (!text) return [];
   const parts = text
     .split(/(?<=\.)\s+/)
-    .map(s => s.replace(/\.+$/, '').trim())
+    .map((s) => s.replace(/\.+$/, "").trim())
     .filter(Boolean);
   return parts;
 };
 
-const TopHealth = ({
-  data,
-  config,
-  filters,
-  onFilterChange,
-  onGlobalFilterChange
-}) => {
+const TopHealth = ({ data, config, filters, onFilterChange, onGlobalFilterChange }) => {
   const [activeTab, setActiveTab] = useState(null);
   const [activeStatusFilter, setActiveStatusFilter] = useState(ALL_FILTER);
 
@@ -70,7 +61,7 @@ const TopHealth = ({
 
   const statusCounts = useMemo(() => {
     const counts = {};
-    entities.forEach(entity => {
+    entities.forEach((entity) => {
       const status = entity.healthStatus;
       if (status) {
         counts[status] = (counts[status] || 0) + 1;
@@ -86,17 +77,19 @@ const TopHealth = ({
 
   const filteredEntities = useMemo(() => {
     if (activeStatusFilter === ALL_FILTER) return entities;
-    return entities.filter(e => e.healthStatus === activeStatusFilter);
+    return entities.filter((e) => e.healthStatus === activeStatusFilter);
   }, [entities, activeStatusFilter]);
 
   const handleCardClick = (entity) => {
-    const actualEntity = data.find(item => item[config.titleKey].toLocaleLowerCase() === entity.title.toLocaleLowerCase());
+    const actualEntity = data.find(
+      (item) => item[config.titleKey].toLocaleLowerCase() === entity.title.toLocaleLowerCase()
+    );
     onGlobalFilterChange({ [config[activeTab.updateKey]]: actualEntity[config.titleKey] });
   };
 
   useEffect(() => {
     const entityType = filters?.type;
-    setActiveTab(TABS.find(item => item.filterKey === entityType));
+    setActiveTab(TABS.find((item) => item.filterKey === entityType));
   }, [JSON.stringify(filters)]);
 
   useEffect(() => {
@@ -132,9 +125,7 @@ const TopHealth = ({
                 isActive={activeStatusFilter === status}
                 onClick={() => setActiveStatusFilter(status)}
               >
-                {status === ALL_FILTER
-                  ? 'All'
-                  : `${status}(${statusCounts[status] || 0})`}
+                {status === ALL_FILTER ? "All" : `${status}(${statusCounts[status] || 0})`}
               </SegmentedFilterButton>
             ))}
           </SegmentedFilterContainer>
@@ -160,7 +151,7 @@ const TopHealth = ({
                       <MetricItem key={metric.title}>
                         <Icon
                           name={metric.icon}
-                          style={{ marginTop: index === 2 ? '-3px' : '0px' }}
+                          style={{ marginTop: index === 2 ? "-3px" : "0px" }}
                         />
                         <MetricValue>{metric.value}</MetricValue>
                       </MetricItem>

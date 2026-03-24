@@ -20,15 +20,15 @@ export const InfoBox = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: #E3F2FD66;
+  background: #e3f2fd66;
   border-radius: 8px;
   padding: 0.8rem 1rem;
-  border: 1px solid #90CAF9;
+  border: 1px solid #90caf9;
 `;
 export const InfoText = styled.p`
   font-size: 14px;
   font-weight: 400;
-  color: #6B7280;
+  color: #6b7280;
 `;
 export const TableContainer = styled.div`
   background: #ffffff;
@@ -49,4 +49,4 @@ export const PaginationContainer = styled.div`
   align-items: center;
   padding: 0 0.6rem;
   justify-self: flex-end;
-`
+`;

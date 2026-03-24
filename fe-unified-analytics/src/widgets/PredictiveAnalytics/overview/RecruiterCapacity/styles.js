@@ -7,7 +7,7 @@ export const RecruiterCapacityContainer = styled.div`
   padding-bottom: 24px;
   background: white;
   border-radius: 12px;
-  outline: 1px #E2E8F0 solid;
+  outline: 1px #e2e8f0 solid;
   outline-offset: -1px;
   flex-direction: column;
   justify-content: flex-start;
@@ -43,12 +43,11 @@ export const HeaderLeft = styled.div`
 `;
 
 export const HeaderTitle = styled.span`
-  color: #1A202C;
+  color: #1a202c;
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
 `;
-
 
 export const HeaderRight = styled.div`
   flex: 1 1 0;
@@ -59,7 +58,7 @@ export const HeaderRight = styled.div`
 `;
 
 export const SortByLabel = styled.span`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -95,7 +94,7 @@ export const TableHeader = styled.div`
   align-self: stretch;
   min-height: 48px;
   padding: 12px;
-  border-bottom: 1px #E2E8F0 solid;
+  border-bottom: 1px #e2e8f0 solid;
   justify-content: flex-start;
   align-items: center;
   gap: 4px;
@@ -115,7 +114,7 @@ export const TableHeaderWithIcons = styled.div`
   align-self: stretch;
   min-height: 48px;
   padding: 12px;
-  border-bottom: 1px #E2E8F0 solid;
+  border-bottom: 1px #e2e8f0 solid;
   justify-content: flex-start;
   align-items: center;
   gap: 4px;
@@ -128,7 +127,7 @@ export const TableHeaderWithIconsRight = styled.div`
   align-self: stretch;
   min-height: 48px;
   padding: 12px;
-  border-bottom: 1px #E2E8F0 solid;
+  border-bottom: 1px #e2e8f0 solid;
   justify-content: flex-end;
   align-items: center;
   gap: 4px;
@@ -154,9 +153,9 @@ export const SortButton = styled.button`
   align-items: center;
   justify-content: center;
   border-radius: 2px;
-  
+
   &:hover {
-    background-color: #E2E8F0;
+    background-color: #e2e8f0;
   }
 `;
 
@@ -166,12 +165,12 @@ export const SortIcon = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  
+
   img {
     width: 10px;
     height: 10px;
-    opacity: ${props => props.isActive ? 1 : 0.4};
-    transform: ${props => props.isAsc ? "rotate(180deg)" : "rotate(0deg)"};
+    opacity: ${(props) => (props.isActive ? 1 : 0.4)};
+    transform: ${(props) => (props.isAsc ? "rotate(180deg)" : "rotate(0deg)")};
     transition: transform 0.2s ease;
   }
 `;
@@ -181,7 +180,7 @@ export const TableRow = styled.div`
   min-height: 48px;
   padding: 12px;
   background: white;
-  border-bottom: 1px #E2E8F0 solid;
+  border-bottom: 1px #e2e8f0 solid;
   justify-content: flex-start;
   align-items: center;
   gap: 4px;
@@ -192,7 +191,7 @@ export const TableRow = styled.div`
 
 export const TableCell = styled.div`
   flex: 1 1 0;
-  color: #3D4759;
+  color: #3d4759;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -203,7 +202,7 @@ export const TableCell = styled.div`
 `;
 
 export const TableCellRight = styled.div`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -225,7 +224,7 @@ export const UtilizationCell = styled.div`
   min-height: 48px;
   padding: 12px;
   background: white;
-  border-bottom: 1px #E2E8F0 solid;
+  border-bottom: 1px #e2e8f0 solid;
   justify-content: flex-start;
   align-items: center;
   gap: 8px;
@@ -236,7 +235,7 @@ export const ProgressBarWrapper = styled.div`
   width: 120px;
   height: 6px;
   position: relative;
-  background: #E8EAF6;
+  background: #e8eaf6;
   overflow: hidden;
   border-radius: 32px;
   flex-shrink: 0;
@@ -247,9 +246,9 @@ export const ProgressBarFill = styled.div`
   left: 0px;
   top: 0px;
   position: absolute;
-  background: ${props => props.color || "#D32F2F"};
+  background: ${(props) => props.color || "#D32F2F"};
   border-radius: 32px;
-  width: ${props => {
+  width: ${(props) => {
     const percentage = parseFloat(props.width) || 0;
     // Cap at 100% if utilization is >= 100
     return percentage >= 100 ? "100%" : `${percentage}%`;
@@ -258,14 +257,14 @@ export const ProgressBarFill = styled.div`
 
 export const UtilizationPercentage = styled.span`
   text-align: right;
-  color: #3D4759;
+  color: #3d4759;
   font-size: 14px;
   font-weight: 500;
   line-height: 18px;
   white-space: nowrap;
   min-width: 45px;
   flex-shrink: 0;
-  color: ${props => props.color || "#3D4759"};
+  color: ${(props) => props.color || "#3D4759"};
 `;
 
 export const OrdersColumn = styled.div`
@@ -297,9 +296,9 @@ export const BandwidthColumn = styled.div`
 
 export const Badge = styled.div`
   padding: 2px 12px;
-  background: ${props => {
+  background: ${(props) => {
     if (props.type === "Overloaded") return "#FFEBEE";
-    if(props.type === "Stretched") return "#FFF3E0"
+    if (props.type === "Stretched") return "#FFF3E0";
     if (props.type === "Underutilized") return "#EFF3F8";
     if (props.type === "Optimal") return "#E8F5E9";
     return "#E8F5E9";
@@ -313,9 +312,9 @@ export const Badge = styled.div`
 `;
 
 export const BadgeText = styled.span`
-  color: ${props => {
+  color: ${(props) => {
     if (props.type === "Overloaded") return "#E35141";
-    if(props.type === "Stretched") return "#E65100";
+    if (props.type === "Stretched") return "#E65100";
     if (props.type === "Underutilized") return "#718096";
     if (props.type === "Optimal") return "#388E3C";
     return "#388E3C";
@@ -324,4 +323,3 @@ export const BadgeText = styled.span`
   font-weight: 500;
   line-height: 18px;
 `;
-

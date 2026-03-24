@@ -32,8 +32,8 @@ export function CampaignTable({ campaigns, selectedCampaigns, onSelectionChange,
           bValue = b.currentMargin ?? -1;
           break;
         case "lastModified":
-          aValue = (a.lastModifiedAt)?.getTime() ?? 0;
-          bValue = (b.lastModifiedAt)?.getTime() ?? 0;
+          aValue = a.lastModifiedAt?.getTime() ?? 0;
+          bValue = b.lastModifiedAt?.getTime() ?? 0;
           break;
         default:
           return 0;
@@ -55,7 +55,7 @@ export function CampaignTable({ campaigns, selectedCampaigns, onSelectionChange,
 
   const handleSelectCampaign = (campaign) => {
     if (selectedCampaigns.includes(campaign)) {
-      onSelectionChange(selectedCampaigns.filter(name => name !== campaign));
+      onSelectionChange(selectedCampaigns.filter((name) => name !== campaign));
     } else {
       onSelectionChange([...selectedCampaigns, campaign]);
     }
@@ -63,22 +63,23 @@ export function CampaignTable({ campaigns, selectedCampaigns, onSelectionChange,
 
   const SortableHeader = ({ field, children }) => (
     <th
-      className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider cursor-pointer hover:bg-table-header/50 transition-colors"
+      className="cursor-pointer px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:bg-table-header/50"
       onClick={() => handleSort(field)}
     >
       <div className="flex items-center space-x-1">
         <span>{children}</span>
-        {sortField === field && (
-          sortDirection === "asc" ?
-            <ChevronUp className="h-3 w-3" /> :
+        {sortField === field &&
+          (sortDirection === "asc" ? (
+            <ChevronUp className="h-3 w-3" />
+          ) : (
             <ChevronDown className="h-3 w-3" />
-        )}
+          ))}
       </div>
     </th>
   );
 
   return (
-    <div className="bg-card border border-border rounded-lg overflow-hidden">
+    <div className="overflow-hidden rounded-lg border border-border bg-card">
       <div className="overflow-x-auto">
         <table className="min-w-full divide-y divide-table-border">
           <thead className="bg-table-header">
@@ -95,62 +96,65 @@ export function CampaignTable({ campaigns, selectedCampaigns, onSelectionChange,
               <SortableHeader field="lastModified">Last Modified</SortableHeader>
             </tr>
           </thead>
-          <tbody className="bg-background divide-y divide-table-border">
+          <tbody className="divide-y divide-table-border bg-background">
             {isLoading ? (
               <tr>
-                <td colSpan="4" className="text-center py-8" style={{ height: "50vh" }}>
-                  <div className="flex items-center justify-center h-full">
+                <td colSpan="4" className="py-8 text-center" style={{ height: "50vh" }}>
+                  <div className="flex h-full items-center justify-center">
                     <Loader size="small" />
                   </div>
                 </td>
               </tr>
-            ) : sortedCampaigns.map((campaign) => {
-              const currentMargin = campaign?.currentMargin || null;
-              const lastModified = campaign?.lastModifiedAt ? new Date(campaign.lastModifiedAt) : null;
-              const isSelected = selectedCampaigns.some(
-                item => item.campaign === campaign.campaign
-              );
+            ) : (
+              sortedCampaigns.map((campaign) => {
+                const currentMargin = campaign?.currentMargin || null;
+                const lastModified = campaign?.lastModifiedAt
+                  ? new Date(campaign.lastModifiedAt)
+                  : null;
+                const isSelected = selectedCampaigns.some(
+                  (item) => item.campaign === campaign.campaign
+                );
 
-              return (
-                <tr
-                  key={campaign.campaign}
-                  className={`hover:bg-table-row-hover transition-colors ${isSelected ? "bg-chip-bg/30" : ""
+                return (
+                  <tr
+                    key={campaign.campaign}
+                    className={`transition-colors hover:bg-table-row-hover ${
+                      isSelected ? "bg-chip-bg/30" : ""
                     }`}
-                >
-                  <td className="px-4 py-4">
-                    <Checkbox
-                      checked={isSelected}
-                      onCheckedChange={() => handleSelectCampaign(campaign)}
-                      aria-label={`Select ${campaign.campaign}`}
-                    />
-                  </td>
-                  <td className="px-4 py-4">
-                    <div className="text-sm font-medium text-foreground">
-                      {campaign.campaign}
-                    </div>
-                  </td>
-                  <td className="px-4 py-4">
-                    <div className="text-sm text-foreground">
-                      {currentMargin !== null ? `${currentMargin}%` : "—"}
-                    </div>
-                  </td>
-                  <td className="px-4 py-4">
-                    <div className="text-sm text-muted-foreground">
-                      {lastModified ? format(lastModified, "MMM d, yyyy") : "—"}
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
+                  >
+                    <td className="px-4 py-4">
+                      <Checkbox
+                        checked={isSelected}
+                        onCheckedChange={() => handleSelectCampaign(campaign)}
+                        aria-label={`Select ${campaign.campaign}`}
+                      />
+                    </td>
+                    <td className="px-4 py-4">
+                      <div className="text-sm font-medium text-foreground">{campaign.campaign}</div>
+                    </td>
+                    <td className="px-4 py-4">
+                      <div className="text-sm text-foreground">
+                        {currentMargin !== null ? `${currentMargin}%` : "—"}
+                      </div>
+                    </td>
+                    <td className="px-4 py-4">
+                      <div className="text-sm text-muted-foreground">
+                        {lastModified ? format(lastModified, "MMM d, yyyy") : "—"}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })
+            )}
           </tbody>
         </table>
       </div>
 
       {campaigns.length === 0 && !isLoading && (
-        <div className="text-center py-12 text-muted-foreground">
+        <div className="py-12 text-center text-muted-foreground">
           No campaigns match your current filters.
         </div>
       )}
     </div>
   );
-} 
+}

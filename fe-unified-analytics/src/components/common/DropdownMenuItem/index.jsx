@@ -7,7 +7,7 @@ import {
   DropdownSubMenuItemListContainer,
 } from "./styles";
 
-import Icon from "../Icon"
+import Icon from "../Icon";
 
 const DropdownMenuItem = ({ menuItem, onClick }) => {
   const [isSubMenuOpen, setIsSubMenuOpen] = useState(false);
@@ -63,9 +63,7 @@ const DropdownMenuItem = ({ menuItem, onClick }) => {
                 className={submenuItem.isSelected ? "selected" : ""}
               >
                 <span>{submenuItem.text}</span>
-                {submenuItem.isSelected ? (
-                  <Icon name="profile-option-selected" />
-                ) : null}
+                {submenuItem.isSelected ? <Icon name="profile-option-selected" /> : null}
               </SubmenuItem>
             ))}
         </DropdownSubMenuItemListContainer>

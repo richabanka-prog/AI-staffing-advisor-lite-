@@ -19,12 +19,7 @@ const ExpectedClickIcon = (props) => {
       </g>
       <defs>
         <clipPath id="clip0_3959_268517">
-          <rect
-            width="24"
-            height="24"
-            fill="white"
-            transform="translate(0.671875)"
-          />
+          <rect width="24" height="24" fill="white" transform="translate(0.671875)" />
         </clipPath>
       </defs>
     </SvgIcon>

@@ -118,8 +118,8 @@ export const CHANNEL_METRICS_WIDGETS = [
       Component: StatCardWidget,
       data: OptOutRateData,
     },
-  ]
-]
+  ],
+];
 
 export const INSIGHT_WIDGETS = [
   [
@@ -166,7 +166,7 @@ export const MESSAGING_FUNNEL_WIDGETS = [
       config: HiringFunnelConfig,
     },
   ],
-]
+];
 
 export const BOT_VS_RECRUITER_WIDGETS = [
   [
@@ -199,8 +199,8 @@ export const BOT_VS_RECRUITER_WIDGETS = [
       Component: StatWithList,
       data: AverageResponseAfterHandoffData,
     },
-  ]
-]
+  ],
+];
 
 export const CHANNEL_COMPARISON_WIDGETS = [
   [
@@ -214,8 +214,8 @@ export const CHANNEL_COMPARISON_WIDGETS = [
       data: ChannelPerformanceData,
       config: ChannelPerformanceConfig,
     },
-  ]
-]
+  ],
+];
 
 export const TEMPLATE_PERFORMANCE_WIDGETS = [
   [
@@ -228,8 +228,8 @@ export const TEMPLATE_PERFORMANCE_WIDGETS = [
       Component: SimpleTableWidget,
       data: TemplatePerformanceData,
     },
-  ]
-]
+  ],
+];
 
 export const KNOWLEDGE_BASE_COVERAGE_WIDGETS = [
   [
@@ -258,8 +258,8 @@ export const SEND_TIME_AND_OPT_OUT_WIDGETS = [
       data: ResponseTimeHeatmapData,
       config: ResponseTimeHeatmapConfig,
     },
-  ]
-]
+  ],
+];
 
 export const TABLE_WIDGET = [
   [

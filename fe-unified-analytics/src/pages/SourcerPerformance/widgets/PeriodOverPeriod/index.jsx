@@ -1,17 +1,13 @@
-import React, { useState } from 'react';
-import Highcharts from 'highcharts';
-import HighchartsReact from 'highcharts-react-official';
+import React, { useState } from "react";
+import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import {
-  Container,
-  Header,
-  ChartContainer,
-} from './styles';
+import { Container, Header, ChartContainer } from "./styles";
 
-import Title from '../../../../components/common/Title';
-import Dropdown from '../../../../components/common/Dropdown';
-import ChartTooltip from '../../../../components/common/ChartTooltip';
+import Title from "../../../../components/common/Title";
+import Dropdown from "../../../../components/common/Dropdown";
+import ChartTooltip from "../../../../components/common/ChartTooltip";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -20,46 +16,51 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 };
 
 const PeriodOverPeriod = ({ data }) => {
-  const [selectedMetric, setSelectedMetric] = useState({ key: "engagement_score", display: "Engagement score" });
+  const [selectedMetric, setSelectedMetric] = useState({
+    key: "engagement_score",
+    display: "Engagement score",
+  });
   const chartOptions = {
     chart: {
-      type: 'spline',
+      type: "spline",
       height: 280,
-      backgroundColor: 'transparent',
+      backgroundColor: "transparent",
       style: {
-        fontFamily: 'SF Pro Text, sans-serif',
+        fontFamily: "SF Pro Text, sans-serif",
       },
     },
     title: {
-      text: '',
+      text: "",
     },
     xAxis: {
-      categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
       labels: {
         style: {
-          color: '#6B7280',
-          fontSize: '12px',
+          color: "#6B7280",
+          fontSize: "12px",
         },
       },
       title: {
-        text: 'Months',
+        text: "Months",
       },
       tickLength: 0,
-      lineColor: '#E2E8F0',
+      lineColor: "#E2E8F0",
       gridLineWidth: 0,
     },
     yAxis: {
       title: {
-        text: ["open_rate", "response_rate"].includes(selectedMetric.key) ? `${selectedMetric.display}%` : selectedMetric.display,
+        text: ["open_rate", "response_rate"].includes(selectedMetric.key)
+          ? `${selectedMetric.display}%`
+          : selectedMetric.display,
       },
       labels: {
         style: {
-          color: '#6B7280',
-          fontSize: '12px',
+          color: "#6B7280",
+          fontSize: "12px",
         },
       },
-      gridLineColor: '#E2E8F0',
-      gridLineDashStyle: 'Dot',
+      gridLineColor: "#E2E8F0",
+      gridLineDashStyle: "Dot",
       gridLineWidth: 1,
       min: 0,
       // tickInterval: 5,
@@ -68,7 +69,7 @@ const PeriodOverPeriod = ({ data }) => {
       {
         name: selectedMetric.display,
         data: data.series[selectedMetric.key],
-        color: '#525DC2',
+        color: "#525DC2",
         lineWidth: 2,
         marker: {
           enabled: false,
@@ -87,11 +88,7 @@ const PeriodOverPeriod = ({ data }) => {
       shared: true,
       formatter: function () {
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={this.x}
-            label={this.series.name}
-            value={this.y.toString()}
-          />
+          <ChartTooltip title={this.x} label={this.series.name} value={this.y.toString()} />
         );
       },
     },
@@ -108,7 +105,7 @@ const PeriodOverPeriod = ({ data }) => {
             { key: "engagement_score", display: "Engagement score" },
             { key: "email_sms_sent", display: "Email/SMS sent" },
             { key: "open_rate", display: "Open rate" },
-            { key: "response_rate", display: "Response rate" }
+            { key: "response_rate", display: "Response rate" },
           ]}
           selected={selectedMetric}
           onChange={(option) => setSelectedMetric(option)}
@@ -119,7 +116,6 @@ const PeriodOverPeriod = ({ data }) => {
       <ChartContainer>
         <HighchartsReact highcharts={Highcharts} options={chartOptions} />
       </ChartContainer>
-
     </Container>
   );
 };

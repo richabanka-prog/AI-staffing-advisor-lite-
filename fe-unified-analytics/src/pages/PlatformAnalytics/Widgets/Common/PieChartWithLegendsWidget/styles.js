@@ -4,7 +4,7 @@ import { DEVICE_SIZES_PX } from "../../../../../constants/AppConstants";
 export const PieChartWithLegendsWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "1.5rem")};
   padding: 1rem 1.5rem;
   background: #ffffff;
   height: 100%;
@@ -32,14 +32,14 @@ export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.8rem;
-`
+`;
 export const ContentContainer = styled.div`
   display: flex;
-  flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
+  flex-direction: ${(props) => (props.orientation === "horizontal" ? "row" : "column")};
   align-items: center;
   gap: 1rem;
   justify-content: center;
-  flex: ${props => props.orientation === "horizontal" ? "1" : "1 1 auto"};
+  flex: ${(props) => (props.orientation === "horizontal" ? "1" : "1 1 auto")};
   height: 100%;
 
   ${(props) =>
@@ -54,11 +54,16 @@ export const LegendsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  flex: ${props => props.orientation === "horizontal" ? "initial" : "1 1 auto"};
+  flex: ${(props) => (props.orientation === "horizontal" ? "initial" : "1 1 auto")};
   height: 100%;
   max-height: 10rem;
   overflow-y: auto;
-  justify-content: ${props => props.orientation === "horizontal" ? (props.length >= 5 ? "flex-start" : "center") : "flex-start"};
+  justify-content: ${(props) =>
+    props.orientation === "horizontal"
+      ? props.length >= 5
+        ? "flex-start"
+        : "center"
+      : "flex-start"};
   align-items: flex-start;
 `;
 export const Legend = styled.div`

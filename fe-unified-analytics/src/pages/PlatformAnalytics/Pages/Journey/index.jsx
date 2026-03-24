@@ -5,7 +5,7 @@ import {
   JOURNEY_FUNNEL_WIDGETS,
   DROP_OFF_WIDGETS,
   TIME_IN_STAGE_WIDGETS,
-  TOTAL_AI_SAVINGS_WIDGET
+  TOTAL_AI_SAVINGS_WIDGET,
 } from "./helpers";
 import {
   InsightsContainer,
@@ -22,17 +22,17 @@ export const Journey = ({ setSelectedTab }) => {
       <InsightTitle>Summary</InsightTitle>
       {!!SUMMARY_WIDGET?.length &&
         SUMMARY_WIDGET.map((row, index) => (
-          <Row
-            key={row[0]?.widgetId}
-            index={index}
-            minHeight={row[0]?.widgetPosition.height}
-          >
+          <Row key={row[0]?.widgetId} index={index} minHeight={row[0]?.widgetPosition.height}>
             {row.map((widget) => (
               <SkeletonContainer
                 style={{ flex: widget.widgetPosition.width }}
                 key={widget.widgetId}
               >
-                <widget.Component data={widget.data} config={widget.config} setSelectedTab={setSelectedTab} />
+                <widget.Component
+                  data={widget.data}
+                  config={widget.config}
+                  setSelectedTab={setSelectedTab}
+                />
               </SkeletonContainer>
             ))}
           </Row>

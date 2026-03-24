@@ -11,63 +11,62 @@ const COLORS = [
       x1: 0,
       x2: 0,
       y1: 0,
-      y2: 1
+      y2: 1,
     },
     stops: [
-      [0, '#FC8372'],
-      [1, '#FA5959'],
-    ]
-  },
-  {
-
-    linearGradient: {
-      x1: 0,
-      x2: 0,
-      y1: 0,
-      y2: 1
-    },
-    stops: [
-      [0, '#FEAE8A'],
-      [1, '#FC8372'],
-    ]
+      [0, "#FC8372"],
+      [1, "#FA5959"],
+    ],
   },
   {
     linearGradient: {
       x1: 0,
       x2: 0,
       y1: 0,
-      y2: 1
+      y2: 1,
     },
     stops: [
-      [0, '#D5C592'],
-      [1, '#FEAE8A'],
-    ]
+      [0, "#FEAE8A"],
+      [1, "#FC8372"],
+    ],
   },
   {
     linearGradient: {
       x1: 0,
       x2: 0,
       y1: 0,
-      y2: 1
+      y2: 1,
     },
     stops: [
-      [1, '#9DC98D'],
-      [0, '#D5C592'],
-    ]
+      [0, "#D5C592"],
+      [1, "#FEAE8A"],
+    ],
   },
   {
     linearGradient: {
       x1: 0,
       x2: 0,
       y1: 0,
-      y2: 1
+      y2: 1,
     },
     stops: [
-      [1, '#85CB8B'],
-      [0, '#9DC98D'],
-    ]
-  }
-]
+      [1, "#9DC98D"],
+      [0, "#D5C592"],
+    ],
+  },
+  {
+    linearGradient: {
+      x1: 0,
+      x2: 0,
+      y1: 0,
+      y2: 1,
+    },
+    stops: [
+      [1, "#85CB8B"],
+      [0, "#9DC98D"],
+    ],
+  },
+];
 
 // const COLORS = [
 //   "#D6D9F8",
@@ -83,57 +82,62 @@ export const constructChart = ({
   dimension,
   metric,
   search = "",
-  onFilterChange
+  onFilterChange,
 }) => {
   if (!data?.length || !config || !dimension || !metric) return null;
-  const filteredCategories = data
-    .filter((item) => item[dimension.column]?.toLowerCase().includes(search.toLowerCase()))
+  const filteredCategories = data.filter((item) =>
+    item[dimension.column]?.toLowerCase().includes(search.toLowerCase())
+  );
   if (!filteredCategories?.length) return null;
   const categories = [...new Set(filteredCategories.map((item) => item[dimension.column]))]
     .slice(0, 100)
     .sort((a, b) => {
-      const aEntries = data.filter((item) => (item[dimension.column] === a));
-      const bEntries = data.filter((item) => (item[dimension.column] === b));
-      const aWeightedAvg = aEntries.reduce((acc, item) => {
-        const metricValue = item[config.countKey] * item[metric?.column]
-        return acc + metricValue
-      }, 0) / aEntries.reduce((acc, item) => acc + item[config.countKey], 0);
-      const bWeightedAvg = bEntries.reduce((acc, item) => {
-        const metricValue = item[config.countKey] * item[metric?.column]
-        return acc + metricValue
-      }, 0) / bEntries.reduce((acc, item) => acc + item[config.countKey], 0);
+      const aEntries = data.filter((item) => item[dimension.column] === a);
+      const bEntries = data.filter((item) => item[dimension.column] === b);
+      const aWeightedAvg =
+        aEntries.reduce((acc, item) => {
+          const metricValue = item[config.countKey] * item[metric?.column];
+          return acc + metricValue;
+        }, 0) / aEntries.reduce((acc, item) => acc + item[config.countKey], 0);
+      const bWeightedAvg =
+        bEntries.reduce((acc, item) => {
+          const metricValue = item[config.countKey] * item[metric?.column];
+          return acc + metricValue;
+        }, 0) / bEntries.reduce((acc, item) => acc + item[config.countKey], 0);
       return bWeightedAvg - aWeightedAvg;
-    })
+    });
   const grouped = categories.reduce((acc, category) => {
-    const categoryEntries = data.filter((item) => (item[dimension.column] === category));
+    const categoryEntries = data.filter((item) => item[dimension.column] === category);
     return {
       ...acc,
-      [category]: categoryEntries
-    }
-  }, {})
+      [category]: categoryEntries,
+    };
+  }, {});
   const series = [...metric?.order].map((label, index) => ({
     name: RISK_LABEL_MAP[label]?.label || label,
     data: categories.map((category) => {
       const categoryEntries = grouped[category];
-      const metricEntry = categoryEntries.find((item) => item[config.labelKey] === label)?.[config.countKey] || 0;
+      const metricEntry =
+        categoryEntries.find((item) => item[config.labelKey] === label)?.[config.countKey] || 0;
       const total = categoryEntries.reduce((acc, item) => acc + item[config.countKey], 0);
-      const weightedAvg = categoryEntries.reduce((acc, item) => {
-        const metricValue = item[config.countKey] * item[metric?.column]
-        return acc + metricValue
-      }, 0) / total
-      return metricEntry > 0 ? (metricEntry / total) * 100 : 0
+      const weightedAvg =
+        categoryEntries.reduce((acc, item) => {
+          const metricValue = item[config.countKey] * item[metric?.column];
+          return acc + metricValue;
+        }, 0) / total;
+      return metricEntry > 0 ? (metricEntry / total) * 100 : 0;
     }),
     color: [...COLORS].reverse()[metric?.order?.indexOf(label)],
   }));
 
   const chartOptions = {
     chart: {
-      type: 'bar',
+      type: "bar",
       height: 350,
       scrollablePlotArea: {
         minHeight: series?.[0]?.data?.length > 10 ? series?.[0]?.data?.length * 30 : 360,
-        opacity: 1
-      }
+        opacity: 1,
+      },
     },
     credits: {
       enabled: false,
@@ -145,16 +149,26 @@ export const constructChart = ({
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const category = this.x
+        const category = this.x;
         const categoryEntries = grouped[category];
-        const label = Object.entries(RISK_LABEL_MAP).find(([key, value]) => value.label === this.series.name)?.[0] || this.series.name
-        const metricValue = categoryEntries.find((item) => item[config.labelKey] === label)?.[config.countKey] || 0;
-        const value = `${metricValue} (${Math.ceil(this.y)}%)`
+        const label =
+          Object.entries(RISK_LABEL_MAP).find(
+            ([key, value]) => value.label === this.series.name
+          )?.[0] || this.series.name;
+        const metricValue =
+          categoryEntries.find((item) => item[config.labelKey] === label)?.[config.countKey] || 0;
+        const value = `${metricValue} (${Math.ceil(this.y)}%)`;
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title={this.x.toLocaleLowerCase().charAt(0).toUpperCase() + this.x.toLocaleLowerCase().slice(1)}
-            label={this.series.name.toLocaleLowerCase().charAt(0).toUpperCase() + this.series.name.toLocaleLowerCase().slice(1)}
+            title={
+              this.x.toLocaleLowerCase().charAt(0).toUpperCase() +
+              this.x.toLocaleLowerCase().slice(1)
+            }
+            label={
+              this.series.name.toLocaleLowerCase().charAt(0).toUpperCase() +
+              this.series.name.toLocaleLowerCase().slice(1)
+            }
             value={value}
           />
         );
@@ -172,12 +186,20 @@ export const constructChart = ({
         useHTML: true,
         formatter: function () {
           return renderToStaticMarkup(
-            <WidgetLabelText style={{ maxWidth: "150px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textAlign: "right" }}>
+            <WidgetLabelText
+              style={{
+                maxWidth: "150px",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+                textAlign: "right",
+              }}
+            >
               {this.value.toLocaleLowerCase()}
             </WidgetLabelText>
-          )
-        }
-      }
+          );
+        },
+      },
     },
     yAxis: {
       title: {
@@ -190,44 +212,43 @@ export const constructChart = ({
       labels: {
         useHTML: true,
         formatter: function () {
-          return renderToStaticMarkup(
-            <WidgetLabelText>
-              {this.value}
-            </WidgetLabelText>
-          )
-        }
-      }
+          return renderToStaticMarkup(<WidgetLabelText>{this.value}</WidgetLabelText>);
+        },
+      },
     },
     legend: {
-      enabled: false
+      enabled: false,
     },
     plotOptions: {
       series: {
         stacking: "normal",
-        cursor: "pointer"
+        cursor: "pointer",
       },
       bar: {
-        borderRadius: '6px',
+        borderRadius: "6px",
         pointWidth: 30,
         pointPadding: 0,
         states: {
           inactive: {
-            enabled: false
-          }
+            enabled: false,
+          },
         },
         events: {
           click: (e) => {
-            const metricFilter = Object.entries(RISK_LABEL_MAP).find(([key, value]) => value.label === e.point.series.name)?.[0] || e.point.series.name
+            const metricFilter =
+              Object.entries(RISK_LABEL_MAP).find(
+                ([key, value]) => value.label === e.point.series.name
+              )?.[0] || e.point.series.name;
             onFilterChange({
               [dimension?.filterKey || config?.filterKey]: e.point.category,
-              [metric.filterKey]: metricFilter
-            })
-          }
-        }
-      }
+              [metric.filterKey]: metricFilter,
+            });
+          },
+        },
+      },
     },
-    series
-  }
+    series,
+  };
 
-  return chartOptions
-}
+  return chartOptions;
+};

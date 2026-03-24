@@ -2,7 +2,11 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../../../components/common/ChartTooltip";
-import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../../../utils/helpers";
+import {
+  formatNumberThousandSeparated,
+  formatNumberThousandSeparatedWithoutCurrency,
+  getCurrencyKey,
+} from "../../../../../utils/helpers";
 
 /**
  * Parse data for the pie chart using new flat API format
@@ -24,7 +28,7 @@ export const parseData = (data, config, filter) => {
   if (!labelKey || !valueKey) return null;
 
   return data
-    .filter(item => !!item?.[labelKey])
+    .filter((item) => !!item?.[labelKey])
     .map((item, index) => ({
       name: item[labelKey],
       value: item[valueKey] ?? 0,
@@ -49,7 +53,7 @@ export const getScore = (data, config) => {
     const sum = data.reduce((acc, item) => acc + (item.value || 0), 0);
     return {
       value: formatNumberThousandSeparatedWithoutCurrency(sum, "standard", 0, 0),
-      label: scoreLabel
+      label: scoreLabel,
     };
   }
 
@@ -57,7 +61,7 @@ export const getScore = (data, config) => {
     const sum = data.reduce((acc, item) => acc + (item.value || 0), 0);
     return {
       value: `${formatNumberThousandSeparatedWithoutCurrency(sum, "standard", 0, 0)}%`,
-      label: scoreLabel
+      label: scoreLabel,
     };
   }
 
@@ -65,7 +69,7 @@ export const getScore = (data, config) => {
   const lastItem = data.at(-1);
   return {
     value: formatNumberThousandSeparatedWithoutCurrency(lastItem?.value || 0, "standard", 0, 0),
-    label: scoreLabel
+    label: scoreLabel,
   };
 };
 
@@ -80,7 +84,7 @@ export const constructChartDataAndLegends = (data, selectedFilter, uiConfig, con
       chart: {
         type: "pie",
         height: chartHeight,
-        width: chartHeight
+        width: chartHeight,
       },
       title: {
         text: null,
@@ -95,17 +99,14 @@ export const constructChartDataAndLegends = (data, selectedFilter, uiConfig, con
         useHTML: true,
         backgroundColor: "rgba(31, 31, 31, 0.9)",
         formatter: function () {
-          const value = selectedFilter?.type === "percentage"
-            ? `${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
-            : selectedFilter?.type === "currency"
-              ? formatNumberThousandSeparated(this.y, currency, "standard", 0, 0)
-              : formatNumberThousandSeparatedWithoutCurrency(this.y);
+          const value =
+            selectedFilter?.type === "percentage"
+              ? `${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
+              : selectedFilter?.type === "currency"
+                ? formatNumberThousandSeparated(this.y, currency, "standard", 0, 0)
+                : formatNumberThousandSeparatedWithoutCurrency(this.y);
           return renderToStaticMarkup(
-            <ChartTooltip
-              title={this.key}
-              label={selectedFilter?.display}
-              value={value}
-            />
+            <ChartTooltip title={this.key} label={selectedFilter?.display} value={value} />
           );
         },
       },

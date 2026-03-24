@@ -28,7 +28,7 @@ import MultiSelectDropdown from "../../../components/common/MultiSelectDropdown"
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { parseCampaigns, parseData } from "./helpers";
-import { MIXPANEL_ATTRIBUTES_KEY, } from "../../../constants/AppConstants";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 import Mixpanel from "../../../services/MixPanel";
 
@@ -70,13 +70,7 @@ const MULTISELECT_DROPDOWN_BUTTON_STYLE = {
   maxWidth: "20rem",
 };
 
-const OutreachToApplyWidget = ({
-  data,
-  config,
-  filters,
-  onFilterChange,
-  onDownload
-}) => {
+const OutreachToApplyWidget = ({ data, config, filters, onFilterChange, onDownload }) => {
   const [selectedCampaign, setSelectedCampaign] = useState("");
   const [campaignList, setCampaignList] = useState([]);
 
@@ -91,9 +85,7 @@ const OutreachToApplyWidget = ({
         value: updatedCampaign?.length ? updatedCampaign : SELECT_ALL_KEY,
       });
     }
-    const selectedCampaignObj = campaignList.find(
-      (item) => item["key"] === updatedCampaign
-    );
+    const selectedCampaignObj = campaignList.find((item) => item["key"] === updatedCampaign);
     if (!!selectedCampaignObj) {
       Mixpanel.trackEvent("CRM Analytics Widget Action", {
         [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
@@ -124,113 +116,86 @@ const OutreachToApplyWidget = ({
       <Header>
         <TitleContainer>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
-          {
-            !!config?.optionSelection && !!campaignList?.length && (
-              <MultiSelectDropdown
-                title={"Campaigns"}
-                options={campaignList}
-                idKey={"key"}
-                valueKey={"display"}
-                activeDropdown={true}
-                selected={selectedCampaign}
-                onChange={handleCampaignUpdate}
-                customOptionStyle={CUSTOM_OPTION_STYLE}
-                displayFormatterHtml={(selectedOption) =>
-                  dropdownFormatter("Campaign", selectedOption?.["display"])
-                }
-                placeholder={"Search by Campaigns"}
-                dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
-                dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
-                customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
-              />
-            )}
+          {!!config?.optionSelection && !!campaignList?.length && (
+            <MultiSelectDropdown
+              title={"Campaigns"}
+              options={campaignList}
+              idKey={"key"}
+              valueKey={"display"}
+              activeDropdown={true}
+              selected={selectedCampaign}
+              onChange={handleCampaignUpdate}
+              customOptionStyle={CUSTOM_OPTION_STYLE}
+              displayFormatterHtml={(selectedOption) =>
+                dropdownFormatter("Campaign", selectedOption?.["display"])
+              }
+              placeholder={"Search by Campaigns"}
+              dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
+              dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
+              customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
+            />
+          )}
         </TitleContainer>
-        {
-          (!!onDownload) && (
-            <WidgetDownload onDownload={onDownload} />
-          )
-        }
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Body>
-        {
-          (!!data?.length && !!config && !!parsedData) && (
-            <>
-              <LabelWithValueContainer>
-                <ContentTitleText>Campaigns :</ContentTitleText>
-                <ContentValueText>{getCampaignCount()}</ContentValueText>
-              </LabelWithValueContainer>
-              <StatsGroupContainer>
-                {!!parsedData &&
-                  parsedData.map((item) => (
-                    <StatsContainer key={item.label}>
-                      <LabelWithValueContainer vertical>
-                        <LabelText>{item.label}</LabelText>
-                        <ValueText>{item.value}</ValueText>
-                      </LabelWithValueContainer>
-                      <DiffProgressBarContainer>
-                        <DiffFromLastMonthContainer>
-                          {!!item.diff?.icon && (
-                            <Icon name={item.diff?.icon} alt={item.diff?.icon} height="5" width="10" />
-                          )}{" "}
-                          <DiffFromLastMonthText>
-                            {item?.diff?.text}
-                          </DiffFromLastMonthText>{" "}
-                        </DiffFromLastMonthContainer>
-                        <ProgressBar
-                          value={item.progress}
-                          color={item.color}
-                          baseBarStyle={{ height: "0.75rem" }}
-                          progressBarStyle={{
-                            height: "0.75rem",
-                          }}
-                        />
-                      </DiffProgressBarContainer>
+        {!!data?.length && !!config && !!parsedData && (
+          <>
+            <LabelWithValueContainer>
+              <ContentTitleText>Campaigns :</ContentTitleText>
+              <ContentValueText>{getCampaignCount()}</ContentValueText>
+            </LabelWithValueContainer>
+            <StatsGroupContainer>
+              {!!parsedData &&
+                parsedData.map((item) => (
+                  <StatsContainer key={item.label}>
+                    <LabelWithValueContainer vertical>
+                      <LabelText>{item.label}</LabelText>
+                      <ValueText>{item.value}</ValueText>
+                    </LabelWithValueContainer>
+                    <DiffProgressBarContainer>
+                      <DiffFromLastMonthContainer>
+                        {!!item.diff?.icon && (
+                          <Icon
+                            name={item.diff?.icon}
+                            alt={item.diff?.icon}
+                            height="5"
+                            width="10"
+                          />
+                        )}{" "}
+                        <DiffFromLastMonthText>{item?.diff?.text}</DiffFromLastMonthText>{" "}
+                      </DiffFromLastMonthContainer>
+                      <ProgressBar
+                        value={item.progress}
+                        color={item.color}
+                        baseBarStyle={{ height: "0.75rem" }}
+                        progressBarStyle={{
+                          height: "0.75rem",
+                        }}
+                      />
+                    </DiffProgressBarContainer>
+                    <StatsWithIconContainer>
+                      <Icon name={config?.icons?.email} height="16" width="16" alt="email" />
+                      <LabelTextPercentage>{item.emailPercentage}</LabelTextPercentage>
+                      <LabelTextValue>
+                        {formatNumberThousandSeparatedWithoutCurrency(item.emailValue)}
+                      </LabelTextValue>
+                    </StatsWithIconContainer>
+                    {!!item?.showSMSValues && (
                       <StatsWithIconContainer>
-                        <Icon
-                          name={config?.icons?.email}
-                          height="16"
-                          width="16"
-                          alt="email"
-                        />
-                        <LabelTextPercentage>
-                          {item.emailPercentage}
-                        </LabelTextPercentage>
+                        <Icon name={config?.icons?.mobile} height="16" width="16" alt="email" />
+                        <LabelTextPercentage>{item.smsPercentage}</LabelTextPercentage>
                         <LabelTextValue>
-                          {formatNumberThousandSeparatedWithoutCurrency(
-                            item.emailValue
-                          )}
+                          {formatNumberThousandSeparatedWithoutCurrency(item.smsValue)}
                         </LabelTextValue>
                       </StatsWithIconContainer>
-                      {!!item?.showSMSValues && (
-                        <StatsWithIconContainer>
-                          <Icon
-                            name={config?.icons?.mobile}
-                            height="16"
-                            width="16"
-                            alt="email"
-                          />
-                          <LabelTextPercentage>
-                            {item.smsPercentage}
-                          </LabelTextPercentage>
-                          <LabelTextValue>
-                            {formatNumberThousandSeparatedWithoutCurrency(
-                              item.smsValue
-                            )}
-                          </LabelTextValue>
-                        </StatsWithIconContainer>
-                      )}
-                    </StatsContainer>
-                  ))
-                }
-              </StatsGroupContainer>
-            </>
-          )
-        }
-        {
-          (!data?.length || !config || !parsedData) && (
-            <WidgetEmptyState />
-          )
-        }
+                    )}
+                  </StatsContainer>
+                ))}
+            </StatsGroupContainer>
+          </>
+        )}
+        {(!data?.length || !config || !parsedData) && <WidgetEmptyState />}
       </Body>
     </OutreachToApplyWidgetContainer>
   );

@@ -15,7 +15,7 @@ const WidgetContainer = styled.div`
 const Title = styled.div`
   font-size: 16px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
   margin-bottom: 0.75rem;
 `;
 
@@ -41,7 +41,7 @@ const IconWrapper = styled.div`
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background-color: ${props => props.bgColor || '#F3F4F6'};
+  background-color: ${(props) => props.bgColor || "#F3F4F6"};
   flex-shrink: 0;
 `;
 
@@ -56,47 +56,47 @@ const MetricContent = styled.div`
 const MetricLabel = styled.div`
   font-size: 14px;
   font-weight: 500;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 const MetricValue = styled.div`
   font-size: 20px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
   line-height: 1;
 `;
 
 const SubText = styled.div`
-  font-size: 12px;  
-  color: #64748B;
+  font-size: 12px;
+  color: #64748b;
 `;
 
 const OrdersOverviewWidget = ({ data }) => {
   const totalOrders = data[0]?.["Total Active Orders"] || 0;
   const highRiskPct = (data[0]?.["High Risk Pct"] || 0) * 100;
   const companyHighRiskPct = (data[0]?.["Company Avg High Risk Pct"] || 0) * 100;
-  
+
   const metrics = [
     {
-      label: 'Total active orders',
+      label: "Total active orders",
       value: totalOrders.toLocaleString(),
-      subText: '',
-      icon: 'calendar-filled',
-      iconColor: '#6366F1',
-      bgColor: '#EEF2FF',
+      subText: "",
+      icon: "calendar-filled",
+      iconColor: "#6366F1",
+      bgColor: "#EEF2FF",
       width: 22,
-      height: 22
+      height: 22,
     },
     {
-      label: 'High risk orders',
+      label: "High risk orders",
       value: `${highRiskPct?.toFixed(1)}%`,
       subText: `Benchmark : ${companyHighRiskPct?.toFixed(1)}%`,
-      icon: 'target',
-      iconColor: '#DC2626',
-      bgColor: '#FEF2F2',
+      icon: "target",
+      iconColor: "#DC2626",
+      bgColor: "#FEF2F2",
       width: 24,
-      height: 24
-    }
+      height: 24,
+    },
   ];
 
   return (
@@ -105,12 +105,12 @@ const OrdersOverviewWidget = ({ data }) => {
       <MetricsContainer>
         {metrics.map((metric, index) => (
           <MetricRow key={index}>
-              <Icon 
-                name={metric.icon} 
-                width={metric.width} 
-                height={metric.height}
-                style={{ color: metric.iconColor }}
-              />
+            <Icon
+              name={metric.icon}
+              width={metric.width}
+              height={metric.height}
+              style={{ color: metric.iconColor }}
+            />
             <MetricContent>
               <MetricLabel>{metric.label}</MetricLabel>
               <MetricValue>{metric.value}</MetricValue>
@@ -124,4 +124,3 @@ const OrdersOverviewWidget = ({ data }) => {
 };
 
 export default OrdersOverviewWidget;
-

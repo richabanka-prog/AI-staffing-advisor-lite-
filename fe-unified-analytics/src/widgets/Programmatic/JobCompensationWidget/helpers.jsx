@@ -2,14 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
-const COLORS = [
-  "#525DC2",
-  "#747474",
-  "#E8E8E8",
-  "#64B4F6",
-  "#7FC485",
-  "#F8B788",
-];
+const COLORS = ["#525DC2", "#747474", "#E8E8E8", "#64B4F6", "#7FC485", "#F8B788"];
 
 export const JOBS = "Jobs";
 export const SALARY = "Salary";
@@ -37,12 +30,11 @@ export const constructChartOptions = (data, config) => {
     },
     accessibility: {
       point: {
-        valueDescriptionFormat:
-          "{index}. {point.from} to {point.to}, {point.weight}.",
+        valueDescriptionFormat: "{index}. {point.from} to {point.to}, {point.weight}.",
       },
     },
     tooltip: {
-      enabled: false
+      enabled: false,
     },
     xAxis: {
       labels: {
@@ -242,8 +234,8 @@ export const constructChartOptions = (data, config) => {
         states: {
           inactive: {
             enabled: false, // Disable fade-out for inactive nodes
-          }
-        }
+          },
+        },
       },
     ],
   };

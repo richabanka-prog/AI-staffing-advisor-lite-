@@ -1,7 +1,5 @@
 const ConvAIFeedback = () => {
-  return (
-    <div />
-  );
-}
+  return <div />;
+};
 
 export default ConvAIFeedback;

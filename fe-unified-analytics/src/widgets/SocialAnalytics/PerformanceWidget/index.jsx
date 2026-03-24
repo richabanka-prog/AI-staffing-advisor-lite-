@@ -21,19 +21,21 @@ import Download from "../../../components/common/WidgetDownload";
 import DropdownWithSearch from "../../../components/common/DropdownWithSearch";
 import DropdownWithMultiSelect from "../../../components/common/DropdownWithMultiSelect";
 
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import {
-  MIXPANEL_ATTRIBUTES_KEY,
-} from "../../../constants/AppConstants";
-import { TIME_OPTIONS, constructChart, TAB_OPTIONS, getLegend, getLegendOption, normaliseData, ALL_CAMPAIGNS_OPTION, ALL_PLATFORMS_OPTION, getFilteredData } from "./helpers";
+  TIME_OPTIONS,
+  constructChart,
+  TAB_OPTIONS,
+  getLegend,
+  getLegendOption,
+  normaliseData,
+  ALL_CAMPAIGNS_OPTION,
+  ALL_PLATFORMS_OPTION,
+  getFilteredData,
+} from "./helpers";
 import Mixpanel from "../../../services/MixPanel";
 
-const PerformanceWidget = ({
-  data,
-  config,
-  filters,
-  onFilterChange,
-  onDownload
-}) => {
+const PerformanceWidget = ({ data, config, filters, onFilterChange, onDownload }) => {
   const [compareOptions, setCompareOptions] = useState([]);
   const [timeFilter, setTimeFilter] = useState(null);
   const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS[0]);
@@ -45,10 +47,10 @@ const PerformanceWidget = ({
       if (!config?.optionSelection && !filters?.metrics?.length) return null;
       let filteredData = data;
       if (!!campaignOptionSelected) {
-        filteredData = getFilteredData({ data, selectedTab, campaignOptionSelected })
+        filteredData = getFilteredData({ data, selectedTab, campaignOptionSelected });
       }
 
-      const normalisedData = normaliseData({ data: filteredData, filters: compareOptions })
+      const normalisedData = normaliseData({ data: filteredData, filters: compareOptions });
 
       const options = constructChart({
         data: normalisedData,
@@ -67,19 +69,24 @@ const PerformanceWidget = ({
     JSON.stringify(campaignOptionSelected),
     JSON.stringify(selectedTab),
     JSON.stringify(timeFilter),
-    JSON.stringify(filters)
+    JSON.stringify(filters),
   ]);
 
   const campaignOptions = useMemo(() => {
     if (!!data?.length && !!selectedTab) {
-      const allOption = selectedTab?.display === TAB_OPTIONS[0]?.display ? ALL_CAMPAIGNS_OPTION : ALL_PLATFORMS_OPTION
-      const uniqueValues = [...new Set(data.map(item => item[selectedTab?.display]).filter(item => !!item))];
+      const allOption =
+        selectedTab?.display === TAB_OPTIONS[0]?.display
+          ? ALL_CAMPAIGNS_OPTION
+          : ALL_PLATFORMS_OPTION;
+      const uniqueValues = [
+        ...new Set(data.map((item) => item[selectedTab?.display]).filter((item) => !!item)),
+      ];
       return [
         allOption,
-        ...uniqueValues.map(value => ({
+        ...uniqueValues.map((value) => ({
           display: value,
           value: value,
-        }))
+        })),
       ];
     }
     return null;
@@ -95,7 +102,7 @@ const PerformanceWidget = ({
       [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
       [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.display,
     });
-  }
+  };
 
   const handleFilterChange = (options) => {
     setCompareOptions(options);
@@ -108,20 +115,20 @@ const PerformanceWidget = ({
 
   const handleCampaignOptionChange = (option) => {
     setCampaignOptionSelected(option);
-  }
+  };
 
   useEffect(() => {
     if (!!config?.compareFilters && !compareOptions?.length) {
       const firstTwoOptions = config?.compareFilters.slice(0, 2);
       setCompareOptions(firstTwoOptions);
     }
-  }, [config])
+  }, [config]);
 
   useEffect(() => {
     if (!!config?.timeFilter && !!filters?.period) {
-      setTimeFilter(TIME_OPTIONS.find(item => item.key === filters.period))
+      setTimeFilter(TIME_OPTIONS.find((item) => item.key === filters.period));
     }
-  }, [config?.timeFilter, filters?.period, setTimeFilter])
+  }, [config?.timeFilter, filters?.period, setTimeFilter]);
 
   useEffect(() => {
     if (!!campaignOptions && !!campaignOptions?.length) {
@@ -132,9 +139,9 @@ const PerformanceWidget = ({
 
   useEffect(() => {
     if (!!filters?.entity) {
-      setSelectedTab(TAB_OPTIONS.find(item => item.key === filters.entity))
+      setSelectedTab(TAB_OPTIONS.find((item) => item.key === filters.entity));
     }
-  }, [filters?.entity])
+  }, [filters?.entity]);
 
   return (
     <CompareContainer>
@@ -203,7 +210,7 @@ const PerformanceWidget = ({
                 onChange={handleFilterChange}
                 customOptionsContainerStyle={{
                   padding: "4px",
-                  maxHeight: "30"
+                  maxHeight: "30",
                 }}
                 customOptionStyle={{
                   gap: "0",
@@ -220,18 +227,14 @@ const PerformanceWidget = ({
           {(!chartOptions || !data?.length) && <WidgetEmptyState />}
         </ContentContainer>
         <Footer>
-          {
-            (!!config?.legends && !!chartOptions) && (
-              <LegendContainer
-                inViewMore={!config?.viewMore}
-                hasDownload={!!onDownload}
-              >
-                {getLegend(compareOptions?.[0]?.display, compareOptions?.[1]?.display)}
-              </LegendContainer>
-            )}
+          {!!config?.legends && !!chartOptions && (
+            <LegendContainer inViewMore={!config?.viewMore} hasDownload={!!onDownload}>
+              {getLegend(compareOptions?.[0]?.display, compareOptions?.[1]?.display)}
+            </LegendContainer>
+          )}
         </Footer>
       </Body>
-    </CompareContainer >
+    </CompareContainer>
   );
 };
 

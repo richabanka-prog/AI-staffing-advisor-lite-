@@ -1,14 +1,13 @@
-
 import {
   convertNegativePercentageToPositive,
   formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
-  getCurrencyKey
-} from '../../../../utils/helpers';
+  getCurrencyKey,
+} from "../../../../utils/helpers";
 
 const getDiffIcon = (value) => {
   if (!value) return "";
-  const numValue = parseFloat(value)
+  const numValue = parseFloat(value);
   if (numValue > 0) {
     return "greenUp";
   }
@@ -19,24 +18,22 @@ const getDiffIcon = (value) => {
 };
 
 export const parseData = (data, config) => {
-  const value = data[config.key]
-  const diffValue = data[config.diffKey]
-  const currency = getCurrencyKey([data])
-  let formatted = `${formatNumberThousandSeparatedWithoutCurrency(
-    value
-  )}`;
+  const value = data[config.key];
+  const diffValue = data[config.diffKey];
+  const currency = getCurrencyKey([data]);
+  let formatted = `${formatNumberThousandSeparatedWithoutCurrency(value)}`;
   if (config.type === "currency") {
     formatted = formatNumberThousandSeparated(value, currency, "standard", 2, 2, "-");
   }
   if (config.type === "percentage") {
     formatted += "%";
   }
-  const formattedDiffValue = `${convertNegativePercentageToPositive(diffValue) || ""}`
-  const diffIcon = getDiffIcon(diffValue)
+  const formattedDiffValue = `${convertNegativePercentageToPositive(diffValue) || ""}`;
+  const diffIcon = getDiffIcon(diffValue);
 
   return {
     value: formatted,
     diffIcon,
-    diffValue: formattedDiffValue
-  }
-}
+    diffValue: formattedDiffValue,
+  };
+};

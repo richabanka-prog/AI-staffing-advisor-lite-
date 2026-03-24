@@ -1,109 +1,105 @@
 import StatListWidget from "../../../widgets/common/StatListWidget";
 import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
-const ADDITIONAL_FILTERS = [
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
-]
+const ADDITIONAL_FILTERS = [{ globalKey: "useOldNewTable", localKey: "useOldNewTable" }];
 
-const WIDGET_IDENTIFIER = "chatbot_analytics_quality"
+const WIDGET_IDENTIFIER = "chatbot_analytics_quality";
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
-  return [WIDGET_IDENTIFIER, filterMap]
-}
+  return [WIDGET_IDENTIFIER, filterMap];
+};
 
-export const buildPayload = ({
-  filters,
-  advancedFilterOptions
-}) => {
+export const buildPayload = ({ filters, advancedFilterOptions }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
   return {
     filters: filterMap,
-  }
-}
+  };
+};
 
 export const buildFilterProps = ({ filters, config }) => {
-  const filterTargets = config?.filterTargets || []
+  const filterTargets = config?.filterTargets || [];
 
   const filterProps = filterTargets.reduce((acc, item) => {
     if (filters[item.globalKey]) {
-      acc[item.localKey] = filters[item.globalKey]
+      acc[item.localKey] = filters[item.globalKey];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
-  return filterProps
-}
+  return filterProps;
+};
 
 const config = {
-  "showTitle": true,
-  "title": "Quality",
-  "titleAtTop": true,
-  "iconHeight": 24,
-  "iconWidth": 24,
+  showTitle: true,
+  title: "Quality",
+  titleAtTop: true,
+  iconHeight: 24,
+  iconWidth: 24,
   parseDiffFromPrevious: true,
   prevCurrentKey: "Prev Current",
-  "metrics": [
+  metrics: [
     {
-      "title": "Candidate satisfaction score",
-      "key": "Candidate satisfaction score",
-      "diffKey": "Avg Rating Diff",
-      "icon": "thumbUpDark",
-      "descriptionKey": "Candidates",
-      "descriptionSuffix": "candidates",
+      title: "Candidate satisfaction score",
+      key: "Candidate satisfaction score",
+      diffKey: "Avg Rating Diff",
+      icon: "thumbUpDark",
+      descriptionKey: "Candidates",
+      descriptionSuffix: "candidates",
     },
     {
-      "title": "Resolution rate",
-      "key": "Resolution Rate",
-      "diffKey": "Resolution Rate Diff",
-      "icon": "win",
-      "infoText": "Percentage of conversations where the chatbot successfully helped candidates complete an application, schedule an interview, or get answers."
+      title: "Resolution rate",
+      key: "Resolution Rate",
+      diffKey: "Resolution Rate Diff",
+      icon: "win",
+      infoText:
+        "Percentage of conversations where the chatbot successfully helped candidates complete an application, schedule an interview, or get answers.",
     },
     {
-      "title": "Average response time",
-      "key": "Avg Response Time",
-      "diffKey": "Avg Response Time Diff",
-      "icon": "postingDuration",
-      "type": "seconds",
-      diffType: "reverse"
+      title: "Average response time",
+      key: "Avg Response Time",
+      diffKey: "Avg Response Time Diff",
+      icon: "postingDuration",
+      type: "seconds",
+      diffType: "reverse",
     },
   ],
-  "orientation": "vertical",
-}
+  orientation: "vertical",
+};
 
 export const QUALITY_CONFIG_MAP = {
   buildFilterProps,
@@ -112,5 +108,5 @@ export const QUALITY_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: StatListWidget,
   downloadedFileName: "Quality",
-  config
-}
+  config,
+};

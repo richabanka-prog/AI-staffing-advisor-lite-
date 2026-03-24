@@ -3,13 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useGlobalDataStore } from "../../../stores/global";
 import { useShallow } from "zustand/react/shallow";
 import { mediaPlannerClient } from "../../../helpers/axiosClient";
-import {
-  Box,
-  Typography,
-  Divider,
-  Skeleton,
-  CircularProgress,
-} from "@mui/material";
+import { Box, Typography, Divider, Skeleton, CircularProgress } from "@mui/material";
 import { IrisSelect } from "@joveo/react-iris";
 import HiringDifficulty from "../components/HiringDifficulty";
 import CompetitorBarGraph from "../components/CompetitorBarGraph";
@@ -24,8 +18,7 @@ const MarketInsightsSMP = () => {
   const [campaignList, setCampaignList] = useState([]);
   const [selectedCampaign, setSelectedCampaign] = useState([]);
   const [isEmptyCampaignError, setIsEmptyCampaignError] = useState(false);
-  const [isEmptyCampaignDataError, setIsEmptyCampaignDataError] =
-    useState(false);
+  const [isEmptyCampaignDataError, setIsEmptyCampaignDataError] = useState(false);
   const [enableMarketInsights, setEnableMarketInsights] = useState(true);
   const { isSMPDataLoading } = useGlobalDataStore(
     useShallow((state) => ({
@@ -43,9 +36,7 @@ const MarketInsightsSMP = () => {
     setIsCampaignLoading(true);
     setIsMarketInsightsLoading(true);
     try {
-      const response = await mediaPlannerClient.get(
-        `/campaigns/client/${customerId}`
-      );
+      const response = await mediaPlannerClient.get(`/campaigns/client/${customerId}`);
       if (response.status === 200 && response?.data.count > 0) {
         setIsEmptyCampaignError(false);
         const campaigns = response.data?.data?.map((campaign) => ({
@@ -76,9 +67,7 @@ const MarketInsightsSMP = () => {
   const getMarketIngightsDataforCampaign = async () => {
     setIsMarketInsightsLoading(true);
     try {
-      const response = await mediaPlannerClient.get(
-        `/client/${customerId}/campaign/${campaignId}`
-      );
+      const response = await mediaPlannerClient.get(`/client/${customerId}/campaign/${campaignId}`);
       if (response.status === 200 && response?.data?.data) {
         setMarketInsightsData(response?.data?.data);
         setIsEmptyCampaignDataError(false);
@@ -128,10 +117,7 @@ const MarketInsightsSMP = () => {
         overflow: "hidden",
       }}
     >
-      <Box
-        className="HeaderContainer"
-        sx={{ display: "flex", flexDirection: "column", gap: 1 }}
-      >
+      <Box className="HeaderContainer" sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
         <Box
           sx={{
             display: "flex",
@@ -353,15 +339,12 @@ const MarketInsightsSMP = () => {
                           gap: 1,
                         }}
                       >
-                        <Typography
-                          variant="subtitle2Medium"
-                          color="text.darker"
-                        >
+                        <Typography variant="subtitle2Medium" color="text.darker">
                           More Market Insights
                         </Typography>
                         <Typography variant="body2Regular" color="text.main">
-                          Salaries, gender reports and much more market insights
-                          in Unified Analytics
+                          Salaries, gender reports and much more market insights in Unified
+                          Analytics
                         </Typography>
                       </Box>
                     </Box>
@@ -379,9 +362,7 @@ const MarketInsightsSMP = () => {
                       >
                         Detailed insights
                       </Typography>
-                      <ArrowForwardIcon
-                        sx={{ color: "primary.main", cursor: "pointer" }}
-                      />
+                      <ArrowForwardIcon sx={{ color: "primary.main", cursor: "pointer" }} />
                     </Box>
                   </Box>
                 </>

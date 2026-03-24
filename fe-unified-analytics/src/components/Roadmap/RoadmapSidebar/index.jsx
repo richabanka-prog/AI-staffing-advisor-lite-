@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import Icon from "../../common/Icon";
 import { RoadmapSidebarContainer, RoadmapSidebarOption } from "./styles";
 
-const RoadmapSidebar = ({selectedOption, handleOptionChange, RoadmapSidebarOptions}) => {
-
+const RoadmapSidebar = ({ selectedOption, handleOptionChange, RoadmapSidebarOptions }) => {
   return (
     <RoadmapSidebarContainer>
       {RoadmapSidebarOptions.map((option, index) => (
@@ -13,9 +12,7 @@ const RoadmapSidebar = ({selectedOption, handleOptionChange, RoadmapSidebarOptio
           onClick={() => handleOptionChange(option?.value)}
         >
           <Icon
-            name={
-              selectedOption === option.value ? option?.iconSelected : option?.icon
-            }
+            name={selectedOption === option.value ? option?.iconSelected : option?.icon}
             alt={option.label}
             height={20}
             width={20}

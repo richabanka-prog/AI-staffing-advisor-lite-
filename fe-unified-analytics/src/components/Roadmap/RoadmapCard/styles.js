@@ -28,8 +28,7 @@ export const Status = styled.div`
   display: flex;
   flex-shrink: 0;
   border-radius: 15px;
-  background: ${(props) =>
-    props?.status === "UPCOMING" ? "#7681E8" : "#85CB8B"};
+  background: ${(props) => (props?.status === "UPCOMING" ? "#7681E8" : "#85CB8B")};
   color: var(--neutral-white, #fff);
   align-items: center;
   justify-content: center;

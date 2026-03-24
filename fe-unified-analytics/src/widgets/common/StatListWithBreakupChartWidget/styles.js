@@ -3,7 +3,7 @@ import { ValueText } from "../../../components/common/HorizontalBreakupChart/sty
 
 export const StatListWithBreakupChartWidgetContainer = styled.div`
   display: flex;
-  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "1.5rem")};
   padding: 1rem 1.5rem;
   background: #ffffff;
   flex: 1;
@@ -18,7 +18,7 @@ export const Header = styled.div`
 `;
 export const Body = styled.div`
   display: flex;
-  flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
+  flex-direction: ${(props) => (props.orientation === "horizontal" ? "row" : "column")};
   gap: 1rem;
   overflow-y: auto;
   flex: 1;
@@ -34,12 +34,12 @@ export const StatsContainer = styled.div`
   }
 `;
 export const StatTitle = styled.div`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 0.9rem;
   font-weight: 400;
 `;
 export const StatValue = styled.div`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 1.5rem;
   font-weight: 700;
 `;

@@ -1,10 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  useSearchParams,
-  useNavigate,
-  useLocation,
-  Link,
-} from "react-router-dom";
+import { useSearchParams, useNavigate, useLocation, Link } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -54,19 +49,16 @@ const NavBar = ({
   isRoadmapFeatureEnabled,
   unseenRoadmapFeaturesCount,
   // isInsightsFeatureEnabled,
-  onCopilotSelect
+  onCopilotSelect,
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   let navigate = useNavigate();
   let location = useLocation();
 
-  const {
-    hierarchy,
-    permissions,
-  } = useGlobalDataStore(
+  const { hierarchy, permissions } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
-      permissions: state.permissions
+      permissions: state.permissions,
     }))
   );
 
@@ -119,20 +111,18 @@ const NavBar = ({
     initAppSwitcher();
   }, []);
 
-
   const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
-  const isMediaPlannerRoute = location.pathname.includes(
-    MEDIA_PLANNER_ROUTE_IDENTIFIER
-  );
+  const isMediaPlannerRoute = location.pathname.includes(MEDIA_PLANNER_ROUTE_IDENTIFIER);
   const isDefaultNavbar = !isRoadmapRoute;
   const isRoadmapIframeNavbar = isRoadmapRoute && !!roadmapIframeDetails;
   const showRoadmapIframe = !!roadmapIframeDetails?.navigateUrl;
 
   const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
-  const isConvAIFeedbackRoute = location.pathname === CONVERSATIONAL_AI_FEEDBACK_ROUTE
+  const isConvAIFeedbackRoute = location.pathname === CONVERSATIONAL_AI_FEEDBACK_ROUTE;
   const isProgrammaticRoute = location.pathname === PROGRAMMATIC_ROUTE;
   const showInsightsFeature = !!permissions?.includes(PERMISSIONS.INSIGHTS_FEATURE);
-  const isInsightsFeatureEnabled = (isProgrammaticRoute || isConvAIFeedbackRoute) && (showInsightsFeature)
+  const isInsightsFeatureEnabled =
+    (isProgrammaticRoute || isConvAIFeedbackRoute) && showInsightsFeature;
 
   const handleRoadmapIframeBackClick = () => {
     setRoadmapIframeDetails(null);
@@ -173,26 +163,24 @@ const NavBar = ({
       <ProfileContainer>
         {!showRoadmapIframe && (
           <>
-            {
-              (isInsightsFeatureEnabled && !!hierarchy) && (
-                <div style={{ position: "relative", overflow: "visible" }}>
-                  <InsightIconContainer
-                    onClick={onCopilotSelect}
-                    animate={animateCopilot}
-                    onMouseEnter={() => toggleAnimateCopilot(true)}
-                    onMouseLeave={() => toggleAnimateCopilot(false)}
-                  >
-                    <Icon
-                      name={animateCopilot ? "insightsIcon-white" : "insightsIcon"}
-                      height="20"
-                      width="20"
-                      style={{ filter: "brightness(2)" }}
-                    />
-                    <InsightText animate={animateCopilot}>Ask Joveo</InsightText>
-                  </InsightIconContainer>
-                </div>
-              )
-            }
+            {isInsightsFeatureEnabled && !!hierarchy && (
+              <div style={{ position: "relative", overflow: "visible" }}>
+                <InsightIconContainer
+                  onClick={onCopilotSelect}
+                  animate={animateCopilot}
+                  onMouseEnter={() => toggleAnimateCopilot(true)}
+                  onMouseLeave={() => toggleAnimateCopilot(false)}
+                >
+                  <Icon
+                    name={animateCopilot ? "insightsIcon-white" : "insightsIcon"}
+                    height="20"
+                    width="20"
+                    style={{ filter: "brightness(2)" }}
+                  />
+                  <InsightText animate={animateCopilot}>Ask Joveo</InsightText>
+                </InsightIconContainer>
+              </div>
+            )}
             {isRoadmapFeatureEnabled && (
               <Link
                 to={`${ROADMAP_ROUTE}?${searchParams.toString()}`}
@@ -215,20 +203,18 @@ const NavBar = ({
                     {isRoadmapFeatureEnabled &&
                       !!unseenRoadmapFeaturesCount &&
                       unseenRoadmapFeaturesCount > 0 && (
-                        <NotificationIcon>
-                          {unseenRoadmapFeaturesCount}
-                        </NotificationIcon>
+                        <NotificationIcon>{unseenRoadmapFeaturesCount}</NotificationIcon>
                       )}
                   </Tooltip>
                 </RoadmapLogo>
               </Link>
             )}
-            <AppSwitcher id="app-switch"/>
+            <AppSwitcher id="app-switch" />
             <ProfileLogo />
           </>
         )}
       </ProfileContainer>
-    </NavBarContainer >
+    </NavBarContainer>
   );
 };
 

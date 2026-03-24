@@ -11,7 +11,7 @@ const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) 
   const location = useLocation();
 
   const [prevLocation, setPrevLocation] = useState(null);
-  const [searchParams, setSearchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const { products } = useGlobalDataStore(
     useShallow((state) => ({
@@ -21,23 +21,20 @@ const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) 
 
   const defaultRoute = (() => {
     if (!products?.length) return "";
-    const unified = products.find(
-      (item) => item?.productKey === OVERVIEW_IDENTIFIERS.productKey
-    );
+    const unified = products.find((item) => item?.productKey === OVERVIEW_IDENTIFIERS.productKey);
     const product = unified || products[0];
     return {
       route: product?.route,
-    }
+    };
   })();
 
   const handleRedirectToDashboard = () => {
     if (!!prevLocation) {
       navigate(`${prevLocation}?${searchParams.toString()}`);
-    }
-    else {
+    } else {
       navigate(`${defaultRoute.route}`);
     }
-  }
+  };
 
   useEffect(() => {
     if (!!location.state?.prevLocation) {

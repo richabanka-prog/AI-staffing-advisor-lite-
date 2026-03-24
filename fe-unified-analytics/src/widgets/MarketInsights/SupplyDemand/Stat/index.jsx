@@ -1,23 +1,9 @@
-import {
-  StatContainer,
-  StatsContainer,
-  Title,
-  ValueText,
-  Progress,
-} from "./styles";
+import { StatContainer, StatsContainer, Title, ValueText, Progress } from "./styles";
 
 import Icon from "../../../../components/common/Icon";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../utils/helpers";
 
-const Stat = ({
-  icon,
-  title,
-  count,
-  label,
-  diffIcon,
-  description,
-  bgColor,
-}) => {
+const Stat = ({ icon, title, count, label, diffIcon, description, bgColor }) => {
   return (
     <StatContainer>
       <Icon name={icon} alt={icon} height="24" width="24" />
@@ -29,15 +15,7 @@ const Stat = ({
         </ValueText>
         <Progress bgColor={bgColor} />
         <ValueText>
-          {
-            diffIcon && (
-              <Icon
-                name={diffIcon}
-                alt={diffIcon}
-                style={{ height: "fit-content" }}
-              />
-            )
-          }
+          {diffIcon && <Icon name={diffIcon} alt={diffIcon} style={{ height: "fit-content" }} />}
           {description && <span>{description}</span>}
         </ValueText>
       </StatsContainer>

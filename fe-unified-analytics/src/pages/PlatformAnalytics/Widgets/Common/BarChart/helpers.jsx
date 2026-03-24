@@ -3,13 +3,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, formatUAData } from "../../../../../utils/helpers";
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  formatUAData,
+} from "../../../../../utils/helpers";
 
 const COLUMN_COLOR = "#6E78D9";
-export const constructChartOptions = ({
-  data,
-  config,
-}) => {
+export const constructChartOptions = ({ data, config }) => {
   if (!data?.length || !config) return null;
 
   return {
@@ -25,7 +25,7 @@ export const constructChartOptions = ({
     },
     xAxis: {
       type: "category",
-      categories: data.map(item => item[config?.labelKey]),
+      categories: data.map((item) => item[config?.labelKey]),
       labels: {
         style: {
           fontSize: "12px",
@@ -63,11 +63,7 @@ export const constructChartOptions = ({
         });
 
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={categoryName}
-            label={config?.label}
-            value={value}
-          />
+          <ChartTooltip title={categoryName} label={config?.label} value={value} />
         );
       },
     },
@@ -78,7 +74,7 @@ export const constructChartOptions = ({
       column: {
         pointWidth: 15,
         borderRadius: {
-          radius: 5
+          radius: 5,
         },
         dataLabels: {
           enabled: false,

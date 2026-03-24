@@ -56,7 +56,7 @@ export const MainDescription = styled.div`
 export const Separator = styled.div`
   width: 100%;
   height: 1px;
-  background: #E2E8F0;
+  background: #e2e8f0;
 `;
 
 export const MainPercentage = styled.div`

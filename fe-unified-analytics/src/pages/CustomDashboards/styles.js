@@ -36,7 +36,7 @@ export const CustomDashboardsContainer = styled.div`
       margin: 0 0.76rem 0 -1.5rem;
     }
   }
-`
+`;
 export const EmptyContainer = styled.div`
   flex: 1;
   height: 100%;
@@ -44,4 +44,4 @@ export const EmptyContainer = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-`
+`;

@@ -115,7 +115,7 @@ export const INTERVIEW_FUNNEL_WIDGETS = [
       config: HiringFunnelConfig,
     },
   ],
-]
+];
 
 export const TALENT_POOL_WIDGETS = [
   [
@@ -161,8 +161,8 @@ export const TALENT_POOL_WIDGETS = [
       data: TalentPoolTrendData,
       config: TalentPoolTrendConfig,
     },
-  ]
-]
+  ],
+];
 
 export const PERFORANCE_AND_SOURCE_ATTRIBUTION_WIDGETS = [
   [

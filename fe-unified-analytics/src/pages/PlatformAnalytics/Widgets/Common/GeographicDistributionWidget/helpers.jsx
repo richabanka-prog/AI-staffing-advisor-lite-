@@ -13,27 +13,22 @@ HSMap(Highcharts);
 const MIN_COLOR = "#E8E8E8";
 
 const CUSTOM_MAPS = {
-  India:
-    "https://code.highcharts.com/mapdata/countries/in/custom/in-all-disputed.topo.json",
+  India: "https://code.highcharts.com/mapdata/countries/in/custom/in-all-disputed.topo.json",
   "United Kingdom":
     "https://code.highcharts.com/mapdata/countries/gb/custom/gb-countries.topo.json",
 };
 
-
-
 export const normaliseData = ({ data, filter }) => {
   if (!filter) return data;
   if (!filter?.type || filter?.type !== "percentage") return data;
-  return data.map(item => ({
+  return data.map((item) => ({
     ...item,
-    [`${filter?.metricKey}_converted`]: +item[filter?.metricKey]?.split("%")?.[0] || 0
-  }))
-}
+    [`${filter?.metricKey}_converted`]: +item[filter?.metricKey]?.split("%")?.[0] || 0,
+  }));
+};
 
 const getCountryTopoJsonLink = (country) => {
-  const countryData = JOVEO_COUNTRIES_LIST.find(
-    (countryData) => countryData.name === country
-  );
+  const countryData = JOVEO_COUNTRIES_LIST.find((countryData) => countryData.name === country);
 
   if (!!CUSTOM_MAPS[country]) {
     return CUSTOM_MAPS[country];
@@ -43,13 +38,7 @@ const getCountryTopoJsonLink = (country) => {
   return countryTopoJsonLink;
 };
 
-const parseDataForCountry = ({
-  data,
-  config,
-  filter,
-  country,
-  mapData
-}) => {
+const parseDataForCountry = ({ data, config, filter, country, mapData }) => {
   const geometries = mapData.objects.default.geometries;
   return data
     .filter((item) => item[config.countryKey] === country)
@@ -73,8 +62,18 @@ const parseDataForCountry = ({
               i.properties["name"] === item[config.stateKey] ||
               i.properties["hc-key"] === item[config.hcKey]
           ).properties["hc-key"],
-          value: filter?.type === "percentage" ? item[`${filter?.metricKey}_converted`] : item[filter.metricKey],
-          color: filter?.type === "percentage" ? item[`${filter?.metricKey}_converted`] === 0 ? MIN_COLOR : "" : item[filter.metricKey] === 0 ? MIN_COLOR : "",
+          value:
+            filter?.type === "percentage"
+              ? item[`${filter?.metricKey}_converted`]
+              : item[filter.metricKey],
+          color:
+            filter?.type === "percentage"
+              ? item[`${filter?.metricKey}_converted`] === 0
+                ? MIN_COLOR
+                : ""
+              : item[filter.metricKey] === 0
+                ? MIN_COLOR
+                : "",
         };
       }
       console.log("state error", item[config.stateKey]);
@@ -87,9 +86,9 @@ export const constructDemographicChart = async ({
   config,
   filter = { metricKey: "Clicks" },
   country,
-  uiConfig
+  uiConfig,
 }) => {
-  if (!data?.length || !config || !country) return null
+  if (!data?.length || !config || !country) return null;
 
   // const isValid = (() => {
   //   if (!filter) return false
@@ -102,11 +101,13 @@ export const constructDemographicChart = async ({
 
   const countryTopoJsonLink = getCountryTopoJsonLink(country);
 
-  const mapData = await fetch(countryTopoJsonLink).then((response) =>
-    response.json()
-  );
+  const mapData = await fetch(countryTopoJsonLink).then((response) => response.json());
   const demographicData = parseDataForCountry({
-    data, config, filter, country, mapData
+    data,
+    config,
+    filter,
+    country,
+    mapData,
   });
 
   const colorAxisRequired = isColorAxisRequired(demographicData);
@@ -118,13 +119,11 @@ export const constructDemographicChart = async ({
       return {
         align:
           !config?.viewMore &&
-            !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE
             ? "center"
-            : !!uiConfig &&
-              !!uiConfig.width &&
-              uiConfig.width < DEVICE_SIZES_PX.MOBILE
+            : !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
               ? "center"
               : "left",
         x: -22,
@@ -133,17 +132,17 @@ export const constructDemographicChart = async ({
     return {
       align:
         !config?.viewMore &&
-          !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
           ? "center"
           : !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE &&
-            !!config?.viewMore
+              !!uiConfig.width &&
+              uiConfig.width < DEVICE_SIZES_PX.MOBILE &&
+              !!config?.viewMore
             ? "center"
             : "left",
-      x: 30
+      x: 30,
     };
   };
 
@@ -153,9 +152,7 @@ export const constructDemographicChart = async ({
       width: !!config?.showLegends ? 350 : null,
       height: config?.chartHeight || 280,
       spacing:
-        !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.TABLET
+        !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
           ? [10, 32, 0, 32]
           : [32, 32, 0, 32],
       zoomType: "null",
@@ -303,13 +300,11 @@ export const getDefaultCountry = (countriesList, filters) => {
   }
 
   if (!!filters?.defaultCountry) {
-    const country = countriesList.find(country => country.display === filters.defaultCountry)
-    if (!!country) return country
+    const country = countriesList.find((country) => country.display === filters.defaultCountry);
+    if (!!country) return country;
   }
 
-  const usOption = countriesList.find(
-    (country) => country.display === "United States"
-  );
+  const usOption = countriesList.find((country) => country.display === "United States");
 
   if (!usOption) {
     return countriesList[0];
@@ -320,12 +315,10 @@ export const getDefaultCountry = (countriesList, filters) => {
 export const getCurrentData = (data, config) => {
   if (!data?.length || !config) return [];
   const currentSorted = config?.isPrevCurrent
-    ? data.filter(
-      (item) =>
-        item[config?.prevCurrentKey] ===
-        "Current"
-    )
+    ? data.filter((item) => item[config?.prevCurrentKey] === "Current")
     : data;
-  const filteredData = currentSorted.filter(item => !!item[config.hcKey] && !!item[config.stateKey]);
+  const filteredData = currentSorted.filter(
+    (item) => !!item[config.hcKey] && !!item[config.stateKey]
+  );
   return filteredData;
-}
+};

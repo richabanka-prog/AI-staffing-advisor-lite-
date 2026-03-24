@@ -1,16 +1,10 @@
-import React from 'react';
+import React from "react";
 
-import {
-  FilterLabelContainer,
-  Text,
-} from './styles'
+import { FilterLabelContainer, Text } from "./styles";
 
-import Tooltip from '../../Tooltip';
+import Tooltip from "../../Tooltip";
 
-const FilterLabel = ({
-  label,
-  text,
-}) => {
+const FilterLabel = ({ label, text }) => {
   return (
     <FilterLabelContainer>
       <Text bold>{label}</Text>
@@ -19,6 +13,6 @@ const FilterLabel = ({
       </Tooltip>
     </FilterLabelContainer>
   );
-}
+};
 
 export default FilterLabel;

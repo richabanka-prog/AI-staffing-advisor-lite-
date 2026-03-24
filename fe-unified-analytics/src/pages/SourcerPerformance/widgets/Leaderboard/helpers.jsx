@@ -17,14 +17,12 @@ export const getColumns = (data) => {
           return <b>{formatted}</b>;
         }
         if (typeof formatted === "number") {
-          formatted = `${formatNumberThousandSeparatedWithoutCurrency(
-            cell.getValue()
-          )}`
+          formatted = `${formatNumberThousandSeparatedWithoutCurrency(cell.getValue())}`;
           return <RightAlign>{formatted}</RightAlign>;
         } else if ([9, 10].includes(index)) {
           return <RightAlign>{formatted}</RightAlign>;
         }
-        return formatted
+        return formatted;
       } else {
         return formatted;
       }

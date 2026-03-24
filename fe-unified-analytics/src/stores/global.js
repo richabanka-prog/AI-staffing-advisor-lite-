@@ -52,14 +52,12 @@ export const useGlobalFiltersStore = create((set) => ({
     }
     if (!filters[GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND]) {
       const date =
-        filters[GLOBAL_FILTER_KEYS.DATE] ||
-        GLOBAL_FILTERS_INITIAL_VALUES[GLOBAL_FILTER_KEYS.DATE];
+        filters[GLOBAL_FILTER_KEYS.DATE] || GLOBAL_FILTERS_INITIAL_VALUES[GLOBAL_FILTER_KEYS.DATE];
       const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
       if (date !== dateOption.getDateFilterString()) {
         filters[GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND] = date;
       } else {
-        filters[GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND] =
-          dateOption.getDateFilterStringTillEnd();
+        filters[GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND] = dateOption.getDateFilterStringTillEnd();
       }
     }
     set((state) => ({

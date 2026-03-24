@@ -13,7 +13,7 @@ import {
   StatDescription,
   StatsContainer,
   StatTitle,
-  StatValue
+  StatValue,
 } from "./styles";
 
 import Icon from "../../../../../components/common/Icon";
@@ -22,10 +22,7 @@ import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState"
 
 import { getStats, parseOverviewData } from "./helpers";
 
-const OverviewWidget = ({
-  data,
-  config
-}) => {
+const OverviewWidget = ({ data, config }) => {
   const overviewData = useMemo(() => {
     if (!data?.length) return [];
     const stats = getStats(data, config);
@@ -35,51 +32,32 @@ const OverviewWidget = ({
 
   return (
     <OverviewWidgetContainer>
-      <Header>
-        {
-          config?.showTitle && <Title text={config?.title} />
-        }
-      </Header>
+      <Header>{config?.showTitle && <Title text={config?.title} />}</Header>
       <Body>
-        {
-          !overviewData?.length && <WidgetEmptyState />
-        }
-        {
-          !!overviewData?.length && (
-            <StatsContainer>
-              {
-                overviewData.map((item) => (
-                  <Stat key={item.title}>
-                    <StatDescription>
-                      <Icon name={item.icon} />
-                      <StatTitle>
-                        <Label>{item.title}</Label>
-                        {
-                          item?.description && (
-                            <CalulatedInfo>
-                              {
-                                item?.descriptionImgSrc && (
-                                  <DescriptionIcon
-                                    src={item.descriptionImgSrc}
-                                    alt={item.title}
-                                  />
-                                )
-                              }
-                              <Description>{item.description}</Description>
-                            </CalulatedInfo>
-                          )
-                        }
-                      </StatTitle>
-                    </StatDescription>
-                    <StatValue>
-                      {item?.value || <EmptyData>No data</EmptyData>}
-                    </StatValue>
-                  </Stat>
-                ))
-              }
-            </StatsContainer>
-          )
-        }
+        {!overviewData?.length && <WidgetEmptyState />}
+        {!!overviewData?.length && (
+          <StatsContainer>
+            {overviewData.map((item) => (
+              <Stat key={item.title}>
+                <StatDescription>
+                  <Icon name={item.icon} />
+                  <StatTitle>
+                    <Label>{item.title}</Label>
+                    {item?.description && (
+                      <CalulatedInfo>
+                        {item?.descriptionImgSrc && (
+                          <DescriptionIcon src={item.descriptionImgSrc} alt={item.title} />
+                        )}
+                        <Description>{item.description}</Description>
+                      </CalulatedInfo>
+                    )}
+                  </StatTitle>
+                </StatDescription>
+                <StatValue>{item?.value || <EmptyData>No data</EmptyData>}</StatValue>
+              </Stat>
+            ))}
+          </StatsContainer>
+        )}
       </Body>
     </OverviewWidgetContainer>
   );

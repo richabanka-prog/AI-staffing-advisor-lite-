@@ -7,12 +7,14 @@ const LEGENDS = [
   { label: "High priority", color: "#7681E8", key: "high" },
   { label: "Medium priority", color: "#ADB4F1", key: "medium" },
   { label: "Low priority", color: "#D6D9F8", key: "low" },
-]
+];
 
 const findFilter = (filters, keys) => {
-  const filter = filters?.find(filter => keys.includes(filter.key) || keys.includes(filter.field));
+  const filter = filters?.find(
+    (filter) => keys.includes(filter.key) || keys.includes(filter.field)
+  );
   return filter;
-}
+};
 
 const parseOrderMap = (orderMapString, errorContext) => {
   try {
@@ -24,15 +26,13 @@ const parseOrderMap = (orderMapString, errorContext) => {
 };
 
 const filterByCategory = (data, category, targetValue) =>
-  data.filter(insight =>
-    insight.Category !== category ||
-    insight.Entity.toLowerCase() === targetValue.toLowerCase()
+  data.filter(
+    (insight) =>
+      insight.Category !== category || insight.Entity.toLowerCase() === targetValue.toLowerCase()
   );
 
 const filterByPriority = (data, priorityValue) =>
-  data.filter(insight =>
-    insight.Priority.toLowerCase() === priorityValue.toLowerCase()
-  );
+  data.filter((insight) => insight.Priority.toLowerCase() === priorityValue.toLowerCase());
 
 const getClientsFilteredData = (data, filters) => {
   if (!filters?.length) return data;
@@ -48,31 +48,37 @@ const getClientsFilteredData = (data, filters) => {
 
   if (costCenterFilter) {
     if (!clientFilter) {
-      const costCenterInsight = data.find(insight =>
-        insight.Category === "cost_center" && insight.Entity === costCenterFilter.value
+      const costCenterInsight = data.find(
+        (insight) => insight.Category === "cost_center" && insight.Entity === costCenterFilter.value
       );
 
       if (costCenterInsight?.["Client Order Map"]) {
-        const allowedClients = Object.keys(parseOrderMap(costCenterInsight["Client Order Map"], "Client Order Map"));
-        filteredData = filteredData.filter(insight =>
-          insight.Category !== "client" ||
-          allowedClients.some(client => client.toLowerCase() === insight.Entity.toLowerCase())
+        const allowedClients = Object.keys(
+          parseOrderMap(costCenterInsight["Client Order Map"], "Client Order Map")
+        );
+        filteredData = filteredData.filter(
+          (insight) =>
+            insight.Category !== "client" ||
+            allowedClients.some((client) => client.toLowerCase() === insight.Entity.toLowerCase())
         );
       }
     } else {
-      const clientInsight = data.find(insight =>
-        insight.Category === "client" &&
-        insight.Entity.toLowerCase() === clientFilter.value.toLowerCase()
+      const clientInsight = data.find(
+        (insight) =>
+          insight.Category === "client" &&
+          insight.Entity.toLowerCase() === clientFilter.value.toLowerCase()
       );
 
       if (clientInsight?.["Cost Center Order Map"]) {
-        const allowedCostCenters = Object.keys(parseOrderMap(clientInsight["Cost Center Order Map"], "Cost Center Order Map"));
-        const isCostCenterValid = allowedCostCenters.some(costCenter =>
-          costCenter.toLowerCase() === costCenterFilter.value.toLowerCase()
+        const allowedCostCenters = Object.keys(
+          parseOrderMap(clientInsight["Cost Center Order Map"], "Cost Center Order Map")
+        );
+        const isCostCenterValid = allowedCostCenters.some(
+          (costCenter) => costCenter.toLowerCase() === costCenterFilter.value.toLowerCase()
         );
 
         if (!isCostCenterValid) {
-          filteredData = filteredData.filter(insight => insight.Category !== "client");
+          filteredData = filteredData.filter((insight) => insight.Category !== "client");
         }
       }
     }
@@ -99,24 +105,29 @@ const getCostCenterFilteredData = (data, filters) => {
 
   if (clientFilter) {
     if (!costCenterFilter) {
-      const clientInsight = data.find(insight =>
-        insight.Category === "client" &&
-        insight.Entity.toLowerCase() === clientFilter.value.toLowerCase()
+      const clientInsight = data.find(
+        (insight) =>
+          insight.Category === "client" &&
+          insight.Entity.toLowerCase() === clientFilter.value.toLowerCase()
       );
 
       if (clientInsight?.["Cost Center Order Map"]) {
-        const allowedCostCenters = Object.keys(parseOrderMap(clientInsight["Cost Center Order Map"], "Cost Center Order Map"));
-        filteredData = filteredData.filter(insight =>
-          insight.Category !== "cost_center" ||
-          allowedCostCenters.some(costCenter =>
-            costCenter.toLowerCase() === insight.Entity.toLowerCase()
-          )
+        const allowedCostCenters = Object.keys(
+          parseOrderMap(clientInsight["Cost Center Order Map"], "Cost Center Order Map")
+        );
+        filteredData = filteredData.filter(
+          (insight) =>
+            insight.Category !== "cost_center" ||
+            allowedCostCenters.some(
+              (costCenter) => costCenter.toLowerCase() === insight.Entity.toLowerCase()
+            )
         );
       }
     } else {
-      filteredData = filteredData.filter(insight =>
-        insight.Category !== "cost_center" ||
-        insight.Entity.toLowerCase() === costCenterFilter.value.toLowerCase()
+      filteredData = filteredData.filter(
+        (insight) =>
+          insight.Category !== "cost_center" ||
+          insight.Entity.toLowerCase() === costCenterFilter.value.toLowerCase()
       );
     }
   }
@@ -129,16 +140,15 @@ const getCostCenterFilteredData = (data, filters) => {
 };
 
 const getFilteredLegends = (filters) => {
-  const hasPriorityFilter = filters && filters.some(filter =>
-    filter.key === "Priority" || filter.field === "priority"
-  );
+  const hasPriorityFilter =
+    filters && filters.some((filter) => filter.key === "Priority" || filter.field === "priority");
 
   if (hasPriorityFilter) {
-    const priorityFilter = filters.find(filter =>
-      filter.key === "Priority" || filter.field === "priority"
+    const priorityFilter = filters.find(
+      (filter) => filter.key === "Priority" || filter.field === "priority"
     );
-    return LEGENDS.filter(legend =>
-      legend.key.toLowerCase() === priorityFilter.value.toLowerCase()
+    return LEGENDS.filter(
+      (legend) => legend.key.toLowerCase() === priorityFilter.value.toLowerCase()
     );
   }
 
@@ -149,34 +159,41 @@ export const getClientChart = (data, config, filters, onFilterChange) => {
   if (!data?.length || !config) return null;
 
   const filteredData = getClientsFilteredData(data, filters);
-  const categories = [...new Set(filteredData
-    .filter(insight => insight.Category === "client")
-    .map(insight => insight.Entity))];
+  const categories = [
+    ...new Set(
+      filteredData
+        .filter((insight) => insight.Category === "client")
+        .map((insight) => insight.Entity)
+    ),
+  ];
 
   const filteredLegends = getFilteredLegends(filters);
 
-  const sortedCategories = [...categories]
-    .sort((a, b) => {
-      const aScore = filteredData.filter(insight => insight.Entity === a).reduce((acc, insight) => acc + parseFloat(insight["Priority score"] || 0), 0)
-      const bScore = filteredData.filter(insight => insight.Entity === b).reduce((acc, insight) => acc + parseFloat(insight["Priority score"] || 0), 0)
-      if (aScore === bScore) {
-        const aLength = filteredData.filter(insight => insight.Entity === a).length
-        const bLength = filteredData.filter(insight => insight.Entity === b).length
-        return bLength - aLength
-      }
-      return bScore - aScore
-    })
+  const sortedCategories = [...categories].sort((a, b) => {
+    const aScore = filteredData
+      .filter((insight) => insight.Entity === a)
+      .reduce((acc, insight) => acc + parseFloat(insight["Priority score"] || 0), 0);
+    const bScore = filteredData
+      .filter((insight) => insight.Entity === b)
+      .reduce((acc, insight) => acc + parseFloat(insight["Priority score"] || 0), 0);
+    if (aScore === bScore) {
+      const aLength = filteredData.filter((insight) => insight.Entity === a).length;
+      const bLength = filteredData.filter((insight) => insight.Entity === b).length;
+      return bLength - aLength;
+    }
+    return bScore - aScore;
+  });
 
   if (!sortedCategories?.length) return null;
 
   const chart = {
     chart: {
-      type: 'bar',
+      type: "bar",
       height: 300,
       scrollablePlotArea: {
         minHeight: sortedCategories?.length * 30,
-        opacity: 1
-      }
+        opacity: 1,
+      },
     },
     credits: {
       enabled: false,
@@ -189,11 +206,7 @@ export const getClientChart = (data, config, filters, onFilterChange) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={this.x}
-            label={this.series.name}
-            value={`${this.y}`}
-          />
+          <ChartTooltip title={this.x} label={this.series.name} value={`${this.y}`} />
         );
       },
     },
@@ -204,7 +217,7 @@ export const getClientChart = (data, config, filters, onFilterChange) => {
       min: 0,
       zIndex: 1,
       gridLineWidth: 0,
-      allowDecimals: false
+      allowDecimals: false,
     },
     xAxis: {
       title: {
@@ -219,80 +232,90 @@ export const getClientChart = (data, config, filters, onFilterChange) => {
         useHTML: true,
         formatter: function () {
           return renderToStaticMarkup(
-            <WidgetLabelText>
-              {this.value.toLocaleLowerCase()}
-            </WidgetLabelText>
-          )
-        }
-      }
+            <WidgetLabelText>{this.value.toLocaleLowerCase()}</WidgetLabelText>
+          );
+        },
+      },
     },
     legend: {
-      enabled: false
+      enabled: false,
     },
     plotOptions: {
       series: {
         stacking: "normal",
       },
       bar: {
-        borderRadius: '6px',
+        borderRadius: "6px",
         pointWidth: 20,
         cursor: "pointer",
         states: {
           inactive: {
-            enabled: false
-          }
+            enabled: false,
+          },
         },
         events: {
           click: (e) => {
             onFilterChange({
               [config.clientFilterKey]: e.point.category,
-              [config.priorityFilterKey]: e.point.series.name.split(" ")[0].toLowerCase()
-            })
-          }
-        }
-      }
+              [config.priorityFilterKey]: e.point.series.name.split(" ")[0].toLowerCase(),
+            });
+          },
+        },
+      },
     },
-    series: filteredLegends.reverse().map(legend => ({
+    series: filteredLegends.reverse().map((legend) => ({
       name: legend.label,
-      data: sortedCategories.map(category => filteredData.filter(insight => insight.Entity === category && insight.Priority === legend.key).length),
+      data: sortedCategories.map(
+        (category) =>
+          filteredData.filter(
+            (insight) => insight.Entity === category && insight.Priority === legend.key
+          ).length
+      ),
       color: legend.color,
-    }))
-  }
+    })),
+  };
 
   return chart;
-}
+};
 
 export const getCostCenterChart = (data, config, filters, onFilterChange) => {
   if (!data?.length || !config) return null;
 
   const filteredData = getCostCenterFilteredData(data, filters);
-  const categories = [...new Set(filteredData
-    .filter(insight => insight.Category === "cost_center")
-    .map(insight => insight.Entity))];
+  const categories = [
+    ...new Set(
+      filteredData
+        .filter((insight) => insight.Category === "cost_center")
+        .map((insight) => insight.Entity)
+    ),
+  ];
 
   const filteredLegends = getFilteredLegends(filters);
 
-  const sortedCategories = [...categories]
-    .sort((a, b) => {
-      const aScore = filteredData.filter(insight => insight.Entity === a).reduce((acc, insight) => acc + parseFloat(insight["Priority score"] || 0), 0)
-      const bScore = filteredData.filter(insight => insight.Entity === b).reduce((acc, insight) => acc + parseFloat(insight["Priority score"] || 0), 0)
-      if (aScore === bScore) {
-        const aLength = filteredData.filter(insight => insight.Entity === a).length
-        const bLength = filteredData.filter(insight => insight.Entity === b).length
-        return bLength - aLength
-      }
-      return bScore - aScore
-    })
+  const sortedCategories = [...categories].sort((a, b) => {
+    const aScore = filteredData
+      .filter((insight) => insight.Entity === a)
+      .reduce((acc, insight) => acc + parseFloat(insight["Priority score"] || 0), 0);
+    const bScore = filteredData
+      .filter((insight) => insight.Entity === b)
+      .reduce((acc, insight) => acc + parseFloat(insight["Priority score"] || 0), 0);
+    if (aScore === bScore) {
+      const aLength = filteredData.filter((insight) => insight.Entity === a).length;
+      const bLength = filteredData.filter((insight) => insight.Entity === b).length;
+      return bLength - aLength;
+    }
+    return bScore - aScore;
+  });
   if (!sortedCategories?.length) return null;
 
   const chart = {
     chart: {
-      type: 'bar',
+      type: "bar",
       height: 300,
       scrollablePlotArea: {
         minHeight: sortedCategories?.length * 30,
-        opacity: 1
-      }
+        opacity: 1,
+      },
     },
     credits: {
       enabled: false,
@@ -305,11 +328,7 @@ export const getCostCenterChart = (data, config, filters, onFilterChange) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={this.x}
-            label={this.series.name}
-            value={`${this.y}`}
-          />
+          <ChartTooltip title={this.x} label={this.series.name} value={`${this.y}`} />
         );
       },
     },
@@ -321,7 +340,7 @@ export const getCostCenterChart = (data, config, filters, onFilterChange) => {
       min: 0,
       lineWidth: 0,
       gridLineWidth: 0,
-      allowDecimals: false
+      allowDecimals: false,
     },
     xAxis: {
       title: {
@@ -336,44 +355,47 @@ export const getCostCenterChart = (data, config, filters, onFilterChange) => {
         useHTML: true,
         formatter: function () {
           return renderToStaticMarkup(
-            <WidgetLabelText>
-              {this.value.toLocaleLowerCase()}
-            </WidgetLabelText>
-          )
-        }
-      }
+            <WidgetLabelText>{this.value.toLocaleLowerCase()}</WidgetLabelText>
+          );
+        },
+      },
     },
     legend: {
-      enabled: false
+      enabled: false,
     },
     plotOptions: {
       series: {
         stacking: "normal",
       },
       bar: {
-        borderRadius: '6px',
+        borderRadius: "6px",
         pointWidth: 20,
         cursor: "pointer",
         states: {
           inactive: {
-            enabled: false
-          }
+            enabled: false,
+          },
         },
         events: {
           click: (e) => {
             onFilterChange({
               [config.costCenterFilterKey]: e.point.category,
-              [config.priorityFilterKey]: e.point.series.name.split(" ")[0].toLowerCase()
-            })
-          }
-        }
-      }
+              [config.priorityFilterKey]: e.point.series.name.split(" ")[0].toLowerCase(),
+            });
+          },
+        },
+      },
     },
-    series: filteredLegends.map(legend => ({
+    series: filteredLegends.map((legend) => ({
       name: legend.label,
-      data: sortedCategories.map(category => filteredData.filter(insight => insight.Entity === category && insight.Priority === legend.key).length),
+      data: sortedCategories.map(
+        (category) =>
+          filteredData.filter(
+            (insight) => insight.Entity === category && insight.Priority === legend.key
+          ).length
+      ),
       color: legend.color,
-    }))
-  }
+    })),
+  };
   return chart;
-}
+};

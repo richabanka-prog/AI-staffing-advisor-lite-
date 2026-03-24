@@ -3,37 +3,37 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getCurrencyKey } from "../../../../../utils/helpers";
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  formatUAData,
+  getCurrencyKey,
+} from "../../../../../utils/helpers";
 
 export const formatData = (data, currencyKey, filter, type = "standard") => {
-   if (filter?.type === "currency") {
-     return formatNumberThousandSeparated(data, currencyKey, type);
-   }
-   if (filter?.type === "percentage") {
-     return `${formatNumberThousandSeparatedWithoutCurrency(data)}%`
-   }
-   return formatNumberThousandSeparatedWithoutCurrency(data, type);
- }
+  if (filter?.type === "currency") {
+    return formatNumberThousandSeparated(data, currencyKey, type);
+  }
+  if (filter?.type === "percentage") {
+    return `${formatNumberThousandSeparatedWithoutCurrency(data)}%`;
+  }
+  return formatNumberThousandSeparatedWithoutCurrency(data, type);
+};
 
 export const getLegends = ({ data, config }) => {
-   if (!data?.length ) return [];
-   const colors = config.colors;
- 
-   return data.map((item, index) => {
-     return {
-       color: colors[index % colors.length],
-       label: `${item?.title}`,
-     }
-   });
- }
+  if (!data?.length) return [];
+  const colors = config.colors;
 
-export const constructChart = ({
-  data,
-  config,
-  uiConfig
-}) => {
+  return data.map((item, index) => {
+    return {
+      color: colors[index % colors.length],
+      label: `${item?.title}`,
+    };
+  });
+};
+
+export const constructChart = ({ data, config, uiConfig }) => {
   if (!data?.length || !config) return null;
-  
+
   const colors = config.colors;
   const currencyKey = "USD";
 
@@ -54,7 +54,7 @@ export const constructChart = ({
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
-      formatter: function() {
+      formatter: function () {
         const categoryName = this.key;
         const value = formatUAData({
           column: this.name,
@@ -62,20 +62,16 @@ export const constructChart = ({
           currency: currencyKey,
           type: "standard",
         });
-        
+
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={categoryName}
-            label={this.name}
-            value={value}
-          />
+          <ChartTooltip title={categoryName} label={this.name} value={value} />
         );
       },
     },
     plotOptions: {
       series: {
         dataLabels: {
-            enabled: false,
+          enabled: false,
         },
         size: "100%",
       },
@@ -88,7 +84,7 @@ export const constructChart = ({
             name: item?.title,
             y: item?.value || 0,
             color: colors[index % colors.length],
-          }
+          };
         }),
       },
     ],

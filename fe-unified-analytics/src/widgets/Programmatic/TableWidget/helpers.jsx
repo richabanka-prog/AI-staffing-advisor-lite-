@@ -18,10 +18,7 @@ export const DifferenceFromMedian = ({ value }) => {
 
   if (!value || value === "null") {
     return (
-      <div
-        className="Table__text"
-        style={{ textAlign: "center", display: "block", width: "100%" }}
-      >
+      <div className="Table__text" style={{ textAlign: "center", display: "block", width: "100%" }}>
         <div style={containerStyle}>
           <span style={valueStyle}>-</span>
         </div>
@@ -45,10 +42,7 @@ export const DifferenceFromMedian = ({ value }) => {
   };
 
   return (
-    <div
-      className="Table__text"
-      style={{ textAlign: "center", display: "block", width: "100%" }}
-    >
+    <div className="Table__text" style={{ textAlign: "center", display: "block", width: "100%" }}>
       <div style={containerStyle}>
         <span style={!isPositive ? coloredDivStyle : emptyDivStyle}></span>
         <span style={valueStyle}>{value || "-"}</span>
@@ -67,7 +61,8 @@ export const getColumnHead = (filters, column) => {
         break;
       }
       const count = title.charAt(title.indexOf("$$") + 2);
-      const colTitle = filters?.columns?.[Number(count) - 1]?.label || filters?.columns?.[Number(count) - 1]?.key
+      const colTitle =
+        filters?.columns?.[Number(count) - 1]?.label || filters?.columns?.[Number(count) - 1]?.key;
       const parsedTitle = title.replace(`$$${count}`, colTitle);
       title = parsedTitle;
     }
@@ -79,7 +74,7 @@ export const getColumnHead = (filters, column) => {
       }
       const count = key.charAt(key.indexOf("$$") + 2);
       const parsedTitle = key.replace(`$$${count}`, filters?.columns?.[Number(count) - 1]?.key);
-      key = parsedTitle
+      key = parsedTitle;
     }
   }
   return {
@@ -93,9 +88,7 @@ export const getColumnDetails = (column, config, data) => {
   if (config?.titleKey) {
     if (column?.type === "number") {
       const unit = config?.units?.find((unit) =>
-        data[0][config.titleKey]
-          .toLocaleLowerCase()
-          .startsWith(unit.name.toLocaleLowerCase())
+        data[0][config.titleKey].toLocaleLowerCase().startsWith(unit.name.toLocaleLowerCase())
       );
       if (!!unit) {
         return { type: unit.type, label: unit.name };
@@ -134,7 +127,11 @@ export const getCurrencyKey = (data) => {
   const firstDataObj = data[0];
 
   for (const key in firstDataObj) {
-    if (key.toLocaleLowerCase().endsWith("currency") && typeof firstDataObj[key] === 'object' && Object.keys(firstDataObj[key]).length > 0) {
+    if (
+      key.toLocaleLowerCase().endsWith("currency") &&
+      typeof firstDataObj[key] === "object" &&
+      Object.keys(firstDataObj[key]).length > 0
+    ) {
       const currKey = Object.keys(firstDataObj[key])[0];
       return CURRENCY_SIGN_TO_KEY_MAP[firstDataObj[key][currKey]];
     } else if (key.toLocaleLowerCase().endsWith("currency") && firstDataObj[key]) {

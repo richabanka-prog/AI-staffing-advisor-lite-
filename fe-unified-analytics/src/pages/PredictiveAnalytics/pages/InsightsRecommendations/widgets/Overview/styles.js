@@ -6,7 +6,7 @@ export const Container = styled.div`
   gap: 1rem;
   background-color: #fff;
   border-radius: 12px;
-  border: 1px solid #E0E0E0;
+  border: 1px solid #e0e0e0;
   padding-bottom: 1rem;
 `;
 export const Header = styled.div`
@@ -21,13 +21,13 @@ export const Section = styled.div`
   flex-direction: column;
   gap: 1rem;
   flex: 1;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
 `;
 export const SectionHeader = styled.div`
   font-size: 16px;
   font-weight: 600;
   /* border-right: 1px solid #E2E8F0; */
-  background: #F7FAFC;
+  background: #f7fafc;
   padding: 0.5rem 1.5rem;
   text-transform: uppercase;
   color: #718096;

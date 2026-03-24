@@ -1,11 +1,11 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const SourcePerformanceBreakdownContainer = styled.div`
-  background: #FFFFFF;
+  background: #ffffff;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "20px"};
+  gap: ${(props) => (props.isEmpty ? "0" : "20px")};
   height: 100%;
   flex: 1;
 `;
@@ -16,7 +16,7 @@ export const Header = styled.div`
   width: 100%;
   padding: 0.5rem 1rem;
   padding-bottom: 0;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #e2e8f0;
 `;
 export const TabsContainer = styled.div`
   display: flex;
@@ -30,9 +30,9 @@ export const Tab = styled.button`
   border: none;
   background: none;
   cursor: pointer;
-  color: ${props => props.isActive ? '#303F9F' : '#3D4759'};
-  font-weight: ${props => props.isActive ? '600' : '400'};
-  border-bottom: ${props => props.isActive ? '2px solid #303F9F' : 'none'};
+  color: ${(props) => (props.isActive ? "#303F9F" : "#3D4759")};
+  font-weight: ${(props) => (props.isActive ? "600" : "400")};
+  border-bottom: ${(props) => (props.isActive ? "2px solid #303F9F" : "none")};
 `;
 
 export const Body = styled.div`
@@ -59,14 +59,14 @@ export const MetricLabel = styled.div`
   font-weight: 500;
   font-size: 12px;
   line-height: 1.5;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const MetricValue = styled.div`
   font-weight: 600;
   font-size: 18px;
   line-height: 1.56;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const ChangeIndicator = styled.div`
@@ -75,7 +75,7 @@ export const ChangeIndicator = styled.div`
   gap: 6px;
   font-size: 12px;
   line-height: 1.2;
-  color: #6B7280;
+  color: #6b7280;
 `;
 
 export const ChartContainer = styled.div`

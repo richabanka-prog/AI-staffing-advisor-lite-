@@ -1,11 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from "react";
 
-import {
-  SearchBoxContainer,
-  SearchInput
-} from './styles'
+import { SearchBoxContainer, SearchInput } from "./styles";
 
-import Icon from "../Icon"
+import Icon from "../Icon";
 
 const SearchBox = ({
   placeholder,
@@ -17,19 +14,19 @@ const SearchBox = ({
   searchBoxContainerStyle = {},
   ...props
 }) => {
-  const inputRef = useRef(null)
+  const inputRef = useRef(null);
 
   useEffect(() => {
     if (!!inputRef?.current && autoFocus) {
-      inputRef.current?.addEventListener('focus', () => {
+      inputRef.current?.addEventListener("focus", () => {
         setTimeout(() => {
           if (!!inputRef?.current) {
-            inputRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            inputRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
           }
         }, 300);
       });
     }
-  }, [autoFocus])
+  }, [autoFocus]);
 
   return (
     <SearchBoxContainer className={className} style={searchBoxContainerStyle} {...props}>
@@ -42,13 +39,18 @@ const SearchBox = ({
         onChange={(e) => onChange(e.target.value)}
         autoFocus={autoFocus}
       />
-      {
-        (clearIcon && !!value) && (
-          <Icon name="close" className="ClearImg" width="12" height="12" style={{ cursor: "pointer" }} onClick={() => onChange("")} />
-        )
-      }
+      {clearIcon && !!value && (
+        <Icon
+          name="close"
+          className="ClearImg"
+          width="12"
+          height="12"
+          style={{ cursor: "pointer" }}
+          onClick={() => onChange("")}
+        />
+      )}
     </SearchBoxContainer>
   );
-}
+};
 
 export default SearchBox;

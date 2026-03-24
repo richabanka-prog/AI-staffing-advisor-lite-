@@ -1,38 +1,27 @@
 import React from "react";
 
-import {
-  DetailedInsightsLinkContainer,
-  TextContainer,
-  InfoContainer,
-  Arrow,
-} from "./styles";
+import { DetailedInsightsLinkContainer, TextContainer, InfoContainer, Arrow } from "./styles";
 
-import Icon from "../Icon"
+import Icon from "../Icon";
 
-const DetailedInsightsLink = ({
-  disabled = false,
-  disabledText = "",
-  onClick = () => { },
-}) => {
+const DetailedInsightsLink = ({ disabled = false, disabledText = "", onClick = () => {} }) => {
   return (
-    <DetailedInsightsLinkContainer onClick={() => {
-      if (!disabled) {
-        onClick();
-      }
-    }}>
+    <DetailedInsightsLinkContainer
+      onClick={() => {
+        if (!disabled) {
+          onClick();
+        }
+      }}
+    >
       <TextContainer disabled={disabled}>
         Detailed insights <Icon name="blueLeft" />
       </TextContainer>
-      {
-        !!disabled && !!disabledText && (
-          <>
-            <InfoContainer>
-              {disabledText}
-            </InfoContainer>
-            <Arrow />
-          </>
-        )
-      }
+      {!!disabled && !!disabledText && (
+        <>
+          <InfoContainer>{disabledText}</InfoContainer>
+          <Arrow />
+        </>
+      )}
     </DetailedInsightsLinkContainer>
   );
 };

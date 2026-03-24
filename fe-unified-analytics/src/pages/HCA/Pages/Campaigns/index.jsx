@@ -1,9 +1,16 @@
-import { CAMPAIGN_INSIGHT_WIDGETS, CAMPAIGN_TABLE_WIDGET, CAMPAIGN_WIDGETS } from "./helpers"
-import { InsightsContainer, Row, SkeletonContainer, ContentContainer, InsightRow, InsightTitle } from "./styles"
+import { CAMPAIGN_INSIGHT_WIDGETS, CAMPAIGN_TABLE_WIDGET, CAMPAIGN_WIDGETS } from "./helpers";
+import {
+  InsightsContainer,
+  Row,
+  SkeletonContainer,
+  ContentContainer,
+  InsightRow,
+  InsightTitle,
+} from "./styles";
 
 export const CampaignsPage = () => {
-   return (
-      <ContentContainer>
+  return (
+    <ContentContainer>
       {!!CAMPAIGN_WIDGETS?.length &&
         CAMPAIGN_WIDGETS.map((row, index) => (
           <Row key={row[0]?.widgetId} index={index}>
@@ -27,13 +34,10 @@ export const CampaignsPage = () => {
                   style={{ width: widget.widgetPosition.width }}
                   key={widget.widgetId}
                 >
-                  <widget.Component
-                    data={widget.data}
-                    config={widget.config}
-                  />
+                  <widget.Component data={widget.data} config={widget.config} />
                 </SkeletonContainer>
               ))}
-             </InsightRow>
+            </InsightRow>
           ))}
       </InsightsContainer>
       {!!CAMPAIGN_TABLE_WIDGET?.length &&
@@ -43,14 +47,14 @@ export const CampaignsPage = () => {
               <SkeletonContainer
                 style={{ flex: widget.widgetPosition.width }}
                 key={widget.widgetId}
-            >
-              <widget.Component data={widget.data}/>
+              >
+                <widget.Component data={widget.data} />
               </SkeletonContainer>
             ))}
           </Row>
         ))}
     </ContentContainer>
-   )
-}
+  );
+};
 
 export default CampaignsPage;

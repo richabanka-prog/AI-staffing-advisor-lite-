@@ -8,25 +8,20 @@ export const getScoreBreakup = (data, config) => {
 
   const scoreBreakup = Array(4).fill("");
 
-  const score = Math.ceil(
-    dataToParse?.[config.scoreKey]
-  );
+  const score = Math.ceil(dataToParse?.[config.scoreKey]);
 
   const maxScore = config.scoreMap.at(-1);
 
-  let normalizedScore = score
+  let normalizedScore = score;
 
   if (maxScore !== 100) {
     normalizedScore = Math.ceil((score / maxScore) * 100);
   }
 
-  const scoreIndex = config.scoreMap.findIndex(
-    (s) => s >= score
-  );
+  const scoreIndex = config.scoreMap.findIndex((s) => s >= score);
 
   scoreBreakup[scoreIndex] = {
-    label:
-      dataToParse?.[config.labelKey],
+    label: dataToParse?.[config.labelKey],
     labelValue: Number(score),
     value: normalizedScore,
     removePercentage: true,
@@ -36,18 +31,18 @@ export const getScoreBreakup = (data, config) => {
 };
 
 export const getDescripton = (data, config) => {
-  if (!data?.length || !config) return ""
+  if (!data?.length || !config) return "";
 
   const dataToParse = data?.[0];
   if (!dataToParse) {
     return null;
   }
 
-  if (!config?.description && !config?.descriptionKeys?.length) return config?.description || ""
+  if (!config?.description && !config?.descriptionKeys?.length) return config?.description || "";
 
-  let description = config.description
+  let description = config.description;
   config.descriptionKeys.forEach((item, index) => {
-    description = description.replace(`$$${index + 1}`, dataToParse?.[item.key])
-  })
-  return description
-}
+    description = description.replace(`$$${index + 1}`, dataToParse?.[item.key]);
+  });
+  return description;
+};

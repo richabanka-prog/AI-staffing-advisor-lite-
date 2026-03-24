@@ -1,103 +1,95 @@
 import LineChartWithProgressStatsWidget from "../../../../widgets/common/LineChartWithProgressStatsWidget";
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 
-const ADDITIONAL_FILTERS = [
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
-]
+const ADDITIONAL_FILTERS = [{ globalKey: "useOldNewTable", localKey: "useOldNewTable" }];
 
-const WIDGET_IDENTIFIER = "cs_seo_score"
+const WIDGET_IDENTIFIER = "cs_seo_score";
 
-export const buildQueryKey = ({
-  advancedFilterOptions = [],
-  filters,
-}) => {
+export const buildQueryKey = ({ advancedFilterOptions = [], filters }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
-  return [WIDGET_IDENTIFIER, filterMap]
-}
+  return [WIDGET_IDENTIFIER, filterMap];
+};
 
-export const buildPayload = ({
-  filters,
-  advancedFilterOptions = []
-}) => {
+export const buildPayload = ({ filters, advancedFilterOptions = [] }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
   return {
     filters: filterMap,
-  }
-}
+  };
+};
 
 export const buildFilterProps = ({ filters, config }) => {
-  const filterTargets = config?.filterTargets || []
+  const filterTargets = config?.filterTargets || [];
 
   const filterProps = filterTargets.reduce((acc, item) => {
     if (filters[item.globalKey]) {
-      acc[item.localKey] = filters[item.globalKey]
+      acc[item.localKey] = filters[item.globalKey];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
-  return filterProps
-}
+  return filterProps;
+};
 
 export const CONFIG = {
-  "showTitle": true,
-  "title": "SEO score",
-  "scoreKey": "Overall score",
-  "xAxisKey": "Start Date",
-  "scoreLabel": "Overall score",
-  "progressBarColorRequired": true,
-  "statsConfig": [
+  showTitle: true,
+  title: "SEO score",
+  scoreKey: "Overall score",
+  xAxisKey: "Start Date",
+  scoreLabel: "Overall score",
+  progressBarColorRequired: true,
+  statsConfig: [
     {
-      "label": "SEO",
-      "key": "SEO",
+      label: "SEO",
+      key: "SEO",
     },
     {
-      "label": "Best practices",
-      "key": "Best practices",
+      label: "Best practices",
+      key: "Best practices",
     },
     {
-      "label": "Performance",
-      "key": "Performance",
+      label: "Performance",
+      key: "Performance",
     },
     {
-      "label": "Accessibility",
-      "key": "Accessibility",
-    }
-  ]
-}
+      label: "Accessibility",
+      key: "Accessibility",
+    },
+  ],
+};
 
 export const SEO_SCORE_CONFIG_MAP = {
   buildFilterProps,
@@ -106,5 +98,5 @@ export const SEO_SCORE_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: LineChartWithProgressStatsWidget,
   downloadedFileName: "SEO Score",
-  config: CONFIG
-}
+  config: CONFIG,
+};

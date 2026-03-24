@@ -21,11 +21,7 @@ import { formatNumberThousandSeparated } from "../../../utils/helpers";
 import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
 import { constructChart } from "./helpers";
 
-const EstimatedSalaryWidget = ({
-  data,
-  config,
-  onDownload,
-}) => {
+const EstimatedSalaryWidget = ({ data, config, onDownload }) => {
   const dataToParse = data?.[0];
 
   const category = dataToParse?.[config?.locationKey] || "";
@@ -41,7 +37,7 @@ const EstimatedSalaryWidget = ({
       lowMarketCompensation,
       medianMarketCompensation,
       highMarketCompensation,
-      config
+      config,
     });
   }, [
     data,
@@ -49,7 +45,7 @@ const EstimatedSalaryWidget = ({
     lowMarketCompensation,
     medianMarketCompensation,
     highMarketCompensation,
-    config
+    config,
   ]);
 
   return (
@@ -57,52 +53,38 @@ const EstimatedSalaryWidget = ({
       <Header>
         <TitleContainer>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
-          {
-            !!dataToParse && (
-              <SubtitleText>
-                {" "}
-                Typical salary ranges from{" "}
-                {formatNumberThousandSeparated(
-                  lowMarketCompensation,
-                  CURRENCY_SIGN_TO_KEY_MAP[currency]
-                )}{" "}
-                to{" "}
-                {formatNumberThousandSeparated(
-                  highMarketCompensation,
-                  CURRENCY_SIGN_TO_KEY_MAP[currency]
-                )}{" "}
-                for <span style={{ fontWeight: 600 }}>{category}</span> category
-              </SubtitleText>
-            )
-          }
+          {!!dataToParse && (
+            <SubtitleText>
+              {" "}
+              Typical salary ranges from{" "}
+              {formatNumberThousandSeparated(
+                lowMarketCompensation,
+                CURRENCY_SIGN_TO_KEY_MAP[currency]
+              )}{" "}
+              to{" "}
+              {formatNumberThousandSeparated(
+                highMarketCompensation,
+                CURRENCY_SIGN_TO_KEY_MAP[currency]
+              )}{" "}
+              for <span style={{ fontWeight: 600 }}>{category}</span> category
+            </SubtitleText>
+          )}
         </TitleContainer>
-        {
-          (!!onDownload) && (
-            <WidgetDownload onDownload={onDownload} />
-          )
-        }
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Body>
-        {
-          !!chartOptions && <Chart options={chartOptions} />
-        }
-        {
-          (!!config.legends && !!chartOptions && !!data?.length) && (
-            <LegendContainer>
-              {config.legends.map((item, index) => (
-                <LegendItem key={index}>
-                  <Marker color={item.color} />
-                  <Label>{item.label}</Label>
-                </LegendItem>
-              ))}
-            </LegendContainer>
-          )
-        }
-        {
-          (!chartOptions || !data?.length) && (
-            <WidgetEmptyState />
-          )
-        }
+        {!!chartOptions && <Chart options={chartOptions} />}
+        {!!config.legends && !!chartOptions && !!data?.length && (
+          <LegendContainer>
+            {config.legends.map((item, index) => (
+              <LegendItem key={index}>
+                <Marker color={item.color} />
+                <Label>{item.label}</Label>
+              </LegendItem>
+            ))}
+          </LegendContainer>
+        )}
+        {(!chartOptions || !data?.length) && <WidgetEmptyState />}
       </Body>
     </EstimatedSalaryWidgetContainer>
   );

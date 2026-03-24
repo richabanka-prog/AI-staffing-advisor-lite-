@@ -3,8 +3,8 @@ import styled from "styled-components";
 export const WidgetContainer = styled.div`
   width: 100%;
   height: 700px;
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -13,7 +13,7 @@ export const WidgetContainer = styled.div`
 
 export const WidgetHeader = styled.div`
   padding: 16px 24px;
-  border-bottom: 1px solid #E2E6F1;
+  border-bottom: 1px solid #e2e6f1;
   border-radius: 10px 10px 0 0;
   display: flex;
   flex-direction: column;
@@ -25,7 +25,7 @@ export const WidgetTitle = styled.p`
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
-  color: #1A202C;
+  color: #1a202c;
   margin: 0;
 `;
 
@@ -33,7 +33,7 @@ export const WidgetSubtitle = styled.p`
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  color: #3D4759;
+  color: #3d4759;
   margin: 0;
 `;
 
@@ -46,7 +46,7 @@ export const ContentArea = styled.div`
 
 export const VerticalDivider = styled.div`
   width: 1px;
-  background: #E2E6F1;
+  background: #e2e6f1;
   flex-shrink: 0;
 `;
 
@@ -72,7 +72,7 @@ export const PanelTitle = styled.p`
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  color: #1A202C;
+  color: #1a202c;
   margin: 0;
 `;
 
@@ -107,7 +107,7 @@ export const OrdersList = styled.div`
   min-height: 0;
 
   scrollbar-width: thin;
-  scrollbar-color: #CBD5E0 transparent;
+  scrollbar-color: #cbd5e0 transparent;
 
   &::-webkit-scrollbar {
     width: 4px;
@@ -116,20 +116,20 @@ export const OrdersList = styled.div`
     background: transparent;
   }
   &::-webkit-scrollbar-thumb {
-    background: #CBD5E0;
+    background: #cbd5e0;
     border-radius: 4px;
   }
 `;
 
 export const PaginationBar = styled.div`
   padding: 16px;
-  border-top: 1px solid #E2E8F0;
+  border-top: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 20px;
   flex-shrink: 0;
-  background: #FFFFFF;
+  background: #ffffff;
 `;
 
 export const PaginationGroup = styled.div`
@@ -142,14 +142,14 @@ export const PaginationText = styled.span`
   font-size: 12px;
   font-weight: 400;
   line-height: 18px;
-  color: #1A202C;
+  color: #1a202c;
 `;
 
 export const PaginationBold = styled.span`
   font-size: 12px;
   font-weight: 600;
   line-height: normal;
-  color: #1A202C;
+  color: #1a202c;
 `;
 
 export const PageButton = styled.button`
@@ -171,7 +171,7 @@ export const ItemsPerPageSelect = styled.select`
   background: none;
   font-size: 12px;
   font-weight: 600;
-  color: #1A202C;
+  color: #1a202c;
   cursor: pointer;
   outline: none;
   padding: 0;
@@ -239,7 +239,7 @@ export const ShowingActionsOrderTitle = styled.p`
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  color: #303F9F;
+  color: #303f9f;
   margin: 0;
   word-wrap: break-word;
 `;
@@ -248,9 +248,9 @@ export const ClearFilterButton = styled.button`
   padding: 4px 16px;
   background: white;
   border-radius: 4px;
-  outline: 1px solid #E2E8F0;
+  outline: 1px solid #e2e8f0;
   outline-offset: -1px;
-  color: #303F9F;
+  color: #303f9f;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -263,18 +263,18 @@ export const ClearFilterButton = styled.button`
   border: none;
 
   &:hover {
-    background: #F7FAFC;
+    background: #f7fafc;
   }
 `;
 
 export const Badge = styled.div`
   padding: 6px 8px;
-  background: #EFF3F8;
+  background: #eff3f8;
   border-radius: 8px;
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
-  color: #1A202C;
+  color: #1a202c;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -287,7 +287,7 @@ export const FilterTabsContainer = styled.div`
 
 export const FilterButtonGroup = styled.div`
   display: inline-flex;
-  border: 1px solid #CBD5E0;
+  border: 1px solid #cbd5e0;
   border-radius: 8px;
   overflow: hidden;
   isolation: isolate;
@@ -299,10 +299,10 @@ export const FilterButton = styled.button`
   font-size: 14px;
   font-weight: ${({ $active }) => ($active ? 600 : 500)};
   line-height: 20px;
-  color: #3D4759;
-  background: ${({ $active }) => ($active ? '#EFF3F8' : '#FFFFFF')};
+  color: #3d4759;
+  background: ${({ $active }) => ($active ? "#EFF3F8" : "#FFFFFF")};
   border: none;
-  border-right: 1px solid #CBD5E0;
+  border-right: 1px solid #cbd5e0;
   cursor: pointer;
 
   &:last-child {
@@ -310,18 +310,18 @@ export const FilterButton = styled.button`
   }
 
   &:hover {
-    background: ${({ $active }) => ($active ? '#EFF3F8' : '#F7FAFC')};
+    background: ${({ $active }) => ($active ? "#EFF3F8" : "#F7FAFC")};
   }
 `;
 
 export const ActionTypeBadge = styled.div`
   padding: 6px 8px;
-  background: #EFF3F8;
+  background: #eff3f8;
   border-radius: 8px;
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
-  color: #1A202C;
+  color: #1a202c;
 `;
 
 export const PriorityLevelBadge = styled.div`
@@ -342,7 +342,7 @@ export const ActionsList = styled.div`
   min-height: 0;
 
   scrollbar-width: thin;
-  scrollbar-color: #CBD5E0 transparent;
+  scrollbar-color: #cbd5e0 transparent;
 
   &::-webkit-scrollbar {
     width: 4px;
@@ -351,14 +351,14 @@ export const ActionsList = styled.div`
     background: transparent;
   }
   &::-webkit-scrollbar-thumb {
-    background: #CBD5E0;
+    background: #cbd5e0;
     border-radius: 4px;
   }
 `;
 
 export const ActionItem = styled.div`
   padding: 20px 16px;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -387,12 +387,12 @@ export const PriorityBadge = styled.div`
 
 export const CategoryBadge = styled.div`
   padding: 6px 8px;
-  background: #EFF3F8;
+  background: #eff3f8;
   border-radius: 8px;
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
-  color: #1A202C;
+  color: #1a202c;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -410,7 +410,7 @@ export const ViewDetailsLink = styled.div`
 `;
 
 export const ViewDetailsText = styled.span`
-  color: #303F9F;
+  color: #303f9f;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -420,7 +420,7 @@ export const ActionTitle = styled.p`
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
-  color: #1A202C;
+  color: #1a202c;
   margin: 0;
 `;
 

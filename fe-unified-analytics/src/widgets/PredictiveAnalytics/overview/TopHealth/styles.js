@@ -1,7 +1,7 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const TopHealthContainer = styled.div`
-  background: #FFFFFF;
+  background: #ffffff;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -14,7 +14,7 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   width: 100%;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #e2e8f0;
 `;
 
 export const TabsContainer = styled.div`
@@ -32,11 +32,13 @@ export const Tab = styled.button`
   border: none;
   background: none;
   cursor: pointer;
-  color: ${props => props.isActive ? '#303F9F' : '#3D4759'};
-  font-weight: ${props => props.isActive ? '600' : '400'};
-  border-bottom: ${props => props.isActive ? '2px solid #303F9F' : '2px solid transparent'};
+  color: ${(props) => (props.isActive ? "#303F9F" : "#3D4759")};
+  font-weight: ${(props) => (props.isActive ? "600" : "400")};
+  border-bottom: ${(props) => (props.isActive ? "2px solid #303F9F" : "2px solid transparent")};
   white-space: nowrap;
-  transition: color 0.2s, border-bottom-color 0.2s;
+  transition:
+    color 0.2s,
+    border-bottom-color 0.2s;
 `;
 
 export const Body = styled.div`
@@ -50,7 +52,7 @@ export const Body = styled.div`
 
 export const SegmentedFilterContainer = styled.div`
   display: flex;
-  border: 1px solid #CBD5E0;
+  border: 1px solid #cbd5e0;
   border-radius: 8px;
   overflow: hidden;
   height: 32px;
@@ -69,12 +71,12 @@ export const SegmentedFilterButton = styled.button`
   border: none;
   cursor: pointer;
   white-space: nowrap;
-  background: ${props => props.isActive ? '#EFF3F8' : '#FFFFFF'};
-  color: #3D4759;
-  font-weight: ${props => props.isActive ? '600' : '500'};
+  background: ${(props) => (props.isActive ? "#EFF3F8" : "#FFFFFF")};
+  color: #3d4759;
+  font-weight: ${(props) => (props.isActive ? "600" : "500")};
 
   &:not(:first-child) {
-    border-left: 1px solid #CBD5E0;
+    border-left: 1px solid #cbd5e0;
   }
 `;
 
@@ -92,13 +94,13 @@ export const Card = styled.div`
   flex-direction: column;
   gap: 12px;
   border-radius: 8px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   padding: 16px;
   cursor: pointer;
   flex-shrink: 0;
 
   &:hover {
-    border-color: #CBD5E0;
+    border-color: #cbd5e0;
     box-shadow: 0 2px 8px rgba(16, 30, 54, 0.06);
   }
 `;
@@ -120,7 +122,7 @@ export const CardTitle = styled.div`
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
-  color: #1A202C;
+  color: #1a202c;
   text-transform: capitalize;
   white-space: break-spaces;
   word-break: break-word;
@@ -136,8 +138,8 @@ export const StatusBadge = styled.div`
   font-weight: 500;
   line-height: 18px;
   white-space: nowrap;
-  background: ${({ bgColor }) => bgColor || '#EFF3F8'};
-  color: ${({ color }) => color || '#3D4759'};
+  background: ${({ bgColor }) => bgColor || "#EFF3F8"};
+  color: ${({ color }) => color || "#3D4759"};
 `;
 
 export const MetricsRow = styled.div`
@@ -162,12 +164,12 @@ export const MetricValue = styled.span`
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  color: #3D4759;
+  color: #3d4759;
   white-space: nowrap;
 `;
 
 export const ExplanationPanel = styled.div`
-  background: #F7FAFC;
+  background: #f7fafc;
   border-radius: 4px;
   padding: 8px;
   display: flex;
@@ -184,7 +186,7 @@ export const ExplanationLine = styled.div`
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  color: #3D4759;
+  color: #3d4759;
 
   & > span {
     flex: 1;

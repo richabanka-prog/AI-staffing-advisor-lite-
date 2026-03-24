@@ -1,5 +1,5 @@
-import React, { useState, useMemo, useEffect } from 'react';
-import { useShallow } from 'zustand/react/shallow';
+import React, { useState, useMemo, useEffect } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import {
   SchedulesContainer,
@@ -9,90 +9,96 @@ import {
   Body,
   PaginationContainer,
   LoaderContainer,
-  FilterContainer
-} from './styles';
+  FilterContainer,
+} from "./styles";
 
-import Pagination from '../../components/common/Pagination';
-import DataTable from '../../components/common/DataTable';
-import Loader from '../../components/common/Loader';
-import { alert } from '../../components/common/Toast';
-import SearchBox from '../../components/common/SearchBox';
-import TabFilter from '../../components/common/TabFilter';
-import SaveOrSchedule from '../../components/common/SaveSchedule';
+import Pagination from "../../components/common/Pagination";
+import DataTable from "../../components/common/DataTable";
+import Loader from "../../components/common/Loader";
+import { alert } from "../../components/common/Toast";
+import SearchBox from "../../components/common/SearchBox";
+import TabFilter from "../../components/common/TabFilter";
+import SaveOrSchedule from "../../components/common/SaveSchedule";
 
-import { ALL_PRODUCTS, EXCLUDED_PRODUCTS, TITLE_TEXT, getColumns } from './helpers';
-import { useDeleteScheduleReport, useFetchSchedules } from '../../api/schedules';
-import { PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
-import { useGlobalDataStore } from '../../stores/global';
+import { ALL_PRODUCTS, EXCLUDED_PRODUCTS, TITLE_TEXT, getColumns } from "./helpers";
+import { useDeleteScheduleReport, useFetchSchedules } from "../../api/schedules";
+import { PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
+import { useGlobalDataStore } from "../../stores/global";
 
 const Schedules = () => {
-  const {
-    hierarchy,
-    products,
-  } = useGlobalDataStore(useShallow((state) => ({
-    hierarchy: state.hierarchy,
-    products: state.products,
-  })))
+  const { hierarchy, products } = useGlobalDataStore(
+    useShallow((state) => ({
+      hierarchy: state.hierarchy,
+      products: state.products,
+    }))
+  );
 
-  const [searchText, setSearchText] = useState("")
-  const [page, setPage] = useState(1)
-  const [pageCount, setPageCount] = useState(0)
-  const [isEditing, toggleScheduleEditing] = useState(false)
-  const [scheduleToEdit, setScheduleToEdit] = useState(null)
-  const [scheduleToDelete, setScheduleToDelete] = useState(null)
-  const [productFilter, setProductFilter] = useState()
+  const [searchText, setSearchText] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageCount, setPageCount] = useState(0);
+  const [isEditing, toggleScheduleEditing] = useState(false);
+  const [scheduleToEdit, setScheduleToEdit] = useState(null);
+  const [scheduleToDelete, setScheduleToDelete] = useState(null);
+  const [productFilter, setProductFilter] = useState();
 
-  const {
-    data: { data: schedules = [] } = {},
-    isPending: isSchedulesLoading
-  } = useFetchSchedules({})
+  const { data: { data: schedules = [] } = {}, isPending: isSchedulesLoading } = useFetchSchedules(
+    {}
+  );
 
   const { mutateAsync: deleteSchedule, isPending: isDeleteScheduleLoading } =
     useDeleteScheduleReport();
 
   const productFilterOptions = useMemo(() => {
-    if (!products) return []
-    return [
-      ALL_PRODUCTS,
-      ...products
-        ?.filter(product => !EXCLUDED_PRODUCTS.includes(product.productKey))
-        ?.map(product => ({
-          ...product,
-          key: product.id,
-          display: product.label
-        }))] || []
-  }, [products])
+    if (!products) return [];
+    return (
+      [
+        ALL_PRODUCTS,
+        ...products
+          ?.filter((product) => !EXCLUDED_PRODUCTS.includes(product.productKey))
+          ?.map((product) => ({
+            ...product,
+            key: product.id,
+            display: product.label,
+          })),
+      ] || []
+    );
+  }, [products]);
 
   const filteredSchedules = useMemo(() => {
-    if (!productFilterOptions?.length) return []
-    if (!productFilter?.key && !searchText) return schedules
+    if (!productFilterOptions?.length) return [];
+    if (!productFilter?.key && !searchText) return schedules;
     if (!!searchText) {
-      return schedules.filter(schedule => schedule.name.toLocaleLowerCase().includes(searchText.toLocaleLowerCase()))
+      return schedules.filter((schedule) =>
+        schedule.name.toLocaleLowerCase().includes(searchText.toLocaleLowerCase())
+      );
     }
 
-    const product = productFilterOptions.find(item => item.display === productFilter.display) || PROGRAMMATIC_IDENTIFIERS
-    const filtered = schedules?.filter(schedule => {
-      if (!schedule?.product && product.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) return true
-      return schedule?.product === product.productKey
-    })
-    return filtered
-  }, [schedules, searchText, productFilter, productFilterOptions])
+    const product =
+      productFilterOptions.find((item) => item.display === productFilter.display) ||
+      PROGRAMMATIC_IDENTIFIERS;
+    const filtered = schedules?.filter((schedule) => {
+      if (!schedule?.product && product.productKey === PROGRAMMATIC_IDENTIFIERS.productKey)
+        return true;
+      return schedule?.product === product.productKey;
+    });
+    return filtered;
+  }, [schedules, searchText, productFilter, productFilterOptions]);
 
   const handleOptionSelect = async (opt, payload) => {
     if (opt.title === "Edit") {
-      toggleScheduleEditing(true)
-      setScheduleToEdit(payload)
+      toggleScheduleEditing(true);
+      setScheduleToEdit(payload);
     } else if (opt.title === "Delete") {
       try {
-        setScheduleToDelete(payload)
-        await deleteSchedule(payload?.id)
-        alert("Scheduled report deleted")
+        setScheduleToDelete(payload);
+        await deleteSchedule(payload?.id);
+        alert("Scheduled report deleted");
       } catch (e) {
-        console.log("Error in deleting schedule", e)
-        alert("Schedule deletion failed", "error")
+        console.log("Error in deleting schedule", e);
+        alert("Schedule deletion failed", "error");
       }
     }
-  }
+  };
 
   const columns = [
     ...getColumns({
@@ -108,19 +114,19 @@ const Schedules = () => {
       id: `${JSON.stringify(item)}`,
       backgroundColor: "#FFFFFF",
       cell: item.cellProcessor,
-      sortingFn: "alphanumeric"
+      sortingFn: "alphanumeric",
     })),
-  ]
+  ];
 
   useEffect(() => {
     if (!!searchText) {
-      setProductFilter(ALL_PRODUCTS)
+      setProductFilter(ALL_PRODUCTS);
     }
-  }, [searchText])
+  }, [searchText]);
 
   useEffect(() => {
-    setProductFilter(pf => pf || ALL_PRODUCTS)
-  }, [productFilterOptions])
+    setProductFilter((pf) => pf || ALL_PRODUCTS);
+  }, [productFilterOptions]);
 
   return (
     <SchedulesContainer>
@@ -129,67 +135,55 @@ const Schedules = () => {
           <Title>{TITLE_TEXT}</Title>
         </TitleContainer>
       </Header>
-      {
-        (isSchedulesLoading) && (
-          <LoaderContainer>
-            <Loader size="medium" />
-          </LoaderContainer>
-        )
-      }
-      {
-        !isSchedulesLoading && (
-          <Body>
-            <FilterContainer>
-              <SearchBox
-                placeholder="Search scheduled reports"
-                value={searchText}
-                onChange={setSearchText}
-              />
-              <TabFilter
-                options={productFilterOptions}
-                selected={productFilter}
-                onChange={setProductFilter}
-              />
-            </FilterContainer>
-            <DataTable
-              data={filteredSchedules}
-              columns={columns}
-              page={page}
-              headerOptionsEnabled={false}
-              className="ScheduleTable"
-              onPageCountChange={(count) => {
-                setPageCount(count)
-                setPage(1)
-              }}
+      {isSchedulesLoading && (
+        <LoaderContainer>
+          <Loader size="medium" />
+        </LoaderContainer>
+      )}
+      {!isSchedulesLoading && (
+        <Body>
+          <FilterContainer>
+            <SearchBox
+              placeholder="Search scheduled reports"
+              value={searchText}
+              onChange={setSearchText}
             />
-            {
-              pageCount > 0 && (
-                <PaginationContainer>
-                  <Pagination
-                    pageCount={pageCount}
-                    currentPage={page}
-                    onPageChange={setPage}
-                  />
-                </PaginationContainer>
-              )
-            }
-          </Body>
-        )
-      }
-      {
-        isEditing && (
-          <SaveOrSchedule
-            mode="edit"
-            schedule={scheduleToEdit}
-            onClose={() => {
-              setScheduleToEdit(null)
-              toggleScheduleEditing(false)
+            <TabFilter
+              options={productFilterOptions}
+              selected={productFilter}
+              onChange={setProductFilter}
+            />
+          </FilterContainer>
+          <DataTable
+            data={filteredSchedules}
+            columns={columns}
+            page={page}
+            headerOptionsEnabled={false}
+            className="ScheduleTable"
+            onPageCountChange={(count) => {
+              setPageCount(count);
+              setPage(1);
             }}
           />
-        )
-      }
+          {pageCount > 0 && (
+            <PaginationContainer>
+              <Pagination pageCount={pageCount} currentPage={page} onPageChange={setPage} />
+            </PaginationContainer>
+          )}
+        </Body>
+      )}
+      {isEditing && (
+        <SaveOrSchedule
+          mode="edit"
+          schedule={scheduleToEdit}
+          onClose={() => {
+            setScheduleToEdit(null);
+            toggleScheduleEditing(false);
+          }}
+        />
+      )}
     </SchedulesContainer>
   );
-}
+};
 
 export default Schedules;

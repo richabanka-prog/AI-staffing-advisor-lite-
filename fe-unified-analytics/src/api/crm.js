@@ -10,7 +10,8 @@ export const useFetchCampaigns = (payload, enabled = true) => {
     queryFn: () => getCRMUTMCampaigns(payload),
     staleTime: Infinity,
     retry: 1,
-    enabled: enabled && !!payload?.filters && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+    enabled:
+      enabled && !!payload?.filters && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
   });
 };
 
@@ -20,6 +21,7 @@ export const useFetchLocations = (payload, enabled = true) => {
     queryFn: () => getCRMUTMLocations(payload),
     staleTime: Infinity,
     retry: 1,
-    enabled: enabled && !!payload?.filters && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+    enabled:
+      enabled && !!payload?.filters && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
   });
 };

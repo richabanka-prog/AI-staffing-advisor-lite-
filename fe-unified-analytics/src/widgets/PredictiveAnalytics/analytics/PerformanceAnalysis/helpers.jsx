@@ -14,9 +14,7 @@ export const LEGENDS = [
 
 export const constructChart = ({ data, config, dimension }) => {
   if (!data?.length || !config || !dimension) return null;
-  const categories = [
-    ...new Set(data.map((item) => item[dimension.column])),
-  ].filter(Boolean);
+  const categories = [...new Set(data.map((item) => item[dimension.column]))].filter(Boolean);
 
   const series = LEGENDS.map((legend) => {
     const name = legend.label;
@@ -82,9 +80,7 @@ export const constructChart = ({ data, config, dimension }) => {
       formatter: function () {
         const entry = data.find((item) => item[dimension.column] === this.key);
         const title = `${this.key} ${
-          entry?.[config.noOfJobsKey]
-            ? `(${entry?.[config.noOfJobsKey]} orders)`
-            : ""
+          entry?.[config.noOfJobsKey] ? `(${entry?.[config.noOfJobsKey]} orders)` : ""
         }`;
         const multiSeriesList = [
           {
@@ -112,11 +108,10 @@ export const constructChart = ({ data, config, dimension }) => {
         return renderToStaticMarkup(
           <ChartTooltip
             title={
-              title.toLocaleLowerCase().charAt(0).toUpperCase() +
-              title.toLocaleLowerCase().slice(1)
+              title.toLocaleLowerCase().charAt(0).toUpperCase() + title.toLocaleLowerCase().slice(1)
             }
             multiSeriesList={multiSeriesList}
-          />,
+          />
         );
       },
     },

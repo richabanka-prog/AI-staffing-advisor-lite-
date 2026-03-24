@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { useShallow } from 'zustand/react/shallow';
+import React, { useState, useEffect, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useShallow } from "zustand/react/shallow";
 
 import {
   SaveFiltersContainer,
@@ -13,30 +13,37 @@ import {
   InputContainer,
   FiltersContainer,
   Selections,
-  TextBox
-} from "./styles"
+  TextBox,
+} from "./styles";
 
-import Icon from '../../Icon';
-import Button from '../../Button';
-import Tooltip from '../../Tooltip';
-import TextInput from '../../TextInput';
-import Checkbox from '../../Checkbox';
-import ErrorMessage from '../../ErrorMessage';
-import FilterLabel from '../FilterLabel';
+import Icon from "../../Icon";
+import Button from "../../Button";
+import Tooltip from "../../Tooltip";
+import TextInput from "../../TextInput";
+import Checkbox from "../../Checkbox";
+import ErrorMessage from "../../ErrorMessage";
+import FilterLabel from "../FilterLabel";
 
-import { GLOBAL_FILTER_KEYS, STRING_SEPARATOR, EXPANSIONS_TYPES, PUBLISHER_TYPES } from '../../../../constants/AppConstants';
-import { parseFilterExpressions } from "../../../../utils/helpers"
-import { useGlobalFiltersStore } from '../../../../stores/global';
-import { MULTISELECT_FILTERS } from '../../../AdvancedFilters';
+import {
+  GLOBAL_FILTER_KEYS,
+  STRING_SEPARATOR,
+  EXPANSIONS_TYPES,
+  PUBLISHER_TYPES,
+} from "../../../../constants/AppConstants";
+import { parseFilterExpressions } from "../../../../utils/helpers";
+import { useGlobalFiltersStore } from "../../../../stores/global";
+import { MULTISELECT_FILTERS } from "../../../AdvancedFilters";
 
-const MAIN_DBNOTE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard."
-const REPORTS_NOTE_TEXT = "This view will be saved with all the filters applied throughout reports."
+const MAIN_DBNOTE_TEXT =
+  "This view will be saved with all the filters applied throughout the main dashboard.";
+const REPORTS_NOTE_TEXT =
+  "This view will be saved with all the filters applied throughout reports.";
 
 const CHECKBOX_OPTIONS = [
   {
-    name: "Make it my default view"
+    name: "Make it my default view",
   },
-]
+];
 
 const SaveFilterForm = ({
   type = "dashboard",
@@ -49,143 +56,136 @@ const SaveFilterForm = ({
   advancedFilters,
   advancedFilterOptions,
   onClose,
-  onSubmit
+  onSubmit,
 }) => {
-  let [searchParams] = useSearchParams()
+  let [searchParams] = useSearchParams();
 
-  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
-    currentProduct: state.currentProduct,
-  })))
+  const { currentProduct } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      currentProduct: state.currentProduct,
+    }))
+  );
 
-  const [name, setName] = useState("")
-  const [isDefault, toggleDefault] = useState(false)
-  const [isNameNotUnique, toggleNameUnique] = useState(false)
+  const [name, setName] = useState("");
+  const [isDefault, toggleDefault] = useState(false);
+  const [isNameNotUnique, toggleNameUnique] = useState(false);
 
   const defaultSelectionText = (() => {
-    if (!currentProduct) return ""
-    return "All instances"
-  })()
+    if (!currentProduct) return "";
+    return "All instances";
+  })();
 
-  const selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || defaultSelectionText
+  const selectionText =
+    Object.values(selection?.name || {})
+      ?.filter(Boolean)
+      ?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || defaultSelectionText;
 
   const advancedFilterSelection = useMemo(() => {
-    if (!advancedFilters?.length) return <TextBox>None</TextBox>
-    let appliedFiltersStr = ""
-    const entry = advancedFilters[0]
-    const isMultiSelect = MULTISELECT_FILTERS.find(i => i.name === entry.key)
+    if (!advancedFilters?.length) return <TextBox>None</TextBox>;
+    let appliedFiltersStr = "";
+    const entry = advancedFilters[0];
+    const isMultiSelect = MULTISELECT_FILTERS.find((i) => i.name === entry.key);
     if (!!isMultiSelect) {
-      const filterStrings = entry.value.split(STRING_SEPARATOR)
-      const multiselects = MULTISELECT_FILTERS.
-        flatMap(item => item.options)
-        .filter(item => filterStrings.includes(item.value))
-      appliedFiltersStr = multiselects.map(item => item.name).join(", ")
+      const filterStrings = entry.value.split(STRING_SEPARATOR);
+      const multiselects = MULTISELECT_FILTERS.flatMap((item) => item.options).filter((item) =>
+        filterStrings.includes(item.value)
+      );
+      appliedFiltersStr = multiselects.map((item) => item.name).join(", ");
     } else {
-      appliedFiltersStr = entry.value.split(STRING_SEPARATOR).join(", ")
+      appliedFiltersStr = entry.value.split(STRING_SEPARATOR).join(", ");
     }
 
     return (
       <FiltersContainer>
-        {
-          advancedFilters?.slice(0, 1)?.map((item) => (
-            <FilterLabel
-              key={item.key}
-              label={`${item.key} ${item.matcher}`}
-              text={appliedFiltersStr}
-            />
-          ))
-        }
-        {
-          advancedFilters?.length > 1 && (
-            <span>+ {advancedFilters?.length - 1} filters</span>
-          )
-        }
+        {advancedFilters?.slice(0, 1)?.map((item) => (
+          <FilterLabel
+            key={item.key}
+            label={`${item.key} ${item.matcher}`}
+            text={appliedFiltersStr}
+          />
+        ))}
+        {advancedFilters?.length > 1 && <span>+ {advancedFilters?.length - 1} filters</span>}
       </FiltersContainer>
-    )
-  }, [advancedFilters])
+    );
+  }, [advancedFilters]);
 
   const handleSubmit = () => {
     const advancedFiltersMap = advancedFilters?.reduce((acc, item) => {
       return {
         ...acc,
-        ...parseFilterExpressions(item, advancedFilterOptions)
-      }
-    }, {})
-    const params = Object.fromEntries([...searchParams])
+        ...parseFilterExpressions(item, advancedFilterOptions),
+      };
+    }, {});
+    const params = Object.fromEntries([...searchParams]);
     const otherFilters = {
-      ...(!!params[GLOBAL_FILTER_KEYS.CURRENCY_RATE] && { [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: params[GLOBAL_FILTER_KEYS.CURRENCY_RATE] }),
-      ...(!!params[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY]: params[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] }),
-    }
+      ...(!!params[GLOBAL_FILTER_KEYS.CURRENCY_RATE] && {
+        [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: params[GLOBAL_FILTER_KEYS.CURRENCY_RATE],
+      }),
+      ...(!!params[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] && {
+        [GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY]: params[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY],
+      }),
+    };
     const filtersSelected = {
       ...selection.id,
       ...advancedFiltersMap,
-      ...otherFilters
-    }
+      ...otherFilters,
+    };
     onSubmit({
       name,
       filters: filtersSelected,
       isDefault,
-    })
-  }
+    });
+  };
 
   useEffect(() => {
     if (!!filter) {
-      setName(filter.name)
-      toggleDefault(filter.isDefault)
+      setName(filter.name);
+      toggleDefault(filter.isDefault);
     }
-  }, [filter])
+  }, [filter]);
 
   useEffect(() => {
-    if (!!name && (filter?.name !== name)) {
+    if (!!name && filter?.name !== name) {
       if (checkUniqueness(name)) {
-        toggleNameUnique(true)
+        toggleNameUnique(true);
       } else {
-        toggleNameUnique(false)
+        toggleNameUnique(false);
       }
     } else {
-      toggleNameUnique(false)
+      toggleNameUnique(false);
     }
-  }, [name, checkUniqueness, filter])
+  }, [name, checkUniqueness, filter]);
 
-  const disabled = !name || isNameNotUnique
+  const disabled = !name || isNameNotUnique;
 
   return (
     <SaveFiltersContainer>
       <Header>
         <span>{title}</span>
-        <Icon name="close" width="14" height="14" style={{ cursor: 'pointer' }} onClick={onClose} />
+        <Icon name="close" width="14" height="14" style={{ cursor: "pointer" }} onClick={onClose} />
       </Header>
-      <Note>
-        {type === "dashboard" ? MAIN_DBNOTE_TEXT : REPORTS_NOTE_TEXT}
-      </Note>
+      <Note>{type === "dashboard" ? MAIN_DBNOTE_TEXT : REPORTS_NOTE_TEXT}</Note>
       <Body>
         <Inputs>
           <InputContainer>
-            <Label>View name <span style={{ color: "red" }}>&nbsp;*</span></Label>
-            <TextInput
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              autoFocus
-            />
-            {
-              isNameNotUnique && (
-                <ErrorMessage text="Name already exists" />
-              )
-            }
+            <Label>
+              View name <span style={{ color: "red" }}>&nbsp;*</span>
+            </Label>
+            <TextInput value={name} onChange={(e) => setName(e.target.value)} autoFocus />
+            {isNameNotUnique && <ErrorMessage text="Name already exists" />}
           </InputContainer>
           <InputContainer>
-            <Label>Selection <span style={{ color: "red" }}>&nbsp;*</span></Label>
-            <TextBox title={selectionText}>
-              {selectionText}
-            </TextBox>
+            <Label>
+              Selection <span style={{ color: "red" }}>&nbsp;*</span>
+            </Label>
+            <TextBox title={selectionText}>{selectionText}</TextBox>
           </InputContainer>
-          {
-            showAdvancedFilters && (
-              <InputContainer>
-                <Label>Applied filters</Label>
-                {advancedFilterSelection}
-              </InputContainer>
-            )
-          }
+          {showAdvancedFilters && (
+            <InputContainer>
+              <Label>Applied filters</Label>
+              {advancedFilterSelection}
+            </InputContainer>
+          )}
         </Inputs>
         {/* <Selections>
           <Checkbox
@@ -198,10 +198,7 @@ const SaveFilterForm = ({
         </Selections> */}
       </Body>
       <Footer>
-        <Button
-          text="Cancel"
-          onClick={onClose}
-        />
+        <Button text="Cancel" onClick={onClose} />
         <Tooltip text={disabled ? `Enter ${isNameNotUnique ? "unique" : ""} view name` : ""}>
           <Button
             text="Save view"
@@ -215,6 +212,6 @@ const SaveFilterForm = ({
       </Footer>
     </SaveFiltersContainer>
   );
-}
+};
 
 export default SaveFilterForm;

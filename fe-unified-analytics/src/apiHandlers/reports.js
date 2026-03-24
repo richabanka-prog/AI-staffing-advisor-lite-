@@ -5,9 +5,9 @@ import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 export const getReportsData = ({ payload, apiIdentifier, params }) => {
   return unifiedServiceClient.post(`/reports/${apiIdentifier}`, payload, {
     headers: {
-      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
-    params
+    params,
   });
 };
 
@@ -31,9 +31,9 @@ export const getCIFFields = (clientId) => {
 export const downloadReport = ({ payload, apiIdentifier, params }) => {
   return unifiedServiceClient.post(`/reports/${apiIdentifier}/downloads`, payload, {
     headers: {
-      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
     responseType: "blob",
-    params
+    params,
   });
 };

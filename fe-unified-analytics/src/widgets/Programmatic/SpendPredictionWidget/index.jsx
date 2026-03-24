@@ -7,7 +7,7 @@ import {
   Legend,
   LegendsContainer,
   Legends,
-  Header
+  Header,
 } from "./styles";
 
 import Dropdown from "../../../components/common/Dropdown";
@@ -24,15 +24,9 @@ const CUSTOM_OPTION_STYLE = {
   minWidth: "auto",
 };
 
-const SpendPredictionWidget = ({
-  data,
-  config,
-  filters,
-  onFilterChange,
-  onDownload
-}) => {
-  const [selectedFilter, setSelectedFilter] = useState(null)
-  const [timeFilter, setTimeFilter] = useState(null)
+const SpendPredictionWidget = ({ data, config, filters, onFilterChange, onDownload }) => {
+  const [selectedFilter, setSelectedFilter] = useState(null);
+  const [timeFilter, setTimeFilter] = useState(null);
 
   const chartOptions = useMemo(() => {
     if (!!data?.length && !!config && !!filters) {
@@ -41,7 +35,7 @@ const SpendPredictionWidget = ({
         config,
         selectedFilter,
         timeFilter,
-        filters
+        filters,
       });
       return options;
     }
@@ -50,87 +44,69 @@ const SpendPredictionWidget = ({
 
   useEffect(() => {
     if (config?.options?.length && !!config?.optionSelection) {
-      setSelectedFilter(sf => sf || config.options[0]);
+      setSelectedFilter((sf) => sf || config.options[0]);
     }
   }, [config?.options]);
 
   useEffect(() => {
     if (!!config?.timeFilter && !!filters?.timeFilter) {
-      setTimeFilter(TIME_OPTIONS.find(item => item.key === filters.timeFilter))
+      setTimeFilter(TIME_OPTIONS.find((item) => item.key === filters.timeFilter));
     }
-  }, [config?.timeFilter, filters?.timeFilter])
+  }, [config?.timeFilter, filters?.timeFilter]);
 
   return (
     <SpendPredictionWidgetContainer>
       <Header>
         <TitleContainer>
-          {
-            config?.showTitle && <Title text={config?.title} />
-          }
-          {
-            !!config?.optionSelection && (
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={config?.options}
-                selected={selectedFilter}
-                onChange={setSelectedFilter}
-                {...getDropdownOptionsStyles()}
-                customOptionStyle={{ ...CUSTOM_OPTION_STYLE, minWidth: "10rem" }}
-              />
-            )
-          }
-          {
-            !!config?.timeFilter && (
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={TIME_OPTIONS}
-                selected={timeFilter}
-                onChange={(option) => {
-                  if (!!onFilterChange) {
-                    onFilterChange({
-                      field: config?.timeFilterUpdateKey,
-                      value: option.key,
-                    })
-                  }
-                }}
-              />
-            )
-          }
+          {config?.showTitle && <Title text={config?.title} />}
+          {!!config?.optionSelection && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={config?.options}
+              selected={selectedFilter}
+              onChange={setSelectedFilter}
+              {...getDropdownOptionsStyles()}
+              customOptionStyle={{ ...CUSTOM_OPTION_STYLE, minWidth: "10rem" }}
+            />
+          )}
+          {!!config?.timeFilter && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={TIME_OPTIONS}
+              selected={timeFilter}
+              onChange={(option) => {
+                if (!!onFilterChange) {
+                  onFilterChange({
+                    field: config?.timeFilterUpdateKey,
+                    value: option.key,
+                  });
+                }
+              }}
+            />
+          )}
         </TitleContainer>
         <LegendsContainer>
           <Legends>
-            {
-              getLegends(selectedFilter).map((legend) => (
-                <div key={legend.title}>
-                  <Legend>
-                    &nbsp;&nbsp;&nbsp;&nbsp;
-                    {legend.element}
-                    &nbsp;&nbsp; <span>{legend.title}</span>
-                  </Legend>
-                </div>
-              ))
-            }
+            {getLegends(selectedFilter).map((legend) => (
+              <div key={legend.title}>
+                <Legend>
+                  &nbsp;&nbsp;&nbsp;&nbsp;
+                  {legend.element}
+                  &nbsp;&nbsp; <span>{legend.title}</span>
+                </Legend>
+              </div>
+            ))}
           </Legends>
-          {
-            (!!onDownload) && (
-              <WidgetDownload onDownload={onDownload} />
-            )
-          }
+          {!!onDownload && <WidgetDownload onDownload={onDownload} />}
         </LegendsContainer>
       </Header>
       <Body>
-        {
-          !!chartOptions && <Chart options={chartOptions} />
-        }
-        {
-          !chartOptions && (
-            <WidgetEmptyState />
-          )
-        }
+        {!!chartOptions && <Chart options={chartOptions} />}
+        {!chartOptions && <WidgetEmptyState />}
       </Body>
-    </SpendPredictionWidgetContainer >
+    </SpendPredictionWidgetContainer>
   );
 };
 

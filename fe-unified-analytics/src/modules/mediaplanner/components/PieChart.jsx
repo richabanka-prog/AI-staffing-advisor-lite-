@@ -23,34 +23,31 @@ const PieChart = ({ mediaPlanData }) => {
     );
   }
 
-  const { publisherBudgetMap, totalBudget } =
-    mediaPlanData.publisherData.publisherCategoryWiseData;
+  const { publisherBudgetMap, totalBudget } = mediaPlanData.publisherData.publisherCategoryWiseData;
 
   // Transform data for the pie chart
-  const chartData = Object.entries(publisherBudgetMap).map(
-    ([category, budget]) => {
-      // Calculate percentage
-      const percentage = (budget / totalBudget) * 100;
+  const chartData = Object.entries(publisherBudgetMap).map(([category, budget]) => {
+    // Calculate percentage
+    const percentage = (budget / totalBudget) * 100;
 
-      // Format category name for display
-      let displayName;
-      if (category === "JobBoard") {
-        displayName = "Job-boards";
-      } else if (category === "SocialMedia") {
-        displayName = "Social media";
-      } else {
-        displayName = category;
-      }
-
-      return {
-        name: displayName,
-        y: percentage,
-        value: budget,
-        category: category,
-        percentage: percentage,
-      };
+    // Format category name for display
+    let displayName;
+    if (category === "JobBoard") {
+      displayName = "Job-boards";
+    } else if (category === "SocialMedia") {
+      displayName = "Social media";
+    } else {
+      displayName = category;
     }
-  );
+
+    return {
+      name: displayName,
+      y: percentage,
+      value: budget,
+      category: category,
+      percentage: percentage,
+    };
+  });
 
   // Sort data by percentage (descending)
   chartData.sort((a, b) => b.percentage - a.percentage);
@@ -75,9 +72,7 @@ const PieChart = ({ mediaPlanData }) => {
     tooltip: {
       formatter: function () {
         return (
-          `${this.series.name}: <b>${this.point.percentage.toFixed(
-            1
-          )}%</b><br/>` +
+          `${this.series.name}: <b>${this.point.percentage.toFixed(1)}%</b><br/>` +
           `Budget: <b>${formatCurrency(this.point.value, "USD", "en-US")}</b>`
         );
       },
@@ -215,8 +210,8 @@ const PieChart = ({ mediaPlanData }) => {
       >
         <HelpIcon sx={{ color: "icon.dark", fontSize: 14 }} />
         <Typography variant="body2Medium" color="text.darker">
-          Social media includes Instagram, Tiktok and other platforms
-          region-wise and Others include Display-ADs etc
+          Social media includes Instagram, Tiktok and other platforms region-wise and Others include
+          Display-ADs etc
         </Typography>
       </Box>
     </>

@@ -18,9 +18,7 @@ import {
 import Icon from "../../../../components/common/Icon";
 import Title from "../../../../components/common/Title";
 
-
 const OverviewWidget = ({ data }) => {
-
   const parsedData = useMemo(() => {
     return Object.entries(data).map(([key, value]) => {
       return {
@@ -28,9 +26,9 @@ const OverviewWidget = ({ data }) => {
         value: value.current_month,
         icon: value.icon,
         diff: value.diff,
-      }
-    })
-  }, [data])
+      };
+    });
+  }, [data]);
 
   return (
     <OverviewWidgetContainer>
@@ -39,27 +37,21 @@ const OverviewWidget = ({ data }) => {
       </Header>
       <Body>
         <StatsContainer>
-          {
-            parsedData.map((item) => (
-              <Stat key={item.title}>
-                <StatDescription>
-                  <Icon name={item.icon} />
-                  <StatTitle>
-                    <Label>{item.title}</Label>
-                    <CalulatedInfo>
-                      <Icon name={item.diff > 0 ? "greenUp" : "redDown"} height="5" width="10" />
-                      <Description>{Math.abs(item.diff)} from last month</Description>
-                    </CalulatedInfo>
-                  </StatTitle>
-                </StatDescription>
-                <StatValue>
-                  {
-                    item?.value || <EmptyData>No data</EmptyData>
-                  }
-                </StatValue>
-              </Stat>
-            ))
-          }
+          {parsedData.map((item) => (
+            <Stat key={item.title}>
+              <StatDescription>
+                <Icon name={item.icon} />
+                <StatTitle>
+                  <Label>{item.title}</Label>
+                  <CalulatedInfo>
+                    <Icon name={item.diff > 0 ? "greenUp" : "redDown"} height="5" width="10" />
+                    <Description>{Math.abs(item.diff)} from last month</Description>
+                  </CalulatedInfo>
+                </StatTitle>
+              </StatDescription>
+              <StatValue>{item?.value || <EmptyData>No data</EmptyData>}</StatValue>
+            </Stat>
+          ))}
         </StatsContainer>
       </Body>
     </OverviewWidgetContainer>

@@ -1,110 +1,102 @@
-import TimeDistributionWidget from "../../../../widgets/common/TimeDistributionWidget"
-import TableWidget from "../../../../widgets/Programmatic/TableWidget"
+import TimeDistributionWidget from "../../../../widgets/common/TimeDistributionWidget";
+import TableWidget from "../../../../widgets/Programmatic/TableWidget";
 
-import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants"
+import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 
-const TITLE = "Time distribution"
-const MAIN_WIDGET_IDENTIFIER = "time_distribution"
-const FILTER_WIDGET_IDENTIFIER = "time"
-const WIDGET_IDENTIFIER_GRAPH = "time_distribution_detailed_insights_graph"
-const WIDGET_IDENTIFIER_TABLE = "time_distribution_detailed_insights_table"
+const TITLE = "Time distribution";
+const MAIN_WIDGET_IDENTIFIER = "time_distribution";
+const FILTER_WIDGET_IDENTIFIER = "time";
+const WIDGET_IDENTIFIER_GRAPH = "time_distribution_detailed_insights_graph";
+const WIDGET_IDENTIFIER_TABLE = "time_distribution_detailed_insights_table";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "timeDistributionFilter", localKey: "statsDisplayParameter" },
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
-]
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+];
 
-export const buildQueryKey = ({
-  advancedFilterOptions,
-  filters,
-  type = "graph"
-}) => {
-  if (!filters) return null
+export const buildQueryKey = ({ advancedFilterOptions, filters, type = "graph" }) => {
+  if (!filters) return null;
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   const identifier = (() => {
-    let id = MAIN_WIDGET_IDENTIFIER
-    if (type === "graph") id = WIDGET_IDENTIFIER_GRAPH
-    if (type === "table") id = WIDGET_IDENTIFIER_TABLE
-    if (type === "filter") id = FILTER_WIDGET_IDENTIFIER
-    id = `${id}_${type}}`
-    return id
-  })()
+    let id = MAIN_WIDGET_IDENTIFIER;
+    if (type === "graph") id = WIDGET_IDENTIFIER_GRAPH;
+    if (type === "table") id = WIDGET_IDENTIFIER_TABLE;
+    if (type === "filter") id = FILTER_WIDGET_IDENTIFIER;
+    id = `${id}_${type}}`;
+    return id;
+  })();
 
-  if (type === "filter") return [identifier, filterMap]
+  if (type === "filter") return [identifier, filterMap];
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
-  return [identifier, filterMap]
-}
+  return [identifier, filterMap];
+};
 
-export const buildPayload = ({
-  filters,
-  advancedFilterOptions,
-  type = "graph"
-}) => {
-  if (!filters) return null
+export const buildPayload = ({ filters, advancedFilterOptions, type = "graph" }) => {
+  if (!filters) return null;
 
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
   if (type === "filter") {
-    filterMap["widgetFilter"] = FILTER_WIDGET_IDENTIFIER
+    filterMap["widgetFilter"] = FILTER_WIDGET_IDENTIFIER;
   }
 
   return {
     filters: filterMap,
-  }
-}
+  };
+};
 
 export const buildFilterProps = ({ filters, config }) => {
-  if (!filters) return null
+  if (!filters) return null;
 
-  const filterTargets = config?.filterTargets || []
-  const metricFilter = ["timeDistributionFilter"]
+  const filterTargets = config?.filterTargets || [];
+  const metricFilter = ["timeDistributionFilter"];
 
   const filterProps = filterTargets.reduce((acc, item) => {
     if (!!filters[item.globalKey]) {
-      acc[item.localKey] = filters[item.globalKey]
+      acc[item.localKey] = filters[item.globalKey];
     }
     if (item.localKey === "metrics") {
-      acc.metric = filters?.[metricFilter]
-      acc.columns = [filters?.[metricFilter]]
+      acc.metric = filters?.[metricFilter];
+      acc.columns = [filters?.[metricFilter]];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
-  return filterProps
-}
+  return filterProps;
+};
 
 export const FILTER_CONFIG = {
   title: "Performance metrics",
@@ -122,112 +114,112 @@ export const FILTER_CONFIG = {
       name: "Spend",
     },
   ],
-}
+};
 
 export const WIDGET_CONFIG = {
-  "showTitle": false,
-  "title": "Time distribution on",
-  "optionSelection": false,
-  "viewMore": false,
-  "timeSlotKey": "Time Split",
-  "filterTargets": [
+  showTitle: false,
+  title: "Time distribution on",
+  optionSelection: false,
+  viewMore: false,
+  timeSlotKey: "Time Split",
+  filterTargets: [
     {
-      "globalKey": "weekStartDay",
-      "localKey": "weekStartDay"
+      globalKey: "weekStartDay",
+      localKey: "weekStartDay",
     },
     {
-      "localKey": "metrics"
-    }
+      localKey: "metrics",
+    },
   ],
-}
+};
 
 export const TABLE_CONFIG = {
-  "pagination": false,
-  "fillEmptyRows": true,
-  "dynamicRows": false,
-  "dynamicColumns": false,
-  "titleKey": "Dimension Selected",
-  "currencyKey": "Currency",
-  "columns": [
+  pagination: false,
+  fillEmptyRows: true,
+  dynamicRows: false,
+  dynamicColumns: false,
+  titleKey: "Dimension Selected",
+  currencyKey: "Currency",
+  columns: [
     {
-      "title": "Time vs Day",
-      "key": "Time Split",
+      title: "Time vs Day",
+      key: "Time Split",
     },
     {
-      "title": "Sunday",
-      "key": "Sunday",
-      "applyPrefix": true,
-      "type": "number"
+      title: "Sunday",
+      key: "Sunday",
+      applyPrefix: true,
+      type: "number",
     },
     {
-      "title": "Monday",
-      "key": "Monday",
-      "applyPrefix": true,
-      "type": "number"
+      title: "Monday",
+      key: "Monday",
+      applyPrefix: true,
+      type: "number",
     },
     {
-      "title": "Tuesday",
-      "key": "Tuesday",
-      "applyPrefix": true,
-      "type": "number"
+      title: "Tuesday",
+      key: "Tuesday",
+      applyPrefix: true,
+      type: "number",
     },
     {
-      "title": "Wednesday",
-      "key": "Wednesday",
-      "applyPrefix": true,
-      "type": "number"
+      title: "Wednesday",
+      key: "Wednesday",
+      applyPrefix: true,
+      type: "number",
     },
     {
-      "title": "Thursday",
-      "key": "Thursday",
-      "applyPrefix": true,
-      "type": "number"
+      title: "Thursday",
+      key: "Thursday",
+      applyPrefix: true,
+      type: "number",
     },
     {
-      "title": "Friday",
-      "key": "Friday",
-      "applyPrefix": true,
-      "type": "number"
+      title: "Friday",
+      key: "Friday",
+      applyPrefix: true,
+      type: "number",
     },
     {
-      "title": "Saturday",
-      "key": "Saturday",
-      "applyPrefix": true,
-      "type": "number"
-    }
+      title: "Saturday",
+      key: "Saturday",
+      applyPrefix: true,
+      type: "number",
+    },
   ],
-  "filterTargets": [
+  filterTargets: [
     {
-      "localKey": "metrics"
-    }
+      localKey: "metrics",
+    },
   ],
-  "units": [
+  units: [
     {
-      "name": "spend",
-      "type": "currency"
+      name: "spend",
+      type: "currency",
     },
     {
-      "name": "cta",
-      "type": "percentage"
+      name: "cta",
+      type: "percentage",
     },
     {
-      "name": "cpc",
-      "type": "currency"
+      name: "cpc",
+      type: "currency",
     },
     {
-      "name": "cpa",
-      "type": "currency"
+      name: "cpa",
+      type: "currency",
     },
     {
-      "name": "cph",
-      "type": "currency"
+      name: "cph",
+      type: "currency",
     },
     {
-      "name": "ath",
-      "type": "percentage"
-    }
-  ]
-}
+      name: "ath",
+      type: "percentage",
+    },
+  ],
+};
 
 export const TIME_DISTRIBUTION_CONFIG_MAP = {
   title: TITLE,
@@ -238,11 +230,11 @@ export const TIME_DISTRIBUTION_CONFIG_MAP = {
   },
   components: {
     graph: TimeDistributionWidget,
-    table: TableWidget
+    table: TableWidget,
   },
   buildQueryKey,
   buildPayload,
   buildFilterProps,
   identifierKey: MAIN_WIDGET_IDENTIFIER,
-  downloadedFileName: "Time distribution"
-}
+  downloadedFileName: "Time distribution",
+};

@@ -1,18 +1,18 @@
 import LineChartWidget from "../../../../../../widgets/common/LineChartWidget";
 
-const WIDGET_IDENTIFIER = "predictive_analytics_affected_orders_nested"
+const WIDGET_IDENTIFIER = "predictive_analytics_affected_orders_nested";
 
 export const CONFIG = {
-  "showTitle": true,
-  "title": "Affected orders per day",
+  showTitle: true,
+  title: "Affected orders per day",
   xAxisKey: "Event Date",
   yAxisKey: "Affected Orders",
   color: "#525DC2",
-  yAxisLabel: "No of orders"
-}
+  yAxisLabel: "No of orders",
+};
 
 export const TIMELINE_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: LineChartWidget,
-  config: CONFIG
-}
+  config: CONFIG,
+};

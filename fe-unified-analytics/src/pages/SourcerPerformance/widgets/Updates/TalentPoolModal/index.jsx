@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
-import Modal from '../../../../../components/common/Modal';
-import Button from '../../../../../components/common/Button';
-import Checkbox from '../../../../../components/common/Checkbox';
-import Icon from '../../../../../components/common/Icon';
+import Modal from "../../../../../components/common/Modal";
+import Button from "../../../../../components/common/Button";
+import Checkbox from "../../../../../components/common/Checkbox";
+import Icon from "../../../../../components/common/Icon";
 import {
   ModalBody,
   Header,
@@ -21,35 +21,34 @@ import {
   CandidateExperience,
   MatchCell,
   Footer,
-} from './styles';
+} from "./styles";
 
 const TalentPoolModal = ({ isOpen, onClose, candidates, className }) => {
   const [selectedCandidates, setSelectedCandidates] = useState([]);
 
   const handleSelectCandidate = (candidateId) => {
-    setSelectedCandidates(prev =>
-      prev.includes(candidateId)
-        ? prev.filter(id => id !== candidateId)
-        : [...prev, candidateId]
+    setSelectedCandidates((prev) =>
+      prev.includes(candidateId) ? prev.filter((id) => id !== candidateId) : [...prev, candidateId]
     );
   };
 
   const handleSelectAll = (e) => {
     if (e.target.checked) {
-      setSelectedCandidates(candidates.map(c => c.id));
+      setSelectedCandidates(candidates.map((c) => c.id));
     } else {
       setSelectedCandidates([]);
     }
   };
 
   return (
-    <Modal onClose={onClose} className={className} position='center'>
+    <Modal onClose={onClose} className={className} position="center">
       <ModalBody>
         <Header>
           <div>
             <Title>Talent pool matching candidates</Title>
             <Description>
-              Review {candidates.length} matching candidates found in your talent pool before external sourcing.
+              Review {candidates.length} matching candidates found in your talent pool before
+              external sourcing.
             </Description>
           </div>
           {/* <Actions>
@@ -65,8 +64,8 @@ const TalentPoolModal = ({ isOpen, onClose, candidates, className }) => {
                   <Checkbox
                     checked={selectedCandidates.length === candidates.length}
                     onChange={(e) => {
-                      console.log({ e })
-                      handleSelectAll(e)
+                      console.log({ e });
+                      handleSelectAll(e);
                     }}
                   />
                 </TableHeader>
@@ -77,7 +76,7 @@ const TalentPoolModal = ({ isOpen, onClose, candidates, className }) => {
               </TableRow>
             </TableHead>
             <TableBody>
-              {candidates.map(candidate => (
+              {candidates.map((candidate) => (
                 <TableRow key={candidate.name}>
                   <TableCell>
                     <Checkbox
@@ -111,4 +110,4 @@ const TalentPoolModal = ({ isOpen, onClose, candidates, className }) => {
   );
 };
 
-export default TalentPoolModal; 
+export default TalentPoolModal;

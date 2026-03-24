@@ -1,12 +1,12 @@
-import React from 'react';
+import React from "react";
 
-import { TabFilterContainer, Option, Text } from './styles'
+import { TabFilterContainer, Option, Text } from "./styles";
 
 const TabFilter = ({ options, selected, onChange }) => {
   return (
     <TabFilterContainer>
-      {
-        !!options && options.map((option) => (
+      {!!options &&
+        options.map((option) => (
           <Option
             active={selected?.key === option.key}
             key={option.key}
@@ -16,10 +16,9 @@ const TabFilter = ({ options, selected, onChange }) => {
           >
             <Text active={selected?.key === option.key}>{option.display}</Text>
           </Option>
-        ))
-      }
+        ))}
     </TabFilterContainer>
   );
-}
+};
 
 export default TabFilter;

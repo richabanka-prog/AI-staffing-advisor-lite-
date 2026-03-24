@@ -7,8 +7,6 @@ export { REGION_HEALTH_DISTRIBUTION_CONFIG_MAP } from "./RegionHealthDistributio
 export { RECRUITER_CAPACITY_CONFIG_MAP } from "./RecruiterCapacity";
 export { DATE_RANGE_CONFIG_MAP } from "./DateRange";
 
-
-
 export { MANAGER_OVERVIEW_CONFIG_MAP } from "./ManagerBuilders/ManagerOverview";
 export { MANAGER_ORDERS_OVERVIEW_CONFIG_MAP } from "./ManagerBuilders/ManagerOrdersOverview";
 export { MANAGER_PERFORMANCE_OVERVIEW_CONFIG_MAP } from "./ManagerBuilders/ManagerPerformanceOverview";

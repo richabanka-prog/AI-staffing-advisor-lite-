@@ -11,7 +11,7 @@ export const TableWidgetContainer = styled.div`
 export const Header = styled.div`
   display: flex;
   align-items: center;
-  justify-content: ${({ hasSearch }) => hasSearch ? "space-between" : "flex-end"};
+  justify-content: ${({ hasSearch }) => (hasSearch ? "space-between" : "flex-end")};
   flex: 1;
   gap: 1rem;
 `;

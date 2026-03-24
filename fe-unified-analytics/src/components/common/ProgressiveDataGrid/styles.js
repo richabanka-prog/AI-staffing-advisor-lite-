@@ -33,5 +33,4 @@ export const LabelText = styled.div`
   word-break: break-word;
 `;
 
-export const LabelTextContainer = styled.div`
-`
+export const LabelTextContainer = styled.div``;

@@ -21,10 +21,7 @@ export const RISK_CONFIG_MAP = {
     const category = insight?.Category;
     return {
       ...CONFIG,
-      title:
-        category === "client"
-          ? "Client order performance"
-          : "Cost center order performance",
+      title: category === "client" ? "Client order performance" : "Cost center order performance",
       legends: [
         { label: "High risk orders", color: "#FB5C5B", key: "HIGH_RISK" },
         {

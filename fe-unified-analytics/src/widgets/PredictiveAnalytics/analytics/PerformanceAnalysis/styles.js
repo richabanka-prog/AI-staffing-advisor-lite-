@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const PerformanceAnalysisContainer = styled.div`
   background-color: #fff;
@@ -9,7 +9,7 @@ export const PerformanceAnalysisContainer = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "2rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "2rem")};
 `;
 export const Header = styled.div`
   display: flex;
@@ -36,11 +36,11 @@ export const LegendLabel = styled.span`
   font-weight: 400;
   color: #718096;
 `;
-export const Bullet = styled.div` 
+export const Bullet = styled.div`
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background-color: ${props => props.color};
+  background-color: ${(props) => props.color};
   opacity: 0.7;
 `;
 export const Body = styled.div`

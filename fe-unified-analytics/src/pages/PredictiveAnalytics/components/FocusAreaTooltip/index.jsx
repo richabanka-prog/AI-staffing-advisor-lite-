@@ -69,7 +69,7 @@ const FocusAreaTooltip = ({ title, description, children }) => {
           )}
         </TooltipPanel>
       </div>,
-      document.body,
+      document.body
     );
 
   return (

@@ -1,8 +1,8 @@
 /* eslint-disable no-fallthrough */
-import React, { Component } from 'react';
-import PropTypes from 'prop-types';
-import classnames from 'classnames';
-import { startOfDay, format, isSameDay, isAfter, isBefore, endOfDay } from 'date-fns';
+import React, { Component } from "react";
+import PropTypes from "prop-types";
+import classnames from "classnames";
+import { startOfDay, format, isSameDay, isAfter, isBefore, endOfDay } from "date-fns";
 
 class DayCell extends Component {
   constructor(props, context) {
@@ -14,14 +14,14 @@ class DayCell extends Component {
     };
   }
 
-  handleKeyEvent = event => {
+  handleKeyEvent = (event) => {
     const { day, onMouseDown, onMouseUp } = this.props;
     if ([13 /* space */, 32 /* enter */].includes(event.keyCode)) {
-      if (event.type === 'keydown') onMouseDown(day);
+      if (event.type === "keydown") onMouseDown(day);
       else onMouseUp(day);
     }
   };
-  handleMouseEvent = event => {
+  handleMouseEvent = (event) => {
     const { day, disabled, onPreviewChange, onMouseEnter, onMouseDown, onMouseUp } = this.props;
     const stateChanges = {};
     if (disabled) {
@@ -30,25 +30,25 @@ class DayCell extends Component {
     }
 
     switch (event.type) {
-      case 'mouseenter':
+      case "mouseenter":
         onMouseEnter(day);
         onPreviewChange(day);
         stateChanges.hover = true;
         break;
-      case 'blur':
-      case 'mouseleave':
+      case "blur":
+      case "mouseleave":
         stateChanges.hover = false;
         break;
-      case 'mousedown':
+      case "mousedown":
         stateChanges.active = true;
         onMouseDown(day);
         break;
-      case 'mouseup':
+      case "mouseup":
         event.stopPropagation();
         stateChanges.active = false;
         onMouseUp(day);
         break;
-      case 'focus':
+      case "focus":
         onPreviewChange(day);
         break;
     }
@@ -104,7 +104,7 @@ class DayCell extends Component {
   };
   renderSelectionPlaceholders = () => {
     const { styles, ranges, day } = this.props;
-    if (this.props.displayMode === 'date') {
+    if (this.props.displayMode === "date") {
       let isSelected = isSameDay(this.props.day, this.props.date);
       return isSelected ? (
         <span className={styles.selected} style={{ color: this.props.color }} />
@@ -166,14 +166,14 @@ class DayCell extends Component {
         onKeyUp={this.handleKeyEvent}
         className={this.getClassNames(this.props.styles)}
         {...(this.props.disabled || this.props.isPassive ? { tabIndex: -1 } : {})}
-        style={{ color: this.props.color }}>
+        style={{ color: this.props.color }}
+      >
         {this.renderSelectionPlaceholders()}
         {this.renderPreviewPlaceholder()}
         <span className={this.props.styles.dayNumber}>
-          {
-            dayContentRenderer?.(this.props.day) ||
+          {dayContentRenderer?.(this.props.day) || (
             <span>{format(this.props.day, this.props.dayDisplayFormat)}</span>
-          }
+          )}
         </span>
       </button>
     );
@@ -213,7 +213,7 @@ DayCell.propTypes = {
   isStartOfMonth: PropTypes.bool,
   isEndOfMonth: PropTypes.bool,
   color: PropTypes.string,
-  displayMode: PropTypes.oneOf(['dateRange', 'date']),
+  displayMode: PropTypes.oneOf(["dateRange", "date"]),
   styles: PropTypes.object,
   onMouseDown: PropTypes.func,
   onMouseUp: PropTypes.func,

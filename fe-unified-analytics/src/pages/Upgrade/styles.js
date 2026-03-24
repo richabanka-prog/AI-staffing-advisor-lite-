@@ -5,12 +5,12 @@ export const UpgradeContainer = styled.div`
   width: 100%;
   height: calc(100vh - 3.4rem);
   overflow: auto;
-`
+`;
 export const Wrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2rem;
-`
+`;
 export const HeroContainer = styled.div`
   display: flex;
   gap: 5rem;
@@ -19,17 +19,17 @@ export const HeroContainer = styled.div`
   border-top: none;
   border-left: none;
   border-right: none;
-  border-image: radial-gradient(#9A9A9A, #F1F1F1) 1;
-`
+  border-image: radial-gradient(#9a9a9a, #f1f1f1) 1;
+`;
 export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
   flex: 3;
   padding: 2rem;
-`
+`;
 export const Title = styled.div`
-  color: #D4980E;
+  color: #d4980e;
   font-weight: 600;
   font-size: 1.2rem;
   display: flex;
@@ -39,31 +39,31 @@ export const Title = styled.div`
   span {
     padding-top: 0.2rem;
   }
-`
+`;
 export const EntityText = styled.div`
-  color: #3D4759;
+  color: #3d4759;
   font-weight: 400;
   font-size: 1.2rem;
   padding-top: 0.5rem;
-`
+`;
 export const HeroText = styled.div`
   color: #111928;
   font-weight: 600;
   font-size: 1.6rem;
   padding-top: 0.8rem;
-`
+`;
 export const Subtext = styled.div`
   color: #637381;
   font-weight: 400;
   font-size: 0.9rem;
   line-height: 1.2rem;
-`
+`;
 export const ButtonsContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
   padding-top: 2.5rem;
-`
+`;
 export const ImageContainer = styled.div`
   display: flex;
   flex: 5;
@@ -71,7 +71,7 @@ export const ImageContainer = styled.div`
   height: 600px;
   padding-right: 2rem;
   border-radius: 0.4rem;
-  @keyframes slideVertical { 
+  @keyframes slideVertical {
     from {
       transform: translateY(0px);
     }
@@ -81,24 +81,24 @@ export const ImageContainer = styled.div`
   }
 
   ${(props) =>
-    !!props.slide ?
-      css`
-      img {
-        --imageHeight: 400px;
-        height: calc(var(--imageHeight) * 2);
-        animation: slideVertical 10s linear infinite;
-        object-fit: cover;
-        width: 100%;
-    }
-    ` :
-      css`
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-    `}
-`
+    !!props.slide
+      ? css`
+          img {
+            --imageHeight: 400px;
+            height: calc(var(--imageHeight) * 2);
+            animation: slideVertical 10s linear infinite;
+            object-fit: cover;
+            width: 100%;
+          }
+        `
+      : css`
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+          }
+        `}
+`;
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
@@ -114,7 +114,6 @@ export const ContentContainer = styled.div`
     }
   }
 
-
   .scroller__inner {
     padding-block: 1rem;
     display: flex;
@@ -124,13 +123,7 @@ export const ContentContainer = styled.div`
 
   .scroller[data-animated="true"] {
     overflow: hidden;
-    -webkit-mask: linear-gradient(
-      90deg,
-      transparent,
-      white 10%,
-      white 90%,
-      transparent
-    );
+    -webkit-mask: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
     mask: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
   }
 
@@ -140,7 +133,7 @@ export const ContentContainer = styled.div`
     flex-wrap: nowrap;
     animation: scroll 40s forwards linear infinite;
   }
-`
+`;
 export const ContentTextContainer = styled.div`
   display: flex;
   flex-direction: column;
@@ -149,10 +142,10 @@ export const ContentTextContainer = styled.div`
   justify-content: center;
   padding: 1rem 25%;
   text-align: center;
-`
+`;
 export const VideoContainer = styled.div`
   flex: 1;
   margin: 1rem 2rem;
   border-radius: 0.5rem;
   overflow: hidden;
-`
+`;

@@ -4,7 +4,7 @@ export const StatWithChartWidgetContainer = styled.div`
   background: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "1.4rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "1.4rem")};
   padding: 20px 24px;
   height: 100%;
 `;
@@ -32,10 +32,10 @@ export const Title = styled.h4`
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: ${props => props.maxWidth ? `${props.maxWidth}px` : "100%"};
+  max-width: ${(props) => (props.maxWidth ? `${props.maxWidth}px` : "100%")};
 `;
 export const Value = styled.h2`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 1.1rem;
   font-weight: 700;
   width: auto;
@@ -52,4 +52,4 @@ export const Change = styled.div`
     margin-top: 0.4rem;
   }
 `;
-export const ChartContainer = styled.div``
+export const ChartContainer = styled.div``;

@@ -6,9 +6,7 @@ const GenderDiversity = ({ data }) => {
   const femaleCandidates = data?.["Female Candidates"];
   const maleCandidates = data?.["Male Candidates"];
   const totalCandidates = femaleCandidates + maleCandidates;
-  const femalePercentage = Math.round(
-    (femaleCandidates / totalCandidates) * 100
-  );
+  const femalePercentage = Math.round((femaleCandidates / totalCandidates) * 100);
   const malePercentage = 100 - femalePercentage;
   return (
     <Box
@@ -45,9 +43,7 @@ const GenderDiversity = ({ data }) => {
           >
             <Box>
               <Typography variant="h4" color="#3D4759">
-                {femalePercentage
-                  ? `${formatNumber(femalePercentage)}%`
-                  : "N/A"}
+                {femalePercentage ? `${formatNumber(femalePercentage)}%` : "N/A"}
               </Typography>
               <Typography variant="body1Regular" color="text.dark">
                 Female

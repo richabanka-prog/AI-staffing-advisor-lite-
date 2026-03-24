@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState } from "react";
 import {
   ResponseConfidenceAnalysisWidgetContainer,
   HeaderContainer,
@@ -15,24 +15,31 @@ import {
   Value,
   Footer,
   DetailedInsightsContainer,
-  TitleContainer
-} from './styles';
-import Title from '../../../../../components/common/Title';
-import Chart from '../../../../../components/common/Chart';
-import { constructPieChartOptions, constructLineChartOptions, getLegends } from './helpers';
-import WidgetEmptyState from '../../../../../components/common/WidgetEmptyState';
+  TitleContainer,
+} from "./styles";
+import Title from "../../../../../components/common/Title";
+import Chart from "../../../../../components/common/Chart";
+import { constructPieChartOptions, constructLineChartOptions, getLegends } from "./helpers";
+import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState";
 // import DetailedInsights from '../../../../../components/common/DetailedInsights';
-import WidgetDownload from '../../../../../components/common/WidgetDownload';
-import Tooltip from '../../../../../components/common/Tooltip';
-import Icon from '../../../../../components/common/Icon';
+import WidgetDownload from "../../../../../components/common/WidgetDownload";
+import Tooltip from "../../../../../components/common/Tooltip";
+import Icon from "../../../../../components/common/Icon";
 
-const DonutWithLineChart = ({ config, data, uiConfig, onDetailedInsights, filters, onDownload }) => {
+const DonutWithLineChart = ({
+  config,
+  data,
+  uiConfig,
+  onDetailedInsights,
+  filters,
+  onDownload,
+}) => {
   const [isInfoOpen, toggleInfo] = useState(false);
   const pieChartOptions = useMemo(() => {
     return constructPieChartOptions({
       data,
       config: config?.pieChartConfig,
-      uiConfig
+      uiConfig,
     });
   }, [data, config?.pieChartConfig, uiConfig]);
 
@@ -40,7 +47,7 @@ const DonutWithLineChart = ({ config, data, uiConfig, onDetailedInsights, filter
     return constructLineChartOptions({
       data,
       config: config?.lineChartConfig,
-      uiConfig
+      uiConfig,
     });
   }, [data, config?.lineChartConfig, uiConfig]);
 
@@ -52,37 +59,42 @@ const DonutWithLineChart = ({ config, data, uiConfig, onDetailedInsights, filter
         <TitleContainer>
           {config?.showTitle && <Title text={config?.title || ""} />}
           {!!config?.infoText && (
-            <Tooltip text={config?.infoText} position={config?.tooltipStyle?.position} tooltipStyle={config?.tooltipStyle}>
+            <Tooltip
+              text={config?.infoText}
+              position={config?.tooltipStyle?.position}
+              tooltipStyle={config?.tooltipStyle}
+            >
               <Icon name="info" height={14} width={14} />
             </Tooltip>
           )}
         </TitleContainer>
       </HeaderContainer>
       <Body>
-        {!!data?.length && <ChartsContainer>
-          <PieChartSection>
-            {!!pieChartOptions && <Chart options={pieChartOptions} />}
-            <LegendsContainer>
-              {
-                !!legends?.length &&
-                legends.map((legend) => (
-                  <Legend key={legend.label}>
-                    <Marker color={legend.color} />
-                    <LegendContent>
-                      <Value>{legend.value} ({legend.percentage}%)</Value>
-                      <Label>{legend.label}</Label>
-                    </LegendContent>
-                  </Legend>
-                ))}
-            </LegendsContainer>
-          </PieChartSection>
-          <LineChartSection>
-            {config?.lineChartConfig?.showTitle && (
-              <Title text={config.lineChartConfig.title} />
-            )}
-            {lineChartOptions && <Chart options={lineChartOptions} />}
-          </LineChartSection>
-        </ChartsContainer>}
+        {!!data?.length && (
+          <ChartsContainer>
+            <PieChartSection>
+              {!!pieChartOptions && <Chart options={pieChartOptions} />}
+              <LegendsContainer>
+                {!!legends?.length &&
+                  legends.map((legend) => (
+                    <Legend key={legend.label}>
+                      <Marker color={legend.color} />
+                      <LegendContent>
+                        <Value>
+                          {legend.value} ({legend.percentage}%)
+                        </Value>
+                        <Label>{legend.label}</Label>
+                      </LegendContent>
+                    </Legend>
+                  ))}
+              </LegendsContainer>
+            </PieChartSection>
+            <LineChartSection>
+              {config?.lineChartConfig?.showTitle && <Title text={config.lineChartConfig.title} />}
+              {lineChartOptions && <Chart options={lineChartOptions} />}
+            </LineChartSection>
+          </ChartsContainer>
+        )}
         {!data?.length && <WidgetEmptyState />}
       </Body>
     </ResponseConfidenceAnalysisWidgetContainer>
@@ -90,4 +102,3 @@ const DonutWithLineChart = ({ config, data, uiConfig, onDetailedInsights, filter
 };
 
 export default DonutWithLineChart;
-

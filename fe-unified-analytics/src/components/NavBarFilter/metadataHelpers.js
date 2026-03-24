@@ -10,10 +10,16 @@ import {
   OVERVIEW_IDENTIFIERS,
   MARKET_INSIGHTS_IDENTIFIERS,
   COMPETITOR_INSIGHTS_IDENTIFIERS,
-  REPORTS_IDENTIFIERS
-} from "../../constants/AppConstants"
-import { CAREER_SITE_ROUTE_IDENTIFIER, CRM_ROUTE_IDENTIFIER, PROGRAMMATIC_REPORT_ROUTE_IDENTIFIER, REPORTS_ROUTE_IDENTIFIER, SOCIAL_ANALYTICS_ROUTE_IDENTIFIER } from "../../constants/AppRoutes"
-import { DROPDOWN_ENTITY } from "./helpers"
+  REPORTS_IDENTIFIERS,
+} from "../../constants/AppConstants";
+import {
+  CAREER_SITE_ROUTE_IDENTIFIER,
+  CRM_ROUTE_IDENTIFIER,
+  PROGRAMMATIC_REPORT_ROUTE_IDENTIFIER,
+  REPORTS_ROUTE_IDENTIFIER,
+  SOCIAL_ANALYTICS_ROUTE_IDENTIFIER,
+} from "../../constants/AppRoutes";
+import { DROPDOWN_ENTITY } from "./helpers";
 
 const getProgrammaticMetadata = ({
   accountOptions,
@@ -24,7 +30,7 @@ const getProgrammaticMetadata = ({
   setNavFilters,
   setSearchValue,
   setCurrentEntity,
-  navFilters
+  navFilters,
 }) => {
   return {
     [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: {
@@ -38,13 +44,13 @@ const getProgrammaticMetadata = ({
           [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
           [GLOBAL_FILTER_KEYS.CLIENT_ID]: "",
           [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: ""
-        })
-        setSearchValue("")
+          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: "",
+        });
+        setSearchValue("");
         if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID)
+          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID);
         }
-      }
+      },
     },
     [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: {
       title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
@@ -53,29 +59,29 @@ const getProgrammaticMetadata = ({
       selected: navFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       back: GLOBAL_FILTER_KEYS.ACCOUNT_ID,
       onSelect: (opt) => {
-        setNavFilters(nf => ({
+        setNavFilters((nf) => ({
           ...nf,
           [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
           [GLOBAL_FILTER_KEYS.CLIENT_ID]: "",
           [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: ""
-        }))
-        setSearchValue("")
+          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: "",
+        }));
+        setSearchValue("");
         if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.CLIENT_ID)
+          setCurrentEntity(GLOBAL_FILTER_KEYS.CLIENT_ID);
         }
       },
       onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(GLOBAL_FILTER_KEYS.ACCOUNT_ID)
-        setNavFilters(nf => ({
+        setSearchValue("");
+        setCurrentEntity(GLOBAL_FILTER_KEYS.ACCOUNT_ID);
+        setNavFilters((nf) => ({
           ...nf,
           [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
           [GLOBAL_FILTER_KEYS.CLIENT_ID]: "",
           [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: ""
-        }))
-      }
+          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: "",
+        }));
+      },
     },
     [GLOBAL_FILTER_KEYS.CLIENT_ID]: {
       title: DROPDOWN_ENTITY.CLIENT,
@@ -84,27 +90,27 @@ const getProgrammaticMetadata = ({
       selected: navFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
       back: GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
       onSelect: (opt) => {
-        setNavFilters(nf => ({
+        setNavFilters((nf) => ({
           ...nf,
           [GLOBAL_FILTER_KEYS.CLIENT_ID]: opt,
           [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: ""
-        }))
-        setSearchValue("")
+          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: "",
+        }));
+        setSearchValue("");
         if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.CAMPAIGN_ID)
+          setCurrentEntity(GLOBAL_FILTER_KEYS.CAMPAIGN_ID);
         }
       },
       onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID)
-        setNavFilters(nf => ({
+        setSearchValue("");
+        setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID);
+        setNavFilters((nf) => ({
           ...nf,
           [GLOBAL_FILTER_KEYS.CLIENT_ID]: "",
           [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: ""
-        }))
-      }
+          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: "",
+        }));
+      },
     },
     [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: {
       title: DROPDOWN_ENTITY.CAMPAIGN,
@@ -113,25 +119,25 @@ const getProgrammaticMetadata = ({
       selected: navFilters[GLOBAL_FILTER_KEYS.CAMPAIGN_ID],
       back: GLOBAL_FILTER_KEYS.CLIENT_ID,
       onSelect: (opt) => {
-        setNavFilters(nf => ({
+        setNavFilters((nf) => ({
           ...nf,
           [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: opt,
-          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: ""
-        }))
-        setSearchValue("")
+          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: "",
+        }));
+        setSearchValue("");
         if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.JOB_GROUP_ID)
+          setCurrentEntity(GLOBAL_FILTER_KEYS.JOB_GROUP_ID);
         }
       },
       onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(GLOBAL_FILTER_KEYS.CLIENT_ID)
-        setNavFilters(nf => ({
+        setSearchValue("");
+        setCurrentEntity(GLOBAL_FILTER_KEYS.CLIENT_ID);
+        setNavFilters((nf) => ({
           ...nf,
           [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: ""
-        }))
-      }
+          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: "",
+        }));
+      },
     },
     [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: {
       title: DROPDOWN_ENTITY.JOB_GROUP,
@@ -140,23 +146,23 @@ const getProgrammaticMetadata = ({
       selected: navFilters[GLOBAL_FILTER_KEYS.JOB_GROUP_ID],
       back: GLOBAL_FILTER_KEYS.CAMPAIGN_ID,
       onSelect: (opt) => {
-        setNavFilters(nf => ({
+        setNavFilters((nf) => ({
           ...nf,
-          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: opt
-        }))
-        setSearchValue("")
+          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: opt,
+        }));
+        setSearchValue("");
       },
       onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(GLOBAL_FILTER_KEYS.CAMPAIGN_ID)
-        setNavFilters(nf => ({
+        setSearchValue("");
+        setCurrentEntity(GLOBAL_FILTER_KEYS.CAMPAIGN_ID);
+        setNavFilters((nf) => ({
           ...nf,
-          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: ""
-        }))
-      }
-    }
-  }
-}
+          [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: "",
+        }));
+      },
+    },
+  };
+};
 
 const getReportsMetadata = ({
   accountOptions,
@@ -169,7 +175,7 @@ const getReportsMetadata = ({
   setSearchValue,
   setCurrentEntity,
   navFilters,
-  location
+  location,
 }) => {
   if (location.pathname.startsWith(PROGRAMMATIC_REPORT_ROUTE_IDENTIFIER)) {
     return getProgrammaticMetadata({
@@ -181,10 +187,12 @@ const getReportsMetadata = ({
       setNavFilters,
       setSearchValue,
       setCurrentEntity,
-      navFilters
-    })
+      navFilters,
+    });
   }
-  if (location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${CAREER_SITE_ROUTE_IDENTIFIER}`)) {
+  if (
+    location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${CAREER_SITE_ROUTE_IDENTIFIER}`)
+  ) {
     return getCareerSiteMetadata({
       accountOptions,
       subAccountOptions,
@@ -192,8 +200,8 @@ const getReportsMetadata = ({
       setNavFilters,
       setSearchValue,
       setCurrentEntity,
-      navFilters
-    })
+      navFilters,
+    });
   }
   if (location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${CRM_ROUTE_IDENTIFIER}`)) {
     return getCRMMetadata({
@@ -202,10 +210,14 @@ const getReportsMetadata = ({
       setNavFilters,
       setSearchValue,
       setCurrentEntity,
-      navFilters
-    })
+      navFilters,
+    });
   }
-  if (location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${SOCIAL_ANALYTICS_ROUTE_IDENTIFIER}`)) {
+  if (
+    location.pathname.startsWith(
+      `/${REPORTS_ROUTE_IDENTIFIER}/${SOCIAL_ANALYTICS_ROUTE_IDENTIFIER}`
+    )
+  ) {
     return getSocialAnalyticsMetadata({
       accountOptions,
       subAccountOptions,
@@ -213,8 +225,8 @@ const getReportsMetadata = ({
       setNavFilters,
       setSearchValue,
       setCurrentEntity,
-      navFilters
-    })
+      navFilters,
+    });
   }
   return getProgrammaticMetadata({
     accountOptions,
@@ -225,10 +237,9 @@ const getReportsMetadata = ({
     setNavFilters,
     setSearchValue,
     setCurrentEntity,
-    navFilters
-  })
-
-}
+    navFilters,
+  });
+};
 
 const getCareerSiteMetadata = ({
   accountOptions,
@@ -237,139 +248,7 @@ const getCareerSiteMetadata = ({
   setNavFilters,
   setSearchValue,
   setCurrentEntity,
-  navFilters
-}) => {
-  return {
-    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: {
-      title: DROPDOWN_ENTITY.ACCOUNTS,
-      count: accountOptions?.length || 0,
-      options: accountOptions,
-      selected: navFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
-      onSelect: (opt) => {
-        setNavFilters({
-          [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: opt,
-          [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-          [GLOBAL_FILTER_KEYS.SITE_ID]: ""
-        })
-        setSearchValue("")
-        if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID)
-        }
-      }
-    },
-    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: {
-      title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
-      count: subAccountOptions?.length || 0,
-      options: subAccountOptions,
-      selected: navFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
-      back: GLOBAL_FILTER_KEYS.ACCOUNT_ID,
-      onSelect: (opt) => {
-        setNavFilters(nf => ({
-          ...nf,
-          [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
-          [GLOBAL_FILTER_KEYS.SITE_ID]: ""
-        }))
-        setSearchValue("")
-        if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.SITE_ID)
-        }
-      },
-      onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(GLOBAL_FILTER_KEYS.ACCOUNT_ID)
-        setNavFilters(nf => ({
-          ...nf,
-          [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-          [GLOBAL_FILTER_KEYS.SITE_ID]: ""
-        }))
-      }
-    },
-    [GLOBAL_FILTER_KEYS.SITE_ID]: {
-      title: DROPDOWN_ENTITY.SITES,
-      count: siteOptions?.length || 0,
-      options: siteOptions,
-      selected: navFilters[GLOBAL_FILTER_KEYS.SITE_ID],
-      back: GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
-      onSelect: (opt) => {
-        setNavFilters(nf => ({
-          ...nf,
-          [GLOBAL_FILTER_KEYS.SITE_ID]: opt
-        }))
-        setSearchValue("")
-      },
-      onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID)
-        setNavFilters(nf => ({
-          ...nf,
-          [GLOBAL_FILTER_KEYS.SITE_ID]: ""
-        }))
-      }
-    }
-  }
-}
-
-const getCRMMetadata = ({
-  accountOptions,
-  subAccountOptions,
-  setNavFilters,
-  setSearchValue,
-  setCurrentEntity,
-  navFilters
-}) => {
-  return {
-    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: {
-      title: DROPDOWN_ENTITY.ACCOUNTS,
-      count: accountOptions?.length || 0,
-      options: accountOptions,
-      selected: navFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
-      onSelect: (opt) => {
-        setNavFilters({
-          [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: opt,
-          [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-        })
-        setSearchValue("")
-        if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID)
-        }
-      }
-    },
-    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: {
-      title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
-      count: subAccountOptions?.length || 0,
-      options: subAccountOptions,
-      selected: navFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
-      back: GLOBAL_FILTER_KEYS.ACCOUNT_ID,
-      onSelect: (opt) => {
-        setNavFilters(nf => ({
-          ...nf,
-          [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
-        }))
-        setSearchValue("")
-        if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID)
-        }
-      },
-      onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(GLOBAL_FILTER_KEYS.ACCOUNT_ID)
-        setNavFilters(nf => ({
-          ...nf,
-          [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-        }))
-      }
-    },
-  }
-}
-
-const getJobSiteMetaData = ({
-  accountOptions,
-  subAccountOptions,
-  siteOptions,
-  setNavFilters,
-  setSearchValue,
-  setCurrentEntity,
-  navFilters
+  navFilters,
 }) => {
   return {
     [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: {
@@ -439,15 +318,15 @@ const getJobSiteMetaData = ({
       },
     },
   };
-}
+};
 
-const getUnifiedViewMetadata = ({
+const getCRMMetadata = ({
   accountOptions,
   subAccountOptions,
   setNavFilters,
   setSearchValue,
   setCurrentEntity,
-  navFilters
+  navFilters,
 }) => {
   return {
     [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: {
@@ -459,12 +338,12 @@ const getUnifiedViewMetadata = ({
         setNavFilters({
           [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: opt,
           [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-        })
-        setSearchValue("")
+        });
+        setSearchValue("");
         if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID)
+          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID);
         }
-      }
+      },
     },
     [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: {
       title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
@@ -473,26 +352,158 @@ const getUnifiedViewMetadata = ({
       selected: navFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       back: GLOBAL_FILTER_KEYS.ACCOUNT_ID,
       onSelect: (opt) => {
-        setNavFilters(nf => ({
+        setNavFilters((nf) => ({
           ...nf,
           [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
-        }))
-        setSearchValue("")
+        }));
+        setSearchValue("");
         if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID)
+          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID);
         }
       },
       onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(GLOBAL_FILTER_KEYS.ACCOUNT_ID)
-        setNavFilters(nf => ({
+        setSearchValue("");
+        setCurrentEntity(GLOBAL_FILTER_KEYS.ACCOUNT_ID);
+        setNavFilters((nf) => ({
           ...nf,
           [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-        }))
-      }
+        }));
+      },
     },
-  }
-}
+  };
+};
+
+const getJobSiteMetaData = ({
+  accountOptions,
+  subAccountOptions,
+  siteOptions,
+  setNavFilters,
+  setSearchValue,
+  setCurrentEntity,
+  navFilters,
+}) => {
+  return {
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: {
+      title: DROPDOWN_ENTITY.ACCOUNTS,
+      count: accountOptions?.length || 0,
+      options: accountOptions,
+      selected: navFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      onSelect: (opt) => {
+        setNavFilters({
+          [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: opt,
+          [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+          [GLOBAL_FILTER_KEYS.SITE_ID]: "",
+        });
+        setSearchValue("");
+        if (!!opt) {
+          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID);
+        }
+      },
+    },
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: {
+      title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
+      count: subAccountOptions?.length || 0,
+      options: subAccountOptions,
+      selected: navFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      back: GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+      onSelect: (opt) => {
+        setNavFilters((nf) => ({
+          ...nf,
+          [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
+          [GLOBAL_FILTER_KEYS.SITE_ID]: "",
+        }));
+        setSearchValue("");
+        if (!!opt) {
+          setCurrentEntity(GLOBAL_FILTER_KEYS.SITE_ID);
+        }
+      },
+      onBack: () => {
+        setSearchValue("");
+        setCurrentEntity(GLOBAL_FILTER_KEYS.ACCOUNT_ID);
+        setNavFilters((nf) => ({
+          ...nf,
+          [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+          [GLOBAL_FILTER_KEYS.SITE_ID]: "",
+        }));
+      },
+    },
+    [GLOBAL_FILTER_KEYS.SITE_ID]: {
+      title: DROPDOWN_ENTITY.SITES,
+      count: siteOptions?.length || 0,
+      options: siteOptions,
+      selected: navFilters[GLOBAL_FILTER_KEYS.SITE_ID],
+      back: GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+      onSelect: (opt) => {
+        setNavFilters((nf) => ({
+          ...nf,
+          [GLOBAL_FILTER_KEYS.SITE_ID]: opt,
+        }));
+        setSearchValue("");
+      },
+      onBack: () => {
+        setSearchValue("");
+        setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID);
+        setNavFilters((nf) => ({
+          ...nf,
+          [GLOBAL_FILTER_KEYS.SITE_ID]: "",
+        }));
+      },
+    },
+  };
+};
+
+const getUnifiedViewMetadata = ({
+  accountOptions,
+  subAccountOptions,
+  setNavFilters,
+  setSearchValue,
+  setCurrentEntity,
+  navFilters,
+}) => {
+  return {
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: {
+      title: DROPDOWN_ENTITY.ACCOUNTS,
+      count: accountOptions?.length || 0,
+      options: accountOptions,
+      selected: navFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      onSelect: (opt) => {
+        setNavFilters({
+          [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: opt,
+          [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+        });
+        setSearchValue("");
+        if (!!opt) {
+          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID);
+        }
+      },
+    },
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: {
+      title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
+      count: subAccountOptions?.length || 0,
+      options: subAccountOptions,
+      selected: navFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      back: GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+      onSelect: (opt) => {
+        setNavFilters((nf) => ({
+          ...nf,
+          [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
+        }));
+        setSearchValue("");
+        if (!!opt) {
+          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID);
+        }
+      },
+      onBack: () => {
+        setSearchValue("");
+        setCurrentEntity(GLOBAL_FILTER_KEYS.ACCOUNT_ID);
+        setNavFilters((nf) => ({
+          ...nf,
+          [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+        }));
+      },
+    },
+  };
+};
 
 const getSocialAnalyticsMetadata = ({
   accountOptions,
@@ -501,7 +512,7 @@ const getSocialAnalyticsMetadata = ({
   setNavFilters,
   setSearchValue,
   setCurrentEntity,
-  navFilters
+  navFilters,
 }) => {
   return {
     [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: {
@@ -513,13 +524,13 @@ const getSocialAnalyticsMetadata = ({
         setNavFilters({
           [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: opt,
           [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-          [GLOBAL_FILTER_KEYS.SITE_ID]: ""
-        })
-        setSearchValue("")
+          [GLOBAL_FILTER_KEYS.SITE_ID]: "",
+        });
+        setSearchValue("");
         if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID)
+          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID);
         }
-      }
+      },
     },
     [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: {
       title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
@@ -528,25 +539,25 @@ const getSocialAnalyticsMetadata = ({
       selected: navFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       back: GLOBAL_FILTER_KEYS.ACCOUNT_ID,
       onSelect: (opt) => {
-        setNavFilters(nf => ({
+        setNavFilters((nf) => ({
           ...nf,
           [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
-          [GLOBAL_FILTER_KEYS.SITE_ID]: ""
-        }))
-        setSearchValue("")
+          [GLOBAL_FILTER_KEYS.SITE_ID]: "",
+        }));
+        setSearchValue("");
         if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.SITE_ID)
+          setCurrentEntity(GLOBAL_FILTER_KEYS.SITE_ID);
         }
       },
       onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(GLOBAL_FILTER_KEYS.ACCOUNT_ID)
-        setNavFilters(nf => ({
+        setSearchValue("");
+        setCurrentEntity(GLOBAL_FILTER_KEYS.ACCOUNT_ID);
+        setNavFilters((nf) => ({
           ...nf,
           [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-          [GLOBAL_FILTER_KEYS.SITE_ID]: ""
-        }))
-      }
+          [GLOBAL_FILTER_KEYS.SITE_ID]: "",
+        }));
+      },
     },
     [GLOBAL_FILTER_KEYS.CLIENT_ID]: {
       title: DROPDOWN_ENTITY.CLIENT,
@@ -555,23 +566,23 @@ const getSocialAnalyticsMetadata = ({
       selected: navFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
       back: GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
       onSelect: (opt) => {
-        setNavFilters(nf => ({
+        setNavFilters((nf) => ({
           ...nf,
-          [GLOBAL_FILTER_KEYS.CLIENT_ID]: opt
-        }))
-        setSearchValue("")
+          [GLOBAL_FILTER_KEYS.CLIENT_ID]: opt,
+        }));
+        setSearchValue("");
       },
       onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID)
-        setNavFilters(nf => ({
+        setSearchValue("");
+        setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID);
+        setNavFilters((nf) => ({
           ...nf,
-          [GLOBAL_FILTER_KEYS.CLIENT_ID]: ""
-        }))
-      }
-    }
-  }
-}
+          [GLOBAL_FILTER_KEYS.CLIENT_ID]: "",
+        }));
+      },
+    },
+  };
+};
 
 const getPredictiveAnalyticsMetadata = ({
   accountOptions,
@@ -580,7 +591,7 @@ const getPredictiveAnalyticsMetadata = ({
   setNavFilters,
   setSearchValue,
   setCurrentEntity,
-  navFilters
+  navFilters,
 }) => {
   return {
     [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: {
@@ -593,12 +604,12 @@ const getPredictiveAnalyticsMetadata = ({
           [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: opt,
           [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
           [GLOBAL_FILTER_KEYS.CLIENT_ID]: "",
-        })
-        setSearchValue("")
+        });
+        setSearchValue("");
         if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID)
+          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID);
         }
-      }
+      },
     },
     [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: {
       title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
@@ -607,25 +618,25 @@ const getPredictiveAnalyticsMetadata = ({
       selected: navFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       back: GLOBAL_FILTER_KEYS.ACCOUNT_ID,
       onSelect: (opt) => {
-        setNavFilters(nf => ({
+        setNavFilters((nf) => ({
           ...nf,
           [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
           [GLOBAL_FILTER_KEYS.CLIENT_ID]: "",
-        }))
-        setSearchValue("")
+        }));
+        setSearchValue("");
         if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.CLIENT_ID)
+          setCurrentEntity(GLOBAL_FILTER_KEYS.CLIENT_ID);
         }
       },
       onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(GLOBAL_FILTER_KEYS.ACCOUNT_ID)
-        setNavFilters(nf => ({
+        setSearchValue("");
+        setCurrentEntity(GLOBAL_FILTER_KEYS.ACCOUNT_ID);
+        setNavFilters((nf) => ({
           ...nf,
           [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
           [GLOBAL_FILTER_KEYS.CLIENT_ID]: "",
-        }))
-      }
+        }));
+      },
     },
     [GLOBAL_FILTER_KEYS.CLIENT_ID]: {
       title: DROPDOWN_ENTITY.CLIENT,
@@ -634,26 +645,26 @@ const getPredictiveAnalyticsMetadata = ({
       selected: navFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
       back: GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
       onSelect: (opt) => {
-        setNavFilters(nf => ({
+        setNavFilters((nf) => ({
           ...nf,
           [GLOBAL_FILTER_KEYS.CLIENT_ID]: opt,
-        }))
-        setSearchValue("")
+        }));
+        setSearchValue("");
         if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.CAMPAIGN_ID)
+          setCurrentEntity(GLOBAL_FILTER_KEYS.CAMPAIGN_ID);
         }
       },
       onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID)
-        setNavFilters(nf => ({
+        setSearchValue("");
+        setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID);
+        setNavFilters((nf) => ({
           ...nf,
           [GLOBAL_FILTER_KEYS.CLIENT_ID]: "",
-        }))
-      }
+        }));
+      },
     },
-  }
-}
+  };
+};
 
 const getChatbotAnalyticsMetadata = ({
   accountOptions,
@@ -661,7 +672,7 @@ const getChatbotAnalyticsMetadata = ({
   setNavFilters,
   setSearchValue,
   setCurrentEntity,
-  navFilters
+  navFilters,
 }) => {
   return {
     [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: {
@@ -673,12 +684,12 @@ const getChatbotAnalyticsMetadata = ({
         setNavFilters({
           [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: opt,
           [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-        })
-        setSearchValue("")
+        });
+        setSearchValue("");
         if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID)
+          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID);
         }
-      }
+      },
     },
     [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: {
       title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
@@ -687,26 +698,26 @@ const getChatbotAnalyticsMetadata = ({
       selected: navFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       back: GLOBAL_FILTER_KEYS.ACCOUNT_ID,
       onSelect: (opt) => {
-        setNavFilters(nf => ({
+        setNavFilters((nf) => ({
           ...nf,
           [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
-        }))
-        setSearchValue("")
+        }));
+        setSearchValue("");
         if (!!opt) {
-          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID)
+          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID);
         }
       },
       onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(GLOBAL_FILTER_KEYS.ACCOUNT_ID)
-        setNavFilters(nf => ({
+        setSearchValue("");
+        setCurrentEntity(GLOBAL_FILTER_KEYS.ACCOUNT_ID);
+        setNavFilters((nf) => ({
           ...nf,
           [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-        }))
-      }
+        }));
+      },
     },
-  }
-}
+  };
+};
 
 export const getProductMetadata = ({
   product,
@@ -720,9 +731,9 @@ export const getProductMetadata = ({
   setSearchValue,
   setCurrentEntity,
   navFilters,
-  location
+  location,
 }) => {
-  if (!product) return null
+  if (!product) return null;
 
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
@@ -737,8 +748,8 @@ export const getProductMetadata = ({
         setNavFilters,
         setSearchValue,
         setCurrentEntity,
-        navFilters
-      })
+        navFilters,
+      });
     case REPORTS_IDENTIFIERS.productKey:
       return getReportsMetadata({
         accountOptions,
@@ -751,8 +762,8 @@ export const getProductMetadata = ({
         setSearchValue,
         setCurrentEntity,
         navFilters,
-        location
-      })
+        location,
+      });
     case CAREER_SITE_IDENTIFIERS.productKey:
       return getCareerSiteMetadata({
         accountOptions,
@@ -761,8 +772,8 @@ export const getProductMetadata = ({
         setNavFilters,
         setSearchValue,
         setCurrentEntity,
-        navFilters
-      })
+        navFilters,
+      });
     case CRM_IDENTIFIERS.productKey:
       return getCRMMetadata({
         accountOptions,
@@ -770,8 +781,8 @@ export const getProductMetadata = ({
         setNavFilters,
         setSearchValue,
         setCurrentEntity,
-        navFilters
-      })
+        navFilters,
+      });
     case OVERVIEW_IDENTIFIERS.productKey:
       return getUnifiedViewMetadata({
         accountOptions,
@@ -789,8 +800,8 @@ export const getProductMetadata = ({
         setNavFilters,
         setSearchValue,
         setCurrentEntity,
-        navFilters
-      })
+        navFilters,
+      });
     case SOCIAL_ANALYTICS_IDENTIFIERS.productKey:
       return getSocialAnalyticsMetadata({
         accountOptions,
@@ -799,8 +810,8 @@ export const getProductMetadata = ({
         setNavFilters,
         setSearchValue,
         setCurrentEntity,
-        navFilters
-      })
+        navFilters,
+      });
     case PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey:
       return getPredictiveAnalyticsMetadata({
         accountOptions,
@@ -811,8 +822,8 @@ export const getProductMetadata = ({
         setNavFilters,
         setSearchValue,
         setCurrentEntity,
-        navFilters
-      })
+        navFilters,
+      });
     case CHATBOT_ANALYTICS_IDENTIFIERS.productKey:
       return getChatbotAnalyticsMetadata({
         accountOptions,
@@ -820,9 +831,9 @@ export const getProductMetadata = ({
         setNavFilters,
         setSearchValue,
         setCurrentEntity,
-        navFilters
-      })
+        navFilters,
+      });
     default:
-      return ""
+      return "";
   }
-}
+};

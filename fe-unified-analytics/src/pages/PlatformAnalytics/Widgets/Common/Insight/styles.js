@@ -8,7 +8,7 @@ export const WidgetContainer = styled.div`
   padding: 0.8rem 1rem;
   background: #ffffff;
   height: 100%;
-  border-left: ${props => props.color ? `5px solid ${props.color}` : "none"};
+  border-left: ${(props) => (props.color ? `5px solid ${props.color}` : "none")};
   flex: 1;
 `;
 
@@ -36,7 +36,7 @@ export const Body = styled.div`
 `;
 
 export const HeroText = styled.div`
-  color: ${props => props.color || "#6b7280"};
+  color: ${(props) => props.color || "#6b7280"};
   font-weight: 700;
   font-size: 1.2rem;
   text-align: center;
@@ -44,8 +44,8 @@ export const HeroText = styled.div`
 
 export const SubtitleContainer = styled.div`
   border-radius: 8px;
-  border: 1px solid #1976D2;
-  background: #F3F5FF;
+  border: 1px solid #1976d2;
+  background: #f3f5ff;
   display: flex;
   padding: 16px;
   flex-direction: column;
@@ -56,7 +56,7 @@ export const SubtitleContainer = styled.div`
 `;
 
 export const SubtitleText = styled.div`
-  color: #6B7280;
+  color: #6b7280;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;

@@ -1,26 +1,30 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   getPredictiveAnalyticsClientSettings,
   getPredictiveAnalyticsInsightsAndRecommendations,
   getPredictiveAnalyticsSuggestions,
   updatePredictiveAnalyticsSettings,
   getPredictiveAnalyticsDateRange,
-  getPredictiveAnalyticsSuggestionsV2
-} from "../apiHandlers/predictiveAnalytics"
-import { getItemFromLocalStorage } from "../helpers/localStorageHelpers"
-import { LOCAL_STORAGE_KEYS, GLOBAL_FILTER_KEYS } from "../constants/AppConstants"
+  getPredictiveAnalyticsSuggestionsV2,
+} from "../apiHandlers/predictiveAnalytics";
+import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
+import { LOCAL_STORAGE_KEYS, GLOBAL_FILTER_KEYS } from "../constants/AppConstants";
 
 export const useFetchInsightsAndRecommendations = (api) => {
   return useQuery({
     queryKey: [api?.queryKey],
-    queryFn: () => getPredictiveAnalyticsInsightsAndRecommendations(api?.payload, {
-      format: "json"
-    }),
+    queryFn: () =>
+      getPredictiveAnalyticsInsightsAndRecommendations(api?.payload, {
+        format: "json",
+      }),
     staleTime: Infinity,
     retry: 1,
-    enabled: !!api?.payload && !!api?.enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+    enabled:
+      !!api?.payload &&
+      !!api?.enabled &&
+      !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
   });
-}
+};
 
 export const useFetchPredictiveAnalyticsSuggestions = (payload, params) => {
   return useQuery({
@@ -29,9 +33,9 @@ export const useFetchPredictiveAnalyticsSuggestions = (payload, params) => {
     staleTime: Infinity,
     retry: 1,
     enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !!payload,
-    keepPreviousData: true
+    keepPreviousData: true,
   });
-}
+};
 
 export const useFetchPredictiveAnalyticsSuggestionsV2 = (payload, params) => {
   return useQuery({
@@ -40,9 +44,9 @@ export const useFetchPredictiveAnalyticsSuggestionsV2 = (payload, params) => {
     staleTime: Infinity,
     retry: 1,
     enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !!payload,
-    keepPreviousData: true
+    keepPreviousData: true,
   });
-}
+};
 
 export const useFetchPredictiveAnalyticsClientSettings = (params) => {
   return useQuery({
@@ -50,9 +54,11 @@ export const useFetchPredictiveAnalyticsClientSettings = (params) => {
     queryFn: () => getPredictiveAnalyticsClientSettings(params),
     staleTime: Infinity,
     retry: 1,
-    enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !!params?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
+    enabled:
+      !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) &&
+      !!params?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
   });
-}
+};
 
 export const useUpdatePredictiveAnalyticsSettings = () => {
   const queryClient = useQueryClient();
@@ -63,7 +69,7 @@ export const useUpdatePredictiveAnalyticsSettings = () => {
       queryClient.invalidateQueries({ queryKey: ["predictive-analytics-settings"] });
     },
   });
-}
+};
 
 export const useFetchPredictiveAnalyticsDateRange = (payload) => {
   return useQuery({
@@ -73,4 +79,4 @@ export const useFetchPredictiveAnalyticsDateRange = (payload) => {
     retry: 1,
     enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !!payload,
   });
-}
+};

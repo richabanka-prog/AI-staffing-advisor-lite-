@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import Highcharts from 'highcharts';
-import HighchartsReact from 'highcharts-react-official';
-import { renderToStaticMarkup } from 'react-dom/server';
+import React, { useState } from "react";
+import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
+import { renderToStaticMarkup } from "react-dom/server";
 
 import {
   Container,
@@ -18,15 +18,19 @@ import {
   LegendLabel,
   InsightBox,
   InsightText,
-} from './styles';
+} from "./styles";
 
-import Icon from '../../../../components/common/Icon';
-import ChartTooltip from '../../../../components/common/ChartTooltip';
+import Icon from "../../../../components/common/Icon";
+import ChartTooltip from "../../../../components/common/ChartTooltip";
 
 const tabs = [
-  { title: 'Sourced vs outreached', keys: ["sourced", "outreached"], display: ["Sourced", "Outreached"] },
-  { title: 'Sourced vs target', keys: ["sourced", "target"], display: ["Sourced", "Target"] },
-  { title: 'Time to source', keys: ["time_to_source"], display: ["Time to source"] }
+  {
+    title: "Sourced vs outreached",
+    keys: ["sourced", "outreached"],
+    display: ["Sourced", "Outreached"],
+  },
+  { title: "Sourced vs target", keys: ["sourced", "target"], display: ["Sourced", "Target"] },
+  { title: "Time to source", keys: ["time_to_source"], display: ["Time to source"] },
 ];
 
 const SourceComparison = ({ data }) => {
@@ -34,21 +38,21 @@ const SourceComparison = ({ data }) => {
 
   const chartOptions = {
     chart: {
-      type: 'column',
+      type: "column",
       height: 245,
-      backgroundColor: 'transparent',
+      backgroundColor: "transparent",
     },
     title: {
       text: null,
     },
     xAxis: {
-      categories: data.data.map(item => item.department),
-      lineColor: '#929AAF',
+      categories: data.data.map((item) => item.department),
+      lineColor: "#929AAF",
       lineWidth: 1,
       labels: {
         style: {
-          color: '#777777',
-          fontSize: '12px',
+          color: "#777777",
+          fontSize: "12px",
         },
       },
     },
@@ -56,12 +60,12 @@ const SourceComparison = ({ data }) => {
       title: {
         text: null,
       },
-      gridLineColor: '#E0E0E0',
-      gridLineDashStyle: 'Dot',
+      gridLineColor: "#E0E0E0",
+      gridLineDashStyle: "Dot",
       labels: {
         style: {
-          color: '#777777',
-          fontSize: '12px',
+          color: "#777777",
+          fontSize: "12px",
         },
       },
       min: 0,
@@ -72,23 +76,27 @@ const SourceComparison = ({ data }) => {
         groupPadding: 0.4,
         pointPadding: 0.2,
         borderWidth: 0,
-        stacking: 'normal',
+        stacking: "normal",
       },
     },
     series: [
-      ...(!!activeTab.display[1] ? [{
-        name: activeTab.display[1],
-        data: data.data.map(item => {
-          const value1 = item[activeTab.keys[0].toLowerCase()];
-          const value2 = item[activeTab.keys[1].toLowerCase()];
-          return value2 - value1
-        }),
-        color: '#C5CAE9',
-      }] : []),
+      ...(!!activeTab.display[1]
+        ? [
+            {
+              name: activeTab.display[1],
+              data: data.data.map((item) => {
+                const value1 = item[activeTab.keys[0].toLowerCase()];
+                const value2 = item[activeTab.keys[1].toLowerCase()];
+                return value2 - value1;
+              }),
+              color: "#C5CAE9",
+            },
+          ]
+        : []),
       {
         name: activeTab.display[0],
-        data: data.data.map(item => item[activeTab.keys[0].toLowerCase()]),
-        color: '#6E78D9',
+        data: data.data.map((item) => item[activeTab.keys[0].toLowerCase()]),
+        color: "#6E78D9",
       },
     ],
     legend: {
@@ -104,11 +112,7 @@ const SourceComparison = ({ data }) => {
       formatter: function () {
         if (!activeTab.display?.[1]) {
           return renderToStaticMarkup(
-            <ChartTooltip
-              title={this.x}
-              label={this.series.name}
-              value={this.y.toString()}
-            />
+            <ChartTooltip title={this.x} label={this.series.name} value={this.y.toString()} />
           );
         }
 
@@ -127,10 +131,7 @@ const SourceComparison = ({ data }) => {
         ];
 
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={this.x}
-            multiSeriesList={multiSeriesList}
-          />
+          <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />
         );
       },
     },
@@ -153,7 +154,7 @@ const SourceComparison = ({ data }) => {
       <Content>
         <MetricsContainer>
           <MetricValue>{data.metrics[activeTab?.title]?.value}</MetricValue>
-          <MetricLabel>{data.metrics[activeTab?.title]?.diff || ''}</MetricLabel>
+          <MetricLabel>{data.metrics[activeTab?.title]?.diff || ""}</MetricLabel>
         </MetricsContainer>
 
         <ChartContainer>
@@ -165,25 +166,21 @@ const SourceComparison = ({ data }) => {
             <LegendColor color="#6E78D9" />
             <LegendLabel>{activeTab.display[0]}</LegendLabel>
           </LegendItem>
-          {
-            !!activeTab.display?.[1] && (
-              <LegendItem>
-                <LegendColor color="#C5CAE9" />
-                <LegendLabel>{activeTab.display[1]}</LegendLabel>
-              </LegendItem>
-            )
-          }
+          {!!activeTab.display?.[1] && (
+            <LegendItem>
+              <LegendColor color="#C5CAE9" />
+              <LegendLabel>{activeTab.display[1]}</LegendLabel>
+            </LegendItem>
+          )}
         </Legend>
 
         <InsightBox>
           <Icon name="ai" />
-          <InsightText>
-            {data.insights[activeTab?.title]}
-          </InsightText>
+          <InsightText>{data.insights[activeTab?.title]}</InsightText>
         </InsightBox>
       </Content>
     </Container>
   );
 };
 
-export default SourceComparison; 
+export default SourceComparison;

@@ -1,110 +1,102 @@
 import OverviewWidget from "../../../../widgets/common/OverviewWidget";
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 
-const ADDITIONAL_FILTERS = [
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
-]
+const ADDITIONAL_FILTERS = [{ globalKey: "useOldNewTable", localKey: "useOldNewTable" }];
 
-const WIDGET_IDENTIFIER = "job_site_job_search_performance"
+const WIDGET_IDENTIFIER = "job_site_job_search_performance";
 
-export const buildQueryKey = ({
-  advancedFilterOptions = [],
-  filters,
-}) => {
+export const buildQueryKey = ({ advancedFilterOptions = [], filters }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
-  return [WIDGET_IDENTIFIER, filterMap]
-}
+  return [WIDGET_IDENTIFIER, filterMap];
+};
 
-export const buildPayload = ({
-  filters,
-  advancedFilterOptions = []
-}) => {
+export const buildPayload = ({ filters, advancedFilterOptions = [] }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
   return {
     filters: filterMap,
-  }
-}
+  };
+};
 
 export const buildFilterProps = ({ filters, config }) => {
-  const filterTargets = config?.filterTargets || []
+  const filterTargets = config?.filterTargets || [];
 
   const filterProps = filterTargets.reduce((acc, item) => {
     if (filters[item.globalKey]) {
-      acc[item.localKey] = filters[item.globalKey]
+      acc[item.localKey] = filters[item.globalKey];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
-  return filterProps
-}
+  return filterProps;
+};
 
 export const CONFIG = {
-  "showTitle": true,
-  "title": "Job search performance",
-  "diffType": "normal",
-  "prevCurrentKey": "Prev Current",
-  "parseDiffFromPrevious": false,
-  "metrics": [
+  showTitle: true,
+  title: "Job search performance",
+  diffType: "normal",
+  prevCurrentKey: "Prev Current",
+  parseDiffFromPrevious: false,
+  metrics: [
     {
-      "title": "Total searches",
-      "icon": "search_green",
-      "key": "Total Searches",
-      "diffKey": "Total searches diff",
+      title: "Total searches",
+      icon: "search_green",
+      key: "Total Searches",
+      diffKey: "Total searches diff",
     },
     {
-      "title": "Search efficiency",
-      "icon": "settings",
-      "key": "Search Efficiency",
-      "diffKey": "Search efficiency diff",
+      title: "Search efficiency",
+      icon: "settings",
+      key: "Search Efficiency",
+      diffKey: "Search efficiency diff",
     },
     {
-      "title": "Search with zero result",
-      "icon": "late",
-      "key": "Search with zero result",
-      "diffKey": "Search with zero result diff",
+      title: "Search with zero result",
+      icon: "late",
+      key: "Search with zero result",
+      diffKey: "Search with zero result diff",
     },
     {
-      "title": "Avg search depth",
-      "icon": "cpc_blue",
-      "key": "Avg Search Depth",
-      "diffKey": "Avg search depth diff",
+      title: "Avg search depth",
+      icon: "cpc_blue",
+      key: "Avg Search Depth",
+      diffKey: "Avg search depth diff",
     },
-  ]
-}
+  ],
+};
 
 export const JOB_SEARCH_PERFORMANCE_CONFIG_MAP = {
   buildFilterProps,
@@ -113,5 +105,5 @@ export const JOB_SEARCH_PERFORMANCE_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: OverviewWidget,
   downloadedFileName: "Job Search Performance",
-  config: CONFIG
-}
+  config: CONFIG,
+};

@@ -1,42 +1,36 @@
 import { renderToStaticMarkup } from "react-dom/server";
 
-import ChartTooltip from '../../../../components/common/ChartTooltip';
+import ChartTooltip from "../../../../components/common/ChartTooltip";
 import { WidgetLabelText } from "../../../../pages/PredictiveAnalytics/styles";
 import { formatDateForWidget, parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 
-export const constructTrendChart = ({
-  data,
-  config,
-  dimension,
-  metric,
-  entity
-}) => {
-  if (!data?.length || !config || !dimension || !metric || !entity) return null
+export const constructTrendChart = ({ data, config, dimension, metric, entity }) => {
+  if (!data?.length || !config || !dimension || !metric || !entity) return null;
 
   const filteredData = data
-    .filter(item => item[dimension?.column] === entity)
-    .filter(item => item[config?.prevCurrentKey] === "Current")
-    .sort((a, b) => new Date(a[config?.dateKey]) - new Date(b[config?.dateKey]))
-  const labels = [...new Set(filteredData.map(item => item[config?.labelKey]))].filter(Boolean)
+    .filter((item) => item[dimension?.column] === entity)
+    .filter((item) => item[config?.prevCurrentKey] === "Current")
+    .sort((a, b) => new Date(a[config?.dateKey]) - new Date(b[config?.dateKey]));
+  const labels = [...new Set(filteredData.map((item) => item[config?.labelKey]))].filter(Boolean);
 
-  const series = labels?.map(label => ({
+  const series = labels?.map((label) => ({
     name: label,
     data: filteredData
-      .filter(item => item[config?.labelKey] === label)
-      .map(item => ({
+      .filter((item) => item[config?.labelKey] === label)
+      .map((item) => ({
         x: Date.parse(item[config.dateKey]),
         y: item?.[config.jobsKey] || 0,
       })),
     marker: {
-      enabled: false
+      enabled: false,
     },
-  }))
+  }));
 
   const chartOptions = {
     chart: {
-      type: 'line',
+      type: "line",
       height: 300,
-      backgroundColor: 'transparent',
+      backgroundColor: "transparent",
     },
     title: {
       text: null,
@@ -60,11 +54,19 @@ export const constructTrendChart = ({
             timeZone: "UTC",
           });
           return renderToStaticMarkup(
-            <WidgetLabelText style={{ maxWidth: "150px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textAlign: "right" }}>
+            <WidgetLabelText
+              style={{
+                maxWidth: "150px",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+                textAlign: "right",
+              }}
+            >
               {`${day} ${month}`}
             </WidgetLabelText>
-          )
-        }
+          );
+        },
       },
     },
     yAxis: {
@@ -72,13 +74,13 @@ export const constructTrendChart = ({
         text: "No of orders",
       },
       gridLineWidth: 0.5,
-      gridLineColor: '#E0E0E0',
-      gridLineDashStyle: 'ShortDash',
+      gridLineColor: "#E0E0E0",
+      gridLineDashStyle: "ShortDash",
     },
     plotOptions: {
       column: {
         borderRadius: 5,
-        color: '#6E78D9',
+        color: "#6E78D9",
       },
     },
     series,
@@ -86,7 +88,7 @@ export const constructTrendChart = ({
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const formattedDate = formatDateForWidget(this.x)
+        const formattedDate = formatDateForWidget(this.x);
         return renderToStaticMarkup(
           <ChartTooltip
             title={`${metric.display} ${this.series.name}`}
@@ -111,36 +113,37 @@ export const constructTrendChart = ({
         fontFamily: "San Francisco",
       },
     },
-  }
-  return chartOptions
-}
+  };
+  return chartOptions;
+};
 
-export const constructChart = ({
-  data,
-  config,
-  dimension,
-  metric,
-  entity
-}) => {
-  if (!data?.length || !config || !dimension || !metric || !entity) return null
+export const constructChart = ({ data, config, dimension, metric, entity }) => {
+  if (!data?.length || !config || !dimension || !metric || !entity) return null;
 
   if (!!config?.parseFromPrevCurrent && !config?.timelineView) {
-    return constructTrendChart({ data, config, dimension, metric, entity })
+    return constructTrendChart({ data, config, dimension, metric, entity });
   }
 
-  const filteredData = data.filter(item => item[dimension?.column] === entity)
-  const categories = [...new Set(filteredData.map(item => item[config?.labelKey]))].filter(Boolean)
+  const filteredData = data.filter((item) => item[dimension?.column] === entity);
+  const categories = [...new Set(filteredData.map((item) => item[config?.labelKey]))].filter(
+    Boolean
+  );
 
-  const series = [{
-    name: metric.display,
-    data: categories.map(category => filteredData.find(item => item[config.labelKey] === category)?.[config.jobsKey] || 0)
-  }]
+  const series = [
+    {
+      name: metric.display,
+      data: categories.map(
+        (category) =>
+          filteredData.find((item) => item[config.labelKey] === category)?.[config.jobsKey] || 0
+      ),
+    },
+  ];
 
   const chartOptions = {
     chart: {
-      type: 'column',
+      type: "column",
       height: 300,
-      backgroundColor: 'transparent',
+      backgroundColor: "transparent",
     },
     title: {
       text: null,
@@ -157,25 +160,23 @@ export const constructChart = ({
         useHTML: true,
         formatter: function () {
           return renderToStaticMarkup(
-            <WidgetLabelText>
-              {this.value.toLocaleLowerCase()}
-            </WidgetLabelText>
-          )
-        }
-      }
+            <WidgetLabelText>{this.value.toLocaleLowerCase()}</WidgetLabelText>
+          );
+        },
+      },
     },
     yAxis: {
       title: {
         text: "No of orders",
       },
       gridLineWidth: 0.5,
-      gridLineColor: '#E0E0E0',
-      gridLineDashStyle: 'ShortDash',
+      gridLineColor: "#E0E0E0",
+      gridLineDashStyle: "ShortDash",
     },
     plotOptions: {
       column: {
         borderRadius: 5,
-        color: '#6E78D9',
+        color: "#6E78D9",
       },
     },
     series,
@@ -198,6 +199,6 @@ export const constructChart = ({
     legend: {
       enabled: false,
     },
-  }
-  return chartOptions
-}
+  };
+  return chartOptions;
+};

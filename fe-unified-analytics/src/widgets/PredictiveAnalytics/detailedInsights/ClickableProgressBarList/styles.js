@@ -20,8 +20,8 @@ export const LabelContainer = styled.div`
 `;
 export const LabelText = styled.p`
   margin: 0;
-  color: ${props => (props.isValue ? "#1A202C" : "#718096")};
+  color: ${(props) => (props.isValue ? "#1A202C" : "#718096")};
   font-size: 12px;
   line-height: 18px;
-  font-weight: ${props => (props.isValue ? 600 : 400)};
+  font-weight: ${(props) => (props.isValue ? 600 : 400)};
 `;

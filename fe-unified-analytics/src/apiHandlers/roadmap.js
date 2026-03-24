@@ -17,11 +17,15 @@ export const getRoadmapFeatures = (status, page = 0, size = 10) => {
 
 export const voteRoadmapFeature = (payload) => {
   const { featureId, isLike } = payload;
-  return unifiedServiceClient.post(`/roadmap/features/${featureId}/${isLike ? "like" : "dislike"}`, {}, {
-    headers: {
-      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
-    },
-  });
+  return unifiedServiceClient.post(
+    `/roadmap/features/${featureId}/${isLike ? "like" : "dislike"}`,
+    {},
+    {
+      headers: {
+        accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
+      },
+    }
+  );
 };
 
 export const getRoadmapFeature = (featureId) => {

@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const Container = styled.div`
-  background: #FFFFFF;
+  background: #ffffff;
   border-radius: 8px;
   padding: 16px 24px;
   display: flex;
@@ -27,7 +27,7 @@ export const MetricLabel = styled.div`
   font-weight: 500;
   font-size: 14px;
   line-height: 1.43;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const MetricContent = styled.div`
@@ -50,18 +50,18 @@ export const MetricValue = styled.div`
 `;
 
 export const Value = styled.span`
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: "SF Pro Text", sans-serif;
   font-weight: 600;
   font-size: 20px;
   line-height: 1.4;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const Change = styled.div`
   display: flex;
   align-items: center;
   gap: 4px;
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: "SF Pro Text", sans-serif;
   font-weight: 400;
   font-size: 12px;
   line-height: 1.5;
@@ -77,21 +77,21 @@ export const Status = styled.span`
   font-weight: 500;
   font-size: 14px;
   line-height: 1.43;
-  color: ${props => props.color};
+  color: ${(props) => props.color};
 `;
 
 export const ProgressBar = styled.div`
   width: 100%;
   height: 8px;
-  background: #EFF3F8;
+  background: #eff3f8;
   border-radius: 12px;
   overflow: hidden;
 `;
 
 export const Progress = styled.div`
   height: 100%;
-  width: ${props => props.width}%;
-  background-color: ${props => props.color};
+  width: ${(props) => props.width}%;
+  background-color: ${(props) => props.color};
   border-radius: 12px;
 `;
 

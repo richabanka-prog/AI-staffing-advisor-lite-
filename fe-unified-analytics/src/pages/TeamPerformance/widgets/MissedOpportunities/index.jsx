@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 import {
   Container,
@@ -10,10 +10,10 @@ import {
   InfoBox,
   InsightBox,
   InsightText,
-} from './styles';
+} from "./styles";
 
-import Title from '../../../../components/common/Title';
-import Icon from '../../../../components/common/Icon';
+import Title from "../../../../components/common/Title";
+import Icon from "../../../../components/common/Icon";
 
 const MissedOpportunities = ({ data }) => {
   return (
@@ -44,19 +44,19 @@ const MissedOpportunities = ({ data }) => {
         <InfoBox>
           <Icon name="lightbulb" />
           <span>
-            <b>${data.estimated_wasted_spend_to_hires}</b> was spent on 2 campaigns, <b>${data.estimated_wasted_spend_to_agency_fees}</b> on agency fees for 2 hires with matching profiles in the talent pool.
+            <b>${data.estimated_wasted_spend_to_hires}</b> was spent on 2 campaigns,{" "}
+            <b>${data.estimated_wasted_spend_to_agency_fees}</b> on agency fees for 2 hires with
+            matching profiles in the talent pool.
           </span>
         </InfoBox>
 
         <InsightBox>
           <Icon name="ai" />
-          <InsightText>
-            {data.insight}
-          </InsightText>
+          <InsightText>{data.insight}</InsightText>
         </InsightBox>
       </InfoContainer>
     </Container>
   );
 };
 
-export default MissedOpportunities; 
+export default MissedOpportunities;

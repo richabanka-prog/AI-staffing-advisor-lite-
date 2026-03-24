@@ -1,18 +1,18 @@
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
 import { LabelText, ScoreText, TextContainer } from "./styles";
 
 export const constructChart = (value, width, height) => {
   const tickColor = (() => {
-    if (value <= 60) return "#D76A66"
-    if (value <= 80) return "#E2A54D"
-    return "#6CC986"
-  })()
+    if (value <= 60) return "#D76A66";
+    if (value <= 80) return "#E2A54D";
+    return "#6CC986";
+  })();
 
   return {
     chart: {
-      type: 'gauge',
+      type: "gauge",
       plotBackgroundColor: null,
       plotBackgroundImage: null,
       plotBorderWidth: 0,
@@ -21,14 +21,14 @@ export const constructChart = (value, width, height) => {
       ...(!!width && {
         height: 130,
         spacingBottom: 0,
-        spacingTop: 0
+        spacingTop: 0,
       }),
       ...(!!height && {
         height,
-      })
+      }),
     },
     title: {
-      text: ""
+      text: "",
     },
     credits: {
       enabled: false,
@@ -36,36 +36,38 @@ export const constructChart = (value, width, height) => {
     pane: {
       startAngle: -90,
       endAngle: 90,
-      background: [{
-        backgroundColor: '#fff',
-        borderWidth: 0
-      }],
-      center: ['50%', '95%'],
-      size: '150%'
+      background: [
+        {
+          backgroundColor: "#fff",
+          borderWidth: 0,
+        },
+      ],
+      center: ["50%", "95%"],
+      size: "150%",
     },
     tooltip: {
-      enabled: false
+      enabled: false,
     },
     yAxis: {
       min: 0,
       max: 100,
-      lineColor: 'transparent',
+      lineColor: "transparent",
       tickPositions: [0, 60, 80],
       tickWidth: 8,
-      tickPosition: 'inside',
+      tickPosition: "inside",
       tickLength: 10,
-      tickColor: 'white',
+      tickColor: "white",
       labels: {
         enabled: false,
         step: 0,
         distance: 12,
-        y: 16
+        y: 16,
       },
       minorTickInterval: null,
       title: {
         enabled: false,
-        text: '0',
-        y: -100
+        text: "0",
+        y: -100,
       },
       plotBands: [
         {
@@ -74,9 +76,9 @@ export const constructChart = (value, width, height) => {
           color: {
             linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
             stops: [
-              [0, '#D76A66'],
-              [1, 'rgba(255, 93, 1, 0.8)'],
-            ]
+              [0, "#D76A66"],
+              [1, "rgba(255, 93, 1, 0.8)"],
+            ],
           },
         },
         {
@@ -85,9 +87,9 @@ export const constructChart = (value, width, height) => {
           color: {
             linearGradient: { x1: 1, y1: 1, x2: 1, y2: 0 },
             stops: [
-              [0, 'rgba(255, 198, 117, 0.9)'],
-              [1, '#E2A54D'],
-            ]
+              [0, "rgba(255, 198, 117, 0.9)"],
+              [1, "#E2A54D"],
+            ],
           },
         },
         {
@@ -96,18 +98,20 @@ export const constructChart = (value, width, height) => {
           color: {
             linearGradient: { x1: 1, y1: 1, x2: 1, y2: 0 },
             stops: [
-              [0, 'rgba(0, 255, 71, 0.8)'],
-              [1, '#6CC986'],
-            ]
+              [0, "rgba(0, 255, 71, 0.8)"],
+              [1, "#6CC986"],
+            ],
           },
-        }
-      ]
+        },
+      ],
     },
 
-    series: [{
-      name: 'Series',
-      data: [value]
-    }],
+    series: [
+      {
+        name: "Series",
+        data: [value],
+      },
+    ],
     plotOptions: {
       gauge: {
         dataLabels: {
@@ -126,17 +130,17 @@ export const constructChart = (value, width, height) => {
         dial: {
           isCirclePoint: true,
           circleRadius: 8,
-          backgroundColor: 'white',
+          backgroundColor: "white",
           style: `stroke: ${tickColor}; stroke-width: 6;`,
-          rearLength: '-120%'
+          rearLength: "-120%",
         },
         pivot: {
-          radius: 0
-        }
-      }
-    }
-  }
-}
+          radius: 0,
+        },
+      },
+    },
+  };
+};
 
 export const tickPrototype = (Highcharts) => {
   Highcharts.seriesTypes.gauge.prototype.translate = function () {
@@ -168,19 +172,21 @@ export const tickPrototype = (Highcharts) => {
 
       // Handle the wrap and overshoot options
       if (isNumber(overshoot)) {
-        overshoot = overshoot / 180 * Math.PI;
-        rotation = Math.max(yAxis.startAngleRad - overshoot, Math.min(yAxis.endAngleRad + overshoot, rotation));
-
+        overshoot = (overshoot / 180) * Math.PI;
+        rotation = Math.max(
+          yAxis.startAngleRad - overshoot,
+          Math.min(yAxis.endAngleRad + overshoot, rotation)
+        );
       } else if (options.wrap === false) {
         rotation = Math.max(yAxis.startAngleRad, Math.min(yAxis.endAngleRad, rotation));
       }
 
-
-      rotation = rotation * 180 / Math.PI;
+      rotation = (rotation * 180) / Math.PI;
 
       // Checking series to draw dots
-      if (isCirclePoint) {  //draw new dial
-        point.shapeType = 'circle';
+      if (isCirclePoint) {
+        //draw new dial
+        point.shapeType = "circle";
         point.shapeArgs = {
           cx: -rearLength,
           cy: -baseWidth / 2,
@@ -188,32 +194,39 @@ export const tickPrototype = (Highcharts) => {
           translateX: center[0],
           translateY: center[1],
           rotation: rotation,
-          style: dialStyle
+          style: dialStyle,
         };
-        point.backgroundColor = 'white';
-
-      } else {  //draw standard dial
-        point.shapeType = 'path';
+        point.backgroundColor = "white";
+      } else {
+        //draw standard dial
+        point.shapeType = "path";
         point.shapeArgs = {
           d: dialOptions.path || [
-            'M', -rearLength, -baseWidth / 2,
-            'L',
-            baseLength, -baseWidth / 2,
-            radius, -topWidth / 2,
-            radius, topWidth / 2,
-            baseLength, baseWidth / 2, -rearLength, baseWidth / 2,
-            'z'
+            "M",
+            -rearLength,
+            -baseWidth / 2,
+            "L",
+            baseLength,
+            -baseWidth / 2,
+            radius,
+            -topWidth / 2,
+            radius,
+            topWidth / 2,
+            baseLength,
+            baseWidth / 2,
+            -rearLength,
+            baseWidth / 2,
+            "z",
           ],
           translateX: center[0],
           translateY: center[1],
-          rotation: rotation
+          rotation: rotation,
         };
-
       }
 
       // Positions for data label
       point.plotX = center[0];
       point.plotY = center[1];
     }
-  }
-}
+  };
+};

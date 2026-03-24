@@ -28,12 +28,10 @@ const HorizontalBreakupChart = ({
   const data = parseData(breakup, scale, colors);
   const scales = parseScale(scale, colors);
 
-  const cardData = data?.find(item => !!item?.label)
+  const cardData = data?.find((item) => !!item?.label);
 
   return (
-    <HorizontalBreakupChartContainer
-      style={horizontalBreakupChartContainerStyle}
-    >
+    <HorizontalBreakupChartContainer style={horizontalBreakupChartContainerStyle}>
       {!showCard &&
         !!data?.length &&
         data.map((item, index) => (
@@ -47,20 +45,14 @@ const HorizontalBreakupChart = ({
             <ValueText lastItem={data.length > 1 && index === data.length - 1}>
               {item.labelValue}
             </ValueText>
-            <Label lastItem={data.length > 1 && index === data.length - 1}>
-              {item.label}
-            </Label>
+            <Label lastItem={data.length > 1 && index === data.length - 1}>{item.label}</Label>
           </LabelContainer>
         ))}
-      {
-        !!showCard && (
-          <CardContainer value={parseInt(cardData?.value)}>
-            <CardWithDownArrow
-              data={cardData}
-            />
-          </CardContainer>
-        )
-      }
+      {!!showCard && (
+        <CardContainer value={parseInt(cardData?.value)}>
+          <CardWithDownArrow data={cardData} />
+        </CardContainer>
+      )}
       <ProgressBarContainer>
         <BaseBar />
         {!!scales?.length &&

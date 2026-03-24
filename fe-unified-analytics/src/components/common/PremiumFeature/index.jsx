@@ -52,8 +52,8 @@ const PremiumFeature = () => {
           />
         </ArrowBoxTextHeading>
         <ArrowBoxText>
-          Market Insights is a Paid Premium Feature which is available for free
-          access for a limited time period.
+          Market Insights is a Paid Premium Feature which is available for free access for a limited
+          time period.
         </ArrowBoxText>
       </ArrowBoxTextContainer>
     );
@@ -66,9 +66,7 @@ const PremiumFeature = () => {
         <span className="pro-text">Pro</span>
         <span className="feature-text">feature</span>
       </PremiumFeatureText>
-      {!!tooltipVisible && (
-        <ArrowBox renderBoxText={getArrowBoxText} direction={getDirection()} />
-      )}
+      {!!tooltipVisible && <ArrowBox renderBoxText={getArrowBoxText} direction={getDirection()} />}
     </PremiumFeatureContainer>
   );
 };

@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import Highcharts from 'highcharts';
-import HighchartsReact from 'highcharts-react-official';
+import React, { useState } from "react";
+import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import {
@@ -14,12 +14,12 @@ import {
   ChartContainer,
   InsightBox,
   InsightText,
-} from './styles';
+} from "./styles";
 
-import Title from '../../../../components/common/Title';
-import Icon from '../../../../components/common/Icon';
-import Dropdown from '../../../../components/common/Dropdown';
-import ChartTooltip from '../../../../components/common/ChartTooltip';
+import Title from "../../../../components/common/Title";
+import Icon from "../../../../components/common/Icon";
+import Dropdown from "../../../../components/common/Dropdown";
+import ChartTooltip from "../../../../components/common/ChartTooltip";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -28,30 +28,33 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 };
 
 const SourcingConversion = ({ data }) => {
-  const [selectedMetric, setSelectedMetric] = useState({ key: "screened", display: "Sourced-to-screen conversion" });
+  const [selectedMetric, setSelectedMetric] = useState({
+    key: "screened",
+    display: "Sourced-to-screen conversion",
+  });
 
   const chartOptions = {
     chart: {
-      type: 'spline',
+      type: "spline",
       height: 250,
-      backgroundColor: 'transparent',
+      backgroundColor: "transparent",
       style: {
-        fontFamily: 'SF Pro Text, sans-serif',
+        fontFamily: "SF Pro Text, sans-serif",
       },
     },
     title: {
-      text: '',
+      text: "",
     },
     xAxis: {
-      categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
       labels: {
         style: {
-          color: '#6B7280',
-          fontSize: '12px',
+          color: "#6B7280",
+          fontSize: "12px",
         },
       },
       tickLength: 0,
-      lineColor: '#E2E8F0',
+      lineColor: "#E2E8F0",
       gridLineWidth: 0,
     },
     yAxis: {
@@ -60,12 +63,12 @@ const SourcingConversion = ({ data }) => {
       },
       labels: {
         style: {
-          color: '#6B7280',
-          fontSize: '12px',
+          color: "#6B7280",
+          fontSize: "12px",
         },
       },
-      gridLineColor: '#E2E8F0',
-      gridLineDashStyle: 'Dot',
+      gridLineColor: "#E2E8F0",
+      gridLineDashStyle: "Dot",
       gridLineWidth: 1,
       min: 0,
       // tickInterval: 5,
@@ -74,7 +77,7 @@ const SourcingConversion = ({ data }) => {
       {
         name: selectedMetric.display?.replaceAll("-", " "),
         data: data.series[selectedMetric.key],
-        color: '#525DC2',
+        color: "#525DC2",
         lineWidth: 2,
         marker: {
           enabled: false,
@@ -93,11 +96,7 @@ const SourcingConversion = ({ data }) => {
       shared: true,
       formatter: function () {
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={this.x}
-            label={this.series.name}
-            value={this.y.toString()}
-          />
+          <ChartTooltip title={this.x} label={this.series.name} value={this.y.toString()} />
         );
       },
     },
@@ -113,7 +112,7 @@ const SourcingConversion = ({ data }) => {
           options={[
             { key: "screened", display: "Sourced-to-screen conversion" },
             { key: "interview", display: "Sourced-to-interview conversion" },
-            { key: "offer", display: "Sourced-to-offer conversion" }
+            { key: "offer", display: "Sourced-to-offer conversion" },
           ]}
           selected={selectedMetric}
           onChange={(option) => setSelectedMetric(option)}
@@ -134,14 +133,11 @@ const SourcingConversion = ({ data }) => {
         <ChartContainer>
           <HighchartsReact highcharts={Highcharts} options={chartOptions} />
         </ChartContainer>
-
       </MetricsContainer>
 
       <InsightBox>
         <Icon name="ai" />
-        <InsightText>
-          {data.insight}
-        </InsightText>
+        <InsightText>{data.insight}</InsightText>
       </InsightBox>
     </Container>
   );

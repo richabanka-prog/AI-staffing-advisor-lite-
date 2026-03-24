@@ -3,57 +3,56 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../utils/helpers";
+import {
+  formatNumberThousandSeparated,
+  formatNumberThousandSeparatedWithoutCurrency,
+  getCurrencyKey,
+} from "../../../utils/helpers";
 import { InnerText, SubInnerText } from "./styles";
 
 const isDataEmpty = ({ data, filter }) => {
   if (!data?.length || !filter) return true;
-  return data?.every(item => !item[filter?.key])
-}
+  return data?.every((item) => !item[filter?.key]);
+};
 
 export const formatData = (data, currencyKey, filter, type = "standard") => {
   if (filter?.type === "currency") {
     return formatNumberThousandSeparated(data, currencyKey, type);
   }
   if (filter?.type === "percentage") {
-    return `${formatNumberThousandSeparatedWithoutCurrency(data)}%`
+    return `${formatNumberThousandSeparatedWithoutCurrency(data)}%`;
   }
   return formatNumberThousandSeparatedWithoutCurrency(data, type);
-}
+};
 
 export const getLegends = ({ data, config, column, metric }) => {
   if (!data?.length || !config || !column || !metric) return [];
 
-  const currencyKey = getCurrencyKey(data)
+  const currencyKey = getCurrencyKey(data);
   const colors = config.colors;
-  const total = data.reduce((acc, item) => acc + item[metric?.key], 0)
+  const total = data.reduce((acc, item) => acc + item[metric?.key], 0);
 
   return data.map((item, index) => {
-    const value = item[metric?.key]
-    const percentage = formatNumberThousandSeparatedWithoutCurrency((value / total) * 100)
-    const formattedValue = formatData(value, currencyKey, metric, "compact")
+    const value = item[metric?.key];
+    const percentage = formatNumberThousandSeparatedWithoutCurrency((value / total) * 100);
+    const formattedValue = formatData(value, currencyKey, metric, "compact");
     return {
       color: colors[index % colors.length],
       label: `${item[column?.value]} - ${formattedValue} (${percentage}%)`,
-    }
+    };
   });
-}
+};
 
-export const constructChart = ({
-  data,
-  config,
-  column,
-  metric
-}) => {
+export const constructChart = ({ data, config, column, metric }) => {
   if (!data?.length || !config || !column || !metric) return null;
 
-  const isEmpty = isDataEmpty({ data, filter: metric })
+  const isEmpty = isDataEmpty({ data, filter: metric });
   if (isEmpty) return null;
 
-  const currencyKey = getCurrencyKey(data)
+  const currencyKey = getCurrencyKey(data);
   const colors = config.colors;
 
-  const total = data.reduce((acc, item) => acc + item[metric?.key], 0)
+  const total = data.reduce((acc, item) => acc + item[metric?.key], 0);
 
   return {
     chart: {
@@ -71,7 +70,8 @@ export const constructChart = ({
           {formatData(total, currencyKey, metric, "compact")}
           <br />
           <SubInnerText>{`Total ${metric?.label}`}</SubInnerText>
-        </InnerText>),
+        </InnerText>
+      ),
       floating: true,
       verticalAlign: "middle",
       y: 10,
@@ -117,5 +117,5 @@ export const constructChart = ({
         })),
       },
     ],
-  }
+  };
 };

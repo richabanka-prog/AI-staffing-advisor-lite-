@@ -17,11 +17,11 @@ export const HeaderContainer = styled.div`
 `;
 export const Body = styled.div`
   flex: 1;
-`
+`;
 export const ChartContainer = styled.div`
   border-radius: 0.5rem;
-  border: 1px solid #EDF2F7;
-`
+  border: 1px solid #edf2f7;
+`;
 export const ChartScoreContainer = styled.div`
   display: flex;
   flex-direction: column;
@@ -32,7 +32,7 @@ export const ScoreText = styled.h3`
   color: #374151;
   font-weight: 700;
   font-size: 1.5rem;
-`
+`;
 export const LabelText = styled.p`
   color: #374151;
   font-size: 0.8rem;
@@ -61,5 +61,5 @@ export const ListLabel = styled.span`
 export const ListValue = styled.span`
   font-size: 14px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
 `;

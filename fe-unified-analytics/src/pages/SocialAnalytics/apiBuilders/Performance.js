@@ -4,146 +4,140 @@ import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 const ADDITIONAL_FILTERS = [
   { globalKey: "performanceBy", localKey: "performanceParam" },
   { globalKey: "performancePeriod", localKey: "periodParam" },
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
-]
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+];
 
-export const WIDGET_IDENTIFIER = "social_performance_by"
+export const WIDGET_IDENTIFIER = "social_performance_by";
 
 export const buildQueryKey = ({ advancedFilterOptions, filters, suffix }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
-  return [WIDGET_IDENTIFIER, filterMap, suffix]
-}
+  return [WIDGET_IDENTIFIER, filterMap, suffix];
+};
 
-export const buildPayload = ({
-  filters,
-  advancedFilterOptions
-}) => {
+export const buildPayload = ({ filters, advancedFilterOptions }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
   return {
     filters: filterMap,
-  }
-}
+  };
+};
 
 export const buildFilterProps = ({ filters, config }) => {
-  const filterTargets = config?.filterTargets || []
+  const filterTargets = config?.filterTargets || [];
 
   const filterProps = filterTargets.reduce((acc, item) => {
     if (filters[item.globalKey]) {
-      acc[item.localKey] = filters[item.globalKey]
+      acc[item.localKey] = filters[item.globalKey];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
-  return filterProps
-}
+  return filterProps;
+};
 
 export const processTotalData = ({ data, totalData }) => {
-  if (!data?.length || !totalData?.length) return []
-  return [
-    ...data,
-    ...totalData
-  ]
-}
+  if (!data?.length || !totalData?.length) return [];
+  return [...data, ...totalData];
+};
 
 export const performanceWidgetConfig = {
-  "compareFilters": [
+  compareFilters: [
     {
-      "display": "Impressions",
-      "metricKey": "Impressions"
+      display: "Impressions",
+      metricKey: "Impressions",
     },
     {
-      "display": "Clicks",
-      "metricKey": "Clicks"
+      display: "Clicks",
+      metricKey: "Clicks",
     },
     {
-      "display": "CTR",
-      "metricKey": "CTR (%)",
-      "type": "percentage"
+      display: "CTR",
+      metricKey: "CTR (%)",
+      type: "percentage",
     },
     {
-      "display": "Conversions",
-      "metricKey": "Conversions"
+      display: "Conversions",
+      metricKey: "Conversions",
     },
     {
-      "display": "Conversion Rate",
-      "metricKey": "Conversion Rate (%)",
-      "type": "percentage"
+      display: "Conversion Rate",
+      metricKey: "Conversion Rate (%)",
+      type: "percentage",
     },
     {
-      "display": "Spend",
-      "metricKey": "Total Spend"
+      display: "Spend",
+      metricKey: "Total Spend",
     },
     {
-      "display": "CPC",
-      "metricKey": "CPC"
+      display: "CPC",
+      metricKey: "CPC",
     },
     {
-      "display": "Cost Per Conversion",
-      "metricKey": "Cost per Conversion"
+      display: "Cost Per Conversion",
+      metricKey: "Cost per Conversion",
     },
     {
-      "display": "CPM",
-      "metricKey": "CPM"
-    }
-  ],
-  "filterTargets": [
-    {
-      "globalKey": "performanceBy",
-      "localKey": "entity"
-    },
-    {
-      "globalKey": "performancePeriod",
-      "localKey": "period"
-    },
-    {
-      "globalKey": "weekStartDay",
-      "localKey": "weekStartDay"
+      display: "CPM",
+      metricKey: "CPM",
     },
   ],
-  "showTitle": true,
-  "title": "Performance by",
-  "optionSelection": true,
-  "legends": true,
-  "xAxisKeyType": "date",
-  "multiColor": false,
-  "timeFilter": true,
-  "timeFilterUpdateKey": "performancePeriod",
-  "tabUpdateKey": "performanceBy",
-}
+  filterTargets: [
+    {
+      globalKey: "performanceBy",
+      localKey: "entity",
+    },
+    {
+      globalKey: "performancePeriod",
+      localKey: "period",
+    },
+    {
+      globalKey: "weekStartDay",
+      localKey: "weekStartDay",
+    },
+  ],
+  showTitle: true,
+  title: "Performance by",
+  optionSelection: true,
+  legends: true,
+  xAxisKeyType: "date",
+  multiColor: false,
+  timeFilter: true,
+  timeFilterUpdateKey: "performancePeriod",
+  tabUpdateKey: "performanceBy",
+};
 
 export const PERFORMANCE_CONFIG_MAP = {
   buildFilterProps,
@@ -152,5 +146,5 @@ export const PERFORMANCE_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: PerformanceWidget,
   downloadedFileName: "Performance by",
-  config: performanceWidgetConfig
-}
+  config: performanceWidgetConfig,
+};

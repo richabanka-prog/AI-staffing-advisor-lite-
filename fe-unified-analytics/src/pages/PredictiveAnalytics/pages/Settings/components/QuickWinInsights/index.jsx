@@ -12,7 +12,7 @@ import {
   RiskLevelSelect,
   Option,
   Label,
-  ErrorBanner
+  ErrorBanner,
 } from "./styles";
 
 import Icon from "../../../../../../components/common/Icon";
@@ -21,50 +21,44 @@ import Checkbox from "../../../../../../components/common/Checkbox";
 import { RISK_LABEL_MAP } from "../../../../constants";
 import { validateQuickWinInsights } from "./helpers";
 
-const QuickWinInsights = ({
-  value,
-  onChange,
-  onError
-}) => {
-  const [errorMessage, setErrorMessage] = useState(null)
+const QuickWinInsights = ({ value, onChange, onError }) => {
+  const [errorMessage, setErrorMessage] = useState(null);
   const [quickWins, setQuickWins] = useState({
     fillProbabilityRequired: 90,
     maximumTimeToFill: 7,
     minimumPercentageOfJobs: 15,
-    allowedRiskLevels: []
-  })
+    allowedRiskLevels: [],
+  });
 
   useEffect(() => {
-    setQuickWins(qw => ({
+    setQuickWins((qw) => ({
       fillProbabilityRequired: value?.fillProbabilityRequired || "",
       maximumTimeToFill: value?.maximumTimeToFill || "",
       minimumPercentageOfJobs: value?.minimumPercentageOfJobs || "",
-      allowedRiskLevels: value?.allowedRiskLevels || []
-    }))
-  }, [value])
+      allowedRiskLevels: value?.allowedRiskLevels || [],
+    }));
+  }, [value]);
 
   useEffect(() => {
-    setErrorMessage(validateQuickWinInsights(quickWins))
-  }, [JSON.stringify(quickWins), setErrorMessage])
+    setErrorMessage(validateQuickWinInsights(quickWins));
+  }, [JSON.stringify(quickWins), setErrorMessage]);
 
   useEffect(() => {
     if (errorMessage) {
-      onError(true)
+      onError(true);
     } else {
-      onError(false)
+      onError(false);
     }
-  }, [errorMessage])
+  }, [errorMessage]);
 
   return (
     <QuickWinInsightsContainer>
-      {
-        errorMessage && (
-          <ErrorBanner>
-            <Icon name="warning-filled-red" />
-            {errorMessage?.message}
-          </ErrorBanner>
-        )
-      }
+      {errorMessage && (
+        <ErrorBanner>
+          <Icon name="warning-filled-red" />
+          {errorMessage?.message}
+        </ErrorBanner>
+      )}
       <Section>
         <Text>Fill probability required for a order to be quick win</Text>
         <InputContainer>
@@ -77,9 +71,11 @@ const QuickWinInsights = ({
             onChange={(e) => {
               onChange({
                 ...quickWins,
-                fillProbabilityRequired: e.target.value
-              })
-            }} />&nbsp;%
+                fillProbabilityRequired: e.target.value,
+              });
+            }}
+          />
+          &nbsp;%
         </InputContainer>
       </Section>
       <Section>
@@ -93,9 +89,11 @@ const QuickWinInsights = ({
             onChange={(e) => {
               onChange({
                 ...quickWins,
-                maximumTimeToFill: e.target.value
-              })
-            }} />&nbsp;days
+                maximumTimeToFill: e.target.value,
+              });
+            }}
+          />
+          &nbsp;days
         </InputContainer>
       </Section>
       <Section>
@@ -109,48 +107,49 @@ const QuickWinInsights = ({
             onChange={(e) => {
               onChange({
                 ...quickWins,
-                minimumPercentageOfJobs: e.target.value
-              })
-            }} />&nbsp;%
+                minimumPercentageOfJobs: e.target.value,
+              });
+            }}
+          />
+          &nbsp;%
         </InputContainer>
       </Section>
       <RiskLevelContainer>
         <Title>Allowed risk level</Title>
-        <SubTitle>Orders must fall into these selected risk categories to be considered quick wins.</SubTitle>
+        <SubTitle>
+          Orders must fall into these selected risk categories to be considered quick wins.
+        </SubTitle>
         <RiskLevelSelect>
-          {
-            Object.values(RISK_LABEL_MAP).map((risk) => (
-              <Option key={risk.label}>
-                <Checkbox
-                  checked={quickWins?.allowedRiskLevels?.includes(risk.label)}
-                  onClick={() => {
-                    onChange({
-                      ...quickWins,
-                      allowedRiskLevels: quickWins?.allowedRiskLevels?.includes(risk.label)
-                        ? quickWins?.allowedRiskLevels?.filter(item => item !== risk.label)
-                        : [...quickWins?.allowedRiskLevels, risk.label]
-                    })
-                  }}
-                  onChange={() => {
-                    onChange({
-                      ...quickWins,
-                      allowedRiskLevels: allowedRiskLevels?.includes(risk.label) ? allowedRiskLevels?.filter(item => item !== risk.label) : [...allowedRiskLevels, risk.label]
-                    })
-                  }}
-                />
-                <Label
-                  color={risk.color}
-                  bgColor={risk.bgColor}
-                >
-                  {risk.label}
-                </Label>
-              </Option>
-            ))
-          }
+          {Object.values(RISK_LABEL_MAP).map((risk) => (
+            <Option key={risk.label}>
+              <Checkbox
+                checked={quickWins?.allowedRiskLevels?.includes(risk.label)}
+                onClick={() => {
+                  onChange({
+                    ...quickWins,
+                    allowedRiskLevels: quickWins?.allowedRiskLevels?.includes(risk.label)
+                      ? quickWins?.allowedRiskLevels?.filter((item) => item !== risk.label)
+                      : [...quickWins?.allowedRiskLevels, risk.label],
+                  });
+                }}
+                onChange={() => {
+                  onChange({
+                    ...quickWins,
+                    allowedRiskLevels: allowedRiskLevels?.includes(risk.label)
+                      ? allowedRiskLevels?.filter((item) => item !== risk.label)
+                      : [...allowedRiskLevels, risk.label],
+                  });
+                }}
+              />
+              <Label color={risk.color} bgColor={risk.bgColor}>
+                {risk.label}
+              </Label>
+            </Option>
+          ))}
         </RiskLevelSelect>
       </RiskLevelContainer>
     </QuickWinInsightsContainer>
   );
-}
+};
 
 export default QuickWinInsights;

@@ -8,13 +8,13 @@ export const ContentContainer = styled.div`
   overflow-y: auto;
   gap: 1.5rem;
   padding-bottom: 2rem;
-`
+`;
 export const HeaderContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
   position: relative;
-`
+`;
 export const EmptyContainer = styled.div`
   min-height: 70vh;
   width: 100%;
@@ -56,28 +56,27 @@ export const LoadingContainer = styled.div`
   background-color: #ffffff;
 `;
 
-
 export const TabsContainer = styled.div`
   position: absolute;
   top: 3px;
   right: 22rem;
   display: flex;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #e5e7eb;
   border-radius: 8px;
   width: fit-content;
   overflow: hidden;
-  background: #FFFFFF;
-  
+  background: #ffffff;
+
   // Remove gap as we'll handle spacing with borders
   // gap: 1rem;
-`
+`;
 
 export const InsightsContainer = styled.div`
   display: flex;
   gap: 1.5rem;
   height: 100%;
   width: 100%;
-  flex: 1; 
+  flex: 1;
 `;
 
 export const InsightTitle = styled.div`

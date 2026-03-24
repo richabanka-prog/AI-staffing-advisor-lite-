@@ -14,33 +14,35 @@ import {
   EVENT_REPORT_TITLE,
   REPORTS_GROUPS,
   SOCIAL_ANALYTICS_REPORT_TITLE,
-} from "../../constants/ReportsConstants"
+} from "../../constants/ReportsConstants";
 
-const FIELDS_TO_REMOVE = ["Apply", "Apply Start", "Click", "Hire", "APPLY_START", "APPLY"]
-const APPLY_CUSTOM_FIELD_LABEL = "Click to apply"
-const HIRE_CUSTOM_FIELD_LABEL = "Apply to hire"
-const CONVERSION_LABEL_KEY = "Conversion"
-const CONVERSION_TYPE_KEY = "Conversion Type"
+const FIELDS_TO_REMOVE = ["Apply", "Apply Start", "Click", "Hire", "APPLY_START", "APPLY"];
+const APPLY_CUSTOM_FIELD_LABEL = "Click to apply";
+const HIRE_CUSTOM_FIELD_LABEL = "Apply to hire";
+const CONVERSION_LABEL_KEY = "Conversion";
+const CONVERSION_TYPE_KEY = "Conversion Type";
 
-const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
+const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"];
 
 export const COLUMN_ORDER = [
   {
-    title: "Pinned columns (Max 4)", options: []
+    title: "Pinned columns (Max 4)",
+    options: [],
   },
   {
-    title: "Scrollable columns", options: []
-  }
-]
+    title: "Scrollable columns",
+    options: [],
+  },
+];
 
-export const MAX_FREEZE_LENGTH = 4
+export const MAX_FREEZE_LENGTH = 4;
 
-export const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
+export const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"];
 
 export const SCHEDULE_DOWNLOAD_OPTIONS = [
   // { name: "Schedule" },
-  { name: "Download now" }
-]
+  { name: "Download now" },
+];
 
 export const getReportAllowedFilters = (productKey) => {
   switch (productKey) {
@@ -56,112 +58,135 @@ export const getReportAllowedFilters = (productKey) => {
 };
 
 export const parseMetrics = ({ metrics, type }) => {
-  const METRIC_GROUP = REPORTS_CONFIG_MAP[type].METRICS
-  const init = [...METRIC_GROUP]
+  const METRIC_GROUP = REPORTS_CONFIG_MAP[type].METRICS;
+  const init = [...METRIC_GROUP];
   // .map(item => ({ ...item, options: item.options.map(opt => ({ ...opt, id: JSON.stringify(opt) })) }))
-  if (!metrics?.length) return init
+  if (!metrics?.length) return init;
   const keys = metrics
-    .filter(item => Boolean(item[CONVERSION_TYPE_KEY]))
-    .filter(item => !FIELDS_TO_REMOVE.some(field => field.toLocaleLowerCase() === item[CONVERSION_TYPE_KEY].toLocaleLowerCase()))
-    .map((item) => ({ name: item[CONVERSION_TYPE_KEY], type: item[CONVERSION_LABEL_KEY] }))
-  let customConversionCount = 1, tthCount = 1
+    .filter((item) => Boolean(item[CONVERSION_TYPE_KEY]))
+    .filter(
+      (item) =>
+        !FIELDS_TO_REMOVE.some(
+          (field) => field.toLocaleLowerCase() === item[CONVERSION_TYPE_KEY].toLocaleLowerCase()
+        )
+    )
+    .map((item) => ({ name: item[CONVERSION_TYPE_KEY], type: item[CONVERSION_LABEL_KEY] }));
+  let customConversionCount = 1,
+    tthCount = 1;
   const finalMetrics = keys.reduce((acc, item) => {
-    const metricType = item.type
+    const metricType = item.type;
     if (metricType === APPLY_CUSTOM_FIELD_LABEL) {
-      const applies = acc.find(mg => mg.title === "Applies")
+      const applies = acc.find((mg) => mg.title === "Applies");
       if (!!applies) {
-        const options = [...applies.options, { name: item.name, key: `customConversion${customConversionCount}`, columnFilterKey: `customConvParam${customConversionCount}` }]
-        customConversionCount++
-        return [...acc.filter(a => a.title !== applies.title), { ...applies, options }]
+        const options = [
+          ...applies.options,
+          {
+            name: item.name,
+            key: `customConversion${customConversionCount}`,
+            columnFilterKey: `customConvParam${customConversionCount}`,
+          },
+        ];
+        customConversionCount++;
+        return [...acc.filter((a) => a.title !== applies.title), { ...applies, options }];
       }
     } else if (metricType === HIRE_CUSTOM_FIELD_LABEL) {
-      const hires = acc.find(mg => mg.title === "Hires")
+      const hires = acc.find((mg) => mg.title === "Hires");
       if (!!hires) {
-        const options = [...hires.options, { name: item.name, key: `tth${tthCount}`, columnFilterKey: `tthParam${tthCount}` }]
-        tthCount++
-        return [...acc.filter(a => a.title !== hires.title), { ...hires, options }]
+        const options = [
+          ...hires.options,
+          { name: item.name, key: `tth${tthCount}`, columnFilterKey: `tthParam${tthCount}` },
+        ];
+        tthCount++;
+        return [...acc.filter((a) => a.title !== hires.title), { ...hires, options }];
       }
     }
-    return acc
-  }, init)
+    return acc;
+  }, init);
 
-  return finalMetrics
-}
+  return finalMetrics;
+};
 
 export const getBaseAdvancedFilterOptions = (showPublisherFilter, type = CAMPAIGN_REPORT_TITLE) => {
-  const baseAdvancedFilters = REPORTS_CONFIG_MAP[type]?.BASE_ADVANCED_FILTERS || []
-  return baseAdvancedFilters?.map(item => ({ ...item, enabled: PUBLISHER_FILTERS.includes(item.name) ? showPublisherFilter : true }))
-}
+  const baseAdvancedFilters = REPORTS_CONFIG_MAP[type]?.BASE_ADVANCED_FILTERS || [];
+  return baseAdvancedFilters?.map((item) => ({
+    ...item,
+    enabled: PUBLISHER_FILTERS.includes(item.name) ? showPublisherFilter : true,
+  }));
+};
 
 export const getSocialAnalyticsAdvancedFilterOptions = (campaigns) => {
-  if (!campaigns?.length) return []
-  const campaignOptions = campaigns.map(item => ({
+  if (!campaigns?.length) return [];
+  const campaignOptions = campaigns.map((item) => ({
     name: item.value,
     key: item.key,
     enabled: true,
     field: item.key,
     filter: item.key,
-  }))
+  }));
   campaignOptions.push({
     name: "Campaign name",
     key: "Campaign Name",
     enabled: true,
     field: "Campaign Name",
     filter: "campaignName",
-  })
+  });
   campaignOptions.push({
     name: "State",
     key: "State",
     enabled: true,
     field: "state",
     filter: "state",
-  })
+  });
   campaignOptions.push({
     name: "Country",
     key: "Country",
     enabled: true,
     field: "country",
     filter: "country",
-  })
-  return campaignOptions
-}
+  });
+  return campaignOptions;
+};
 
 export const getSocialAnalyticsDimensions = ({ campaigns }) => {
-  const base = REPORTS_CONFIG_MAP[SOCIAL_ANALYTICS_REPORT_TITLE].DIMENSIONS.filter(item => item.title !== "Segments")
-  if (!campaigns?.length) return base
-  const segments = campaigns.map(item => ({
+  const base = REPORTS_CONFIG_MAP[SOCIAL_ANALYTICS_REPORT_TITLE].DIMENSIONS.filter(
+    (item) => item.title !== "Segments"
+  );
+  if (!campaigns?.length) return base;
+  const segments = campaigns.map((item) => ({
     name: item.value,
     key: `Segment ${item.key?.split("segment")[1]}`,
     columnFilterKey: `segmentParam${item.key?.split("segment")[1]}`,
-  }))
-  return [...base, { title: "Segments", options: segments }]
-}
+  }));
+  return [...base, { title: "Segments", options: segments }];
+};
 
 export const getDimensionFilters = (options, slice = 0, showPublisherFilter) => {
-  const filters = slice ? options.slice(0, slice) : options
+  const filters = slice ? options.slice(0, slice) : options;
   return filters
-    .flatMap(item => item.options)
-    .map(item => ({
+    .flatMap((item) => item.options)
+    .map((item) => ({
       ...item,
       id: JSON.stringify(item),
       name: item.name,
       enabled: item.name.toLocaleLowerCase().startsWith("publisher") ? showPublisherFilter : true,
-      field: item.key
-    }))
-}
+      field: item.key,
+    }));
+};
 
 export const parseColumnSelected = (data, selected, type = "dimensions") => {
   return data
-    .filter(dim => !!selected?.[type]?.find(col => col.title === dim.title))
-    .map(dim => {
-      const opts = dim.options.filter(opt => {
-        const isOptionSelected = selected?.[type]?.find(col => col.title === dim.title).options.some(o => o.key === opt.key && o.name === opt.name)
-        if (isOptionSelected) return true
-        return false
-      })
-      return { ...dim, options: opts }
-    })
-}
+    .filter((dim) => !!selected?.[type]?.find((col) => col.title === dim.title))
+    .map((dim) => {
+      const opts = dim.options.filter((opt) => {
+        const isOptionSelected = selected?.[type]
+          ?.find((col) => col.title === dim.title)
+          .options.some((o) => o.key === opt.key && o.name === opt.name);
+        if (isOptionSelected) return true;
+        return false;
+      });
+      return { ...dim, options: opts };
+    });
+};
 
 const getCurrentFormattedDate = () => {
   const currentDate = new Date();
@@ -185,115 +210,118 @@ const getCurrentFormattedDate = () => {
   const year = currentDate.getFullYear();
 
   return `${day}-${month}-${year}`;
-}
+};
 
 export const openFile = async (downloadedData, selectedTab, format) => {
   const href = window.URL.createObjectURL(downloadedData.data);
-  const link = document.createElement('a');
+  const link = document.createElement("a");
   link.href = href;
-  link.setAttribute('download', `${selectedTab} report ${getCurrentFormattedDate()}.${format}`)
+  link.setAttribute("download", `${selectedTab} report ${getCurrentFormattedDate()}.${format}`);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
 };
 
 export const parseUTMTags = (utms) => {
-  if (!utms?.length) return []
-  const entry = utms[0]
-  if (!Object.keys(entry?.value || {}).length) return []
+  if (!utms?.length) return [];
+  const entry = utms[0];
+  if (!Object.keys(entry?.value || {}).length) return [];
   const utmTags = Object.entries(entry?.value || {}).map(([key, value]) => ({
     name: value,
     filterKey: key,
-    columnFilterKey: `${key}Param`
-  }))
-  return utmTags
-}
+    columnFilterKey: `${key}Param`,
+  }));
+  return utmTags;
+};
 
-export const getColumnsFromFilters = ({
-  filterId,
-  views,
-  dimensions,
-  metrics
-}) => {
-  if (!filterId || !views?.length || !dimensions?.length || !metrics?.length) return []
-  const currentView = views.find(item => item.filterId === filterId)
+export const getColumnsFromFilters = ({ filterId, views, dimensions, metrics }) => {
+  if (!filterId || !views?.length || !dimensions?.length || !metrics?.length) return [];
+  const currentView = views.find((item) => item.filterId === filterId);
   if (!!currentView) {
-    const columnsToBeSelected = currentView.reportConfigs.fields
-    const order = currentView.reportConfigs.order
+    const columnsToBeSelected = currentView.reportConfigs.fields;
+    const order = currentView.reportConfigs.order;
     const selectedDimensions = dimensions
-      .filter(item => !!item.options.find(opt => columnsToBeSelected.includes(opt.key)))
-      .map(item => ({ ...item, options: item.options.filter(opt => columnsToBeSelected.includes(opt.key)) }))
+      .filter((item) => !!item.options.find((opt) => columnsToBeSelected.includes(opt.key)))
+      .map((item) => ({
+        ...item,
+        options: item.options.filter((opt) => columnsToBeSelected.includes(opt.key)),
+      }));
     const selectedMetrics = metrics
-      .filter(item => !!item.options.find(opt => columnsToBeSelected.includes(opt.key)))
-      .map(item => ({ ...item, options: item.options.filter(opt => columnsToBeSelected.includes(opt.key)) }))
+      .filter((item) => !!item.options.find((opt) => columnsToBeSelected.includes(opt.key)))
+      .map((item) => ({
+        ...item,
+        options: item.options.filter((opt) => columnsToBeSelected.includes(opt.key)),
+      }));
     return {
       dimensions: selectedDimensions,
       metrics: selectedMetrics,
-      order: COLUMN_ORDER.map((item, index) => ({ ...item, options: index === 0 ? order?.dimensions : order?.metrics }))
-    }
+      order: COLUMN_ORDER.map((item, index) => ({
+        ...item,
+        options: index === 0 ? order?.dimensions : order?.metrics,
+      })),
+    };
   }
-  return []
-}
+  return [];
+};
 
 export const parseColumnOrder = ({ dimensions, metrics, order }) => {
   if (!!order?.length) {
-    if (order[0].options.length <= MAX_FREEZE_LENGTH) return order
+    if (order[0].options.length <= MAX_FREEZE_LENGTH) return order;
     return [
       {
         ...order[0],
-        options: order[0].options.slice(0, MAX_FREEZE_LENGTH)
+        options: order[0].options.slice(0, MAX_FREEZE_LENGTH),
       },
       {
         ...order[1],
-        options: [
-          ...order[0].options.slice(MAX_FREEZE_LENGTH),
-          ...order[1].options
-        ]
-      }
-    ]
+        options: [...order[0].options.slice(MAX_FREEZE_LENGTH), ...order[1].options],
+      },
+    ];
   }
-  const newOrder = COLUMN_ORDER.map((item, index) => ({ ...item, options: (index === 0 ? dimensions : metrics).flatMap(item => item.options) }))
-  if (newOrder[0].options.length <= MAX_FREEZE_LENGTH) return newOrder
+  const newOrder = COLUMN_ORDER.map((item, index) => ({
+    ...item,
+    options: (index === 0 ? dimensions : metrics).flatMap((item) => item.options),
+  }));
+  if (newOrder[0].options.length <= MAX_FREEZE_LENGTH) return newOrder;
   return [
     {
       ...newOrder[0],
-      options: newOrder[0].options.slice(0, MAX_FREEZE_LENGTH)
+      options: newOrder[0].options.slice(0, MAX_FREEZE_LENGTH),
     },
     {
       ...newOrder[1],
-      options: [
-        ...newOrder[0].options.slice(MAX_FREEZE_LENGTH),
-        ...newOrder[1].options
-      ]
-    }
-  ]
-}
+      options: [...newOrder[0].options.slice(MAX_FREEZE_LENGTH), ...newOrder[1].options],
+    },
+  ];
+};
 
 export const constructTabsInReportsDropdown = (tabs) => {
   if (!tabs?.length) return [];
-  const formattedTabs = tabs.map(tab => ({
+  const formattedTabs = tabs.map((tab) => ({
     display: tab.title,
     id: tab.title,
     redirect: tab.redirect,
     route: tab.route,
     group: tab.group,
     disabled: tab.disabled || false,
-    disabledText: tab.disabledText || ""
+    disabledText: tab.disabledText || "",
   }));
-  const tabsInReportsDropdown = REPORTS_GROUPS.map(group => ({
+  const tabsInReportsDropdown = REPORTS_GROUPS.map((group) => ({
     title: group + " reports",
-    options: formattedTabs.filter(tab => tab.group === group)
+    options: formattedTabs.filter((tab) => tab.group === group),
   }));
   // remove the groups which doesn't have any tabs in it
-  const filteredTabsInReportsDropdown = tabsInReportsDropdown.filter(group => group.options.length > 0);
+  const filteredTabsInReportsDropdown = tabsInReportsDropdown.filter(
+    (group) => group.options.length > 0
+  );
   return filteredTabsInReportsDropdown;
-}
+};
 
 export const searchBoxContainerStyle = {
   borderRadius: "4px 4px 0 0",
   border: "none",
   borderBottom: "1px solid #E0E0E0",
-}
+};
 
 export const multiLevelDropdownContainerStyle = {
   position: "absolute",
@@ -305,21 +333,24 @@ export const multiLevelDropdownContainerStyle = {
   borderRadius: "4px",
   boxShadow: "0px 1px 2px 0px rgba(0, 0, 0, 0.06), 0px 1px 3px 0px rgba(0, 0, 0, 0.10)",
   padding: "4px",
-}
+};
 
 export const sectionsContainerStyle = {
-  padding: "12px 0px"
-}
+  padding: "12px 0px",
+};
 
 const getColumnNamesList = (columns) => {
-  const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.name))
-  const metrics = [...columns.metrics].map(item => item.name)
-  const combined = [...dimensions, ...metrics]
-  return combined
-}
+  const dimensions = [...columns.dimensions].flatMap((item) => item.options.map((opt) => opt.name));
+  const metrics = [...columns.metrics].map((item) => item.name);
+  const combined = [...dimensions, ...metrics];
+  return combined;
+};
 
 export const getColumnNamesFromReport = (columns, selectedTab) => {
-  const config = REPORTS_CONFIG_MAP[selectedTab]
-  const columnNamesList = getColumnNamesList(columns, [...config.ADDITIONAL_FIELDS_IN_API, ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD])
+  const config = REPORTS_CONFIG_MAP[selectedTab];
+  const columnNamesList = getColumnNamesList(columns, [
+    ...config.ADDITIONAL_FIELDS_IN_API,
+    ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD,
+  ]);
   return columnNamesList;
-}
+};

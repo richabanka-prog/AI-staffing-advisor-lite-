@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -15,22 +15,22 @@ import {
   FrequencyContainer,
   FiltersContainer,
   ScheduleReportInfoContainer,
-  InfoText
-} from "./styles"
+  InfoText,
+} from "./styles";
 
-import Icon from '../../Icon';
-import Button from '../../Button';
-import Tooltip from '../../Tooltip';
-import TextInput from '../../TextInput';
-import Dropdown from '../../Dropdown';
-import ErrorMessage from '../../ErrorMessage';
-import FilterLabel from '../FilterLabel';
+import Icon from "../../Icon";
+import Button from "../../Button";
+import Tooltip from "../../Tooltip";
+import TextInput from "../../TextInput";
+import Dropdown from "../../Dropdown";
+import ErrorMessage from "../../ErrorMessage";
+import FilterLabel from "../FilterLabel";
 
 import {
   LOCAL_STORAGE_KEYS,
   GLOBAL_FILTER_KEYS,
   STRING_SEPARATOR,
-} from '../../../../constants/AppConstants';
+} from "../../../../constants/AppConstants";
 import {
   DAYS,
   FREQUENCY_OPTIONS,
@@ -46,13 +46,13 @@ import {
   DATE_RANGE_OPTIONS,
   getDateRangeFromSchedule,
   formatDayName,
-  formatOrdinalDate
-} from './helpers';
-import { generateScheduledEmailMessage } from '../../../../utils/helpers';
-import { getItemFromLocalStorage } from '../../../../helpers/localStorageHelpers';
-import { searchHierarchyData } from '../../../../utils/searchHelpers';
-import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
-import { MULTISELECT_FILTERS } from '../../../AdvancedFilters';
+  formatOrdinalDate,
+} from "./helpers";
+import { generateScheduledEmailMessage } from "../../../../utils/helpers";
+import { getItemFromLocalStorage } from "../../../../helpers/localStorageHelpers";
+import { searchHierarchyData } from "../../../../utils/searchHelpers";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
+import { MULTISELECT_FILTERS } from "../../../AdvancedFilters";
 
 const ScheduleReportForm = ({
   schedule,
@@ -64,21 +64,21 @@ const ScheduleReportForm = ({
   showAdvancedFilters = false,
   isLoading,
   onClose,
-  onSubmit
+  onSubmit,
 }) => {
-  const {
-    hierarchy,
-    products,
-    userDetails
-  } = useGlobalDataStore(useShallow((state) => ({
-    hierarchy: state.hierarchy,
-    products: state.products,
-    userDetails: state.userDetails,
-  })))
+  const { hierarchy, products, userDetails } = useGlobalDataStore(
+    useShallow((state) => ({
+      hierarchy: state.hierarchy,
+      products: state.products,
+      userDetails: state.userDetails,
+    }))
+  );
 
-  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
-    currentProduct: state.currentProduct,
-  })))
+  const { currentProduct } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      currentProduct: state.currentProduct,
+    }))
+  );
 
   const [formState, setFormState] = useState({
     name: "",
@@ -88,51 +88,48 @@ const ScheduleReportForm = ({
       day: { name: DAYS[0], id: DAYS[0] },
       date: { name: DATES[0], id: DATES[0] },
       time: { name: TIMINGS[0], id: TIMINGS[0] },
-      recurrence: { name: DATE_RANGE_OPTIONS[0].frequencyOptions[0]?.value, id: DATE_RANGE_OPTIONS[0].frequencyOptions[0]?.value }
+      recurrence: {
+        name: DATE_RANGE_OPTIONS[0].frequencyOptions[0]?.value,
+        id: DATE_RANGE_OPTIONS[0].frequencyOptions[0]?.value,
+      },
     },
     destination: DESTINATION_OPTIONS[0],
-    format: type === "dashboard" ? DB_FORMAT_OPTIONS[0] : REPORT_FORMAT_OPTIONS[0]
-  })
-  const [isNameNotUnique, toggleNameUnique] = useState(false)
+    format: type === "dashboard" ? DB_FORMAT_OPTIONS[0] : REPORT_FORMAT_OPTIONS[0],
+  });
+  const [isNameNotUnique, toggleNameUnique] = useState(false);
 
   const advancedFilterSelection = useMemo(() => {
-    if (!advancedFilters?.length) return <TextBox>None</TextBox>
-    let appliedFiltersStr = ""
-    const entry = advancedFilters[0]
-    const isMultiSelect = MULTISELECT_FILTERS.find(i => i.name === entry.key)
+    if (!advancedFilters?.length) return <TextBox>None</TextBox>;
+    let appliedFiltersStr = "";
+    const entry = advancedFilters[0];
+    const isMultiSelect = MULTISELECT_FILTERS.find((i) => i.name === entry.key);
     if (!!isMultiSelect) {
-      const filterStrings = entry.value.split(STRING_SEPARATOR)
-      const multiselects = MULTISELECT_FILTERS.
-        flatMap(item => item.options)
-        .filter(item => filterStrings.includes(item.value))
-      appliedFiltersStr = multiselects.map(item => item.name).join(", ")
+      const filterStrings = entry.value.split(STRING_SEPARATOR);
+      const multiselects = MULTISELECT_FILTERS.flatMap((item) => item.options).filter((item) =>
+        filterStrings.includes(item.value)
+      );
+      appliedFiltersStr = multiselects.map((item) => item.name).join(", ");
     } else {
-      appliedFiltersStr = entry.value.split(STRING_SEPARATOR).join(", ")
+      appliedFiltersStr = entry.value.split(STRING_SEPARATOR).join(", ");
     }
 
     return (
       <FiltersContainer>
-        {
-          advancedFilters?.slice(0, 1)?.map((item) => (
-            <FilterLabel
-              key={item.key}
-              label={`${item.key} ${item.matcher}`}
-              text={appliedFiltersStr}
-            />
-          ))
-        }
-        {
-          advancedFilters?.length > 1 && (
-            <span>+ {advancedFilters?.length - 1} filters</span>
-          )
-        }
+        {advancedFilters?.slice(0, 1)?.map((item) => (
+          <FilterLabel
+            key={item.key}
+            label={`${item.key} ${item.matcher}`}
+            text={appliedFiltersStr}
+          />
+        ))}
+        {advancedFilters?.length > 1 && <span>+ {advancedFilters?.length - 1} filters</span>}
       </FiltersContainer>
-    )
-  }, [advancedFilters])
+    );
+  }, [advancedFilters]);
 
   const getInfoText = () => {
     const frequency = formState.frequency?.recurrence?.name?.toLowerCase();
-    if (!frequency) return ""
+    if (!frequency) return "";
     const day =
       formState.frequency.recurrence?.name === FREQUENCY_OPTIONS[1]
         ? formState.frequency.day?.name.toLowerCase()
@@ -161,9 +158,9 @@ const ScheduleReportForm = ({
   };
 
   const handleSubmit = () => {
-    const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL)
-    const timezone = userDetails?.timezone
-    const username = userDetails?.name
+    const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
+    const timezone = userDetails?.timezone;
+    const username = userDetails?.name;
 
     const payload = {
       name: formState.name,
@@ -174,122 +171,135 @@ const ScheduleReportForm = ({
           address: email,
           format: formState.format.value,
           message: generateScheduledEmailMessage({ name: username, title: formState.name }),
-        }
+        },
       ],
       once: formState.frequency.recurrence.name === FREQUENCY_OPTIONS[3],
-      ...(formState.frequency.recurrence.name !== FREQUENCY_OPTIONS[3] && { crontab: getCronExpressionFromState(formState.frequency) })
-    }
-    onSubmit(payload)
-  }
+      ...(formState.frequency.recurrence.name !== FREQUENCY_OPTIONS[3] && {
+        crontab: getCronExpressionFromState(formState.frequency),
+      }),
+    };
+    onSubmit(payload);
+  };
 
   const defaultSelectionText = (() => {
-    if (!currentProduct) return "N/A"
-    return "All accounts"
-  })()
+    if (!currentProduct) return "N/A";
+    return "All accounts";
+  })();
 
   useEffect(() => {
-    setFormState(fs => ({
+    setFormState((fs) => ({
       ...fs,
-      format: type === "dashboard" ? DB_FORMAT_OPTIONS[0] : REPORT_FORMAT_OPTIONS[0]
-    }))
-  }, [type])
+      format: type === "dashboard" ? DB_FORMAT_OPTIONS[0] : REPORT_FORMAT_OPTIONS[0],
+    }));
+  }, [type]);
 
   useEffect(() => {
     if (!!schedule) {
-      const filters = schedule?.selection || {}
-      const product = products.find(item => item.productKey === schedule?.product)
+      const filters = schedule?.selection || {};
+      const product = products.find((item) => item.productKey === schedule?.product);
       const selection = searchHierarchyData(hierarchy, filters, product);
       setFormState({
         name: schedule.name,
-        selectionText: Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || defaultSelectionText,
+        selectionText:
+          Object.values(selection?.name || {})
+            ?.filter(Boolean)
+            ?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || defaultSelectionText,
         frequency: {
-          ...getStateFromCronExpression(schedule.crontab)
+          ...getStateFromCronExpression(schedule.crontab),
         },
         dateRange: getDateRangeFromSchedule(schedule),
-        destination: DESTINATION_OPTIONS.find(item => item.value === schedule?.schedulePlanDestinations?.[0]?.type) || DESTINATION_OPTIONS[0],
-        format: [...DB_FORMAT_OPTIONS, ...REPORT_FORMAT_OPTIONS].find(item => item.value === schedule?.schedulePlanDestinations?.[0]?.format) || DB_FORMAT_OPTIONS[0]
-      })
+        destination:
+          DESTINATION_OPTIONS.find(
+            (item) => item.value === schedule?.schedulePlanDestinations?.[0]?.type
+          ) || DESTINATION_OPTIONS[0],
+        format:
+          [...DB_FORMAT_OPTIONS, ...REPORT_FORMAT_OPTIONS].find(
+            (item) => item.value === schedule?.schedulePlanDestinations?.[0]?.format
+          ) || DB_FORMAT_OPTIONS[0],
+      });
     } else if (!!selection) {
-      setFormState(fs => ({
+      setFormState((fs) => ({
         ...fs,
-        selectionText: Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || defaultSelectionText
-      }))
+        selectionText:
+          Object.values(selection?.name || {})
+            ?.filter(Boolean)
+            ?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || defaultSelectionText,
+      }));
     } else if (!selection) {
-      setFormState(fs => ({
+      setFormState((fs) => ({
         ...fs,
-        selectionText: defaultSelectionText
-      }))
+        selectionText: defaultSelectionText,
+      }));
     }
-  }, [schedule, selection, currentProduct, hierarchy, products])
+  }, [schedule, selection, currentProduct, hierarchy, products]);
 
   useEffect(() => {
-    if (!!formState.name && (schedule?.name !== formState.name)) {
+    if (!!formState.name && schedule?.name !== formState.name) {
       if (checkUniqueness(formState.name)) {
-        toggleNameUnique(true)
+        toggleNameUnique(true);
       } else {
-        toggleNameUnique(false)
+        toggleNameUnique(false);
       }
     } else {
-      toggleNameUnique(false)
+      toggleNameUnique(false);
     }
-  }, [formState.name, checkUniqueness, schedule])
+  }, [formState.name, checkUniqueness, schedule]);
 
-  const FORMAT_OPTIONS = type === "dashboard" ? DB_FORMAT_OPTIONS : REPORT_FORMAT_OPTIONS
-  const disabled = !formState.name || isNameNotUnique
+  const FORMAT_OPTIONS = type === "dashboard" ? DB_FORMAT_OPTIONS : REPORT_FORMAT_OPTIONS;
+  const disabled = !formState.name || isNameNotUnique;
 
   return (
     <ScheduleReportFormContainer>
       <Header>
         <span>Schedule Report</span>
-        <Icon name="close" width="14" height="14" style={{ cursor: 'pointer' }} onClick={onClose} />
+        <Icon name="close" width="14" height="14" style={{ cursor: "pointer" }} onClick={onClose} />
       </Header>
-      <Note>
-        {type === "dashboard" ? MAIN_DB_NOTE_TEXT : REPORTS_NOTE_TEXT}
-      </Note>
+      <Note>{type === "dashboard" ? MAIN_DB_NOTE_TEXT : REPORTS_NOTE_TEXT}</Note>
       <Body>
         <Inputs>
           <InputContainer>
-            <Label>Schedule name <span style={{ color: "red" }}>&nbsp;*</span></Label>
+            <Label>
+              Schedule name <span style={{ color: "red" }}>&nbsp;*</span>
+            </Label>
             <TextInput
               value={formState.name}
-              onChange={(e) => setFormState(fs => ({ ...fs, name: e.target.value }))}
+              onChange={(e) => setFormState((fs) => ({ ...fs, name: e.target.value }))}
               autoFocus
             />
-            {
-              isNameNotUnique && (
-                <ErrorMessage text="Name already exists" />
-              )
-            }
+            {isNameNotUnique && <ErrorMessage text="Name already exists" />}
           </InputContainer>
           <InputContainer>
-            <Label>Selection <span style={{ color: "red" }}>&nbsp;*</span></Label>
-            <TextBox title={formState.selectionText}>
-              {formState.selectionText}
-            </TextBox>
+            <Label>
+              Selection <span style={{ color: "red" }}>&nbsp;*</span>
+            </Label>
+            <TextBox title={formState.selectionText}>{formState.selectionText}</TextBox>
           </InputContainer>
-          {
-            showAdvancedFilters && (
-              <InputContainer>
-                <Label>Applied filters</Label>
-                {advancedFilterSelection}
-              </InputContainer>
-            )
-          }
+          {showAdvancedFilters && (
+            <InputContainer>
+              <Label>Applied filters</Label>
+              {advancedFilterSelection}
+            </InputContainer>
+          )}
           <InputContainer>
-            <Label>Use data from <span style={{ color: "red" }}>&nbsp;*</span></Label>
+            <Label>
+              Use data from <span style={{ color: "red" }}>&nbsp;*</span>
+            </Label>
             <Dropdown
               options={DATE_RANGE_OPTIONS}
               selected={formState.dateRange}
               valueKey="name"
               className="DownloadSchedule__dropdown"
               onChange={(opt) => {
-                setFormState(form => ({
+                setFormState((form) => ({
                   ...form,
                   dateRange: opt,
                   frequency: {
                     ...form.frequency,
-                    recurrence: { name: opt.frequencyOptions[0]?.value, id: opt.frequencyOptions[0]?.value }
-                  }
+                    recurrence: {
+                      name: opt.frequencyOptions[0]?.value,
+                      id: opt.frequencyOptions[0]?.value,
+                    },
+                  },
                 }));
               }}
               dropdownButtonStyle={{ width: "100%" }}
@@ -302,111 +312,103 @@ const ScheduleReportForm = ({
             <InputContainer>
               <Label>Frequency</Label>
               <Dropdown
-                options={formState.dateRange?.frequencyOptions?.map(item => ({ name: item?.value, id: item?.value }))}
+                options={formState.dateRange?.frequencyOptions?.map((item) => ({
+                  name: item?.value,
+                  id: item?.value,
+                }))}
                 selected={formState.frequency.recurrence}
                 valueKey="name"
                 className="DownloadSchedule__dropdown"
                 onChange={(opt) => {
-                  setFormState(form => ({
+                  setFormState((form) => ({
                     ...form,
                     frequency: {
                       ...form.frequency,
-                      recurrence: opt
-                    }
-                  }))
+                      recurrence: opt,
+                    },
+                  }));
                 }}
                 customOptionsContainerStyle={{ maxHeight: "14vh", width: "100%" }}
                 customOptionStyle={{ padding: "8px" }}
               />
             </InputContainer>
-            {
-              (formState.frequency?.recurrence?.name === FREQUENCY_OPTIONS[2]) && (
-                <InputContainer>
-                  <Label>Date</Label>
-                  <Dropdown
-                    options={DATES.map(item => ({ name: item, id: item }))}
-                    selected={formState.frequency.date}
-                    valueKey="name"
-                    className="DownloadSchedule__dropdown"
-                    onChange={(opt) => {
-                      setFormState(form => ({
-                        ...form,
-                        frequency: {
-                          ...form.frequency,
-                          date: opt
-                        }
-                      }))
-                    }}
-                    customOptionsContainerStyle={{ maxHeight: "14vh", width: "100%" }}
-                    customOptionStyle={{ padding: "8px" }}
-                  />
-                </InputContainer>
-              )
-            }
-            {
-              (formState.frequency?.recurrence?.name === FREQUENCY_OPTIONS[1]) && (
-                <InputContainer>
-                  <Label>Day</Label>
-                  <Dropdown
-                    options={DAYS.map(item => ({ name: item, id: JSON.stringify(item) }))}
-                    selected={formState.frequency.day}
-                    valueKey="name"
-                    className="DownloadSchedule__dropdown"
-                    onChange={(opt) => {
-                      setFormState(form => ({
-                        ...form,
-                        frequency: {
-                          ...form.frequency,
-                          day: opt
-                        }
-                      }))
-                    }}
-                    customOptionsContainerStyle={{ maxHeight: "14vh", width: "100%" }}
-                    customOptionStyle={{ padding: "8px" }}
-                  />
-                </InputContainer>
-              )
-            }
-            {
-              formState.frequency?.recurrence?.name !== FREQUENCY_OPTIONS[3] && (
-                <InputContainer>
-                  <Label>Time</Label>
-                  <Dropdown
-                    options={TIMINGS.map(item => ({ name: item, id: item }))}
-                    selected={formState.frequency.time}
-                    valueKey="name"
-                    className="DownloadSchedule__dropdown"
-                    onChange={(opt) => {
-                      setFormState(form => ({
-                        ...form,
-                        frequency: {
-                          ...form.frequency,
-                          time: opt
-                        }
-                      }))
-                    }}
-                    customOptionsContainerStyle={{ maxHeight: "14vh", width: "100%" }}
-                    customOptionStyle={{ padding: "8px" }}
-                  />
-                </InputContainer>
-              )
-            }
+            {formState.frequency?.recurrence?.name === FREQUENCY_OPTIONS[2] && (
+              <InputContainer>
+                <Label>Date</Label>
+                <Dropdown
+                  options={DATES.map((item) => ({ name: item, id: item }))}
+                  selected={formState.frequency.date}
+                  valueKey="name"
+                  className="DownloadSchedule__dropdown"
+                  onChange={(opt) => {
+                    setFormState((form) => ({
+                      ...form,
+                      frequency: {
+                        ...form.frequency,
+                        date: opt,
+                      },
+                    }));
+                  }}
+                  customOptionsContainerStyle={{ maxHeight: "14vh", width: "100%" }}
+                  customOptionStyle={{ padding: "8px" }}
+                />
+              </InputContainer>
+            )}
+            {formState.frequency?.recurrence?.name === FREQUENCY_OPTIONS[1] && (
+              <InputContainer>
+                <Label>Day</Label>
+                <Dropdown
+                  options={DAYS.map((item) => ({ name: item, id: JSON.stringify(item) }))}
+                  selected={formState.frequency.day}
+                  valueKey="name"
+                  className="DownloadSchedule__dropdown"
+                  onChange={(opt) => {
+                    setFormState((form) => ({
+                      ...form,
+                      frequency: {
+                        ...form.frequency,
+                        day: opt,
+                      },
+                    }));
+                  }}
+                  customOptionsContainerStyle={{ maxHeight: "14vh", width: "100%" }}
+                  customOptionStyle={{ padding: "8px" }}
+                />
+              </InputContainer>
+            )}
+            {formState.frequency?.recurrence?.name !== FREQUENCY_OPTIONS[3] && (
+              <InputContainer>
+                <Label>Time</Label>
+                <Dropdown
+                  options={TIMINGS.map((item) => ({ name: item, id: item }))}
+                  selected={formState.frequency.time}
+                  valueKey="name"
+                  className="DownloadSchedule__dropdown"
+                  onChange={(opt) => {
+                    setFormState((form) => ({
+                      ...form,
+                      frequency: {
+                        ...form.frequency,
+                        time: opt,
+                      },
+                    }));
+                  }}
+                  customOptionsContainerStyle={{ maxHeight: "14vh", width: "100%" }}
+                  customOptionStyle={{ padding: "8px" }}
+                />
+              </InputContainer>
+            )}
           </FrequencyContainer>
         </Selections>
-        {
-          !!getInfoText() && (
-            <ScheduleReportInfoContainer>
-              <Icon name="info" width="14" height="14" />
-              <InfoText>{getInfoText()}</InfoText>
-            </ScheduleReportInfoContainer>
-          )
-        }
+        {!!getInfoText() && (
+          <ScheduleReportInfoContainer>
+            <Icon name="info" width="14" height="14" />
+            <InfoText>{getInfoText()}</InfoText>
+          </ScheduleReportInfoContainer>
+        )}
       </Body>
       <Footer>
-        <Button
-          text="Cancel"
-          onClick={onClose}
-        />
+        <Button text="Cancel" onClick={onClose} />
         <Tooltip text={disabled ? `Enter ${isNameNotUnique ? "unique" : ""} schedule name` : ""}>
           <Button
             text="Schedule"
@@ -420,6 +422,6 @@ const ScheduleReportForm = ({
       </Footer>
     </ScheduleReportFormContainer>
   );
-}
+};
 
 export default ScheduleReportForm;

@@ -15,8 +15,8 @@ import {
 import Icon from "../../common/Icon";
 import { alert } from "../../common/Toast";
 
-const InsightContentCard = ({ content , submitFeedback }) => {
-  const { insightName, insightDescription, likedBy, dislikedBy , id } = content;
+const InsightContentCard = ({ content, submitFeedback }) => {
+  const { insightName, insightDescription, likedBy, dislikedBy, id } = content;
   const [displayAnswer, setDisplayAnswer] = useState(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -34,12 +34,12 @@ const InsightContentCard = ({ content , submitFeedback }) => {
   const handleFeedback = async (type) => {
     if (type === "like") {
       const payload = {
-        "eventId": id,
-        "featureType": "INSIGHTS",
-        "userId": email,
-        "liked": true,
-        "comments": "" 
-      }
+        eventId: id,
+        featureType: "INSIGHTS",
+        userId: email,
+        liked: true,
+        comments: "",
+      };
       try {
         setIsFeedbackLiked(true);
         setIsFeedbackDisliked(false);
@@ -60,12 +60,12 @@ const InsightContentCard = ({ content , submitFeedback }) => {
     // feedback is only when the insight is disliked
     setIsFeedbackOpen(false);
     const payload = {
-      "eventId": id,
-      "featureType": "INSIGHTS",
-      "userId": email,
-      "liked": false,
-      "comments": feedback
-    }
+      eventId: id,
+      featureType: "INSIGHTS",
+      userId: email,
+      liked: false,
+      comments: feedback,
+    };
     try {
       await submitFeedback(payload);
       alert("Feedback submitted successfully");
@@ -97,7 +97,7 @@ const InsightContentCard = ({ content , submitFeedback }) => {
           <InsightContentAnswer>{insightDescription}</InsightContentAnswer>
           <InsightVoteContainer>
             <Icon
-              name= {isFeedbackLiked ? "thumbUp-blue" : "thumbUp"}
+              name={isFeedbackLiked ? "thumbUp-blue" : "thumbUp"}
               className="thumbUp"
               alt="thumb-up"
               height={16}
@@ -106,7 +106,7 @@ const InsightContentCard = ({ content , submitFeedback }) => {
               style={{ cursor: "pointer" }}
             />
             <Icon
-              name= {isFeedbackDisliked ? "thumbDown-blue" : "thumbDown"}
+              name={isFeedbackDisliked ? "thumbDown-blue" : "thumbDown"}
               className="thumbDown"
               alt="thumb-down"
               height={16}
@@ -120,11 +120,15 @@ const InsightContentCard = ({ content , submitFeedback }) => {
               <FeedbackHeader>Additional Feedback :</FeedbackHeader>
               <FeedbackInput value={feedback} onChange={(e) => setFeedback(e.target.value)} />
               <FeedbackButtonContainer>
-                <FeedbackCancelButton onClick={() => {
-                  setIsFeedbackLiked(isLiked);
-                  setIsFeedbackDisliked(isDisliked);
-                  setIsFeedbackOpen(false);
-                }}>Cancel</FeedbackCancelButton>
+                <FeedbackCancelButton
+                  onClick={() => {
+                    setIsFeedbackLiked(isLiked);
+                    setIsFeedbackDisliked(isDisliked);
+                    setIsFeedbackOpen(false);
+                  }}
+                >
+                  Cancel
+                </FeedbackCancelButton>
                 <FeedbackSubmitButton onClick={handleFeedbackSubmit}>Submit</FeedbackSubmitButton>
               </FeedbackButtonContainer>
             </FeedbackContainer>

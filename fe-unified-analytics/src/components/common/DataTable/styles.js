@@ -5,14 +5,14 @@ export const TableContainer = styled.div`
   border-collapse: separate;
   border-spacing: 0;
   overflow-x: scroll;
-  
+
   table,
   .divTable {
     min-width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    background-color: #FFFFFF;
-    border: 1px solid #E8E8E8;
+    background-color: #ffffff;
+    border: 1px solid #e8e8e8;
   }
 
   .tr {
@@ -49,7 +49,7 @@ export const TableContainer = styled.div`
       opacity: 1;
     }
   }
-`
+`;
 export const EmptyContainer = styled.div`
   min-height: 65vh;
   width: 90vw;
@@ -58,19 +58,21 @@ export const EmptyContainer = styled.div`
   align-items: center;
   position: sticky;
   left: 0;
-`
+`;
 
 export const Thead = styled.thead`
   position: sticky;
   top: -1px;
   z-index: 3;
 
-  .tr, tr {
+  .tr,
+  tr {
     position: sticky;
     top: 0;
     z-index: 1;
   }
-  .th, th {
+  .th,
+  th {
     position: sticky;
     top: 0;
     z-index: 1;

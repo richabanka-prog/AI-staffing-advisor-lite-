@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 import {
   Container,
@@ -14,18 +14,16 @@ import {
   ProgressBar,
   ProgressValue,
   IssueCell,
-} from './styles';
+} from "./styles";
 
-import Title from '../../../../components/common/Title';
+import Title from "../../../../components/common/Title";
 
 const PipelineRiskAlerts = ({ data }) => {
   return (
     <Container>
       <Header>
         <Title text="Pipeline risk alerts" />
-        <Description>
-          {data.summary}
-        </Description>
+        <Description>{data.summary}</Description>
       </Header>
 
       <Table>
@@ -39,7 +37,7 @@ const PipelineRiskAlerts = ({ data }) => {
           <TableRow key={index}>
             <DepartmentCell>{row.department}</DepartmentCell>
             <RiskBadge>{row.roles_at_risk} roles</RiskBadge>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
               <ProgressBarContainer>
                 <ProgressBar value={row.average_pipeline_fill} />
               </ProgressBarContainer>
@@ -53,4 +51,4 @@ const PipelineRiskAlerts = ({ data }) => {
   );
 };
 
-export default PipelineRiskAlerts; 
+export default PipelineRiskAlerts;

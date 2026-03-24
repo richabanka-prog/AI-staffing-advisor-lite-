@@ -12,12 +12,10 @@ export const getColumns = (data) => {
     backgroundColor: "#F9FAFB",
     cell: (cell) => {
       let formatted = cell.getValue();
-      if (index === 0) return formatted
-      if ([5, 8, 9].includes(index)) return <RightAlign>{formatted}</RightAlign>
+      if (index === 0) return formatted;
+      if ([5, 8, 9].includes(index)) return <RightAlign>{formatted}</RightAlign>;
       if (typeof formatted === "number") {
-        formatted = `${formatNumberThousandSeparatedWithoutCurrency(
-          cell.getValue()
-        )}`
+        formatted = `${formatNumberThousandSeparatedWithoutCurrency(cell.getValue())}`;
         return <RightAlign>{formatted}</RightAlign>;
       }
       return formatted;

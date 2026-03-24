@@ -3,18 +3,18 @@ import styled from "styled-components";
 export const OptionsListContainer = styled.div`
   display: flex;
   flex-direction: column;
-  background-color: #FFFFFF;
-  box-shadow: 0px 1px 3px 0px #0000001A;
-  box-shadow: 0px 1px 2px 0px #0000000F;
+  background-color: #ffffff;
+  box-shadow: 0px 1px 3px 0px #0000001a;
+  box-shadow: 0px 1px 2px 0px #0000000f;
   border-radius: 0.3rem;
-  border: 1px solid #E8E8E8;
-`
+  border: 1px solid #e8e8e8;
+`;
 export const Option = styled.div`
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   font-size: 0.8rem;
   font-weight: 400;
-  color: #252F3F;
-  padding: ${props => props.icon ? "0.8rem 1rem" : "0.5rem 1rem"};
+  color: #252f3f;
+  padding: ${(props) => (props.icon ? "0.8rem 1rem" : "0.5rem 1rem")};
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -23,6 +23,6 @@ export const Option = styled.div`
   white-space: nowrap;
 
   &:hover {
-    background-color: #F6F6F6;
+    background-color: #f6f6f6;
   }
-`
+`;

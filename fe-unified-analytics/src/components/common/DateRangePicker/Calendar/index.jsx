@@ -1,12 +1,12 @@
-import React, { PureComponent } from 'react';
-import PropTypes from 'prop-types';
-import { rangeShape } from '../DayCell';
-import Month from '../Month';
-import DateInput from '../DateInput';
-import { calcFocusDate, generateStyles, getMonthDisplayRange } from '../utils';
-import classnames from 'classnames';
-import ReactList from 'react-list';
-import { shallowEqualObjects } from 'shallow-equal';
+import React, { PureComponent } from "react";
+import PropTypes from "prop-types";
+import { rangeShape } from "../DayCell";
+import Month from "../Month";
+import DateInput from "../DateInput";
+import { calcFocusDate, generateStyles, getMonthDisplayRange } from "../utils";
+import classnames from "classnames";
+import ReactList from "react-list";
+import { shallowEqualObjects } from "shallow-equal";
 import {
   addMonths,
   subMonths,
@@ -26,10 +26,10 @@ import {
   differenceInDays,
   min,
   max,
-} from 'date-fns';
-import enUS from 'date-fns/locale/en-US';
-import coreStyles from '../styles';
-import { ariaLabelsShape } from '../accessibility';
+} from "date-fns";
+import enUS from "date-fns/locale/en-US";
+import coreStyles from "../styles";
+import { ariaLabelsShape } from "../accessibility";
 
 class Calendar extends PureComponent {
   constructor(props, context) {
@@ -51,7 +51,7 @@ class Calendar extends PureComponent {
     };
   }
   getMonthNames() {
-    return [...Array(12).keys()].map(i => this.props.locale.localize.month(i));
+    return [...Array(12).keys()].map((i) => this.props.locale.localize.month(i));
   }
 
   calcScrollArea(props) {
@@ -59,12 +59,12 @@ class Calendar extends PureComponent {
     if (!scroll.enabled) return { enabled: false };
 
     const longMonthHeight = scroll.longMonthHeight || scroll.monthHeight;
-    if (direction === 'vertical') {
+    if (direction === "vertical") {
       return {
         enabled: true,
         monthHeight: scroll.monthHeight || 210, // earlier 220
         longMonthHeight: longMonthHeight || 235, // earlier 260
-        calendarWidth: 'auto',
+        calendarWidth: "auto",
         calendarHeight: (scroll.calendarHeight || longMonthHeight || 240) * months,
       };
     }
@@ -80,8 +80,8 @@ class Calendar extends PureComponent {
     if (!props.scroll.enabled) {
       if (preventUnnecessary && props.preventSnapRefocus) {
         const focusedDateDiff = differenceInCalendarMonths(date, this.state.focusedDate);
-        const isAllowedForward = props.calendarFocus === 'forwards' && focusedDateDiff >= 0;
-        const isAllowedBackward = props.calendarFocus === 'backwards' && focusedDateDiff <= 0;
+        const isAllowedForward = props.calendarFocus === "forwards" && focusedDateDiff >= 0;
+        const isAllowedBackward = props.calendarFocus === "backwards" && focusedDateDiff <= 0;
         if ((isAllowedForward || isAllowedBackward) && Math.abs(focusedDateDiff) < props.months) {
           return;
         }
@@ -99,14 +99,14 @@ class Calendar extends PureComponent {
   updateShownDate = (props = this.props) => {
     const newProps = props.scroll.enabled
       ? {
-        ...props,
-        months: this.list.getVisibleRange().length,
-      }
+          ...props,
+          months: this.list.getVisibleRange().length,
+        }
       : props;
     const newFocus = calcFocusDate(this.state.focusedDate, newProps);
     this.focusToDate(newFocus, newProps);
   };
-  updatePreview = val => {
+  updatePreview = (val) => {
     if (!val) {
       this.setState({ preview: null });
       return;
@@ -127,11 +127,11 @@ class Calendar extends PureComponent {
 
   componentDidUpdate(prevProps) {
     const propMapper = {
-      dateRange: 'ranges',
-      date: 'date',
+      dateRange: "ranges",
+      date: "date",
     };
     const targetProp = propMapper[this.props.displayMode];
-    
+
     if (this.props[targetProp] !== prevProps[targetProp]) {
       if (this.props.shouldAutoFocus) {
         this.updateShownDate(this.props);
@@ -155,7 +155,7 @@ class Calendar extends PureComponent {
     }
   }
 
-  changeShownDate = (value, mode = 'set') => {
+  changeShownDate = (value, mode = "set") => {
     const { focusedDate } = this.state;
     const { onShownDateChange, minDate, maxDate } = this.props;
     const modeMapper = {
@@ -194,13 +194,14 @@ class Calendar extends PureComponent {
     const lowerYearLimit = (minDate || Calendar.defaultProps.minDate).getFullYear();
     const styles = this.styles;
     return (
-      <div onMouseUp={e => e.stopPropagation()} className={styles.monthAndYearWrapper}>
+      <div onMouseUp={(e) => e.stopPropagation()} className={styles.monthAndYearWrapper}>
         {showMonthArrow ? (
           <button
             type="button"
             className={classnames(styles.nextPrevButton, styles.prevButton)}
-            onClick={() => changeShownDate(-1, 'monthOffset')}
-            aria-label={ariaLabels.prevButton}>
+            onClick={() => changeShownDate(-1, "monthOffset")}
+            aria-label={ariaLabels.prevButton}
+          >
             <i />
           </button>
         ) : null}
@@ -209,8 +210,9 @@ class Calendar extends PureComponent {
             <span className={styles.monthPicker}>
               <select
                 value={focusedDate.getMonth()}
-                onChange={e => changeShownDate(e.target.value, 'setMonth')}
-                aria-label={ariaLabels.monthPicker}>
+                onChange={(e) => changeShownDate(e.target.value, "setMonth")}
+                aria-label={ariaLabels.monthPicker}
+              >
                 {this.state.monthNames.map((monthName, i) => (
                   <option key={i} value={i}>
                     {monthName}
@@ -222,8 +224,9 @@ class Calendar extends PureComponent {
             <span className={styles.yearPicker}>
               <select
                 value={focusedDate.getFullYear()}
-                onChange={e => changeShownDate(e.target.value, 'setYear')}
-                aria-label={ariaLabels.yearPicker}>
+                onChange={(e) => changeShownDate(e.target.value, "setYear")}
+                aria-label={ariaLabels.yearPicker}
+              >
                 {new Array(upperYearLimit - lowerYearLimit + 1)
                   .fill(upperYearLimit)
                   .map((val, i) => {
@@ -246,8 +249,9 @@ class Calendar extends PureComponent {
           <button
             type="button"
             className={classnames(styles.nextPrevButton, styles.nextButton)}
-            onClick={() => changeShownDate(+1, 'monthOffset')}
-            aria-label={ariaLabels.nextButton}>
+            onClick={() => changeShownDate(+1, "monthOffset")}
+            aria-label={ariaLabels.nextButton}
+          >
             <i />
           </button>
         ) : null}
@@ -259,9 +263,7 @@ class Calendar extends PureComponent {
     return (
       <div className={this.styles.weekDays}>
         {this.props.showWeekNumbers && (
-          <span className={this.styles.weekNumberTitle}>
-            {this.props.weekNumberTitle}
-          </span>
+          <span className={this.styles.weekNumberTitle}>{this.props.weekNumberTitle}</span>
         )}
         {eachDayOfInterval({
           start: startOfWeek(now, this.dateOptions),
@@ -299,12 +301,11 @@ class Calendar extends PureComponent {
             <div
               className={styles.dateDisplay}
               key={i}
-              style={{ color: range.color || defaultColor }}>
+              style={{ color: range.color || defaultColor }}
+            >
               <div className={styles.dateInputContainer}>
                 {this.props.showDateInputTitle && (
-                  <span className={styles.dateInputTitle}>
-                    Start Date:
-                  </span>
+                  <span className={styles.dateInputTitle}>Start Date:</span>
                 )}
                 <DateInput
                   className={classnames(styles.dateDisplayItem, {
@@ -331,9 +332,7 @@ class Calendar extends PureComponent {
               </div>
               <div className={styles.dateInputContainer}>
                 {this.props.showDateInputTitle && (
-                  <span className={styles.dateInputTitle}>
-                    End Date:
-                  </span>
+                  <span className={styles.dateInputTitle}>End Date:</span>
                 )}
                 <DateInput
                   className={classnames(styles.dateDisplayItem, {
@@ -364,7 +363,7 @@ class Calendar extends PureComponent {
       </div>
     );
   };
-  onDragSelectionStart = date => {
+  onDragSelectionStart = (date) => {
     const { onChange, dragSelectionEnabled } = this.props;
 
     if (dragSelectionEnabled) {
@@ -380,26 +379,35 @@ class Calendar extends PureComponent {
     }
   };
 
-  onDragSelectionEnd = date => {
-    const { updateRange, displayMode, onChange, dragSelectionEnabled, ranges, focusedRange, maxDate, minDate } = this.props;
-    const {startDate, endDate} = ranges[focusedRange[0]];
+  onDragSelectionEnd = (date) => {
+    const {
+      updateRange,
+      displayMode,
+      onChange,
+      dragSelectionEnabled,
+      ranges,
+      focusedRange,
+      maxDate,
+      minDate,
+    } = this.props;
+    const { startDate, endDate } = ranges[focusedRange[0]];
 
     if (!dragSelectionEnabled) return;
-    
-    if (displayMode === 'date' || !this.state.drag.status) {
+
+    if (displayMode === "date" || !this.state.drag.status) {
       // onChange && onChange(date);
       // return;
       let newRange;
-      if(focusedRange[1] === 0) {
+      if (focusedRange[1] === 0) {
         newRange = {
           startDate: date,
-          endDate: endDate
-        }
+          endDate: endDate,
+        };
       } else {
         newRange = {
           startDate: startDate,
-          endDate: date
-        }
+          endDate: date,
+        };
       }
       this.focusToDate(newRange.startDate, this.props, false);
       updateRange && updateRange(newRange);
@@ -409,7 +417,7 @@ class Calendar extends PureComponent {
       startDate: this.state.drag.range.startDate,
       endDate: date,
     };
-    if (displayMode !== 'dateRange' || isSameDay(newRange.startDate, date)) {
+    if (displayMode !== "dateRange" || isSameDay(newRange.startDate, date)) {
       this.setState({ drag: { status: false, range: {} } }, () => onChange && onChange(date));
     } else {
       this.setState({ drag: { status: false, range: {} } }, () => {
@@ -417,7 +425,7 @@ class Calendar extends PureComponent {
       });
     }
   };
-  onDragSelectionMove = date => {
+  onDragSelectionMove = (date) => {
     const { drag } = this.state;
     if (!drag.status || !this.props.dragSelectionEnabled) return;
     this.setState({
@@ -436,7 +444,7 @@ class Calendar extends PureComponent {
       this.listSizeCache = cache;
       if (cache[index]) return cache[index];
     }
-    if (direction === 'horizontal') return scrollArea.monthWidth;
+    if (direction === "horizontal") return scrollArea.monthWidth;
     const monthStep = addMonths(minDate, index);
     const { start, end } = getMonthDisplayRange(monthStep, this.dateOptions);
     const isLongMonth = differenceInDays(end, start, this.dateOptions) + 1 > 7 * 5;
@@ -458,10 +466,10 @@ class Calendar extends PureComponent {
       navigatorRenderer,
       className,
       preview,
-      hasBanner
+      hasBanner,
     } = this.props;
     const { scrollArea, focusedDate } = this.state;
-    const isVertical = direction === 'vertical';
+    const isVertical = direction === "vertical";
     const monthAndYearRenderer = navigatorRenderer || this.renderMonthAndYear;
 
     const ranges = this.props.ranges.map((range, i) => ({
@@ -475,7 +483,8 @@ class Calendar extends PureComponent {
         onMouseUp={() => this.setState({ drag: { status: false, range: {} } })}
         onMouseLeave={() => {
           this.setState({ drag: { status: false, range: {} } });
-        }}>
+        }}
+      >
         {showDateDisplay && this.renderDateDisplay()}
         {monthAndYearRenderer(focusedDate, this.changeShownDate, this.props)}
         {scroll.enabled ? (
@@ -485,14 +494,15 @@ class Calendar extends PureComponent {
               className={classnames(
                 this.styles.infiniteMonths,
                 isVertical ? this.styles.monthsVertical : this.styles.monthsHorizontal,
-                hasBanner ? 'has-banner' : 'no-banner'
+                hasBanner ? "has-banner" : "no-banner"
               )}
               onMouseLeave={() => onPreviewChange && onPreviewChange()}
               style={{
                 width: scrollArea.calendarWidth + 11,
                 height: scrollArea.calendarHeight + 11,
               }}
-              onScroll={this.handleScroll}>
+              onScroll={this.handleScroll}
+            >
               <ReactList
                 length={differenceInCalendarMonths(
                   endOfMonth(maxDate),
@@ -501,9 +511,9 @@ class Calendar extends PureComponent {
                 )}
                 treshold={500}
                 type="variable"
-                ref={target => (this.list = target)}
+                ref={(target) => (this.list = target)}
                 itemSizeEstimator={this.estimateMonthSize}
-                axis={isVertical ? 'y' : 'x'}
+                axis={isVertical ? "y" : "x"}
                 itemRenderer={(index, key) => {
                   const monthStep = addMonths(minDate, index);
                   return (
@@ -542,10 +552,11 @@ class Calendar extends PureComponent {
             className={classnames(
               this.styles.months,
               isVertical ? this.styles.monthsVertical : this.styles.monthsHorizontal
-            )}>
+            )}
+          >
             {new Array(this.props.months).fill(null).map((_, i) => {
               let monthStep = addMonths(this.state.focusedDate, i);
-              if (this.props.calendarFocus === 'backwards') {
+              if (this.props.calendarFocus === "backwards") {
                 monthStep = subMonths(this.state.focusedDate, this.props.months - 1 - i);
               }
               return (
@@ -581,36 +592,36 @@ Calendar.defaultProps = {
   showMonthArrow: true,
   showMonthAndYearPickers: true,
   disabledDates: [],
-  disabledDay: () => { },
+  disabledDay: () => {},
   classNames: {},
   locale: enUS,
   ranges: [],
   focusedRange: [0, 0],
-  dateDisplayFormat: 'MMM d, yyyy',
-  monthDisplayFormat: 'MMM yyyy',
-  weekdayDisplayFormat: 'E',
-  dayDisplayFormat: 'd',
+  dateDisplayFormat: "MMM d, yyyy",
+  monthDisplayFormat: "MMM yyyy",
+  weekdayDisplayFormat: "E",
+  dayDisplayFormat: "d",
   showDateDisplay: true,
   showPreview: true,
-  displayMode: 'date',
+  displayMode: "date",
   months: 1,
-  color: '#3d91ff',
+  color: "#3d91ff",
   scroll: {
     enabled: false,
   },
-  direction: 'vertical',
+  direction: "vertical",
   maxDate: addYears(new Date(), 20),
   minDate: addYears(new Date(), -100),
-  rangeColors: ['#3d91ff', '#3ecf8e', '#fed14c'],
-  startDatePlaceholder: 'Enter start date',
-  endDatePlaceholder: 'Enter end date',
+  rangeColors: ["#3d91ff", "#3ecf8e", "#fed14c"],
+  startDatePlaceholder: "Enter start date",
+  endDatePlaceholder: "Enter end date",
   editableDateInputs: false,
   dragSelectionEnabled: true,
   fixedHeight: false,
-  calendarFocus: 'forwards',
+  calendarFocus: "forwards",
   preventSnapRefocus: false,
   ariaLabels: {},
-  weekNumberTitle: 'W#',
+  weekNumberTitle: "W#",
   showWeekNumbers: false,
   hasBanner: false,
   shouldAutoFocus: false,
@@ -648,7 +659,7 @@ Calendar.propTypes = {
   className: PropTypes.string,
   showDateDisplay: PropTypes.bool,
   showPreview: PropTypes.bool,
-  displayMode: PropTypes.oneOf(['dateRange', 'date']),
+  displayMode: PropTypes.oneOf(["dateRange", "date"]),
   color: PropTypes.string,
   updateRange: PropTypes.func,
   scroll: PropTypes.shape({
@@ -659,7 +670,7 @@ Calendar.propTypes = {
     calendarWidth: PropTypes.number,
     calendarHeight: PropTypes.number,
   }),
-  direction: PropTypes.oneOf(['vertical', 'horizontal']),
+  direction: PropTypes.oneOf(["vertical", "horizontal"]),
   startDatePlaceholder: PropTypes.string,
   endDatePlaceholder: PropTypes.string,
   navigatorRenderer: PropTypes.func,

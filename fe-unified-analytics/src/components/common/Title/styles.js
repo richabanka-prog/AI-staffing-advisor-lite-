@@ -6,5 +6,5 @@ export const Text = styled.span`
   color: #252f3f;
 
   /* Custom styles passed via styles prop */
-  ${props => props.styles};
+  ${(props) => props.styles};
 `;
