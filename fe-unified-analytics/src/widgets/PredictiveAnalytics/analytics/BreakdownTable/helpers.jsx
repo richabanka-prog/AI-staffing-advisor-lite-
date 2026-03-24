@@ -3,6 +3,9 @@ import {
   HeaderTitle,
   HeaderTitleSubText,
   HeaderTitleText,
+  IssueTag,
+  IssueTagsContainer,
+  IssueOverflowTag,
   JobTitle,
   JobTitleSubText,
   JobTitleText,
@@ -33,6 +36,48 @@ import {
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
 } from "../../../../constants/AppConstants";
 
+export const ISSUE_TYPES = [
+  { key: "Client communication", label: "Client communication" },
+  { key: "Order Management", label: "Order Management" },
+  { key: "Recruiter Management", label: "Recruiter Management" },
+  { key: "Sourcing", label: "Sourcing" },
+  { key: "Funnel Bottleneck", label: "Funnel Bottleneck" },
+];
+
+export const ISSUE_TAG_COLORS = {
+  Stale: { bgColor: "#FFF3E0", color: "#E65100" },
+  "Client communication": { bgColor: "#E3F2FD", color: "#1565C0" },
+  "Order Management": { bgColor: "#FFF2F4", color: "#D32F2F" },
+  "Recruiter Management": { bgColor: "#EDE7F6", color: "#5C6BC0" },
+  Sourcing: { bgColor: "#E8F5E9", color: "#2E7D32" },
+  "Funnel Bottleneck": { bgColor: "#FFF8E1", color: "#F57C00" },
+};
+
+const MOCK_ISSUES_POOL = [
+  ["Stale", "Client communication", "Order Management", "Sourcing"],
+  [],
+  ["Stale", "Client communication"],
+  ["Client communication"],
+  ["Stale", "Client communication", "Recruiter Management", "Funnel Bottleneck"],
+  [],
+  ["Sourcing"],
+  ["Client communication", "Order Management"],
+  [],
+  ["Stale", "Funnel Bottleneck"],
+];
+
+export const getMockIssues = (index) => MOCK_ISSUES_POOL[index % MOCK_ISSUES_POOL.length];
+
+export const injectMockIssues = (data) => {
+  if (!data?.length) return data;
+  return data.map((row, index) => ({
+    ...row,
+    Issues: getMockIssues(index),
+  }));
+};
+
+const MAX_VISIBLE_ISSUES = 2;
+
 const ADDITIONAL_FILTERS = [
   { globalKey: "sourceType", localKey: "sourceType" },
   { globalKey: "searchText", localKey: "searchFilter" },
@@ -43,6 +88,7 @@ const ADDITIONAL_FILTERS = [
 const COLUMNS = [
   { name: "Order title", key: "Order Title", size: 250 },
   { name: "Risk level", key: "Risk Group Label", size: 100 },
+  { name: "Issues", key: "Issues", size: 200 },
   { name: "Order category", key: "Order Category", size: 200 },
   { name: "Order status", key: "Order Status", size: 250 },
   { name: "Order Company", key: "Order Company", size: 100 },
@@ -100,6 +146,7 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
       title: "Risk",
       options: [
         { name: "Risk level", key: "Risk Group Label", size: 150 },
+        { name: "Issues", key: "Issues", size: 200 },
         { name: "Risk explanation", key: "Risk Explanation", size: 250 },
       ],
     },
@@ -125,7 +172,6 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
   ],
 };
 
-// Default selected columns for initial load
 export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
   dimensions: [
     {
@@ -162,6 +208,7 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
       title: "Risk",
       options: [
         { name: "Risk level", key: "Risk Group Label", size: 150 },
+        { name: "Issues", key: "Issues", size: 200 },
         { name: "Risk explanation", key: "Risk Explanation", size: 250 },
       ],
     },
@@ -235,8 +282,8 @@ export const getColumnsFromSelections = ({
         : col.name === "Order title"
           ? () => (
               <HeaderTitle>
-                <HeaderTitleText>{`${col.name}`}</HeaderTitleText>
-                <HeaderTitleSubText>Order ID</HeaderTitleSubText>
+                <HeaderTitleText>Order</HeaderTitleText>
+                <HeaderTitleSubText>Order category • Order ID</HeaderTitleSubText>
               </HeaderTitle>
             )
           : col.name,
@@ -254,6 +301,26 @@ export const getColumnsFromSelections = ({
           <Tag bgColor={RISK_LABEL_MAP[key]?.bgColor} color={RISK_LABEL_MAP[key]?.color}>
             {RISK_LABEL_MAP[formatted]?.label || formatted}
           </Tag>
+        );
+      }
+      if (col.name === "Issues") {
+        const issues = cell.getValue();
+        if (!issues?.length) return "-";
+        const visible = issues.slice(0, MAX_VISIBLE_ISSUES);
+        const overflowCount = issues.length - MAX_VISIBLE_ISSUES;
+        return (
+          <IssueTagsContainer>
+            {visible.map((issue) => (
+              <IssueTag
+                key={issue}
+                bgColor={ISSUE_TAG_COLORS[issue]?.bgColor || "#F1F5F9"}
+                color={ISSUE_TAG_COLORS[issue]?.color || "#475467"}
+              >
+                {issue}
+              </IssueTag>
+            ))}
+            {overflowCount > 0 && <IssueOverflowTag>+{overflowCount}</IssueOverflowTag>}
+          </IssueTagsContainer>
         );
       }
       if (col.name === "Order title") {

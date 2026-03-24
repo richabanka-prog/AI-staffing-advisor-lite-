@@ -5,24 +5,25 @@ import {
   ButtonsContainer,
   Header,
   TitleContainer,
-  PaginationContainer,
   SubHeaderContainer,
   TableContainer,
-  Note,
-  InfoContainer,
-  Arrow,
   InfoText,
+  ActionButton,
+  PaginationWrapper,
+  PageSizeSelector,
+  PageInfo,
+  PageButton,
 } from "./styles";
 import { useShallow } from "zustand/react/shallow";
 
 import DataTable from "../../../../components/common/DataTable";
-import Pagination from "../../../../components/common/Pagination";
 import SearchBox from "../../../../components/common/SearchBox";
 import Title from "../../../../components/common/Title";
 import ColumnSelection from "../../../../components/ColumnSelection";
 import Icon from "../../../../components/common/Icon";
 import Modal from "../../../../components/common/Modal";
 import DownloadReport from "./DownloadReport";
+import IssuesFilter from "./IssuesFilter";
 
 import {
   BREAKDOWN_TABLE_COLUMN_DEFAULTS,
@@ -31,14 +32,15 @@ import {
   parseColumnOrderByColumns,
   parsePinnedColumns,
   buildPayload,
+  injectMockIssues,
 } from "./helpers";
 import Mixpanel from "../../../../services/MixPanel";
-import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../api/common";
-import { getDashboardIdForProduct } from "../../../../utils/helpers";
+import { useFetchWidgetData } from "../../../../api/common";
 import { PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import { useGlobalDataStore } from "../../../../stores/global";
 
 const DEFAULT_PAGE_SIZE = 10;
+const PAGE_SIZE_OPTIONS = [5, 10, 20, 50];
 
 const BreakdownTable = ({
   data,
@@ -57,7 +59,7 @@ const BreakdownTable = ({
   const [columnSelections, setColumnSelections] = useState(BREAKDOWN_TABLE_DEFAULT_SELECTIONS);
   const [showBackfill, setShowBackfill] = useState(false);
   const [pinnedColumns, setPinnedColumns] = useState([]);
-  const [isInfoHovering, toggleHovering] = useState(false);
+  const [selectedIssues, setSelectedIssues] = useState([]);
 
   const { dashboards } = useGlobalDataStore(
     useShallow((state) => ({
@@ -81,21 +83,34 @@ const BreakdownTable = ({
     })
   );
 
-  const tableData = table?.length ? table : data;
-  const totalCount = table?.[0]?.["Total Count"] ?? data?.[0]?.["Total Count"] ?? 0;
+  const rawTableData = table?.length ? table : data;
+  const tableData = useMemo(() => injectMockIssues(rawTableData), [rawTableData]);
+
+  const filteredTableData = useMemo(() => {
+    if (!selectedIssues.length) return tableData;
+    return (
+      tableData?.filter((row) => row.Issues?.some((issue) => selectedIssues.includes(issue))) || []
+    );
+  }, [tableData, selectedIssues]);
+
+  const totalCount = selectedIssues.length
+    ? filteredTableData.length
+    : (table?.[0]?.["Total Count"] ?? data?.[0]?.["Total Count"] ?? 0);
   const pageCount = Math.ceil(totalCount / pageSize) || 1;
+
+  const displayData = selectedIssues.length ? filteredTableData : tableData;
 
   const columns = useMemo(() => {
     if (!config) return [];
     return getColumnsFromSelections({
-      data: tableData,
+      data: displayData,
       config,
       source: filters?.source,
       selections: columnSelections,
       showBackfill,
       toggleBackfill: setShowBackfill,
     });
-  }, [tableData, config, filters?.source, columnSelections, showBackfill]);
+  }, [displayData, config, filters?.source, columnSelections, showBackfill]);
 
   const columnsSelected = useMemo(() => {
     if (!columnSelections) {
@@ -134,18 +149,25 @@ const BreakdownTable = ({
 
   useEffect(() => {
     setPage(1);
-  }, [searchText, pageSize]);
+  }, [searchText, pageSize, selectedIssues]);
 
   const handleColumnSelection = (selections) => {
     setColumnSelections(selections);
     toggleColumnSelection(false);
   };
 
+  const handlePageSizeChange = (e) => {
+    setPageSize(Number(e.target.value));
+  };
+
+  const rangeStart = totalCount > 0 ? (page - 1) * pageSize + 1 : 0;
+  const rangeEnd = Math.min(page * pageSize, totalCount);
+
   return (
     <BreakdownTableContainer>
       <Header>
         <TitleContainer>
-          <Title text={config?.title || "Breakdown table"} />
+          <Title text={config?.title || "Orders Breakdown"} />
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <Icon name="info" />
             <InfoText>
@@ -154,39 +176,38 @@ const BreakdownTable = ({
           </div>
         </TitleContainer>
         <SubHeaderContainer>
-          <SearchBox
-            placeholder={"Search by order title, order id"}
-            value={searchText}
-            autoFocus={false}
-            clearIcon={true}
-            onChange={setSearchText}
-            searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "50%" }}
-          />
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flex: 1 }}>
+            <IssuesFilter selectedIssues={selectedIssues} onApply={setSelectedIssues} />
+            <SearchBox
+              placeholder={"Search by order title, order id, category, etc"}
+              value={searchText}
+              autoFocus={false}
+              clearIcon={true}
+              onChange={setSearchText}
+              searchBoxContainerStyle={{ padding: "0.3rem 1rem", flex: 1 }}
+            />
+          </div>
           <ButtonsContainer>
-            <Icon
-              name="columns"
+            <ActionButton
               onClick={() => {
                 Mixpanel.trackEvent("PA Managed Columns Accessed");
                 toggleColumnSelection(true);
               }}
-              height="24"
-              width="24"
-              style={{ cursor: "pointer" }}
-            />
-            <Icon
-              name="download-dark"
-              onClick={() => toggleDownloadReport(true)}
-              height="20"
-              width="20"
-              style={{ cursor: "pointer" }}
-            />
+            >
+              <Icon name="columns" height="16" width="16" />
+              Manage columns
+            </ActionButton>
+            <ActionButton onClick={() => toggleDownloadReport(true)}>
+              <Icon name="download-dark" height="16" width="16" />
+              Download table
+            </ActionButton>
           </ButtonsContainer>
         </SubHeaderContainer>
       </Header>
       {!!columns?.length && (
         <TableContainer>
           <DataTable
-            data={isTableFetching ? [] : tableData || []}
+            data={isTableFetching ? [] : displayData || []}
             columns={columns}
             headerOptionsEnabled={false}
             isLoading={isTableLoading || isTableFetching}
@@ -195,17 +216,27 @@ const BreakdownTable = ({
           />
         </TableContainer>
       )}
-      {totalCount > 0 && (
-        <PaginationContainer>
-          <Note>
-            {`Showing ${(page - 1) * pageSize + 1}-${Math.min(
-              page * pageSize,
-              totalCount
-            )} of ${totalCount} records.`}
-          </Note>
-          <Pagination pageCount={pageCount} currentPage={page} onPageChange={setPage} />
-        </PaginationContainer>
-      )}
+      <PaginationWrapper>
+        <PageSizeSelector>
+          Items per page:
+          <select value={pageSize} onChange={handlePageSizeChange}>
+            {PAGE_SIZE_OPTIONS.map((size) => (
+              <option key={size} value={size}>
+                {size}
+              </option>
+            ))}
+          </select>
+        </PageSizeSelector>
+        <PageInfo>{`${rangeStart}-${rangeEnd} of ${totalCount}`}</PageInfo>
+        <div style={{ display: "flex", gap: "4px" }}>
+          <PageButton disabled={page === 1} onClick={() => setPage(page - 1)}>
+            <Icon name="arrow-left" height="18" width="18" />
+          </PageButton>
+          <PageButton disabled={page === pageCount} onClick={() => setPage(page + 1)}>
+            <Icon name="arrow-right" height="18" width="18" />
+          </PageButton>
+        </div>
+      </PaginationWrapper>
       {isDownloadReportOpen && (
         <Modal
           position="center"

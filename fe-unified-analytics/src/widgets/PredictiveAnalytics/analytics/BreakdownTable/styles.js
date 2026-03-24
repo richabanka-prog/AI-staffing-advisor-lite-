@@ -185,3 +185,197 @@ export const InfoText = styled.p`
   font-weight: 400;
   color: #718096;
 `;
+
+export const IssueTagsContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+`;
+export const IssueTag = styled.span`
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: ${({ bgColor }) => bgColor};
+  color: ${({ color }) => color};
+`;
+export const IssueOverflowTag = styled.span`
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #F1F5F9;
+  color: #475467;
+`;
+
+export const IssuesFilterWrapper = styled.div`
+  position: relative;
+`;
+export const IssuesFilterButton = styled.button`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background: #F9FAFB;
+  }
+
+  svg {
+    width: 12px;
+    height: 12px;
+    transition: transform 0.2s;
+    transform: ${({ $isOpen }) => $isOpen ? 'rotate(180deg)' : 'rotate(0)'};
+  }
+`;
+export const IssuesDropdown = styled.div`
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 220px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  padding: 8px 0;
+`;
+export const IssuesDropdownTitle = styled.div`
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+`;
+export const IssueCheckboxItem = styled.label`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 400;
+  color: ${({ $isSelected }) => $isSelected ? '#1E6FD9' : '#374151'};
+  background: ${({ $isSelected }) => $isSelected ? '#EFF6FF' : 'transparent'};
+
+  &:hover {
+    background: #F9FAFB;
+  }
+
+  input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #1E6FD9;
+    cursor: pointer;
+  }
+`;
+export const IssuesDropdownDone = styled.button`
+  display: block;
+  width: calc(100% - 32px);
+  margin: 8px 16px 4px;
+  padding: 6px 12px;
+  border: none;
+  border-top: 1px solid #E2E8F0;
+  background: transparent;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  padding-top: 12px;
+
+  &:hover {
+    color: #1E6FD9;
+  }
+`;
+
+export const ActionButton = styled.button`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background: #F9FAFB;
+  }
+`;
+
+export const PaginationWrapper = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 0.6rem;
+  margin-top: 1rem;
+`;
+export const PageSizeSelector = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #374151;
+  font-weight: 400;
+
+  select {
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 13px;
+    color: #374151;
+    background: #fff;
+    cursor: pointer;
+    outline: none;
+  }
+`;
+export const PageInfo = styled.span`
+  font-size: 13px;
+  color: #374151;
+  font-weight: 400;
+`;
+export const PageButton = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #E2E8F0;
+  border-radius: 4px;
+  background: #FFFFFF;
+  padding: 4px;
+  cursor: ${({ disabled }) => disabled ? 'not-allowed' : 'pointer'};
+  opacity: ${({ disabled }) => disabled ? 0.4 : 1};
+
+  &:hover:not(:disabled) {
+    background: #F9FAFB;
+  }
+`;
+export const SelectedIssueTag = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #EFF6FF;
+  color: #1E6FD9;
+`;
