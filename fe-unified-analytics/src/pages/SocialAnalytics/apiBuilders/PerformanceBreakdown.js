@@ -76,12 +76,14 @@ export const CONFIG = {
   "enableInfiniteScroll": true,
   "enableResizing": true,
   "searchEnabled": true,
+  "showTotalRow": true,
   "searchPlaceholder": "Search across all columns...",
   "columns": [
     {
-      title: "$$1",
-      key: "$$1",
+      "title": "$$1",
+      "key": "$$1",
       size: 500,
+      isTotalLabelMetric: true,
     },
     {
       title: "Impressions",

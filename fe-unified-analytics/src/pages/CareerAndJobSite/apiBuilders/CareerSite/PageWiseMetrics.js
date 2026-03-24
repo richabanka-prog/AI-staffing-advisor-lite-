@@ -76,11 +76,13 @@ export const CONFIG = {
   "enableInfiniteScroll": true,
   "enableResizing": true,
   "searchEnabled": true,
+  "showTotalRow": true,
   "searchPlaceholder": "Search across all columns...",
   "columns": [
     {
-      title: "Page",
-      key: "Page Name",
+      "title": "Page",
+      "key": "Page Name",
+      "isTotalLabelMetric": true,
     },
     {
       title: "Bounce rate",

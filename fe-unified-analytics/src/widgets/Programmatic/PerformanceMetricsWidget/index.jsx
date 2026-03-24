@@ -105,16 +105,15 @@ const PerformanceMetrics = ({
     };
   }, [columnSelections]);
 
-  const { columns } = useMemo(() => {
+  const { columns, columnVisibility } = useMemo(() => {
     return getDataTableColumns({
       config,
       filters,
       level,
-      onGlobalFilterChange,
-      onFilterChange,
+      onFilterChange: onGlobalFilterChange,
       selections: columnSelections,
     });
-  }, [config, filters, level, onGlobalFilterChange, onFilterChange, columnSelections]);
+  }, [config, filters, level, onGlobalFilterChange, columnSelections]);
 
   const visibleColumnDefaults = useMemo(
     () => getVisibleColumnDefaults(config, filters, level),
@@ -181,7 +180,9 @@ const PerformanceMetrics = ({
             sortingEnabled={true}
             tableAdditionalWidth={0}
             pinnedColumns={parsePinnedColumns(columnsSelected)}
+            showTotalRow={true}
             onPinnedColumnsChange={setPinnedColumns}
+            columnVisibility={columnVisibility}
           />
         </TableContainer>
         {

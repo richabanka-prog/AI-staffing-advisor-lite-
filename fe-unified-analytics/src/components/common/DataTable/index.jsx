@@ -38,6 +38,7 @@ const DataTable = ({
   initialRowsToShow = 25,
   rowsToLoadOnScroll = 10,
   showTotalRow = false,
+  columnVisibility,
 }) => {
   const [sorting, setSorting] = useState([]);
   const [columnPinning, setColumnPinning] = useState({ left: pinnedColumns, right: [] });
@@ -84,6 +85,7 @@ const DataTable = ({
       globalFilter: searchText,
       sorting,
       columnPinning,
+      ...(columnVisibility != null && { columnVisibility }),
       ...(!enableInfiniteScroll && {
         pagination: {
           pageSize,
@@ -188,8 +190,13 @@ const DataTable = ({
             <TotalRowTr>
               {table.getLeafHeaders().map((header, index, leafHeaders) => {
                 const column = header.column;
-                const accessorFn = column.columnDef.accessorFn;
-                const value = accessorFn ? accessorFn(totalRow) : totalRow[column.id];
+                const { accessorFn, accessorKey } = column.columnDef;
+                const value =
+                  typeof accessorFn === "function"
+                    ? accessorFn(totalRow)
+                    : accessorKey != null
+                      ? totalRow[accessorKey]
+                      : totalRow[column.id];
                 const totalCell = column.columnDef.totalCell;
                 const cellContent = totalCell
                   ? totalCell({ value, column, table })

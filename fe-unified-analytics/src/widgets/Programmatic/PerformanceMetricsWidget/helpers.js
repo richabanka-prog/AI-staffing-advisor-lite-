@@ -45,12 +45,17 @@ export const parseMetricsData = (data, config, currencyKey) => {
     CPAS: "CPAS",
     CTAS: "CTAS (%)",
   };
-  return data.filter(
+
+  const lastItem = data[data.length - 1];
+  const isTotalRow = lastItem && !lastItem[METRICS_KEYS.STATUS] && !lastItem[METRICS_KEYS.NAME];
+
+  const entityRows = data.filter(
     (item) =>
       (item[METRICS_KEYS.STATUS] === "A" || item[METRICS_KEYS.STATUS] === "P") &&
       !!item[METRICS_KEYS.NAME]
-  )
-    .map((d, index) => ({
+  );
+
+  const mapRow = (d, index) => ({
       id: d[METRICS_KEYS.ENTITY_ID] || `row-${index}`,
       status: d[METRICS_KEYS.STATUS],
       name: d[METRICS_KEYS.NAME] || "N/A",
@@ -74,5 +79,9 @@ export const parseMetricsData = (data, config, currencyKey) => {
       applyStarts: parseColumnData(d[METRICS_KEYS.APPLY_STARTS], currencyKey, "clicks"),
       cpas: parseColumnData(d[METRICS_KEYS.CPAS], currencyKey, "cpa"),
       ctas: d[METRICS_KEYS.CTAS],
-    }));
+  });
+
+  const parsed = entityRows.map(mapRow);
+  if (isTotalRow) parsed.push(mapRow(lastItem, parsed.length));
+  return parsed;
 };

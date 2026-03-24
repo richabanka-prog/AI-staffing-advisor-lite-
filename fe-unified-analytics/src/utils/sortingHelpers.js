@@ -62,18 +62,9 @@ export function numericSortingFn(rowA, rowB, columnId) {
   );
 }
 
-function getPacingRank(pacingNum) {
-  if (pacingNum < 70 || pacingNum > 105) return 2;
-  if (pacingNum > 85 && pacingNum <= 100) return 1;
-  return 0; 
-}
-
 export function projectedSpendByPacingSortingFn(rowA, rowB) {
   const pacingNumA = Number(rowA.original.pacing?.split("%")[0]) || 0;
   const pacingNumB = Number(rowB.original.pacing?.split("%")[0]) || 0;
-  const rankA = getPacingRank(pacingNumA);
-  const rankB = getPacingRank(pacingNumB);
-  if (rankA !== rankB) return rankA - rankB;
   return pacingNumA - pacingNumB;
 }
 

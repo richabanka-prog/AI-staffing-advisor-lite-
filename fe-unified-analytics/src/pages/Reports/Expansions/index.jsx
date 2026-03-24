@@ -58,13 +58,15 @@ const ExpansionsReport = ({
       REPORTS_CONFIG_MAP[EXPANSIONS_REPORT_TITLE].CURRENCY_KEY
     );
 
-    const { dimensions, metrics } = parseColumnsForTable({
-      dimensions: [columnSelections?.order[0]],
-      metrics: [columnSelections?.order[1]],
-    });
-
-    if (!dimensions?.length && !metrics?.length) return [];
-
+    const { dimensions, metrics } = parseColumnsForTable({ dimensions: [columnSelections?.order[0]], metrics: [columnSelections?.order[1]] })
+    if (!dimensions?.length && !metrics?.length) return []
+    const selectedDimensionOptions = (columnSelections?.dimensions || []).flatMap(group => group.options || []);
+    const selectedDimensionKeys = new Set(
+      selectedDimensionOptions.map((option) => (option.columnFilterKey ? option.name : option.key))
+    );
+    const firstSelectedDimension = dimensions.find((dimension) => selectedDimensionKeys.has(dimension.dataTargetKey));
+    const totalLabelDimensionKey = firstSelectedDimension?.dataTargetKey || dimensions?.[0]?.dataTargetKey;
+    
     return [
       ...dimensions.map((item, index) => ({
         header: item.label,
@@ -85,7 +87,14 @@ const ExpansionsReport = ({
             formatted
           );
         },
-        sortingFn: item.sortingFn || "alphanumeric",
+        totalCell: ({ value }) => {
+          if (item.dataTargetKey === totalLabelDimensionKey) {
+            return <div style={{ textAlign: "left" , fontWeight: 600}}>Total</div>
+          }
+          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`
+          return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>
+        },
+        sortingFn: item.sortingFn || "alphanumeric"
       })),
       ...metrics.map(item => ({
         header: item.label,
@@ -108,10 +117,14 @@ const ExpansionsReport = ({
           }
           return <div style={{ textAlign: "right" }}>{formatted}</div>;
         },
-        sortingFn: "alphanumeric",
-      })),
-    ];
-  }, [data, columnSelections]);
+        totalCell: ({ value }) => {
+          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`
+          return <div style={{ textAlign: "right", fontWeight: 600}}>{formatted}</div>
+        },
+        sortingFn: "alphanumeric"
+      }))
+    ]
+  }, [data, columnSelections])
 
   useEffect(() => {
     window.dataLayer.push({ event: 'pageview', page: `reports/${EXPANSIONS_REPORT_ROUTE_IDENTIFIER}` });
@@ -147,6 +160,7 @@ const ExpansionsReport = ({
             pinnedColumns={parsePinnedColumns(columnSelections)}
             enableResizing={true}
             searchText={tableSearchText}
+            showTotalRow={true}
           />
         )
       }

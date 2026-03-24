@@ -67,6 +67,13 @@ const EventReport = ({
 
     if (!dimensions?.length && !metrics?.length) return [];
 
+    const selectedDimensionOptions = (columnSelections?.dimensions || []).flatMap(group => group.options || []);
+    const selectedDimensionKeys = new Set(
+      selectedDimensionOptions.map((option) => (option.columnFilterKey ? option.name : option.key))
+    );
+    const firstSelectedDimension = dimensions.find((dimension) => selectedDimensionKeys.has(dimension.dataTargetKey));
+    const totalLabelDimensionKey = firstSelectedDimension?.dataTargetKey || dimensions?.[0]?.dataTargetKey;
+
     return [
       ...dimensions.map((item, index) => ({
         header: item.label,
@@ -92,7 +99,14 @@ const EventReport = ({
             formatted
           );
         },
-        sortingFn: item.sortingFn || "alphanumeric",
+        totalCell: ({ value }) => {
+          if (item.dataTargetKey === totalLabelDimensionKey) {
+            return <div style={{ textAlign: "left" , fontWeight: 600}}>Total</div>
+          }
+          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`
+          return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>
+        },
+        sortingFn: item.sortingFn || "alphanumeric"
       })),
       ...metrics.map((item) => ({
         header: item.label,
@@ -114,6 +128,10 @@ const EventReport = ({
             formatted = `${formatUAData({ value: cell.getValue(), currency, column: item.label, placeholder: "-", type: "standard" })}`;
           }
           return <div style={{ textAlign: "right" }}>{formatted}</div>;
+        },
+        totalCell: ({ value }) => {
+          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`
+          return <div style={{ textAlign: "right", fontWeight: 600}}>{formatted}</div>
         },
         sortingFn: "alphanumeric",
       })),
@@ -157,6 +175,7 @@ const EventReport = ({
             pinnedColumns={parsePinnedColumns(columnSelections)}
             enableResizing={true}
             searchText={tableSearchText}
+            showTotalRow={true}
           />
         )
       }

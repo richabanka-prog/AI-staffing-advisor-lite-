@@ -89,10 +89,49 @@ export const getColumns = ({ data, config, filter }) => {
       }
       return <RightAlign>{formatted}</RightAlign>;
     },
+    totalCell: ({ value }) => {
+      const isTotalLabelMetric = !!col?.isTotalLabelMetric;
+      if (isTotalLabelMetric) {
+        if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
+          return <RightAlign style={{ fontWeight: 600 }}>Total</RightAlign>;
+        }
+        return <div style={{ fontWeight: 600 }}>Total</div>;
+      }
+
+      if (!value && value !== 0) {
+        if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
+          return <RightAlign style={{ fontWeight: 600 }}>-</RightAlign>;
+        }
+        return <div style={{ fontWeight: 600 }}>-</div>;
+      }
+
+      if (col.type === "time") {
+        const parsedValue = parseSeconds(value, col);
+        return col.alignRight
+          ? <RightAlign style={{ fontWeight: 600 }}>{parsedValue}</RightAlign>
+          : <div style={{ fontWeight: 600 }}>{parsedValue}</div>;
+      }
+
+      if (!NUMBER_TYPES.includes(col?.type)) {
+        return col.alignRight
+          ? <RightAlign style={{ fontWeight: 600 }}>{value}</RightAlign>
+          : <div style={{ fontWeight: 600 }}>{value}</div>;
+      }
+
+      let formatted = `${formatNumberThousandSeparatedWithoutCurrency(value)}`;
+      if (col.type === "currency") {
+        formatted = formatNumberThousandSeparated(value, currency, "standard", 2, 2, "-");
+      }
+      if (col.type === "percentage") {
+        formatted += "%";
+      }
+      return <RightAlign style={{ fontWeight: 600 }}>{formatted}</RightAlign>;
+    },
     sortingFn: col.sortingFn || "alphanumeric",
     size: !!col?.size ? col.size : col.type === "number" ? SIMPLE_TABLE_WIDGET_COLUMN_SIZE.NUMBER : calculateColumnSize(col.title),
     minSize: !!col?.size ? col.size : calculateColumnSize(col.title),
     infoText: col?.infoText || "",
+    
   };
   });
 };

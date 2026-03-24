@@ -249,32 +249,28 @@ function getHeaderLabel(key, config) {
    return labels[key] ?? key;
 }
 
-function getProjectedSpendCell(data) {
+function getProjectedSpendCell(data, isTotalRow = false) {
    if (!data.projectedSpend || data.projectedSpend === "N/A") return <div className="Table__right-align Table__text">-</div>;
-   if (!data.pacing) return <div className="Table__right-align Table__text">-</div>;
    const { projectedSpend, pacing } = data;
+   const projectedSpendValue = getValueFromCurrencyValue(projectedSpend);
    const pacingNum = Number(pacing?.split("%")[0]) || 0;
    let color = (() => {
-      if (pacingNum < 70 || pacingNum > 105) return "#E06553";
-      if (
-         (pacingNum > 70 && pacingNum <= 85) ||
-         (pacingNum > 100 && pacingNum <= 105)
-      )
-         return "#EC9135";
-      if (pacingNum > 85 && pacingNum <= 100) return "#3D4759";
+      if (pacingNum < 70) return "#EC9135";
+      if (pacingNum > 100) return "#E06553";
+      if (pacingNum > 70 && pacingNum <= 100) return "#3D4759";
       return undefined;
    })();
    const getPacingText = (pacingNum) => {
-      if (pacingNum < 70 || pacingNum > 105) return "Overpacing by";
-      if ((pacingNum > 70 && pacingNum <= 85) || (pacingNum > 100 && pacingNum <= 105)) return "Underpacing by";
-      if (pacingNum > 85 && pacingNum <= 100) return "Pacing";
+      if (pacingNum < 70) return "Underpacing by";
+      if (pacingNum > 70 && pacingNum <= 100) return "Pacing";
+      if (pacingNum > 100) return "Overpacing by";
       return "";
    };
    return (
       <div className="Table__right-align Table__text">
-         <ProjectedSpend>
+         <ProjectedSpend style={{ fontWeight: isTotalRow ? 600 : undefined }}>
             {projectedSpend}&nbsp;
-            {!!pacing && (
+            {projectedSpendValue > 0 && !!pacing && (
                <span>
                   <Pacing color={color}>{`${getPacingText(pacingNum)} ${pacingNum}%`}</Pacing>
                </span>
@@ -284,8 +280,15 @@ function getProjectedSpendCell(data) {
    );
 }
 
-function getBudgetSpendCell(entity) {
+function getBudgetSpendCell(entity, showBudgetMargin = true, isTotalRow = false) {
    const { spend, budget } = entity;
+   if (!showBudgetMargin) {
+      return (
+         <div className="Table__right-align Table__text" style={{ fontWeight: isTotalRow ? 600 : undefined }}>
+            {spend != null && spend !== "" && spend !== "N/A" ? spend : "-"}
+         </div>
+      );
+   }
    const spendValue = getValueFromCurrencyValue(spend);
    const budgetValue = getValueFromCurrencyValue(budget);
    const budgetUtilization =
@@ -334,8 +337,8 @@ function getHeaderLabelForColumn(key, config, entityLabel) {
    return getHeaderLabel(key, { ...config, entityLabel });
 }
 
-function buildMultiDimHeader(key, multiDimConfig, align) {
-   const config = MULTI_DIM_HEADER_CONFIG[key];
+function buildMultiDimHeader(key, multiDimConfig, align, headerConfig) {
+   const config = headerConfig;
    if (!config) return null;
    return (info) => (
       <MultiDimensionTableHeader
@@ -370,26 +373,42 @@ function renderStatusCell(row) {
    );
 }
 
-function renderDefaultCell(value, align) {
+function renderDefaultCell(value, align, isTotalRow = false) {
    return (
-      <div className={`Table__${align}-align Table__text`}>
+      <div className={`Table__${align}-align Table__text`} style={{ fontWeight: isTotalRow ? 600 : undefined }}>
          {value != null && value !== "" ? value : "-"}
       </div>
    );
 }
 
-function buildMultiDimColumns(key, multiDimConfig, customHeader, cellRenderer, headerLabel, colDef, align) {
+function buildTotalCellRenderer(key, align, showBudgetMargin) {
+   return ({ value, table }) => {
+      const totalRow = table?.options?.meta?.totalRow;
+      if (key === "name") {
+         return <div className="Table__left-align Table__text" style={{ fontWeight: 600 }}>Total</div>;
+      }
+      if (!totalRow) return renderDefaultCell(value, align);
+      if (key === "status") return renderStatusCell(totalRow);
+      if (key === "spend") return getBudgetSpendCell(totalRow, showBudgetMargin, true);
+      if (key === "projectedSpend") return getProjectedSpendCell(totalRow, true);
+      return renderDefaultCell(totalRow[key], align, true);
+   };
+}
+
+function buildMultiDimColumns(key, multiDimConfig, customHeader, cellRenderer, totalCellRenderer, headerLabel, colDef, align, columnVisibility) {
    const baseProps = getBaseColumnProps(key, headerLabel, colDef, align);
    const displayColumn = {
       ...baseProps,
       header: customHeader,
       cell: cellRenderer,
+      totalCell: totalCellRenderer,
       enableSorting: false,
       meta: { multiSortDimensions: true },
    };
 
    const dimensionColumns = multiDimConfig.map((dim) => {
       const dimColumnId = `col-${key}__${dim.id}`;
+      columnVisibility[dimColumnId] = false;
       return {
          id: dimColumnId,
          accessorFn: dim.accessorFn,
@@ -405,12 +424,13 @@ function buildMultiDimColumns(key, multiDimConfig, customHeader, cellRenderer, h
    return [displayColumn, ...dimensionColumns];
 }
 
-function buildSingleColumn(key, customHeader, headerLabel, cellRenderer, colDef, align) {
+function buildSingleColumn(key, customHeader, headerLabel, cellRenderer, totalCellRenderer, colDef, align) {
    const baseProps = getBaseColumnProps(key, headerLabel, colDef, align);
    const column = {
       ...baseProps,
       header: customHeader ?? headerLabel,
       cell: cellRenderer,
+      totalCell: totalCellRenderer,
    };
    if (key === "projectedSpend") column.sortingFn = "projectedSpendByPacingSortingFn";
    else if (NUMERIC_COLUMN_KEYS.has(key)) column.sortingFn = "numericSortingFn";
@@ -424,7 +444,8 @@ export function getDataTableColumns({
    selections,
    onFilterChange,
 }) {
-   if (!level?.display) return { columns: [] };
+   if (!level?.display) return { columns: [], columnVisibility: {} };
+   const showBudgetMargin = !filters?.date || isThisMonth(filters);
    const visibleKeys = getVisibleColumnKeys(config, filters, level);
    const visibleSet = new Set(visibleKeys);
    const entityLabel = level?.display ?? "Entity";
@@ -451,15 +472,21 @@ export function getDataTableColumns({
       }));
 
    const columnList = orderedOptions.filter((opt) => visibleSet.has(opt.key));
+   const columnVisibility = {};
 
    const builtColumns = columnList.flatMap((opt, index) => {
       const key = opt.key;
       const colDef = PERF_METRICS_COLUMNS.find((c) => c.key === key) || { key, size: 100 };
       const align = index < 2 ? "left" : "right";
-      const multiDimConfig = MULTI_SORT_DIMENSIONS[key];
+      let multiDimConfig = MULTI_SORT_DIMENSIONS[key];
+      let multiDimHeaderConfig = MULTI_DIM_HEADER_CONFIG[key];
+      if (key === "spend" && !showBudgetMargin) {
+         multiDimConfig = multiDimConfig?.slice(0, 1);
+         multiDimHeaderConfig = { ...multiDimHeaderConfig, subLabel: undefined };
+      }
 
       const headerLabel = getHeaderLabelForColumn(key, config, entityLabel);
-      const customHeader = buildMultiDimHeader(key, multiDimConfig, align);
+      const customHeader = buildMultiDimHeader(key, multiDimConfig, align, multiDimHeaderConfig);
 
       const cellRenderer = (info) => {
          const row = info.row.original;
@@ -471,16 +498,27 @@ export function getDataTableColumns({
                </div>
             );
          }
-         if (key === "spend") return getBudgetSpendCell(row);
+         if (key === "spend") return getBudgetSpendCell(row, showBudgetMargin);
          if (key === "projectedSpend") return getProjectedSpendCell(row);
          return renderDefaultCell(row[key], align);
       };
+      const totalCellRenderer = buildTotalCellRenderer(key, align, showBudgetMargin);
 
       if (multiDimConfig) {
-         return buildMultiDimColumns(key, multiDimConfig, customHeader, cellRenderer, headerLabel, colDef, align);
+         return buildMultiDimColumns(
+            key,
+            multiDimConfig,
+            customHeader,
+            cellRenderer,
+            totalCellRenderer,
+            headerLabel,
+            colDef,
+            align,
+            columnVisibility
+         );
       }
-      return [buildSingleColumn(key, customHeader, headerLabel, cellRenderer, colDef, align)];
+      return [buildSingleColumn(key, customHeader, headerLabel, cellRenderer, totalCellRenderer, colDef, align)];
    });
 
-   return { columns: builtColumns };
+   return { columns: builtColumns, columnVisibility };
 }

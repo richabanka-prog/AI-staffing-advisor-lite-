@@ -61,7 +61,13 @@ const CampaignPerformanceReport = ({
       metrics: [columnSelections?.order[1]],
     });
 
-    if (!dimensions?.length && !metrics?.length) return [];
+    if (!dimensions?.length && !metrics?.length) return []
+    const selectedDimensionOptions = (columnSelections?.dimensions || []).flatMap(group => group.options || []);
+    const selectedDimensionKeys = new Set(
+      selectedDimensionOptions.map((option) => (option.columnFilterKey ? option.name : option.key))
+    );
+    const firstSelectedDimension = dimensions.find((dimension) => selectedDimensionKeys.has(dimension.dataTargetKey));
+    const totalLabelDimensionKey = firstSelectedDimension?.dataTargetKey || dimensions?.[0]?.dataTargetKey;
 
     return [
       ...dimensions.map((item) => ({
@@ -86,10 +92,12 @@ const CampaignPerformanceReport = ({
           }
           return formatted
         },
-        totalCell: () => {
-          if(item.label === "Campaign name") {
+        totalCell: ({ value }) => {
+          if (item.dataTargetKey === totalLabelDimensionKey) {
             return <div style={{ textAlign: "left" , fontWeight: 600}}>Total</div>
           }
+          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`
+          return <div style={{ textAlign: "right", fontWeight: 600}}>{formatted}</div>
         },
         sortingFn: item.sortingFn || "alphanumeric"
       })),

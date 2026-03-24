@@ -64,7 +64,15 @@ const CareerSiteReport = ({
       metrics: [columnSelections?.order[1]],
     });
 
-    if (!dimensions?.length && !metrics?.length) return [];
+    if (!dimensions?.length && !metrics?.length) return []
+
+    const selectedDimensionOptions = (columnSelections?.dimensions || []).flatMap(group => group.options || []);
+    const selectedDimensionKeys = new Set(
+      selectedDimensionOptions.map((option) => (option.columnFilterKey ? option.name : option.key))
+    );
+    const firstSelectedDimension = dimensions.find((dimension) => selectedDimensionKeys.has(dimension.dataTargetKey));
+    const totalLabelDimensionKey = firstSelectedDimension?.dataTargetKey || dimensions?.[0]?.dataTargetKey;
+
     return [
       ...dimensions.map((item) => ({
         header: item.label,
@@ -88,7 +96,14 @@ const CareerSiteReport = ({
           }
           return formatted;
         },
-        sortingFn: item.sortingFn || "alphanumeric",
+        totalCell: ({ value }) => {
+          if (item.dataTargetKey === totalLabelDimensionKey) {
+            return <div style={{ textAlign: "left" , fontWeight: 600}}>Total</div>
+          }
+          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`
+          return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>
+        },
+        sortingFn: item.sortingFn || "alphanumeric"
       })),
       ...metrics.map((item, index) => ({
         header: item.label,
@@ -102,10 +117,14 @@ const CareerSiteReport = ({
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: metrics[index].label, placeholder: "-", type: "standard" })}`;
           return <div style={{ textAlign: "right" }}>{formatted}</div>;
         },
-        sortingFn: "alphanumeric",
-      })),
-    ];
-  }, [data, columnSelections]);
+        totalCell: ({ value }) => {
+          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`
+          return <div style={{ textAlign: "right", fontWeight: 600}}>{formatted}</div>
+        },
+        sortingFn: "alphanumeric"
+      }))
+    ]
+  }, [data, columnSelections])
 
   useEffect(() => {
     window.dataLayer.push({
@@ -144,6 +163,7 @@ const CareerSiteReport = ({
             pinnedColumns={parsePinnedColumns(columnSelections)}
             enableResizing={true}
             searchText={tableSearchText}
+            showTotalRow={true}
           />
         )
       }

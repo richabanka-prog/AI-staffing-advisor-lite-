@@ -181,6 +181,7 @@ const TableWidget = ({ config, data, filters, onFilterChange, onDownload }) => {
                 onPageCountChange={useInfiniteScrollMode ? undefined : setPageCount}
                 initialRowsToShow={config?.initialRowsToShow ?? 25}
                 rowsToLoadOnScroll={config?.rowsToLoadOnScroll ?? 25}
+                showTotalRow={!!config?.showTotalRow}
               />
             </TableContainer>
           )

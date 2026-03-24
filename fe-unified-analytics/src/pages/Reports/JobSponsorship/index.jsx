@@ -80,7 +80,13 @@ const JobSponsorshipReport = ({
           }
           return formatted;
         },
-        sortingFn: item.sortingFn || "alphanumeric",
+        totalCell: () => {
+          if(item.label === "Event date") {
+            return <div style={{ textAlign: "left" , fontWeight: 600}}>Total</div>
+          }
+          return <div style={{ textAlign: "left", fontWeight: 600 }}>-</div>
+        },
+        sortingFn: item.sortingFn || "alphanumeric"
       })),
       ...metrics.map((item) => ({
         header: item.label,
@@ -98,6 +104,10 @@ const JobSponsorshipReport = ({
             type: "standard",
           })}`;
           return <div style={{ textAlign: "right" }}>{formatted}</div>;
+        },
+        totalCell: ({ value }) => {
+          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`
+          return <div style={{ textAlign: "right", fontWeight: 600}}>{formatted}</div>
         },
         sortingFn: "alphanumeric",
       })),
@@ -141,6 +151,7 @@ const JobSponsorshipReport = ({
             pinnedColumns={parsePinnedColumns(columnSelections)}
             enableResizing={true}
             searchText={tableSearchText}
+            showTotalRow={true}
           />
         )
       }
