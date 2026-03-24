@@ -34,15 +34,10 @@ const TableWidget = ({
   onFilterChange,
   onDownload
 }) => {
-  const [selectedFilter, setSelectedFilter] = useState(null)
   const [sortSelection, setSortSelection] = useState(null);
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
   const [searchText, setSearchText] = useState("");
-
-  const columns = useMemo(() => {
-    return getColumns({ data, config, filter: selectedFilter });
-  }, [data, config, selectedFilter]);
 
   const options = useMemo(() => {
     if (!config?.filters?.length) return []
@@ -53,6 +48,29 @@ const TableWidget = ({
     }
     return []
   }, [config, JSON.stringify(filters)])
+
+  const selectedFilter = useMemo(() => {
+    if (!config || !filters) return null;
+    const entityFilter = config?.filters?.find((f) => f?.name === "entity");
+    if (!entityFilter) return null;
+
+    const idKey = entityFilter?.optionIdKey || "key";
+    const entityFilterOptions = options?.length
+      ? options
+      : entityFilter?.getOptionsFromFilters
+        ? getOptionsFromFilters({ filters, filter: entityFilter })
+        : entityFilter?.options;
+
+    const selected = entityFilterOptions?.find(
+      (o) => o?.[idKey] === filters[entityFilter?.name]
+    );
+    if (!selected) return null;
+    return { [entityFilter.name]: selected };
+  }, [config, filters, options]);
+
+  const columns = useMemo(() => {
+    return getColumns({ data, config, filter: selectedFilter });
+  }, [JSON.stringify(data), JSON.stringify(config), JSON.stringify(selectedFilter)]);
 
   const handleFilterChange = (opt, filter) => {
     onFilterChange([{
@@ -85,18 +103,6 @@ const TableWidget = ({
     if (!!filters?.sort && !!config?.sortOptions?.length)
       setSortSelection(config.sortOptions.find((item) => item.key === filters.sort));
   }, [filters, config?.sortOptions]);
-
-  useEffect(() => {
-    if (!!config && !!filters) {
-      const entityFilter = config?.filters?.find(f => f?.name === "entity")
-      const entityFilterOptions = options ? options : !!entityFilter?.getOptionsFromFilters ? filters?.[entityFilter?.optionsKey] : entityFilter?.options
-      const selected = entityFilterOptions?.find(o => o?.key === filters[entityFilter?.name])
-      if (!selected) return;
-      setSelectedFilter({
-        [entityFilter?.name]: selected
-      })
-    }
-  }, [filters, config, options])
 
   const totalRows = data?.[0]?.["Row Count"] || data?.length || 0;
 

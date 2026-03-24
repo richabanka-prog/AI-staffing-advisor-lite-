@@ -33,7 +33,7 @@ export const getColumns = ({ data, config, filter }) => {
   return config.columns.map((col) => ({
     header: () => {
       if (col.title.includes("$$")) {
-        return config?.filters?.find(f => f?.name === "entity")?.defaultOption?.value
+        return filter?.entity?.value || config?.filters?.find(f => f?.name === "entity")?.defaultOption?.value
       }
       if (NUMBER_TYPES.includes(col.type) || col.alignRight) {
         return <RightAlign>{col.title}</RightAlign>
