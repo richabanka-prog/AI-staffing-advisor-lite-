@@ -15,7 +15,8 @@ import {
   PageButton,
 } from "./styles";
 import { useShallow } from "zustand/react/shallow";
-
+import { Box, Typography } from "@mui/material";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import DataTable from "../../../../components/common/DataTable";
 import SearchBox from "../../../../components/common/SearchBox";
 import Title from "../../../../components/common/Title";
@@ -35,6 +36,7 @@ import {
   injectMockIssues,
 } from "./helpers";
 import Mixpanel from "../../../../services/MixPanel";
+import { useFetchWidgetData } from "../../../../api/common";
 import { useFetchWidgetData } from "../../../../api/common";
 import { PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import { useGlobalDataStore } from "../../../../stores/global";
@@ -84,12 +86,17 @@ const BreakdownTable = ({
   );
 
   const rawTableData = table?.length ? table : data;
-  const tableData = useMemo(() => injectMockIssues(rawTableData), [rawTableData]);
+  const tableData = useMemo(
+    () => injectMockIssues(rawTableData),
+    [rawTableData],
+  );
 
   const filteredTableData = useMemo(() => {
     if (!selectedIssues.length) return tableData;
     return (
-      tableData?.filter((row) => row.Issues?.some((issue) => selectedIssues.includes(issue))) || []
+      tableData?.filter((row) =>
+        row.Issues?.some((issue) => selectedIssues.includes(issue)),
+      ) || []
     );
   }, [tableData, selectedIssues]);
 
@@ -98,6 +105,7 @@ const BreakdownTable = ({
     : (table?.[0]?.["Total Count"] ?? data?.[0]?.["Total Count"] ?? 0);
   const pageCount = Math.ceil(totalCount / pageSize) || 1;
 
+  const displayData = selectedIssues.length ? filteredTableData : tableData;
   const displayData = selectedIssues.length ? filteredTableData : tableData;
 
   const columns = useMemo(() => {
@@ -168,23 +176,46 @@ const BreakdownTable = ({
       <Header>
         <TitleContainer>
           <Title text={config?.title || "Orders Breakdown"} />
-          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <Icon name="info" />
-            <InfoText>
-              Table shows the latest order data and is not affected by date filters
-            </InfoText>
-          </div>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: "4px",
+              backgroundColor: "info.lighter",
+              p: 1,
+              borderRadius: "8px",
+            }}
+          >
+            {/* <Icon name="info" /> */}
+            <InfoOutlinedIcon sx={{ fontSize: "16px", color: "info.main" }} />
+            <Typography variant="body1Regular" color="info.main">
+              Table shows the latest order data and is not affected by date
+              filters
+            </Typography>
+          </Box>
         </TitleContainer>
         <SubHeaderContainer>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flex: 1 }}>
-            <IssuesFilter selectedIssues={selectedIssues} onApply={setSelectedIssues} />
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "0.75rem",
+              flex: 1,
+            }}
+          >
+            <IssuesFilter
+              selectedIssues={selectedIssues}
+              onApply={setSelectedIssues}
+            />
             <SearchBox
               placeholder={"Search by order title, order id, category, etc"}
               value={searchText}
               autoFocus={false}
               clearIcon={true}
               onChange={setSearchText}
-              searchBoxContainerStyle={{ padding: "0.3rem 1rem", flex: 1 }}
+              searchBoxContainerStyle={{
+                borderRadius: "8px",
+              }}
             />
           </div>
           <ButtonsContainer>
@@ -224,11 +255,15 @@ const BreakdownTable = ({
               <option key={size} value={size}>
                 {size}
               </option>
+              <option key={size} value={size}>
+                {size}
+              </option>
             ))}
           </select>
         </PageSizeSelector>
         <PageInfo>{`${rangeStart}-${rangeEnd} of ${totalCount}`}</PageInfo>
         <div style={{ display: "flex", gap: "4px" }}>
+          <PageButton disabled={page === 1} onClick={() => setPage(page - 1)}>
           <PageButton disabled={page === 1} onClick={() => setPage(page - 1)}>
             <Icon name="arrow-left" height="18" width="18" />
           </PageButton>

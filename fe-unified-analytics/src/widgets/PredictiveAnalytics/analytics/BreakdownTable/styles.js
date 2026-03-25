@@ -106,6 +106,41 @@ export const JobTitleSubText = styled.div`
   font-weight: 400;
   text-transform: capitalize;
 `;
+export const OrderLink = styled.a`
+  font-size: 14px;
+  font-weight: 400;
+  color: #1E6FD9;
+  cursor: pointer;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+`;
+export const OrderSubRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+`;
+export const CopyIconButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  color: #475467;
+  border-radius: 4px;
+
+  &:hover {
+    color: #1E6FD9;
+    background: #EFF6FF;
+  }
+`;
 export const FillProbability = styled.div`
   display: flex;
   flex-direction: column;

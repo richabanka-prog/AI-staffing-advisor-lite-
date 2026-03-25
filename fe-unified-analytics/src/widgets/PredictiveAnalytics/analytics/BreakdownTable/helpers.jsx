@@ -9,6 +9,9 @@ import {
   JobTitle,
   JobTitleSubText,
   JobTitleText,
+  OrderLink,
+  OrderSubRow,
+  CopyIconButton,
   Progress,
   ProgressBar,
   RightAlign,
@@ -35,6 +38,51 @@ import {
   GLOBAL_FILTER_KEYS,
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
 } from "../../../../constants/AppConstants";
+
+const CopyOrderId = ({ orderId }) => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = (e) => {
+    e.stopPropagation();
+    navigator.clipboard.writeText(orderId).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    });
+  };
+
+  return (
+    <CopyIconButton onClick={handleCopy} title={copied ? "Copied!" : "Copy Order ID"}>
+      {copied ? (
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      ) : (
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+      )}
+    </CopyIconButton>
+  );
+};
 
 export const ISSUE_TYPES = [
   { key: "Client communication", label: "Client communication" },
@@ -89,7 +137,6 @@ const COLUMNS = [
   { name: "Order title", key: "Order Title", size: 250 },
   { name: "Risk level", key: "Risk Group Label", size: 100 },
   { name: "Issues", key: "Issues", size: 200 },
-  { name: "Order category", key: "Order Category", size: 200 },
   { name: "Order status", key: "Order Status", size: 250 },
   { name: "Order Company", key: "Order Company", size: 100 },
   { name: "Cost Center", key: "Cost Center", size: 100 },
@@ -107,7 +154,6 @@ const COLUMNS = [
   { name: "Job group", key: "Job Group", size: 250 },
   { name: "Spend", key: "Total Spend", size: 100 },
   { name: "Recruiter", key: "Recruiter", size: 150 },
-  { name: "Risk explanation", key: "Risk Explanation", size: 150 },
 ];
 
 export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
@@ -116,7 +162,6 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
       title: "Order details",
       options: [
         { name: "Order title", key: "Order Title", size: 250 },
-        { name: "Order category", key: "Order Category", size: 200 },
         { name: "Order status", key: "Order Status", size: 150 },
         { name: "Job group", key: "Job Group", size: 200 },
         { name: "Campaign", key: "Campaign Name", size: 150 },
@@ -147,7 +192,6 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
       options: [
         { name: "Risk level", key: "Risk Group Label", size: 150 },
         { name: "Issues", key: "Issues", size: 200 },
-        { name: "Risk explanation", key: "Risk Explanation", size: 250 },
       ],
     },
     {
@@ -178,7 +222,6 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
       title: "Order details",
       options: [
         { name: "Order title", key: "Order Title", size: 250 },
-        { name: "Order category", key: "Order Category", size: 200 },
         { name: "Order status", key: "Order Status", size: 150 },
         { name: "Job group", key: "Job Group", size: 200 },
         { name: "Campaign", key: "Campaign Name", size: 150 },
@@ -209,7 +252,6 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
       options: [
         { name: "Risk level", key: "Risk Group Label", size: 150 },
         { name: "Issues", key: "Issues", size: 200 },
-        { name: "Risk explanation", key: "Risk Explanation", size: 250 },
       ],
     },
     {
@@ -325,19 +367,28 @@ export const getColumnsFromSelections = ({
       }
       if (col.name === "Order title") {
         const row = cell.row.original;
+        const orderId = row["Order ID"];
+        const category = row["Order Category"];
+        const categoryLabel = category
+          ? category.charAt(0).toUpperCase() + category.slice(1).toLowerCase()
+          : "";
         return (
           <JobTitle>
-            <JobTitleText>{`${row["Order Title"]}`}</JobTitleText>
-            <JobTitleSubText>{`${row["Order ID"]}`}</JobTitleSubText>
+            <OrderLink
+              onClick={(e) => {
+                e.stopPropagation();
+                console.log("Order ID:", orderId);
+              }}
+            >
+              {row["Order Title"]}
+            </OrderLink>
+            <OrderSubRow>
+              <JobTitleSubText>
+                {categoryLabel} &bull; {orderId}
+              </JobTitleSubText>
+              <CopyOrderId orderId={orderId} />
+            </OrderSubRow>
           </JobTitle>
-        );
-      }
-      if (col.name === "Order category") {
-        return (
-          <JobTitleSubText>
-            {formatted?.toLocaleLowerCase().charAt(0).toUpperCase() +
-              formatted?.toLocaleLowerCase().slice(1)}
-          </JobTitleSubText>
         );
       }
       if (col.name === "Location") {
@@ -384,17 +435,6 @@ export const getColumnsFromSelections = ({
           2
         );
       }
-      if (col.name === "Risk explanation") {
-        const row = cell.row.original;
-        const explanations = JSON.parse(row["Risk Explanation"]);
-        return (
-          <JobTitle>
-            {explanations.map((explanation, index) => (
-              <JobTitleText key={explanation}>{`${index + 1}. ${explanation}`}</JobTitleText>
-            ))}
-          </JobTitle>
-        );
-      }
       if (col.name === "Withdrawals") {
         const row = cell.row.original;
         const explanations = JSON.parse(row["Funnel Stages"]);
@@ -431,7 +471,7 @@ export const parseColumnOrderByColumns = ({
   order,
   columnsReference = COLUMNS,
 }) => {
-  const MAX_FREEZE_LENGTH = 4;
+  const MAX_FREEZE_LENGTH = 2;
   if (order?.length && order[0].options.length <= MAX_FREEZE_LENGTH) return order;
 
   const allAvailableOptions = [
@@ -453,7 +493,7 @@ export const parseColumnOrderByColumns = ({
 
   return [
     {
-      title: "Pinned columns (Max 4)",
+      title: "Pinned columns (Max 2)",
       options: pinnedOptions,
     },
     {
