@@ -1118,24 +1118,29 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
                   />
                   <ButtonsContainer>
                     {columnSelectionEnabled && (
-                      <Icon
-                        name="columns"
+                      <Button
+                        icon="column"
+                        iconSize={["16", "16"]}
+                        text="Manage columns"
                         onClick={() => {
                           window.innerWidth <= DEVICE_SIZES_PX.MOBILE
                             ? setIsColumnSelectionBottomModalOpen(true)
                             : toggleColumnSelection(!isColumnSelectionOpen);
                         }}
-                        height="24"
-                        width="24"
-                        style={{ cursor: "pointer" }}
+                        style={{ cursor: "pointer", padding: "0.5rem 1rem", fontSize: "14px", fontWeight: "500" }}
                       />
                     )}
-                    <Icon
-                      name="download-dark"
+                    <Button
+                      icon="download"
+                      iconSize={["16", "16"]}
+                      text="Download"
                       onClick={() => !isDownloadingReport && toggleReportDownloadForm(true)}
-                      height="18"
-                      width="18"
-                      style={{ cursor: "pointer" }}
+                      style={{
+                        cursor: "pointer", padding: "0.5rem 1rem",
+                        backgroundColor: "#303F9F",
+                        fontSize: "14px", fontWeight: "500", color: "#FFFFFF",
+                        border:"none"
+                      }}
                     />
                   </ButtonsContainer>
                 </>
