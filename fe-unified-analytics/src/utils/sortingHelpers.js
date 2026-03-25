@@ -62,15 +62,8 @@ export function numericSortingFn(rowA, rowB, columnId) {
   );
 }
 
-export function projectedSpendByPacingSortingFn(rowA, rowB) {
-  const pacingNumA = Number(rowA.original.pacing?.split("%")[0]) || 0;
-  const pacingNumB = Number(rowB.original.pacing?.split("%")[0]) || 0;
-  return pacingNumA - pacingNumB;
-}
-
 export const DATA_TABLE_SORTING_FNS = {
   dateSortingFn,
   withdrawnSortingFn,
-  numericSortingFn,
-  projectedSpendByPacingSortingFn,
+  numericSortingFn
 };

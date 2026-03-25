@@ -1,8 +1,8 @@
 import React, { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 import { DimensionContainer, Campaign } from "./styles"
 
-import Bullet from "../../../../components/common/Bullet";
 import OptionsList from '../../../../components/common/OptionsList';
 
 import { GLOBAL_FILTER_KEYS } from '../../../../constants/AppConstants';
@@ -16,11 +16,12 @@ const OPTIONS = [
 const Dimension = ({
   data,
   filters,
-  index,
   onFilterChange
 }) => {
   const [isDropdownOpen, toggleDropdown] = useState(false)
+  const [dropdownPosition, setDropdownPosition] = useState({ top: 0, left: 0 })
   const optionsRef = useRef(null)
+  const campaignRef = useRef(null)
 
   const handleSelect = (option) => {
     onFilterChange({
@@ -30,10 +31,22 @@ const Dimension = ({
     toggleDropdown(false)
   }
 
+  const openDropdown = () => {
+    if (!campaignRef.current) return;
+    const rect = campaignRef.current.getBoundingClientRect();
+    const openUp = rect.bottom + 100 > window.innerHeight;
+    setDropdownPosition({
+      top: openUp ? Math.max(8, rect.top - 100 - 8) : rect.bottom + 8,
+      left: rect.left,
+    });
+    toggleDropdown(true);
+  };
+
   const onDimensionClick = () => {
     if (!!filters?.level?.toLocaleLowerCase().includes("jobgroup")) {
-      toggleDropdown(!isDropdownOpen)
-      return
+      if (isDropdownOpen) toggleDropdown(false);
+      else openDropdown();
+      return;
     }
     if (onFilterChange) {
       if (!!filters?.level?.toLocaleLowerCase().includes("client")) {
@@ -65,22 +78,22 @@ const Dimension = ({
   return (
     <DimensionContainer>
       <Campaign
+        ref={campaignRef}
         active={isActive}
         onClick={onDimensionClick}
       >
-        {/* <Bullet type={data.status === "A" ? "success" : "info"} /> */}
         {data.name}
       </Campaign>
-      {
-        isDropdownOpen && (
+      {isDropdownOpen && createPortal(
+        <div style={{ position: "fixed", top: dropdownPosition.top, left: dropdownPosition.left, zIndex: 10000 }}>
           <OptionsList
             options={OPTIONS}
             ref={optionsRef}
-            className={`Options__position ${index >= 7 ? " Options__position_end" : ""}`}
             onSelect={handleSelect}
           />
-        )
-      }
+        </div>,
+        document.body
+      )}
     </DimensionContainer>
   );
 }

@@ -1275,7 +1275,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
           {
             !isLoading && reportTotalRecords !== null && (
               <PaginationTextContainer>
-                <p style={{ color: "#718096" }}><b>Note : </b>Total {reportTotalRecords} record{reportTotalRecords !== 1 ? 's' : ''}.</p>
+                <p style={{ color: "#718096" }}><b>Note : </b>Total {reportTotalRecords - 1} {reportTotalRecords - 1 === 1 ? 'record' : 'records'}.</p>
               </PaginationTextContainer>
             )
           }

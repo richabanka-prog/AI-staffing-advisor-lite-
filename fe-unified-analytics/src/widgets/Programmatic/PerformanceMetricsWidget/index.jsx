@@ -192,7 +192,7 @@ const PerformanceMetrics = ({
                 !!level && (
                   <Note>
                     <strong>Note : </strong>
-                    {`Showing only ${level?.display?.toLocaleLowerCase()} with activity. ${tableData.length} rows shown`}
+                    {`Showing only ${level?.display?.toLocaleLowerCase()} with activity. ${tableData.length - 1} ${tableData.length - 1 === 1 ? "row" : "rows"} shown`}
                   </Note>
                 )
               }

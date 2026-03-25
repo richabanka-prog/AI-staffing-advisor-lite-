@@ -139,7 +139,7 @@ const MULTI_SORT_DIMENSIONS = {
          id: "pacing",
          label: "Pacing %",
          accessorFn: (originalRow) => originalRow?.pacing,
-         sortingFn: "projectedSpendByPacingSortingFn",
+         sortingFn: "numericSortingFn",
       },
    ],
 };
@@ -252,27 +252,24 @@ function getHeaderLabel(key, config) {
 function getProjectedSpendCell(data, isTotalRow = false) {
    if (!data.projectedSpend || data.projectedSpend === "N/A") return <div className="Table__right-align Table__text">-</div>;
    const { projectedSpend, pacing } = data;
-   const projectedSpendValue = getValueFromCurrencyValue(projectedSpend);
    const pacingNum = Number(pacing?.split("%")[0]) || 0;
    let color = (() => {
-      if (pacingNum < 70) return "#EC9135";
-      if (pacingNum > 100) return "#E06553";
-      if (pacingNum > 70 && pacingNum <= 100) return "#3D4759";
-      return undefined;
+      if (pacingNum < -5) return "#EC9135";
+      else if (pacingNum > 5) return "#E06553";
+      else return "#3D4759";
    })();
    const getPacingText = (pacingNum) => {
-      if (pacingNum < 70) return "Underpacing by";
-      if (pacingNum > 70 && pacingNum <= 100) return "Pacing";
-      if (pacingNum > 100) return "Overpacing by";
-      return "";
+      if (pacingNum < -5) return "Underpacing by";
+      else if (pacingNum > 5) return "Overpacing by";
+      else return "Pacing";
    };
    return (
       <div className="Table__right-align Table__text">
          <ProjectedSpend style={{ fontWeight: isTotalRow ? 600 : undefined }}>
             {projectedSpend}&nbsp;
-            {projectedSpendValue > 0 && !!pacing && !isTotalRow && (
+            {!!pacing && !isTotalRow && (
                <span>
-                  <Pacing color={color}>{`${getPacingText(pacingNum)} ${pacingNum}%`}</Pacing>
+                  <Pacing color={color}>{`${getPacingText(pacingNum)} ${Math.abs(pacingNum)}%`}</Pacing>
                </span>
             )}
          </ProjectedSpend>
@@ -433,8 +430,7 @@ function buildSingleColumn(key, customHeader, headerLabel, cellRenderer, totalCe
       cell: cellRenderer,
       totalCell: totalCellRenderer,
    };
-   if (key === "projectedSpend") column.sortingFn = "projectedSpendByPacingSortingFn";
-   else if (NUMERIC_COLUMN_KEYS.has(key)) column.sortingFn = "numericSortingFn";
+   if (NUMERIC_COLUMN_KEYS.has(key)) column.sortingFn = "numericSortingFn";
    return column;
 }
 
