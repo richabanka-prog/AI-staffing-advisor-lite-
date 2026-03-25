@@ -136,14 +136,16 @@ const FilterPanel = ({
 
   useEffect(() => {
     if (!isOpen) return;
+    const firstFilter = filterOptions?.[0] ?? null;
     setSelectedFilters([]);
-    setActiveFilter(null);
+    setActiveFilter(firstFilter);
     setSelectedOptionsByFilter({});
     setMatcherByFilter({});
     setFilterOnSearchText("");
     setOptionsSearchText("");
     onOptionsSearchChange?.("");
-  }, [isOpen]);
+    onFilterSelect?.(firstFilter);
+  }, [isOpen, filterOptions, onFilterSelect, onOptionsSearchChange]);
 
   useEffect(() => {
     if (!displayFilter) return;
