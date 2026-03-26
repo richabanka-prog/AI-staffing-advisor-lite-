@@ -57,7 +57,7 @@ const EmbeddedDashboard = ({
           onDbLoad(false);
         })
         .on("dashboard:edit:start", () => {
-          console.log("Dashboard edit started");
+          console.log("Dashboard edit started ");
         })
         .on("dashboard:edit:cancel", () => {
           console.log("Dashboard edit started");
