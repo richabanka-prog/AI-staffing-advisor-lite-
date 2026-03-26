@@ -51,7 +51,7 @@ const ReportDownloadForm = ({
     <ReportDownloadFormContainer>
       <Header>
         <span>Download report</span>
-        <Icon name="close" width="14" height="14" style={{ cursor: 'pointer' }} onClick={onClose} />
+        <Icon name="close" width="14" height="14" style={{ cursor: "pointer" }} onClick={onClose} />
       </Header>
       <Body>
         <Selections>

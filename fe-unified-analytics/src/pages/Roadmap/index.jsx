@@ -96,7 +96,12 @@ const Roadmap = ({
                 })
               ) : (
                 <EmptyStateContainer>
-                  <Icon name="no-updates-roadmap" alt="no-updates-roadmap" height="125" width="150" />
+                  <Icon
+                    name="no-updates-roadmap"
+                    alt="no-updates-roadmap"
+                    height="125"
+                    width="150"
+                  />
                   <EmptyStateTextContainer>
                     <EmptyStateHeader>No updates yet!</EmptyStateHeader>
                     <EmptyStateText>

@@ -269,7 +269,7 @@ export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
       // { name: "Joveo state", key: "Joveo state", mojoKey: "state" },
       { name: "Job country", key: "Job country", mojoKey: "country" },
       // { name: "Joveo country", key: "Joveo country", mojoKey: "country" },
-    ]
+    ],
   },
   {
     title: "Job category",
@@ -365,7 +365,7 @@ export const EXPANSIONS_DIMENSION_GROUPS = [
       { name: "Original country", key: "Original country", mojoKey: "country" },
       { name: "Expanded job country", key: "Expanded job country" },
       // { name: "Expanded joveo country", key: "Expanded joveo country" },
-    ]
+    ],
   },
   {
     title: "Job category",
@@ -416,11 +416,11 @@ export const EVENT_DIMENSION_GROUPS = [
       { name: "Expanded req ID", key: "Expanded req ID", mojoKey: "refNumber" },
       { name: "Job title", key: "Job title", mojoKey: "title" },
       { name: "Job company", key: "Job company", mojoKey: "company" },
-      { name: "Job city", key: "Job city", mojoKey: "city", },
+      { name: "Job city", key: "Job city", mojoKey: "city" },
       // { name: "Joveo city", key: "Joveo city", mojoKey: "city", },
-      { name: "Job country", key: "Job country", mojoKey: "country", },
+      { name: "Job country", key: "Job country", mojoKey: "country" },
       // { name: "Joveo country", key: "Joveo country", mojoKey: "country", },
-      { name: "Job state", key: "Job state", mojoKey: "state", },
+      { name: "Job state", key: "Job state", mojoKey: "state" },
       // { name: "Joveo state", key: "Joveo state", mojoKey: "state", },
     ],
   },
@@ -651,7 +651,7 @@ export const JOB_DIMENSION_OPTIONS_HOME = [
       // { name: "Joveo State", key: "joveoState", mojoKey: "state" },
       { name: "Job Country", key: "jobCountry", mojoKey: "country" },
       // { name: "Joveo Country", key: "joveoCountry", mojoKey: "country" },
-    ]
+    ],
   },
   {
     title: "Job category",

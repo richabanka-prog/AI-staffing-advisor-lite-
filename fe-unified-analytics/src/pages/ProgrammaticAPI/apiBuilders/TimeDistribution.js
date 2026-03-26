@@ -72,9 +72,9 @@ const config = {
   options: [
     { key: "Spend", display: "Spend" },
     { key: "Clicks", display: "Clicks" },
-    { key: "Applies", display: "Applies" }
+    { key: "Applies", display: "Applies" },
   ],
-  timeSlotKey: "Time Split"
+  timeSlotKey: "Time Split",
 };
 
 export const TIME_DISTRIBUTION_CONFIG_MAP = {
@@ -84,5 +84,5 @@ export const TIME_DISTRIBUTION_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: TimeDistributionWidget,
   downloadedFileName: "Time distribution",
-  config
-}
+  config,
+};

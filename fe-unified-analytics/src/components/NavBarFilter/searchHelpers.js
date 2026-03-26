@@ -22,15 +22,15 @@ import {
 import { REPORTS_TABS } from "../../constants/ReportsConstants";
 
 const searchViews = (views, searchValue, product, dashboards) => {
-  let results = []
-  const productViews = views?.filter(item => {
+  let results = [];
+  const productViews = views?.filter((item) => {
     if (product.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) {
       if (item.productId === REPORTS_IDENTIFIERS.productKey) {
-        return true
+        return true;
       }
     }
-    return item.productId === product.productKey
-  })
+    return item.productId === product.productKey;
+  });
   const viewResults = productViews
     ?.filter((item) => item.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
     ?.map((item) => ({ ...item, product }));

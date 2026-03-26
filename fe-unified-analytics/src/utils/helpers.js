@@ -472,7 +472,7 @@ export const getDropdownOptionsStyles = () => ({
 
 export const getYAxisLabel = (displayKey, currency) => {
   const type = UNITS_CONFIG.find((item) => item.name === displayKey.toLowerCase())?.type;
-  const formatted = displayKey.toLocaleLowerCase()
+  const formatted = displayKey.toLocaleLowerCase();
   if (type === "currency") {
     return `${formatted.charAt(0).toUpperCase() + formatted.slice(1)} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`;
   }

@@ -89,9 +89,9 @@ export const Box = styled.div`
   z-index: 3;
   text-transform: lowercase;
 
-    &:first-letter {
-        text-transform: uppercase;
-    }
+  &:first-letter {
+    text-transform: uppercase;
+  }
 
   &::after {
     position: absolute;

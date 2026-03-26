@@ -36,7 +36,7 @@ export const StatsContainer = styled.div`
   /* margin-bottom: ${(props) => (props.isNormalWidget ? "1rem" : "0")}; */
   margin-top: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
   overflow: auto;
-  `;
+`;
 
 export const Stats = styled.div`
   display: flex;

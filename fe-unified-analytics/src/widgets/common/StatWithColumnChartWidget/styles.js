@@ -41,13 +41,13 @@ export const StatValue = styled.h2`
 export const StatLabel = styled.p`
   font-size: 0.8rem;
   font-weight: 500;
-  color: #161E2E;
+  color: #161e2e;
   text-transform: lowercase;
 
   &:first-letter {
     text-transform: uppercase;
   }
-`
+`;
 export const StatDescriptionContainer = styled.div`
   display: flex;
   align-items: center;

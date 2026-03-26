@@ -47,7 +47,7 @@ export const ToggleText = styled.p`
   &:first-letter {
     text-transform: uppercase;
   }
-`
+`;
 export const Body = styled.div`
   display: flex;
   flex-direction: column;

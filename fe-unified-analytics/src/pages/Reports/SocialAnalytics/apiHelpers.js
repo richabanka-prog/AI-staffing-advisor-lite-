@@ -28,10 +28,10 @@ const buildQueryKey = ({ reportId, advancedFilterOptions, filters, columns }) =>
     }
   });
 
-  const cols = columns.order.flatMap(item => item.options.map(opt => opt.key)).sort()
+  const cols = columns.order.flatMap((item) => item.options.map((opt) => opt.key)).sort();
 
-  return [reportId, filterMap, cols]
-}
+  return [reportId, filterMap, cols];
+};
 
 const buildPayload = ({ filters, advancedFilterOptions, columns }) => {
   const keys = [

@@ -46,7 +46,7 @@ const MultiLevelDropdown = ({
   const [position, setPosition] = useState("bottom");
 
   const filteredSections = useMemo(() => {
-    if (!searchText || !!fetchSuggestionsFromParent) return sections
+    if (!searchText || !!fetchSuggestionsFromParent) return sections;
     const filtered = sections
       ?.filter(
         (section) =>
@@ -55,10 +55,14 @@ const MultiLevelDropdown = ({
             option?.display?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase())
           )
       )
-      ?.map(section => ({ ...section, options: section?.options?.filter(option => option?.display?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase())) }))
-    return filtered
-  }, [sections, searchText, fetchSuggestionsFromParent])
-
+      ?.map((section) => ({
+        ...section,
+        options: section?.options?.filter((option) =>
+          option?.display?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase())
+        ),
+      }));
+    return filtered;
+  }, [sections, searchText, fetchSuggestionsFromParent]);
 
   useOnClickOutside(wrapperRef, () => {
     onClose();
@@ -74,9 +78,9 @@ const MultiLevelDropdown = ({
         placeholder={placeholder}
         clearIcon={false}
         onChange={(text) => {
-          setSearchText(text)
+          setSearchText(text);
           if (!!fetchSuggestionsFromParent && !!onSearch) {
-            onSearch(text)
+            onSearch(text);
           }
         }}
         searchBoxContainerStyle={searchBoxContainerStyle}

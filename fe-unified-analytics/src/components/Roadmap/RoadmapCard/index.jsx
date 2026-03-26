@@ -82,7 +82,9 @@ const RoadmapCard = ({
   return (
     <RoadmapCardContainer>
       <RoadmapCardHeader>
-        <Status status={status}><span>{status}</span></Status>
+        <Status status={status}>
+          <span>{status}</span>
+        </Status>
         <LikeDislikeContainer>
           <Icon
             name={localLikedState ? "thumbUp-blue" : "thumbUp"}

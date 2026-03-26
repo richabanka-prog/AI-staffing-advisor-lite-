@@ -59,17 +59,17 @@ const getDesciptionFields = (value, column, metricFilter) => {
       description:
         column?.diffType === "percentage"
           ? `${formatNumberThousandSeparatedWithoutCurrency(
-            Math.abs(percentageValue),
-            "standard",
-            1,
-            2
-          )}%`
+              Math.abs(percentageValue),
+              "standard",
+              1,
+              2
+            )}%`
           : `${formatNumberThousandSeparatedWithoutCurrency(
-            Math.abs(percentageValue),
-            "standard",
-            0,
-            0
-          )}`,
+              Math.abs(percentageValue),
+              "standard",
+              0,
+              0
+            )}`,
     };
   }
   return {
@@ -235,12 +235,7 @@ export const getTotalData = (data, config, metricFilter, countryFilter) => {
   ];
 };
 
-export const parseLegendData = ({
-  data,
-  config,
-  metricFilter,
-  countryFilter,
-}) => {
+export const parseLegendData = ({ data, config, metricFilter, countryFilter }) => {
   const mf = metricFilter || { key: config?.metricKey, diffKey: config?.diffKey };
   const filteredData = filterData(data, config, mf, countryFilter);
   const totalProgressValue = getTotalProgressValue(filteredData, config, mf, countryFilter);
@@ -255,8 +250,10 @@ export const parseLegendData = ({
         ...getDescription(value, column, mf, currencyKey, item),
       };
     });
-    const progressValueColumn = config?.legendsTableColumns.find(column => column.isProgressValue);
-    const progressValue = getDataValue(item, progressValueColumn, mf) / totalProgressValue * 100;
+    const progressValueColumn = config?.legendsTableColumns.find(
+      (column) => column.isProgressValue
+    );
+    const progressValue = (getDataValue(item, progressValueColumn, mf) / totalProgressValue) * 100;
     return {
       rowData,
       progressValue,

@@ -3,12 +3,12 @@ import { useShallow } from "zustand/react/shallow";
 
 import { DetailedInsightsAPIContainer, FilterContainer, WidgetsContainer, Row } from "./styles";
 
-import FilterWidget from '../../../widgets/Programmatic/FilterWidget';
-import Modal from '../Modal';
-import ReportDownloadForm from '../../../components/common/ReportDownloadForm';
-import WidgetLoader from '../WidgetLoader';
-import { alert } from '../Toast';
-import WidgetSkeleton from '../WidgetSkeleton';
+import FilterWidget from "../../../widgets/Programmatic/FilterWidget";
+import Modal from "../Modal";
+import ReportDownloadForm from "../../../components/common/ReportDownloadForm";
+import WidgetLoader from "../WidgetLoader";
+import { alert } from "../Toast";
+import WidgetSkeleton from "../WidgetSkeleton";
 
 import { useGlobalDataStore } from "../../../stores/global";
 import {
@@ -262,10 +262,10 @@ const DetailedInsightsAPI = ({ filters, dashboardId, advancedFilterOptions }) =>
                       filters={
                         !!widget?.buildFilterProps
                           ? widget?.buildFilterProps({
-                            filters: combinedFilters,
-                            config: configs[widget.widgetId],
-                            type: widget?.widgetId.includes("table") ? "table" : "graph",
-                          })
+                              filters: combinedFilters,
+                              config: configs[widget.widgetId],
+                              type: widget?.widgetId.includes("table") ? "table" : "graph",
+                            })
                           : null
                       }
                       onFilterChange={(filters) => {

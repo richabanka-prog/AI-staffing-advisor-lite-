@@ -149,65 +149,65 @@ export const getMenuItems = ({
   setIsOpen,
   currentProduct,
 }) => [
-    {
-      text: "English",
-      prefixIconRequired: true,
-      prefixIconSrc: "world",
-      prefixIconAltText: "world",
-      endIconSrc: "left",
-      isDisabled: true,
-      onClick: (event) => {
-        event.stopPropagation();
-      },
-      submenu: [
-        {
-          text: "English",
-          isSelected: true,
-          onClick: () => { },
-        },
-      ],
+  {
+    text: "English",
+    prefixIconRequired: true,
+    prefixIconSrc: "world",
+    prefixIconAltText: "world",
+    endIconSrc: "left",
+    isDisabled: true,
+    onClick: (event) => {
+      event.stopPropagation();
     },
-    {
-      text: `${getCurrencyLabel(globalFilters, primaryCurrency, supportedCurrencies)}
+    submenu: [
+      {
+        text: "English",
+        isSelected: true,
+        onClick: () => {},
+      },
+    ],
+  },
+  {
+    text: `${getCurrencyLabel(globalFilters, primaryCurrency, supportedCurrencies)}
         (${getCurrencySymbol(globalFilters, primaryCurrency, supportedCurrencies)}
         )`,
-      prefixIconRequired: true,
-      prefixIconSrc: getCurrencySymbolImg({
-        globalFilters,
-        primaryCurrency,
-        supportedCurrencies,
-      }),
-      prefixIconAltText: "currencyIcon",
-      isSeparatorRequired: true,
-      endIconSrc: "left",
-      submenu: getCurrencySubmenuList(
+    prefixIconRequired: true,
+    prefixIconSrc: getCurrencySymbolImg({
+      globalFilters,
+      primaryCurrency,
+      supportedCurrencies,
+    }),
+    prefixIconAltText: "currencyIcon",
+    isSeparatorRequired: true,
+    endIconSrc: "left",
+    submenu: getCurrencySubmenuList(
+      globalFilters,
+      primaryCurrency,
+      supportedCurrencies,
+      handleUpdateCurrency
+    ),
+    onClick: (event) => {
+      event.stopPropagation();
+    },
+    isDisabled:
+      !getCurrencySubmenuList(
         globalFilters,
         primaryCurrency,
         supportedCurrencies,
         handleUpdateCurrency
-      ),
-      onClick: (event) => {
-        event.stopPropagation();
-      },
-      isDisabled:
-        !getCurrencySubmenuList(
-          globalFilters,
-          primaryCurrency,
-          supportedCurrencies,
-          handleUpdateCurrency
-        ) ||
-        getCurrencySubmenuList(
-          globalFilters,
-          primaryCurrency,
-          supportedCurrencies,
-          handleUpdateCurrency
-        ).length <= 1,
-    },
-    ...(currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey &&
-      currentProduct?.apiIdentifierKey !== MARKET_INSIGHTS_IDENTIFIERS.apiIdentifierKey &&
-      currentProduct?.apiIdentifierKey !== COMPETITOR_INSIGHTS_IDENTIFIERS.apiIdentifierKey &&
-      exchangeVisibility === EXCHANGE_VISIBILITY.OPEN
-      ? [
+      ) ||
+      getCurrencySubmenuList(
+        globalFilters,
+        primaryCurrency,
+        supportedCurrencies,
+        handleUpdateCurrency
+      ).length <= 1,
+  },
+  ...(currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey &&
+  currentProduct?.apiIdentifierKey !== MARKET_INSIGHTS_IDENTIFIERS.apiIdentifierKey &&
+  currentProduct?.apiIdentifierKey !== COMPETITOR_INSIGHTS_IDENTIFIERS.apiIdentifierKey &&
+  exchangeVisibility === EXCHANGE_VISIBILITY.OPEN
+    ? [
         {
           text: "Exchange visibility",
           element: () => {
@@ -215,27 +215,27 @@ export const getMenuItems = ({
           },
         },
       ]
-      : []),
-    {
-      text: "Scheduled reports",
-      prefixIconRequired: true,
-      onClick: () => {
-        const params = Object.fromEntries([...searchParams]);
-        const urlSearchParams = "?" + new URLSearchParams(params).toString();
-        navigate({
-          pathname: SCHEDULES_ROUTE,
-          search: urlSearchParams,
-        });
-        setIsOpen(false);
-      },
-      prefixIconSrc: "scheduledreport",
-      prefixIconAltText: "schedules",
+    : []),
+  {
+    text: "Scheduled reports",
+    prefixIconRequired: true,
+    onClick: () => {
+      const params = Object.fromEntries([...searchParams]);
+      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+      navigate({
+        pathname: SCHEDULES_ROUTE,
+        search: urlSearchParams,
+      });
+      setIsOpen(false);
     },
-    {
-      text: "Logout",
-      prefixIconRequired: true,
-      onClick: handleLogout,
-      prefixIconSrc: "logout",
-      prefixIconAltText: "logout",
-    },
-  ];
+    prefixIconSrc: "scheduledreport",
+    prefixIconAltText: "schedules",
+  },
+  {
+    text: "Logout",
+    prefixIconRequired: true,
+    onClick: handleLogout,
+    prefixIconSrc: "logout",
+    prefixIconAltText: "logout",
+  },
+];

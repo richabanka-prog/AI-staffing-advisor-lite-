@@ -45,25 +45,25 @@ import {
 import CampaignPerformanceReport from "./CampaignPerformance";
 import Tab from "../../components/common/Tab";
 import Datepicker from "../../components/common/Datepicker";
-import Modal from '../../components/common/Modal';
-import Icon from '../../components/common/Icon';
-import ColumnSelection from '../../components/ColumnSelection';
-import AdvancedFilters from '../../components/AdvancedFilters';
-import JobPerformanceReport from './JobPerformance';
-import JobSponsorshipReport from './JobSponsorship';
-import Expansions from './Expansions';
-import EventReport from './Event';
-import TotalStatsReport from './TotalStats';
-import Button from '../../components/common/Button';
-import Pagination from '../../components/common/Pagination';
-import ReportDownloadForm from '../../components/common/ReportDownloadForm';
-import SaveOrSchedule from '../../components/common/SaveSchedule';
-import CareerSiteReport from './CareerSite';
-import Nav from './Nav';
-import MultiLevelDropdown from '../../components/common/MultiLevelDropdown';
-import DisabledReportState from './DisabledReportState';
-import CRMReport from './CRM';
-import SocialAnalyticsReport from './SocialAnalytics';
+import Modal from "../../components/common/Modal";
+import Icon from "../../components/common/Icon";
+import ColumnSelection from "../../components/ColumnSelection";
+import AdvancedFilters from "../../components/AdvancedFilters";
+import JobPerformanceReport from "./JobPerformance";
+import JobSponsorshipReport from "./JobSponsorship";
+import Expansions from "./Expansions";
+import EventReport from "./Event";
+import TotalStatsReport from "./TotalStats";
+import Button from "../../components/common/Button";
+import Pagination from "../../components/common/Pagination";
+import ReportDownloadForm from "../../components/common/ReportDownloadForm";
+import SaveOrSchedule from "../../components/common/SaveSchedule";
+import CareerSiteReport from "./CareerSite";
+import Nav from "./Nav";
+import MultiLevelDropdown from "../../components/common/MultiLevelDropdown";
+import DisabledReportState from "./DisabledReportState";
+import CRMReport from "./CRM";
+import SocialAnalyticsReport from "./SocialAnalytics";
 
 import {
   CAMPAIGN_REPORT_TITLE,
@@ -143,7 +143,7 @@ import { getItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/lo
 import { searchHierarchyData } from "../../utils/searchHelpers";
 import { PERMISSIONS } from "../../constants/Permissions";
 
-const Reports = ({ onAdvancedFilterChange = () => { } }) => {
+const Reports = ({ onAdvancedFilterChange = () => {} }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation();
   const navigate = useNavigate();
@@ -913,7 +913,11 @@ const Reports = ({ onAdvancedFilterChange = () => { } }) => {
     if (clientId) return false;
     if (selectedTab === CAMPAIGN_REPORT_TITLE) return false;
     const isManagedServiceAccount = accountId === MANAGED_SERVICE_ACCOUNT_ID;
-    return selectedTab === EVENT_REPORT_TITLE || selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE || isManagedServiceAccount;
+    return (
+      selectedTab === EVENT_REPORT_TITLE ||
+      selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE ||
+      isManagedServiceAccount
+    );
   }, [globalFilters, selectedTab]);
 
   const tabsDropdownOptions = useMemo(() => {
@@ -980,8 +984,10 @@ const Reports = ({ onAdvancedFilterChange = () => { } }) => {
   };
 
   useEffect(() => {
-    if (!tabs?.length) return
-    const savedTabs = JSON.parse(getItemFromLocalStorage(REPORTS_TABS_SELECTED_LS_KEY) || "[]")?.map(tab => tab.toLowerCase());
+    if (!tabs?.length) return;
+    const savedTabs = JSON.parse(
+      getItemFromLocalStorage(REPORTS_TABS_SELECTED_LS_KEY) || "[]"
+    )?.map((tab) => tab.toLowerCase());
 
     if (!savedTabs?.length) {
       const defaultTabs = tabs.slice(0, TABS_IN_DISPLAY_MAX_LIMIT);
@@ -989,7 +995,7 @@ const Reports = ({ onAdvancedFilterChange = () => { } }) => {
       return;
     }
 
-    const tabsToSet = tabs.filter(tab => savedTabs.includes(tab.title.toLowerCase()))
+    const tabsToSet = tabs.filter((tab) => savedTabs.includes(tab.title.toLowerCase()));
     setTabsInDisplay(tabsToSet);
   }, [tabs]);
 

@@ -72,7 +72,9 @@ export const parseRawData = (data, config) => {
 const getCountryTopoJsonLink = (country) => {
   const countryData = JOVEO_COUNTRIES_LIST.find((countryData) => countryData.name === country);
 
-  const localCacheLink = !!CUSTOM_MAPS[country] ? CUSTOM_MAPS[country].local : `/maps/${countryData.code.toLowerCase()}.json`;
+  const localCacheLink = !!CUSTOM_MAPS[country]
+    ? CUSTOM_MAPS[country].local
+    : `/maps/${countryData.code.toLowerCase()}.json`;
   const highchartsLink = `https://code.highcharts.com/mapdata/countries/${countryData.code.toLowerCase()}/${countryData.code.toLowerCase()}-all.topo.json`;
   const countryTopoJsonLink = !!CUSTOM_MAPS[country] ? CUSTOM_MAPS[country] : highchartsLink;
   return {

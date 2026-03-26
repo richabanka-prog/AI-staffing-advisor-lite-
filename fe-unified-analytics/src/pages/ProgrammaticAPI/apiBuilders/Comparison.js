@@ -75,8 +75,11 @@ const config = {
     { keys: ["Clicks", "Sponsored Jobs Count"], display: "Clicks vs Sponsored Job count" },
     { keys: ["Spend", "CTA (%)"], display: "Spend vs CTA" },
     { keys: ["Applies", "CTA (%)"], display: "Applies vs CTA" },
-    { keys: ["Sponsored Jobs Count", "Total Jobs Count"], display: "Sponsored Job count vs Total Job count" },
-    { keys: ["CPA", "Target CPA"], display: "CPA vs Target CPA" }
+    {
+      keys: ["Sponsored Jobs Count", "Total Jobs Count"],
+      display: "Sponsored Job count vs Total Job count",
+    },
+    { keys: ["CPA", "Target CPA"], display: "CPA vs Target CPA" },
   ],
   showTitle: true,
   title: "Compare",
@@ -92,9 +95,9 @@ const config = {
   timeFilterUpdateKey: "compareDatePeriod",
   filterTargets: [
     { globalKey: "compareDatePeriod", localKey: "timeFilter" },
-    { globalKey: "weekStartDay", localKey: "weekStartDay" }
-  ]
-}
+    { globalKey: "weekStartDay", localKey: "weekStartDay" },
+  ],
+};
 
 export const COMPARISON_CONFIG_MAP = {
   buildFilterProps,
@@ -103,5 +106,5 @@ export const COMPARISON_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: CompareWidget,
   downloadedFileName: "Compare",
-  config
-}
+  config,
+};

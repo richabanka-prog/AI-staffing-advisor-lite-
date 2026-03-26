@@ -35,7 +35,7 @@ export const Status = styled.div`
   font-size: 12px;
   font-weight: 600;
   line-height: 18px;
-  
+
   span {
     text-transform: lowercase;
 

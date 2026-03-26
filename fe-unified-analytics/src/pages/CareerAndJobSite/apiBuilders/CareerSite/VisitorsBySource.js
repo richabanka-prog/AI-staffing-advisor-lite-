@@ -65,19 +65,13 @@ export const buildFilterProps = ({ filters, config }) => {
 };
 
 export const CONFIG = {
-  "showTitle": true,
-  "title": "Total visitors by source",
-  "optionSelection": false,
-  "colors": [
-    "#7681E8",
-    "#649EF5",
-    "#59CEE0",
-    "#C5E08C",
-    "#9FA6B2"
-  ],
-  "labelKey": "Event Source",
-  "valueKey": "Total Visitors",
-  "options": [
+  showTitle: true,
+  title: "Total visitors by source",
+  optionSelection: false,
+  colors: ["#7681E8", "#649EF5", "#59CEE0", "#C5E08C", "#9FA6B2"],
+  labelKey: "Event Source",
+  valueKey: "Total Visitors",
+  options: [
     {
       key: "Total Applies",
       display: "Total Applies",

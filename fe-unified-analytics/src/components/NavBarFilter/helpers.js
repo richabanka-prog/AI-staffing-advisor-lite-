@@ -172,18 +172,27 @@ export const getAccountSubAccountOptions = (hierarchy, accountSearchText = "") =
     return [];
   }
   return hierarchy
-    .filter(account => account.name.toLocaleLowerCase().includes(accountSearchText.toLocaleLowerCase()))
-    .map(account => ({
+    .filter((account) =>
+      account.name.toLocaleLowerCase().includes(accountSearchText.toLocaleLowerCase())
+    )
+    .map((account) => ({
       id: account.id,
       title: account.name,
       options: [
         { id: SUB_ACCOUNTS[0].id, display: SUB_ACCOUNTS[0].value, accountId: account.id },
         ...account.subAccounts
-          .filter(subAccount => subAccount.name.toLocaleLowerCase().includes(accountSearchText.toLocaleLowerCase()))
-          .map(subAccount => ({ id: subAccount.id, display: subAccount.name, accountId: account.id, agencyId: subAccount.agencyId })),
-      ]
-    }))
-}
+          .filter((subAccount) =>
+            subAccount.name.toLocaleLowerCase().includes(accountSearchText.toLocaleLowerCase())
+          )
+          .map((subAccount) => ({
+            id: subAccount.id,
+            display: subAccount.name,
+            accountId: account.id,
+            agencyId: subAccount.agencyId,
+          })),
+      ],
+    }));
+};
 
 export const getCurrentLevel = (navFilters, product) => {
   if (!product) return "";

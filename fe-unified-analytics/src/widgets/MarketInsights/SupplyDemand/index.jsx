@@ -71,59 +71,51 @@ const SupplyDemandWidget = ({ data, config, onDownload }) => {
         {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Body>
-        {
-          isDataValid && (
-            <StatsContainer>
-              <Stat
-                icon="demand"
-                title="Supply"
-                count={currentMonthSupply}
-                label="Profiles"
-                diffIcon={supplyDiff?.icon}
-                description={supplyDiff?.text}
-              />
-              <Stat
-                icon="peopleGroup"
-                title="Demand"
-                count={currentMonthDemand}
-                label="Job postings"
-                diffIcon={demandDiff?.icon}
-                bgColor="#64B5F6"
-                description={demandDiff?.text}
-              />
-            </StatsContainer>
-          )
-        }
-        {
-          (!!chartOptions && !!data?.length) && (
-            <ChartContainer>
-              {
-                !!config?.plotRatio && !!chartOptions && !!data?.length && (
-                  <Label>
-                    <input
-                      type="checkbox"
-                      onChange={(e) => {
-                        toggleRatio(e.target.checked);
-                        Mixpanel.trackEvent("Market Insights Widget Action", {
-                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-                          [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
-                          [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: e.target.checked ? "Selected" : "Unselected",
-                        });
-                      }}
-                    />
-                    Plot supply/demand ratio
-                  </Label>
-                )
-              }
-              {!!chartOptions && <Chart options={chartOptions} />}
-            </ChartContainer>
-          )
-        }
-        {
-          (!chartOptions || !data?.length) && (
-            <WidgetEmptyState />
-          )
-        }
+        {isDataValid && (
+          <StatsContainer>
+            <Stat
+              icon="demand"
+              title="Supply"
+              count={currentMonthSupply}
+              label="Profiles"
+              diffIcon={supplyDiff?.icon}
+              description={supplyDiff?.text}
+            />
+            <Stat
+              icon="peopleGroup"
+              title="Demand"
+              count={currentMonthDemand}
+              label="Job postings"
+              diffIcon={demandDiff?.icon}
+              bgColor="#64B5F6"
+              description={demandDiff?.text}
+            />
+          </StatsContainer>
+        )}
+        {!!chartOptions && !!data?.length && (
+          <ChartContainer>
+            {!!config?.plotRatio && !!chartOptions && !!data?.length && (
+              <Label>
+                <input
+                  type="checkbox"
+                  onChange={(e) => {
+                    toggleRatio(e.target.checked);
+                    Mixpanel.trackEvent("Market Insights Widget Action", {
+                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: e.target.checked
+                        ? "Selected"
+                        : "Unselected",
+                    });
+                  }}
+                />
+                Plot supply/demand ratio
+              </Label>
+            )}
+            {!!chartOptions && <Chart options={chartOptions} />}
+          </ChartContainer>
+        )}
+        {(!chartOptions || !data?.length) && <WidgetEmptyState />}
       </Body>
     </SupplyDemandWidgetContainer>
   );

@@ -32,7 +32,7 @@ export const Title = styled.div`
   &:first-letter {
     text-transform: uppercase;
   }
-`
+`;
 export const Body = styled.div`
   display: flex;
   flex-direction: column;
