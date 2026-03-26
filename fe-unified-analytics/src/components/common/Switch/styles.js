@@ -22,7 +22,7 @@ export const Base = styled.input`
     height: 1.1rem;
     width: 1.1rem;
     border-radius: 50%;
-    background-color: #a0aec0;
+    background-color: ${(props) => props.checked ? "#3949AB" : "#CBD5E0"};
     transform: scale(1.2);
     transition: 0.4s ease all;
   }
