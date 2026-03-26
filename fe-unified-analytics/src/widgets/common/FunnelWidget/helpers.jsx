@@ -147,7 +147,7 @@ const getSeriesData = (data, config) => {
           y: seriesMaxValue / 10,
         };
       }),
-      fillColor: "#4F5BC0",
+      fillColor: "#4F5BC099",
       fillOpacity: 0.3,
       opacity: 0.3,
       lineWidth: 0,
@@ -208,7 +208,7 @@ export const constructChart = ({ data, config, onLoad }) => {
       legend: {
         enabled: false,
       },
-      type: !!config?.showLogScale ? "logarithmic" : "linear",
+      // type: !!config?.showLogScale ? "logarithmic" : "linear",
     },
     legend: {
       enabled: false,

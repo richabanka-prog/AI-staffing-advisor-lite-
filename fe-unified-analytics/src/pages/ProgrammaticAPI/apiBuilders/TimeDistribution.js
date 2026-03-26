@@ -64,6 +64,19 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps;
 };
 
+const config = {
+  showTitle: true,
+  title: "Time distribution on",
+  optionSelection: true,
+  viewMore: true,
+  options: [
+    { key: "Spend", display: "Spend" },
+    { key: "Clicks", display: "Clicks" },
+    { key: "Applies", display: "Applies" },
+  ],
+  timeSlotKey: "Time Split",
+};
+
 export const TIME_DISTRIBUTION_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
@@ -71,4 +84,5 @@ export const TIME_DISTRIBUTION_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: TimeDistributionWidget,
   downloadedFileName: "Time distribution",
+  config,
 };

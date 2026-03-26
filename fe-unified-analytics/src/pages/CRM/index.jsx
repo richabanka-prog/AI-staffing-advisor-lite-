@@ -7,7 +7,7 @@ import { CRMContainer, EmptyContainer, Header, Body, Row } from "./styles";
 import Subheader from "../../components/common/Subheader";
 import Loader from "../../components/common/Loader";
 import WidgetLoader from "../../components/common/WidgetLoader";
-import ReportDownloadForm from "../Reports/ReportDownloadForm";
+import ReportDownloadForm from "../../components/common/ReportDownloadForm";
 import Modal from "../../components/common/Modal";
 import Upgrade from "../Upgrade";
 import { alert } from "../../components/common/Toast";

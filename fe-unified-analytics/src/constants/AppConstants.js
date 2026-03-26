@@ -300,7 +300,7 @@ export const JOB_SITE_IDENTIFIERS = {
 export const CAREER_AND_JOB_SITE_IDENTIFIERS = {
   productKey: "CAREER_AND_JOB_SITE",
   apiIdentifierKey: "job-site",
-  label: "Career & Job site",
+  label: "Career & job site",
   icon: "career-site",
   route: CAREER_SITE_ROUTE,
   globalFilters: [GLOBAL_FILTER_KEYS.ACCOUNT_ID, GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],

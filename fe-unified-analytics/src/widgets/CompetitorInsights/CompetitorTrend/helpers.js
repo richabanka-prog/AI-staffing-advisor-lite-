@@ -11,7 +11,7 @@ export const TAB_OPTIONS = [
     description: RECRUITMENT_SPEND_DESCRIPTION,
   },
   {
-    name: "Market Share",
+    name: "Market share",
   },
   {
     name: "Salary",

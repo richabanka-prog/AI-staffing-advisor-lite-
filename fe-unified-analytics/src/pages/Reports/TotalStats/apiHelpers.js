@@ -25,7 +25,9 @@ const buildQueryKey = ({ filters, advancedFilterOptions, columns }) => {
     }
   });
 
-  return [REPORT_API_IDENTIFIER, filterMap, columns];
+  const cols = columns.order.flatMap((item) => item.options.map((opt) => opt.key)).sort();
+
+  return [REPORT_API_IDENTIFIER, filterMap, cols];
 };
 
 const buildPayload = ({ filters, advancedFilterOptions, columns }) => {

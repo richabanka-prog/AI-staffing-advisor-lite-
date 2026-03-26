@@ -26,7 +26,7 @@ export const InfoContainer = styled.div`
   position: absolute;
   bottom: 1.5rem;
   right: 1rem;
-  width: 20rem;
+  width: 12rem;
   padding: 1rem 1.2rem;
   z-index: 5;
   opacity: 1;

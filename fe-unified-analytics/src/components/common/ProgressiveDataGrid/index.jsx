@@ -28,7 +28,12 @@ const ProgressiveDataGrid = ({ data, color }) => {
                         }}
                       >
                         {row?.diffIcon && <Icon name={row.diffIcon} height="5" width="10" />}
-                        <LabelText className="LabelText">{row?.description || ""}</LabelText>
+                        <LabelText
+                          className="LabelText"
+                          style={{ textAlign: row?.textAlign || "left" }}
+                        >
+                          {row?.description || ""}
+                        </LabelText>
                       </LabelContainer>
                     </LabelTextContainer>
                   );

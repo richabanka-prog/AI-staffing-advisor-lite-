@@ -56,7 +56,7 @@ import EventReport from "./Event";
 import TotalStatsReport from "./TotalStats";
 import Button from "../../components/common/Button";
 import Pagination from "../../components/common/Pagination";
-import ReportDownloadForm from "./ReportDownloadForm";
+import ReportDownloadForm from "../../components/common/ReportDownloadForm";
 import SaveOrSchedule from "../../components/common/SaveSchedule";
 import CareerSiteReport from "./CareerSite";
 import Nav from "./Nav";
@@ -867,20 +867,12 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
   ]);
 
   useEffect(() => {
-    // console.log({ location })
-    // if (!!location.state && !locationState) {
-    //   console.log("setting location state", location.state)
-    //   setLocationState(location.state)
-    //   return
-    // }
     if (!!location?.state) {
       const opt = advancedFilterOptions.find((item) => item.name === location?.state?.key);
       if (!!opt) {
         // console.log("seting advanced filters", opt)
         setAdvancedFilters((af) => [...af, ...[location.state]]);
       }
-      // console.log("setting location state to null")
-      // setLocationState(null)
     }
   }, [location.state, JSON.stringify(advancedFilterOptions), locationState]);
 
@@ -921,7 +913,11 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     if (clientId) return false;
     if (selectedTab === CAMPAIGN_REPORT_TITLE) return false;
     const isManagedServiceAccount = accountId === MANAGED_SERVICE_ACCOUNT_ID;
-    return selectedTab === EVENT_REPORT_TITLE || isManagedServiceAccount;
+    return (
+      selectedTab === EVENT_REPORT_TITLE ||
+      selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE ||
+      isManagedServiceAccount
+    );
   }, [globalFilters, selectedTab]);
 
   const tabsDropdownOptions = useMemo(() => {
@@ -989,7 +985,9 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
 
   useEffect(() => {
     if (!tabs?.length) return;
-    const savedTabs = JSON.parse(getItemFromLocalStorage(REPORTS_TABS_SELECTED_LS_KEY) || "[]");
+    const savedTabs = JSON.parse(
+      getItemFromLocalStorage(REPORTS_TABS_SELECTED_LS_KEY) || "[]"
+    )?.map((tab) => tab.toLowerCase());
 
     if (!savedTabs?.length) {
       const defaultTabs = tabs.slice(0, TABS_IN_DISPLAY_MAX_LIMIT);
@@ -997,7 +995,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
       return;
     }
 
-    const tabsToSet = tabs.filter((tab) => savedTabs.includes(tab.title));
+    const tabsToSet = tabs.filter((tab) => savedTabs.includes(tab.title.toLowerCase()));
     setTabsInDisplay(tabsToSet);
   }, [tabs]);
 

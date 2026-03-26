@@ -232,7 +232,7 @@ const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose })
           otherSectionSelectedCount={dimensionsSelectedCount}
         />
         <Reorder
-          title="Column Layout"
+          title="Column layout"
           frozen={selectedDimensions}
           scrolls={selectedMetrics}
           order={columnOrder}

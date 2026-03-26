@@ -5,7 +5,7 @@ import { DetailedInsightsAPIContainer, FilterContainer, WidgetsContainer, Row } 
 
 import FilterWidget from "../../../widgets/Programmatic/FilterWidget";
 import Modal from "../Modal";
-import ReportDownloadForm from "../../../pages/Reports/ReportDownloadForm";
+import ReportDownloadForm from "../../../components/common/ReportDownloadForm";
 import WidgetLoader from "../WidgetLoader";
 import { alert } from "../Toast";
 import WidgetSkeleton from "../WidgetSkeleton";

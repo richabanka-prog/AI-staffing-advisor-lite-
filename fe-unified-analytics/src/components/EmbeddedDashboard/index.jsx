@@ -46,10 +46,10 @@ const EmbeddedDashboard = ({
         .appendTo(document.getElementById(id))
         .withClassName("embeddedDashboard")
         .on("dashboard:loaded", () => {
-          console.log("Dashboard loaded");
+          console.log("Dashboard loaded ");
         })
         .on("dashboard:run:start", () => {
-          console.log("Dashboard run started");
+          console.log("Dashboard run started ");
           onDbLoad(true);
           toggleInInit(false);
         })
@@ -57,7 +57,7 @@ const EmbeddedDashboard = ({
           onDbLoad(false);
         })
         .on("dashboard:edit:start", () => {
-          console.log("Dashboard edit started");
+          console.log("Dashboard edit started ");
         })
         .on("dashboard:edit:cancel", () => {
           console.log("Dashboard edit started");

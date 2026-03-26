@@ -73,11 +73,11 @@ export const CONFIG = {
   title: "Gender diversity",
   dataMap: [
     {
-      label: "Male Candidates",
+      label: "Male candidates",
       key: "Men",
     },
     {
-      label: "Female Candidates",
+      label: "Female candidates",
       key: "Women",
     },
   ],

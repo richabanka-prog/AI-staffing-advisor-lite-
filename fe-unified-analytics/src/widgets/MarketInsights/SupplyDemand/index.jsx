@@ -109,7 +109,7 @@ const SupplyDemandWidget = ({ data, config, onDownload }) => {
                     });
                   }}
                 />
-                Plot Supply/Demand ratio
+                Plot supply/demand ratio
               </Label>
             )}
             {!!chartOptions && <Chart options={chartOptions} />}

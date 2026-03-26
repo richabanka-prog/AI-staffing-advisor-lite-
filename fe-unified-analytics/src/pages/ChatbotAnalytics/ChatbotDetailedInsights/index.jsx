@@ -6,7 +6,7 @@ import { DetailedInsightsAPIContainer, Row, Body, EmptyContainer } from "./style
 import Modal from "../../../components/common/Modal";
 import { alert } from "../../../components/common/Toast";
 import WidgetLoader from "../../../components/common/WidgetLoader";
-import ReportDownloadForm from "../../../pages/Reports/ReportDownloadForm";
+import ReportDownloadForm from "../../../components/common/ReportDownloadForm";
 import WidgetSkeleton from "../../../components/common/WidgetSkeleton";
 import Loader from "../../../components/common/Loader";
 

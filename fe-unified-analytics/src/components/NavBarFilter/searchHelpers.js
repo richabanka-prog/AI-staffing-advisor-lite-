@@ -23,15 +23,13 @@ import { REPORTS_TABS } from "../../constants/ReportsConstants";
 
 const searchViews = (views, searchValue, product, dashboards) => {
   let results = [];
-  const reportTitles = REPORTS_TABS.map((item) => item.title);
-  const dashboardId = dashboards?.[product.dashboardMapIdentifierKey]?.id;
   const productViews = views?.filter((item) => {
     if (product.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) {
-      if (reportTitles.includes(item.dashboardId)) {
+      if (item.productId === REPORTS_IDENTIFIERS.productKey) {
         return true;
       }
     }
-    return item.dashboardId === dashboardId;
+    return item.productId === product.productKey;
   });
   const viewResults = productViews
     ?.filter((item) => item.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))

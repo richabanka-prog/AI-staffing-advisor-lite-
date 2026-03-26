@@ -15,7 +15,7 @@ import {
 import Loader from "../../components/common/Loader";
 import Tab from "../../components/common/Tab";
 import WidgetLoader from "../../components/common/WidgetLoader";
-import ReportDownloadForm from "../Reports/ReportDownloadForm";
+import ReportDownloadForm from "../../components/common/ReportDownloadForm";
 import Modal from "../../components/common/Modal";
 import Upgrade from "../Upgrade";
 import { alert } from "../../components/common/Toast";
@@ -60,11 +60,12 @@ const CareerAndJobSite = () => {
   let location = useLocation();
   let navigate = useNavigate();
 
-  const { hierarchy, products, dashboards } = useGlobalDataStore(
+  const { hierarchy, products, dashboards, demoAccounts } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
       dashboards: state.dashboards,
+      demoAccounts: state.demoAccounts,
     }))
   );
 
@@ -262,15 +263,32 @@ const CareerAndJobSite = () => {
   }, [location.pathname]);
 
   useEffect(() => {
+    const accountId = globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID];
+    const isDemoAccount = demoAccounts.includes(accountId);
+    if (isDemoAccount && selectedTab === TAB_OPTIONS[1]?.title) {
+      handleTabChange(TAB_OPTIONS[0]);
+    }
+  }, [demoAccounts, globalFilters, selectedTab]);
+
+  useEffect(() => {
     Mixpanel.trackEvent("Career and Job Site Analytics Opened", {});
   }, []);
 
-  const doesBothCsJsExist =
-    products?.filter((item) =>
-      [CAREER_SITE_IDENTIFIERS.productKey, JOB_SITE_IDENTIFIERS.productKey].includes(
-        item.productKey
-      )
-    )?.length == 2;
+  const doesBothCsJsExist = (() => {
+    const accountId = globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID];
+    const isDemoAccount = demoAccounts.includes(accountId);
+    if (!isDemoAccount) {
+      return (
+        products?.filter((item) =>
+          [CAREER_SITE_IDENTIFIERS.productKey, JOB_SITE_IDENTIFIERS.productKey].includes(
+            item.productKey
+          )
+        )?.length == 2
+      );
+    } else {
+      return false;
+    }
+  })();
 
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters);

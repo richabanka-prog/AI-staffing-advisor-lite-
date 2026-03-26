@@ -77,7 +77,7 @@ export const CONFIG = {
   dateMonthKey: "Month Name",
   dateYearKey: "Year",
   yAxisKey: "Median Salary",
-  additionalText: "Median Salary",
+  additionalText: "Median salary",
   chartHeight: 220,
 };
 

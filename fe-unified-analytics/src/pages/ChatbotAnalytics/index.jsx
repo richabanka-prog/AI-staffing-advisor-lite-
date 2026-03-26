@@ -7,7 +7,7 @@ import { ChatbotAnalyticsContainer, Body, EmptyContainer, HeaderContainer, Row }
 import Loader from "../../components/common/Loader";
 import Subheader from "../../components/common/Subheader";
 import WidgetLoader from "../../components/common/WidgetLoader";
-import ReportDownloadForm from "../Reports/ReportDownloadForm";
+import ReportDownloadForm from "../../components/common/ReportDownloadForm";
 import Modal from "./../../components/common/Modal";
 import ChatbotDetailedInsights from "./ChatbotDetailedInsights";
 import Dialog from "../../components/common/Dialog";
