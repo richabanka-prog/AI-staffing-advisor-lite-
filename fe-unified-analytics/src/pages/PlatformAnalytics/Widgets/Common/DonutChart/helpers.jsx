@@ -1,9 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 
-import {
-  SubInnerText,
-  CountText,
-} from "./styles";
+import { SubInnerText, CountText } from "./styles";
 
 import ChartTooltip from "../../../../../components/common/ChartTooltip";
 
@@ -33,15 +30,16 @@ export const constructPieChart = ({ data, config }) => {
         <div>
           <SubInnerText>{`${config.innerText}`}</SubInnerText>
           <CountText>{formatNumberThousandSeparatedWithoutCurrency(total, "compact")}</CountText>
-        </div>),
+        </div>
+      ),
       floating: true,
       verticalAlign: "middle",
       y: 10,
       style: {
-        width: '200px',
-        wordWrap: 'break-word',
-        overflowWrap: 'break-word'
-      }
+        width: "200px",
+        wordWrap: "break-word",
+        overflowWrap: "break-word",
+      },
     },
     tooltip: {
       useHTML: true,
@@ -50,9 +48,7 @@ export const constructPieChart = ({ data, config }) => {
       formatter: function () {
         const name = this.key;
         const value = formatNumberThousandSeparatedWithoutCurrency(this.y, "compact");
-        return renderToStaticMarkup(
-          <ChartTooltip title={name} value={value} />
-        );
+        return renderToStaticMarkup(<ChartTooltip title={name} value={value} />);
       },
     },
     plotOptions: {
@@ -60,7 +56,7 @@ export const constructPieChart = ({ data, config }) => {
         dataLabels: [
           {
             enabled: true,
-            alignTo: 'connectors',
+            alignTo: "connectors",
             formatter: function () {
               return `<p style="word-wrap: break-word;">
                         <p style="font-size: 12px; font-weight: 500; color: #777777;">${this.key}</div>
@@ -73,15 +69,17 @@ export const constructPieChart = ({ data, config }) => {
         innerSize: "60%",
       },
     },
-    series: [{
-      name: "Events",
-      data: data.map((item) => {
-        return {
-          name: item[config.labelKey],
-          y: item[config.valueKey],
-          color: colors[data.indexOf(item) % colors.length],
-        }
-      }),
-    }],
+    series: [
+      {
+        name: "Events",
+        data: data.map((item) => {
+          return {
+            name: item[config.labelKey],
+            y: item[config.valueKey],
+            color: colors[data.indexOf(item) % colors.length],
+          };
+        }),
+      },
+    ],
   };
 };

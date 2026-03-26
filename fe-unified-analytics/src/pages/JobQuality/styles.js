@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { JobQualityContainer as JobQualityWidgetContainer } from "../../widgets/Programmatic/JobQualityWidget/styles"
+import { JobQualityContainer as JobQualityWidgetContainer } from "../../widgets/Programmatic/JobQualityWidget/styles";
 import { EmptyContainer } from "../../components/common/WidgetEmptyState/styles";
 
 export const JobQualityContainer = styled.div`

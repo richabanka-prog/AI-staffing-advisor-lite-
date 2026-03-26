@@ -10,7 +10,6 @@ import ChannelBreakdown from "./widgets/ChannelBreakdown";
 import MissedOpportunities from "./widgets/MissedOpportunities";
 import Leaderboard from "./widgets/Leaderboard";
 
-
 import data from "./sarah_mitchell_individual_dashboard.json";
 
 export const WIDGETS = [
@@ -22,7 +21,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: OverviewWidget,
-      data: data.overview
+      data: data.overview,
     },
     {
       widgetId: "sourcer-performance-2",
@@ -31,7 +30,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: QualityEngagement,
-      data: data.quality_and_engagement
+      data: data.quality_and_engagement,
     },
     {
       widgetId: "sourcer-performance-3",
@@ -40,7 +39,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: Updates,
-      data: data.updates
+      data: data.updates,
     },
   ],
   [
@@ -51,7 +50,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: MyPerformance,
-      data: data.my_performance
+      data: data.my_performance,
     },
   ],
   [
@@ -62,7 +61,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: SourcingConversion,
-      data: data.sourcing_conversion
+      data: data.sourcing_conversion,
     },
     {
       widgetId: "sourcer-performance-6",
@@ -71,7 +70,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: BiasMonitor,
-      data: data.bias_monitor
+      data: data.bias_monitor,
     },
   ],
   [
@@ -82,7 +81,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: EngagementBreakdown,
-      data: data.engagement_breakdown
+      data: data.engagement_breakdown,
     },
     {
       widgetId: "sourcer-performance-8",
@@ -91,7 +90,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: PeriodOverPeriod,
-      data: data.period_over_period
+      data: data.period_over_period,
     },
   ],
   [
@@ -102,7 +101,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: ChannelBreakdown,
-      data: data.channel_breakdown
+      data: data.channel_breakdown,
     },
     {
       widgetId: "sourcer-performance-10",
@@ -111,7 +110,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: MissedOpportunities,
-      data: data.missed_talent_pool
+      data: data.missed_talent_pool,
     },
   ],
   [
@@ -122,7 +121,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: Leaderboard,
-      data: data.leaderboard
+      data: data.leaderboard,
     },
   ],
-]
+];

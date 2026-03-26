@@ -52,7 +52,7 @@ export const TableWrapper = styled.div`
   flex: 1;
   max-height: 22rem;
   overflow-y: auto;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
 `;
 

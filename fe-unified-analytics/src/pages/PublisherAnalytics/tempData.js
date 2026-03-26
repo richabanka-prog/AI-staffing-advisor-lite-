@@ -217,68 +217,64 @@ export const publisherPerformanceFilters = {
   compareBy: "campaign",
 };
 
-export const slotsAndPostingUtilizationData = 
-   [
-      {
-          "open_jobs_overview.difficulty_category": {
-              "value": "Total slots"
-          },
-          "open_jobs_overview.on_track": {
-              "value": 162
-          },
-          "open_jobs_overview.at_risk": {
-              "value": 72
-          }
-      },
-      {
-          "open_jobs_overview.difficulty_category": {
-              "value": "Total postings"
-          },
-          "open_jobs_overview.on_track": {
-              "value": 12365,
-          },
-          "open_jobs_overview.at_risk": {
-              "value": 12365,
-          }
-      }
-  ]
+export const slotsAndPostingUtilizationData = [
+  {
+    "open_jobs_overview.difficulty_category": {
+      value: "Total slots",
+    },
+    "open_jobs_overview.on_track": {
+      value: 162,
+    },
+    "open_jobs_overview.at_risk": {
+      value: 72,
+    },
+  },
+  {
+    "open_jobs_overview.difficulty_category": {
+      value: "Total postings",
+    },
+    "open_jobs_overview.on_track": {
+      value: 12365,
+    },
+    "open_jobs_overview.at_risk": {
+      value: 12365,
+    },
+  },
+];
 
 export const slotsAndPostingUtilizationConfig = {
-   "showTitle": true,
-   "title": "Slots and posting utilization",
-   "labelTargetKey": "open_jobs_overview.difficulty_category",
-   "labelValueKey": "value",
-   "valueType": "sum",
-   "orientation": "horizontal",
-   "hideBorder": true,
-   "breakupDataMap": [
-       {
-           "label": "Utilized",
-           "dataTargetKey": "open_jobs_overview.on_track",
-           "dataValueKey": "value"
-       },
-       {
-           "label": "Vacant",
-           "dataTargetKey": "open_jobs_overview.at_risk",
-           "dataValueKey": "value"
-       }
-   ],
-   "colors": [
-       "#525DC2",
-       "#A0AEC0"
-   ]
-}
+  showTitle: true,
+  title: "Slots and posting utilization",
+  labelTargetKey: "open_jobs_overview.difficulty_category",
+  labelValueKey: "value",
+  valueType: "sum",
+  orientation: "horizontal",
+  hideBorder: true,
+  breakupDataMap: [
+    {
+      label: "Utilized",
+      dataTargetKey: "open_jobs_overview.on_track",
+      dataValueKey: "value",
+    },
+    {
+      label: "Vacant",
+      dataTargetKey: "open_jobs_overview.at_risk",
+      dataValueKey: "value",
+    },
+  ],
+  colors: ["#525DC2", "#A0AEC0"],
+};
 
 export const breakdownByData = [
   {
-    "Source": "Pay-per-click publisher",
-    "Applies": 5385,
-    "Hires": 342
+    Source: "Pay-per-click publisher",
+    Applies: 5385,
+    Hires: 342,
   },
   {
-    "Source": "Slots & postings",
-    "Applies": 13096,
-    "Hires": 690
+    Source: "Slots & postings",
+    Applies: 13096,
+    Hires: 690,
   },
 ];
 
@@ -297,63 +293,64 @@ export const breakdownByConfig = {
     {
       display: "Total hires",
       key: "Hires",
-    }
+    },
   ],
   orientation: "vertical",
-  chartHeight: 220
+  chartHeight: 220,
 };
 
 export const jobQualityData = [
   {
-    "Publisher": "Indeed Campaign CA",
-    "Currency": "$",
-    "Clicks": 11727,
-    "Applies": 932,
+    Publisher: "Indeed Campaign CA",
+    Currency: "$",
+    Clicks: 11727,
+    Applies: 932,
     "CTA (%)": "7.95%",
-    "CPA": 2.58,
-    "CPC": 0.2,
-    "Spend": 2403.72,
-    "Target CPA": 1.41
+    CPA: 2.58,
+    CPC: 0.2,
+    Spend: 2403.72,
+    "Target CPA": 1.41,
   },
   {
-    "Publisher": "ZipRecruiter CPC USD - DE",
-    "Currency": "$",
-    "Clicks": 242,
-    "Applies": 23,
+    Publisher: "ZipRecruiter CPC USD - DE",
+    Currency: "$",
+    Clicks: 242,
+    Applies: 23,
     "CTA (%)": "9.5%",
-    "CPA": 6.33,
-    "CPC": 0.6,
-    "Spend": 145.6,
-    "Target CPA": 1.45
+    CPA: 6.33,
+    CPC: 0.6,
+    Spend: 145.6,
+    "Target CPA": 1.45,
   },
   {
-    "Publisher": "Talent CPC CAD Indv",
-    "Currency": "$",
-    "Clicks": 0,
-    "Applies": 0,
+    Publisher: "Talent CPC CAD Indv",
+    Currency: "$",
+    Clicks: 0,
+    Applies: 0,
     "CTA (%)": "0%",
-    "CPA": 0,
-    "CPC": 0,
-    "Spend": 0,
-    "Target CPA": 1.45
+    CPA: 0,
+    CPC: 0,
+    Spend: 0,
+    "Target CPA": 1.45,
   },
   {
-    "Publisher": "Others",
-    "Currency": "$",
-    "Clicks": 0,
-    "Applies": 0,
+    Publisher: "Others",
+    Currency: "$",
+    Clicks: 0,
+    Applies: 0,
     "CTA (%)": "0%",
-    "CPA": 0,
-    "CPC": 0,
-    "Spend": 0,
-    "Target CPA": 1.46
-  }
-]
+    CPA: 0,
+    CPC: 0,
+    Spend: 0,
+    "Target CPA": 1.46,
+  },
+];
 
 export const jobQualityConfig = {
-  "showTitle": true,
-  "title": "Performance breakdown by",
-  "bottomNote": "CPA through slots and postings is up to 30% higher, transitioning to performance publishers can optimize spending and lower recruitment costs.",
+  showTitle: true,
+  title: "Performance breakdown by",
+  bottomNote:
+    "CPA through slots and postings is up to 30% higher, transitioning to performance publishers can optimize spending and lower recruitment costs.",
   filterTargets: [],
   enableSearch: false,
   columns: [
@@ -365,28 +362,28 @@ export const jobQualityConfig = {
     { title: "CPC", key: "CPC", type: "number", size: 150 },
     { title: "Spend", key: "Spend", type: "number", size: 150 },
     { title: "Target CPA", key: "Target CPA", type: "number", size: 150 },
-  ]
-}
+  ],
+};
 export const socialPerformanceData = [
   {
-    "platform": "Instagram",
-    "clicks": 100,
-    "applies": 100,
+    platform: "Instagram",
+    clicks: 100,
+    applies: 100,
   },
   {
-    "platform": "Facebook",
-    "clicks": 80,
-    "applies": 45,
+    platform: "Facebook",
+    clicks: 80,
+    applies: 45,
   },
   {
-    "platform": "LinkedIn",
-    "clicks": 50,
-    "applies": 20,
+    platform: "LinkedIn",
+    clicks: 50,
+    applies: 20,
   },
   {
-    "platform": "Twitter",
-    "clicks": 30,
-    "applies": 10,
+    platform: "Twitter",
+    clicks: 30,
+    applies: 10,
   },
 ];
 
@@ -408,5 +405,5 @@ export const socialPerformanceConfig = {
     },
   ],
   orientation: "vertical",
-  chartHeight: 220
+  chartHeight: 220,
 };

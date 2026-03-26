@@ -40,14 +40,14 @@ export const ProgrammaticContainer = styled.div`
   }
 `;
 export const ContentContainer = styled.div`
-  padding: ${props => !props.canShowHeaderContent ? "0" : "2rem 2rem 0 2rem"};
+  padding: ${(props) => (!props.canShowHeaderContent ? "0" : "2rem 2rem 0 2rem")};
   display: flex;
   flex-direction: column;
   gap: 1rem;
   flex: 1;
   height: 100%;
   overflow-y: auto;
-`
+`;
 export const EmptyContainer = styled.div`
   min-height: 65vh;
   width: 100%;

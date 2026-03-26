@@ -1,7 +1,7 @@
 /* eslint-disable no-fallthrough */
-import React, { PureComponent } from 'react';
-import PropTypes from 'prop-types';
-import DayCell, { rangeShape } from '../DayCell';
+import React, { PureComponent } from "react";
+import PropTypes from "prop-types";
+import DayCell, { rangeShape } from "../DayCell";
 import {
   format,
   startOfDay,
@@ -15,10 +15,9 @@ import {
   isWithinInterval,
   eachDayOfInterval,
   getWeek,
-  getWeeksInMonth
-} from 'date-fns';
-import { getMonthDisplayRange } from '../utils';
-
+  getWeeksInMonth,
+} from "date-fns";
+import { getMonthDisplayRange } from "../utils";
 
 function renderWeekdays(styles, dateOptions, weekdayDisplayFormat) {
   const now = new Date();
@@ -48,7 +47,7 @@ class Month extends PureComponent {
       this.props.fixedHeight
     );
     let ranges = this.props.ranges;
-    if (displayMode === 'dateRange' && drag.status) {
+    if (displayMode === "dateRange" && drag.status) {
       let { startDate, endDate } = drag.range;
       ranges = ranges.map((range, i) => {
         if (i !== focusedRange[0]) return range;
@@ -62,12 +61,13 @@ class Month extends PureComponent {
     const showPreview = this.props.showPreview && !drag.disablePreview;
 
     const firstWeekNumberOfMonth = getWeek(monthDisplay.startDateOfMonth);
-    const getNumberofWeeksInMonth = eachDayOfInterval({ start: monthDisplay.start, end: monthDisplay.end }).length/7;
+    const getNumberofWeeksInMonth =
+      eachDayOfInterval({ start: monthDisplay.start, end: monthDisplay.end }).length / 7;
     const weekNumbers = [firstWeekNumberOfMonth];
-    for(let i = 1; i < getNumberofWeeksInMonth; i++) {
+    for (let i = 1; i < getNumberofWeeksInMonth; i++) {
       weekNumbers.push(i + firstWeekNumberOfMonth);
     }
-    const getSelectedWeeks = this.props.selectedWeeks.map(week => week.weekNumber);
+    const getSelectedWeeks = this.props.selectedWeeks.map((week) => week.weekNumber);
 
     return (
       <div className={styles.month} style={this.props.style}>
@@ -83,19 +83,19 @@ class Month extends PureComponent {
             <div className={styles.weekNumbers}>
               {weekNumbers.map((weekNumber, index) => (
                 <div key={index} className={styles.weekNumberContainer}>
-                  <div 
-                  className={styles.weekNumber} 
-                  style={{ 
-                    fontWeight: getSelectedWeeks.includes(weekNumber) ? "600" : "400", 
-                    color: getSelectedWeeks.includes(weekNumber) ? "#3D4759" : "#A0AEC0" 
-                  }}
+                  <div
+                    className={styles.weekNumber}
+                    style={{
+                      fontWeight: getSelectedWeeks.includes(weekNumber) ? "600" : "400",
+                      color: getSelectedWeeks.includes(weekNumber) ? "#3D4759" : "#A0AEC0",
+                    }}
                   >
-                  {weekNumber}
-                </div>
+                    {weekNumber}
+                  </div>
                 </div>
               ))}
             </div>
-          )} 
+          )}
           <div className={styles.days} onMouseLeave={this.props.onMouseLeave}>
             {eachDayOfInterval({ start: monthDisplay.start, end: monthDisplay.end }).map(
               (day, index) => {
@@ -103,7 +103,7 @@ class Month extends PureComponent {
                 const isEndOfMonth = isSameDay(day, monthDisplay.endDateOfMonth);
                 const isOutsideMinMax =
                   (minDate && isBefore(day, minDate)) || (maxDate && isAfter(day, maxDate));
-                const isDisabledSpecifically = disabledDates.some(disabledDate =>
+                const isDisabledSpecifically = disabledDates.some((disabledDate) =>
                   isSameDay(disabledDate, day)
                 );
                 const isDisabledDay = disabledDay(day);
@@ -139,7 +139,6 @@ class Month extends PureComponent {
             )}
           </div>
         </div>
-        
       </div>
     );
   }
@@ -160,7 +159,7 @@ Month.propTypes = {
     endDate: PropTypes.object,
   }),
   showPreview: PropTypes.bool,
-  displayMode: PropTypes.oneOf(['dateRange', 'date']),
+  displayMode: PropTypes.oneOf(["dateRange", "date"]),
   minDate: PropTypes.object,
   maxDate: PropTypes.object,
   ranges: PropTypes.arrayOf(rangeShape),

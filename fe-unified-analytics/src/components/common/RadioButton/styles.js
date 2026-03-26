@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const RadioButtonContainer = styled.div`
   display: flex;
@@ -30,16 +30,16 @@ export const RadioButtonContainer = styled.div`
   }
 
   input[type="radio"]:checked + label:before {
-    background-color: #3F51B5;
-    box-shadow: inset 0 0 0 2.5px #FFFFFF;
+    background-color: #3f51b5;
+    box-shadow: inset 0 0 0 2.5px #ffffff;
   }
-`
+`;
 export const Label = styled.label`
   padding: 1rem;
   display: flex;
   justify-content: center;
   align-items: center;
-  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
 
   &:hover {
     background-color: #ededed;

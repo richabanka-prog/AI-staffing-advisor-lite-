@@ -21,7 +21,11 @@ import PerformanceFilters from "./PerformanceFilters";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { COMMON_COLUMNS, parseMetricsData } from "./helpers";
-import { DATE_OPTIONS, DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import {
+  DATE_OPTIONS,
+  DEVICE_SIZES_PX,
+  MIXPANEL_ATTRIBUTES_KEY,
+} from "../../../constants/AppConstants";
 import { getCurrencyKey } from "../../../utils/helpers";
 import Mixpanel from "../../../services/MixPanel";
 
@@ -31,7 +35,7 @@ const PerformanceMetrics = ({
   filters,
   onFilterChange,
   onGlobalFilterChange,
-  onDownload
+  onDownload,
 }) => {
   const [level, setLevel] = useState(null);
   const [page, setPage] = useState(1);
@@ -87,10 +91,7 @@ const PerformanceMetrics = ({
       const pacingNum = Number(pacing?.split("%")[0]) || 0;
       let color = (() => {
         if (pacingNum < 70 || pacingNum > 105) return "#E06553";
-        if (
-          (pacingNum > 70 && pacingNum <= 85) ||
-          (pacingNum > 100 && pacingNum <= 105)
-        )
+        if ((pacingNum > 70 && pacingNum <= 85) || (pacingNum > 100 && pacingNum <= 105))
           return "#EC9135";
         if (pacingNum > 85 && pacingNum <= 100) return "#5D9D52";
       })();
@@ -129,147 +130,136 @@ const PerformanceMetrics = ({
             },
             {
               id: 2,
-              element: (
-                <div className="Table__right-align Table__text">
-                  {entity.spend}
-                </div>
-              ),
+              element: <div className="Table__right-align Table__text">{entity.spend}</div>,
             },
             {
               id: 3,
-              element: (
-                <div className="Table__right-align Table__text">
-                  {entity.budget}
-                </div>
-              ),
+              element: <div className="Table__right-align Table__text">{entity.budget}</div>,
             },
             {
               id: 4,
               element: (
-                <div className="Table__right-align Table__text">
-                  {getProjectedSpend(entity)}
-                </div>
+                <div className="Table__right-align Table__text">{getProjectedSpend(entity)}</div>
               ),
             },
-            ...(!!config?.showMediaSpend ? ([{
-              id: 12,
-              element: (
-                <div className="Table__right-align Table__text">
-                  {entity.mediaSpend}
-                </div>
-              ),
-            }]) : []),
-            ...(!!config?.showFiscalWeek ? ([{
-              id: 15,
-              element: (
-                <div className="Table__right-align Table__text">
-                  {entity.fiscalWeek}
-                </div>
-              ),
-            }]) : []),
+            ...(!!config?.showMediaSpend
+              ? [
+                  {
+                    id: 12,
+                    element: (
+                      <div className="Table__right-align Table__text">{entity.mediaSpend}</div>
+                    ),
+                  },
+                ]
+              : []),
+            ...(!!config?.showFiscalWeek
+              ? [
+                  {
+                    id: 15,
+                    element: (
+                      <div className="Table__right-align Table__text">{entity.fiscalWeek}</div>
+                    ),
+                  },
+                ]
+              : []),
             {
               id: 5,
-              element: (
-                <div className="Table__right-align Table__text">
-                  {entity.clicks}
-                </div>
-              ),
+              element: <div className="Table__right-align Table__text">{entity.clicks}</div>,
             },
-            ...(!config?.isAmazonDSP ? ([{
-              id: 6,
-              element: (
-                <div className="Table__right-align Table__text">
-                  {entity.cpc}
-                </div>
-              ),
-            }]) : []),
-            ...(!!config?.isAmazonDSP ? ([{
-              id: 7,
-              element: (
-                <div className="Table__right-align Table__text">
-                  {entity.applyStarts}
-                </div>
-              ),
-            }]) : ([{
-              id: 7,
-              element: (
-                <div className="Table__right-align Table__text">
-                  {entity.applies}
-                </div>
-              ),
-            }])),
-            ...(!!config?.isAmazonDSP ? ([{
-              id: 8,
-              element: (
-                <div className="Table__right-align Table__text">
-                  {entity.cpas}
-                </div>
-              ),
-            }]) : ([{
-              id: 8,
-              element: (
-                <div className="Table__right-align Table__text">
-                  {entity.cpa}
-                </div>
-              ),
-            }])),
-            ...(!config?.isAmazonDSP ? ([{
-              id: 13,
-              element: (
-                <div className="Table__right-align Table__text">
-                  {entity.targetCpa}
-                </div>
-              ),
-            }]) : []),
-            ...(!config?.isAmazonDSP ? ([{
-              id: 9,
-              element: (
-                <div className="Table__right-align Table__text">
-                  {entity.cta || "-"}
-                </div>
-              ),
-            }]) : []),
-            ...(!!config?.isAmazonDSP ? ([{
-              id: 15,
-              element: (
-                <div className="Table__right-align Table__text">
-                  {entity.ctas}
-                </div>
-              ),
-            }]) : []),
-            ...(!config?.isAmazonDSP ? ([{
-              id: 10,
-              element: (
-                <div className="Table__right-align Table__text">
-                  {entity.hires}
-                </div>
-              ),
-            }]) : []),
-            ...(!config?.isAmazonDSP ? ([{
-              id: 11,
-              element: (
-                <div className="Table__right-align Table__text">
-                  {entity.cph}
-                </div>
-              ),
-            }]) : []),
+            ...(!config?.isAmazonDSP
+              ? [
+                  {
+                    id: 6,
+                    element: <div className="Table__right-align Table__text">{entity.cpc}</div>,
+                  },
+                ]
+              : []),
+            ...(!!config?.isAmazonDSP
+              ? [
+                  {
+                    id: 7,
+                    element: (
+                      <div className="Table__right-align Table__text">{entity.applyStarts}</div>
+                    ),
+                  },
+                ]
+              : [
+                  {
+                    id: 7,
+                    element: <div className="Table__right-align Table__text">{entity.applies}</div>,
+                  },
+                ]),
+            ...(!!config?.isAmazonDSP
+              ? [
+                  {
+                    id: 8,
+                    element: <div className="Table__right-align Table__text">{entity.cpas}</div>,
+                  },
+                ]
+              : [
+                  {
+                    id: 8,
+                    element: <div className="Table__right-align Table__text">{entity.cpa}</div>,
+                  },
+                ]),
+            ...(!config?.isAmazonDSP
+              ? [
+                  {
+                    id: 13,
+                    element: (
+                      <div className="Table__right-align Table__text">{entity.targetCpa}</div>
+                    ),
+                  },
+                ]
+              : []),
+            ...(!config?.isAmazonDSP
+              ? [
+                  {
+                    id: 9,
+                    element: (
+                      <div className="Table__right-align Table__text">{entity.cta || "-"}</div>
+                    ),
+                  },
+                ]
+              : []),
+            ...(!!config?.isAmazonDSP
+              ? [
+                  {
+                    id: 15,
+                    element: <div className="Table__right-align Table__text">{entity.ctas}</div>,
+                  },
+                ]
+              : []),
+            ...(!config?.isAmazonDSP
+              ? [
+                  {
+                    id: 10,
+                    element: <div className="Table__right-align Table__text">{entity.hires}</div>,
+                  },
+                ]
+              : []),
+            ...(!config?.isAmazonDSP
+              ? [
+                  {
+                    id: 11,
+                    element: <div className="Table__right-align Table__text">{entity.cph}</div>,
+                  },
+                ]
+              : []),
           ],
         });
       });
 
       if (
         filters?.date?.includes("this month") ||
-        DATE_OPTIONS.find(
-          (item) => item.key === "this month"
-        ).getDateFilterString() === filters?.date
+        DATE_OPTIONS.find((item) => item.key === "this month").getDateFilterString() ===
+          filters?.date
       ) {
         return tData;
       }
       return tData.map((item) => ({
         id: item.id,
-        elements: item.elements.filter(
-          (_, index) => index !== 2 && index !== 3
-        ),
+        elements: item.elements.filter((_, index) => index !== 2 && index !== 3),
       }));
     }
     return null;
@@ -285,35 +275,27 @@ const PerformanceMetrics = ({
   const columns = useMemo(() => {
     if (!level?.display) return [];
     let cols = [level?.display, ...COMMON_COLUMNS]
-      .filter(item => item === "media spend" ? !!config?.showMediaSpend : true)
-      .filter(item => ["CPC", "Target CPA", "CPH", "hires", "CTA %"].includes(item) ? !config?.isAmazonDSP : true)
-      .filter(item => item === "CTAS %" ? !!config?.isAmazonDSP : true)
-      .map(item => item === "hires" ? (!!config?.showMediaSpend ? "D1S" : item) : item)
-      .map(item => item === "applies" ? (!!config?.showMediaSpend ? "COE" : item) : item)
-      .map(item => item === "CPA" ? (!!config?.isAmazonDSP ? "CPAS" : item) : item)
-      .map(item => item === "applies" ? (!!config?.isAmazonDSP ? "Apply starts" : item) : item)
+      .filter((item) => (item === "media spend" ? !!config?.showMediaSpend : true))
+      .filter((item) =>
+        ["CPC", "Target CPA", "CPH", "hires", "CTA %"].includes(item) ? !config?.isAmazonDSP : true
+      )
+      .filter((item) => (item === "CTAS %" ? !!config?.isAmazonDSP : true))
+      .map((item) => (item === "hires" ? (!!config?.showMediaSpend ? "D1S" : item) : item))
+      .map((item) => (item === "applies" ? (!!config?.showMediaSpend ? "COE" : item) : item))
+      .map((item) => (item === "CPA" ? (!!config?.isAmazonDSP ? "CPAS" : item) : item))
+      .map((item) => (item === "applies" ? (!!config?.isAmazonDSP ? "Apply starts" : item) : item));
     if (
       filters?.date?.includes("this month") ||
-      DATE_OPTIONS.find(
-        (item) => item.key === "this month"
-      ).getDateFilterString() === filters?.date
+      DATE_OPTIONS.find((item) => item.key === "this month").getDateFilterString() === filters?.date
     ) {
       return cols.map((item, index) =>
-        index !== 0 ? (
-          <div className="Table__right-align Table__title">{item}</div>
-        ) : (
-          item
-        )
+        index !== 0 ? <div className="Table__right-align Table__title">{item}</div> : item
       );
     }
     return cols
       .filter((_, index) => index !== 2 && index !== 3)
       .map((item, index) =>
-        index !== 0 ? (
-          <div className="Table__right-align Table__title">{item}</div>
-        ) : (
-          item
-        )
+        index !== 0 ? <div className="Table__right-align Table__title">{item}</div> : item
       );
   }, [level, filters, level, config]);
 
@@ -347,38 +329,24 @@ const PerformanceMetrics = ({
             selected={filters?.sort}
             onChange={onSortFilterChange}
           />
-          {
-            (!!onDownload) && (
-              <WidgetDownload onDownload={onDownload} />
-            )
-          }
+          {!!onDownload && <WidgetDownload onDownload={onDownload} />}
         </DownloadContainer>
       </Header>
       <Body>
         <Table columns={columns} data={tableData} />
-        {
-          pageCount > 0 && (
-            <PaginationContainer>
-              {
-                !!level && (
-                  <Note>
-                    <strong>Note : </strong>
-                    {`Showing only ${level?.display?.toLocaleLowerCase()} with activity.`}
-                  </Note>
-                )
-              }
-              {
-                pageCount > 1 && (
-                  <Pagination
-                    pageCount={pageCount}
-                    currentPage={page}
-                    onPageChange={setPage}
-                  />
-                )
-              }
-            </PaginationContainer>
-          )
-        }
+        {pageCount > 0 && (
+          <PaginationContainer>
+            {!!level && (
+              <Note>
+                <strong>Note : </strong>
+                {`Showing only ${level?.display?.toLocaleLowerCase()} with activity.`}
+              </Note>
+            )}
+            {pageCount > 1 && (
+              <Pagination pageCount={pageCount} currentPage={page} onPageChange={setPage} />
+            )}
+          </PaginationContainer>
+        )}
       </Body>
     </PerformanceMetricsContainer>
   );

@@ -51,7 +51,7 @@ export const ChartContainer = styled.div`
 export const BarChartSection = styled.div`
   flex: 0 0 45%;
   min-width: 0;
-  
+
   border-right: 1px solid #e2e8f0;
 
   @media (max-width: 1024px) {

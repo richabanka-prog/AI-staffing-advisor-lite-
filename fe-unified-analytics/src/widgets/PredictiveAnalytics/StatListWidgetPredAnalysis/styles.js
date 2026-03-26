@@ -6,13 +6,13 @@ export const StatListWidgetContainer = styled.div`
   flex-direction: column;
   height: 100%;
   border-radius: 12px;
-  border: 1px solid #E2E6F1;
+  border: 1px solid #e2e6f1;
   overflow: hidden;
 `;
 
 export const Header = styled.div`
   padding: 12px 24px;
-  border-bottom: 1px solid #E2E6F1;
+  border-bottom: 1px solid #e2e6f1;
   // border-top-left-radius: 12px;
   // border-top-right-radius: 12px;
 `;

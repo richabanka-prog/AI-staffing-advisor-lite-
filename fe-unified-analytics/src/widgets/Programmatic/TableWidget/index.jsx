@@ -20,9 +20,7 @@ import {
   formatNumberThousandSeparatedWithoutCurrency,
   formatNumberThousandSeparated,
 } from "../../../utils/helpers";
-import {
-  MIXPANEL_ATTRIBUTES_KEY,
-} from "../../../constants/AppConstants";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import Mixpanel from "../../../services/MixPanel";
 
 const RIGHT_ALIGN_TYPES = ["number", "percentage", "currency"];
@@ -33,7 +31,7 @@ const TableWidget = ({
   filters,
   sortOrder,
   onClickJobCompareLink,
-  onDownload
+  onDownload,
 }) => {
   const [page, setPage] = useState(1);
 
@@ -45,17 +43,15 @@ const TableWidget = ({
     let finalData = [];
     if (data?.length) {
       if (config?.dynamicRows) {
-        finalData = data
-          .filter((item) =>
-            !!Object.keys(filters)?.length
-              ? filters?.columns?.find(
+        finalData = data.filter((item) =>
+          !!Object.keys(filters)?.length
+            ? filters?.columns?.find(
                 (i) =>
-                  item[config.columns[0].key][
-                    config.columns[0].key
-                  ].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()
+                  item[config.columns[0].key][config.columns[0].key].toLocaleLowerCase() ===
+                  i.displayValue.toLocaleLowerCase()
               )
-              : true
-          );
+            : true
+        );
       }
       if (config?.dynamicColumns) {
         finalData = [...data];
@@ -69,11 +65,11 @@ const TableWidget = ({
       finalData =
         !!searchText && !!searchText.length
           ? finalData.filter((item) =>
-            config.searchFields.some((searchField) => {
-              const target = item?.[searchField.key];
-              return target.toLowerCase().includes(searchText.toLowerCase());
-            })
-          )
+              config.searchFields.some((searchField) => {
+                const target = item?.[searchField.key];
+                return target.toLowerCase().includes(searchText.toLowerCase());
+              })
+            )
           : finalData;
       return finalData;
     }
@@ -81,7 +77,7 @@ const TableWidget = ({
   }, [page, data, filters, config, searchText]);
 
   const columns = useMemo(() => {
-    if (!data?.length || !config) return []
+    if (!data?.length || !config) return [];
     if (!config?.dynamicColumns && !config?.dynamicRows) {
       return config?.columns.map((item) => ({
         title: item.title,
@@ -103,9 +99,7 @@ const TableWidget = ({
     if (config?.dynamicColumns && !!filters) {
       if (!data.length) return [];
       const cols = [
-        ...(config?.columns
-          ? config.columns.map((col) => getColumnHead(filters, col))
-          : []),
+        ...(config?.columns ? config.columns.map((col) => getColumnHead(filters, col)) : []),
       ];
 
       return cols;
@@ -149,17 +143,12 @@ const TableWidget = ({
       if (!medianCompensation) return null;
       return (
         <div className="Table__text link">
-          <Icon
-            name="link"
-            alt="link"
-            onClick={() => handleLinkClick({ row, value, currency })}
-          />
+          <Icon name="link" alt="link" onClick={() => handleLinkClick({ row, value, currency })} />
         </div>
       );
     }
 
-    if (type === "compensationDifference")
-      return <DifferenceFromMedian value={value} />;
+    if (type === "compensationDifference") return <DifferenceFromMedian value={value} />;
 
     if (!value && value !== 0) {
       if (RIGHT_ALIGN_TYPES.includes(column?.type))
@@ -172,24 +161,21 @@ const TableWidget = ({
         <div className="Table__text" style={{ whiteSpace: "nowrap" }}>
           <>
             <span style={{ textTransform: "capitalize", fontSize: "1rem" }}>
-              {
-                !value ? "-" : formatUAData({
-                  value,
-                  currency,
-                  placeholder: "-",
-                  column: type,
-                  maxDecimal: 1,
-                })
-              }
+              {!value
+                ? "-"
+                : formatUAData({
+                    value,
+                    currency,
+                    placeholder: "-",
+                    column: type,
+                    maxDecimal: 1,
+                  })}
             </span>
-            {
-              !!value && (
-                <>
-                  &nbsp;<span style={{ fontSize: "0.9rem" }}>/year</span>
-                </>
-              )
-            }
-
+            {!!value && (
+              <>
+                &nbsp;<span style={{ fontSize: "0.9rem" }}>/year</span>
+              </>
+            )}
           </>
         </div>
       );
@@ -205,19 +191,9 @@ const TableWidget = ({
             title.toLocaleLowerCase() === "spend" ||
             column?.label?.toLocaleLowerCase() === "spend"
           ) {
-            formatted = formatNumberThousandSeparated(
-              value,
-              currency,
-              "standard",
-              0,
-              0
-            );
+            formatted = formatNumberThousandSeparated(value, currency, "standard", 0, 0);
           } else {
-            formatted = formatNumberThousandSeparated(
-              value,
-              currency,
-              "standard"
-            );
+            formatted = formatNumberThousandSeparated(value, currency, "standard");
           }
           break;
         }
@@ -238,9 +214,7 @@ const TableWidget = ({
 
   const getCellData = (row, cell, config, currency, filters) => {
     return formatValueWithUnits(
-      cell.applyPrefix
-        ? row[filters.metric][cell.key]
-        : row[cell.key],
+      cell.applyPrefix ? row[filters.metric][cell.key] : row[cell.key],
       currency,
       cell,
       config?.units,
@@ -276,9 +250,7 @@ const TableWidget = ({
   const getPlaceHolderText = () => {
     return (
       config.searchPlaceholder +
-      config.searchFields
-        .map((searchField) => searchField.title.toLowerCase())
-        .join(", ")
+      config.searchFields.map((searchField) => searchField.title.toLowerCase()).join(", ")
     );
   };
 
@@ -297,11 +269,7 @@ const TableWidget = ({
             searchBoxContainerStyle={{ padding: "0.5rem 1rem" }}
           />
         )}
-        {
-          !!onDownload && (
-            <WidgetDownload onDownload={onDownload} />
-          )
-        }
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Table
         columns={columnHeaders}
@@ -311,11 +279,7 @@ const TableWidget = ({
       />
       {config?.pagination && pageCount > 1 && (
         <PaginationContainer>
-          <Pagination
-            pageCount={pageCount}
-            currentPage={page}
-            onPageChange={setPage}
-          />
+          <Pagination pageCount={pageCount} currentPage={page} onPageChange={setPage} />
         </PaginationContainer>
       )}
     </TableWidgetContainer>

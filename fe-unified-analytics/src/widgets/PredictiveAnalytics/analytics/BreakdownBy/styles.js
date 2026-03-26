@@ -1,12 +1,12 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const BreakdownByContainer = styled.div`
-  background: #FFFFFF;
+  background: #ffffff;
   border-radius: 12px;
   padding: 16px 24px;
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "20px"};
+  gap: ${(props) => (props.isEmpty ? "0" : "20px")};
   height: 100%;
   flex: 1;
 `;
@@ -35,7 +35,7 @@ export const ChartInfoContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  color: #3D4759;
+  color: #3d4759;
   font-size: 14px;
   font-weight: 400;
 `;

@@ -62,8 +62,7 @@ const addManagerViewFields = (insight, index) => {
   const recruiterName = RECRUITER_NAMES[index % RECRUITER_NAMES.length];
   const totalOrders = insight["Total Orders"] || 217;
   const affectedOrders =
-    Math.floor(Math.random() * totalOrders * 0.5) +
-    Math.floor(totalOrders * 0.1);
+    Math.floor(Math.random() * totalOrders * 0.5) + Math.floor(totalOrders * 0.1);
 
   return {
     ...insight,
@@ -140,8 +139,7 @@ const addRecruiterViewFields = (insight, index) => ({
 const addBaseFields = (insight) => {
   const totalOrders = insight["Total Orders"] || 100;
   const affectedOrders =
-    Math.floor(Math.random() * totalOrders * 0.5) +
-    Math.floor(totalOrders * 0.1);
+    Math.floor(Math.random() * totalOrders * 0.5) + Math.floor(totalOrders * 0.1);
   return {
     ...insight,
     affected_orders: affectedOrders,
@@ -157,11 +155,7 @@ const addBaseFields = (insight) => {
  * @param {string} options.recruiterId - Recruiter ID (required for recruiter view)
  * @returns {Array} - Array of insights with persona-specific fields
  */
-export const MOCKcurrentInsights = ({
-  personaType,
-  managerId,
-  recruiterId,
-} = {}) => {
+export const MOCKcurrentInsights = ({ personaType, managerId, recruiterId } = {}) => {
   const baseInsights = getBaseInsights().map(addBaseFields);
 
   // TA Lead view (default) - return base insights with base fields
@@ -171,16 +165,12 @@ export const MOCKcurrentInsights = ({
 
   // Manager view - add recruiterBandwidth and entity name fields
   if (personaType === "manager" && managerId) {
-    return baseInsights.map((insight, index) =>
-      addManagerViewFields(insight, index),
-    );
+    return baseInsights.map((insight, index) => addManagerViewFields(insight, index));
   }
 
   // Recruiter view - add jobDetails field
   if (personaType === "recruiter" && recruiterId) {
-    return baseInsights.map((insight, index) =>
-      addRecruiterViewFields(insight, index),
-    );
+    return baseInsights.map((insight, index) => addRecruiterViewFields(insight, index));
   }
 
   // Fallback to base insights
@@ -195,8 +185,7 @@ const getBaseInsights = () => [
       '{"WorkN Test Co": 901, "Sharp Electronics": 243, "Experience Center 2023": 50, "Parkville Industrial": 16, "Simple Storage": 13, "Best Buy": 11, "Dahms Enterprises": 9, "Emeet": 9, "Westscott": 8, "Serenity Home Health": 5, "The Great British Bake Off": 5, "Element Hotels": 4, "Vandalay Industries": 4, "Ministry of Magic": 3, "Chicken in a Biskit": 3, "Frank\'s Frames": 2, "Pool Pros": 2, "Chicago Bears": 2, "Park Central": 2, "AS Staffing": 1, "XYZ Landscaping": 1, "Dahms Construction": 1, "Captain Lees Maritime Staffing": 1, "Polaris": 1, "Detroit Axel": 1, "Redman Hill": 1, "Stillwater Public Schools": 1, "zzAltogether zzExperimental": 1, "La Bonne Nuit": 1}',
     "Cost Center Order Map": '{"PRQ Staffing": 1302}',
     Entity: "PRQ Staffing",
-    Description:
-      "Cost center PRQ Staffing shows risk performance with 1302 orders.",
+    Description: "Cost center PRQ Staffing shows risk performance with 1302 orders.",
     Dimension: "risky_job_count",
     "Dimension Value": "1302",
     ID: "51277eba12d674c8",
@@ -235,10 +224,8 @@ const getBaseInsights = () => [
       { "Reduce time to fill by": "15%" },
       { "Reduce Risk by": "22%" },
     ],
-    Title:
-      "Cost Center Risk Alert: cost center PRQ Staffing has 1302 high-risk orders",
-    "What Happened":
-      "100% of orders in cost center PRQ Staffing are high or very high risk.",
+    Title: "Cost Center Risk Alert: cost center PRQ Staffing has 1302 high-risk orders",
+    "What Happened": "100% of orders in cost center PRQ Staffing are high or very high risk.",
     "Why Happened":
       '["High risk orders concentrated in cost center ids: PRQ Staffing", "Salaries could be lower for high risk orders, but no less risky orders available for comparison."]',
   },
@@ -291,8 +278,7 @@ const getBaseInsights = () => [
       { "Reduce Risk by": "20%" },
     ],
     Title: "Client Risk Alert: client Workn Test Co has 9901 high-risk orders",
-    "What Happened":
-      "100% of orders in Workn Test Co are high or very high risk.",
+    "What Happened": "100% of orders in Workn Test Co are high or very high risk.",
     "Why Happened":
       '["High risk orders concentrated in cost center ids: PRQ Staffing", "Salaries could be lower for high risk orders, but no less risky orders available for comparison."]',
   },
@@ -371,8 +357,7 @@ const getBaseInsights = () => [
     "Dimension Value": "Interview",
     ID: "d7a8aa8e03a9fc45",
     "Job Categories Affeted": "{}",
-    "Order Ids":
-      "[51452110, 51451463, 25818626, 25665763, 25820708, 25661862, 25864841, 51452236]",
+    "Order Ids": "[51452110, 51451463, 25818626, 25665763, 25820708, 25661862, 25864841, 51452236]",
     "Total Orders": 10,
     Priority: "low",
     "Priority Score": "2.5",
@@ -403,8 +388,7 @@ const getBaseInsights = () => [
       { "Reduce time to fill by": "20%" },
       { "Reduce Risk by": "10%" },
     ],
-    Title:
-      "Cost Center Pipeline Alert: cost center TEST SUPPLIER NAME has funnel bottlenecks",
+    Title: "Cost Center Pipeline Alert: cost center TEST SUPPLIER NAME has funnel bottlenecks",
     "What Happened":
       "Significant drop-off detected in cost center TEST SUPPLIER NAME at Interview stage with 100.00% drop-off rate affecting 8 orders.",
     "Why Happened":
@@ -431,8 +415,7 @@ const getBaseInsights = () => [
       {
         actionLabel: "Compensation Review",
         actionType: "Strategic",
-        actionDescription:
-          "Review and improve compensation for high risk orders.",
+        actionDescription: "Review and improve compensation for high risk orders.",
       },
       {
         actionLabel: "Salary Increase Initiative",
@@ -448,10 +431,8 @@ const getBaseInsights = () => [
       { "Reduce time to fill by": "12%" },
       { "Reduce Risk by": "18%" },
     ],
-    Title:
-      "Cost Center Risk Alert: cost center Worktron has 48 high-risk orders",
-    "What Happened":
-      "100% of orders in cost center Worktron are high or very high risk.",
+    Title: "Cost Center Risk Alert: cost center Worktron has 48 high-risk orders",
+    "What Happened": "100% of orders in cost center Worktron are high or very high risk.",
     "Why Happened":
       '["High risk orders concentrated in cost center ids: Worktron", "Salaries could be lower for high risk orders, but no less risky orders available for comparison."]',
   },
@@ -514,8 +495,7 @@ const getBaseInsights = () => [
     "Client Order Map": '{"Dahms Enterprises": 9}',
     "Cost Center Order Map": '{"PRQ Staffing": 9}',
     Entity: "Dahms Enterprises",
-    Description:
-      "Client Dahms Enterprises shows risk performance with 9 orders.",
+    Description: "Client Dahms Enterprises shows risk performance with 9 orders.",
     Dimension: "risky_job_count",
     "Dimension Value": "9",
     ID: "a5dd05c45765be02",
@@ -558,8 +538,7 @@ const getBaseInsights = () => [
       { "Reduce Risk by": "23%" },
     ],
     Title: "Client Risk Alert: client Dahms Enterprises has 9 high-risk orders",
-    "What Happened":
-      "100% of orders in Dahms Enterprises are high or very high risk.",
+    "What Happened": "100% of orders in Dahms Enterprises are high or very high risk.",
     "Why Happened":
       '["High risk orders concentrated in cost center ids: PRQ Staffing", "Salaries could be lower for high risk orders, but no less risky orders available for comparison."]',
   },
@@ -569,8 +548,7 @@ const getBaseInsights = () => [
     "Client Order Map": '{"Sharp Electronics": 222}',
     "Cost Center Order Map": '{"PRQ Staffing": 222}',
     Entity: "Sharp Electronics",
-    Description:
-      "Client Sharp Electronics shows recruiter overload performance with 222 orders.",
+    Description: "Client Sharp Electronics shows recruiter overload performance with 222 orders.",
     Dimension: "job_count",
     "Dimension Value": "222",
     ID: "78bdf973ff5d28ca",
@@ -637,8 +615,7 @@ const getBaseInsights = () => [
     "Dimension Value": "8",
     ID: "cd8325a6dd32a6be",
     "Job Categories Affeted": "{}",
-    "Order Ids":
-      "[22226436, 22226364, 22226424, 44714251, 22226368, 25932380, 22226353, 25932381]",
+    "Order Ids": "[22226436, 22226364, 22226424, 44714251, 22226368, 25932380, 22226353, 25932381]",
     "Total Orders": 8,
     Priority: "medium",
     "Priority Score": "3.0",
@@ -728,8 +705,7 @@ const getBaseInsights = () => [
       { "Reduce Risk by": "19%" },
     ],
     Title: "Client Risk Alert: client Simple Storage has 13 high-risk orders",
-    "What Happened":
-      "100% of orders in Simple Storage are high or very high risk.",
+    "What Happened": "100% of orders in Simple Storage are high or very high risk.",
     "Why Happened":
       '["High risk orders concentrated in cost center ids: PRQ Staffing", "Salaries could be lower for high risk orders, but no less risky orders available for comparison."]',
   },
@@ -739,8 +715,7 @@ const getBaseInsights = () => [
     "Client Order Map": '{"WorkN Test Co": 749}',
     "Cost Center Order Map": '{"PRQ Staffing": 749}',
     Entity: "WorkN Test Co",
-    Description:
-      "Client Workn Test Co shows funnel bottleneck performance with 749 orders.",
+    Description: "Client Workn Test Co shows funnel bottleneck performance with 749 orders.",
     Dimension: "funnel_bottleneck_stage",
     "Dimension Value": "Interview",
     ID: "039be8c260084af7",
@@ -789,8 +764,7 @@ const getBaseInsights = () => [
     "Client Order Map": '{"Experience Center 2023": 9, "Web Wizard Inc": 1}',
     "Cost Center Order Map": '{"TEST SUPPLIER NAME": 10}',
     Entity: "TEST SUPPLIER NAME",
-    Description:
-      "Cost center TEST SUPPLIER NAME shows risk performance with 10 orders.",
+    Description: "Cost center TEST SUPPLIER NAME shows risk performance with 10 orders.",
     Dimension: "risky_job_count",
     "Dimension Value": "10",
     ID: "4a866b42b20db353",
@@ -804,8 +778,7 @@ const getBaseInsights = () => [
       {
         actionLabel: "Compensation Review",
         actionType: "Strategic",
-        actionDescription:
-          "Review and improve compensation for high risk orders.",
+        actionDescription: "Review and improve compensation for high risk orders.",
       },
       {
         actionLabel: "Salary Increase Initiative",
@@ -821,10 +794,8 @@ const getBaseInsights = () => [
       { "Reduce time to fill by": "14%" },
       { "Reduce Risk by": "16%" },
     ],
-    Title:
-      "Cost Center Risk Alert: cost center TEST SUPPLIER NAME has 10 high-risk orders",
-    "What Happened":
-      "100% of orders in cost center TEST SUPPLIER NAME are high or very high risk.",
+    Title: "Cost Center Risk Alert: cost center TEST SUPPLIER NAME has 10 high-risk orders",
+    "What Happened": "100% of orders in cost center TEST SUPPLIER NAME are high or very high risk.",
     "Why Happened":
       '["High risk orders concentrated in cost center ids: TEST SUPPLIER NAME", "Salaries could be lower for high risk orders, but no less risky orders available for comparison."]',
   },
@@ -834,8 +805,7 @@ const getBaseInsights = () => [
     "Client Order Map": '{"Parkville Industrial": 16}',
     "Cost Center Order Map": '{"PRQ Staffing": 16}',
     Entity: "Parkville Industrial",
-    Description:
-      "Client Parkville Industrial shows risk performance with 16 orders.",
+    Description: "Client Parkville Industrial shows risk performance with 16 orders.",
     Dimension: "risky_job_count",
     "Dimension Value": "16",
     ID: "f002febb31e590aa",
@@ -877,10 +847,8 @@ const getBaseInsights = () => [
       { "Reduce time to fill by": "21%" },
       { "Reduce Risk by": "24%" },
     ],
-    Title:
-      "Client Risk Alert: client Parkville Industrial has 16 high-risk orders",
-    "What Happened":
-      "100% of orders in Parkville Industrial are high or very high risk.",
+    Title: "Client Risk Alert: client Parkville Industrial has 16 high-risk orders",
+    "What Happened": "100% of orders in Parkville Industrial are high or very high risk.",
     "Why Happened":
       '["High risk orders concentrated in cost center ids: PRQ Staffing", "Salaries could be lower for high risk orders, but no less risky orders available for comparison."]',
   },
@@ -933,8 +901,7 @@ const getBaseInsights = () => [
       { "Reduce Risk by": "26%" },
     ],
     Title: "Client Risk Alert: client Frank'S Frames has 33 high-risk orders",
-    "What Happened":
-      "100% of orders in Frank'S Frames are high or very high risk.",
+    "What Happened": "100% of orders in Frank'S Frames are high or very high risk.",
     "Why Happened":
       '["High risk orders concentrated in cost center ids: Worktron", "Salaries could be lower for high risk orders, but no less risky orders available for comparison."]',
   },
@@ -944,8 +911,7 @@ const getBaseInsights = () => [
     "Client Order Map": '{"Experience Center 2023": 59}',
     "Cost Center Order Map": '{"PRQ Staffing": 50, "TEST SUPPLIER NAME": 9}',
     Entity: "Experience Center 2023",
-    Description:
-      "Client Experience Center 2023 shows risk performance with 59 orders.",
+    Description: "Client Experience Center 2023 shows risk performance with 59 orders.",
     Dimension: "risky_job_count",
     "Dimension Value": "59",
     ID: "bb21da7372172a38",
@@ -987,10 +953,8 @@ const getBaseInsights = () => [
       { "Reduce time to fill by": "24%" },
       { "Reduce Risk by": "27%" },
     ],
-    Title:
-      "Client Risk Alert: client Experience Center 2023 has 59 high-risk orders",
-    "What Happened":
-      "100% of orders in Experience Center 2023 are high or very high risk.",
+    Title: "Client Risk Alert: client Experience Center 2023 has 59 high-risk orders",
+    "What Happened": "100% of orders in Experience Center 2023 are high or very high risk.",
     "Why Happened":
       '["High risk orders concentrated in cost center ids: PRQ Staffing", "Salaries could be lower for high risk orders, but no less risky orders available for comparison."]',
   },
@@ -1000,8 +964,7 @@ const getBaseInsights = () => [
     "Client Order Map": '{"WorkN Test Co": 901}',
     "Cost Center Order Map": '{"PRQ Staffing": 901}',
     Entity: "WorkN Test Co",
-    Description:
-      "Client Workn Test Co shows recruiter overload performance with 901 orders.",
+    Description: "Client Workn Test Co shows recruiter overload performance with 901 orders.",
     Dimension: "job_count",
     "Dimension Value": "901",
     ID: "b33da0585e158098",
@@ -1117,8 +1080,7 @@ const getBaseInsights = () => [
       '{"WorkN Test Co": 901, "Sharp Electronics": 222, "Experience Center 2023": 50}',
     "Cost Center Order Map": '{"PRQ Staffing": 1173}',
     Entity: "PRQ Staffing",
-    Description:
-      "Cost center PRQ Staffing shows recruiter overload performance with 1173 orders.",
+    Description: "Cost center PRQ Staffing shows recruiter overload performance with 1173 orders.",
     Dimension: "job_count",
     "Dimension Value": "1173",
     ID: "f6c4614be61670fe",
@@ -1191,8 +1153,7 @@ const getBaseInsights = () => [
     "Dimension Value": "8",
     ID: "37c66e625a24d48a",
     "Job Categories Affeted": "{}",
-    "Order Ids":
-      "[25729477, 34852364, 37695935, 34834708, 45711038, 30734917, 44620342, 46142052]",
+    "Order Ids": "[25729477, 34852364, 37695935, 34834708, 45711038, 30734917, 44620342, 46142052]",
     "Total Orders": 8,
     Priority: "medium",
     "Priority Score": "3.0",

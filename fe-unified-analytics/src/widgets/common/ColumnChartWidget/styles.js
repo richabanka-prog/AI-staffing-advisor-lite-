@@ -4,31 +4,30 @@ export const ColumnChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: ${props => props.isEmpty ? "0" : "2rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "2rem")};
   padding: 1rem 1.5rem;
-  background: #FFFFFF;
+  background: #ffffff;
   flex: 1;
   height: 100%;
-`
+`;
 export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
   justify-content: space-between;
-`
+`;
 
 export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-`
+`;
 
 export const Body = styled.div`
   flex: 1;
-`
+`;
 
-export const ChartContainer = styled.div`
-`
+export const ChartContainer = styled.div``;
 
 export const StatContainer = styled.div``;
 

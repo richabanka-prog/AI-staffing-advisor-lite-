@@ -7,7 +7,7 @@ import {
   getCurrencyKey,
   getFormattedDate,
   getYAxisLabel,
-  formatNumberThousandSeparatedWithoutCurrency
+  formatNumberThousandSeparatedWithoutCurrency,
 } from "../../../utils/helpers";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
@@ -15,28 +15,22 @@ import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 const colors = ["#5C6BC080", "#7FC48580", "#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
-const TICK_INTERVAL_PER_WEEK = 24 * 3600 * 1000 * 7
+const TICK_INTERVAL_PER_WEEK = 24 * 3600 * 1000 * 7;
 
 export const TIME_OPTIONS = [
   { key: "Daily", display: "Daily" },
   { key: "Weekly", display: "Weekly" },
-  { key: "Monthly", display: "Monthly" }
-]
+  { key: "Monthly", display: "Monthly" },
+];
 
-export const parseMetrics = ({
-  data,
-  config,
-  filter
-}) => {
+export const parseMetrics = ({ data, config, filter }) => {
   const sources = Object.keys(data[0][filter.key]);
   const dates = data.map((d) => d[config.dateKey]);
   const parsedData = sources.map((source) => ({
     source: source,
     metrics: dates.map((date) => ({
       date,
-      value: data.find(
-        (d) => d[config.dateKey] === date
-      )[filter.key][source] || 0,
+      value: data.find((d) => d[config.dateKey] === date)[filter.key][source] || 0,
     })),
   }));
   const sortedData = parsedData.sort((a, b) => {
@@ -47,14 +41,8 @@ export const parseMetrics = ({
   return sortedData.map((d, i) => ({ ...d, color: colors[i] }));
 };
 
-export const constructChartOptions = ({
-  data,
-  config,
-  filter,
-  timeFilter,
-  weekStartDay
-}) => {
-  const weekStart = parseInt(weekStartDay || 1)
+export const constructChartOptions = ({ data, config, filter, timeFilter, weekStartDay }) => {
+  const weekStart = parseInt(weekStartDay || 1);
   const currencyKey = getCurrencyKey(data);
 
   return {
@@ -89,7 +77,12 @@ export const constructChartOptions = ({
             });
             return `${day} ${month}`;
           }
-          return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html", weekStartDay: weekStart });
+          return formatDateWithTimeFilter({
+            value: this.value,
+            timeFilter,
+            returnType: "html",
+            weekStartDay: weekStart,
+          });
         },
       },
     },
@@ -106,7 +99,7 @@ export const constructChartOptions = ({
         formatter: function () {
           const val = this.value;
           return formatNumberThousandSeparatedWithoutCurrency(val, "compact", 0, 0);
-        }
+        },
       },
     },
     tooltip: {
@@ -144,7 +137,7 @@ export const constructChartOptions = ({
     plotOptions: {
       series: {
         stacking: "normal",
-      }
+      },
     },
     credits: {
       enabled: false,
@@ -165,11 +158,11 @@ export const constructChartOptions = ({
 };
 
 export const isNonJoveoNull = (data, options) => {
-  return options.every(option => {
-    const { key } = option
-    return data.every(item => {
-      const nonJoveo = Object.keys(item[key]).find(key => key === "Non joveo")
-      return !(!!nonJoveo)
-    })
-  })
-}
+  return options.every((option) => {
+    const { key } = option;
+    return data.every((item) => {
+      const nonJoveo = Object.keys(item[key]).find((key) => key === "Non joveo");
+      return !!!nonJoveo;
+    });
+  });
+};

@@ -23,7 +23,7 @@ const Header = styled.div`
 const Title = styled.div`
   font-size: 16px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 const DropdownContainer = styled.div`
@@ -36,17 +36,17 @@ const DropdownButton = styled.button`
   gap: 16px;
   padding: 0.5rem 0.75rem;
   background: white;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #e5e7eb;
   border-radius: 6px;
   cursor: pointer;
   font-size: 14px;
-  color: #3D4759;
+  color: #3d4759;
   font-family: inherit;
   transition: all 0.2s ease;
 
   &:hover {
-    border-color: #CBD5E1;
-    background: #F9FAFB;
+    border-color: #cbd5e1;
+    background: #f9fafb;
   }
 `;
 
@@ -55,7 +55,7 @@ const DropdownMenu = styled.div`
   top: calc(100% + 4px);
   right: 0;
   background: white;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #e5e7eb;
   border-radius: 6px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   min-width: 180px;
@@ -66,17 +66,17 @@ const DropdownMenu = styled.div`
 const DropdownOption = styled.div`
   padding: 12px 16px;
   font-size: 13px;
-  color: #3D4759;
+  color: #3d4759;
   cursor: pointer;
   transition: background 0.15s ease;
 
   &:hover {
-    background: #F3F4F6;
+    background: #f3f4f6;
   }
 
   &.active {
-    background: #EEF2FF;
-    color: #4338CA;
+    background: #eef2ff;
+    color: #4338ca;
     font-weight: 500;
   }
 `;
@@ -98,7 +98,7 @@ const Thead = styled.thead`
   top: 0;
   background: white;
   z-index: 1;
-  border-bottom: 1px solid #E5E7EB;
+  border-bottom: 1px solid #e5e7eb;
 `;
 
 const Th = styled.th`
@@ -106,7 +106,7 @@ const Th = styled.th`
   padding: 0.75rem 0.5rem;
   font-size: 12px;
   font-weight: 600;
-  color: #64748B;
+  color: #64748b;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 `;
@@ -114,26 +114,26 @@ const Th = styled.th`
 const Tbody = styled.tbody``;
 
 const Tr = styled.tr`
-  border-bottom: 1px solid #F3F4F6;
-  
+  border-bottom: 1px solid #f3f4f6;
+
   &:last-child {
     border-bottom: none;
   }
-  
+
   &:hover {
-    background-color: #FAFAFA;
+    background-color: #fafafa;
   }
 `;
 
 const Td = styled.td`
   padding: 0.875rem 0.5rem;
   font-size: 14px;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 const CategoryName = styled.div`
   font-weight: 400;
-  color: #1E293B;
+  color: #1e293b;
 `;
 
 const RiskBadge = styled.span`
@@ -142,9 +142,9 @@ const RiskBadge = styled.span`
   border-radius: 12px;
   font-size: 12px;
   font-weight: 500;
-  background-color: ${props => props.bgColor};
-  color: ${props => props.color};
-  font-family: 'San Francisco', sans-serif;
+  background-color: ${(props) => props.bgColor};
+  color: ${(props) => props.color};
+  font-family: "San Francisco", sans-serif;
 `;
 
 const EmptyState = styled.div`
@@ -152,18 +152,18 @@ const EmptyState = styled.div`
   align-items: center;
   justify-content: center;
   flex: 1;
-  color: #64748B;
+  color: #64748b;
   font-size: 14px;
 `;
 
 const OrderPerformanceBreakdownWidget = ({ data }) => {
-  const [selectedBreakdown, setSelectedBreakdown] = useState('by_job_category');
+  const [selectedBreakdown, setSelectedBreakdown] = useState("by_job_category");
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const breakdownOptions = [
-    { value: 'by_job_category', label: 'Job Category' },
-    { value: 'by_client', label: 'Client' },
-    { value: 'by_cost_center', label: 'Cost Center' }
+    { value: "by_job_category", label: "Job Category" },
+    { value: "by_client", label: "Client" },
+    { value: "by_cost_center", label: "Cost Center" },
   ];
 
   // Parse the JSON string from API response
@@ -186,18 +186,17 @@ const OrderPerformanceBreakdownWidget = ({ data }) => {
 
   const getRiskBadgeStyle = (riskPct) => {
     const percentage = riskPct * 100;
-    
-    if(percentage <= 80) {
+
+    if (percentage <= 80) {
       return {
         bgColor: "#E8F5E9",
-        color:"#388E3C"
-      }
-    }
-    else if (percentage > 80) {
+        color: "#388E3C",
+      };
+    } else if (percentage > 80) {
       return {
         bgColor: "#FFF3E0",
-        color:"#F57C00"
-      }
+        color: "#F57C00",
+      };
     }
     // if (percentage <= 20) {
     //   return { bgColor: '#D1FAE5', color: '#065F46' };
@@ -214,22 +213,22 @@ const OrderPerformanceBreakdownWidget = ({ data }) => {
 
   const getColumnName = () => {
     switch (selectedBreakdown) {
-      case 'by_job_category':
-        return 'Job category';
-      case 'by_client':
-        return 'Client';
-      case 'by_cost_center':
-        return 'Cost Center';
+      case "by_job_category":
+        return "Job category";
+      case "by_client":
+        return "Client";
+      case "by_cost_center":
+        return "Cost Center";
       default:
-        return 'Category';
+        return "Category";
     }
   };
 
   const getRowValue = (row) => {
-    if (selectedBreakdown === 'by_job_category') return row.job_category;
-    if (selectedBreakdown === 'by_client') return row.client;
-    if (selectedBreakdown === 'by_cost_center') return row.cost_center;
-    return '';
+    if (selectedBreakdown === "by_job_category") return row.job_category;
+    if (selectedBreakdown === "by_client") return row.client;
+    if (selectedBreakdown === "by_cost_center") return row.cost_center;
+    return "";
   };
 
   if (!parsedBreakdowns) {
@@ -249,15 +248,15 @@ const OrderPerformanceBreakdownWidget = ({ data }) => {
         <Title>Order performance breakdown by</Title>
         <DropdownContainer>
           <DropdownButton onClick={() => setDropdownOpen(!dropdownOpen)}>
-            <span>{breakdownOptions.find(opt => opt.value === selectedBreakdown)?.label}</span>
+            <span>{breakdownOptions.find((opt) => opt.value === selectedBreakdown)?.label}</span>
             <Icon name="arrow-down-solid" width={10} height={10} />
           </DropdownButton>
           {dropdownOpen && (
             <DropdownMenu>
-              {breakdownOptions.map(option => (
+              {breakdownOptions.map((option) => (
                 <DropdownOption
                   key={option.value}
-                  className={selectedBreakdown === option.value ? 'active' : ''}
+                  className={selectedBreakdown === option.value ? "active" : ""}
                   onClick={() => {
                     setSelectedBreakdown(option.value);
                     setDropdownOpen(false);
@@ -284,7 +283,7 @@ const OrderPerformanceBreakdownWidget = ({ data }) => {
           <Tbody>
             {breakdownData.map((row, index) => {
               const riskStyle = getRiskBadgeStyle(row.high_risk_pct);
-              
+
               return (
                 <Tr key={index}>
                   <Td>

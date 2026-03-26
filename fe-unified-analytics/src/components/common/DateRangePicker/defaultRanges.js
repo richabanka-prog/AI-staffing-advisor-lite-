@@ -9,7 +9,7 @@ import {
   endOfWeek,
   isSameDay,
   differenceInCalendarDays,
-} from 'date-fns';
+} from "date-fns";
 
 const defineds = {
   startOfWeek: startOfWeek(new Date()),
@@ -38,19 +38,19 @@ const staticRangeHandler = {
 };
 
 export function createStaticRanges(ranges) {
-  return ranges.map(range => ({ ...staticRangeHandler, ...range }));
+  return ranges.map((range) => ({ ...staticRangeHandler, ...range }));
 }
 
 export const defaultStaticRanges = createStaticRanges([
   {
-    label: 'Today',
+    label: "Today",
     range: () => ({
       startDate: defineds.startOfToday,
       endDate: defineds.endOfToday,
     }),
   },
   {
-    label: 'Yesterday',
+    label: "Yesterday",
     range: () => ({
       startDate: defineds.startOfYesterday,
       endDate: defineds.endOfYesterday,
@@ -58,28 +58,28 @@ export const defaultStaticRanges = createStaticRanges([
   },
 
   {
-    label: 'This Week',
+    label: "This Week",
     range: () => ({
       startDate: defineds.startOfWeek,
       endDate: defineds.endOfWeek,
     }),
   },
   {
-    label: 'Last Week',
+    label: "Last Week",
     range: () => ({
       startDate: defineds.startOfLastWeek,
       endDate: defineds.endOfLastWeek,
     }),
   },
   {
-    label: 'This Month',
+    label: "This Month",
     range: () => ({
       startDate: defineds.startOfMonth,
       endDate: defineds.endOfMonth,
     }),
   },
   {
-    label: 'Last Month',
+    label: "Last Month",
     range: () => ({
       startDate: defineds.startOfLastMonth,
       endDate: defineds.endOfLastMonth,
@@ -89,7 +89,7 @@ export const defaultStaticRanges = createStaticRanges([
 
 export const defaultInputRanges = [
   {
-    label: 'days up to today',
+    label: "days up to today",
     range(value) {
       return {
         startDate: addDays(defineds.startOfToday, (Math.max(Number(value), 1) - 1) * -1),
@@ -97,13 +97,13 @@ export const defaultInputRanges = [
       };
     },
     getCurrentValue(range) {
-      if (!isSameDay(range.endDate, defineds.endOfToday)) return '-';
-      if (!range.startDate) return '∞';
+      if (!isSameDay(range.endDate, defineds.endOfToday)) return "-";
+      if (!range.startDate) return "∞";
       return differenceInCalendarDays(defineds.endOfToday, range.startDate) + 1;
     },
   },
   {
-    label: 'days starting today',
+    label: "days starting today",
     range(value) {
       const today = new Date();
       return {
@@ -112,8 +112,8 @@ export const defaultInputRanges = [
       };
     },
     getCurrentValue(range) {
-      if (!isSameDay(range.startDate, defineds.startOfToday)) return '-';
-      if (!range.endDate) return '∞';
+      if (!isSameDay(range.startDate, defineds.startOfToday)) return "-";
+      if (!range.endDate) return "∞";
       return differenceInCalendarDays(range.endDate, defineds.startOfToday) + 1;
     },
   },

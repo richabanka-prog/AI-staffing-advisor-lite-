@@ -15,7 +15,7 @@ export const createFilter = (payload) => {
   return unifiedServiceClient.post("/users/filters", payload, {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
-    }
+    },
   });
 };
 

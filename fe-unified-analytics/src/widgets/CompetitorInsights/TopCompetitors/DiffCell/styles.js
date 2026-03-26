@@ -15,12 +15,12 @@ export const DiffContainer = styled.div`
 
 export const DiffValue = styled.div`
   font-size: 0.8rem;
-  color: ${props => props.isPositive ? "#388E3C" : "#D32F2F"};
+  color: ${(props) => (props.isPositive ? "#388E3C" : "#D32F2F")};
   font-weight: 400;
 `;
 
 export const Value = styled.div`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 0.9rem;
   font-weight: 400;
 `;

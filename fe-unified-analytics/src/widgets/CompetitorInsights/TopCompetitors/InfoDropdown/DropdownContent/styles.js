@@ -4,7 +4,7 @@ export const DropdownContentContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-`
+`;
 export const ItemsContainer = styled.div`
   display: flex;
   flex-direction: column;
@@ -23,27 +23,27 @@ export const ItemsContainer = styled.div`
   }
 
   &::-webkit-scrollbar-thumb {
-    background: #CBD5E0;
+    background: #cbd5e0;
   }
-`
+`;
 export const Title = styled.p`
   font-size: 0.9rem;
   font-weight: 600;
-  color: #1A202C;
-`
+  color: #1a202c;
+`;
 export const Item = styled.div`
   font-size: 0.9rem;
   font-weight: 400;
-  color: #3D4759;
+  color: #3d4759;
   display: flex;
   align-items: center;
   justify-content: space-between;
-`
+`;
 export const Badge = styled.div`
-  background-color: #E3F2FD;
+  background-color: #e3f2fd;
   border-radius: 40%;
   padding: 0.1rem 0.6rem;
   font-size: 0.7rem;
   font-weight: 400;
-  color: #2196F3;
-`
+  color: #2196f3;
+`;

@@ -23,7 +23,7 @@ export const TitleContainer = styled.div`
   gap: 1rem;
   width: 100%;
   justify-content: space-between;
-`
+`;
 export const Filters = styled.div`
   display: flex;
   align-items: center;
@@ -68,12 +68,12 @@ export const Legend = styled.span`
   .l1 {
     width: 0.8rem;
     height: 0.4rem;
-    background-color: #6E78D9;
+    background-color: #6e78d9;
   }
   .l2 {
     width: 0.8rem;
     height: 0.1rem;
-    background-color: #30388D80;
+    background-color: #30388d80;
   }
 `;
 export const LegendContainer = styled.div`
@@ -111,8 +111,7 @@ export const PlotRatioContainer = styled.div`
 
 export const ContentContainer = styled.div`
   display: flex;
-  flex-direction: ${(props) =>
-    props.orientation === "horizontal" ? "row" : "column"};
+  flex-direction: ${(props) => (props.orientation === "horizontal" ? "row" : "column")};
   align-items: center;
   gap: 1.5rem;
   justify-content: space-evenly;
@@ -121,7 +120,7 @@ export const ContentContainer = styled.div`
 `;
 
 export const SubInnerText = styled.div`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 12px;
   font-style: normal;
   font-weight: 400;
@@ -129,7 +128,7 @@ export const SubInnerText = styled.div`
 `;
 
 export const CountText = styled.div`
-  color: #252F3F;
+  color: #252f3f;
   font-size: 16px;
   font-style: normal;
   font-weight: 600;
@@ -152,5 +151,5 @@ export const PieChartContainer = styled.div`
 export const Seperator = styled.div`
   width: 1px;
   height: 100%;
-  background-color: #E2E8F0;
+  background-color: #e2e8f0;
 `;

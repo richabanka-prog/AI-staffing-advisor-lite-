@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   Container,
   Header,
@@ -9,16 +9,16 @@ import {
   Value,
   Label,
   MoreInsightsText,
-} from './styles';
-import Icon from '../../../../../components/common/Icon';
-import { HCA_TABS } from '../../../constants';
+} from "./styles";
+import Icon from "../../../../../components/common/Icon";
+import { HCA_TABS } from "../../../constants";
 
 const SummaryWidget = ({ data, setSelectedTab }) => {
-  const { title, columns , id} = data[0];
+  const { title, columns, id } = data[0];
 
   const handleMoreInsights = () => {
-   const tabs = HCA_TABS;
-   const selectedTab = tabs.find((tab) => tab.key === id);
+    const tabs = HCA_TABS;
+    const selectedTab = tabs.find((tab) => tab.key === id);
     setSelectedTab(selectedTab);
   };
 

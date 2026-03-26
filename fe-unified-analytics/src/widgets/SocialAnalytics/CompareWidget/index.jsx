@@ -12,7 +12,7 @@ import {
   Label,
   DownloadContainer,
   PlotRatioContainer,
-  LegendLabel
+  LegendLabel,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -22,27 +22,19 @@ import Chart from "../../../components/common/Chart";
 import Download from "../../../components/common/WidgetDownload";
 import DropdownWithMultiSelect from "../../../components/common/DropdownWithMultiSelect";
 
-import {
-  MIXPANEL_ATTRIBUTES_KEY,
-} from "../../../constants/AppConstants";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { constructChart, getLegend, getLegendOption, normaliseData } from "./helpers";
 import Mixpanel from "../../../services/MixPanel";
 
-const CompareWidget = ({
-  data,
-  config,
-  filters,
-  onFilterChange,
-  onDownload
-}) => {
+const CompareWidget = ({ data, config, filters, onFilterChange, onDownload }) => {
   const [isRatioChecked, toggleRatio] = useState(false);
-  const [selectedFilters, setSelectedFilters] = useState(null)
+  const [selectedFilters, setSelectedFilters] = useState(null);
 
   const chartOptions = useMemo(() => {
     if (!!data?.length && !!config && !!filters) {
       if (!!config?.optionSelection && !selectedFilters) return null;
 
-      const normalisedData = normaliseData({ data, filters: selectedFilters?.metrics })
+      const normalisedData = normaliseData({ data, filters: selectedFilters?.metrics });
 
       const options = constructChart({
         data: normalisedData,
@@ -50,57 +42,51 @@ const CompareWidget = ({
         entityFilter: selectedFilters?.compareBy,
         metricFilter: selectedFilters?.metrics,
         isRatio: isRatioChecked,
-      })
+      });
       return options;
     }
 
     return null;
-  }, [
-    data,
-    config,
-    selectedFilters?.compareBy,
-    selectedFilters?.metrics,
-    isRatioChecked,
-  ]);
+  }, [data, config, selectedFilters?.compareBy, selectedFilters?.metrics, isRatioChecked]);
 
   const handleFilterChange = ({ filter, options }) => {
     if (filter?.type === "trigger") {
-      onFilterChange({ field: filter?.updateKey, value: options?.value })
+      onFilterChange({ field: filter?.updateKey, value: options?.value });
     } else {
-      setSelectedFilters(sf => ({ ...sf, [filter?.name]: options }))
+      setSelectedFilters((sf) => ({ ...sf, [filter?.name]: options }));
     }
-  }
+  };
 
   useEffect(() => {
     if (!!config && !!filters) {
-      const triggerFilter = config?.filters?.find(f => f?.type === "trigger")
-      const selected = triggerFilter?.options?.find(o => o?.value === filters[triggerFilter?.name])
-      const nonTriggerFilters = config?.filters?.filter(f => f?.type !== "trigger")
-      setSelectedFilters(sf => {
-        const newFilters = { ...sf, [triggerFilter?.name]: selected }
-        nonTriggerFilters.forEach(f => {
+      const triggerFilter = config?.filters?.find((f) => f?.type === "trigger");
+      const selected = triggerFilter?.options?.find(
+        (o) => o?.value === filters[triggerFilter?.name]
+      );
+      const nonTriggerFilters = config?.filters?.filter((f) => f?.type !== "trigger");
+      setSelectedFilters((sf) => {
+        const newFilters = { ...sf, [triggerFilter?.name]: selected };
+        nonTriggerFilters.forEach((f) => {
           if (!sf?.[f?.name]) {
             if (f?.selectionType === "single") {
-              newFilters[f?.name] = f?.options[0]
+              newFilters[f?.name] = f?.options[0];
             } else {
-              newFilters[f?.name] = f?.options?.slice(0, 2)
+              newFilters[f?.name] = f?.options?.slice(0, 2);
             }
           }
-        })
-        return newFilters
-      })
+        });
+        return newFilters;
+      });
     }
-  }, [filters, config])
+  }, [filters, config]);
 
   return (
     <CompareContainer>
       <Header>
         <TitleContainer>
-          {
-            !!config?.showTitle && <Title text={config.title} />
-          }
-          {
-            !!config?.filters?.length && config?.filters?.map((filter) => (
+          {!!config?.showTitle && <Title text={config.title} />}
+          {!!config?.filters?.length &&
+            config?.filters?.map((filter) =>
               filter?.selectionType === "single" ? (
                 <Dropdown
                   idKey="display"
@@ -128,51 +114,40 @@ const CompareWidget = ({
                   disabledTextColor="#A0AEC0"
                 />
               )
-            ))
-          }
+            )}
         </TitleContainer>
-        {
-          !!onDownload && (
-            <DownloadContainer>
-              <PlotRatioContainer>
-                {!!config?.plotRatio && !!chartOptions && !!data?.length && (
-                  <Label>
-                    <input
-                      type="checkbox"
-                      onChange={(e) => {
-                        toggleRatio(e.target.checked);
-                        Mixpanel.trackEvent("Compare Widget Action", {
-                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                          [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
-                          [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: "Plot Ratio",
-                        });
-                      }}
-                    />
-                    Plot ratio
-                  </Label>
-                )}
-              </PlotRatioContainer>
-              <Download onDownload={onDownload} />
-            </DownloadContainer>
-          )
-        }
+        {!!onDownload && (
+          <DownloadContainer>
+            <PlotRatioContainer>
+              {!!config?.plotRatio && !!chartOptions && !!data?.length && (
+                <Label>
+                  <input
+                    type="checkbox"
+                    onChange={(e) => {
+                      toggleRatio(e.target.checked);
+                      Mixpanel.trackEvent("Compare Widget Action", {
+                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: "Plot Ratio",
+                      });
+                    }}
+                  />
+                  Plot ratio
+                </Label>
+              )}
+            </PlotRatioContainer>
+            <Download onDownload={onDownload} />
+          </DownloadContainer>
+        )}
       </Header>
       <Body>
-        {
-          !!chartOptions && <Chart options={chartOptions} />
-        }
-        {
-          (!chartOptions || !data?.length) && <WidgetEmptyState />
-        }
+        {!!chartOptions && <Chart options={chartOptions} />}
+        {(!chartOptions || !data?.length) && <WidgetEmptyState />}
       </Body>
       <Footer>
-        {
-          (!!config?.legends && !!chartOptions) && (
-            <LegendContainer>
-              {getLegend(selectedFilters?.metrics)}
-            </LegendContainer>
-          )
-        }
+        {!!config?.legends && !!chartOptions && (
+          <LegendContainer>{getLegend(selectedFilters?.metrics)}</LegendContainer>
+        )}
       </Footer>
     </CompareContainer>
   );

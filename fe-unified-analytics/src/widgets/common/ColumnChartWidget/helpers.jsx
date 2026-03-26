@@ -1,26 +1,29 @@
 import { renderToStaticMarkup } from "react-dom/server";
 
-import ChartTooltip from '../../../components/common/ChartTooltip';
+import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
-import { formatDateForWidget, parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { formatDateForWidget, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 const parseSeconds = (secondsValue) => {
   const date = new Date(secondsValue * 1000);
   const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
-  return `${hours !== "00" ? hours + "h " : ""}${mins}m  ${seconds}s`
-}
+  return `${hours !== "00" ? hours + "h " : ""}${mins}m  ${seconds}s`;
+};
 
 const parseSecondsForLabel = (secondsValue) => {
-  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
-  return parseSeconds(secondsValue)
-}
+  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`;
+  return parseSeconds(secondsValue);
+};
 
 export const constructChart = ({ data, config, filter, filters }) => {
   if (!data?.length || !config) return null;
 
-  let xAxisKey = config?.xAxisKey, yAxisKey, yAxisName = "", type;
+  let xAxisKey = config?.xAxisKey,
+    yAxisKey,
+    yAxisName = "",
+    type;
 
   if (filter) {
     ({ key: yAxisKey, type } = filter);
@@ -54,8 +57,7 @@ export const constructChart = ({ data, config, filter, filters }) => {
       formatter: function () {
         const value = (() => {
           if (type === "time") return parseSeconds(this.y);
-          if (type === "percentage")
-            return `${(Number(this.y) * 100).toFixed(2)}%`;
+          if (type === "percentage") return `${(Number(this.y) * 100).toFixed(2)}%`;
           return formatNumberThousandSeparatedWithoutCurrency(this.y);
         })();
 
@@ -72,9 +74,7 @@ export const constructChart = ({ data, config, filter, filters }) => {
       {
         type: config?.xAxisType === "date" ? "datetime" : "category",
         ...(config?.xAxisType !== "date" && {
-          categories: data.map(
-            (item) => item?.[xAxisKey]
-          ),
+          categories: data.map((item) => item?.[xAxisKey]),
         }),
         tickLength: 0.8,
         lineColor: "rgba(0, 0, 0, 0.12)",
@@ -107,8 +107,7 @@ export const constructChart = ({ data, config, filter, filters }) => {
           style: CHART_X_AXIS_LABEL_STYLES,
           formatter: function () {
             if (type === "time") return parseSecondsForLabel(this.value);
-            if (type === "percentage")
-              return `${Number(this.value).toPrecision(2) * 100}%`;
+            if (type === "percentage") return `${Number(this.value).toPrecision(2) * 100}%`;
             return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0, 0);
           },
         },
@@ -120,14 +119,14 @@ export const constructChart = ({ data, config, filter, filters }) => {
     series: [
       {
         name: yAxisName,
-        data: config?.xAxisType === "date" ? data.map((item) => ({
-          x: Date.parse(item[xAxisKey]),
-          y: item?.[yAxisKey] || 0,
-          color: "#6E78D9",
-        })) :
-          data.map(
-            (item) => item?.[yAxisKey] || 0
-          ),
+        data:
+          config?.xAxisType === "date"
+            ? data.map((item) => ({
+                x: Date.parse(item[xAxisKey]),
+                y: item?.[yAxisKey] || 0,
+                color: "#6E78D9",
+              }))
+            : data.map((item) => item?.[yAxisKey] || 0),
         color: "#525DC2",
       },
     ],
@@ -147,4 +146,4 @@ export const constructChart = ({ data, config, filter, filters }) => {
       },
     },
   };
-}
+};

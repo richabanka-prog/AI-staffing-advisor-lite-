@@ -34,34 +34,33 @@ const Withdrawal = ({ data, config, setShouldScrollToTable }) => {
         <Title text={config.title || ""} />
         <ViewDetailsLink onClick={() => setShouldScrollToTable?.(true)}>
           View Withdrawal Details
-          <ChevronRight size={20}/>
+          <ChevronRight size={20} />
         </ViewDetailsLink>
       </Header>
       <Body>
-        {
-          !!chartOptions && (
-            <ChartContainer>
-              <Chart options={chartOptions} />
-            </ChartContainer>
-          )
-        }
-        {
-          !chartOptions && <EmptyStateWithSVG />
-        }
+        {!!chartOptions && (
+          <ChartContainer>
+            <Chart options={chartOptions} />
+          </ChartContainer>
+        )}
+        {!chartOptions && <EmptyStateWithSVG />}
 
-        {
-          !!data?.[0]?.[config.entityWithdrawalKey] && (
-            <LegendsContainer>
-              <LegendItem>
-                <LegendLabel>Average withdrawal rate: </LegendLabel>
-                <LegendValue>{formatPredictiveMetrics({ value: data?.[0]?.[config.entityWithdrawalKey], column: "withdrawal" })}</LegendValue>
-              </LegendItem>
-            </LegendsContainer>
-          )
-        }
+        {!!data?.[0]?.[config.entityWithdrawalKey] && (
+          <LegendsContainer>
+            <LegendItem>
+              <LegendLabel>Average withdrawal rate: </LegendLabel>
+              <LegendValue>
+                {formatPredictiveMetrics({
+                  value: data?.[0]?.[config.entityWithdrawalKey],
+                  column: "withdrawal",
+                })}
+              </LegendValue>
+            </LegendItem>
+          </LegendsContainer>
+        )}
       </Body>
     </WithdrawalContainer>
   );
-}
+};
 
 export default Withdrawal;

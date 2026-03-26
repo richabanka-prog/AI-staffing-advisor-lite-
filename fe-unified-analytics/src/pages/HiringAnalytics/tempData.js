@@ -57,38 +57,38 @@ export const hiringPipelineConfig = {
         title: "Active candidates",
         key: "Active Candidates",
         type: "number",
-        sum: true
+        sum: true,
       },
       {
         title: "Estimated hires in next 30 days",
         key: "Estimate Hire",
         type: "number",
-        sum: true
+        sum: true,
       },
     ],
   },
   table: {
     columns: [
       {
-        "title": "Stage",
-        key: "Hiring Stage"
+        title: "Stage",
+        key: "Hiring Stage",
       },
       {
-        "title": "Candidates",
+        title: "Candidates",
         key: "Candidates",
-        type: "number"
+        type: "number",
       },
       {
-        "title": "Percentage of active candidates",
+        title: "Percentage of active candidates",
         key: "Active Candidate Percent",
-        type: "percentage"
+        type: "percentage",
       },
       {
-        "title": "Average time in stage",
+        title: "Average time in stage",
         key: "Average time in stage",
-        type: "time"
-      }
-    ]
+        type: "time",
+      },
+    ],
   },
 };
 
@@ -123,21 +123,21 @@ export const historicHiringFunnelConfig = {
       titleKey: "Attribute",
       statKey: "Attribute Values",
       conversionKey: "Conversion from previous state",
-      dropKey: "Drop from previous state"
-    }
+      dropKey: "Drop from previous state",
+    },
   },
   timeToFillConfig: {
     isWidgetCombined: true,
     timeToFillKey: "Average time in stage",
     showTitle: true,
     title: "Time taken in each step",
-    "dataConfig": {
+    dataConfig: {
       titleKey: "Attribute",
       statKey: "Attribute Values",
       conversionKey: "Conversion from previous state",
-      dropKey: "Drop from previous state"
-    }
-  }
+      dropKey: "Drop from previous state",
+    },
+  },
 };
 
 export const applicantOverviewConfig = {
@@ -151,21 +151,26 @@ export const applicantOverviewConfig = {
     countryKey: "Country",
     stateKey: "State",
     hcKey: "Hc Key",
-    countries: [
-      { key: "United States", display: "United States" },
-    ],
+    countries: [{ key: "United States", display: "United States" }],
   },
   tableConfig: {
     columns: [
       { title: "Location", key: "State", size: 120, type: "string" },
-      { title: "Applicants", key: "Applicants", size: 100, type: "number", highlight: false, highlightThreshold: 150 },
+      {
+        title: "Applicants",
+        key: "Applicants",
+        size: 100,
+        type: "number",
+        highlight: false,
+        highlightThreshold: 150,
+      },
       { title: "Hired", key: "Hired", size: 80, type: "number" },
       { title: "Hired%", key: "Hired Percent", size: 90, type: "percentage" },
       { title: "Rejected", key: "Rejected", size: 90, type: "number" },
       { title: "Rejected%", key: "Rejected Percent", size: 100, type: "percentage" },
       { title: "Withdrew", key: "Withdrew", size: 90, type: "number" },
     ],
-  }
+  },
 };
 
 export const hiringFunnelTableConfig = {

@@ -1,13 +1,13 @@
 import styled from "styled-components";
 
 export const QuickInsightsContainer = styled.div`
-  background: #FFFFFF;
+  background: #ffffff;
   padding: 16px 24px;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
   gap: 20px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   overflow: hidden;
   position: relative;
 `;
@@ -28,7 +28,7 @@ export const TitleText = styled.span`
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
-  color: #1A202C;
+  color: #1a202c;
   white-space: nowrap;
 `;
 
@@ -36,7 +36,7 @@ export const ViewAllContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #303F9F;
+  color: #303f9f;
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
@@ -76,7 +76,7 @@ export const NextButtonOverlay = styled.div`
   pointer-events: ${({ visible }) => (visible ? "auto" : "none")};
   opacity: ${({ visible }) => (visible ? 1 : 0)};
   transition: opacity 0.2s ease-in-out;
-  background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.9) 40%);
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.9) 40%);
   z-index: 2;
 `;
 
@@ -92,7 +92,7 @@ export const PrevButtonOverlay = styled.div`
   pointer-events: ${({ visible }) => (visible ? "auto" : "none")};
   opacity: ${({ visible }) => (visible ? 1 : 0)};
   transition: opacity 0.2s ease-in-out;
-  background: linear-gradient(to left, rgba(255,255,255,0), rgba(255,255,255,0.9) 40%);
+  background: linear-gradient(to left, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.9) 40%);
   z-index: 2;
 `;
 
@@ -100,14 +100,14 @@ export const NextButton = styled.button`
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #303F9F;
+  background: #303f9f;
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   padding: 0;
-  color: #FFFFFF;
+  color: #ffffff;
   transition: background 0.15s;
 
   &:hover {
@@ -123,14 +123,14 @@ export const PrevButton = styled.button`
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #303F9F;
+  background: #303f9f;
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   padding: 0;
-  color: #FFFFFF;
+  color: #ffffff;
   transition: background 0.15s;
 
   &:hover {

@@ -1,18 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  useSearchParams,
-  useLocation,
-  useNavigate
-} from "react-router-dom";
+import { useSearchParams, useLocation, useNavigate } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
-import {
-  startOfMonth,
-  subMonths,
-  isSameDay,
-  isAfter,
-  format,
-  parse,
-} from "date-fns";
+import { startOfMonth, subMonths, isSameDay, isAfter, format, parse } from "date-fns";
 
 import {
   MarketInsightsContainer,
@@ -79,10 +68,7 @@ import {
   MARKET_INSIGHTS_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
-import {
-  useFetchCategories,
-  useFetchMarketLocations
-} from "../../api/marketingInsights";
+import { useFetchCategories, useFetchMarketLocations } from "../../api/marketingInsights";
 import {
   useFetchCompetitors,
   useFetchCompetitorsLocations,
@@ -109,21 +95,15 @@ const MarketInsights = () => {
   const locationGlobal = useLocation();
   const navigate = useNavigate();
 
-  const {
-    hierarchy,
-    dashboards,
-    products,
-  } = useGlobalDataStore(
+  const { hierarchy, dashboards, products } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       dashboards: state.dashboards,
-      products: state.products
+      products: state.products,
     }))
   );
 
-  const {
-    globalFilters,
-  } = useGlobalFiltersStore(
+  const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
     }))
@@ -132,27 +112,28 @@ const MarketInsights = () => {
   const [category, setCategory] = useState("");
   const [location, setLocation] = useState("");
   const [selectedTab, setSelectedTab] = useState("");
-  const [localFilters, setLocalFilters] = useState(null)
+  const [localFilters, setLocalFilters] = useState(null);
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
   const [isDownloading, toggleDownloading] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
 
-  const productId = !!selectedTab ? (selectedTab === TABS[0]?.label ? MARKET_INSIGHTS_IDENTIFIERS.productKey : COMPETITOR_INSIGHTS_IDENTIFIERS.productKey) : ""
+  const productId = !!selectedTab
+    ? selectedTab === TABS[0]?.label
+      ? MARKET_INSIGHTS_IDENTIFIERS.productKey
+      : COMPETITOR_INSIGHTS_IDENTIFIERS.productKey
+    : "";
 
   const {
     data: { data: { main: widgetList = [] } = {} } = {},
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId,
-    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId })
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId }),
   });
 
-  const agencyId = getAgencyId({ hierarchy, filters: globalFilters })
+  const agencyId = getAgencyId({ hierarchy, filters: globalFilters });
 
-  const {
-    data: { data: { data: categoryList = [] } = {} } = {},
-    isLoading: isCategoriesLoading
-  } =
+  const { data: { data: { data: categoryList = [] } = {} } = {}, isLoading: isCategoriesLoading } =
     useFetchCategories(
       buildCategoriesPayload({ filters: globalFilters }),
       selectedTab === TABS[0].label ? true : !!agencyId
@@ -160,17 +141,13 @@ const MarketInsights = () => {
 
   const {
     data: { data: { data: miLocationList = [] } = {} } = {},
-    isLoading: isMiLocationsLoading
-  } =
-    useFetchMarketLocations(
-      buildMILocationsPayload({ categoryId: category, filters: globalFilters }),
-      selectedTab === TABS[0].label
-    );
+    isLoading: isMiLocationsLoading,
+  } = useFetchMarketLocations(
+    buildMILocationsPayload({ categoryId: category, filters: globalFilters }),
+    selectedTab === TABS[0].label
+  );
 
-  const {
-    data: { data: { data: competitors = [] } = {} } = {},
-    isLoading: isCompetitorsLoading
-  } =
+  const { data: { data: { data: competitors = [] } = {} } = {}, isLoading: isCompetitorsLoading } =
     useFetchCompetitors(
       buildCompetitorsPayload({ filters: globalFilters }),
       selectedTab === TABS[1].label && !!agencyId
@@ -178,37 +155,33 @@ const MarketInsights = () => {
 
   const {
     data: { data: { data: competitorsLocations = [] } = {} } = {},
-    isLoading: isCompetitorsLocationsLoading
-  } =
-    useFetchCompetitorsLocations(
-      buildCompetitorsLocationsPayload({ filters: globalFilters }),
-      selectedTab === TABS[1].label && !!agencyId
-    );
+    isLoading: isCompetitorsLocationsLoading,
+  } = useFetchCompetitorsLocations(
+    buildCompetitorsLocationsPayload({ filters: globalFilters }),
+    selectedTab === TABS[1].label && !!agencyId
+  );
 
-  const {
-    data: { data: { data: lastUpdatedAt = [] } = {} } = {},
-  } =
-    useFetchLastUpdatedAt(
-      buildLastUpdatedAtPayload({ filters: globalFilters }),
-      selectedTab === TABS[1].label && !!agencyId
-    );
+  const { data: { data: { data: lastUpdatedAt = [] } = {} } = {} } = useFetchLastUpdatedAt(
+    buildLastUpdatedAtPayload({ filters: globalFilters }),
+    selectedTab === TABS[1].label && !!agencyId
+  );
 
   const locationsList = useMemo(() => {
     if (selectedTab === TABS[0].label) {
-      return miLocationList
+      return miLocationList;
     }
-    return competitorsLocations
-  }, [miLocationList, competitorsLocations, selectedTab])
+    return competitorsLocations;
+  }, [miLocationList, competitorsLocations, selectedTab]);
 
   const combinedFilters = useMemo(() => {
-    if (!category || !location || !localFilters) return null
-    let useOldNewTable = "OLD"
-    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE]
-    const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
+    if (!category || !location || !localFilters) return null;
+    let useOldNewTable = "OLD";
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE];
+    const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "");
     if (!!startDate) {
-      const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
+      const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3));
       if (isSameDay(startDate, threeMonthsAgo) || isAfter(startDate, threeMonthsAgo)) {
-        useOldNewTable = "NEW"
+        useOldNewTable = "NEW";
       }
     }
     const combined = {
@@ -223,7 +196,8 @@ const MarketInsights = () => {
 
   const locations = useMemo(() => {
     if (selectedTab === TABS[0].label) {
-      if (!locationsList?.length) return [{ id: DEFAULT_LOCATION_ID, value: DEFAULT_LOCATION_LABEL }]
+      if (!locationsList?.length)
+        return [{ id: DEFAULT_LOCATION_ID, value: DEFAULT_LOCATION_LABEL }];
       return locationsList
         .map((item) => ({
           id: `${item[LOCATION_ID]}`,
@@ -232,12 +206,14 @@ const MarketInsights = () => {
           countryCode: item[LOCATION_COUNTRY_CODE],
           countryLabel: item[LOCATION_COUNTRY_LABEL],
         }))
-        .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
+        .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null");
     }
     if (selectedTab === TABS[1].label) {
-      if (!competitorsLocations?.length) return []
-      const categoryId = globalFilters?.[SEARCH_PARAMS_KEYS.CATEGORY_ID]
-      const locationList = competitorsLocations.filter(item => item[CATEGORY_ID_COMPETITOR] === categoryId)
+      if (!competitorsLocations?.length) return [];
+      const categoryId = globalFilters?.[SEARCH_PARAMS_KEYS.CATEGORY_ID];
+      const locationList = competitorsLocations.filter(
+        (item) => item[CATEGORY_ID_COMPETITOR] === categoryId
+      );
       return locationList
         .map((item) => ({
           id: `${item[LOCATION_ID_COMPETITOR]}`,
@@ -246,137 +222,155 @@ const MarketInsights = () => {
           countryCode: item[LOCATION_COUNTRY_CODE_COMPETITOR],
           countryLabel: item[LOCATION_COUNTRY_LABEL_COMPETITOR],
         }))
-        .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
+        .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null");
     }
-  }, [JSON.stringify(locationsList), JSON.stringify(competitorsLocations), selectedTab, globalFilters])
+  }, [
+    JSON.stringify(locationsList),
+    JSON.stringify(competitorsLocations),
+    selectedTab,
+    globalFilters,
+  ]);
 
   const categories = useMemo(() => {
     if (selectedTab === TABS[0].label) {
-      if (!categoryList?.length) return [{ id: DEFAULT_CATEGORY_ID, value: DEFAULT_CATEGORY_LABEL }]
+      if (!categoryList?.length)
+        return [{ id: DEFAULT_CATEGORY_ID, value: DEFAULT_CATEGORY_LABEL }];
       return categoryList
         .map((item) => ({
           id: `${item[CATEGORY_ID]}`,
           value: `${item[CATEGORY_LABEL]}`,
         }))
-        .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
+        .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null");
     }
     if (selectedTab === TABS[1].label) {
-      if (!categoryList?.length) return []
-      const categoryIdKey = CATEGORY_ID_COMPETITOR
+      if (!categoryList?.length) return [];
+      const categoryIdKey = CATEGORY_ID_COMPETITOR;
 
       const filteredCategories = categoryList
         .map((item) => ({
           id: `${item[CATEGORY_ID]}`,
           value: `${item[CATEGORY_LABEL]}`,
         }))
-        .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
+        .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null");
 
-      const categoriesWithLocation = filteredCategories.filter(item => {
-        const loc = locationsList?.find(loc => loc[categoryIdKey] === item.id)
-        return !!loc
-      })
+      const categoriesWithLocation = filteredCategories.filter((item) => {
+        const loc = locationsList?.find((loc) => loc[categoryIdKey] === item.id);
+        return !!loc;
+      });
 
-      return categoriesWithLocation
+      return categoriesWithLocation;
     }
-  }, [JSON.stringify(categoryList), selectedTab, JSON.stringify(locationsList), JSON.stringify(competitorsLocations)])
+  }, [
+    JSON.stringify(categoryList),
+    selectedTab,
+    JSON.stringify(locationsList),
+    JSON.stringify(competitorsLocations),
+  ]);
 
   const isLoading = (() => {
-    if (!widgetList?.length) return false
-    const commonLoaders = !hierarchy
-      || isWidgetsForDashboardLoading
-      || !products?.length
-      || isCategoriesLoading
-    const apiLoaders = selectedTab === TABS[0].label ? isMiLocationsLoading : isCompetitorsLoading
-    return commonLoaders || apiLoaders
-  })()
+    if (!widgetList?.length) return false;
+    const commonLoaders =
+      !hierarchy || isWidgetsForDashboardLoading || !products?.length || isCategoriesLoading;
+    const apiLoaders = selectedTab === TABS[0].label ? isMiLocationsLoading : isCompetitorsLoading;
+    return commonLoaders || apiLoaders;
+  })();
 
   const widgets = useMemo(() => {
-    if (!widgetList?.length || !selectedTab) return []
-    const widgetMap = getOrderedWidgets(widgetList, selectedTab)
-    return widgetMap
-  }, [JSON.stringify(widgetList), selectedTab])
-
+    if (!widgetList?.length || !selectedTab) return [];
+    const widgetMap = getOrderedWidgets(widgetList, selectedTab);
+    return widgetMap;
+  }, [JSON.stringify(widgetList), selectedTab]);
 
   const configs = useMemo(() => {
-    if (!widgets?.length) return []
+    if (!widgets?.length) return [];
     const widgetsConfig = widgets
-      ?.flatMap(row => row)
-      ?.reduce((acc, widget) => ({ ...acc, [widget.widgetId]: widget.config }), {})
+      ?.flatMap((row) => row)
+      ?.reduce((acc, widget) => ({ ...acc, [widget.widgetId]: widget.config }), {});
 
-    return widgetsConfig
-  }, [widgets])
+    return widgetsConfig;
+  }, [widgets]);
 
-  const apiResponse = useFetchWidgetsData(buildPayload({
-    filters: combinedFilters,
-    widgets: widgets?.flatMap(row => row),
-    enabled: !isLoading,
-    selectedTab,
-  }));
+  const apiResponse = useFetchWidgetsData(
+    buildPayload({
+      filters: combinedFilters,
+      widgets: widgets?.flatMap((row) => row),
+      enabled: !isLoading,
+      selectedTab,
+    })
+  );
 
   const loaders = useMemo(() => {
-    if (!widgets?.length) return {}
-    const allWidgets = widgets?.flatMap(row => row)
-    const widgetLoaders = allWidgets
-      .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle
-        return { ...acc, [widgetId]: !!isLoading }
-      }, {})
-    return widgetLoaders
-  }, [apiResponse, widgets])
+    if (!widgets?.length) return {};
+    const allWidgets = widgets?.flatMap((row) => row);
+    const widgetLoaders = allWidgets.reduce((acc, { widgetId }, index) => {
+      const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle;
+      return { ...acc, [widgetId]: !!isLoading };
+    }, {});
+    return widgetLoaders;
+  }, [apiResponse, widgets]);
 
   const widgetDataMap = useMemo(() => {
-    if (!widgets?.length) return []
-    const allWidgets = widgets?.flatMap(row => row)
-    const widgetData = allWidgets
-      .reduce((acc, { widgetId }, index) => {
-        const data = apiResponse[index]?.data
-        if (!data) return { ...acc, [widgetId]: [] }
-        return { ...acc, [widgetId]: data?.data?.data || [] }
-      }, {})
-    return widgetData
-  }, [apiResponse, widgets])
+    if (!widgets?.length) return [];
+    const allWidgets = widgets?.flatMap((row) => row);
+    const widgetData = allWidgets.reduce((acc, { widgetId }, index) => {
+      const data = apiResponse[index]?.data;
+      if (!data) return { ...acc, [widgetId]: [] };
+      return { ...acc, [widgetId]: data?.data?.data || [] };
+    }, {});
+    return widgetData;
+  }, [apiResponse, widgets]);
 
   const handleFilterChange = (filters) => {
     if (Array.isArray(filters)) {
-      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {})
-      setLocalFilters(lf => ({ ...lf, ...final }))
+      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {});
+      setLocalFilters((lf) => ({ ...lf, ...final }));
     } else {
-      setLocalFilters(lf => ({
+      setLocalFilters((lf) => ({
         ...lf,
-        [filters.field]: filters.value
-      }))
+        [filters.field]: filters.value,
+      }));
     }
-  }
+  };
 
   const handleDownloadSubmit = async (opt) => {
     if (!!widgetToDownload) {
-      toggleDownloading(true)
+      toggleDownloading(true);
       try {
-        const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
-        const payload = widget.buildPayload({ filters: combinedFilters })
-        const params = { format: opt }
-        const config = selectedTab === TABS[0].label ? MARKET_INSIGHTS_IDENTIFIERS : COMPETITOR_INSIGHTS_IDENTIFIERS
-        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: config.apiIdentifierKey })
-        parseDownloadedFile({ response, format: opt, name: widget.downloadedFileName })
-        toggleDownloading(false)
-        toggleDownloadPopup(false)
+        const widget = widgets
+          ?.flatMap((row) => row)
+          .find((widget) => widget.widgetId === widgetToDownload);
+        const payload = widget.buildPayload({ filters: combinedFilters });
+        const params = { format: opt };
+        const config =
+          selectedTab === TABS[0].label
+            ? MARKET_INSIGHTS_IDENTIFIERS
+            : COMPETITOR_INSIGHTS_IDENTIFIERS;
+        const response = await downloadWidget({
+          payload,
+          apiIdentifier: widget.widgetId,
+          params,
+          productId: config.apiIdentifierKey,
+        });
+        parseDownloadedFile({ response, format: opt, name: widget.downloadedFileName });
+        toggleDownloading(false);
+        toggleDownloadPopup(false);
       } catch (error) {
-        console.log("Error during widget download", error)
-        alert("Error in downloading report. Please try again later.", "error")
-        toggleDownloading(false)
+        console.log("Error during widget download", error);
+        alert("Error in downloading report. Please try again later.", "error");
+        toggleDownloading(false);
       }
     }
-  }
+  };
 
   const handleTabChange = (opt) => {
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
-    setLocalFilters(null)
+    setLocalFilters(null);
     navigate({
       pathname: opt?.route,
       search: urlSearchParams,
     });
-  }
+  };
 
   const handleUpdateCategory = (updatedValue) => {
     const params = Object.fromEntries([...searchParams]);
@@ -384,9 +378,7 @@ const MarketInsights = () => {
       ...params,
       [SEARCH_PARAMS_KEYS.CATEGORY_ID]: updatedValue,
     });
-    const categoryObj = categories.find(
-      (item) => item.id === updatedValue
-    );
+    const categoryObj = categories.find((item) => item.id === updatedValue);
     Mixpanel.trackEvent("Job Category Selected", {
       "Screen name": "Market Insights",
       "Job Category Selected": categoryObj.value,
@@ -399,9 +391,7 @@ const MarketInsights = () => {
       ...params,
       [SEARCH_PARAMS_KEYS.LOCATION_ID]: updatedValue,
     });
-    const locationObj = locations.find(
-      (item) => item.id === updatedValue
-    );
+    const locationObj = locations.find((item) => item.id === updatedValue);
     Mixpanel.trackEvent("Location Selected", {
       "Screen name": "Market Insights",
       "Location Selected": locationObj.value,
@@ -409,10 +399,10 @@ const MarketInsights = () => {
   };
 
   useEffect(() => {
-    if (!selectedTab || !category || !location) return
-    if (selectedTab === TABS[1].label && !competitors?.length) return
+    if (!selectedTab || !category || !location) return;
+    if (selectedTab === TABS[1].label && !competitors?.length) return;
     if (!!widgets?.length) {
-      setLocalFilters(getLocalFilters({ selectedTab, competitors }))
+      setLocalFilters(getLocalFilters({ selectedTab, competitors }));
     }
   }, [
     JSON.stringify(widgets),
@@ -420,15 +410,13 @@ const MarketInsights = () => {
     JSON.stringify(category),
     JSON.stringify(location),
     JSON.stringify(competitors),
-  ])
+  ]);
 
   useEffect(() => {
     if (categories?.length) {
       const params = Object.fromEntries([...searchParams]);
       const categoryId = params[SEARCH_PARAMS_KEYS.CATEGORY_ID];
-      const categoryObj = categories.find(
-        (obj) => obj.id === categoryId
-      );
+      const categoryObj = categories.find((obj) => obj.id === categoryId);
 
       if (!!categoryObj && !!categoryId) {
         setCategory(categoryId);
@@ -443,7 +431,9 @@ const MarketInsights = () => {
   }, [categories, searchParams, setSearchParams]);
 
   useEffect(() => {
-    const hasLocationsLoaded = !!locations?.length && (locations.length === 1 ? locations[0].id !== DEFAULT_LOCATION_ID : true)
+    const hasLocationsLoaded =
+      !!locations?.length &&
+      (locations.length === 1 ? locations[0].id !== DEFAULT_LOCATION_ID : true);
     if (hasLocationsLoaded && !!selectedTab) {
       const params = Object.fromEntries([...searchParams]);
       const categoryId = params[SEARCH_PARAMS_KEYS.CATEGORY_ID];
@@ -452,7 +442,8 @@ const MarketInsights = () => {
         if (!!locationId && !!locations.find((loc) => loc.id === locationId)) {
           setLocation(locationId);
         } else {
-          const locationId = selectedTab === TABS[0].label ? DEFAULT_LOCATION_ID : locations?.[0]?.id || ""
+          const locationId =
+            selectedTab === TABS[0].label ? DEFAULT_LOCATION_ID : locations?.[0]?.id || "";
           setLocation(locationId);
           setSearchParams({
             ...params,
@@ -465,37 +456,43 @@ const MarketInsights = () => {
 
   useEffect(() => {
     if (locationGlobal?.pathname === COMPETITOR_INSIGHTS_ROUTE) {
-      setSelectedTab(TABS[1].label)
+      setSelectedTab(TABS[1].label);
     } else {
-      setSelectedTab(TABS[0].label)
+      setSelectedTab(TABS[0].label);
     }
-  }, [locationGlobal])
+  }, [locationGlobal]);
 
   useEffect(() => {
     Mixpanel.trackEvent("Market Insights Opened", {});
   }, []);
 
   const canShowWidgets = (() => {
-    if (selectedTab === TABS[0].label) return true
-    const doesCompetitorInsightsExist = products?.find(item => item.productKey === COMPETITOR_INSIGHTS_IDENTIFIERS.productKey)
+    if (selectedTab === TABS[0].label) return true;
+    const doesCompetitorInsightsExist = products?.find(
+      (item) => item.productKey === COMPETITOR_INSIGHTS_IDENTIFIERS.productKey
+    );
     if (selectedTab === TABS[1].label && !!doesCompetitorInsightsExist) {
-      const isClientSelected = !!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]
-      const isCategorySelected = !!categories?.length && !!category
-      const isLocationSelected = !!locations?.length && !!location
-      return isClientSelected && isCategorySelected && isLocationSelected
+      const isClientSelected = !!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID];
+      const isCategorySelected = !!categories?.length && !!category;
+      const isLocationSelected = !!locations?.length && !!location;
+      return isClientSelected && isCategorySelected && isLocationSelected;
     }
-    return false
-  })()
+    return false;
+  })();
   const lockTexts = (() => {
     if (selectedTab === TABS[1].label) {
-      const doesCompetitorInsightsExist = products?.find(item => item.productKey === COMPETITOR_INSIGHTS_IDENTIFIERS.productKey)
-      if (!doesCompetitorInsightsExist) return TABS[1].unlockTexts.client
-      if (!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return TABS[1].lockedTexts.client
-      if (!category || !categories?.length) return TABS[1].unlockTexts.category
+      const doesCompetitorInsightsExist = products?.find(
+        (item) => item.productKey === COMPETITOR_INSIGHTS_IDENTIFIERS.productKey
+      );
+      if (!doesCompetitorInsightsExist) return TABS[1].unlockTexts.client;
+      if (!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return TABS[1].lockedTexts.client;
+      if (!category || !categories?.length) return TABS[1].unlockTexts.category;
     }
-  })()
+  })();
 
-  const updatedAtDate = lastUpdatedAt?.[0]?.[UPDATED_AT_KEY] ? format(parse(lastUpdatedAt?.[0]?.[UPDATED_AT_KEY], "yyyy-MM-dd", new Date()), "MMM dd, yyyy") : ""
+  const updatedAtDate = lastUpdatedAt?.[0]?.[UPDATED_AT_KEY]
+    ? format(parse(lastUpdatedAt?.[0]?.[UPDATED_AT_KEY], "yyyy-MM-dd", new Date()), "MMM dd, yyyy")
+    : "";
 
   return (
     <MarketInsightsContainer>
@@ -510,43 +507,37 @@ const MarketInsights = () => {
             selected={category}
             onChange={handleUpdateCategory}
             title="Category"
-            displayFormatterHtml={
-              (selectedOption) => dropdownFormatter("Category", selectedOption?.value)
+            displayFormatterHtml={(selectedOption) =>
+              dropdownFormatter("Category", selectedOption?.value)
             }
             dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
             dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
             customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
           />
-          {
-            selectedTab === TABS[0].label ? (
-              <CountryFilter
-                locations={locations}
-                selected={location}
-                onChange={handleUpdateLocation}
-              />
-            ) : (
-              <MultiSelectDropdown
-                options={locations}
-                selected={location}
-                onChange={handleUpdateLocation}
-                title="Location"
-                displayFormatterHtml={
-                  (selectedOption) => dropdownFormatter("Location", selectedOption?.value)
-                }
-                dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
-                dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
-                customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
-              />
-            )
-          }
+          {selectedTab === TABS[0].label ? (
+            <CountryFilter
+              locations={locations}
+              selected={location}
+              onChange={handleUpdateLocation}
+            />
+          ) : (
+            <MultiSelectDropdown
+              options={locations}
+              selected={location}
+              onChange={handleUpdateLocation}
+              title="Location"
+              displayFormatterHtml={(selectedOption) =>
+                dropdownFormatter("Location", selectedOption?.value)
+              }
+              dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
+              dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
+              customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
+            />
+          )}
         </Filters>
-        {
-          (!!updatedAtDate && selectedTab === TABS[1].label) && (
-            <Label>
-              Last updated on {updatedAtDate || ""}
-            </Label>
-          )
-        }
+        {!!updatedAtDate && selectedTab === TABS[1].label && (
+          <Label>Last updated on {updatedAtDate || ""}</Label>
+        )}
       </FiltersContainer>
       <TabsContainer>
         <Tab
@@ -557,60 +548,70 @@ const MarketInsights = () => {
         />
       </TabsContainer>
       <Body>
-        {
-          (!canShowWidgets && !isLoading) && (
-            <LockedContainer>
-              <Locked {...lockTexts} />
-            </LockedContainer>
-          )
-        }
-        {
-          (!isLoading && !!widgets?.length && !!canShowWidgets) && widgets.map((row, index) => (
-            <Row key={row[0]?.widgetId} size={([1, 3].includes(index) && selectedTab === TABS[0].label) ? "small" : "large"}>
-              {
-                row.map(widget => (
-                  loaders[widget.widgetId] ? (
-                    <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
-                  ) : (
-                    <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
-                      <widget.Component
-                        data={widgetDataMap[widget.widgetId]}
-                        config={configs[widget.widgetId]}
-                        filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
-                        onFilterChange={handleFilterChange}
-                        onDownload={() => {
-                          toggleDownloadPopup(true)
-                          setWidgetToDownload(widget.widgetId)
-                        }}
-                      />
-                    </WidgetSkeleton>
-                  )
-                ))
-              }
+        {!canShowWidgets && !isLoading && (
+          <LockedContainer>
+            <Locked {...lockTexts} />
+          </LockedContainer>
+        )}
+        {!isLoading &&
+          !!widgets?.length &&
+          !!canShowWidgets &&
+          widgets.map((row, index) => (
+            <Row
+              key={row[0]?.widgetId}
+              size={[1, 3].includes(index) && selectedTab === TABS[0].label ? "small" : "large"}
+            >
+              {row.map((widget) =>
+                loaders[widget.widgetId] ? (
+                  <WidgetLoader
+                    style={{ flex: widget.widgetPosition.width }}
+                    key={widget.widgetId}
+                  />
+                ) : (
+                  <WidgetSkeleton
+                    style={{ flex: widget.widgetPosition.width }}
+                    key={widget.widgetId}
+                  >
+                    <widget.Component
+                      data={widgetDataMap[widget.widgetId]}
+                      config={configs[widget.widgetId]}
+                      filters={
+                        !!widget?.buildFilterProps
+                          ? widget?.buildFilterProps({
+                              filters: combinedFilters,
+                              config: configs[widget.widgetId],
+                            })
+                          : null
+                      }
+                      onFilterChange={handleFilterChange}
+                      onDownload={() => {
+                        toggleDownloadPopup(true);
+                        setWidgetToDownload(widget.widgetId);
+                      }}
+                    />
+                  </WidgetSkeleton>
+                )
+              )}
             </Row>
-          ))
-        }
-        {
-          isLoading && (
-            <EmptyContainer>
-              <Loader size="medium" />
-            </EmptyContainer>
-          )
-        }
-        {
-          isDownloadPopupOpen && (
-            <Modal position="center" className="WidgetDownloadModal" onClose={toggleDownloadPopup}>
-              <ReportDownloadForm
-                options={DOWNLOAD_FORMAT_OPTIONS}
-                showLoadingIcon
-                isLoading={isDownloading}
-                onSubmit={handleDownloadSubmit}
-                onClose={() => {
-                  toggleDownloadPopup(false)
-                }} />
-            </Modal>
-          )
-        }
+          ))}
+        {isLoading && (
+          <EmptyContainer>
+            <Loader size="medium" />
+          </EmptyContainer>
+        )}
+        {isDownloadPopupOpen && (
+          <Modal position="center" className="WidgetDownloadModal" onClose={toggleDownloadPopup}>
+            <ReportDownloadForm
+              options={DOWNLOAD_FORMAT_OPTIONS}
+              showLoadingIcon
+              isLoading={isDownloading}
+              onSubmit={handleDownloadSubmit}
+              onClose={() => {
+                toggleDownloadPopup(false);
+              }}
+            />
+          </Modal>
+        )}
       </Body>
     </MarketInsightsContainer>
   );

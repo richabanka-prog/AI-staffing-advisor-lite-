@@ -1,27 +1,27 @@
 import {
   convertNegativePercentageToPositive,
   formatUAData,
-  formatNumberThousandSeparatedWithoutCurrency
+  formatNumberThousandSeparatedWithoutCurrency,
 } from "../../../../../utils/helpers";
 import { parseDaysForLabel } from "../../../../../utils/dateHelpers";
 
 const getTrendType = ({ diffValue, isReverse, isTime }) => {
-  if (diffValue === 0) return 'neutral';
+  if (diffValue === 0) return "neutral";
   const isPositive = diffValue > 0;
   if (isReverse) {
     if (isTime) {
-      return isPositive ? 'positiveTime' : 'negativeTime';
+      return isPositive ? "positiveTime" : "negativeTime";
     }
-    return isPositive ? 'negative' : 'positive';
+    return isPositive ? "negative" : "positive";
   }
-  return isPositive ? 'positive' : 'negative';
+  return isPositive ? "positive" : "negative";
 };
 
 const getDescriptionFields = ({ diff, diffValue, isReverse, isTime }) => {
   if (diffValue === 0) {
     return {
       change: "No change from last month",
-      trendType: 'neutral'
+      trendType: "neutral",
     };
   }
 
@@ -30,11 +30,11 @@ const getDescriptionFields = ({ diff, diffValue, isReverse, isTime }) => {
 
     return {
       change: `${convertNegativePercentageToPositive(diff)} from last month`,
-      trendType
+      trendType,
     };
   }
 
-  return { change: "", trendType: 'neutral' };
+  return { change: "", trendType: "neutral" };
 };
 
 const getFormattedValue = ({ value, metricKey, suffix, type }) => {
@@ -50,33 +50,33 @@ const getFormattedValue = ({ value, metricKey, suffix, type }) => {
   }
   return formatUAData({
     column: metricKey,
-    value
+    value,
   });
 };
 
 export const parseData = ({ data, config }) => {
   if (!data?.length || !config?.metrics) return [];
 
-  const currentData = data.find(item => item["Prev Current"] === "Current");
+  const currentData = data.find((item) => item["Prev Current"] === "Current");
   if (!currentData) return [];
 
-  return config.metrics.map(metric => {
+  return config.metrics.map((metric) => {
     const value = currentData[metric.metricKey];
     const diff = currentData[metric.diffKey];
-    const diffValue = diff ? parseFloat(diff.toString().replace('%', '')) : 0;
+    const diffValue = diff ? parseFloat(diff.toString().replace("%", "")) : 0;
 
     const formattedValue = getFormattedValue({
       value,
       metricKey: metric.metricKey,
       suffix: metric.suffix,
-      type: metric.type
+      type: metric.type,
     });
 
     const descriptionFields = getDescriptionFields({
       diff,
       diffValue,
-      isReverse: metric.diffType === 'reverse',
-      isTime: metric.type === 'days'
+      isReverse: metric.diffType === "reverse",
+      isTime: metric.type === "days",
     });
 
     return {
@@ -84,21 +84,21 @@ export const parseData = ({ data, config }) => {
       value: formattedValue,
       showTrend: metric.showTrend,
       showIcon: metric.showIcon,
-      ...descriptionFields
+      ...descriptionFields,
     };
   });
 };
 
 export const getTrendIcon = (trendType) => {
   switch (trendType) {
-    case 'positive':
-      return 'greenUp';
-    case 'negative':
-      return 'redDown';
-    case 'positiveTime':
-      return 'redUp';
-    case 'negativeTime':
-      return 'greenDown';
+    case "positive":
+      return "greenUp";
+    case "negative":
+      return "redDown";
+    case "positiveTime":
+      return "redUp";
+    case "negativeTime":
+      return "greenDown";
     default:
       return null;
   }

@@ -28,19 +28,21 @@ const StatsCard = ({
 }) => {
   return (
     <StatsCardContainer>
-      {!!icon && (
-        <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />
-      )}
+      {!!icon && <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />}
       <StatsContainer>
-        {
-          !!titleAtTop ? <Title screenWidth={screenWidth}>{title}</Title> : <Value screenWidth={screenWidth}>{value}</Value>
-        }
+        {!!titleAtTop ? (
+          <Title screenWidth={screenWidth}>{title}</Title>
+        ) : (
+          <Value screenWidth={screenWidth}>{value}</Value>
+        )}
         {!!value || !!description ? (
           <>
             <ValueLabelContainer>
-              {
-                !!titleAtTop ? <Value screenWidth={screenWidth}>{value}</Value> : <Title screenWidth={screenWidth}>{title}</Title>
-              }
+              {!!titleAtTop ? (
+                <Value screenWidth={screenWidth}>{value}</Value>
+              ) : (
+                <Title screenWidth={screenWidth}>{title}</Title>
+              )}
               {!!label && (
                 <LabelContainer>
                   <LabelText>{label}</LabelText>

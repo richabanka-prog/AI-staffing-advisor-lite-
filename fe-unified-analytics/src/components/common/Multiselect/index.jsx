@@ -11,11 +11,11 @@ import {
   Submit,
   Header,
   Title,
-  Banner
+  Banner,
 } from "./styles";
 
-import Icon from '../Icon'
-import Checkbox from '../Checkbox'
+import Icon from "../Icon";
+import Checkbox from "../Checkbox";
 import Tooltip from "../Tooltip";
 
 import { PUBLISHER_FILTERS } from "../../../constants/AppConstants";
@@ -40,60 +40,70 @@ const MultiSelect = ({
 
   const sortedOptions = useMemo(() => {
     if (!!showSelectedAtTop) {
-      const selectedOptions = options.filter(item => selected.find(s => s[idKey] === item[idKey]))
-      const unselectedOptions = options.filter(item => !selected.find(s => s[idKey] === item[idKey]))
-      return [...selectedOptions, ...unselectedOptions]
+      const selectedOptions = options.filter((item) =>
+        selected.find((s) => s[idKey] === item[idKey])
+      );
+      const unselectedOptions = options.filter(
+        (item) => !selected.find((s) => s[idKey] === item[idKey])
+      );
+      return [...selectedOptions, ...unselectedOptions];
     }
-    return options
-  }, [options, selected, showSelectedAtTop])
+    return options;
+  }, [options, selected, showSelectedAtTop]);
 
   const handleOnChange = (option) => {
     if (option[displayKey] === "All") {
-      const doesExist = selectedOptions.find(item => item[displayKey] === option[displayKey])
+      const doesExist = selectedOptions.find((item) => item[displayKey] === option[displayKey]);
       if (!!doesExist) {
-        setSelectedOptions([])
+        setSelectedOptions([]);
       } else {
-        setSelectedOptions(sortedOptions)
+        setSelectedOptions(sortedOptions);
       }
     } else {
-      const doesExist = selectedOptions.find(item => item[idKey] === option[idKey])
+      const doesExist = selectedOptions.find((item) => item[idKey] === option[idKey]);
       if (!!doesExist) {
-        setSelectedOptions(so => so.filter(item => item[idKey] !== option[idKey]))
+        setSelectedOptions((so) => so.filter((item) => item[idKey] !== option[idKey]));
       } else {
-        setSelectedOptions(so => [...so, option])
+        setSelectedOptions((so) => [...so, option]);
       }
     }
-  }
+  };
 
   const handleSubmit = () => {
-    const all = selectedOptions.find(item => item.name === "All")
+    const all = selectedOptions.find((item) => item.name === "All");
     if (!!all) {
-      onSubmit(options.filter(item => item.name !== "All"))
+      onSubmit(options.filter((item) => item.name !== "All"));
     } else {
       onSubmit(selectedOptions);
     }
-  }
+  };
 
   useEffect(() => {
-    if (selected?.find(item => item.name === "All")) {
-      setSelectedOptions(options)
+    if (selected?.find((item) => item.name === "All")) {
+      setSelectedOptions(options);
     } else {
-      setSelectedOptions(selected || [])
+      setSelectedOptions(selected || []);
     }
   }, [JSON.stringify(selected)]);
 
   useEffect(() => {
-    if (sortedOptions?.find(item => item.name === "All")) {
-      if (!selectedOptions?.find(item => item.name === "All") && selectedOptions.length === sortedOptions.length - 1) {
-        setSelectedOptions(sortedOptions)
-      } else if (selectedOptions?.find(item => item.name === "All") && selectedOptions.length === sortedOptions.length - 1) {
-        setSelectedOptions(so => so.filter(item => item[displayKey] !== "All"))
+    if (sortedOptions?.find((item) => item.name === "All")) {
+      if (
+        !selectedOptions?.find((item) => item.name === "All") &&
+        selectedOptions.length === sortedOptions.length - 1
+      ) {
+        setSelectedOptions(sortedOptions);
+      } else if (
+        selectedOptions?.find((item) => item.name === "All") &&
+        selectedOptions.length === sortedOptions.length - 1
+      ) {
+        setSelectedOptions((so) => so.filter((item) => item[displayKey] !== "All"));
       }
     }
-  }, [selectedOptions, sortedOptions])
+  }, [selectedOptions, sortedOptions]);
 
   useOnClickOutside(wrapperRef, () => {
-    onClose()
+    onClose();
   });
 
   return (
@@ -111,8 +121,12 @@ const MultiSelect = ({
                   key={option[idKey]}
                   id={option[idKey]}
                   label={option[displayKey]}
-                  disabled={max && selectedOptions.length >= max && !selectedOptions.find(s => s[idKey] === option[idKey])}
-                  checked={!!selectedOptions?.find(s => s[idKey] === option[idKey])}
+                  disabled={
+                    max &&
+                    selectedOptions.length >= max &&
+                    !selectedOptions.find((s) => s[idKey] === option[idKey])
+                  }
+                  checked={!!selectedOptions?.find((s) => s[idKey] === option[idKey])}
                   onChange={() => handleOnChange(option)}
                 />
               </CheckboxContainer>
@@ -122,14 +136,15 @@ const MultiSelect = ({
           )}
         </Options>
       </Body>
-      {
-        PUBLISHER_FILTERS.includes(title) && (
-          <Banner>
-            <strong>Note</strong> : Sponsored job count will not be impacted with this filter
-          </Banner>
-        )
-      }
-      <Footer disabled={!selectedOptions.length} onClick={!!selectedOptions.length ? handleSubmit : null}>
+      {PUBLISHER_FILTERS.includes(title) && (
+        <Banner>
+          <strong>Note</strong> : Sponsored job count will not be impacted with this filter
+        </Banner>
+      )}
+      <Footer
+        disabled={!selectedOptions.length}
+        onClick={!!selectedOptions.length ? handleSubmit : null}
+      >
         <Tooltip text={!selectedOptions.length ? "Select atleast 1 option" : ""}>
           <Submit>DONE</Submit>
         </Tooltip>

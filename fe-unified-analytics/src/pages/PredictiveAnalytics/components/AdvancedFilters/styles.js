@@ -31,7 +31,7 @@ export const AdvancedFilterContainer = styled.div`
   ${Box} {
     text-transform: capitalize;
   }
-`
+`;
 export const FilterContainer = styled.div`
   display: flex;
   align-items: center;
@@ -39,34 +39,34 @@ export const FilterContainer = styled.div`
   position: relative;
   flex-wrap: wrap;
   width: 100%;
-`
+`;
 export const MoreFilter = styled.span`
   font-size: 1rem;
   font-weight: 500;
   color: #283593;
-  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
   padding: 0.5rem 0.8rem;
   border-radius: 0.4rem;
-  background-color: ${props => props.active ? "#EBEDFF" : "initial"};
+  background-color: ${(props) => (props.active ? "#EBEDFF" : "initial")};
   white-space: nowrap;
 
   &:hover {
-    background: #EBEDFF;
+    background: #ebedff;
   }
-`
+`;
 export const ClearFilters = styled.div`
   cursor: pointer;
   font-size: 1rem;
   font-weight: 500;
   padding: 0.5rem 0.8rem;
-  color: #C62828;
+  color: #c62828;
   white-space: nowrap;
 
   &:hover {
     border-radius: 0.4rem;
-    background-color: #EBEDFF;
+    background-color: #ebedff;
   }
-`
+`;
 
 export const Sections = styled.div`
   display: flex;
@@ -75,7 +75,7 @@ export const Sections = styled.div`
   min-width: 12rem;
   width: max-content;
   background-color: #fff;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   border-radius: 0.4rem;
   padding: 1rem 0;
-`
+`;

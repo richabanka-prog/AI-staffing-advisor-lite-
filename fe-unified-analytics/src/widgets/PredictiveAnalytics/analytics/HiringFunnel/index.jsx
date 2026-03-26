@@ -42,9 +42,7 @@ const HiringFunnelWidget = ({
 
   const withdraws = useMemo(() => {
     if (!data?.length || !config) return null;
-    return data.find((item) => item[config.titleKey] === config.withdrawsKey)?.[
-      config.statKey
-    ];
+    return data.find((item) => item[config.titleKey] === config.withdrawsKey)?.[config.statKey];
   }, [data, config]);
 
   const handleFilterChange = (option) => {
@@ -81,8 +79,7 @@ const HiringFunnelWidget = ({
       <Body>
         {!hideHeader && !!data?.length && (
           <InfoContainer>
-            Total application withdrawals :
-            <InfoValue>{withdraws?.toLocaleString()}</InfoValue>
+            Total application withdrawals :<InfoValue>{withdraws?.toLocaleString()}</InfoValue>
           </InfoContainer>
         )}
         {!!data?.length && !!chartOptions && (

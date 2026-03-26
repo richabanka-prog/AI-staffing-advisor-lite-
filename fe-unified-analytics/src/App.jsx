@@ -2,8 +2,8 @@ import React, { useEffect } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import * as Sentry from "@sentry/react";
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 import Pages from "./pages";
 import AuthenticatedRoute from "./components/common/AuthenticatedRoute";
@@ -16,8 +16,7 @@ import { NOT_FOUND_ROUTE_IDENTIFIER } from "./constants/AppRoutes";
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      enabled:
-        !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+      enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
   },
 });
@@ -25,7 +24,6 @@ const queryClient = new QueryClient({
 const SentryRoutes = Sentry.withSentryReactRouterV6Routing(Routes);
 
 function App() {
-
   useEffect(() => {
     if (!!window?.clarity) {
       const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);

@@ -17,13 +17,11 @@ import {
   RadioLabel,
   RadioOption,
   SectionTitle,
-  TextBox
+  TextBox,
 } from "./styles";
 import { handleDownload } from "./helpers";
 
-const ADDITIONAL_FILTERS = [
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
-]
+const ADDITIONAL_FILTERS = [{ globalKey: "useOldNewTable", localKey: "useOldNewTable" }];
 
 const getFileName = () => {
   const month = new Date().toLocaleDateString("en-US", { month: "short" });
@@ -32,7 +30,7 @@ const getFileName = () => {
   const date = `${month}-${day}-${year}`;
   const fileName = `Orders-${date}`;
   return fileName;
-}
+};
 
 const DownloadReport = ({
   filters,
@@ -50,23 +48,21 @@ const DownloadReport = ({
   const [isDownloading, setIsDownloading] = useState(false);
 
   const advancedFilterSelection = useMemo(() => {
-    if (!advancedFilters?.length) return <TextBox>None</TextBox>
+    if (!advancedFilters?.length) return <TextBox>None</TextBox>;
 
     return (
       <FiltersContainer>
-        {
-          advancedFilters?.map((item) => (
-            <FilterLabel
-              key={item.key}
-              label={`${item.key} ${item.matcher}`}
-              text={item.label.split(STRING_SEPARATOR).join(", ")}
-              disabled={true}
-            />
-          ))
-        }
+        {advancedFilters?.map((item) => (
+          <FilterLabel
+            key={item.key}
+            label={`${item.key} ${item.matcher}`}
+            text={item.label.split(STRING_SEPARATOR).join(", ")}
+            disabled={true}
+          />
+        ))}
       </FiltersContainer>
-    )
-  }, [advancedFilters])
+    );
+  }, [advancedFilters]);
 
   const handleInputChange = (field, value) => {
     setFormData((prev) => ({
@@ -79,18 +75,16 @@ const DownloadReport = ({
     <DownloadReportContainer>
       <Header>
         <span>Download orders report</span>
-        <Icon
-          name="close"
-          width="14"
-          height="14"
-          style={{ cursor: "pointer" }}
-          onClick={onClose}
-        />
+        <Icon name="close" width="14" height="14" style={{ cursor: "pointer" }} onClick={onClose} />
       </Header>
       <Body>
         <FormSection>
           <SectionTitle>Label</SectionTitle>
-          <TextInput value={formData.fileName} disabled={true} onChange={(e) => handleInputChange("fileName", e.target.value)} />
+          <TextInput
+            value={formData.fileName}
+            disabled={true}
+            onChange={(e) => handleInputChange("fileName", e.target.value)}
+          />
         </FormSection>
 
         <FormSection style={{ gap: "0.75rem" }}>
@@ -102,9 +96,7 @@ const DownloadReport = ({
                 name="fileFormat"
                 value="csv"
                 checked={formData.fileFormat === "csv"}
-                onChange={(e) =>
-                  handleInputChange("fileFormat", e.target.value)
-                }
+                onChange={(e) => handleInputChange("fileFormat", e.target.value)}
               />
               <RadioLabel>CSV</RadioLabel>
             </RadioOption>
@@ -114,9 +106,7 @@ const DownloadReport = ({
                 name="fileFormat"
                 value="xlsx"
                 checked={formData.fileFormat === "xlsx"}
-                onChange={(e) =>
-                  handleInputChange("fileFormat", e.target.value)
-                }
+                onChange={(e) => handleInputChange("fileFormat", e.target.value)}
               />
               <RadioLabel>Excel</RadioLabel>
             </RadioOption>
@@ -133,9 +123,7 @@ const DownloadReport = ({
                   name="dataSelection"
                   value="appliedFilters"
                   checked={formData.dataSelection === "appliedFilters"}
-                  onChange={(e) =>
-                    handleInputChange("dataSelection", e.target.value)
-                  }
+                  onChange={(e) => handleInputChange("dataSelection", e.target.value)}
                 />
                 <RadioLabel>Download with applied filters</RadioLabel>
               </RadioOption>
@@ -145,9 +133,7 @@ const DownloadReport = ({
                   name="dataSelection"
                   value="allData"
                   checked={formData.dataSelection === "allData"}
-                  onChange={(e) =>
-                    handleInputChange("dataSelection", e.target.value)
-                  }
+                  onChange={(e) => handleInputChange("dataSelection", e.target.value)}
                 />
                 <RadioLabel>Download entire table</RadioLabel>
               </RadioOption>
@@ -158,9 +144,7 @@ const DownloadReport = ({
         {advancedFilters?.length > 0 && (
           <FormSection>
             <SectionTitle>Filters applied</SectionTitle>
-            <InputContainer>
-              {advancedFilterSelection}
-            </InputContainer>
+            <InputContainer>{advancedFilterSelection}</InputContainer>
           </FormSection>
         )}
       </Body>
@@ -169,7 +153,7 @@ const DownloadReport = ({
           text="Cancel"
           onClick={onClose}
           style={{
-            padding: "0.5rem 1rem"
+            padding: "0.5rem 1rem",
           }}
         />
         <Button
@@ -177,15 +161,17 @@ const DownloadReport = ({
           icon={isDownloading ? "loading" : ""}
           type="submit"
           className={`Report__button ${isDownloading ? "loading-svg" : ""}`}
-          onClick={() => handleDownload({
-            filters,
-            advancedFilters,
-            advancedFiltersOptions,
-            formData,
-            onClose,
-            setIsDownloading,
-            widgetId
-          })}
+          onClick={() =>
+            handleDownload({
+              filters,
+              advancedFilters,
+              advancedFiltersOptions,
+              formData,
+              onClose,
+              setIsDownloading,
+              widgetId,
+            })
+          }
           disabled={isDownloading}
         />
       </Footer>

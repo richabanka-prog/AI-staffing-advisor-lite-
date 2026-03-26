@@ -21,16 +21,12 @@ import Icon from "../common/Icon";
 
 import { FEATURES } from "./helpers";
 
-
-const CopilotPromo = ({
-  onAskCopilot,
-  onClose,
-}) => {
+const CopilotPromo = ({ onAskCopilot, onClose }) => {
   return (
     <PromoContainer>
       {onClose && (
         <CloseButton onClick={onClose} aria-label="Close">
-          <Icon name="close" width="12" height="12" style={{ cursor: 'pointer' }} />
+          <Icon name="close" width="12" height="12" style={{ cursor: "pointer" }} />
         </CloseButton>
       )}
 
@@ -42,29 +38,28 @@ const CopilotPromo = ({
 
         <HeaderSection>
           <Title>Ask Joveo: Your AI analytics assistant</Title>
-          <Subtitle>
-            Get instant answers and insights without leaving your dashboard.
-          </Subtitle>
+          <Subtitle>Get instant answers and insights without leaving your dashboard.</Subtitle>
         </HeaderSection>
 
         <FeaturesContainer>
-          {
-            FEATURES.map((feature, index) => (
-              <FeatureItem key={index}>
-                <FeatureIconWrapper
-                  bgColor={feature.bgColor}
-                >
-                  <Icon name={feature.icon} width="20" height="20" />
-                </FeatureIconWrapper>
-                <FeatureContent>
-                  <FeatureTitle>{feature.title}</FeatureTitle>
-                  <FeatureExample>{feature.example}</FeatureExample>
-                </FeatureContent>
-              </FeatureItem>
-            ))
-          }
+          {FEATURES.map((feature, index) => (
+            <FeatureItem key={index}>
+              <FeatureIconWrapper bgColor={feature.bgColor}>
+                <Icon name={feature.icon} width="20" height="20" />
+              </FeatureIconWrapper>
+              <FeatureContent>
+                <FeatureTitle>{feature.title}</FeatureTitle>
+                <FeatureExample>{feature.example}</FeatureExample>
+              </FeatureContent>
+            </FeatureItem>
+          ))}
         </FeaturesContainer>
-        <Button text="Ask Joveo" type="submit" onClick={onAskCopilot} style={{ marginTop: "1rem" }} />
+        <Button
+          text="Ask Joveo"
+          type="submit"
+          onClick={onAskCopilot}
+          style={{ marginTop: "1rem" }}
+        />
       </ContentSection>
 
       <PreviewSection>

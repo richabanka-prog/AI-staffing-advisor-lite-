@@ -1,7 +1,7 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const Container = styled.div`
-  background: #FFFFFF;
+  background: #ffffff;
   border-radius: 8px;
   padding: 16px 24px;
   display: flex;
@@ -29,24 +29,24 @@ export const TitleWrapper = styled.div`
 `;
 
 export const Badge = styled.span`
-  background-color: ${props => {
+  background-color: ${(props) => {
     switch (props.variant) {
-      case 'critical':
-        return '#FFEBEE';
-      case 'medium':
-        return '#FFF3E0';
+      case "critical":
+        return "#FFEBEE";
+      case "medium":
+        return "#FFF3E0";
       default:
-        return '#E2E8F0';
+        return "#E2E8F0";
     }
   }};
-  color: ${props => {
+  color: ${(props) => {
     switch (props.variant) {
-      case 'critical':
-        return '#D32F2F';
-      case 'medium':
-        return '#F57C00';
+      case "critical":
+        return "#D32F2F";
+      case "medium":
+        return "#F57C00";
       default:
-        return '#3D4759';
+        return "#3D4759";
     }
   }};
   padding: 4px 12px;
@@ -81,27 +81,27 @@ export const UpdateText = styled.p`
   font-weight: 400;
   font-size: 14px;
   line-height: 1.5;
-  color: #3D4759;
+  color: #3d4759;
   margin: 0;
   flex: 1;
 `;
 
 export const Divider = styled.hr`
   border: none;
-  border-top: 1px solid #E2E8F0;
+  border-top: 1px solid #e2e8f0;
   margin: 0;
   width: 100%;
 `;
 
 export const ActionButton = styled.button`
   background: transparent;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   border-radius: 4px;
   padding: 4px 12px;
   font-weight: 500;
   font-size: 14px;
   line-height: 1.5;
-  color: #3D4759;
+  color: #3d4759;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -110,6 +110,6 @@ export const ActionButton = styled.button`
   align-self: baseline;
 
   &:hover {
-    background: #F7FAFC;
+    background: #f7fafc;
   }
-`; 
+`;

@@ -19,7 +19,7 @@ export const Header = styled.div`
 export const Body = styled.div`
   display: flex;
   flex-direction: column;
-  justify-content:center;
+  justify-content: center;
   align-items: center;
   gap: 1.5rem;
   flex: 1;
@@ -43,13 +43,13 @@ export const Stat = styled.span`
   font-size: 32px;
   font-weight: 700;
   white-space: nowrap;
-  color: ${props => props.color || "#3D4759"};
+  color: ${(props) => props.color || "#3D4759"};
 `;
 
 export const StatText = styled.span`
   font-size: 14px;
   font-weight: 500;
-  color: ${props => props.color || "#718096"};
+  color: ${(props) => props.color || "#718096"};
 `;
 
 export const ListContainer = styled.div`
@@ -62,7 +62,7 @@ export const ListContainer = styled.div`
 export const ListTitle = styled.div`
   font-size: 1rem;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const List = styled.div`
@@ -76,7 +76,7 @@ export const ListItem = styled.div`
   justify-content: space-between;
   align-items: center;
   padding: 0.3rem;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #e2e8f0;
 `;
 
 export const ListLabel = styled.span`
@@ -89,5 +89,5 @@ export const ListLabel = styled.span`
 export const ListValue = styled.span`
   font-size: 14px;
   font-weight: 600;
-  color: ${props => props.color};
+  color: ${(props) => props.color};
 `;

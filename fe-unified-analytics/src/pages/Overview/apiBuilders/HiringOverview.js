@@ -1,106 +1,98 @@
 import StatListWithChartWidget from "../../../widgets/common/StatListWithChartWidget";
 import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
-const ADDITIONAL_FILTERS = [
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
-]
+const ADDITIONAL_FILTERS = [{ globalKey: "useOldNewTable", localKey: "useOldNewTable" }];
 
-const WIDGET_IDENTIFIER = "unified_view_hiring_overview"
+const WIDGET_IDENTIFIER = "unified_view_hiring_overview";
 
-export const buildQueryKey = ({
-  advancedFilterOptions = [],
-  filters,
-}) => {
+export const buildQueryKey = ({ advancedFilterOptions = [], filters }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
-  return [WIDGET_IDENTIFIER, filterMap]
-}
+  return [WIDGET_IDENTIFIER, filterMap];
+};
 
-export const buildPayload = ({
-  filters,
-  advancedFilterOptions = []
-}) => {
+export const buildPayload = ({ filters, advancedFilterOptions = [] }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
   return {
     filters: filterMap,
-  }
-}
+  };
+};
 
 export const buildFilterProps = ({ filters, config }) => {
-  const filterTargets = config?.filterTargets || []
+  const filterTargets = config?.filterTargets || [];
 
   const filterProps = filterTargets.reduce((acc, item) => {
     if (filters[item.globalKey]) {
-      acc[item.localKey] = filters[item.globalKey]
+      acc[item.localKey] = filters[item.globalKey];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
-  return filterProps
-}
+  return filterProps;
+};
 
 export const CONFIG = {
-  "showTitle": true,
-  "title": "Hiring overview",
-  "iconHeight": 24,
-  "iconWidth": 24,
-  "parseDiffFromPrevious": true,
-  "prevCurrentKey": "Prev Current",
-  "xAxisKey": "Event Date",
-  "dataMap": [
+  showTitle: true,
+  title: "Hiring overview",
+  iconHeight: 24,
+  iconWidth: 24,
+  parseDiffFromPrevious: true,
+  prevCurrentKey: "Prev Current",
+  xAxisKey: "Event Date",
+  dataMap: [
     {
-      "title": "Time to fill",
-      "key": "Time to Fill",
-      "parseType": "averageDays",
-      "diffType": "reverse"
+      title: "Time to fill",
+      key: "Time to Fill",
+      parseType: "averageDays",
+      diffType: "reverse",
     },
     {
-      "title": "Time to hire",
-      "key": "Time to Hire",
-      "parseType": "averageDays",
-      "diffType": "reverse"
+      title: "Time to hire",
+      key: "Time to Hire",
+      parseType: "averageDays",
+      diffType: "reverse",
     },
     {
-      "title": "Offer acceptance rate",
-      "key": "Offer Acceptance Rate",
-      "parseType": "averagePercentage",
-    }
+      title: "Offer acceptance rate",
+      key: "Offer Acceptance Rate",
+      parseType: "averagePercentage",
+    },
   ],
-  "orientation": "vertical"
-}
+  orientation: "vertical",
+};
 
 export const HIRING_OVERVIEW_CONFIG_MAP = {
   buildFilterProps,
@@ -109,5 +101,5 @@ export const HIRING_OVERVIEW_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: StatListWithChartWidget,
   downloadedFileName: "Hiring Overview",
-  config: CONFIG
-}
+  config: CONFIG,
+};

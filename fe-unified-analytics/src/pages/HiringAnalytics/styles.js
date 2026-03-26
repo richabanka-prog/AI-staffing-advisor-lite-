@@ -79,4 +79,3 @@ export const LoadingContainer = styled.div`
   border-radius: 1rem;
   background-color: #ffffff;
 `;
-

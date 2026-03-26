@@ -13,10 +13,10 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-  border-bottom: 1px solid #EDF2F7;
+  border-bottom: 1px solid #edf2f7;
   justify-content: space-between;
   padding-right: 1rem;
-`
+`;
 
 export const Body = styled.div`
   display: flex;
@@ -25,7 +25,7 @@ export const Body = styled.div`
   height: 100%;
   flex: 1;
   padding: 1rem;
-`
+`;
 
 export const SubHeader = styled.div`
   display: flex;
@@ -38,7 +38,7 @@ export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-`
+`;
 export const Filters = styled.div`
   display: flex;
   align-items: center;
@@ -80,12 +80,12 @@ export const Legend = styled.span`
   .l1 {
     width: 0.8rem;
     height: 0.4rem;
-    background-color: #6E78D9;
+    background-color: #6e78d9;
   }
   .l2 {
     width: 0.8rem;
     height: 0.1rem;
-    background-color: #30388D80;
+    background-color: #30388d80;
   }
 `;
 

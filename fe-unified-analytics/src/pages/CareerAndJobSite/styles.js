@@ -16,7 +16,7 @@ export const CareerAndJobSiteContainer = styled.div`
     justify-content: center;
     align-items: center;
   }
-`
+`;
 export const Header = styled.div`
   display: flex;
   flex-direction: column;
@@ -24,9 +24,9 @@ export const Header = styled.div`
   padding-bottom: 1rem;
 
   ${SaveScheduleContainer} {
-    margin-top: ${props => props.isTabView ? "-5.5rem" : "0"};
+    margin-top: ${(props) => (props.isTabView ? "-5.5rem" : "0")};
   }
-`
+`;
 export const Body = styled.div`
   display: flex;
   flex-direction: column;
@@ -34,7 +34,7 @@ export const Body = styled.div`
   padding-bottom: 2rem;
   height: 100%;
   overflow-y: scroll;
-`
+`;
 export const Row = styled.div`
   display: flex;
   gap: 1.5rem;
@@ -50,7 +50,9 @@ export const Row = styled.div`
     max-height: 360px;
   }
 
-  ${({ shouldLimitHeight }) => shouldLimitHeight && `
+  ${({ shouldLimitHeight }) =>
+    shouldLimitHeight &&
+    `
     &:last-child {
       max-height: none;
 

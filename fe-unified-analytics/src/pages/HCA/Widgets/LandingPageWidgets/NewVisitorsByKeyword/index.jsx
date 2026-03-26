@@ -40,9 +40,7 @@ const NewVisitorsByKeywordWidget = ({ data, config }) => {
   return (
     <CompareContainer>
       <Header>
-        <TitleContainer>
-          {!!config?.showTitle && <Title text={config.title} />}
-        </TitleContainer>
+        <TitleContainer>{!!config?.showTitle && <Title text={config.title} />}</TitleContainer>
       </Header>
       <Body>
         <ContentContainer orientation={config?.orientation}>

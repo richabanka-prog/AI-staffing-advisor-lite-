@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import Heat from "highcharts/modules/heatmap";
@@ -15,15 +15,10 @@ variablePie(Highcharts);
 highcharts3d(Highcharts);
 HCBellcurve(Highcharts);
 
-const Chart = ({
-  options,
-  ...props
-}) => {
-  if (!options) return null
+const Chart = ({ options, ...props }) => {
+  if (!options) return null;
 
-  return (
-    <HighchartsReact highcharts={Highcharts} options={options} immutable {...props} />
-  );
-}
+  return <HighchartsReact highcharts={Highcharts} options={options} immutable {...props} />;
+};
 
 export default Chart;

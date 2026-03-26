@@ -54,7 +54,7 @@ export const MANAGER_RECRUITERS_PERFORMANCE_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: RecruiterBandwidthWidget,  // Add your component here
+  Component: RecruiterBandwidthWidget, // Add your component here
   downloadedFileName: "ManagerRecruitersPerformance",
   config: CONFIG,
 };

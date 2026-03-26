@@ -54,7 +54,7 @@ export const MANAGER_INSIGHTS_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: ManagerInsightsWidget,  // Add your component here
+  Component: ManagerInsightsWidget, // Add your component here
   downloadedFileName: "ManagerInsights",
   config: CONFIG,
 };

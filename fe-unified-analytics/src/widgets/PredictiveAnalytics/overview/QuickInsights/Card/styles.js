@@ -1,8 +1,8 @@
 import styled from "styled-components";
 
 export const CardContainer = styled.div`
-  background: #FFFFFF;
-  border: 1px solid #CBD5E0;
+  background: #ffffff;
+  border: 1px solid #cbd5e0;
   border-radius: 8px;
   display: flex;
   flex-direction: column;
@@ -50,7 +50,7 @@ export const Heading = styled.p`
   font-size: 16px;
   font-weight: 600;
   line-height: 24px;
-  color: #1A202C;
+  color: #1a202c;
   margin: 0;
 `;
 
@@ -58,7 +58,7 @@ export const Description = styled.p`
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  color: #3D4759;
+  color: #3d4759;
   margin: 0;
   overflow: hidden;
   display: -webkit-box;
@@ -69,7 +69,7 @@ export const Description = styled.p`
 export const Divider = styled.div`
   width: 100%;
   height: 0;
-  border-top: 1px dashed #CBD5E0;
+  border-top: 1px dashed #cbd5e0;
 `;
 
 export const MetricsRow = styled.div`
@@ -95,7 +95,7 @@ export const MetricValue = styled.span`
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const ChevronButton = styled.div`

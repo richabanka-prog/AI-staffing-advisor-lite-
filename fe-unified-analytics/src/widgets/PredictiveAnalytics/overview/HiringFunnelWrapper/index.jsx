@@ -34,14 +34,7 @@ const MANAGER_GROUP_BY_OPTIONS = [
 // Use the same chart construction as analytics - no modifications needed
 // The chart will show labels on left, bars in middle, and stats on right
 
-const HiringFunnelWrapper = ({
-  data,
-  config,
-  filters,
-  widgetId,
-  onFilterChange,
-  suggestions,
-}) => {
+const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, suggestions }) => {
   // State for Show Backfill checkbox
   const [showBackfill, setShowBackfill] = useState(true);
 
@@ -52,15 +45,11 @@ const HiringFunnelWrapper = ({
   }, [filters, widgetId]);
 
   const groupByOptions = useMemo(() => {
-    return isManagerView
-      ? MANAGER_GROUP_BY_OPTIONS
-      : RECRUITER_GROUP_BY_OPTIONS;
+    return isManagerView ? MANAGER_GROUP_BY_OPTIONS : RECRUITER_GROUP_BY_OPTIONS;
   }, [isManagerView]);
   // Initialize groupBy from filters prop if available (e.g., hiringFunnelGroupBy), otherwise use default
   const [groupBy, setGroupBy] = useState(() => {
-    const options = isManagerView
-      ? MANAGER_GROUP_BY_OPTIONS
-      : RECRUITER_GROUP_BY_OPTIONS;
+    const options = isManagerView ? MANAGER_GROUP_BY_OPTIONS : RECRUITER_GROUP_BY_OPTIONS;
     // Check if there's a groupBy in filters prop
     if (filters?.groupBy) {
       const optionFromProps = options.find((opt) => opt.id === filters.groupBy);
@@ -73,16 +62,12 @@ const HiringFunnelWrapper = ({
 
   // Update groupBy when view type changes, but preserve selection if valid
   useEffect(() => {
-    const options = isManagerView
-      ? MANAGER_GROUP_BY_OPTIONS
-      : RECRUITER_GROUP_BY_OPTIONS;
+    const options = isManagerView ? MANAGER_GROUP_BY_OPTIONS : RECRUITER_GROUP_BY_OPTIONS;
     const currentOption = options.find((opt) => opt.id === groupBy?.id);
     if (!currentOption) {
       // Current selection is invalid, check if there's one in filters prop
       if (filters?.groupBy) {
-        const optionFromProps = options.find(
-          (opt) => opt.id === filters.groupBy,
-        );
+        const optionFromProps = options.find((opt) => opt.id === filters.groupBy);
         if (optionFromProps) {
           setGroupBy(optionFromProps);
           return;
@@ -197,15 +182,14 @@ const HiringFunnelWrapper = ({
       if (currentFilterValue === null || currentFilterValue === undefined) {
         // Filter is cleared, set to "All" option
         const allOption =
-          secondDropdownOptions.find((opt) => opt.isAllOption) ||
-          secondDropdownOptions[0];
+          secondDropdownOptions.find((opt) => opt.isAllOption) || secondDropdownOptions[0];
         setSecondFilter(allOption);
       } else {
         // Filter has a value, find and set the matching option
         const matchingOption = findMatchingOption(
           secondDropdownOptions,
           filterKey,
-          currentFilterValue,
+          currentFilterValue
         );
         if (matchingOption) {
           setSecondFilter(matchingOption);
@@ -214,15 +198,12 @@ const HiringFunnelWrapper = ({
     } else if (currentFilterValue && secondDropdownOptions?.length > 0) {
       // Filter value hasn't changed, but options might have loaded - try to find matching option
       // This handles the case when suggestions load after a filter was set
-      const currentOptionMatchValue = getCurrentOptionMatchValue(
-        secondFilter,
-        filterKey,
-      );
+      const currentOptionMatchValue = getCurrentOptionMatchValue(secondFilter, filterKey);
       if (currentOptionMatchValue !== currentFilterValue) {
         const matchingOption = findMatchingOption(
           secondDropdownOptions,
           filterKey,
-          currentFilterValue,
+          currentFilterValue
         );
         if (matchingOption) {
           setSecondFilter(matchingOption);
@@ -248,7 +229,7 @@ const HiringFunnelWrapper = ({
           const matchingOption = findMatchingOption(
             secondDropdownOptions,
             filterKey,
-            filterValueFromProps,
+            filterValueFromProps
           );
           if (matchingOption) {
             setSecondFilter(matchingOption);
@@ -259,8 +240,7 @@ const HiringFunnelWrapper = ({
 
         // No filter in props, select "All [option]" (first option) when groupBy changes
         const allOption =
-          secondDropdownOptions.find((opt) => opt.isAllOption) ||
-          secondDropdownOptions[0];
+          secondDropdownOptions.find((opt) => opt.isAllOption) || secondDropdownOptions[0];
         setSecondFilter(allOption);
 
         // Clear the filter when "All" is selected - this triggers API call
@@ -281,7 +261,7 @@ const HiringFunnelWrapper = ({
         const matchingOption = findMatchingOption(
           secondDropdownOptions,
           filterKey,
-          filterValueFromProps,
+          filterValueFromProps
         );
         if (matchingOption) {
           setSecondFilter(matchingOption);
@@ -292,8 +272,7 @@ const HiringFunnelWrapper = ({
 
       // No filter in props, default to "All"
       const allOption =
-        secondDropdownOptions.find((opt) => opt.isAllOption) ||
-        secondDropdownOptions[0];
+        secondDropdownOptions.find((opt) => opt.isAllOption) || secondDropdownOptions[0];
       setSecondFilter(allOption);
     }
   }, [groupBy.id]); // Removed secondDropdownOptions from dependencies to prevent unnecessary resets

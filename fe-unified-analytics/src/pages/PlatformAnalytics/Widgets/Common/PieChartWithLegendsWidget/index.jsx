@@ -58,7 +58,6 @@ const PieChartWithLegendsWidget = ({
     return parseData(data, config, selection);
   }, [data, config, selection]);
 
-
   const isEmptyData = !parsedData?.length || parsedData?.every((item) => !item.value);
 
   const chartOptions = useMemo(() => {
@@ -79,7 +78,6 @@ const PieChartWithLegendsWidget = ({
         value: updatedDropdownValue?.key || updatedDropdownValue?.value,
       });
     }
-
   };
 
   useEffect(() => {

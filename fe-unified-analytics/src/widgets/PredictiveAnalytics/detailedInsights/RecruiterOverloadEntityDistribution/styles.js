@@ -3,13 +3,13 @@ import styled from "styled-components";
 export const RecruiterOverloadEntityDistributionChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "1.5rem")};
   padding: 0.8rem 1rem;
   background: #ffffff;
   height: 100%;
   flex: 1;
   border-radius: 12px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
 `;
 export const Header = styled.div`
   width: 100%;
@@ -19,7 +19,7 @@ export const Header = styled.div`
 `;
 export const ContentContainer = styled.div`
   display: flex;
-  flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
+  flex-direction: ${(props) => (props.orientation === "horizontal" ? "row" : "column")};
   align-items: center;
   gap: 1rem;
   justify-content: center;
@@ -49,7 +49,7 @@ export const Label = styled.div`
   white-space: nowrap;
 `;
 export const InnerText = styled.div`
-  color: #252F3F;
+  color: #252f3f;
   font-weight: 600;
   font-size: 14px;
   font-family: "San Francisco";
@@ -57,10 +57,10 @@ export const InnerText = styled.div`
   flex-direction: column;
   align-items: center;
   gap: 0.2rem;
-`
+`;
 export const InnerTextLabel = styled.p`
-  color: #3D4759;
+  color: #3d4759;
   font-weight: 400;
   font-size: 12px;
   font-family: "San Francisco";
-`
+`;

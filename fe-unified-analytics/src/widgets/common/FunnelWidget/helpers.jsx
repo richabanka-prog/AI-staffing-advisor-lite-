@@ -22,7 +22,7 @@ const COMPLETE_DATA_COLORS = [
 ];
 
 export const getTitleStyles = (count, size) => {
-  if (count <= 4) return {}
+  if (count <= 4) return {};
   return {
     overflow: "hidden",
     wordBreak: "break-all",
@@ -30,7 +30,7 @@ export const getTitleStyles = (count, size) => {
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
   };
-}
+};
 
 export const getOptionsFromFilters = ({ filters, filter }) => {
   const optionsString = filters?.[filter?.optionsKey] || "";
@@ -39,11 +39,11 @@ export const getOptionsFromFilters = ({ filters, filter }) => {
   if (!parsed || !parsed?.length) return [filter?.defaultOption];
   const options = [
     ...(filter?.defaultOption ? [filter?.defaultOption] : []),
-    ...parsed.map(item => ({
+    ...parsed.map((item) => ({
       key: item,
       display: item,
     })),
-  ]
+  ];
   return options;
 };
 
@@ -53,7 +53,6 @@ export const parseFunnelData = ({ data, config, sortOrder }) => {
   if (sortOrder) {
     const customSortOrder = sortOrder.split(",");
 
-
     data.sort((a, b) => {
       const titleA = a[dataConfig.titleKey];
       const titleB = b[dataConfig.titleKey];
@@ -62,26 +61,34 @@ export const parseFunnelData = ({ data, config, sortOrder }) => {
       return indexA - indexB;
     });
   }
-  const dataToParse = !!config?.parseDiffFromPrevious ? data.filter(item => item[config.prevCurrentKey] === "Current") : data;
+  const dataToParse = !!config?.parseDiffFromPrevious
+    ? data.filter((item) => item[config.prevCurrentKey] === "Current")
+    : data;
   const dropSuffix = dataConfig.dropSuffix || "drop";
   const diffSuffix = dataConfig.diffSuffix || "from previous period";
   return {
     stats: dataToParse.map((item) => {
-      const value = formatNumberThousandSeparatedWithoutCurrency(item[dataConfig.statKey], "standard")
+      const value = formatNumberThousandSeparatedWithoutCurrency(
+        item[dataConfig.statKey],
+        "standard"
+      );
       const drop = (() => {
-        if (!item[dataConfig.dropKey]) return null
-        if (item[dataConfig.dropKey].toLocaleLowerCase().includes("no drop")) return item[dataConfig.dropKey]
-        return `${item[dataConfig.dropKey]} ${dropSuffix}`
-      })()
+        if (!item[dataConfig.dropKey]) return null;
+        if (item[dataConfig.dropKey].toLocaleLowerCase().includes("no drop"))
+          return item[dataConfig.dropKey];
+        return `${item[dataConfig.dropKey]} ${dropSuffix}`;
+      })();
       return {
         title: item[dataConfig.titleKey],
         value,
         drop,
-        diff: !!config?.parseDiffFromPrevious ? formatDiff({
-          diff: getDiffValue(item[dataConfig.diffKey]),
-          suffix: diffSuffix,
-        }) : null,
-      }
+        diff: !!config?.parseDiffFromPrevious
+          ? formatDiff({
+              diff: getDiffValue(item[dataConfig.diffKey]),
+              suffix: diffSuffix,
+            })
+          : null,
+      };
     }),
     parsedData: dataToParse.map((item) => ({
       name: item[dataConfig.titleKey],
@@ -101,14 +108,16 @@ const getSeriesData = (data, config) => {
 
   const entries = [
     ...data.map((item) => ({
-      y: !config?.showLogScale ? item.value + (seriesMaxValue / 5) : Math.max(0.02, item.value),
+      y: !config?.showLogScale ? item.value + seriesMaxValue / 5 : Math.max(0.02, item.value),
       name: item.name,
     })),
     {
-      y: !config?.showLogScale ? data[data.length - 1].value + (seriesMaxValue / 5) : Math.max(0.02, data[data.length - 1].value),
+      y: !config?.showLogScale
+        ? data[data.length - 1].value + seriesMaxValue / 5
+        : Math.max(0.02, data[data.length - 1].value),
       name: data[data.length - 1].name,
     },
-  ]
+  ];
 
   let seriesData = [
     {
@@ -117,10 +126,7 @@ const getSeriesData = (data, config) => {
       zoneAxis: "x",
       zones: data.map((_, index) => ({
         value: index + 1,
-        color:
-          data.length <= 4
-            ? PARTIAL_DATA_COLORS[index]
-            : COMPLETE_DATA_COLORS[index],
+        color: data.length <= 4 ? PARTIAL_DATA_COLORS[index] : COMPLETE_DATA_COLORS[index],
       })),
       states: {
         inactive: {
@@ -134,14 +140,14 @@ const getSeriesData = (data, config) => {
     {
       type: "areaspline",
       name: "Shadow",
-      data: entries.map(entry => {
-        const y = entry.y
+      data: entries.map((entry) => {
+        const y = entry.y;
         return {
           ...entry,
-          y: seriesMaxValue / 10
-        }
+          y: seriesMaxValue / 10,
+        };
       }),
-      fillColor: '#4F5BC0',
+      fillColor: "#4F5BC0",
       fillOpacity: 0.3,
       opacity: 0.3,
       lineWidth: 0,
@@ -154,10 +160,9 @@ const getSeriesData = (data, config) => {
           opacity: 0.3,
         },
       },
-
     },
     ...seriesData,
-  ]
+  ];
 
   return seriesData;
 };
@@ -174,9 +179,9 @@ export const constructChart = ({ data, config, onLoad }) => {
       plotBorderWidth: 0,
       events: {
         render() {
-          onLoad(this.plotSizeX)
+          onLoad(this.plotSizeX);
         },
-      }
+      },
     },
     title: {
       text: "",
@@ -213,12 +218,14 @@ export const constructChart = ({ data, config, onLoad }) => {
       followPointer: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const key = this.key
-        const value = data.find(item => item.name === key).value
+        const key = this.key;
+        const value = data.find((item) => item.name === key).value;
         return renderToStaticMarkup(
           <ChartTooltip
             title={key}
-            label={formatNumberThousandSeparatedWithoutCurrency(config?.showLogScale ? this.y === 0.02 ? 0 : this.y : value)}
+            label={formatNumberThousandSeparatedWithoutCurrency(
+              config?.showLogScale ? (this.y === 0.02 ? 0 : this.y) : value
+            )}
           />
         );
       },
@@ -228,7 +235,7 @@ export const constructChart = ({ data, config, onLoad }) => {
     },
     plotOptions: {
       series: {
-        stacking: 'normal',
+        stacking: "normal",
       },
       areaspline: {
         marker: {
@@ -245,10 +252,7 @@ export const isNullData = (data, config) => {
     return true;
   }
 
-  const funnelValues = data.map(
-    (item) =>
-      item[config?.["dataConfig"]?.statKey]
-  );
+  const funnelValues = data.map((item) => item[config?.["dataConfig"]?.statKey]);
 
   const allValuesNull = funnelValues.every(
     (value) => value === 0 || value === null || value === undefined

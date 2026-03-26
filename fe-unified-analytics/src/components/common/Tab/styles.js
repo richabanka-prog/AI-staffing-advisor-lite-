@@ -2,7 +2,7 @@ import styled, { css } from "styled-components";
 
 export const TabContainer = styled.div`
   display: flex;
-  background-color: #E2E8F0;
+  background-color: #e2e8f0;
 
   a {
     text-decoration: none;
@@ -15,14 +15,9 @@ export const Option = styled.div`
   font-size: 1rem;
   font-weight: 500;
   background-color: #ffffff;
-  color: ${(props) =>
-    props.active ? "#283593" : props.disabled ? "#252F3F66" : "#252F3F"};
+  color: ${(props) => (props.active ? "#283593" : props.disabled ? "#252F3F66" : "#252F3F")};
   border-bottom: ${(props) =>
-    props.active
-      ? "2px solid #283593"
-      : props.disabled
-        ? "none"
-        : "2px solid #FFFFFF"};
+    props.active ? "2px solid #283593" : props.disabled ? "none" : "2px solid #FFFFFF"};
   cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
   display: flex;
   align-items: center;
@@ -31,8 +26,7 @@ export const Option = styled.div`
 
   &:hover {
     background-color: #edf2f7;
-    border-bottom: ${(props) =>
-    props.active ? "2px solid #283593" : "2px solid #EDF2F7"};
+    border-bottom: ${(props) => (props.active ? "2px solid #283593" : "2px solid #EDF2F7")};
   }
   ${(props) =>
     props.tabOptionStyle &&

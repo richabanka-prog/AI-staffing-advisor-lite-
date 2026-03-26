@@ -77,7 +77,7 @@ export const constructBarChart = ({ data, config }) => {
             fontSize: "11px",
             color: "#6E78D9",
           },
-          formatter: function() {
+          formatter: function () {
             return formatNumberThousandSeparatedWithoutCurrency(this.y, "compact");
           },
         },

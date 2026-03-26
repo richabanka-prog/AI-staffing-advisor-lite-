@@ -22,8 +22,8 @@ export const Header = styled.div`
 `;
 export const TitleContainer = styled.div`
   display: flex;
-  align-items: ${(props) => props.isMultiple ? "flex-start" : "center"};
-  flex-direction: ${(props) => props.isMultiple ? "column" : "row"};
+  align-items: ${(props) => (props.isMultiple ? "flex-start" : "center")};
+  flex-direction: ${(props) => (props.isMultiple ? "column" : "row")};
   gap: 1rem;
 `;
 export const DropdownContainer = styled.div`

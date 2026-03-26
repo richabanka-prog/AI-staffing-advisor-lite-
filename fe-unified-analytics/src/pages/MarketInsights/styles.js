@@ -38,10 +38,10 @@ export const Filters = styled.div`
 `;
 
 export const Label = styled.span`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 0.8rem;
   font-weight: 600;
-  background-color: #E2E8F0;
+  background-color: #e2e8f0;
   padding: 0.5rem 1rem;
   border-radius: 0.8rem;
 `;
@@ -58,7 +58,7 @@ export const TabsContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   margin-bottom: 1rem;
-  border-bottom: 1px solid #CBD5E0;
+  border-bottom: 1px solid #cbd5e0;
 
   ${TabContainer} {
     background-color: inherit;
@@ -67,7 +67,7 @@ export const TabsContainer = styled.div`
 
   ${Option} {
     background-color: inherit;
-   padding: 0.5rem 1rem 0.5rem 0;
+    padding: 0.5rem 1rem 0.5rem 0;
   }
 
   a {
@@ -82,14 +82,14 @@ export const Body = styled.div`
   height: 100%;
   overflow-y: scroll;
   position: relative;
-`
+`;
 export const Row = styled.div`
   display: flex;
   gap: 1.5rem;
 
   & > * {
     width: 100%;
-    min-height: ${({ size }) => size === "small" ? "350px" : "450px"};
+    min-height: ${({ size }) => (size === "small" ? "350px" : "450px")};
     height: 100%;
   }
 
@@ -111,4 +111,4 @@ export const LockedContainer = styled.div`
   top: 0;
   left: 0;
   background-color: rgba(256, 256, 256, 0.9);
-`
+`;

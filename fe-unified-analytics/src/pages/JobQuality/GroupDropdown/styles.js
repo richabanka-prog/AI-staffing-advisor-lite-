@@ -4,10 +4,10 @@ export const GroupDropdownContainer = styled.div`
   display: flex;
   flex-direction: column;
   padding: 0.2rem;
-  box-shadow: 0px 2px 4px -2px #1018280F;
-  border: 1px solid #E2E8F0;
-  background: #FFFFFF;
-`
+  box-shadow: 0px 2px 4px -2px #1018280f;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+`;
 export const Option = styled.div`
   display: flex;
   align-items: center;
@@ -21,6 +21,6 @@ export const Option = styled.div`
   cursor: pointer;
 
   &:hover {
-    background-color: #D8DDFF;
+    background-color: #d8ddff;
   }
-`
+`;

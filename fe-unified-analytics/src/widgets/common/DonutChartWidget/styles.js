@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const DonutChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "1.5rem")};
   padding: 1rem 1.5rem;
   background: #ffffff;
   height: 100%;
@@ -18,7 +18,7 @@ export const Header = styled.div`
 `;
 export const Body = styled.div`
   display: flex;
-  flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
+  flex-direction: ${(props) => (props.orientation === "horizontal" ? "row" : "column")};
   align-items: center;
   gap: 1rem;
   justify-content: center;
@@ -51,14 +51,14 @@ export const InnerTextContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-`
+`;
 export const InnerText = styled.p`
-  color: #1A202C;
+  color: #1a202c;
   font-weight: 700;
   font-size: 1.3rem;
   font-family: "San Francisco";
   text-align: center;
-`
+`;
 
 export const SubInnerText = styled.p`
   color: rgb(113, 128, 150);
@@ -67,7 +67,7 @@ export const SubInnerText = styled.p`
   word-wrap: break-word;
   font-family: "San Francisco";
   text-align: center;
-`
+`;
 export const CustomLegendsContainer = styled.div`
   display: flex;
   flex-direction: column;

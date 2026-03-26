@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 import {
   DropdownDiv,
@@ -6,11 +6,11 @@ import {
   DashboardName,
   OptionContainer,
   Text,
-  TextContainer
+  TextContainer,
 } from "./styles";
 
 import Icon from "../../../../../../components/common/Icon";
-import Tooltip from '../../../../../../components/common/Tooltip';
+import Tooltip from "../../../../../../components/common/Tooltip";
 
 const Option = ({
   expandPosition,
@@ -21,7 +21,7 @@ const Option = ({
   expandableOptions = [],
   isExpanded = true,
   onSelectExpandedOption,
-  onClick
+  onClick,
 }) => {
   const [isHovering, toggleHovering] = useState(false);
 
@@ -33,55 +33,45 @@ const Option = ({
       isExpanded={isExpanded}
       onClick={() => {
         if (!expandable) {
-          onClick()
+          onClick();
         }
       }}
     >
-      <Tooltip text={!isExpanded ? text : ""} position='right'>
+      <Tooltip text={!isExpanded ? text : ""} position="right">
         {/* <Icon name={(active) ? hoverIcon : icon} alt={icon} height="18" width="18" /> */}
-        {
-          isExpanded && (
-            <TextContainer>
-              <Text active={active}>{text}</Text>
-              {
-                (!!expandable && !!expandableOptions?.length) && <Icon name="chevron-down" />
-              }
-            </TextContainer>
-          )
-        }
-        {
-          (!!isLocked && isExpanded) && <Icon name="lock" />
-        }
-        {
-          (!!expandable && !!expandableOptions?.length && isHovering) && (
-            <DropdownDiv expandPosition={expandPosition}>
-              {expandableOptions.map((opt) => (
-                <DashboardDiv
-                  key={opt.name || opt.label}
-                  selected={opt.isActive}
-                  onClick={() => {
-                    onSelectExpandedOption(opt, text)
-                    toggleHovering(false)
-                  }}
-                >
-                  {/* <Icon
+        {isExpanded && (
+          <TextContainer>
+            <Text active={active}>{text}</Text>
+            {!!expandable && !!expandableOptions?.length && <Icon name="chevron-down" />}
+          </TextContainer>
+        )}
+        {!!isLocked && isExpanded && <Icon name="lock" />}
+        {!!expandable && !!expandableOptions?.length && isHovering && (
+          <DropdownDiv expandPosition={expandPosition}>
+            {expandableOptions.map((opt) => (
+              <DashboardDiv
+                key={opt.name || opt.label}
+                selected={opt.isActive}
+                onClick={() => {
+                  onSelectExpandedOption(opt, text);
+                  toggleHovering(false);
+                }}
+              >
+                {/* <Icon
                     name={
                       opt.iconName
                         ? opt.iconName
                         : "custom-dashboard"
                     }
                   /> */}
-                  <DashboardName selected={opt.isActive}>
-                    {opt.label}
-                  </DashboardName>
-                </DashboardDiv>
-              ))}
-            </DropdownDiv>
-          )
-        }
+                <DashboardName selected={opt.isActive}>{opt.label}</DashboardName>
+              </DashboardDiv>
+            ))}
+          </DropdownDiv>
+        )}
       </Tooltip>
     </OptionContainer>
   );
-}
+};
 
 export default Option;

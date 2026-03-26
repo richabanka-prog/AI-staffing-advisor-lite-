@@ -14,26 +14,26 @@ const gradient = {
 
 // Add this function to helpers.jsx
 export const getListData = (data, config) => {
-   if (!data?.length || !config?.showList || !config?.listConfig) return [];
-   
-   const lastDataPoint = data[data.length - 1];
-   
-   return config.listConfig.map(item => ({
-     label: item.label,
-     value: `${lastDataPoint.listData[item.key]}${item.unit || ''}`
-   }));
- };
- 
- // Update getScore function
- export const getScore = (data, config) => {
-   if (!data?.length || !config) return null;
-   
-   const average = data.reduce((sum, item) => sum + item[config.yAxisKey], 0) / data.length;
-   return {
-     value: `${Math.round(average)}${config.scoreUnit || ''}`,
-     label: config?.scoreLabel,
-   };
- };
+  if (!data?.length || !config?.showList || !config?.listConfig) return [];
+
+  const lastDataPoint = data[data.length - 1];
+
+  return config.listConfig.map((item) => ({
+    label: item.label,
+    value: `${lastDataPoint.listData[item.key]}${item.unit || ""}`,
+  }));
+};
+
+// Update getScore function
+export const getScore = (data, config) => {
+  if (!data?.length || !config) return null;
+
+  const average = data.reduce((sum, item) => sum + item[config.yAxisKey], 0) / data.length;
+  return {
+    value: `${Math.round(average)}${config.scoreUnit || ""}`,
+    label: config?.scoreLabel,
+  };
+};
 
 export const constructChart = (data, config) => {
   if (!data?.length || !config) return null;
@@ -42,8 +42,8 @@ export const constructChart = (data, config) => {
     chart: {
       type: "spline",
       height: config?.chartHeight || 220,
-      backgroundColor: 'transparent',
-      spacingBottom: 20, 
+      backgroundColor: "transparent",
+      spacingBottom: 20,
       spacingLeft: 20,
       spacingRight: 20,
       spacingTop: 20,
@@ -85,12 +85,7 @@ export const constructChart = (data, config) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        return renderToStaticMarkup(
-          <ChartTooltip
-            title={`Day ${this.x}`}
-            label={`${this.y}%`}
-          />
-        );
+        return renderToStaticMarkup(<ChartTooltip title={`Day ${this.x}`} label={`${this.y}%`} />);
       },
     },
     legend: {

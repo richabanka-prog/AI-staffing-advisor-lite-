@@ -2,45 +2,43 @@ import { GLOBAL_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../../constants
 import { JOBGROUP_GROUP } from "../constants";
 import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../helpers";
 
-const JOB_AGGREGATED_JOB_SCORE_WIDGET_IDENTIFIER = "quality_of_jobs_detailed_insights_job_level_score"
+const JOB_AGGREGATED_JOB_SCORE_WIDGET_IDENTIFIER =
+  "quality_of_jobs_detailed_insights_job_level_score";
 
 export const getWidgetId = ({ widgets, widgetId }) => {
-  const mainWidget = widgets?.find(item => item.widgetId.startsWith(JOB_QUALITY_WIDGET_IDENTIFIER))
-  const widgetList = mainWidget?.detailedInsights || []
-  const id = widgetList.find(item => item.widgetId.startsWith(widgetId))?.widgetId
-  return id
-}
+  const mainWidget = widgets?.find((item) =>
+    item.widgetId.startsWith(JOB_QUALITY_WIDGET_IDENTIFIER)
+  );
+  const widgetList = mainWidget?.detailedInsights || [];
+  const id = widgetList.find((item) => item.widgetId.startsWith(widgetId))?.widgetId;
+  return id;
+};
 
-export const buildPayload = ({
-  filters,
-  type,
-  widgets,
-  entityId,
-  enabled
-}) => {
-  if (!filters) return null
+export const buildPayload = ({ filters, type, widgets, entityId, enabled }) => {
+  if (!filters) return null;
 
-  const { dashboardId, filterId, ...filtersWithoutDb } = filters
-  const productId = PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey
-  const keys = [
-    ...Object.values(GLOBAL_FILTER_KEYS),
-    "useOldNewTable"
-  ]
+  const { dashboardId, filterId, ...filtersWithoutDb } = filters;
+  const productId = PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey;
+  const keys = [...Object.values(GLOBAL_FILTER_KEYS), "useOldNewTable"];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filtersWithoutDb[key]) {
-      acc[key] = filtersWithoutDb[key]
+      acc[key] = filtersWithoutDb[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
-  const idKey = type === JOBGROUP_GROUP ? GLOBAL_FILTER_KEYS.JOB_GROUP_ID : GLOBAL_FILTER_KEYS.CAMPAIGN_ID
-  filterMap[idKey] = entityId
-  const payload = { filters: filterMap }
+  const idKey =
+    type === JOBGROUP_GROUP ? GLOBAL_FILTER_KEYS.JOB_GROUP_ID : GLOBAL_FILTER_KEYS.CAMPAIGN_ID;
+  filterMap[idKey] = entityId;
+  const payload = { filters: filterMap };
 
-  const widgetIdentifier = getWidgetId({ widgets, widgetId: JOB_AGGREGATED_JOB_SCORE_WIDGET_IDENTIFIER })
+  const widgetIdentifier = getWidgetId({
+    widgets,
+    widgetId: JOB_AGGREGATED_JOB_SCORE_WIDGET_IDENTIFIER,
+  });
 
-  const queryKey = [widgetIdentifier, filterMap]
+  const queryKey = [widgetIdentifier, filterMap];
 
   return {
     queryKey,
@@ -48,5 +46,5 @@ export const buildPayload = ({
     apiIdentifier: widgetIdentifier,
     enabled,
     productId,
-  }
-}
+  };
+};

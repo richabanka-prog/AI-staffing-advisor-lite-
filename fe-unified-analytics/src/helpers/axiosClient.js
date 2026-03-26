@@ -7,9 +7,7 @@ import {
   refreshAndRefetchAccessToken,
 } from "./authHelpers";
 import { getItemFromLocalStorage } from "./localStorageHelpers";
-import {
-  LOCAL_STORAGE_KEYS,
-} from "../constants/AppConstants";
+import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 
 export const userClient = axios.create({
   baseURL: "/user/v1",
@@ -61,11 +59,7 @@ userClient.interceptors.response.use(
   }
 );
 
-[
-  unifiedServiceClient,
-  campaignManagementClient,
-  jobLocationServiceClient,
-].map(client => {
+[unifiedServiceClient, campaignManagementClient, jobLocationServiceClient].map((client) => {
   client.interceptors.response.use(
     (response) => response,
     (error) => {
@@ -79,4 +73,4 @@ userClient.interceptors.response.use(
       return Promise.reject(error);
     }
   );
-})
+});

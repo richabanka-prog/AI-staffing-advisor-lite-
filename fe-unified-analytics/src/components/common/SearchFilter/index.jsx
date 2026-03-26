@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from "react";
 
 import {
   SearchFilterContainer,
@@ -9,10 +9,10 @@ import {
   OptionText,
   EmptySearchResult,
   ExpandableOption,
-} from './styles'
+} from "./styles";
 
-import Icon from "../Icon"
-import useOnClickOutside from '../../../utils/useOnClickOutside';
+import Icon from "../Icon";
+import useOnClickOutside from "../../../utils/useOnClickOutside";
 
 const SearchFilter = ({
   options,
@@ -24,23 +24,25 @@ const SearchFilter = ({
   onClose,
   ...props
 }) => {
-  const [searchValue, setSearchValue] = useState("")
-  const [isExpanded, setIsExpanded] = useState(false)
-  const wrapperRef = useRef(null)
+  const [searchValue, setSearchValue] = useState("");
+  const [isExpanded, setIsExpanded] = useState(false);
+  const wrapperRef = useRef(null);
 
   const filteredOptions = useMemo(() => {
-    if (!searchValue) return options
+    if (!searchValue) return options;
 
-    return options.filter(option => option[valueKey].toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
-  }, [searchValue, options])
+    return options.filter((option) =>
+      option[valueKey].toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())
+    );
+  }, [searchValue, options]);
 
   const handleInputChange = (e) => {
-    setSearchValue(e.target.value)
-  }
+    setSearchValue(e.target.value);
+  };
 
   const handleOptionClick = (option) => {
-    onSelect(option)
-  }
+    onSelect(option);
+  };
 
   useOnClickOutside(wrapperRef, () => {
     onClose();
@@ -64,46 +66,42 @@ const SearchFilter = ({
               key={JSON.stringify(option)}
               onClick={() => {
                 if (option?.expandable) {
-                  console.log("expandable")
-                  setIsExpanded(!isExpanded)
+                  console.log("expandable");
+                  setIsExpanded(!isExpanded);
                 } else {
-                  handleOptionClick(option)
+                  handleOptionClick(option);
                 }
               }}
             >
               <OptionText>{option[valueKey]}</OptionText>
-              {
-                !!option?.expandable && (
-                  <Icon name="arrow-right" />
-                )
-              }
+              {!!option?.expandable && <Icon name="arrow-right" />}
               {isExpanded && option?.expandable && (
                 <ExpandableOption
                   style={{
-                    position: 'fixed',
+                    position: "fixed",
                     left: wrapperRef.current
                       ? wrapperRef.current.getBoundingClientRect().right + 8
-                      : '0px',
+                      : "0px",
                     top: wrapperRef.current
                       ? wrapperRef.current.getBoundingClientRect().top
-                      : '0px',
-                    maxWidth: '10rem',
-                    background: '#fff',
+                      : "0px",
+                    maxWidth: "10rem",
+                    background: "#fff",
                     zIndex: 9999,
-                    height: '110px',
-                    boxShadow: '0px 5px 5px 0px #00000033',
+                    height: "110px",
+                    boxShadow: "0px 5px 5px 0px #00000033",
                     // boxShadow: '0px 3px 14px 0px #0000001F',
                     // boxShadow: '0px 8px 10px 0px #00000024',
                   }}
                 >
-                  <DropdownOptions style={{ maxHeight: '16rem', overflowY: 'auto' }}>
+                  <DropdownOptions style={{ maxHeight: "16rem", overflowY: "auto" }}>
                     {option?.options?.length > 0 ? (
                       option.options.map((opt) => (
                         <Option
                           key={JSON.stringify(opt)}
                           onClick={(e) => {
-                            e.stopPropagation()
-                            handleOptionClick(opt)
+                            e.stopPropagation();
+                            handleOptionClick(opt);
                           }}
                         >
                           <OptionText>{opt[valueKey]}</OptionText>
@@ -123,6 +121,6 @@ const SearchFilter = ({
       </DropdownOptions>
     </SearchFilterContainer>
   );
-}
+};
 
 export default SearchFilter;

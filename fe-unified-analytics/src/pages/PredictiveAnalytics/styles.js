@@ -20,13 +20,13 @@ export const PredictiveAnalyticsContainer = styled.div`
 export const TabsContainer = styled.div`
   display: flex;
   justify-content: space-between;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #e2e8f0;
 `;
 
 export const TabsWrapper = styled.div`
   display: flex;
   gap: 1rem;
-`
+`;
 
 export const Tab = styled.button`
   font-size: 14px;
@@ -34,22 +34,22 @@ export const Tab = styled.button`
   border: none;
   background: none;
   cursor: pointer;
-  color: ${props => props.isActive ? '#303F9F' : '#3D4759'};
-  font-weight: ${props => props.isActive ? '600' : '400'};
-  border-bottom: ${props => props.isActive ? '2px solid #303F9F' : 'none'};
+  color: ${(props) => (props.isActive ? "#303F9F" : "#3D4759")};
+  font-weight: ${(props) => (props.isActive ? "600" : "400")};
+  border-bottom: ${(props) => (props.isActive ? "2px solid #303F9F" : "none")};
 `;
 
 export const SettingPersonaWrapper = styled.div`
   display: flex;
   gap: 1rem;
-`
+`;
 
 export const Body = styled.div`
   height: 100%;
   flex: 1;
   /* overflow: auto; */
   /* padding-top: 1rem; */
-`
+`;
 
 export const WidgetLabelText = styled.p`
   color: #718096;
@@ -57,11 +57,11 @@ export const WidgetLabelText = styled.p`
   font-weight: 500;
   text-transform: capitalize;
   font-family: "San Francisco";
-`
+`;
 
 export const EmptyContainer = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100%;
-`
+`;

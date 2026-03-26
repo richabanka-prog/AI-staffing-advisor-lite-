@@ -5,7 +5,7 @@ export const ActiveInJourneyData = {
   diff: "25% from last month",
   diffValue: 25,
   showDiffIcon: true,
-}
+};
 
 export const FullJourneyHiresData = {
   title: "Full Journey Hires",
@@ -14,7 +14,7 @@ export const FullJourneyHiresData = {
   diff: "24% from last month",
   diffValue: 25,
   showDiffIcon: true,
-}
+};
 
 export const AvgTimeToHireData = {
   title: "Average E2E Time to Hire",
@@ -23,7 +23,7 @@ export const AvgTimeToHireData = {
   diff: "25% from last month",
   diffValue: 25,
   showDiffIcon: true,
-}
+};
 
 export const AITimeSavedData = {
   title: "AI Time Saved",
@@ -32,8 +32,7 @@ export const AITimeSavedData = {
   diff: "25% from last month",
   diffValue: 25,
   showDiffIcon: true,
-}
-
+};
 
 export const InterviewTimeSavedData = {
   title: "Interview Time Saved",
@@ -42,7 +41,7 @@ export const InterviewTimeSavedData = {
   diff: "15% from last month",
   diffValue: 25,
   showDiffIcon: true,
-}
+};
 
 export const SchedulingTimeSavedData = {
   title: "Scheduling Saved",
@@ -51,7 +50,7 @@ export const SchedulingTimeSavedData = {
   diff: "10% from last month",
   diffValue: 25,
   showDiffIcon: true,
-}
+};
 
 export const BotConversationsData = {
   title: "Bot Conversations",
@@ -60,7 +59,7 @@ export const BotConversationsData = {
   diff: "5% from last month",
   diffValue: 25,
   showDiffIcon: true,
-}
+};
 
 export const TotalSavingsData = {
   title: "Total AI Savings",
@@ -69,14 +68,15 @@ export const TotalSavingsData = {
   diff: "25% from last month",
   diffValue: 25,
   showDiffIcon: true,
-}
+};
 
 export const BiggestLeakConfig = {
   showTitle: true,
   title: "Biggest Leak",
   heroText: "46% drop at Screen → Interview",
   color: "rgb(239, 68, 68)",
-  subTitle: "Candidates contacted within 24 hours of screening are 3x more likely to complete AI interview. Current average gap: 3.2 days. Reducing to under 1 day could recover ~180 candidates/month.",
+  subTitle:
+    "Candidates contacted within 24 hours of screening are 3x more likely to complete AI interview. Current average gap: 3.2 days. Reducing to under 1 day could recover ~180 candidates/month.",
 };
 
 export const FullAIValueConfig = {
@@ -84,7 +84,8 @@ export const FullAIValueConfig = {
   title: "Full AI Value",
   color: "rgb(34, 197, 94)",
   heroText: "$3,810 saved per hire",
-  subTitle: "Full AI journey: 4.1% hire rate at $890/hire. Without AI: 1.3% at $4,700. For 350 monthly hires, the connected flow saves $1.33M/month."
+  subTitle:
+    "Full AI journey: 4.1% hire rate at $890/hire. Without AI: 1.3% at $4,700. For 350 monthly hires, the connected flow saves $1.33M/month.",
 };
 
 export const SpeedAdvantageConfig = {
@@ -92,7 +93,8 @@ export const SpeedAdvantageConfig = {
   title: "Speed Advantage",
   color: "rgb(67, 97, 238)",
   heroText: "73% faster",
-  subTitle: "Post-apply to scheduled interview takes 3.8 days with AI vs. 14 days with manual process. This speed advantage is strongest for RN roles (2.9 days AI vs. 16 days manual).",
+  subTitle:
+    "Post-apply to scheduled interview takes 3.8 days with AI vs. 14 days with manual process. This speed advantage is strongest for RN roles (2.9 days AI vs. 16 days manual).",
 };
 
 export const HiringFunnelData = [
@@ -186,7 +188,7 @@ export const StageDropOffAnalysisData = [
     title: "Show -> Hire",
     drop: 78,
   },
-]
+];
 
 export const StageDropOffAnalysisConfig = {
   showTitle: true,
@@ -242,14 +244,14 @@ export const TimeInStageData = [
     title: "Show -> Hire",
     days: 5,
   },
-]
+];
 
 export const TimeInStageConfig = {
   showTitle: true,
   title: "Time in Stage (days)",
   labelKey: "title",
   valueKey: "days",
-  label: "Days"
+  label: "Days",
 };
 
 export const SourceToHireJourneyData = {
@@ -297,7 +299,7 @@ export const SourceToHireJourneyData = {
     ["LinkedIn", "36 days", "3.1%", "$470", "$29", 1298, 223, 168],
     ["Indeed", "41 days", "1.9%", "$520", "$37", 892, 145, 108],
   ],
-}
+};
 
 export const BreadownByTableData = {
   title: "Breakdown",
@@ -346,26 +348,8 @@ export const BreadownByTableData = {
       "42 Days",
       "ICU RNs, OR Techs...",
     ],
-    [
-      "FL Health Fair",
-      51,
-      "589 (734)",
-      "80%",
-      "On-Track",
-      967,
-      "38 Days",
-      "ER Nurses",
-    ],
-    [
-      "Gulf Coast RN",
-      32,
-      "423 (567)",
-      "75%",
-      "Critical",
-      834,
-      "51 Days",
-      "ICU RNs, Med/Surg...",
-    ],
+    ["FL Health Fair", 51, "589 (734)", "80%", "On-Track", 967, "38 Days", "ER Nurses"],
+    ["Gulf Coast RN", 32, "423 (567)", "75%", "Critical", 834, "51 Days", "ICU RNs, Med/Surg..."],
     [
       "NC Health Unite",
       23,

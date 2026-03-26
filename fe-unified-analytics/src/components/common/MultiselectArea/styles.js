@@ -4,35 +4,35 @@ export const Container = styled.div`
   display: flex;
   justify-content: space-between;
   gap: 0.7rem;
-  border: 1px solid #CED4DA;
+  border: 1px solid #ced4da;
   padding: 0.5rem;
   max-height: 5rem;
   border-radius: 0.5rem;
   width: 100%;
   position: relative;
-`
+`;
 export const MultiselectContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
   flex: 1;
   position: relative;
-`
+`;
 export const ContentWrapper = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
   max-height: 5rem;
   overflow-y: scroll;
-`
+`;
 export const MultiselectItem = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
   padding: 0.5rem 0.7rem;
   border-radius: 1rem;
-  background-color: #ECEFF1;
-  color: #445A64;
+  background-color: #eceff1;
+  color: #445a64;
   font-weight: 400;
   font-size: 0.8rem;
   cursor: default;
@@ -48,7 +48,7 @@ export const SearchInput = styled.input`
   border: none;
   border-radius: 0.5rem;
   font-size: 0.9rem;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
 `;
 
 export const DropdownOptions = styled.div`
@@ -75,7 +75,7 @@ export const Option = styled.li`
   align-items: center;
   padding: 0.8rem 1rem;
   cursor: pointer;
-  background-color: #F6F6F6;
+  background-color: #f6f6f6;
 
   &:hover {
     background-color: #edf2f7;
@@ -83,7 +83,7 @@ export const Option = styled.li`
 `;
 export const EmptySearchResult = styled.p`
   padding: 0.5rem;
-  background-color: #F6F6F6;
+  background-color: #f6f6f6;
   height: 3rem;
   display: flex;
   justify-content: center;

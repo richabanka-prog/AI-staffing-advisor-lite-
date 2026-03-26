@@ -54,7 +54,7 @@ export const MANAGER_ORDER_BREAKDOWNS_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: OrderPerformanceBreakdownWidget,  // Add your component here
+  Component: OrderPerformanceBreakdownWidget, // Add your component here
   downloadedFileName: "ManagerOrderBreakdowns",
   config: CONFIG,
 };

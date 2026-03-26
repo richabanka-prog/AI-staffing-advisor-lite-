@@ -10,47 +10,47 @@ export const getOptionsFromFilters = ({ filters, filter }) => {
   if (!parsed || !parsed?.length) return [filter?.defaultOption];
   const options = [
     ...(filter?.defaultOption ? [filter?.defaultOption] : []),
-    ...parsed.map(item => ({
+    ...parsed.map((item) => ({
       key: item,
       display: item,
     })),
-  ]
+  ];
   return options;
 };
 
 const parseScore = (data, config) => {
   if (config?.scoreType === "percentage") {
-    const value = data[config.scoreKey] * 100
-    return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`
+    const value = data[config.scoreKey] * 100;
+    return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`;
   }
-  return formatNumberThousandSeparatedWithoutCurrency(data[config.scoreKey], "standard", 0, 0)
-}
+  return formatNumberThousandSeparatedWithoutCurrency(data[config.scoreKey], "standard", 0, 0);
+};
 
 const parseChartValues = (data, config) => {
   if (config?.scoreType === "percentage") {
-    return parseFloat(Number(data[config.scoreKey]).toFixed(2) * 100)
+    return parseFloat(Number(data[config.scoreKey]).toFixed(2) * 100);
   }
-  return parseFloat(Number(data[config.scoreKey],).toFixed(2))
-}
+  return parseFloat(Number(data[config.scoreKey]).toFixed(2));
+};
 
 export const getScore = (data, config) => {
-  if (!data?.length || !config) return null
+  if (!data?.length || !config) return null;
 
   if (!config?.scoreParseType) {
-    const lastObj = data.at(-1)
+    const lastObj = data.at(-1);
     return {
       value: parseScore(lastObj, config),
-      label: config.scoreLabel
-    }
+      label: config.scoreLabel,
+    };
   }
   if (config?.scoreParseType === "sum") {
-    const sum = data?.reduce((acc, item) => acc + parseChartValues(item, config), 0)
+    const sum = data?.reduce((acc, item) => acc + parseChartValues(item, config), 0);
     return {
       value: formatNumberThousandSeparatedWithoutCurrency(sum, "standard", 0, 0),
-      label: config.scoreLabel
-    }
+      label: config.scoreLabel,
+    };
   }
-}
+};
 
 export const parseData = ({ data, config, selection, filters }) => {
   if (!data?.length || !config) return null;
@@ -73,7 +73,7 @@ export const parseData = ({ data, config, selection, filters }) => {
 
   if (!!config?.valueKey) {
     return data
-      .filter(item => !!item?.[config?.labelKey])
+      .filter((item) => !!item?.[config?.labelKey])
       .map((item, index) => ({
         name: item?.[config?.labelKey],
         value: item?.[config?.valueKey],
@@ -82,7 +82,7 @@ export const parseData = ({ data, config, selection, filters }) => {
   }
 
   return data
-    .filter(item => !!item?.[config?.labelKey])
+    .filter((item) => !!item?.[config?.labelKey])
     .map((item, index) => ({
       name: item?.[config?.labelKey],
       value: item?.[selection?.metric?.key],
@@ -97,7 +97,7 @@ export const constructChart = (data, config) => {
     chart: {
       type: "pie",
       height: config?.chartHeight || 200,
-      width: config?.chartWidth || 200
+      width: config?.chartWidth || 200,
     },
     title: {
       text: null,
@@ -112,15 +112,11 @@ export const constructChart = (data, config) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const value = config?.valueType === "percentage" ?
-          `${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
-          : formatNumberThousandSeparatedWithoutCurrency(this.y)
-        return renderToStaticMarkup(
-          <ChartTooltip
-            title={this.key}
-            label={value}
-          />
-        );
+        const value =
+          config?.valueType === "percentage"
+            ? `${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
+            : formatNumberThousandSeparatedWithoutCurrency(this.y);
+        return renderToStaticMarkup(<ChartTooltip title={this.key} label={value} />);
       },
     },
     plotOptions: {

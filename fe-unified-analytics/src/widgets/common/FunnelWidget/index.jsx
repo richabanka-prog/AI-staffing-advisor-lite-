@@ -41,7 +41,7 @@ const FunnelWidget = ({
   filters,
   onFilterChange,
   onDetailedInisights,
-  onDownload
+  onDownload,
 }) => {
   const [selection, setSelection] = useState(null);
   const [chartWidth, setChartWidth] = useState(0);
@@ -68,7 +68,7 @@ const FunnelWidget = ({
 
   const handleFilterChange = (opt, filter) => {
     if (filter?.type !== "trigger") {
-      setSelection(sf => ({ ...sf, [filter?.name]: opt }));
+      setSelection((sf) => ({ ...sf, [filter?.name]: opt }));
     } else if (!!onFilterChange) {
       onFilterChange({
         field: filter?.updateKey,
@@ -81,31 +81,33 @@ const FunnelWidget = ({
     if (!!config && !!filters) {
       if (!!config?.filters?.length) {
         let newSelection = null;
-        config.filters.forEach(filter => {
+        config.filters.forEach((filter) => {
           if (filter?.type === "trigger") {
-            const triggerFilterOptions = !!filter?.getOptionsFromFilters ? getOptionsFromFilters({ filters, filter }) : filter?.options
-            const selected = triggerFilterOptions?.find(o => o?.key === filters[filter?.name] || o?.display === filters[filter?.name])
+            const triggerFilterOptions = !!filter?.getOptionsFromFilters
+              ? getOptionsFromFilters({ filters, filter })
+              : filter?.options;
+            const selected = triggerFilterOptions?.find(
+              (o) => o?.key === filters[filter?.name] || o?.display === filters[filter?.name]
+            );
             if (!!selected) {
-              newSelection = { ...newSelection, [filter?.name]: selected }
+              newSelection = { ...newSelection, [filter?.name]: selected };
             }
           }
-        })
-        setSelection(sf => ({ ...sf, ...newSelection }));
+        });
+        setSelection((sf) => ({ ...sf, ...newSelection }));
       }
     }
-  }, [JSON.stringify(filters), JSON.stringify(config)])
+  }, [JSON.stringify(filters), JSON.stringify(config)]);
 
-  const statWidth = (chartWidth / chartData?.stats?.length)
+  const statWidth = chartWidth / chartData?.stats?.length;
 
   return (
     <FunnelWidgetContainer>
       <Header>
         <TitleContainer>
-          {
-            !!config?.showTitle && <Title text={config.title} />
-          }
-          {
-            !!config?.filters?.length && config.filters.map((filter) => (
+          {!!config?.showTitle && <Title text={config.title} />}
+          {!!config?.filters?.length &&
+            config.filters.map((filter) => (
               <Dropdown
                 key={filter?.name}
                 options={filter?.options || getOptionsFromFilters({ filters, filter })}
@@ -114,82 +116,65 @@ const FunnelWidget = ({
                 selected={selection?.[filter?.name]}
                 onChange={(opt) => handleFilterChange(opt, filter)}
               />
-            ))
-          }
+            ))}
         </TitleContainer>
-        {
-          !!onDownload && <WidgetDownload onDownload={onDownload} />
-        }
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Body>
-        {
-          !!chartData?.stats?.length && (
-            <StatsContainer
-              style={{ width: `${chartWidth}px` }}
-              isNormalWidget={!!config?.viewMore}
-            >
-              {
-                !!chartData?.stats && (
-                  chartData.stats.map((stat, index, self) => (
-                    <Stats key={stat.title} style={{ width: `${statWidth}px` }}>
-                      <Tooltip text={stat.title} position="bottom">
-                        <Title
-                          title={stat.title}
-                          text={stat.title}
-                          styles={getTitleStyles(self.length, statWidth)}
-                        />
-                      </Tooltip>
-                      {stat.value !== 0 ? (
-                        !!stat.diff ? (
-                          <DiffValueContainer>
-                            <ValueContainer>
-                              <Value>{stat.value}</Value>
-                              <Drop>{stat.drop}</Drop>
-                            </ValueContainer>
-                            <DiffContainer>
-                              {stat.diff.icon && <Icon name={stat.diff.icon} height="5" width="10" />}
-                              <Diff>{stat.diff.text}</Diff>
-                            </DiffContainer>
-                          </DiffValueContainer>
-                        ) : (
-                          <>
-                            <Value>{stat.value}</Value>
-                            {index !== 0 ? <Drop>{stat.drop}</Drop> : null}
-                          </>
-                        )
-                      ) : (
-                        <EmptyText text="No data" style={{ width: "max-content" }} />
-                      )}
-                    </Stats>
-                  ))
-                )
-              }
-            </StatsContainer>
-          )
-        }
-        {
-          !!chartData?.options && <Chart options={chartData.options} />
-        }
-        {
-          !chartData && <WidgetEmptyState />
-        }
+        {!!chartData?.stats?.length && (
+          <StatsContainer style={{ width: `${chartWidth}px` }} isNormalWidget={!!config?.viewMore}>
+            {!!chartData?.stats &&
+              chartData.stats.map((stat, index, self) => (
+                <Stats key={stat.title} style={{ width: `${statWidth}px` }}>
+                  <Tooltip text={stat.title} position="bottom">
+                    <Title
+                      title={stat.title}
+                      text={stat.title}
+                      styles={getTitleStyles(self.length, statWidth)}
+                    />
+                  </Tooltip>
+                  {stat.value !== 0 ? (
+                    !!stat.diff ? (
+                      <DiffValueContainer>
+                        <ValueContainer>
+                          <Value>{stat.value}</Value>
+                          <Drop>{stat.drop}</Drop>
+                        </ValueContainer>
+                        <DiffContainer>
+                          {stat.diff.icon && <Icon name={stat.diff.icon} height="5" width="10" />}
+                          <Diff>{stat.diff.text}</Diff>
+                        </DiffContainer>
+                      </DiffValueContainer>
+                    ) : (
+                      <>
+                        <Value>{stat.value}</Value>
+                        {index !== 0 ? <Drop>{stat.drop}</Drop> : null}
+                      </>
+                    )
+                  ) : (
+                    <EmptyText text="No data" style={{ width: "max-content" }} />
+                  )}
+                </Stats>
+              ))}
+          </StatsContainer>
+        )}
+        {!!chartData?.options && <Chart options={chartData.options} />}
+        {!chartData && <WidgetEmptyState />}
       </Body>
       <Footer>
-        {
-          (!!config?.viewMore && !isNullData(data, config) && !!chartData) && (
-            <DetailedInsightsLink
-              disabled={!!filters?.isViewMoreDisabled}
-              disabledText={VIEW_MORE_DISABLED_TEXT}
-              onClick={() => {
-                if (!filters?.isViewMoreDisabled) {
-                  onDetailedInisights();
-                }
-              }}
-            />
-          )
-        }
+        {!!config?.viewMore && !isNullData(data, config) && !!chartData && (
+          <DetailedInsightsLink
+            disabled={!!filters?.isViewMoreDisabled}
+            disabledText={VIEW_MORE_DISABLED_TEXT}
+            onClick={() => {
+              if (!filters?.isViewMoreDisabled) {
+                onDetailedInisights();
+              }
+            }}
+          />
+        )}
       </Footer>
-    </FunnelWidgetContainer >
+    </FunnelWidgetContainer>
   );
 };
 

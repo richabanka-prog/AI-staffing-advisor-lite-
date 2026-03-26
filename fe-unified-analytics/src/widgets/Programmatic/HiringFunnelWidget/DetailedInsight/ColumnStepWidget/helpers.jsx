@@ -20,11 +20,11 @@ export const formatTimeFromSeconds = (seconds) => {
   const minutes = Math.floor((seconds % 3600) / 60);
 
   if (days > 0) {
-    return `${days} day${days > 1 ? 's' : ''}`;
+    return `${days} day${days > 1 ? "s" : ""}`;
   } else if (hours > 0) {
     return `${hours}h`;
   } else if (minutes > 0) {
-    return `${minutes} min${minutes > 1 ? 's' : ''}`;
+    return `${minutes} min${minutes > 1 ? "s" : ""}`;
   } else {
     return `${seconds}s`;
   }
@@ -33,7 +33,9 @@ export const formatTimeFromSeconds = (seconds) => {
 export const constructColumnStep = (data, config) => {
   if (!data || !config?.timeToFillKey) return null;
 
-  const filteredData = data.filter(item => item[config.timeToFillKey] && item[config.timeToFillKey] > 0);
+  const filteredData = data.filter(
+    (item) => item[config.timeToFillKey] && item[config.timeToFillKey] > 0
+  );
 
   if (filteredData.length === 0) return null;
 
@@ -50,57 +52,58 @@ export const constructColumnStep = (data, config) => {
       low: startTime,
       high: endTime,
       duration: duration,
-      color: data.length <= 4
-        ? PARTIAL_DATA_COLORS[index] || PARTIAL_DATA_COLORS[PARTIAL_DATA_COLORS.length - 1]
-        : COMPLETE_DATA_COLORS[index] || COMPLETE_DATA_COLORS[COMPLETE_DATA_COLORS.length - 1]
+      color:
+        data.length <= 4
+          ? PARTIAL_DATA_COLORS[index] || PARTIAL_DATA_COLORS[PARTIAL_DATA_COLORS.length - 1]
+          : COMPLETE_DATA_COLORS[index] || COMPLETE_DATA_COLORS[COMPLETE_DATA_COLORS.length - 1],
     };
   });
 
-  const maxTime = Math.max(...ganttData.map(item => item.high));
+  const maxTime = Math.max(...ganttData.map((item) => item.high));
 
   return {
     chart: {
-      type: 'columnrange',
+      type: "columnrange",
       inverted: true,
       height: Math.max(ganttData.length * 30 + 80, 200),
       // margin: [20, 80, 60, 200],
     },
     title: {
-      text: '',
+      text: "",
     },
     xAxis: {
-      categories: ganttData.map(item => item.name),
+      categories: ganttData.map((item) => item.name),
       labels: {
         style: {
-          fontSize: '12px',
-          color: '#7f7f7f'
-        }
+          fontSize: "12px",
+          color: "#7f7f7f",
+        },
       },
       lineWidth: 0,
-      tickWidth: 0
+      tickWidth: 0,
     },
     yAxis: {
       min: 0,
       max: maxTime,
       title: {
-        text: 'Timeline',
+        text: "Timeline",
         style: {
-          fontSize: '12px',
-          color: '#7f7f7f'
-        }
+          fontSize: "12px",
+          color: "#7f7f7f",
+        },
       },
       labels: {
         formatter: function () {
           return formatTimeFromSeconds(this.value);
         },
         style: {
-          fontSize: '11px',
-          color: '#7f7f7f'
-        }
+          fontSize: "11px",
+          color: "#7f7f7f",
+        },
       },
       gridLineWidth: 1,
-      gridLineColor: '#f1f5f9',
-      tickInterval: maxTime / 5
+      gridLineColor: "#f1f5f9",
+      tickInterval: maxTime / 5,
     },
     tooltip: {
       useHTML: true,
@@ -112,8 +115,8 @@ export const constructColumnStep = (data, config) => {
         const duration = formatTimeFromSeconds(this.point.high - this.point.low);
 
         return renderToStaticMarkup(
-          <div style={{ color: 'white', fontSize: '12px', padding: '8px' }}>
-            <div style={{ fontWeight: 'bold', marginBottom: '4px' }}>{this.point.name}</div>
+          <div style={{ color: "white", fontSize: "12px", padding: "8px" }}>
+            <div style={{ fontWeight: "bold", marginBottom: "4px" }}>{this.point.name}</div>
             <div>Duration: {duration}</div>
             <div>Start: {startTime}</div>
             <div>End: {endTime}</div>
@@ -122,10 +125,10 @@ export const constructColumnStep = (data, config) => {
       },
     },
     legend: {
-      enabled: false
+      enabled: false,
     },
     credits: {
-      enabled: false
+      enabled: false,
     },
     plotOptions: {
       columnrange: {
@@ -133,29 +136,33 @@ export const constructColumnStep = (data, config) => {
         dataLabels: {
           enabled: false,
         },
-      }
+      },
     },
-    series: [{
-      name: 'Time taken',
-      data: ganttData.map((item, index) => ({
-        x: index,
-        low: item.low,
-        high: item.high,
-        name: item.name,
-        color: item.color
-      })),
-      showInLegend: false
-    }]
+    series: [
+      {
+        name: "Time taken",
+        data: ganttData.map((item, index) => ({
+          x: index,
+          low: item.low,
+          high: item.high,
+          name: item.name,
+          color: item.color,
+        })),
+        showInLegend: false,
+      },
+    ],
   };
 };
 
 export const parseTimeData = (data, config) => {
   if (!data || !config?.timeToFillKey) return null;
 
-  const filteredData = data.filter(item => item[config.timeToFillKey] && item[config.timeToFillKey] > 0);
+  const filteredData = data.filter(
+    (item) => item[config.timeToFillKey] && item[config.timeToFillKey] > 0
+  );
 
   let cumulativeTime = 0;
-  return filteredData.map(item => {
+  return filteredData.map((item) => {
     const startTime = cumulativeTime;
     const duration = item[config.timeToFillKey];
     const endTime = cumulativeTime + duration;
@@ -168,7 +175,7 @@ export const parseTimeData = (data, config) => {
       duration,
       formattedDuration: formatTimeFromSeconds(duration),
       formattedStartTime: formatTimeFromSeconds(startTime),
-      formattedEndTime: formatTimeFromSeconds(endTime)
+      formattedEndTime: formatTimeFromSeconds(endTime),
     };
   });
 };

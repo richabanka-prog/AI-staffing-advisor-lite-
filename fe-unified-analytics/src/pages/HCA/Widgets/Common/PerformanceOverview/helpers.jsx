@@ -22,113 +22,118 @@ const gradient = {
 const getDesciptionFields = (item, config) => {
   if (item.diffValue === 0) {
     return {
-      description: "No change from previous period"
-    }
+      description: "No change from previous period",
+    };
   } else if (item.diffValue === "N/A") {
     return {
-      description: ""
-    }
+      description: "",
+    };
   } else if (!!item.diffValue) {
-    const isNormalDiff = config?.diffType === "normal"
-    const img = item.diffValue >= 0 ? (isNormalDiff ? "greenUp" : "redUp") : (isNormalDiff ? "redDown" : "greenDown")
+    const isNormalDiff = config?.diffType === "normal";
+    const img =
+      item.diffValue >= 0
+        ? isNormalDiff
+          ? "greenUp"
+          : "redUp"
+        : isNormalDiff
+          ? "redDown"
+          : "greenDown";
     return {
       diffIcon: img,
       description: `${convertNegativePercentageToPositive(
         item.diffPercentage
-      )} from previous period`
-    }
+      )} from previous period`,
+    };
   }
-}
+};
 
 const getDiffValue = (data, config, metric) => {
-  const prev = data.filter(item => item[config?.prevCurrentKey] === "Previous")
-  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
-  if (!current?.length) return 0
-  const prevAvg = prev.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / prev.length
-  const currentAvg = current.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / current.length
-  const diff = parseFloat(currentAvg) - parseFloat(prevAvg)
-  return isNaN(diff) ? "N/A" : diff
-}
+  const prev = data.filter((item) => item[config?.prevCurrentKey] === "Previous");
+  const current = data.filter((item) => item[config?.prevCurrentKey] === "Current");
+  if (!current?.length) return 0;
+  const prevAvg = prev.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / prev.length;
+  const currentAvg = current.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / current.length;
+  const diff = parseFloat(currentAvg) - parseFloat(prevAvg);
+  return isNaN(diff) ? "N/A" : diff;
+};
 
 const getDiffPercentage = (data, config, metric) => {
-  const prev = data.filter(item => item[config?.prevCurrentKey] === "Previous")
-  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
-  if (!current?.length) return "N/A"
-  const prevAvg = prev.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / prev.length
-  const currentAvg = current.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / current.length
-  const diff = parseFloat(currentAvg) - parseFloat(prevAvg)
-  const diffPercentage = (diff / prevAvg) * 100
-  return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}%`
-}
+  const prev = data.filter((item) => item[config?.prevCurrentKey] === "Previous");
+  const current = data.filter((item) => item[config?.prevCurrentKey] === "Current");
+  if (!current?.length) return "N/A";
+  const prevAvg = prev.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / prev.length;
+  const currentAvg = current.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / current.length;
+  const diff = parseFloat(currentAvg) - parseFloat(prevAvg);
+  const diffPercentage = (diff / prevAvg) * 100;
+  return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}%`;
+};
 
 export const convertTimeToMinutes = (time) => {
   const hours = Math.floor(time / 3600);
-  const minutes = formatNumberThousandSeparatedWithoutCurrency((time % 3600) / 60, "standard", 0, 1);
+  const minutes = formatNumberThousandSeparatedWithoutCurrency(
+    (time % 3600) / 60,
+    "standard",
+    0,
+    1
+  );
   if (hours > 0) {
     return `${hours}h ${minutes} Min`;
   }
   return `${minutes} Min`;
-}
+};
 
 const getActualValueForCurrent = (data, config, dataMap, currency = "usd") => {
   if (!data?.length || !config) return "";
-  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
+  const current = data.filter((item) => item[config?.prevCurrentKey] === "Current");
   if (!current?.length) return "N/A";
 
   // parsetype: sum, average
-  let parsed = null
+  let parsed = null;
   if (dataMap?.parseType === "sum") {
-    parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0)
+    parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0);
   }
   if (dataMap?.parseType === "average") {
-    parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0) / current.length
+    parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0) / current.length;
   }
   // type: number, currency
   if (dataMap?.type === "number") {
     return formatNumberThousandSeparatedWithoutCurrency(parsed, "standard", 0, 2);
   }
   if (dataMap?.type === "currency") {
-    return formatNumberThousandSeparated(
-      parsed,
-      currency,
-      "standard",
-      0,
-      2
-    )
+    return formatNumberThousandSeparated(parsed, currency, "standard", 0, 2);
   }
-
-}
+};
 
 const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
   if (!data?.length || !config) return "";
-  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
+  const current = data.filter((item) => item[config?.prevCurrentKey] === "Current");
   if (!current?.length) return "N/A";
 
-  let parsed = null
+  let parsed = null;
   if (dataMap?.parseType === "sum") {
-    parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0)
+    parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0);
   }
   if (dataMap?.parseType === "average") {
-    parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0) / current.length
+    parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0) / current.length;
   }
 
   if (dataMap?.type === "number") {
-    return formatNumberThousandSeparatedWithoutCurrency(parsed)
+    return formatNumberThousandSeparatedWithoutCurrency(parsed);
   }
   if (dataMap?.type === "time") {
-    return convertTimeToMinutes(parsed)
+    return convertTimeToMinutes(parsed);
   }
   if (dataMap?.type === "currency") {
-    return formatNumberThousandSeparated(parsed, currency, "standard", 0, 2)
+    return formatNumberThousandSeparated(parsed, currency, "standard", 0, 2);
   }
-}
+};
 
 export const parseData = (data, config, uiConfig) => {
-  const currency = getCurrencyKey(data)
+  const currency = getCurrencyKey(data);
   if (!data?.length || !config) return null;
 
-  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
-  if (!current?.length) return null
+  const current = data.filter((item) => item[config?.prevCurrentKey] === "Current");
+  if (!current?.length) return null;
   const parsedData = config?.dataConfig.map((item) => {
     const fields = {
       title: item?.title || "",
@@ -137,63 +142,63 @@ export const parseData = (data, config, uiConfig) => {
       diff: getDiffValue(data, config, item),
       diffValue: getDiffValue(data, config, item),
       diffPercentage: getDiffPercentage(data, config, item),
-    }
-    const chart = constructChart(data, config, item, uiConfig)
+    };
+    const chart = constructChart(data, config, item, uiConfig);
     return {
       ...fields,
       ...getDesciptionFields(fields, item),
-      chart
-    }
+      chart,
+    };
   });
-  return parsedData
+  return parsedData;
 };
 
 const isDataNull = ({ data, config }) => {
-  if (!data?.length || !config) return true
-  if (data?.every(item => !item[config?.key])) return true
+  if (!data?.length || !config) return true;
+  if (data?.every((item) => !item[config?.key])) return true;
 
-  return false
-}
+  return false;
+};
 
 export const constructChart = (data, config, dataMap, uiConfig) => {
-  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
-  if (!current?.length) return null
-  const isNull = isDataNull({ data, config: dataMap })
+  const current = data.filter((item) => item[config?.prevCurrentKey] === "Current");
+  if (!current?.length) return null;
+  const isNull = isDataNull({ data, config: dataMap });
   if (isNull) return null;
 
-  const currency = getCurrencyKey(data)
+  const currency = getCurrencyKey(data);
 
   return {
-    "chart": {
-      "type": "areaspline",
-      "height": config?.chartHeight || 70,
-      "width": 120,
+    chart: {
+      type: "areaspline",
+      height: config?.chartHeight || 70,
+      width: 120,
     },
-    "credits": {
-      "enabled": false
+    credits: {
+      enabled: false,
     },
-    "title": {
-      "text": ""
+    title: {
+      text: "",
     },
-    "yAxis": {
+    yAxis: {
       min: 0,
-      "title": {
-        "enabled": false
+      title: {
+        enabled: false,
       },
-      "visible": false,
-      "labels": {
-        "enabled": false
-      }
+      visible: false,
+      labels: {
+        enabled: false,
+      },
     },
-    "xAxis": [
+    xAxis: [
       {
-        "type": "datetime",
-        "tickLength": 0.8,
+        type: "datetime",
+        tickLength: 0.8,
         labels: {
-          enabled: false
+          enabled: false,
         },
-        "visible": false,
-      }
+        visible: false,
+      },
     ],
     tooltip: {
       enabled: true,
@@ -208,51 +213,47 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
           type: "compact",
         });
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={formatDateForWidget(this.x)}
-            label={dataMap.title}
-            value={value}
-          />
+          <ChartTooltip title={formatDateForWidget(this.x)} label={dataMap.title} value={value} />
         );
       },
     },
-    "legend": {
-      "enabled": false
+    legend: {
+      enabled: false,
     },
-    "plotOptions": {
-      "spline": {
-        "marker": {
-          "enabled": false
-        }
+    plotOptions: {
+      spline: {
+        marker: {
+          enabled: false,
+        },
       },
-      "series": {
-        "label": {
-          "enabled": false
-        }
-      }
+      series: {
+        label: {
+          enabled: false,
+        },
+      },
     },
-    "series": [
+    series: [
       {
-        "name": "Conversion percentage",
-        "type": "areaspline",
-        "data": current.map(item => ({
+        name: "Conversion percentage",
+        type: "areaspline",
+        data: current.map((item) => ({
           x: Date.parse(item[config.xAxisKey]),
-          y: parseFloat(item[dataMap.key])
+          y: parseFloat(item[dataMap.key]),
         })),
-        "color": gradient,
-        "fillOpacity": 0.3,
-        "lineWidth": 2,
-        "marker": {
-          "enabled": false
+        color: gradient,
+        fillOpacity: 0.3,
+        lineWidth: 2,
+        marker: {
+          enabled: false,
         },
         fillColor: {
           linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
           stops: [
-            [0, 'rgba(255, 0, 0, 0.3)'],
-            [1, 'rgba(0, 255, 0, 0)']
-          ]
+            [0, "rgba(255, 0, 0, 0.3)"],
+            [1, "rgba(0, 255, 0, 0)"],
+          ],
         },
-      }
-    ]
-  }
+      },
+    ],
+  };
 };

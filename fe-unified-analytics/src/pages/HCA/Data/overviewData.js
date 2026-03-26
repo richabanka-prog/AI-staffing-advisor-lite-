@@ -12,10 +12,10 @@ export const CampaignSummaryData = [
         key: "Open Tickets",
         type: "number",
         value: 33,
-      }
-    ]
-  }
-]
+      },
+    ],
+  },
+];
 
 export const EventSummaryData = [
   {
@@ -31,10 +31,10 @@ export const EventSummaryData = [
         key: "Open Tickets",
         type: "number",
         value: 27,
-      }
-    ]
-  }
-]
+      },
+    ],
+  },
+];
 
 export const LandingPageSummaryData = [
   {
@@ -55,10 +55,10 @@ export const LandingPageSummaryData = [
         key: "Open Tickets",
         type: "number",
         value: 20,
-      }
-    ]
-  }
-]
+      },
+    ],
+  },
+];
 
 export const OverviewData = [
   {
@@ -699,7 +699,7 @@ export const BreakdownByData = [
     "Total Spend": 1987.45,
     CPC: 0.93,
     CPM: 12.67,
-    "Cost per Conversion": 14.00,
+    "Cost per Conversion": 14.0,
   },
   {
     "Performance Breakdown Segments":
@@ -712,7 +712,7 @@ export const BreakdownByData = [
     "Total Spend": 1234.89,
     CPC: 1.25,
     CPM: 13.81,
-    "Cost per Conversion": 12.60,
+    "Cost per Conversion": 12.6,
   },
   {
     "Performance Breakdown Segments":
@@ -763,7 +763,7 @@ export const BreakdownByData = [
     Conversions: 43,
     "Total Spend": 987.34,
     CPC: 1.51,
-    CPM: 12.90,
+    CPM: 12.9,
     "Cost per Conversion": 22.96,
   },
   {
@@ -776,7 +776,7 @@ export const BreakdownByData = [
     Conversions: 54,
     "Total Spend": 765.43,
     CPC: 1.41,
-    CPM: 11.70,
+    CPM: 11.7,
     "Cost per Conversion": 14.17,
   },
   {
@@ -789,7 +789,7 @@ export const BreakdownByData = [
     Conversions: 32,
     "Total Spend": 543.21,
     CPC: 1.26,
-    CPM: 10.00,
+    CPM: 10.0,
     "Cost per Conversion": 16.98,
   },
   {
@@ -800,9 +800,9 @@ export const BreakdownByData = [
     Clicks: 321,
     "CTR (%)": "0.74%",
     Conversions: 28,
-    "Total Spend": 432.10,
+    "Total Spend": 432.1,
     CPC: 1.35,
-    CPM: 10.00,
+    CPM: 10.0,
     "Cost per Conversion": 15.43,
   },
 ];
@@ -1053,7 +1053,7 @@ export const BreadownByTableData = {
     {
       key: "Hospitals",
       title: "Hospitals",
-    }
+    },
   ],
   columns: [
     {
@@ -1100,26 +1100,8 @@ export const BreadownByTableData = {
       "42 Days",
       "ICU RNs, OR Techs...",
     ],
-    [
-      "FL Health Fair",
-      51,
-      "589 (734)",
-      "80%",
-      "On-Track",
-      967,
-      "38 Days",
-      "ER Nurses",
-    ],
-    [
-      "Gulf Coast RN",
-      32,
-      "423 (567)",
-      "75%",
-      "Critical",
-      834,
-      "51 Days",
-      "ICU RNs, Med/Surg...",
-    ],
+    ["FL Health Fair", 51, "589 (734)", "80%", "On-Track", 967, "38 Days", "ER Nurses"],
+    ["Gulf Coast RN", 32, "423 (567)", "75%", "Critical", 834, "51 Days", "ICU RNs, Med/Surg..."],
     [
       "NC Health Unite",
       23,

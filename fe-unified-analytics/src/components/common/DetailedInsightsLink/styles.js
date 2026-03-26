@@ -9,7 +9,7 @@ export const TextContainer = styled.div`
   align-items: center;
   gap: 0.2rem;
   opacity: ${(props) => (props.disabled ? "0.3" : "1")};
-  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
   color: #283593;
   font-size: 0.9rem;
   font-weight: 500;

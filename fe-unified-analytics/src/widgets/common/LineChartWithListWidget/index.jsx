@@ -11,7 +11,7 @@ import {
   ListContainer,
   ListLabel,
   ListValue,
-  ListItem
+  ListItem,
 } from "./styles";
 
 import Chart from "../../../components/common/Chart";
@@ -20,8 +20,8 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructChart, getListData, getScore } from "./helpers";
 
-const LineChartWithListWidget = ({ data, config, }) => {
-   console.log({data, config})
+const LineChartWithListWidget = ({ data, config }) => {
+  console.log({ data, config });
   const chartOptions = useMemo(() => {
     return constructChart(data, config);
   }, [data, config]);
@@ -31,32 +31,26 @@ const LineChartWithListWidget = ({ data, config, }) => {
   }, [data, config]);
 
   const listData = useMemo(() => {
-   return getListData(data, config);
- }, [data, config]);
+    return getListData(data, config);
+  }, [data, config]);
 
   return (
     <LineChartWithListWidgetContainer>
-      <HeaderContainer>
-        {
-          config?.showTitle && <Title text={config?.title || ""} />
-        }
-      </HeaderContainer>
+      <HeaderContainer>{config?.showTitle && <Title text={config?.title || ""} />}</HeaderContainer>
       <Body>
-        {
-          (!!data?.length && !!chartOptions) && (
+        {!!data?.length && !!chartOptions && (
+          <ChartContainer>
             <ChartContainer>
-                <ChartContainer>
               <ChartScoreContainer>
                 <ScoreText>{score.value}</ScoreText>
                 <LabelText>{score.label}</LabelText>
               </ChartScoreContainer>
               <Chart options={chartOptions} />
             </ChartContainer>
-            </ChartContainer>
-          )
-        }
-         {/* Conditionally render list */}
-         {config?.showList && listData?.length > 0 && (
+          </ChartContainer>
+        )}
+        {/* Conditionally render list */}
+        {config?.showList && listData?.length > 0 && (
           <ListContainer>
             {listData.map((item, index) => (
               <ListItem key={index}>
@@ -66,9 +60,7 @@ const LineChartWithListWidget = ({ data, config, }) => {
             ))}
           </ListContainer>
         )}
-        {
-          !chartOptions && <WidgetEmptyState />
-        }
+        {!chartOptions && <WidgetEmptyState />}
       </Body>
     </LineChartWithListWidgetContainer>
   );

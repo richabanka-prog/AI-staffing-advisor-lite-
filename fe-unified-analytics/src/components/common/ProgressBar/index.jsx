@@ -2,12 +2,7 @@ import React from "react";
 
 import { BaseBar, Progress, ProgressBarContainer } from "./styles";
 
-const ProgressBar = ({
-  value,
-  color,
-  baseBarStyle = {},
-  progressBarStyle = {},
-}) => {
+const ProgressBar = ({ value, color, baseBarStyle = {}, progressBarStyle = {} }) => {
   return (
     <ProgressBarContainer>
       <BaseBar style={baseBarStyle} />

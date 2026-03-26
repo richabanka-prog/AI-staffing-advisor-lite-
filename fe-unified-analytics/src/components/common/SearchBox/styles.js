@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const SearchBoxContainer = styled.div`
   padding: 0.2rem 1rem;
-  border: 1px solid #E8E8E8;
+  border: 1px solid #e8e8e8;
   display: flex;
   align-items: center;
   border-radius: 0.25rem;
@@ -22,7 +22,7 @@ export const SearchBoxContainer = styled.div`
     width: 0.9rem;
     height: 0.9rem;
   }
-`
+`;
 
 export const SearchInput = styled.input`
   width: 100%;

@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const FunnelBottleneckContainer = styled.div`
   background-color: #fff;
@@ -10,7 +10,7 @@ export const FunnelBottleneckContainer = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "2rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "2rem")};
 `;
 export const Header = styled.div`
   display: flex;
@@ -48,7 +48,7 @@ export const Stats = styled.div`
   padding-right: 1rem;
   flex: 1 1 0%;
   gap: 4px;
-  border-right: 1px solid #EFF3F8;
+  border-right: 1px solid #eff3f8;
   text-align: left;
   position: relative;
   overflow: visible;
@@ -67,7 +67,7 @@ export const DropContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 4px;
-  
+
   img {
     margin-top: 2px;
   }
@@ -75,7 +75,7 @@ export const DropContainer = styled.div`
 export const Value = styled.span`
   font-size: 14px;
   font-weight: 600;
-  color: #3D5AFE;
+  color: #3d5afe;
   width: max-content;
   word-break: break-all;
 `;
@@ -93,8 +93,7 @@ export const Drop = styled.span`
   word-break: break-all;
   width: max-content;
 `;
-export const ChartContainer = styled.div`
-`;
+export const ChartContainer = styled.div``;
 export const LegendsContainer = styled.div`
   display: flex;
   gap: 1rem;
@@ -112,11 +111,11 @@ export const LegendLabel = styled.span`
   font-weight: 400;
   color: #718096;
 `;
-export const Bullet = styled.div` 
+export const Bullet = styled.div`
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: ${props => props.color};
+  background-color: ${(props) => props.color};
 `;
 
 export const InfoContainer = styled.div`
@@ -128,7 +127,7 @@ export const InfoContainer = styled.div`
   line-height: 1.5rem;
   position: absolute;
   top: 2rem;
-  left: ${props => props.isFirst ? "0" : props.isLast ? "-50%" : "-25%"};
+  left: ${(props) => (props.isFirst ? "0" : props.isLast ? "-50%" : "-25%")};
   width: 20rem;
   padding: 1rem 1.2rem;
   z-index: 4;

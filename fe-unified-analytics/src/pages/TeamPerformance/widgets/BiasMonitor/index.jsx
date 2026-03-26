@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import Highcharts from 'highcharts';
-import HighchartsReact from 'highcharts-react-official';
+import React, { useState } from "react";
+import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import {
@@ -12,11 +12,11 @@ import {
   LegendItem,
   LegendColor,
   LegendText,
-} from './styles';
+} from "./styles";
 
-import Dropdown from '../../../../components/common/Dropdown';
-import Title from '../../../../components/common/Title';
-import ChartTooltip from '../../../../components/common/ChartTooltip';
+import Dropdown from "../../../../components/common/Dropdown";
+import Title from "../../../../components/common/Title";
+import ChartTooltip from "../../../../components/common/ChartTooltip";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -24,30 +24,25 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
-const COLORS = [
-  '#5C6BC0',
-  '#4DCFE1',
-  '#64B4F6',
-  '#7FC485',
-];
+const COLORS = ["#5C6BC0", "#4DCFE1", "#64B4F6", "#7FC485"];
 
 const BiasMonitor = ({ data }) => {
   const [selectedMetric, setSelectedMetric] = useState({ key: "gender", display: "Gender" });
 
   const chartOptions = {
     chart: {
-      type: 'pie',
+      type: "pie",
       height: 220,
       width: 220,
-      backgroundColor: 'transparent',
+      backgroundColor: "transparent",
     },
     title: {
-      text: '',
+      text: "",
     },
     plotOptions: {
       pie: {
         allowPointSelect: false,
-        cursor: 'pointer',
+        cursor: "pointer",
         dataLabels: {
           enabled: false,
         },
@@ -60,15 +55,17 @@ const BiasMonitor = ({ data }) => {
         },
       },
     },
-    series: [{
-      name: selectedMetric.display,
-      colorByPoint: true,
-      data: Object.entries(data[selectedMetric.key]).map(([key, value], index) => ({
-        name: key,
-        y: value,
-        color: COLORS[index % COLORS.length],
-      })),
-    }],
+    series: [
+      {
+        name: selectedMetric.display,
+        colorByPoint: true,
+        data: Object.entries(data[selectedMetric.key]).map(([key, value], index) => ({
+          name: key,
+          y: value,
+          color: COLORS[index % COLORS.length],
+        })),
+      },
+    ],
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
@@ -107,20 +104,17 @@ const BiasMonitor = ({ data }) => {
       </Header>
       <Content>
         <ChartContainer>
-          <HighchartsReact
-            highcharts={Highcharts}
-            options={chartOptions}
-          />
+          <HighchartsReact highcharts={Highcharts} options={chartOptions} />
         </ChartContainer>
         <Legend>
-          {
-            Object.entries(data[selectedMetric.key]).map(([key, value], index) => (
-              <LegendItem key={index}>
-                <LegendColor color={COLORS[index % COLORS.length]} />
-                <LegendText>{key} ({value}%)</LegendText>
-              </LegendItem>
-            ))
-          }
+          {Object.entries(data[selectedMetric.key]).map(([key, value], index) => (
+            <LegendItem key={index}>
+              <LegendColor color={COLORS[index % COLORS.length]} />
+              <LegendText>
+                {key} ({value}%)
+              </LegendText>
+            </LegendItem>
+          ))}
         </Legend>
       </Content>
     </Container>

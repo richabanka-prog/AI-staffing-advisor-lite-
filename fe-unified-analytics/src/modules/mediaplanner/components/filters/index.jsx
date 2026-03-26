@@ -17,27 +17,18 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { IrisTooltip } from "@joveo/react-iris";
 
 // Custom multiselect filter component
-const CustomMultiSelect = ({
-  options,
-  label,
-  onApplyFilter,
-  initialSelectedOptions = [],
-}) => {
+const CustomMultiSelect = ({ options, label, onApplyFilter, initialSelectedOptions = [] }) => {
   // Get all individual options (excluding "all" option)
-  const getAllIndividualOptions = () =>
-    options.filter((opt) => opt.value !== "all");
+  const getAllIndividualOptions = () => options.filter((opt) => opt.value !== "all");
 
   // Set default to all individual options if no initial selection provided
   const defaultSelection =
-    initialSelectedOptions.length > 0
-      ? initialSelectedOptions
-      : getAllIndividualOptions();
+    initialSelectedOptions.length > 0 ? initialSelectedOptions : getAllIndividualOptions();
 
   const [isOpen, setIsOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [selectedOptions, setSelectedOptions] = useState(defaultSelection);
-  const [tempSelectedOptions, setTempSelectedOptions] =
-    useState(defaultSelection);
+  const [tempSelectedOptions, setTempSelectedOptions] = useState(defaultSelection);
   const anchorRef = useRef(null);
   const popoverRef = useRef(null);
 
@@ -57,8 +48,7 @@ const CustomMultiSelect = ({
     if (option.value === "all") {
       // If "All" is clicked
       const allIndividualOptions = options.filter((opt) => opt.value !== "all");
-      const allSelected =
-        tempSelectedOptions.length === allIndividualOptions.length;
+      const allSelected = tempSelectedOptions.length === allIndividualOptions.length;
 
       if (allSelected) {
         // If all are selected, uncheck all
@@ -69,16 +59,12 @@ const CustomMultiSelect = ({
       }
     } else {
       // Handle individual option selection
-      const isSelected = tempSelectedOptions.some(
-        (selected) => selected.value === option.value
-      );
+      const isSelected = tempSelectedOptions.some((selected) => selected.value === option.value);
 
       if (isSelected) {
         // Remove the option
         setTempSelectedOptions(
-          tempSelectedOptions.filter(
-            (selected) => selected.value !== option.value
-          )
+          tempSelectedOptions.filter((selected) => selected.value !== option.value)
         );
       } else {
         // Add the option
@@ -139,17 +125,13 @@ const CustomMultiSelect = ({
     } else if (selectedOptions.length === 1) {
       return `${label} : ${selectedOptions[0].display}`;
     } else {
-      return `${label} : ${selectedOptions[0].display}, +${
-        selectedOptions.length - 1
-      }`;
+      return `${label} : ${selectedOptions[0].display}, +${selectedOptions.length - 1}`;
     }
   };
 
   // Handle chip delete (remove filter)
   const handleChipDelete = (optionToRemove) => {
-    const newSelection = selectedOptions.filter(
-      (option) => option.value !== optionToRemove.value
-    );
+    const newSelection = selectedOptions.filter((option) => option.value !== optionToRemove.value);
     setSelectedOptions(newSelection);
     onApplyFilter(newSelection);
   };
@@ -259,10 +241,7 @@ const CustomMultiSelect = ({
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
-                      <SearchIcon
-                        color="action"
-                        sx={{ height: "16px", width: "16px" }}
-                      />
+                      <SearchIcon color="action" sx={{ height: "16px", width: "16px" }} />
                     </InputAdornment>
                   ),
                   style: { fontFamily: "San Francisco" },
@@ -303,14 +282,10 @@ const CustomMultiSelect = ({
                   checked={
                     option.value === "all"
                       ? getAllCheckboxState().checked
-                      : tempSelectedOptions.some(
-                          (selected) => selected.value === option.value
-                        )
+                      : tempSelectedOptions.some((selected) => selected.value === option.value)
                   }
                   indeterminate={
-                    option.value === "all"
-                      ? getAllCheckboxState().indeterminate
-                      : false
+                    option.value === "all" ? getAllCheckboxState().indeterminate : false
                   }
                   onChange={() => handleCheckboxChange(option)}
                   size="small"
@@ -340,11 +315,7 @@ const CustomMultiSelect = ({
               </Box>
             ))
           ) : (
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              sx={{ p: 1, textAlign: "center" }}
-            >
+            <Typography variant="body2" color="text.secondary" sx={{ p: 1, textAlign: "center" }}>
               No options found
             </Typography>
           )}
@@ -448,12 +419,8 @@ const Filter = ({ mediaPlanData, setFilteredData }) => {
       setLocationOptions(locationOpts);
 
       // Set default selections to all individual options
-      const defaultCategorySelection = categoryOpts.filter(
-        (opt) => opt.value !== "all"
-      );
-      const defaultLocationSelection = locationOpts.filter(
-        (opt) => opt.value !== "all"
-      );
+      const defaultCategorySelection = categoryOpts.filter((opt) => opt.value !== "all");
+      const defaultLocationSelection = locationOpts.filter((opt) => opt.value !== "all");
 
       setSelectedCategoryFilters(defaultCategorySelection);
       setSelectedLocationFilters(defaultLocationSelection);
@@ -467,10 +434,7 @@ const Filter = ({ mediaPlanData, setFilteredData }) => {
     if (!mediaPlanData?.campaignData?.campaignWiseData) return;
 
     // If no filters are applied, reset to show all data
-    if (
-      selectedCategoryFilters.length === 0 &&
-      selectedLocationFilters.length === 0
-    ) {
+    if (selectedCategoryFilters.length === 0 && selectedLocationFilters.length === 0) {
       setFilteredData(null);
       return;
     }

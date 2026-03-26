@@ -17,16 +17,7 @@ function getPointCategoryName(point, dimension) {
   return axis.categories[point[isY ? "y" : "x"]];
 }
 
-const TIME_SLOTS = [
-  "00:00",
-  "03:00",
-  "06:00",
-  "09:00",
-  "12:00",
-  "15:00",
-  "18:00",
-  "21:00",
-];
+const TIME_SLOTS = ["00:00", "03:00", "06:00", "09:00", "12:00", "15:00", "18:00", "21:00"];
 const DAY_SLOTS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const MIN_COLOR = "#E8E8E8";
@@ -49,22 +40,16 @@ const parseTimeChartData = ({ data, config, filter }) => {
       const targetValue = value || 0;
       const slotIndex = dayIndex * TIME_SLOTS.length + timeIndex;
       timeSlots[slotIndex].value += targetValue;
-      timeSlots[slotIndex].color =
-        timeSlots[slotIndex].value === 0 ? MIN_COLOR : "";
+      timeSlots[slotIndex].color = timeSlots[slotIndex].value === 0 ? MIN_COLOR : "";
     }
   });
   return timeSlots;
 };
 
-export const constructTimeChart = ({
-  data,
-  config,
-  filter,
-  filters,
-}) => {
-  if (!data || !config) return null
+export const constructTimeChart = ({ data, config, filter, filters }) => {
+  if (!data || !config) return null;
 
-  const filterToApply = filters?.metric ? { key: filters.metric, display: filters.metric } : filter
+  const filterToApply = filters?.metric ? { key: filters.metric, display: filters.metric } : filter;
 
   const timeSlots = parseTimeChartData({ data, config, filter: filterToApply });
   const colorAxisRequired = isColorAxisRequired(timeSlots);
@@ -78,7 +63,11 @@ export const constructTimeChart = ({
     const firstDataObj = data[0];
 
     for (const key in firstDataObj) {
-      if (key.toLocaleLowerCase().endsWith("currency") && typeof firstDataObj[key] === 'object' && Object.keys(firstDataObj[key]).length > 0) {
+      if (
+        key.toLocaleLowerCase().endsWith("currency") &&
+        typeof firstDataObj[key] === "object" &&
+        Object.keys(firstDataObj[key]).length > 0
+      ) {
         const currKey = Object.keys(firstDataObj[key])[0];
         return firstDataObj[key][currKey];
       }
@@ -145,11 +134,7 @@ export const constructTimeChart = ({
           type: "standard",
         });
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={`${day} at ${time}`}
-            label={displayKey}
-            value={value}
-          />
+          <ChartTooltip title={`${day} at ${time}`} label={displayKey} value={value} />
         );
       },
     },

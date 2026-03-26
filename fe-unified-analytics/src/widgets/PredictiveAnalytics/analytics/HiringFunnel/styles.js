@@ -5,7 +5,7 @@ export const HiringFunnelContainer = styled.div`
   padding: 1rem 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "1.5rem")};
   height: 100%;
   flex: 1;
   width: 100%;
@@ -36,7 +36,7 @@ export const InfoContainer = styled.div`
 export const InfoValue = styled.span`
   font-size: 18px;
   font-weight: 600;
-  color: #252F3F;
+  color: #252f3f;
 `;
 export const Content = styled.div`
   width: 100%;
@@ -83,14 +83,14 @@ export const StatContainer = styled.div`
 export const Value = styled.span`
   font-size: 14px;
   font-weight: 600;
-  color: #252F3F;
+  color: #252f3f;
   width: max-content;
   white-space: nowrap;
 `;
 export const Stat = styled.span`
   font-size: 12px;
   font-weight: 400;
-  color: #6B7280;
+  color: #6b7280;
   white-space: nowrap;
   width: max-content;
 `;

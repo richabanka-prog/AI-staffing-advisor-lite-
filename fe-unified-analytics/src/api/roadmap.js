@@ -9,9 +9,9 @@ export const useFetchRoadmapFeatures = ({ status, page = 0, size = 10, disable =
     queryFn: () => getRoadmapFeatures(status, page, size),
     staleTime: Infinity,
     retry: 1,
-    enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !disable
+    enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !disable,
   });
-}
+};
 
 export const useFetchRoadmapFeature = (featureId) => {
   return useQuery({
@@ -19,9 +19,9 @@ export const useFetchRoadmapFeature = (featureId) => {
     queryFn: () => getRoadmapFeature(featureId),
     staleTime: Infinity,
     retry: 1,
-    enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+    enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
   });
-}
+};
 
 export const usePostRoadmapFeedback = () => {
   const queryClient = useQueryClient();
@@ -33,4 +33,4 @@ export const usePostRoadmapFeedback = () => {
       queryClient.invalidateQueries({ queryKey: ["roadmap-features"] });
     },
   });
-}
+};

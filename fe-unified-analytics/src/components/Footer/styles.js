@@ -5,7 +5,7 @@ export const FooterContainer = styled.div`
   height: 48px;
   flex-shrink: 0;
   border: 1px solid rgba(0, 0, 0, 0.12);
-  background: #FFF;
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;

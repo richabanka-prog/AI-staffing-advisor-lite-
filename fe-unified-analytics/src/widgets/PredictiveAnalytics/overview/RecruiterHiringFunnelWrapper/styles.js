@@ -8,7 +8,7 @@ export const WrapperContainer = styled.div`
   flex-direction: column;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   width: 100%;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   gap: 1.5rem;
 `;
 
@@ -17,7 +17,7 @@ export const HeaderSection = styled.div`
   align-items: center;
   gap: 1rem;
   padding: 1.5rem 1.5rem 1rem;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #e2e8f0;
   width: 100%;
 `;
 
@@ -31,7 +31,7 @@ export const HeaderLeft = styled.div`
 export const HeaderTitle = styled.span`
   font-size: 16px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const CUSTOM_OPTIONS_CONTAINER_STYLE = {

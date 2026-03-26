@@ -2,32 +2,32 @@ export const HCA_TABS = [
   {
     title: "Journey",
     key: "journey",
-    page: "Conversational Recruiting"
+    page: "Conversational Recruiting",
   },
   {
     title: "Interviewer",
     key: "interviews",
-    page: "AI Interviewer insights"
+    page: "AI Interviewer insights",
   },
   {
     title: "Messaging",
     key: "messaging",
-    page: "AI Messaging insights"
+    page: "AI Messaging insights",
   },
   {
     title: "Scheduling",
     key: "scheduling",
-    page: "AI Scheduling insights"
+    page: "AI Scheduling insights",
   },
   {
     title: "Campaigns",
     key: "campaigns",
-    page: "AI Campaigns insights"
-  }
-]
+    page: "AI Campaigns insights",
+  },
+];
 
 export const HCA_ADVANCED_FILTERS = {
-  "journey": [
+  journey: [
     {
       placeholder: "Select source",
       name: "source",
@@ -36,19 +36,15 @@ export const HCA_ADVANCED_FILTERS = {
         { display: "Referrals" },
         { display: "Indeed" },
         { display: "LinkedIn" },
-      ]
+      ],
     },
     {
       placeholder: "Select location",
       name: "jc",
-      options: [
-        { display: "All Job categories" },
-        { display: "RN" },
-        { display: "CNA" },
-      ]
-    }
+      options: [{ display: "All Job categories" }, { display: "RN" }, { display: "CNA" }],
+    },
   ],
-  "interviews": [
+  interviews: [
     {
       placeholder: "Select facilty",
       name: "facility",
@@ -57,19 +53,15 @@ export const HCA_ADVANCED_FILTERS = {
         { display: "Dallas General" },
         { display: "Houston Medical" },
         { display: "Austin General" },
-      ]
+      ],
     },
     {
       placeholder: "Select location",
       name: "jc",
-      options: [
-        { display: "All Job categories" },
-        { display: "RN" },
-        { display: "CNA" },
-      ]
-    }
+      options: [{ display: "All Job categories" }, { display: "RN" }, { display: "CNA" }],
+    },
   ],
-  "messaging": [
+  messaging: [
     {
       placeholder: "Select facilty",
       name: "facility",
@@ -78,10 +70,10 @@ export const HCA_ADVANCED_FILTERS = {
         { display: "Dallas General" },
         { display: "Houston Medical" },
         { display: "Austin General" },
-      ]
+      ],
     },
   ],
-  "scheduling": [
+  scheduling: [
     {
       placeholder: "Select facilty",
       name: "facility",
@@ -90,7 +82,7 @@ export const HCA_ADVANCED_FILTERS = {
         { display: "Dallas General" },
         { display: "Houston Medical" },
         { display: "Austin General" },
-      ]
+      ],
     },
-  ]
-}
+  ],
+};

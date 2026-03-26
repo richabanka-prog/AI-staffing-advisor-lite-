@@ -1,12 +1,6 @@
 import { useMemo } from "react";
 
-import {
-  StatListWithChartWidgetContainer,
-  Header,
-  StatsContainer,
-  Body,
-  Row
-} from "./styles";
+import { StatListWithChartWidgetContainer, Header, StatsContainer, Body, Row } from "./styles";
 
 import Title from "../../../components/common/Title";
 import StatsCard from "../../../components/common/StatsCard";
@@ -16,11 +10,7 @@ import Download from "../../../components/common/WidgetDownload";
 
 import { parseData } from "./helpers";
 
-const StatListWithChartWidget = ({
-  data,
-  config,
-  onDownload
-}) => {
+const StatListWithChartWidget = ({ data, config, onDownload }) => {
   const breakdownData = useMemo(() => {
     return parseData(data, config);
   }, [data, config]);
@@ -31,47 +21,35 @@ const StatListWithChartWidget = ({
     <StatListWithChartWidgetContainer isEmpty={!breakdownData?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {
-          !!onDownload && (
-            <Download onDownload={onDownload} />
-          )
-        }
+        {!!onDownload && <Download onDownload={onDownload} />}
       </Header>
       <Body>
-        {
-          !!breakdownData?.length && (
-            <>
-              {
-                breakdownData.map((item, index) => (
-                  <Row key={item.title}>
-                    <StatsContainer orientation={orientation}>
-                      <StatsCard
-                        icon={item.icon}
-                        title={item.title}
-                        value={item.value}
-                        actualValue={item.actualValue}
-                        diff={item.diff?.text}
-                        key={index}
-                        diffIcon={item.diff?.icon || null}
-                        iconHeight={config?.iconHeight}
-                        iconWidth={config?.iconWidth}
-                        titleAtTop
-                        showActualValueOnHover={true}
-                        showDiff={!!config?.parseDiffFromPrevious}
-                      />
-                    </StatsContainer>
-                    <Chart options={item.chart} />
-                  </Row>
-                ))
-              }
-            </>
-          )
-        }
-        {
-          !breakdownData?.length && (
-            <WidgetEmptyState />
-          )
-        }
+        {!!breakdownData?.length && (
+          <>
+            {breakdownData.map((item, index) => (
+              <Row key={item.title}>
+                <StatsContainer orientation={orientation}>
+                  <StatsCard
+                    icon={item.icon}
+                    title={item.title}
+                    value={item.value}
+                    actualValue={item.actualValue}
+                    diff={item.diff?.text}
+                    key={index}
+                    diffIcon={item.diff?.icon || null}
+                    iconHeight={config?.iconHeight}
+                    iconWidth={config?.iconWidth}
+                    titleAtTop
+                    showActualValueOnHover={true}
+                    showDiff={!!config?.parseDiffFromPrevious}
+                  />
+                </StatsContainer>
+                <Chart options={item.chart} />
+              </Row>
+            ))}
+          </>
+        )}
+        {!breakdownData?.length && <WidgetEmptyState />}
       </Body>
     </StatListWithChartWidgetContainer>
   );

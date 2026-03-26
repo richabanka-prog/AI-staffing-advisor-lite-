@@ -19,7 +19,13 @@ import DropdownWithMultiSelect from "../../../../../components/common/DropdownWi
 import Title from "../../../../../components/common/Title";
 import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState";
 
-import { constructChart, constructPieChart, getLegend, getLegendOption, getOthers } from "./helpers";
+import {
+  constructChart,
+  constructPieChart,
+  getLegend,
+  getLegendOption,
+  getOthers,
+} from "./helpers";
 
 const EventsDistributionWidget = ({ data, config }) => {
   const [selectedFilter, setSelectedFilter] = useState(null);
@@ -51,7 +57,8 @@ const EventsDistributionWidget = ({ data, config }) => {
   const pieChartOptions = useMemo(() => {
     if (!!data && !!config) {
       const filteredData = data?.[selectedFilter?.value];
-      const newData = filteredData && filteredData?.length > 10 ? getOthers(filteredData) : filteredData;
+      const newData =
+        filteredData && filteredData?.length > 10 ? getOthers(filteredData) : filteredData;
       return constructPieChart({ data: newData, selectedFilter, config });
     }
     return null;
@@ -81,9 +88,7 @@ const EventsDistributionWidget = ({ data, config }) => {
     <EventsDistributionContainer>
       <Header>
         <TitleContainer>
-         <div>
-         {!!config?.showTitle && <Title text={config.title} />}
-         </div>
+          <div>{!!config?.showTitle && <Title text={config.title} />}</div>
           {!!filters?.length && (
             <Dropdown
               idKey="display"
@@ -92,18 +97,18 @@ const EventsDistributionWidget = ({ data, config }) => {
               selected={selectedFilter}
               onChange={(options) => handleFilterChange({ options })}
               style={{
-               marginRight: "1rem",
-               zIndex: 5
-            }}
+                marginRight: "1rem",
+                zIndex: 5,
+              }}
             />
           )}
         </TitleContainer>
       </Header>
       <ContentContainer orientation="horizontal">
-         <PieChartContainer>
-            {!!pieChartOptions && <Chart options={pieChartOptions} />}
-         </PieChartContainer>
-         <Seperator/>
+        <PieChartContainer>
+          {!!pieChartOptions && <Chart options={pieChartOptions} />}
+        </PieChartContainer>
+        <Seperator />
         <CompareContainer>
           <div
             style={{
@@ -137,9 +142,7 @@ const EventsDistributionWidget = ({ data, config }) => {
           {!compareChartOptions && !data && <WidgetEmptyState />}
           <Footer>
             {!!compareChartOptions && (
-              <LegendContainer>
-                {getLegend(selectedMetrics)}
-              </LegendContainer>
+              <LegendContainer>{getLegend(selectedMetrics)}</LegendContainer>
             )}
           </Footer>
         </CompareContainer>

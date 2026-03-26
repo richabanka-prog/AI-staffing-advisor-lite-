@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const HeaderContainer = styled.div`
   display: flex;
@@ -19,7 +19,7 @@ export const SwitchContainer = styled.div`
 `;
 
 export const SwitchLabel = styled.label`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;

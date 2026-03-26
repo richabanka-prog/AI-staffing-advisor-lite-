@@ -1,7 +1,10 @@
 // helpers.js
 import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../../../components/common/ChartTooltip";
-import { formatNumberThousandSeparatedWithoutCurrency, formatUAData } from "../../../../../utils/helpers";
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  formatUAData,
+} from "../../../../../utils/helpers";
 
 export const constructBarChart = ({ data, config }) => {
   if (!data?.length || !config) return null;
@@ -55,9 +58,7 @@ export const constructBarChart = ({ data, config }) => {
           type: "standard",
         });
 
-        return renderToStaticMarkup(
-          <ChartTooltip title={categoryName} value={value} />
-        );
+        return renderToStaticMarkup(<ChartTooltip title={categoryName} value={value} />);
       },
     },
     plotOptions: {
@@ -72,7 +73,7 @@ export const constructBarChart = ({ data, config }) => {
             fontSize: "11px",
             color: "#6E78D9",
           },
-          formatter: function() {
+          formatter: function () {
             return formatNumberThousandSeparatedWithoutCurrency(this.y, "compact");
           },
         },

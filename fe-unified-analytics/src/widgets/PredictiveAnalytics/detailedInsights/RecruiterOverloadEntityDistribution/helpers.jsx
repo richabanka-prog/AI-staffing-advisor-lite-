@@ -5,26 +5,22 @@ import { InnerText, InnerTextLabel } from "./styles";
 
 import ChartTooltip from "../../../../components/common/ChartTooltip";
 
-const COLORS = [
-  "#525DC2",
-  "#59CEE0",
-  "#649EF5"
-]
+const COLORS = ["#525DC2", "#59CEE0", "#649EF5"];
 
 export const constructChart = ({ data, config }) => {
   if (!data || !config) return null;
 
-  const total = JSON.parse(data["Order Ids"]).length
+  const total = JSON.parse(data["Order Ids"]).length;
 
   const innerText = (
     <InnerText>
       <InnerTextLabel>Total orders:</InnerTextLabel>
       {total.toLocaleString()}
     </InnerText>
-  )
+  );
 
-  const key = data?.Category === "client" ? "Cost Center Order Map" : "Client Order Map"
-  const entityMap = JSON.parse(data[key])
+  const key = data?.Category === "client" ? "Cost Center Order Map" : "Client Order Map";
+  const entityMap = JSON.parse(data[key]);
 
   const series = [
     {
@@ -35,7 +31,7 @@ export const constructChart = ({ data, config }) => {
         color: COLORS[index % COLORS.length],
       })),
     },
-  ]
+  ];
 
   const chartOptions = {
     chart: {
@@ -83,8 +79,8 @@ export const constructChart = ({ data, config }) => {
         innerSize: "70%",
       },
     },
-    series
-  }
+    series,
+  };
 
-  return chartOptions
+  return chartOptions;
 };

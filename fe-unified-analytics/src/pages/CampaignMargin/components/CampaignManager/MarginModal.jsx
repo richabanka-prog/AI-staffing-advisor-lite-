@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { AlertTriangle, Calendar } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "../../components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "../../components/ui/dialog";
 import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
 import { Label } from "../../components/ui/label";
@@ -34,12 +40,12 @@ export function MarginModal({ open, onOpenChange, selectedCampaigns, onSave }) {
   const getConflictWarnings = () => {
     const effectiveDateStr = format(effectiveDate, "yyyy-MM-dd");
 
-    return selectedCampaigns.filter(campaign => {
+    return selectedCampaigns.filter((campaign) => {
       if (!campaign?.margins) return false;
-      return campaign?.margins.some(margin => {
+      return campaign?.margins.some((margin) => {
         const startDate = new Date(margin.startDate);
         const startDateStr = format(startDate, "yyyy-MM-dd");
-        return startDateStr >= effectiveDateStr
+        return startDateStr >= effectiveDateStr;
       });
     });
   };
@@ -49,12 +55,12 @@ export function MarginModal({ open, onOpenChange, selectedCampaigns, onSave }) {
 
     const margin = parseFloat(marginPct);
     const dateStr = format(effectiveDate, "yyyy-MM-dd");
-    const campaigns = selectedCampaigns.map(campaign => campaign.campaign);
+    const campaigns = selectedCampaigns.map((campaign) => campaign.campaign);
 
     onSave({
       campaigns,
       margin,
-      effective_date: dateStr
+      effective_date: dateStr,
     });
 
     // Reset form
@@ -75,7 +81,7 @@ export function MarginModal({ open, onOpenChange, selectedCampaigns, onSave }) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl bg-card border border-border">
+      <DialogContent className="max-w-2xl border border-border bg-card">
         <DialogHeader>
           <DialogTitle className="text-foreground">Set / Update Margin</DialogTitle>
         </DialogHeader>
@@ -98,9 +104,7 @@ export function MarginModal({ open, onOpenChange, selectedCampaigns, onSave }) {
                 onChange={(e) => setMarginPct(e.target.value)}
                 className={`bg-background ${errors.margin ? "border-destructive" : ""}`}
               />
-              {errors.margin && (
-                <p className="text-sm text-destructive">{errors.margin}</p>
-              )}
+              {errors.margin && <p className="text-sm text-destructive">{errors.margin}</p>}
             </div>
 
             <div className="space-y-2">
@@ -109,8 +113,8 @@ export function MarginModal({ open, onOpenChange, selectedCampaigns, onSave }) {
               </Label>
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button 
-                    variant="outline" 
+                  <Button
+                    variant="outline"
                     className={`w-full justify-start bg-background ${errors.date ? "border-destructive" : ""}`}
                   >
                     <Calendar className="mr-2 h-4 w-4" />
@@ -123,13 +127,11 @@ export function MarginModal({ open, onOpenChange, selectedCampaigns, onSave }) {
                     selected={effectiveDate}
                     onSelect={(date) => date && setEffectiveDate(date)}
                     initialFocus
-                    className="rounded-md border pointer-events-auto"
+                    className="pointer-events-auto rounded-md border"
                   />
                 </PopoverContent>
               </Popover>
-              {errors.date && (
-                <p className="text-sm text-destructive">{errors.date}</p>
-              )}
+              {errors.date && <p className="text-sm text-destructive">{errors.date}</p>}
             </div>
           </div>
 
@@ -138,22 +140,24 @@ export function MarginModal({ open, onOpenChange, selectedCampaigns, onSave }) {
             <Label className="text-sm font-medium text-foreground">
               Selected Campaigns ({selectedCampaigns.length})
             </Label>
-            <div className="max-h-64 overflow-y-auto space-y-2 border border-border rounded-md p-3 bg-muted/30">
+            <div className="max-h-64 space-y-2 overflow-y-auto rounded-md border border-border bg-muted/30 p-3">
               {selectedCampaigns.map((campaign) => {
                 const currentMargin = campaign?.currentMargin;
                 const hasConflict = conflictCampaigns.includes(campaign);
 
                 return (
-                  <div 
-                    key={campaign.campaign} 
-                    className={`flex items-center justify-between p-2 rounded border  gap-2 ${
+                  <div
+                    key={campaign.campaign}
+                    className={`flex items-center justify-between gap-2 rounded border p-2 ${
                       hasConflict ? "border-warning bg-warning/10" : "border-border bg-background"
                     }`}
                   >
                     <div className="flex-1">
                       <div className="flex items-center space-x-2">
                         {hasConflict && <AlertTriangle className="h-4 w-4 text-warning" />}
-                        <span className="text-sm font-medium text-foreground">{campaign.campaign}</span>
+                        <span className="text-sm font-medium text-foreground">
+                          {campaign.campaign}
+                        </span>
                       </div>
                     </div>
                     <div className="text-sm text-muted-foreground">
@@ -167,17 +171,16 @@ export function MarginModal({ open, onOpenChange, selectedCampaigns, onSave }) {
 
           {/* Conflict Warning */}
           {conflictCampaigns.length > 0 && (
-            <div className="p-4 border border-warning bg-warning/10 rounded-md">
+            <div className="rounded-md border border-warning bg-warning/10 p-4">
               <div className="flex items-start space-x-2">
-                <AlertTriangle className="h-5 w-5 text-warning mt-0.5" />
+                <AlertTriangle className="mt-0.5 h-5 w-5 text-warning" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium text-foreground/80">
-                    Margin Override Warning
-                  </p>
+                  <p className="text-sm font-medium text-foreground/80">Margin Override Warning</p>
                   <p className="text-sm text-muted-foreground">
-                    {conflictCampaigns.length} campaign{conflictCampaigns.length !== 1 ? 's' : ''} already 
-                    have margin{conflictCampaigns.length !== 1 ? 's' : ''} set on or after the chosen effective date. 
-                    Saving will create a new margin version and supersede later calculations.
+                    {conflictCampaigns.length} campaign{conflictCampaigns.length !== 1 ? "s" : ""}{" "}
+                    already have margin{conflictCampaigns.length !== 1 ? "s" : ""} set on or after
+                    the chosen effective date. Saving will create a new margin version and supersede
+                    later calculations.
                   </p>
                 </div>
               </div>
@@ -186,16 +189,12 @@ export function MarginModal({ open, onOpenChange, selectedCampaigns, onSave }) {
         </div>
 
         <DialogFooter className="space-x-2">
-          <Button 
-            variant="outline" 
-            onClick={handleCancel}
-            className="bg-background hover:bg-muted"
-          >
+          <Button variant="outline" onClick={handleCancel} className="bg-background hover:bg-muted">
             Cancel
           </Button>
-          <Button 
+          <Button
             onClick={handleSave}
-            className="bg-primary hover:bg-primary-hover text-primary-foreground"
+            className="bg-primary text-primary-foreground hover:bg-primary-hover"
           >
             Save Margin
           </Button>
@@ -203,4 +202,4 @@ export function MarginModal({ open, onOpenChange, selectedCampaigns, onSave }) {
       </DialogContent>
     </Dialog>
   );
-} 
+}

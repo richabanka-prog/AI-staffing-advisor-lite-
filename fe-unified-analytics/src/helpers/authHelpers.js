@@ -1,11 +1,12 @@
-import {
-  LOCAL_STORAGE_KEYS,
-  UA_PRODUCT_ID
-} from "../constants/AppConstants";
+import { LOCAL_STORAGE_KEYS, UA_PRODUCT_ID } from "../constants/AppConstants";
 import { ACCOUNTS_APP_URL } from "../constants/Environment";
 import Mixpanel from "../services/MixPanel";
 import { getAccessToken } from "../apiHandlers/common";
-import { getItemFromLocalStorage, removeItemFromLocalStorage, setItemInLocalStorage } from "./localStorageHelpers";
+import {
+  getItemFromLocalStorage,
+  removeItemFromLocalStorage,
+  setItemInLocalStorage,
+} from "./localStorageHelpers";
 
 export const fetchAndSaveAccessToken = async () => {
   if (getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)) {
@@ -18,11 +19,8 @@ export const fetchAndSaveAccessToken = async () => {
   };
 
   const identityProvider = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.IDENTITY_PROVIDER);
-  if (
-    identityProvider
-    && identityProvider !== 'undefined'
-    && identityProvider !== 'null') {
-    payload['identityProvider'] = identityProvider
+  if (identityProvider && identityProvider !== "undefined" && identityProvider !== "null") {
+    payload["identityProvider"] = identityProvider;
   }
 
   const apiResponse = await getAccessToken(payload);
@@ -47,26 +45,20 @@ export const getAccountAppUrl = () => {
 
 const cleanUpUACookies = () => {
   // if (window["safari"] !== undefined) {
-  document.cookie = `refreshToken=; expires=${new Date(
-    0
-  ).toUTCString()};  domain=joveo.com`;
-  document.cookie = `email=; expires=${new Date(
-    0
-  ).toUTCString()};  domain=joveo.com`;
-  document.cookie = `identityProvider=; expires=${new Date(
-    0
-  ).toUTCString()};  domain=joveo.com`;
+  document.cookie = `refreshToken=; expires=${new Date(0).toUTCString()};  domain=joveo.com`;
+  document.cookie = `email=; expires=${new Date(0).toUTCString()};  domain=joveo.com`;
+  document.cookie = `identityProvider=; expires=${new Date(0).toUTCString()};  domain=joveo.com`;
   // }
 };
 
 export const cleanupAllCookies = () => {
   const cookies = document.cookie.split(";");
-  cookies.forEach(cookie => {
+  cookies.forEach((cookie) => {
     const eqPos = cookie.indexOf("=");
     const name = eqPos > -1 ? cookie.substr(0, eqPos) : cookie;
     document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
-  })
-}
+  });
+};
 
 const getCookie = (cname) => {
   const name = cname + "=";
@@ -108,15 +100,17 @@ export const logoutFromUAApp = () => {
 
 export const logoutAndInvalidate = () => {
   cleanUp();
-  const url = `${getAccountAppUrl()}/validate?redirect=${encodeURIComponent(window.location.href)
-    }&productId=${UA_PRODUCT_ID}&invalidate=true`;
+  const url = `${getAccountAppUrl()}/validate?redirect=${encodeURIComponent(
+    window.location.href
+  )}&productId=${UA_PRODUCT_ID}&invalidate=true`;
   window.location.href = url;
 };
 
 export const logoutAndValidate = () => {
   cleanUp();
-  const url = `${getAccountAppUrl()}/validate?redirect=${encodeURIComponent(window.location.href)
-    }&productId=${UA_PRODUCT_ID}&logoutAndValidate=true`;
+  const url = `${getAccountAppUrl()}/validate?redirect=${encodeURIComponent(
+    window.location.href
+  )}&productId=${UA_PRODUCT_ID}&logoutAndValidate=true`;
   window.location.href = url;
 };
 
@@ -132,9 +126,9 @@ export const logout = () => {
 };
 
 export const setLocalStorageFromCookies = () => {
-  const refreshToken = getCookie("refreshToken")
-  const email = getCookie("email")
-  const identityProvider = getCookie("identityProvider")
+  const refreshToken = getCookie("refreshToken");
+  const email = getCookie("email");
+  const identityProvider = getCookie("identityProvider");
   if (refreshToken) {
     setItemInLocalStorage(LOCAL_STORAGE_KEYS.REFRESH_TOKEN, refreshToken);
   }

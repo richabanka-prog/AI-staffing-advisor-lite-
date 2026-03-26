@@ -1,12 +1,7 @@
 import React from "react";
 import ProgressBar from "../ProgressBar";
 
-import {
-  LabelContainer,
-  LabelText,
-  ProgressBarListContainer,
-  StatContainer,
-} from "./styles";
+import { LabelContainer, LabelText, ProgressBarListContainer, StatContainer } from "./styles";
 
 const ProgressBarList = ({ data }) => {
   return (
@@ -17,10 +12,7 @@ const ProgressBarList = ({ data }) => {
             <LabelText>{dataObj.name}</LabelText>
             <LabelText>{dataObj.displayValue || dataObj.value}</LabelText>
           </LabelContainer>
-          <ProgressBar
-            value={dataObj.value}
-            color={!!dataObj?.color ? dataObj.color : "#6E78D9"}
-          />
+          <ProgressBar value={dataObj.value} color={!!dataObj?.color ? dataObj.color : "#6E78D9"} />
         </StatContainer>
       ))}
     </ProgressBarListContainer>

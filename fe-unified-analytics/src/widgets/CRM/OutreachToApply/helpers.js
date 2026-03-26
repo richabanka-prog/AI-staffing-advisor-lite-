@@ -1,7 +1,4 @@
-import {
-  formatNumberThousandSeparatedWithoutCurrency,
-  getDiffValue,
-} from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, getDiffValue } from "../../../utils/helpers";
 import { formatDiff } from "../../../utils/formatters";
 
 const ALL_CAMPAIGNS = {
@@ -16,8 +13,7 @@ export const parseData = (data, config) => {
     return null;
   }
   const dataToParse = data.at(-1);
-  const isCurrentDataAvailable =
-    dataToParse?.[config?.prevCurrentKey] === CURRENT;
+  const isCurrentDataAvailable = dataToParse?.[config?.prevCurrentKey] === CURRENT;
   if (!isCurrentDataAvailable) {
     return null;
   }
@@ -40,7 +36,7 @@ export const parseData = (data, config) => {
       smsValue: dataToParse?.[item.smsCountKey] || 0,
       color: item?.progressBarColor,
       progress: Number(dataToParse?.[item.progressBarKey]?.split("%")?.[0]) || 0,
-    }
+    };
   });
 };
 

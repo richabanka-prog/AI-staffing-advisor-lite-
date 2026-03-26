@@ -13,11 +13,11 @@ const ChartTooltip = ({ title, label, value = null, multiSeriesList = [] }) => {
       ) : null}
       {!!multiSeriesList && multiSeriesList.length
         ? multiSeriesList.map((listItem) => (
-          <TextContainer key={listItem.label}>
-            <Text>{listItem.label || ""}</Text>
-            <Text>{listItem.value || ""}</Text>
-          </TextContainer>
-        ))
+            <TextContainer key={listItem.label}>
+              <Text>{listItem.label || ""}</Text>
+              <Text>{listItem.value || ""}</Text>
+            </TextContainer>
+          ))
         : null}
     </TooltipContainer>
   );

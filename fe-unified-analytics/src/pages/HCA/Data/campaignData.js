@@ -674,31 +674,31 @@ export const HiringFunnelConfig = {
 };
 
 export const YourCampaignAttributionData = [
-   {
-     Name: "Complete Tracking",
-     Value: 89,
-   },
-   {
-     Name: "Tracking Gaps",
-     Value: 11,
-   }
- ];
- 
- export const YourCampaignAttributionConfig = {
-   showTitle: true,
-   showSubtitle: true,
-   title: "Your campaign attribution performance",
-   subTitle: `
+  {
+    Name: "Complete Tracking",
+    Value: 89,
+  },
+  {
+    Name: "Tracking Gaps",
+    Value: 11,
+  },
+];
+
+export const YourCampaignAttributionConfig = {
+  showTitle: true,
+  showSubtitle: true,
+  title: "Your campaign attribution performance",
+  subTitle: `
      89% of your campaigns have complete BID tracking vs <span style="color: #6b7280; font-weight: 600; font-size: 14px;">68% team average</span>. 
      Strong Facebook/LinkedIn tracking across Houston and Dallas portfolios. Better attribution enables superior optimization vs team benchmark.
    `,
-   colors: ["#59CEE0", "#649EF5", "#7681E8", "#A0AEC0"],
-   valueKey: "Value",
-   legendsSuffix: "%",
-   columnKey: "Name",
-   width: "200px",
-   orientation: "horizontal",
- };
+  colors: ["#59CEE0", "#649EF5", "#7681E8", "#A0AEC0"],
+  valueKey: "Value",
+  legendsSuffix: "%",
+  columnKey: "Name",
+  width: "200px",
+  orientation: "horizontal",
+};
 
 export const YourSourceBudgetEfficiencyData = [
   {
@@ -761,12 +761,12 @@ export const ActiveCampaignPerformanceSummaryConfig = {
 };
 
 export const CampaignBreakdownTableData = {
-   title: "Campaign breakdown",
-   filters: [
-     {
-       key: "Programmatic Campaigns",
-       title: "Programmatic Campaigns",
-     },
+  title: "Campaign breakdown",
+  filters: [
+    {
+      key: "Programmatic Campaigns",
+      title: "Programmatic Campaigns",
+    },
     {
       key: "Sourcing Campaigns",
       title: "Sourcing Campaigns",
@@ -775,83 +775,253 @@ export const CampaignBreakdownTableData = {
       key: "Hospital Closure Campaigns",
       title: "Hospital Closure Campaigns",
     },
-   ],
-   columns: [
-     {
-       key: "Campaign name",
-       type: "textBold",
-     },
-     {
-       key: "Active jobs",
-       type: "number",
-     },
-     {
-       key: "Actual spend",
-       type: "currency",
-     },
-     {
-       key: "Paid clicks",
-       type: "number",
-     },
-     {
-       key: "Unpaid clicks",
-       type: "number",
-     },
-     {
-       key: "Total clicks",
-       type: "number",
-     },
-     {
-       key: "Paid applies",
-       type: "number",
-     },
-     {
-       key: "Unpaid applies",
-       type: "number",
-     },
-     {
-       key: "Paid CPC",
-       type: "currency",
-     },
-     {
-       key: "Total CPC",
-       type: "currency",
-     },
-     {
-       key: "Paid CPA",
-       type: "currency",
-     },
-     {
-       key: "Total CPA",
-       type: "currency",
-     },
-     {
-       key: "Paid click rate %",
-       type: "percentage",
-     },
-     {
-       key: "Total click rate %",
-       type: "percentage",
-     },
-     {
-       key: "Cost (per source)",
-       type: "currency",
-     },
+  ],
+  columns: [
+    {
+      key: "Campaign name",
+      type: "textBold",
+    },
+    {
+      key: "Active jobs",
+      type: "number",
+    },
+    {
+      key: "Actual spend",
+      type: "currency",
+    },
+    {
+      key: "Paid clicks",
+      type: "number",
+    },
+    {
+      key: "Unpaid clicks",
+      type: "number",
+    },
+    {
+      key: "Total clicks",
+      type: "number",
+    },
+    {
+      key: "Paid applies",
+      type: "number",
+    },
+    {
+      key: "Unpaid applies",
+      type: "number",
+    },
+    {
+      key: "Paid CPC",
+      type: "currency",
+    },
+    {
+      key: "Total CPC",
+      type: "currency",
+    },
+    {
+      key: "Paid CPA",
+      type: "currency",
+    },
+    {
+      key: "Total CPA",
+      type: "currency",
+    },
+    {
+      key: "Paid click rate %",
+      type: "percentage",
+    },
+    {
+      key: "Total click rate %",
+      type: "percentage",
+    },
+    {
+      key: "Cost (per source)",
+      type: "currency",
+    },
     //  {
     //    key: "Campaigns",
     //    type: "number",
     //  },
-   ],
-   rows: [
-     ["TX Nursing Summit", 187, "$2,456", 1389, 767, 2156, 987, 260, "$1.77", "$1.14", "$2.49", "$2.49", "3.04%", "3.78%", "$34", 8],
-     ["FL Health Fair", 142, "$1,987", 1124, 710, 1834, 756, 211, "$1.77", "$1.08", "$2.63", "$2.63", "2.46%", "3.75%", "$28", 6],
-     ["Gulf Coast RN", 123, "$1,567", 987, 580, 1567, 623, 211, "$1.59", "$1.00", "$2.52", "$2.52", "2.20%", "3.50%", "$31", 5],
-     ["Central TX Med", 168, "$2,089", 1298, 791, 2089, 876, 280, "$1.61", "$1.00", "$2.38", "$2.38", "2.48%", "3.99%", "$29", 7],
-     ["NC Health Unite", 108, "$1,456", 892, 564, 1456, 534, 255, "$1.63", "$1.00", "$2.73", "$2.73", "1.91%", "3.12%", "$37", 4],
-     ["VA Health Expo", 154, "$1,923", 1167, 756, 1923, 823, 211, "$1.65", "$1.00", "$2.34", "$2.34", "2.29%", "3.70%", "$26", 6],
-     ["TN Valley Fair", 132, "$1,634", 1023, 611, 1634, 678, 198, "$1.60", "$1.00", "$2.41", "$2.41", "2.06%", "3.34%", "$33", 5],
-     ["South Atlantic", 198, "$2,234", 1456, 778, 2234, 1023, 266, "$1.53", "$1.00", "$2.18", "$2.18", "2.61%", "4.34%", "$24", 8],
-     ["Texas Regional Fair", 89, "$1,198", 734, 464, 1198, 456, 178, "$1.63", "$1.00", "$2.63", "$2.63", "1.61%", "2.62%", "$42", 3],
-     ["Florida Coastal Event", 76, "$987", 612, 375, 987, 389, 167, "$1.61", "$1.00", "$2.54", "$2.54", "1.75%", "2.85%", "$38", 3],
-   ],
- };
+  ],
+  rows: [
+    [
+      "TX Nursing Summit",
+      187,
+      "$2,456",
+      1389,
+      767,
+      2156,
+      987,
+      260,
+      "$1.77",
+      "$1.14",
+      "$2.49",
+      "$2.49",
+      "3.04%",
+      "3.78%",
+      "$34",
+      8,
+    ],
+    [
+      "FL Health Fair",
+      142,
+      "$1,987",
+      1124,
+      710,
+      1834,
+      756,
+      211,
+      "$1.77",
+      "$1.08",
+      "$2.63",
+      "$2.63",
+      "2.46%",
+      "3.75%",
+      "$28",
+      6,
+    ],
+    [
+      "Gulf Coast RN",
+      123,
+      "$1,567",
+      987,
+      580,
+      1567,
+      623,
+      211,
+      "$1.59",
+      "$1.00",
+      "$2.52",
+      "$2.52",
+      "2.20%",
+      "3.50%",
+      "$31",
+      5,
+    ],
+    [
+      "Central TX Med",
+      168,
+      "$2,089",
+      1298,
+      791,
+      2089,
+      876,
+      280,
+      "$1.61",
+      "$1.00",
+      "$2.38",
+      "$2.38",
+      "2.48%",
+      "3.99%",
+      "$29",
+      7,
+    ],
+    [
+      "NC Health Unite",
+      108,
+      "$1,456",
+      892,
+      564,
+      1456,
+      534,
+      255,
+      "$1.63",
+      "$1.00",
+      "$2.73",
+      "$2.73",
+      "1.91%",
+      "3.12%",
+      "$37",
+      4,
+    ],
+    [
+      "VA Health Expo",
+      154,
+      "$1,923",
+      1167,
+      756,
+      1923,
+      823,
+      211,
+      "$1.65",
+      "$1.00",
+      "$2.34",
+      "$2.34",
+      "2.29%",
+      "3.70%",
+      "$26",
+      6,
+    ],
+    [
+      "TN Valley Fair",
+      132,
+      "$1,634",
+      1023,
+      611,
+      1634,
+      678,
+      198,
+      "$1.60",
+      "$1.00",
+      "$2.41",
+      "$2.41",
+      "2.06%",
+      "3.34%",
+      "$33",
+      5,
+    ],
+    [
+      "South Atlantic",
+      198,
+      "$2,234",
+      1456,
+      778,
+      2234,
+      1023,
+      266,
+      "$1.53",
+      "$1.00",
+      "$2.18",
+      "$2.18",
+      "2.61%",
+      "4.34%",
+      "$24",
+      8,
+    ],
+    [
+      "Texas Regional Fair",
+      89,
+      "$1,198",
+      734,
+      464,
+      1198,
+      456,
+      178,
+      "$1.63",
+      "$1.00",
+      "$2.63",
+      "$2.63",
+      "1.61%",
+      "2.62%",
+      "$42",
+      3,
+    ],
+    [
+      "Florida Coastal Event",
+      76,
+      "$987",
+      612,
+      375,
+      987,
+      389,
+      167,
+      "$1.61",
+      "$1.00",
+      "$2.54",
+      "$2.54",
+      "1.75%",
+      "2.85%",
+      "$38",
+      3,
+    ],
+  ],
+};

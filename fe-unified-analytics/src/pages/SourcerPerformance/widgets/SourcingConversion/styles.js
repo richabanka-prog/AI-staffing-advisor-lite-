@@ -1,8 +1,8 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const Container = styled.div`
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 12px;
   padding: 16px 24px;
   display: flex;
@@ -33,14 +33,14 @@ export const MetricLabel = styled.div`
   font-weight: 500;
   font-size: 12px;
   line-height: 1.5;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const MetricValue = styled.div`
   font-weight: 600;
   font-size: 18px;
   line-height: 1.56;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const ChangeIndicator = styled.div`
@@ -49,7 +49,7 @@ export const ChangeIndicator = styled.div`
   gap: 6px;
   font-size: 12px;
   line-height: 1.2;
-  color: #6B7280;
+  color: #6b7280;
 `;
 
 export const ChartContainer = styled.div`
@@ -60,13 +60,13 @@ export const ChartContainer = styled.div`
 
 export const InsightBox = styled.div`
   background: rgba(228, 232, 255, 0.43);
-  border: 1.5px solid #B9A9F7;
+  border: 1.5px solid #b9a9f7;
   border-radius: 8px;
   padding: 14px 20px;
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #6B7280;
+  color: #6b7280;
   font-size: 14px;
   font-weight: 500;
 `;
@@ -75,6 +75,6 @@ export const InsightText = styled.p`
   font-weight: 500;
   font-size: 14px;
   line-height: 1.43;
-  color: #6B7280;
+  color: #6b7280;
   margin: 0;
 `;

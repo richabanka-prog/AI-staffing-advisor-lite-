@@ -2,11 +2,11 @@ import styled from "styled-components";
 
 export const ColumnStepWidgetContainer = styled.div`
   background: #ffffff;
-  padding: ${props => props?.isWidgetCombined ? "0" : "1rem"};
+  padding: ${(props) => (props?.isWidgetCombined ? "0" : "1rem")};
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  height: ${props => props?.isWidgetCombined ? "auto" : "100%"};
+  height: ${(props) => (props?.isWidgetCombined ? "auto" : "100%")};
 `;
 
 export const Header = styled.div`

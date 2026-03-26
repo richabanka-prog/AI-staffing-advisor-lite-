@@ -38,8 +38,20 @@ const OrderCard = ({ order, selected, onClick }) => {
     <CardContainer $selected={selected} onClick={onClick}>
       {selected && (
         <SelectedBadge aria-hidden>
-          <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M1 5.5L5 9.5L13 1.5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <svg
+            width="14"
+            height="11"
+            viewBox="0 0 14 11"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M1 5.5L5 9.5L13 1.5"
+              stroke="white"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </SelectedBadge>
       )}
@@ -70,9 +82,7 @@ const OrderCard = ({ order, selected, onClick }) => {
           </MetricItem>
           <MetricItem>
             <MetricLabel>Risk Level</MetricLabel>
-            <RiskChip style={riskStyle}>
-              {order.riskLevel || "-"}
-            </RiskChip>
+            <RiskChip style={riskStyle}>{order.riskLevel || "-"}</RiskChip>
           </MetricItem>
         </MetricsRow>
       </CardBody>

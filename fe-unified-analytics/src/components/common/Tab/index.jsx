@@ -1,13 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-import {
-  TabContainer,
-  Option,
-  InfoContainer,
-  Arrow,
-  Badge,
-  CloseButton,
-} from "./styles";
+import { TabContainer, Option, InfoContainer, Arrow, Badge, CloseButton } from "./styles";
 
 import Icon from "../Icon";
 
@@ -53,7 +46,7 @@ const Tab = ({
             }}
             onClick={(e) => {
               if (e.target.closest(".close-button")) {
-                return
+                return;
               }
               if (!item?.disabled) {
                 onTabChange(item);
@@ -61,12 +54,22 @@ const Tab = ({
             }}
             tabOptionStyle={tabOptionStyle}
           >
-            {!!item?.[iconKey] && <Icon name={active === item[displayKey] ? (item?.[activeIconKey] || item[iconKey]) : item[iconKey]} alt={item[displayKey]} height="20" width="20" />}
-            {!!item?.renderTitleText
-              ? item.renderTitleText()
-              : item[displayKey]}
+            {!!item?.[iconKey] && (
+              <Icon
+                name={
+                  active === item[displayKey]
+                    ? item?.[activeIconKey] || item[iconKey]
+                    : item[iconKey]
+                }
+                alt={item[displayKey]}
+                height="20"
+                width="20"
+              />
+            )}
+            {!!item?.renderTitleText ? item.renderTitleText() : item[displayKey]}
             {!!item?.[badgeKey] && <Badge>{item[badgeKey]}</Badge>}
-            {isHovering && !enableTabRemoval &&
+            {isHovering &&
+              !enableTabRemoval &&
               hoverId === JSON.stringify(item) &&
               item?.disabledText && (
                 <>
@@ -74,16 +77,17 @@ const Tab = ({
                   <Arrow />
                 </>
               )}
-            {isHovering && !!enableTabRemoval &&
-              hoverId === JSON.stringify(item) &&
-              (
-                <CloseButton className="close-button" onClick={(e) => {
-                  e.stopPropagation()
-                  onTabRemoval(item)
-                }}>
-                  <Icon name="close" height={10} width={10} />
-                </CloseButton>
-              )}
+            {isHovering && !!enableTabRemoval && hoverId === JSON.stringify(item) && (
+              <CloseButton
+                className="close-button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onTabRemoval(item);
+                }}
+              >
+                <Icon name="close" height={10} width={10} />
+              </CloseButton>
+            )}
           </Option>
         ))}
     </TabContainer>

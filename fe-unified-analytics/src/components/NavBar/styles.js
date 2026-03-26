@@ -17,14 +17,14 @@ export const TitleAndFilterContainer = styled.div`
   display: flex;
   align-items: center;
   height: 100%;
-`
+`;
 export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
   padding-left: 2rem;
   width: 14rem;
-`
+`;
 export const LogoContainer = styled.div`
   display: flex;
   align-items: center;
@@ -42,7 +42,7 @@ export const Title = styled.span`
 export const ProfileContainer = styled.div`
   display: flex;
   align-items: center;
-  
+
   @keyframes pulse {
     0% {
       transform: scale(0.5);
@@ -60,7 +60,7 @@ export const ProfileContainer = styled.div`
       transform: scale(0.5);
     }
   }
-  
+
   .BgIcon {
     filter: brightness(2);
     position: absolute;
@@ -74,11 +74,10 @@ export const ProfileContainer = styled.div`
   gap: 0.2rem;
 `;
 
-export const AppSwitcher = styled.div`
-`;
+export const AppSwitcher = styled.div``;
 
 export const NotificationIcon = styled.div`
-  display: ${({ display }) => display ? "block" : "none"};
+  display: ${({ display }) => (display ? "block" : "none")};
   background-color: red;
   width: 10px;
   height: 10px;
@@ -104,13 +103,13 @@ export const RoadmapLogo = styled.div`
   margin-right: 10px;
 `;
 export const InsightIconContainer = styled.div`
-  background-color:  ${({ animate }) => animate ? "transparent" : "#FFFFFF"};
+  background-color: ${({ animate }) => (animate ? "transparent" : "#FFFFFF")};
   position: relative;
-	z-index: 0;
-	width: 108px;
-	height: 36px;
-	border-radius: 20px;
-	overflow: hidden;
+  z-index: 0;
+  width: 108px;
+  height: 36px;
+  border-radius: 20px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -131,42 +130,48 @@ export const InsightIconContainer = styled.div`
   }
 
   &::before {
-    display: ${({ animate }) => animate ? "block" : "none"};
-		content: '';
-		position: absolute;
-		z-index: -2;
-		left: -50%;
-		top: -50%;
-		width: 200%;
-		height: 200%;
-		border: 1.5px solid;
+    display: ${({ animate }) => (animate ? "block" : "none")};
+    content: "";
+    position: absolute;
+    z-index: -2;
+    left: -50%;
+    top: -50%;
+    width: 200%;
+    height: 200%;
+    border: 1.5px solid;
     background-color: transparent;
-		background-repeat: no-repeat;
-		background-size: 50% 50%, 50% 50%;
-		background-position: 0 0, 100% 0, 100% 100%, 0 100%;
-		background-image: linear-gradient(#ffffffBF, #ffffffBF);
-		animation: rotate 2s linear infinite;
-	}
-	
-	&::after {
-    display: ${({ animate }) => animate ? "block" : "none"};
-		content: '';
-		position: absolute;
-		z-index: -1;
-		left: 1px;
-		top: 1px;
+    background-repeat: no-repeat;
+    background-size:
+      50% 50%,
+      50% 50%;
+    background-position:
+      0 0,
+      100% 0,
+      100% 100%,
+      0 100%;
+    background-image: linear-gradient(#ffffffbf, #ffffffbf);
+    animation: rotate 2s linear infinite;
+  }
+
+  &::after {
+    display: ${({ animate }) => (animate ? "block" : "none")};
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 1px;
+    top: 1px;
     padding: 0.5rem 1rem;
-		width: calc(100% - 2px);
-		height: calc(100% - 2px);
-    background: linear-gradient(115.64deg, #1976D2 -35.94%, #283593 30.57%, #EC407A 168.42%);
-    box-shadow: 0px 0px 8px 0px #FFFFFF1A;
-		border-radius: 20px;
+    width: calc(100% - 2px);
+    height: calc(100% - 2px);
+    background: linear-gradient(115.64deg, #1976d2 -35.94%, #283593 30.57%, #ec407a 168.42%);
+    box-shadow: 0px 0px 8px 0px #ffffff1a;
+    border-radius: 20px;
     filter: brightness(1.5);
-	}
+  }
 `;
 
 export const InsightText = styled.span`
-  color: ${({ animate }) => animate ? "#FFFFFF" : "#131A39"};
+  color: ${({ animate }) => (animate ? "#FFFFFF" : "#131A39")};
   font-size: 14px;
   font-weight: 600;
   line-height: 36px;

@@ -1,10 +1,6 @@
 import React, { useMemo } from "react";
 
-import {
-  StatListWithIconWidgetContainer,
-  Header,
-  StatsContainer,
-} from "./styles";
+import { StatListWithIconWidgetContainer, Header, StatsContainer } from "./styles";
 
 import Title from "../../../../../components/common/Title";
 import StatsCard from "../../../../../components/common/StatsCard";
@@ -16,29 +12,20 @@ import { parseData } from "./helpers";
 const StatListWithIconWidget = ({ data, config, uiConfig, onDownload }) => {
   const breakdownData = useMemo(() => {
     return parseData(data, config);
-  }, [data, config])
+  }, [data, config]);
 
   const orientation = config?.orientation || "horizontal";
 
-  const isDescriptionRequired = Boolean(
-    config?.dataConfig?.[0]?.descriptionKey
-  );
+  const isDescriptionRequired = Boolean(config?.dataConfig?.[0]?.descriptionKey);
 
   return (
     <StatListWithIconWidgetContainer isEmpty={!breakdownData?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {
-          (!!onDownload) && (
-            <WidgetDownload onDownload={onDownload} />
-          )
-        }
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       {!!breakdownData?.length && (
-        <StatsContainer
-          orientation={orientation}
-          isDescriptionRequired={isDescriptionRequired}
-        >
+        <StatsContainer orientation={orientation} isDescriptionRequired={isDescriptionRequired}>
           {breakdownData.map((item, index) => (
             <StatsCard
               icon={item.icon}

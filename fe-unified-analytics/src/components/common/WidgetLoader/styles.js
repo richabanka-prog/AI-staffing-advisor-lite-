@@ -7,7 +7,7 @@ export const WigdetLoaderContainer = styled.div`
   align-items: center;
   border-radius: 1rem;
   background-color: #ffffff;
-`
+`;
 export const SpinnerContainer = styled.div`
   display: flex;
   align-items: center;
@@ -18,7 +18,7 @@ export const SpinnerContainer = styled.div`
 `;
 
 export const Bar = styled.div`
-  background-color:#E8EAF6;
+  background-color: #e8eaf6;
   width: 14%;
   height: 46%;
   animation: expand 0.8s ease-in-out infinite;

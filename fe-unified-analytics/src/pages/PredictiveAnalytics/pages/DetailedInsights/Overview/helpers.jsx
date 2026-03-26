@@ -1,12 +1,5 @@
 import React, { useState } from "react";
-import {
-  Section,
-  SectionHeader,
-  SectionBody,
-  Subtitle,
-  TabsContainer,
-  Tab,
-} from "./styles";
+import { Section, SectionHeader, SectionBody, Subtitle, TabsContainer, Tab } from "./styles";
 
 import Title from "../../../../../components/common/Title";
 import ClickableProgressBarList from "../../../../../widgets/PredictiveAnalytics/detailedInsights/ClickableProgressBarList";
@@ -58,24 +51,14 @@ const TabbedProgressSection = ({
         </Subtitle> */}
       </SectionHeader>
       <TabsContainer>
-        <Tab
-          active={activeTab === "entity"}
-          onClick={() => setActiveTab("entity")}
-        >
+        <Tab active={activeTab === "entity"} onClick={() => setActiveTab("entity")}>
           {entityLabel === "cost centers" ? "Cost Centers" : "Clients"}
         </Tab>
-        <Tab
-          active={activeTab === "category"}
-          onClick={() => setActiveTab("category")}
-        >
+        <Tab active={activeTab === "category"} onClick={() => setActiveTab("category")}>
           Categories
         </Tab>
       </TabsContainer>
-      <SectionBody
-        length={
-          activeTab === "entity" ? entityData?.length : categoryData?.length
-        }
-      >
+      <SectionBody length={activeTab === "entity" ? entityData?.length : categoryData?.length}>
         <ClickableProgressBarList
           data={activeTab === "entity" ? entityData : categoryData}
           onSearchTableTextChange={onSearchTableTextChange}
@@ -135,20 +118,18 @@ export const getOverviewWidget = ({ dashboards, insight }) => {
   console.log({ dashboards, insight });
   const tag = insight?.tag;
   const detailedInsightsWidget = dashboards?.find((dashboard) =>
-    dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP[tag].identifierKey),
+    dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP[tag].identifierKey)
   );
   return {
     ...detailedInsightsWidget,
     ...WIDGETS_CONFIG_MAP[tag],
-    config:
-      WIDGETS_CONFIG_MAP[tag]?.config ||
-      WIDGETS_CONFIG_MAP[tag].getConfig(insight),
+    config: WIDGETS_CONFIG_MAP[tag]?.config || WIDGETS_CONFIG_MAP[tag].getConfig(insight),
   };
 };
 
 export const getTimelineWidget = ({ dashboards }) => {
   const timelineWidget = dashboards?.find((dashboard) =>
-    dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP["Timeline"].identifierKey),
+    dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP["Timeline"].identifierKey)
   );
   return {
     ...timelineWidget,
@@ -173,10 +154,7 @@ export const buildPayload = ({ filters, widgetId }) => {
 
 export const constructEntityProgressBarList = ({ insight }) => {
   if (!insight) return [];
-  const key =
-    insight?.Category === "client"
-      ? "Cost Center Order Map"
-      : "Client Order Map";
+  const key = insight?.Category === "client" ? "Cost Center Order Map" : "Client Order Map";
   const entities = safeJsonParse(insight[key], {});
   const total = Object.values(entities).reduce((acc, curr) => acc + curr, 0);
 
@@ -209,11 +187,7 @@ export const constructCategoriesProgressBarList = ({ insight }) => {
   return progressBarList.sort((a, b) => b.value - a.value);
 };
 
-export const constructSections = ({
-  insight,
-  onSearchTableTextChange,
-  setShouldScrollToTable,
-}) => {
+export const constructSections = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) => {
   console.log({ insight }, "insightjj");
   if (!insight) return [];
   const tag = insight.tag;

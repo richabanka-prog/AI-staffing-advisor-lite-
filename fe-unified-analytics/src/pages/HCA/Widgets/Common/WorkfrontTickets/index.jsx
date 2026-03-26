@@ -42,9 +42,7 @@ const WorkfrontTicketsWidget = ({ config, data }) => {
       <Header>
         <TitleContainer>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
-          {!!config?.showSubtitle && (
-            <Subtitle>{config?.subTitle || ""}</Subtitle>
-          )}
+          {!!config?.showSubtitle && <Subtitle>{config?.subTitle || ""}</Subtitle>}
         </TitleContainer>
       </Header>
       {!!chartOptions && !!data?.length && (
@@ -53,8 +51,7 @@ const WorkfrontTicketsWidget = ({ config, data }) => {
             <Chart options={chartOptions} />
           </ChartContainer>
           <LegendsContainer>
-            {
-              !!legends?.length &&
+            {!!legends?.length &&
               legends.map((legend) => (
                 <Legend key={legend.label}>
                   <Marker color={legend.color} />
@@ -78,7 +75,11 @@ const WorkfrontTicketsWidget = ({ config, data }) => {
       </Footer>
       {detailedInsightsOpen && (
         <Modal onClose={() => toggleDetailedInsights(false)}>
-          <Dialog title="Workfront Analysis" subtitle="Detailed insights into ticket distribution and performance across recruiters, divisions, and hospitals" onClose={() => toggleDetailedInsights(false)}>
+          <Dialog
+            title="Workfront Analysis"
+            subtitle="Detailed insights into ticket distribution and performance across recruiters, divisions, and hospitals"
+            onClose={() => toggleDetailedInsights(false)}
+          >
             <WorkfrontDetailedInsight />
           </Dialog>
         </Modal>

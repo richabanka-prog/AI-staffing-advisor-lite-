@@ -13,7 +13,7 @@ import {
   AdditionalInfo,
   TitleContainer,
   SubMetricValue,
-  ValueContainer
+  ValueContainer,
 } from "./styles";
 
 import Icon from "../Icon";
@@ -40,11 +40,7 @@ const StatsCard = ({
   const valueElement = (
     <>
       <Value>{value}</Value>
-      {
-        !!description && (
-          <Description>{description}</Description>
-        )
-      }
+      {!!description && <Description>{description}</Description>}
     </>
   );
 
@@ -55,9 +51,7 @@ const StatsCard = ({
       <Tooltip text={tooltipText} position="right">
         <ValueContainer>
           <Value>{value}</Value>
-          {
-            description && <Description>{description}</Description>
-          }
+          {description && <Description>{description}</Description>}
         </ValueContainer>
       </Tooltip>
     ) : (
@@ -67,114 +61,80 @@ const StatsCard = ({
   if (titleAtTop) {
     return (
       <StatsCardContainer>
-        {
-          !!icon && (
-            <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />
-          )
-        }
+        {!!icon && <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />}
         <StatsContainer>
           <TitleContainer>
             <Title>{title}</Title>
-            {
-              !!infoText && (
-                <InfoPopup text={infoText} />
-              )
-            }
+            {!!infoText && <InfoPopup text={infoText} />}
           </TitleContainer>
-          {
-            (!!value || !!description) && (
-              <>
-                <ValueLabelContainer>
-                  {valueToRender}
-                  {
-                    !!label && (
-                      <LabelContainer>
-                        <LabelText>{label}</LabelText>
-                      </LabelContainer>
-                    )
-                  }
-                </ValueLabelContainer>
-                {
-                  (!!diff && !!showDiff) && (
-                    <Description>
-                      {diffIcon && (
-                        <Icon
-                          name={diffIcon}
-                          alt={diffIcon}
-                          height="5"
-                          width="10"
-                          style={{ marginRight: "0.25rem" }}
-                        />
-                      )}
-                      {"  "}
-                      {diff}
-                    </Description>
-                  )
-                }
-              </>
-            )
-          }
-          {
-            (!!showDiff && !diff) && (
-              <EmptyText text="No data available" />
-            )
-          }
+          {(!!value || !!description) && (
+            <>
+              <ValueLabelContainer>
+                {valueToRender}
+                {!!label && (
+                  <LabelContainer>
+                    <LabelText>{label}</LabelText>
+                  </LabelContainer>
+                )}
+              </ValueLabelContainer>
+              {!!diff && !!showDiff && (
+                <Description>
+                  {diffIcon && (
+                    <Icon
+                      name={diffIcon}
+                      alt={diffIcon}
+                      height="5"
+                      width="10"
+                      style={{ marginRight: "0.25rem" }}
+                    />
+                  )}
+                  {"  "}
+                  {diff}
+                </Description>
+              )}
+            </>
+          )}
+          {!!showDiff && !diff && <EmptyText text="No data available" />}
         </StatsContainer>
       </StatsCardContainer>
-    )
+    );
   }
 
   return (
     <StatsCardContainer>
-      {
-        !!icon && (
-          <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />
-        )
-      }
+      {!!icon && <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />}
       <StatsContainer>
         {valueToRender}
-        {
-          (!!value || !!description) && (
-            <>
-              <ValueLabelContainer>
-                <Title>{title}</Title>
-                {
-                  !!label && (
-                    <LabelContainer>
-                      <LabelText>{label}</LabelText>
-                    </LabelContainer>
-                  )
-                }
-              </ValueLabelContainer>
-              {
-                (!!diff && !!showDiff) && (
-                  <Description>
-                    {
-                      diffIcon && (
-                        <Icon
-                          name={diffIcon}
-                          alt={diffIcon}
-                          height="5"
-                          width="10"
-                          style={{
-                            marginRight: "0.25rem",
-                          }}
-                        />
-                      )
-                    }
-                    {"  "}
-                    {diff}
-                  </Description>
-                )
-              }
-            </>
-          )
-        }
-        {
-          (!!showDiff && !diff) && (
-            <EmptyText text="No data available" />
-          )
-        }
+        {(!!value || !!description) && (
+          <>
+            <ValueLabelContainer>
+              <Title>{title}</Title>
+              {!!label && (
+                <LabelContainer>
+                  <LabelText>{label}</LabelText>
+                </LabelContainer>
+              )}
+            </ValueLabelContainer>
+            {!!diff && !!showDiff && (
+              <Description>
+                {diffIcon && (
+                  <Icon
+                    name={diffIcon}
+                    alt={diffIcon}
+                    height="5"
+                    width="10"
+                    style={{
+                      marginRight: "0.25rem",
+                    }}
+                  />
+                )}
+                {"  "}
+                {diff}
+              </Description>
+            )}
+          </>
+        )}
+        {!!showDiff && !diff && <EmptyText text="No data available" />}
       </StatsContainer>
     </StatsCardContainer>
   );

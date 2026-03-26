@@ -8,8 +8,8 @@ export const CardContainer = styled.div`
   padding: 20px 24px;
   flex: 1;
   // min-height: 200px;
-  border-right: 1px solid #F1F5F9;
-  background-color: ${props => props.backgroundColor || 'transparent'};
+  border-right: 1px solid #f1f5f9;
+  background-color: ${(props) => props.backgroundColor || "transparent"};
 
   &:last-child {
     border-right: none;
@@ -54,20 +54,20 @@ export const IconWrapper = styled.div`
 `;
 
 export const Title = styled.h4`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.6;
-  font-family: 'San Francisco', sans-serif;
+  font-family: "San Francisco", sans-serif;
 `;
 
 export const Value = styled.h2`
-  color: #1A202C;
+  color: #1a202c;
   font-size: 20px;
   font-weight: 600;
   margin: 0;
   line-height: 1.6;
-  font-family: 'San Francisco', sans-serif;
+  font-family: "San Francisco", sans-serif;
 `;
 
 export const SubtextContainer = styled.div`
@@ -81,5 +81,5 @@ export const Subtext = styled.span`
   font-size: 12px;
   font-weight: 400;
   line-height: 1.6;
-  font-family: 'San Francisco', sans-serif;
+  font-family: "San Francisco", sans-serif;
 `;

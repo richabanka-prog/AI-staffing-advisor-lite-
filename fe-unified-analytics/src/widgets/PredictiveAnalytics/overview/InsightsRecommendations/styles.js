@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const InsightsRecommendationsContainer = styled.div`
-  background: #FFFFFF;
+  background: #ffffff;
   padding: 16px 24px;
   border-radius: 1rem;
   display: flex;
@@ -25,7 +25,7 @@ export const InfoContainer = styled.div`
 export const InfoText = styled.span`
   font-size: 14px;
   font-weight: 400;
-  color: #4A5568;
+  color: #4a5568;
   white-space: nowrap;
 `;
 export const ViewAllContainer = styled.div`
@@ -52,4 +52,4 @@ export const Body = styled.div`
   gap: 1rem;
   flex: 1;
   overflow-y: auto;
-`
+`;

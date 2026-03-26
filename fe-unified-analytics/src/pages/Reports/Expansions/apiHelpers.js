@@ -1,100 +1,88 @@
-import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants"
-import { EXPANSIONS_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants"
-import { parseColumnsForFields, parseColumnsForFilters } from "../apiHelpers"
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
+import { EXPANSIONS_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants";
+import { parseColumnsForFields, parseColumnsForFilters } from "../apiHelpers";
 
-export const REPORT_API_IDENTIFIER = "expansions"
+export const REPORT_API_IDENTIFIER = "expansions";
 
-const ADDITIONAL_FILTERS = [
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
-]
+const ADDITIONAL_FILTERS = [{ globalKey: "useOldNewTable", localKey: "useOldNewTable" }];
 
-const buildQueryKey = ({
-  advancedFilterOptions,
-  filters,
-  columns
-}) => {
+const buildQueryKey = ({ advancedFilterOptions, filters, columns }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
-  return [REPORT_API_IDENTIFIER, filterMap, columns]
-}
+  return [REPORT_API_IDENTIFIER, filterMap, columns];
+};
 
-const buildPayload = ({
-  filters,
-  advancedFilterOptions,
-  columns
-}) => {
+const buildPayload = ({ filters, advancedFilterOptions, columns }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
-  const fields = parseColumnsForFields(columns, REPORTS_CONFIG_MAP[EXPANSIONS_REPORT_TITLE].ADDITIONAL_FIELDS_IN_API)
-  const columnFilters = parseColumnsForFilters(columns)
+  const fields = parseColumnsForFields(
+    columns,
+    REPORTS_CONFIG_MAP[EXPANSIONS_REPORT_TITLE].ADDITIONAL_FIELDS_IN_API
+  );
+  const columnFilters = parseColumnsForFilters(columns);
 
   return {
     filters: { ...filterMap, ...columnFilters },
-    fields
-  }
-}
+    fields,
+  };
+};
 
-export const buildApi = ({
-  filters,
-  columns,
-  advancedFilterOptions,
-  reportId
-}) => {
-  const doesFiltersExist = Object.entries(filters || {})?.length
-  const doesColumnsExist = columns?.dimensions?.length && columns?.metrics?.length
+export const buildApi = ({ filters, columns, advancedFilterOptions, reportId }) => {
+  const doesFiltersExist = Object.entries(filters || {})?.length;
+  const doesColumnsExist = columns?.dimensions?.length && columns?.metrics?.length;
   if (!doesFiltersExist || !doesColumnsExist) {
     return {
       queryKey: null,
       payload: null,
-    }
+    };
   }
-  const { dashboardId, filterId, ...filtersWithoutDb } = filters
+  const { dashboardId, filterId, ...filtersWithoutDb } = filters;
 
-  const payload = buildPayload({ filters: filtersWithoutDb, advancedFilterOptions, columns })
-  const queryKey = buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions, columns })
+  const payload = buildPayload({ filters: filtersWithoutDb, advancedFilterOptions, columns });
+  const queryKey = buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions, columns });
 
   return {
     queryKey,
     apiIdentifier: reportId,
     enabled: true,
-    payload
-  }
-}
+    payload,
+  };
+};
 
 export const EXPANSIONS_API_CONFIG = {
   buildApi,
   buildPayload,
   REPORT_API_IDENTIFIER,
-}
+};

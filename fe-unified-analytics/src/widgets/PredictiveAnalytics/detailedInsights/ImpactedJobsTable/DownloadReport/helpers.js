@@ -3,9 +3,9 @@ import { downloadPredictiveAnalyticsTableReport } from "../../../../../apiHandle
 
 export const downloadCSV = async (csvData, selectedTab, format) => {
   const href = window.URL.createObjectURL(csvData.data);
-  const link = document.createElement('a');
+  const link = document.createElement("a");
   link.href = href;
-  link.setAttribute('download', `${selectedTab} report ${getCurrentFormattedDate()}.${format}`)
+  link.setAttribute("download", `${selectedTab} report ${getCurrentFormattedDate()}.${format}`);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -33,13 +33,9 @@ export const getCurrentFormattedDate = () => {
   const year = currentDate.getFullYear();
 
   return `${day}-${month}-${year}`;
-}
+};
 
-export const buildPayload = ({
-  filters,
-  insight,
-  type
-}) => {
+export const buildPayload = ({ filters, insight, type }) => {
   return {
     filters: {
       insightId: insight.ID,
@@ -47,10 +43,10 @@ export const buildPayload = ({
       [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.CLIENT_ID]: filters[GLOBAL_FILTER_KEYS.CLIENT_ID],
-      [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: filters[GLOBAL_FILTER_KEYS.CURRENCY_RATE]
-    }
-  }
-}
+      [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: filters[GLOBAL_FILTER_KEYS.CURRENCY_RATE],
+    },
+  };
+};
 
 export const handleDownload = async ({
   formData,
@@ -59,17 +55,21 @@ export const handleDownload = async ({
   widgetId,
   filters,
   insight,
-  type
+  type,
 }) => {
   try {
     setIsDownloading(true);
     const payload = buildPayload({
       filters,
       insight,
-      type
+      type,
     });
 
-    const response = await downloadPredictiveAnalyticsTableReport(payload, widgetId, formData.fileFormat === "xlsx" ? "xlsx" : "csv")
+    const response = await downloadPredictiveAnalyticsTableReport(
+      payload,
+      widgetId,
+      formData.fileFormat === "xlsx" ? "xlsx" : "csv"
+    );
 
     const format = formData.fileFormat === "xlsx" ? "xlsx" : "csv";
     downloadCSV(response, formData.fileName, format);

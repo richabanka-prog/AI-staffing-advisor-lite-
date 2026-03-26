@@ -27,9 +27,8 @@ const ErrorPage = () => {
             <EmptyTableSVG />
             <h4 className="page-not-found">Error in Media Planner</h4>
             <p className="error-description">
-              Media Planner has encountered an error. Please return to Media
-              Planner. If the problem persists, please contact the system
-              administrator.
+              Media Planner has encountered an error. Please return to Media Planner. If the problem
+              persists, please contact the system administrator.
             </p>
             <div className="buttons-container">
               <button
@@ -42,12 +41,7 @@ const ErrorPage = () => {
                   justifyContent: "center",
                 }}
               >
-                <Icon
-                  name="fast-forward-blue"
-                  alt="SMp-logo"
-                  height="18"
-                  width="18"
-                />
+                <Icon name="fast-forward-blue" alt="SMp-logo" height="18" width="18" />
                 Media Planner
               </button>
             </div>

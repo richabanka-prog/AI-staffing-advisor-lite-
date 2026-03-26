@@ -17,8 +17,8 @@ export const TooltipArrow = styled.div`
   height: 25px;
   position: absolute;
   top: 100%;
-  left: ${props => props.left};
-  transform: ${props => (props.value <= 15 || props.value >= 85) ? "none" : "translateX(-50%)"};
+  left: ${(props) => props.left};
+  transform: ${(props) => (props.value <= 15 || props.value >= 85 ? "none" : "translateX(-50%)")};
   overflow: hidden;
 
   &::after {

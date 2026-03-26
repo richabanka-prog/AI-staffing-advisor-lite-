@@ -1,4 +1,3 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
-export const FunnelContainer = styled.div`
-`;
+export const FunnelContainer = styled.div``;

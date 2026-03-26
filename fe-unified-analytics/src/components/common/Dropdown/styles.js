@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const DropdownContainer = styled.div`
-  position: ${props => !!props.showSelected ? "relative" : "static"};
+  position: ${(props) => (!!props.showSelected ? "relative" : "static")};
   z-index: 1;
   ${(props) => props.style};
 `;
@@ -17,8 +17,8 @@ export const Button = styled.button`
   color: #374151;
   font-size: 0.9rem;
   font-weight: 500;
-  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
-  opacity: ${props => props.disabled ? 0.5 : 1};
+  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
+  opacity: ${(props) => (props.disabled ? 0.5 : 1)};
   min-width: 100px;
 
   img {
@@ -30,7 +30,9 @@ export const OptionsContainer = styled.div`
   left: 0;
   background: #ffffff;
   border: 1px solid #cbd5e0;
-  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.06), 0px 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow:
+    0px 2px 4px rgba(0, 0, 0, 0.06),
+    0px 4px 6px rgba(0, 0, 0, 0.1);
   border-radius: 0.4rem;
   border-top-left-radius: 0rem;
   border-top-right-radius: 0rem;

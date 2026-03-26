@@ -1,20 +1,18 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { createFilter, deleteFilter, editFilter, getFilters } from '../apiHandlers/filters';
-import { getItemFromLocalStorage } from '../helpers/localStorageHelpers';
-import { LOCAL_STORAGE_KEYS } from '../constants/AppConstants';
+import { createFilter, deleteFilter, editFilter, getFilters } from "../apiHandlers/filters";
+import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
+import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 
 export const useFetchFilters = (params) => {
   return useQuery({
     queryKey: ["filters"],
-    queryFn: () => (
-      getFilters(params)
-    ),
+    queryFn: () => getFilters(params),
     staleTime: Infinity,
     retry: 1,
     enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
   });
-}
+};
 
 export const useCreateFilter = () => {
   const queryClient = useQueryClient();
@@ -48,4 +46,3 @@ export const useDeleteFilter = () => {
     },
   });
 };
-

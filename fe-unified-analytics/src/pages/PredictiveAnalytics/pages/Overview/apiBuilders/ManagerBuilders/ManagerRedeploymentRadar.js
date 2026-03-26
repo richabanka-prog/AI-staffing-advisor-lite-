@@ -61,4 +61,3 @@ export const MANAGER_REDEPLOYMENT_RADAR_CONFIG_MAP = {
   downloadedFileName: "ManagerRedeploymentRadar",
   config: CONFIG,
 };
-

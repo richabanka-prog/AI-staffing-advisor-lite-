@@ -13,9 +13,7 @@ export const constructChart = ({ data, config, insight }) => {
   if (!data?.length || !config || !insight) return null;
   const categories = [...new Set(data.map((item) => item[config.labelKey]))];
 
-  const orderIds = JSON.parse(insight?.["Order Ids"]).map((id) =>
-    id.toString(),
-  );
+  const orderIds = JSON.parse(insight?.["Order Ids"]).map((id) => id.toString());
 
   const series = config.legends.map((legend) => {
     const name = legend.label;
@@ -139,7 +137,7 @@ export const constructChart = ({ data, config, insight }) => {
           },
         ];
         return renderToStaticMarkup(
-          <ChartTooltip title={title} multiSeriesList={multiSeriesList} />,
+          <ChartTooltip title={title} multiSeriesList={multiSeriesList} />
         );
       },
     },

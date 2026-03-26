@@ -1,13 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
-import { useSearchParams } from 'react-router-dom';
-import {
-  endOfMonth,
-  endOfWeek,
-  parse,
-  startOfMonth,
-  startOfWeek
-} from 'date-fns';
+import { useSearchParams } from "react-router-dom";
+import { endOfMonth, endOfWeek, parse, startOfMonth, startOfWeek } from "date-fns";
 
 import {
   SubheaderContainer,
@@ -15,17 +9,21 @@ import {
   Title,
   Text,
   SaveScheduleContainer,
-  WelcomeTextContainer
-} from './styles';
+  WelcomeTextContainer,
+} from "./styles";
 
-import Icon from '../Icon';
-import Datepicker from '../Datepicker';
-import SaveOrSchedule from '../SaveSchedule';
+import Icon from "../Icon";
+import Datepicker from "../Datepicker";
+import SaveOrSchedule from "../SaveSchedule";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
-import { DATE_OPTIONS, GLOBAL_FILTER_KEYS, MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
-import { formatDate } from '../../../utils/dateHelpers';
-import Mixpanel from '../../../services/MixPanel';
+import {
+  DATE_OPTIONS,
+  GLOBAL_FILTER_KEYS,
+  MIXPANEL_ATTRIBUTES_KEY,
+} from "../../../constants/AppConstants";
+import { formatDate } from "../../../utils/dateHelpers";
+import Mixpanel from "../../../services/MixPanel";
 
 const Subheader = ({
   title,
@@ -42,15 +40,19 @@ const Subheader = ({
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const { userDetails, weekStart } = useGlobalDataStore(useShallow((state) => ({
-    userDetails: state.userDetails,
-    weekStart: state.weekStart
-  })))
+  const { userDetails, weekStart } = useGlobalDataStore(
+    useShallow((state) => ({
+      userDetails: state.userDetails,
+      weekStart: state.weekStart,
+    }))
+  );
 
-  const { currentProduct, globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
-    currentProduct: state.currentProduct,
-    globalFilters: state.globalFilters,
-  })))
+  const { currentProduct, globalFilters } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      currentProduct: state.currentProduct,
+      globalFilters: state.globalFilters,
+    }))
+  );
 
   const [selectedDate, setSelectedDate] = useState(null);
 
@@ -65,13 +67,13 @@ const Subheader = ({
       const THIS_WEEK = `${formatDate(
         startOfWeek(new Date(), { weekStartsOn: weekStart }),
         "start"
-      )} to ${formatDate(new Date(), "end")}`
+      )} to ${formatDate(new Date(), "end")}`;
 
       if (date === THIS_WEEK) {
         toEndDate = `${formatDate(
           startOfWeek(new Date(), { weekStartsOn: weekStart }),
           "start"
-        )} to ${formatDate(endOfWeek(new Date(), { weekStartsOn: weekStart }), "end")}`
+        )} to ${formatDate(endOfWeek(new Date(), { weekStartsOn: weekStart }), "end")}`;
       }
     }
     if (option.key === "custom") {
@@ -120,39 +122,29 @@ const Subheader = ({
         {!showWelcomeText && (
           <>
             {!!title && <Title>{title}</Title>}
-            {
-              !!entity && (
-                <Text>
-                  Showing analytics for {entityType?.toLowerCase()} <strong>{entity}</strong>
-                </Text>
-              )
-            }
+            {!!entity && (
+              <Text>
+                Showing analytics for {entityType?.toLowerCase()} <strong>{entity}</strong>
+              </Text>
+            )}
           </>
         )}
       </TitleContainer>
       <SaveScheduleContainer>
-        {
-          showSaveSchedule && (
-            <SaveOrSchedule
-              filters={filters}
-              advancedFilters={advancedFilters}
-              advancedFilterOptions={advancedFilterOptions}
-              showAdvancedFiltersInForm={showAdvancedFiltersInForm}
-            />
-          )
-        }
-        {
-          showDatepicker && (
-            <Datepicker
-              selected={selectedDate}
-              onChange={onDateChange}
-              disabled={filtersDisabled}
-            />
-          )
-        }
+        {showSaveSchedule && (
+          <SaveOrSchedule
+            filters={filters}
+            advancedFilters={advancedFilters}
+            advancedFilterOptions={advancedFilterOptions}
+            showAdvancedFiltersInForm={showAdvancedFiltersInForm}
+          />
+        )}
+        {showDatepicker && (
+          <Datepicker selected={selectedDate} onChange={onDateChange} disabled={filtersDisabled} />
+        )}
       </SaveScheduleContainer>
     </SubheaderContainer>
   );
-}
+};
 
 export default Subheader;

@@ -1,12 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 
-import {
-  CardWithDownArrowContainer,
-  Score,
-  Label,
-  CardContent,
-  TooltipArrow,
-} from "./styles";
+import { CardWithDownArrowContainer, Score, Label, CardContent, TooltipArrow } from "./styles";
 import { calculateArrowLeft } from "./helpers";
 
 const CardWithDownArrow = ({ data, textColor, ...props }) => {
@@ -20,7 +14,7 @@ const CardWithDownArrow = ({ data, textColor, ...props }) => {
     }
   }, []);
 
-  const left = calculateArrowLeft(data?.value, data?.label)
+  const left = calculateArrowLeft(data?.value, data?.label);
 
   return (
     <CardWithDownArrowContainer
@@ -32,9 +26,7 @@ const CardWithDownArrow = ({ data, textColor, ...props }) => {
       value={data.value}
     >
       <CardContent>
-        <Score color={!!textColor ? textColor : data.color}>
-          {!!data && data.labelValue}
-        </Score>
+        <Score color={!!textColor ? textColor : data.color}>{!!data && data.labelValue}</Score>
         <Label>{!!data && data.label}</Label>
       </CardContent>
       <TooltipArrow value={parseInt(data.value)} left={left} />

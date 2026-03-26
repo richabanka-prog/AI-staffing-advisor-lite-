@@ -20,18 +20,12 @@ import Chart from "../../../components/common/Chart";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
-import {
-  parseMetrics,
-  constructChartOptions,
-  isNonJoveoNull,
-  TIME_OPTIONS,
-} from "./helpers";
-import {
-  MIXPANEL_ATTRIBUTES_KEY,
-} from "../../../constants/AppConstants";
+import { parseMetrics, constructChartOptions, isNonJoveoNull, TIME_OPTIONS } from "./helpers";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import Mixpanel from "../../../services/MixPanel";
 
-const VIEW_MORE_DISABLED_TEXT = "Non-Joveo stats are currently not configured. Kindly reach out to your CSM to enable them. Detailed Insights will remain disabled until this is completed.";
+const VIEW_MORE_DISABLED_TEXT =
+  "Non-Joveo stats are currently not configured. Kindly reach out to your CSM to enable them. Detailed Insights will remain disabled until this is completed.";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "0",
@@ -46,7 +40,7 @@ const SourceWiseWidget = ({
   filters,
   onDetailedInisights,
   onFilterChange,
-  onDownload
+  onDownload,
 }) => {
   const [filter, setFilter] = useState(null);
   const [isViewMoreDisabled, toggleViewMoreDisabled] = useState(false);
@@ -56,14 +50,14 @@ const SourceWiseWidget = ({
   const chartData = useMemo(() => {
     if (!!data?.length && !!filter && !!config) {
       if (!!config?.timeFilter && !timeFilter) return null;
-      const metrics = parseMetrics({ data, config, filter })
+      const metrics = parseMetrics({ data, config, filter });
       const options = constructChartOptions({
         data: metrics,
         config,
         filter,
         timeFilter,
-        weekStartDay: filters?.weekStartDay
-      })
+        weekStartDay: filters?.weekStartDay,
+      });
       const legends = metrics.map((metric) => ({
         name: metric.source,
         color: metric.color,
@@ -72,7 +66,6 @@ const SourceWiseWidget = ({
     }
     return null;
   }, [data, filter, config, timeFilter, filters?.weekStartDay]);
-
 
   const getTrimmedText = useCallback((text) => {
     if (text) {
@@ -108,7 +101,7 @@ const SourceWiseWidget = ({
 
   useEffect(() => {
     if (!!config?.timeFilter && !!filters?.timeFilter) {
-      setTimeFilter(TIME_OPTIONS.find((item) => item.key === filters.timeFilter))
+      setTimeFilter(TIME_OPTIONS.find((item) => item.key === filters.timeFilter));
     }
   }, [config?.timeFilter, filters?.timeFilter]);
 
@@ -116,87 +109,71 @@ const SourceWiseWidget = ({
     <SourceWiseContainer>
       <Header>
         <TitleContainer>
-          {
-            config?.showTitle && <Title text={config.title} />
-          }
-          {
-            !!config?.optionSelection && (
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={config?.options}
-                selected={filter}
-                onChange={handleFilterChange}
-                customOptionsContainerStyle={{ ...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0 }}
-              />
-            )}
-          {
-            !!config?.timeFilter && (
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={TIME_OPTIONS}
-                selected={timeFilter}
-                onChange={(option) => {
-                  if (!!onFilterChange) {
-                    onFilterChange({
-                      field: config?.timeFilterUpdateKey,
-                      value: option.key,
-                    });
-                  }
-                  if (!!option) {
-                    Mixpanel.trackEvent("Source wise widget Time Option Selected", {
-                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "Programmatic Analytics",
-                      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.key,
-                    });
-                  }
-                }}
-                customOptionsContainerStyle={{ ...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0 }}
-              />
-            )
-          }
+          {config?.showTitle && <Title text={config.title} />}
+          {!!config?.optionSelection && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={config?.options}
+              selected={filter}
+              onChange={handleFilterChange}
+              customOptionsContainerStyle={{ ...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0 }}
+            />
+          )}
+          {!!config?.timeFilter && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={TIME_OPTIONS}
+              selected={timeFilter}
+              onChange={(option) => {
+                if (!!onFilterChange) {
+                  onFilterChange({
+                    field: config?.timeFilterUpdateKey,
+                    value: option.key,
+                  });
+                }
+                if (!!option) {
+                  Mixpanel.trackEvent("Source wise widget Time Option Selected", {
+                    [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                    [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]:
+                      config?.screenName || "Programmatic Analytics",
+                    [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.key,
+                  });
+                }
+              }}
+              customOptionsContainerStyle={{ ...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0 }}
+            />
+          )}
         </TitleContainer>
-        {
-          (!!onDownload) && (
-            <WidgetDownload onDownload={onDownload} />
-          )
-        }
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Body>
-        {
-          !chartData && <WidgetEmptyState />
-        }
-        {
-          !!chartData?.options && <Chart options={chartData.options} />
-        }
+        {!chartData && <WidgetEmptyState />}
+        {!!chartData?.options && <Chart options={chartData.options} />}
       </Body>
       <Footer>
         <LegendsContainer>
-          {
-            chartData?.legends?.map((legend) => (
-              <LegendContainer key={legend.name}>
-                <Legend legend={legend.color} />
-                <Tooltip text={legend.name}>
-                  <Text>{getTrimmedText(legend.name)}</Text>
-                </Tooltip>
-              </LegendContainer>
-            ))
-          }
+          {chartData?.legends?.map((legend) => (
+            <LegendContainer key={legend.name}>
+              <Legend legend={legend.color} />
+              <Tooltip text={legend.name}>
+                <Text>{getTrimmedText(legend.name)}</Text>
+              </Tooltip>
+            </LegendContainer>
+          ))}
         </LegendsContainer>
-        {
-          config?.viewMore && !!chartData && !!data?.length && (
-            <DetailedInsightsLink
-              disabled={isViewMoreDisabled}
-              disabledText={VIEW_MORE_DISABLED_TEXT}
-              onClick={() => {
-                if (!isViewMoreDisabled) {
-                  onDetailedInisights();
-                }
-              }}
-            />
-          )
-        }
+        {config?.viewMore && !!chartData && !!data?.length && (
+          <DetailedInsightsLink
+            disabled={isViewMoreDisabled}
+            disabledText={VIEW_MORE_DISABLED_TEXT}
+            onClick={() => {
+              if (!isViewMoreDisabled) {
+                onDetailedInisights();
+              }
+            }}
+          />
+        )}
       </Footer>
     </SourceWiseContainer>
   );

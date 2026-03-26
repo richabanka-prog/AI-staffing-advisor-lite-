@@ -43,9 +43,7 @@ const SideSMPOption = ({ isExpanded }) => {
           icon="storefront-grey"
           hoverIcon="storefront-blue"
           text="Market Insights"
-          active={location.pathname.includes(
-            "/media-planner/market-mp-insights"
-          )}
+          active={location.pathname.includes("/media-planner/market-mp-insights")}
           isExpanded={isExpanded}
           onClick={() => handleOptionClick("/media-planner/market-mp-insights")}
         />

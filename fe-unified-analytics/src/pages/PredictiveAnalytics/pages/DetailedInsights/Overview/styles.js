@@ -1,7 +1,5 @@
 import styled from "styled-components";
-import {
-  ProgressBarListContainer,
-} from "../../../../../widgets/PredictiveAnalytics/detailedInsights/ClickableProgressBarList/styles";
+import { ProgressBarListContainer } from "../../../../../widgets/PredictiveAnalytics/detailedInsights/ClickableProgressBarList/styles";
 
 export const OverviewContainer = styled.div`
   display: flex;
@@ -45,7 +43,7 @@ export const Section = styled.div`
   flex: 1;
   min-width: 220px;
   height: 100%;
-  max-height:564px;
+  max-height: 564px;
   overflow: scroll;
 `;
 

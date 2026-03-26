@@ -8,53 +8,45 @@ import {
   TextContainer,
   InputContainer,
   Input,
-  ErrorBanner
+  ErrorBanner,
 } from "./styles";
 
 import Icon from "../../../../../../components/common/Icon";
 
 import { validateWithdrawalInsights } from "./helpers";
 
-const WithdrawalInsights = ({
-  value,
-  onChange,
-  onError
-}) => {
+const WithdrawalInsights = ({ value, onChange, onError }) => {
   const [minimumWithdrawalRate, setWithdrawalRate] = useState(35);
-  const [errorMessage, setErrorMessage] = useState(null)
+  const [errorMessage, setErrorMessage] = useState(null);
 
   useEffect(() => {
-    setWithdrawalRate(value?.minimumWithdrawalRate || "")
-  }, [value])
+    setWithdrawalRate(value?.minimumWithdrawalRate || "");
+  }, [value]);
 
   useEffect(() => {
-    setErrorMessage(validateWithdrawalInsights(minimumWithdrawalRate))
-  }, [minimumWithdrawalRate, setErrorMessage])
+    setErrorMessage(validateWithdrawalInsights(minimumWithdrawalRate));
+  }, [minimumWithdrawalRate, setErrorMessage]);
 
   useEffect(() => {
     if (errorMessage) {
-      onError(true)
+      onError(true);
     } else {
-      onError(false)
+      onError(false);
     }
-  }, [errorMessage])
+  }, [errorMessage]);
 
   return (
     <WithdrawalInsightsContainer>
-      {
-        errorMessage && (
-          <ErrorBanner>
-            <Icon name="warning-filled-red" />
-            {errorMessage?.message}
-          </ErrorBanner>
-        )
-      }
+      {errorMessage && (
+        <ErrorBanner>
+          <Icon name="warning-filled-red" />
+          {errorMessage?.message}
+        </ErrorBanner>
+      )}
       <Section>
         <TextContainer>
           <Text>Minimum withdrawal rate threshold</Text>
-          <SubText>
-            Orders with a withdrawal rate above this threshold will be flagged.
-          </SubText>
+          <SubText>Orders with a withdrawal rate above this threshold will be flagged.</SubText>
         </TextContainer>
         <InputContainer>
           <Input
@@ -63,11 +55,12 @@ const WithdrawalInsights = ({
             max="100"
             value={minimumWithdrawalRate}
             onChange={(e) => onChange({ minimumWithdrawalRate: e.target.value })}
-          />&nbsp;%
+          />
+          &nbsp;%
         </InputContainer>
       </Section>
     </WithdrawalInsightsContainer>
   );
-}
+};
 
 export default WithdrawalInsights;

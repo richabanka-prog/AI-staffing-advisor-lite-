@@ -27,12 +27,7 @@ import Chart from "../../../../components/common/Chart";
 import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 import Icon from "../../../../components/common/Icon";
 
-import {
-  BOTTLENECK_MESSAGE,
-  constructChart,
-  constructStats,
-  LEGENDS,
-} from "./helpers";
+import { BOTTLENECK_MESSAGE, constructChart, constructStats, LEGENDS } from "./helpers";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 import { fontGrid } from "@mui/material/styles/cssUtils";
 import { Box, Tooltip, Typography } from "@mui/material";
@@ -64,8 +59,8 @@ const FunnelBottleneck = ({ data, insight, config }) => {
         <TitleContainer>
           <Title text={config?.title || ""} />
           <Subtitle>
-            This chart compares the average funnel metrics for orders with
-            funnel bottlenecks against those without.
+            This chart compares the average funnel metrics for orders with funnel bottlenecks
+            against those without.
           </Subtitle>
         </TitleContainer>
       </Header>
@@ -104,8 +99,7 @@ const FunnelBottleneck = ({ data, insight, config }) => {
                     <Typography
                       variant="body1SemiBold"
                       sx={{
-                        background:
-                          "linear-gradient(to right, #1976D2, #283593, #EC407A)",
+                        background: "linear-gradient(to right, #1976D2, #283593, #EC407A)",
                         WebkitBackgroundClip: "text",
                         backgroundClip: "text",
                         color: "transparent",
@@ -114,8 +108,8 @@ const FunnelBottleneck = ({ data, insight, config }) => {
                       {stat.title}
                     </Typography>
                     <Typography variant="body1Regular" color="text.dark">
-                      : This stage has significantly lower conversion rate
-                      compared to the funnel of healthy orders
+                      : This stage has significantly lower conversion rate compared to the funnel of
+                      healthy orders
                     </Typography>
                   </Box>
                   <Box
@@ -129,44 +123,28 @@ const FunnelBottleneck = ({ data, insight, config }) => {
                   >
                     <Typography variant="body1Regular" color="text.main">
                       Affected orders avg:&nbsp;
-                      <Typography
-                        variant="body1Regular"
-                        color="error.main"
-                        component={"span"}
-                      >
+                      <Typography variant="body1Regular" color="error.main" component={"span"}>
                         {stat.drop} drop
                       </Typography>
                     </Typography>
                     <Typography variant="body1Regular" color="text.main">
-                      <Typography
-                        variant="body1Regular"
-                        color="#CBD5E0"
-                        component={"span"}
-                      >
+                      <Typography variant="body1Regular" color="#CBD5E0" component={"span"}>
                         ──
                       </Typography>
                       Vs
-                      <Typography
-                        variant="body1Regular"
-                        color="#CBD5E0"
-                        component={"span"}
-                      >
+                      <Typography variant="body1Regular" color="#CBD5E0" component={"span"}>
                         ──
                       </Typography>
                     </Typography>
                     <Typography variant="body1Regular" color="text.main">
                       Healthy orders avg:&nbsp;
-                      <Typography
-                        variant="body1Regular"
-                        color="text.darker"
-                        component={"span"}
-                      >
+                      <Typography variant="body1Regular" color="text.darker" component={"span"}>
                         {stat.overallDrop} drop
                       </Typography>
                     </Typography>
                   </Box>
                 </Box>
-              ) : null,
+              ) : null
             )}
 
           {!!stats?.length && (
@@ -196,8 +174,7 @@ const FunnelBottleneck = ({ data, insight, config }) => {
                         whiteSpace: "nowrap",
                         ...(stat.isBottleneck
                           ? {
-                              background:
-                                "linear-gradient(to right, #1976D2, #283593, #EC407A)",
+                              background: "linear-gradient(to right, #1976D2, #283593, #EC407A)",
                               WebkitBackgroundClip: "text",
                               backgroundClip: "text",
                               color: "transparent",
@@ -211,10 +188,7 @@ const FunnelBottleneck = ({ data, insight, config }) => {
                   </LightTooltip>
                   {isInfoHovering && stat.isBottleneck && (
                     <>
-                      <InfoContainer
-                        isFirst={index === 0}
-                        isLast={index === self.length - 1}
-                      >
+                      <InfoContainer isFirst={index === 0} isLast={index === self.length - 1}>
                         {`The ${stat.title} ${BOTTLENECK_MESSAGE} ${stat.title} issue`}
                       </InfoContainer>
                       {/* <Arrow /> */}

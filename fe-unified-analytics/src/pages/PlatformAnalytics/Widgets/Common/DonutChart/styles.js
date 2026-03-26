@@ -23,11 +23,10 @@ export const Body = styled.div`
   justify-content: center;
 `;
 
-export const ChartContainer = styled.div`
-`;
+export const ChartContainer = styled.div``;
 
 export const SubInnerText = styled.div`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 12px;
   font-style: normal;
   font-weight: 400;
@@ -35,7 +34,7 @@ export const SubInnerText = styled.div`
 `;
 
 export const CountText = styled.div`
-  color: #252F3F;
+  color: #252f3f;
   font-size: 16px;
   font-style: normal;
   font-weight: 600;

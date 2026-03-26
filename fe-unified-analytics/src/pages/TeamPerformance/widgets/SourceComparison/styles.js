@@ -1,8 +1,8 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const Container = styled.div`
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 12px;
   padding-bottom: 20px;
   display: flex;
@@ -15,7 +15,7 @@ export const TabsContainer = styled.div`
   display: flex;
   gap: 32px;
   padding: 0 24px;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #e2e8f0;
 `;
 
 export const Tab = styled.button`
@@ -25,9 +25,9 @@ export const Tab = styled.button`
   border: none;
   background: none;
   cursor: pointer;
-  color: ${props => props.isActive ? '#303F9F' : '#3D4759'};
-  font-weight: ${props => props.isActive ? '600' : '400'};
-  border-bottom: ${props => props.isActive ? '2px solid #303F9F' : 'none'};
+  color: ${(props) => (props.isActive ? "#303F9F" : "#3D4759")};
+  font-weight: ${(props) => (props.isActive ? "600" : "400")};
+  border-bottom: ${(props) => (props.isActive ? "2px solid #303F9F" : "none")};
 `;
 
 export const Content = styled.div`
@@ -46,7 +46,7 @@ export const MetricsContainer = styled.div`
 export const MetricValue = styled.div`
   font-size: 20px;
   line-height: 1.4;
-  color: #3D4759;
+  color: #3d4759;
   font-weight: 600;
   display: flex;
   align-items: flex-end;
@@ -81,7 +81,7 @@ export const LegendColor = styled.div`
   width: 16px;
   height: 8px;
   border-radius: 2px;
-  background: ${props => props.color};
+  background: ${(props) => props.color};
 `;
 
 export const LegendLabel = styled.span`
@@ -92,13 +92,13 @@ export const LegendLabel = styled.span`
 
 export const InsightBox = styled.div`
   background: rgba(228, 232, 255, 0.43);
-  border: 1.5px solid #B9A9F7;
+  border: 1.5px solid #b9a9f7;
   border-radius: 8px;
   padding: 14px 20px;
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #6B7280;
+  color: #6b7280;
   font-size: 14px;
   font-weight: 500;
 `;
@@ -107,6 +107,6 @@ export const InsightText = styled.p`
   font-weight: 500;
   font-size: 14px;
   line-height: 1.43;
-  color: #6B7280;
+  color: #6b7280;
   margin: 0;
 `;

@@ -1,10 +1,5 @@
 import React, { useState } from "react";
-import {
-  HeaderContainer,
-  HeaderTitle,
-  SwitchContainer,
-  SwitchLabel,
-} from "./styles";
+import { HeaderContainer, HeaderTitle, SwitchContainer, SwitchLabel } from "./styles";
 import Switch from "../../../../../components/common/Switch";
 
 const FunnelHeader = ({ onToggleBackfill, showBackfill, header }) => {

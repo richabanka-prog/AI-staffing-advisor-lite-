@@ -17,13 +17,11 @@ import {
   RadioLabel,
   RadioOption,
   SectionTitle,
-  TextBox
+  TextBox,
 } from "./styles";
 import { handleDownload } from "./helpers";
 
-const ADDITIONAL_FILTERS = [
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
-]
+const ADDITIONAL_FILTERS = [{ globalKey: "useOldNewTable", localKey: "useOldNewTable" }];
 
 const getFileName = () => {
   const month = new Date().toLocaleDateString("en-US", { month: "short" });
@@ -32,7 +30,7 @@ const getFileName = () => {
   const date = `${month}-${day}-${year}`;
   const fileName = `Orders-${date}`;
   return fileName;
-}
+};
 
 const DownloadReport = ({ onClose, widgetId, filters, insight, type }) => {
   const [formData, setFormData] = useState({
@@ -52,18 +50,16 @@ const DownloadReport = ({ onClose, widgetId, filters, insight, type }) => {
     <DownloadReportContainer>
       <Header>
         <span>Download orders report</span>
-        <Icon
-          name="close"
-          width="14"
-          height="14"
-          style={{ cursor: "pointer" }}
-          onClick={onClose}
-        />
+        <Icon name="close" width="14" height="14" style={{ cursor: "pointer" }} onClick={onClose} />
       </Header>
       <Body>
         <FormSection>
           <SectionTitle>Label</SectionTitle>
-          <TextInput value={formData.fileName} disabled={true} onChange={(e) => handleInputChange("fileName", e.target.value)} />
+          <TextInput
+            value={formData.fileName}
+            disabled={true}
+            onChange={(e) => handleInputChange("fileName", e.target.value)}
+          />
         </FormSection>
 
         <FormSection style={{ gap: "0.75rem" }}>
@@ -75,9 +71,7 @@ const DownloadReport = ({ onClose, widgetId, filters, insight, type }) => {
                 name="fileFormat"
                 value="csv"
                 checked={formData.fileFormat === "csv"}
-                onChange={(e) =>
-                  handleInputChange("fileFormat", e.target.value)
-                }
+                onChange={(e) => handleInputChange("fileFormat", e.target.value)}
               />
               <RadioLabel>CSV</RadioLabel>
             </RadioOption>
@@ -87,22 +81,19 @@ const DownloadReport = ({ onClose, widgetId, filters, insight, type }) => {
                 name="fileFormat"
                 value="xlsx"
                 checked={formData.fileFormat === "xlsx"}
-                onChange={(e) =>
-                  handleInputChange("fileFormat", e.target.value)
-                }
+                onChange={(e) => handleInputChange("fileFormat", e.target.value)}
               />
               <RadioLabel>Excel</RadioLabel>
             </RadioOption>
           </RadioGroup>
         </FormSection>
-
       </Body>
       <Footer>
         <Button
           text="Cancel"
           onClick={onClose}
           style={{
-            padding: "0.5rem 1rem"
+            padding: "0.5rem 1rem",
           }}
         />
         <Button
@@ -110,15 +101,17 @@ const DownloadReport = ({ onClose, widgetId, filters, insight, type }) => {
           icon={isDownloading ? "loading" : ""}
           type="submit"
           className={`Report__button ${isDownloading ? "loading-svg" : ""}`}
-          onClick={() => handleDownload({
-            formData,
-            onClose,
-            setIsDownloading,
-            widgetId,
-            filters,
-            insight,
-            type
-          })}
+          onClick={() =>
+            handleDownload({
+              formData,
+              onClose,
+              setIsDownloading,
+              widgetId,
+              filters,
+              insight,
+              type,
+            })
+          }
           disabled={isDownloading}
         />
       </Footer>

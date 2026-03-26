@@ -1,7 +1,4 @@
-import {
-  unifiedServiceClient,
-  userClient
-} from "../helpers/axiosClient";
+import { unifiedServiceClient, userClient } from "../helpers/axiosClient";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 
@@ -46,14 +43,13 @@ export const getDashboards = () => {
 };
 
 export const getHierarchyData = (productId) => {
-  const url = `/${productId}/hierarchy`
+  const url = `/${productId}/hierarchy`;
   return unifiedServiceClient.get(url, {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
   });
-}
-
+};
 
 export const getLookerEmbedURL = (productId, params) => {
   return unifiedServiceClient.get(`/${productId}/sso/embed-url`, {
@@ -66,28 +62,35 @@ export const getLookerEmbedURL = (productId, params) => {
 };
 
 export const getWidgetsForDashboard = ({ productId, dashboardId }) => {
-  return unifiedServiceClient.get(`/users/products/${productId}/dashboards/${dashboardId}/widgets`, {
-    headers: {
-      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
-    },
-  });
+  return unifiedServiceClient.get(
+    `/users/products/${productId}/dashboards/${dashboardId}/widgets`,
+    {
+      headers: {
+        accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
+      },
+    }
+  );
 };
 
 export const getWidgetData = ({ productId, payload, apiIdentifier, params, suffix }) => {
-  return unifiedServiceClient.post(`/${productId}/widgets/${apiIdentifier}${suffix ? `/${suffix}` : ""}`, payload, {
-    headers: {
-      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
-    },
-    params
-  });
+  return unifiedServiceClient.post(
+    `/${productId}/widgets/${apiIdentifier}${suffix ? `/${suffix}` : ""}`,
+    payload,
+    {
+      headers: {
+        accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
+      },
+      params,
+    }
+  );
 };
 
 export const downloadWidget = ({ payload, apiIdentifier, params, productId }) => {
   return unifiedServiceClient.post(`/${productId}/widgets/${apiIdentifier}/reports`, payload, {
     headers: {
-      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
     responseType: "blob",
-    params
+    params,
   });
 };

@@ -11,7 +11,11 @@ import { useAddCampaign, useFetchCampaigns, useUpdateCampaignsMargin } from "./a
 import "./index.css";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { useShallow } from "zustand/react/shallow";
-import { LOCAL_STORAGE_KEYS, GLOBAL_FILTER_KEYS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../../constants/AppConstants";
+import {
+  LOCAL_STORAGE_KEYS,
+  GLOBAL_FILTER_KEYS,
+  SOCIAL_ANALYTICS_IDENTIFIERS,
+} from "../../constants/AppConstants";
 import Locked from "../../components/common/Locked";
 import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
 
@@ -23,19 +27,14 @@ const CampaignManager = () => {
   const [showMarginModal, setShowMarginModal] = useState(false);
   const [showAddCampaignModal, setShowAddCampaignModal] = useState(false);
 
-  const {
-    hierarchy,
-    products,
-  } = useGlobalDataStore(
+  const { hierarchy, products } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
     }))
   );
 
-  const {
-    globalFilters,
-  } = useGlobalFiltersStore(
+  const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
     }))
@@ -47,18 +46,18 @@ const CampaignManager = () => {
     segment3: "all",
     segment4: "all",
     segment5: "all",
-    marginStatus: "all"
+    marginStatus: "all",
   });
 
   const { data: campaignsResponse, isLoading } = useFetchCampaigns({
     clientId: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID], // Pass actual clientId, not boolean
-    enabled: !!globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] // Only enable when clientId exists
+    enabled: !!globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID], // Only enable when clientId exists
   });
   const campaigns = campaignsResponse?.data || [];
 
   const filteredCampaigns = useMemo(() => {
     return campaigns?.filter((campaign) => {
-      const segments = campaign.campaign.split('|').map(s => s.trim());
+      const segments = campaign.campaign.split("|").map((s) => s.trim());
 
       // Segment filters
       if (filters.segment1 !== "all" && (!segments[3] || segments[3] !== filters.segment1)) {
@@ -78,11 +77,18 @@ const CampaignManager = () => {
       }
 
       // Margin status filter
-      if (filters.marginStatus === "set" && (campaign?.currentMargin === undefined || campaign?.currentMargin === 0)) {
+      if (
+        filters.marginStatus === "set" &&
+        (campaign?.currentMargin === undefined || campaign?.currentMargin === 0)
+      ) {
         return false;
       }
       // on unset , currentMargin should be 0 or null
-      if (filters.marginStatus === "unset" && (campaign?.currentMargin !== undefined && campaign?.currentMargin !== 0)) {
+      if (
+        filters.marginStatus === "unset" &&
+        campaign?.currentMargin !== undefined &&
+        campaign?.currentMargin !== 0
+      ) {
         return false;
       }
 
@@ -94,26 +100,24 @@ const CampaignManager = () => {
     onSuccess: () => {
       toast({
         title: "Success",
-        description: `Margin saved for ${selectedCampaigns.length} campaign${selectedCampaigns.length !== 1 ? 's' : ''}`,
+        description: `Margin saved for ${selectedCampaigns.length} campaign${selectedCampaigns.length !== 1 ? "s" : ""}`,
       });
       setSelectedCampaigns([]);
-    }
+    },
   });
   const { mutate: addCampaign, isPending: isAddingCampaign } = useAddCampaign({
     onSuccess: () => {
       toast({
         title: "Success",
         description: `Campaign added successfully`,
-        className: "bg-success text-success-foreground border-success"
+        className: "bg-success text-success-foreground border-success",
       });
       setSelectedCampaigns([]);
     },
   });
 
-
-
   useEffect(() => {
-    const updatedSelectedCampaigns = selectedCampaigns.filter(campaign =>
+    const updatedSelectedCampaigns = selectedCampaigns.filter((campaign) =>
       filteredCampaigns.some((filteredCampaign) => filteredCampaign.campaign === campaign.campaign)
     );
     setSelectedCampaigns(updatedSelectedCampaigns);
@@ -121,12 +125,16 @@ const CampaignManager = () => {
 
   const userEmail = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
 
-  const isLocked = !products?.length ||
+  const isLocked =
+    !products?.length ||
     !hierarchy ||
     !userEmail.endsWith("@joveo.com") ||
-    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || !globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
-    !products.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey) ||
-    !hierarchy?.[SOCIAL_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
+    !globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
+    !products.find((item) => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey) ||
+    !hierarchy?.[SOCIAL_ANALYTICS_IDENTIFIERS.productKey]?.find(
+      (item) => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
+    );
 
   if (isLocked && !isLoading) {
     return (
@@ -134,15 +142,15 @@ const CampaignManager = () => {
         title="Select a specific client to view Campaign Margin App"
         imageUrl={SOCIAL_ANALYTICS_BANNER}
       />
-    )
+    );
   }
 
   return (
-    <div className="h-screen bg-background overflow-y-auto">
+    <div className="h-screen overflow-y-auto bg-background">
       {/* Sticky Container for Header + Filter Bar */}
-      <div className="sticky top-0 z-5 bg-background">
+      <div className="z-5 sticky top-0 bg-background">
         {/* Header */}
-        <div className="bg-card border-b border-border px-6 py-4">
+        <div className="border-b border-border bg-card px-6 py-4">
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-2xl font-bold text-foreground">Campaign Margin Manager</h1>
@@ -150,7 +158,7 @@ const CampaignManager = () => {
             </div>
             <Button
               onClick={() => setShowAddCampaignModal(true)}
-              className="bg-primary hover:bg-primary-hover text-primary-foreground"
+              className="bg-primary text-primary-foreground hover:bg-primary-hover"
             >
               <Plus className="mr-2 h-4 w-4" />
               Add New Campaign
@@ -162,11 +170,7 @@ const CampaignManager = () => {
         </div>
 
         {/* Filter Bar */}
-        <FilterBar
-          campaigns={campaigns}
-          filters={filters}
-          onFiltersChange={setFilters}
-        />
+        <FilterBar campaigns={campaigns} filters={filters} onFiltersChange={setFilters} />
       </div>
 
       {/* Main Content */}
@@ -202,6 +206,6 @@ const CampaignManager = () => {
       />
     </div>
   );
-}
+};
 
 export default CampaignManager;

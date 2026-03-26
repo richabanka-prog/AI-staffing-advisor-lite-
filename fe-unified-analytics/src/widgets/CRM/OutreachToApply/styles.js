@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const OutreachToApplyWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "1.5rem")};
   padding: 1rem 1.5rem;
   background: #ffffff;
   flex: 1;
@@ -19,7 +19,7 @@ export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-`
+`;
 export const Body = styled.div`
   display: flex;
   flex-direction: column;

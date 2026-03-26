@@ -1,80 +1,76 @@
-import React from 'react';
+import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { LabelText } from './styles';
+import { LabelText } from "./styles";
 
-import ChartTooltip from '../../../components/common/ChartTooltip';
+import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
-import { CHART_X_AXIS_LABEL_STYLES } from '../../../constants/AppConstants';
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 const getCategories = (data, config) => {
   if (config?.dataMap?.length) {
-    return config.dataMap.map((item) => item.label)
+    return config.dataMap.map((item) => item.label);
   }
-  const uniqueData = [...new Set(data.map(item => item?.[config.xAxisKey]))]
-  if (!config?.showEntryForEmptyValues) return uniqueData
-  const sorted = [...data].sort((a, b) => b?.[config.yAxisKey] - a?.[config.yAxisKey])
-  return [...new Set(sorted.map(item => item?.[config.xAxisKey]))]
-}
+  const uniqueData = [...new Set(data.map((item) => item?.[config.xAxisKey]))];
+  if (!config?.showEntryForEmptyValues) return uniqueData;
+  const sorted = [...data].sort((a, b) => b?.[config.yAxisKey] - a?.[config.yAxisKey]);
+  return [...new Set(sorted.map((item) => item?.[config.xAxisKey]))];
+};
 
 const parseSeconds = (secondsValue) => {
   const date = new Date(secondsValue * 1000);
   const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
-  return `${hours !== "00" ? hours + "h " : ""}${mins}m  ${seconds}s`
-}
+  return `${hours !== "00" ? hours + "h " : ""}${mins}m  ${seconds}s`;
+};
 
 const parseSecondsForLabel = (secondsValue) => {
-  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
-  return parseSeconds(secondsValue)
-}
+  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`;
+  return parseSeconds(secondsValue);
+};
 
 export const parseOptions = (optionsStr, config) => {
-  const defaultOpt = config.defaultOption
+  const defaultOpt = config.defaultOption;
   try {
-    const optArr = JSON.parse(optionsStr)
-    if (!optArr || !optArr?.length === 0) return [defaultOpt]
+    const optArr = JSON.parse(optionsStr);
+    if (!optArr || !optArr?.length === 0) return [defaultOpt];
     return [
       defaultOpt,
       ...optArr
-        .filter(item => !!Object.values(item)[0])
-        .map(item => ({
+        .filter((item) => !!Object.values(item)[0])
+        .map((item) => ({
           display: Object.values(item)[0],
-          key: Object.values(item)[0]
-        }))
-    ]
+          key: Object.values(item)[0],
+        })),
+    ];
   } catch (e) {
-    return [defaultOpt]
+    return [defaultOpt];
   }
-}
+};
 
 export const constructChart = ({ data, config, selections }) => {
-  if (!config || !data?.length) return null
-  const filters = config.filters
-  if (!!filters?.length && !Object.keys(selections)?.length) return null
+  if (!config || !data?.length) return null;
+  const filters = config.filters;
+  if (!!filters?.length && !Object.keys(selections)?.length) return null;
 
-  const filter = filters?.find(item => item.type !== "trigger")
-  const selection = selections?.[filter?.name]
+  const filter = filters?.find((item) => item.type !== "trigger");
+  const selection = selections?.[filter?.name];
 
-  const { xAxisKey } = config
-  let yAxisKey, xAxisKeyType, type, title, convertToPercentage
+  const { xAxisKey } = config;
+  let yAxisKey, xAxisKeyType, type, title, convertToPercentage;
 
   if (!filters?.length) {
-    ({
-      yAxisKey,
-      xAxisKeyType,
-      convertToPercentage
-    } = config)
-    type = config.yAxisType
-    title = config.yAxisTitle
+    ({ yAxisKey, xAxisKeyType, convertToPercentage } = config);
+    type = config.yAxisType;
+    title = config.yAxisTitle;
   } else {
-    yAxisKey = selection.key
-    type = selection.type
-    title = selection.display
-    convertToPercentage = selection.convertToPercentage
+    yAxisKey = selection.key;
+    type = selection.type;
+    title = selection.display;
+    convertToPercentage = selection.convertToPercentage;
   }
 
-  const categories = getCategories(data, config)
+  const categories = getCategories(data, config);
 
   return {
     chart: {
@@ -100,15 +96,15 @@ export const constructChart = ({ data, config, selections }) => {
       min: 0,
       labels: {
         style: {
-          textOverflow: 'none',
-          whiteSpace: 'nowrap',
-          color: '#718096',
-          fontSize: '12px',
+          textOverflow: "none",
+          whiteSpace: "nowrap",
+          color: "#718096",
+          fontSize: "12px",
         },
         formatter: function () {
           if (config?.dataMap?.length) return this.value;
           if (type === "time") return parseSecondsForLabel(this.value);
-          if (type === "percentage") return `${this.value}%`
+          if (type === "percentage") return `${this.value}%`;
           return formatNumberThousandSeparatedWithoutCurrency(this.value);
         },
       },
@@ -140,28 +136,14 @@ export const constructChart = ({ data, config, selections }) => {
 
         if (this.y === 0 && !!config.showEntryForEmptyValues) {
           return renderToStaticMarkup(
-            <ChartTooltip
-              title={this.x}
-              label={config.emptyValueTooltipText}
-            />
+            <ChartTooltip title={this.x} label={config.emptyValueTooltipText} />
           );
         }
         if (!title) {
-          return renderToStaticMarkup(
-            <ChartTooltip
-              label={this.x}
-              value={value}
-            />
-          );
+          return renderToStaticMarkup(<ChartTooltip label={this.x} value={value} />);
         }
 
-        return renderToStaticMarkup(
-          <ChartTooltip
-            title={this.x}
-            label={title}
-            value={value}
-          />
-        );
+        return renderToStaticMarkup(<ChartTooltip title={this.x} label={title} value={value} />);
       },
     },
     plotOptions: {
@@ -172,24 +154,22 @@ export const constructChart = ({ data, config, selections }) => {
           formatter: function () {
             if (!config?.dataLabelKey) {
               return renderToStaticMarkup(
-                <LabelText>{config.dataLabelsFormat === "percentage" ? `${this.y}%` : this.y}</LabelText>
+                <LabelText>
+                  {config.dataLabelsFormat === "percentage" ? `${this.y}%` : this.y}
+                </LabelText>
               );
             }
-            const entry = data.find(item => item[config.xAxisKey] === this.key)
-            const value = entry?.[config.dataLabelKey]
+            const entry = data.find((item) => item[config.xAxisKey] === this.key);
+            const value = entry?.[config.dataLabelKey];
             if (config?.dataLabelType === "percentage") {
-              return renderToStaticMarkup(
-                <LabelText>{Number(value).toFixed(2)}%</LabelText>
-              );
+              return renderToStaticMarkup(<LabelText>{Number(value).toFixed(2)}%</LabelText>);
             }
-            return renderToStaticMarkup(
-              <LabelText>{value}</LabelText>
-            );
+            return renderToStaticMarkup(<LabelText>{value}</LabelText>);
           },
         },
-        borderRadius: '3px',
+        borderRadius: "3px",
         pointWidth: 20,
-        pointPadding: 0.6
+        pointPadding: 0.6,
       },
       series: {
         groupPadding: 0,
@@ -197,8 +177,8 @@ export const constructChart = ({ data, config, selections }) => {
         pointPadding: 0.5,
         ...(config?.showEntryForEmptyValues && {
           minPointLength: 5,
-        })
-      }
+        }),
+      },
     },
     series: [
       {
@@ -209,28 +189,26 @@ export const constructChart = ({ data, config, selections }) => {
               name: item.label,
               y: data[0][item.key],
               color: item.color,
-            }))
-            return dataArr
+            }));
+            return dataArr;
           }
           const dataArr = data.map((item) => {
-            const x = xAxisKeyType === "date" ? Date.parse(item[xAxisKey]) : item[xAxisKey]
-            const y = convertToPercentage ?
-              (item?.[yAxisKey] || 0) * 100 :
-              item?.[yAxisKey] || 0
+            const x = xAxisKeyType === "date" ? Date.parse(item[xAxisKey]) : item[xAxisKey];
+            const y = convertToPercentage ? (item?.[yAxisKey] || 0) * 100 : item?.[yAxisKey] || 0;
             return {
               name: x,
               y,
-            }
-          })
+            };
+          });
           if (config.showEntryForEmptyValues) {
-            dataArr.sort((a, b) => b.y - a.y)
+            dataArr.sort((a, b) => b.y - a.y);
           }
           return dataArr.map((item, index) => ({
             ...item,
-            color: item.y === 0 ? "#A0AEC0" : config.colors[index % config.colors.length]
-          }))
-        })()
+            color: item.y === 0 ? "#A0AEC0" : config.colors[index % config.colors.length],
+          }));
+        })(),
       },
     ],
   };
-}
+};

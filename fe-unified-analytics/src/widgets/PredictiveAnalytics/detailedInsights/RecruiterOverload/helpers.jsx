@@ -1,40 +1,45 @@
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderToStaticMarkup } from "react-dom/server";
 
-import ChartTooltip from '../../../../components/common/ChartTooltip';
+import ChartTooltip from "../../../../components/common/ChartTooltip";
 
 export const LEGENDS = [
   { label: "Risky orders", color: "#EF9A9A" },
-  { label: "Others", color: "#649EF5" }
-]
-
+  { label: "Others", color: "#649EF5" },
+];
 
 export const constructChart = ({ data, config }) => {
   if (!data?.length || !config) return null;
 
-  const categories = [...new Set(data.map(item => item[config.labelKey]))].filter(Boolean)
+  const categories = [...new Set(data.map((item) => item[config.labelKey]))].filter(Boolean);
 
   const series = [
     {
       name: "Risky orders",
-      data: categories.map(category => data.find(item => item[config.labelKey] === category)?.[config.riskyJobsKey] || 0),
-      color: "#EF9A9A"
+      data: categories.map(
+        (category) =>
+          data.find((item) => item[config.labelKey] === category)?.[config.riskyJobsKey] || 0
+      ),
+      color: "#EF9A9A",
     },
     {
       name: "Others",
-      data: categories.map(category => data.find(item => item[config.labelKey] === category)?.[config.otherJobsKey] || 0),
-      color: "#649EF5"
-    }
-  ]
+      data: categories.map(
+        (category) =>
+          data.find((item) => item[config.labelKey] === category)?.[config.otherJobsKey] || 0
+      ),
+      color: "#649EF5",
+    },
+  ];
 
   const chartOptions = {
     chart: {
-      type: 'bar',
+      type: "bar",
       height: 350,
-      backgroundColor: 'transparent',
+      backgroundColor: "transparent",
       scrollablePlotArea: {
         minHeight: series?.[0]?.data?.length > 10 ? series?.[0]?.data?.length * 30 : 350,
-        opacity: 1
-      }
+        opacity: 1,
+      },
     },
     title: {
       text: null,
@@ -54,8 +59,8 @@ export const constructChart = ({ data, config }) => {
           fontSize: "12px",
           fontWeight: 400,
           fontFamily: "San Francisco",
-        }
-      }
+        },
+      },
     },
     yAxis: {
       title: {
@@ -75,9 +80,9 @@ export const constructChart = ({ data, config }) => {
         pointPadding: 0.3,
         states: {
           inactive: {
-            enabled: false
-          }
-        }
+            enabled: false,
+          },
+        },
       },
     },
     series,
@@ -85,7 +90,7 @@ export const constructChart = ({ data, config }) => {
       backgroundColor: "rgba(31, 31, 31, 1)",
       useHTML: true,
       style: {
-        zIndex: 101
+        zIndex: 101,
       },
       formatter: function () {
         return renderToStaticMarkup(
@@ -103,6 +108,6 @@ export const constructChart = ({ data, config }) => {
     legend: {
       enabled: false,
     },
-  }
-  return chartOptions
+  };
+  return chartOptions;
 };

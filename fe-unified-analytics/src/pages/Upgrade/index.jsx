@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect } from "react";
 
 import {
   ButtonsContainer,
@@ -14,16 +14,16 @@ import {
   UpgradeContainer,
   ContentTextContainer,
   VideoContainer,
-} from './styles';
+} from "./styles";
 
-import Icon from '../../components/common/Icon';
-import Button from '../../components/common/Button';
+import Icon from "../../components/common/Icon";
+import Button from "../../components/common/Button";
 
-import { getImageUrl } from '../../constants/ApiRoutes';
-import { UNIFIED_ANALYTICS_ORIGIN } from '../../constants/AppConstants';
+import { getImageUrl } from "../../constants/ApiRoutes";
+import { UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants";
 
-const PROD_EMAILS = "sales@joveo.com, akash@joveo.com, rohan@joveo.com, bharat@joveo.com"
-const DEV_EMAILS = "akash@joveo.com, rohan@joveo.com, bharat@joveo.com"
+const PROD_EMAILS = "sales@joveo.com, akash@joveo.com, rohan@joveo.com, bharat@joveo.com";
+const DEV_EMAILS = "akash@joveo.com, rohan@joveo.com, bharat@joveo.com";
 
 const Upgrade = ({
   entity = "",
@@ -32,15 +32,15 @@ const Upgrade = ({
   bannerSrc = "",
   widgetsSrc = "",
   productTitle = "",
-  productText = ""
+  productText = "",
 }) => {
   const handleRequestDemo = () => {
-    const emails = window.location.hostname === UNIFIED_ANALYTICS_ORIGIN.PROD ? PROD_EMAILS : DEV_EMAILS
-    window.location.href = `mailto:${emails}`
-  }
+    const emails =
+      window.location.hostname === UNIFIED_ANALYTICS_ORIGIN.PROD ? PROD_EMAILS : DEV_EMAILS;
+    window.location.href = `mailto:${emails}`;
+  };
 
   useEffect(() => {
-
     const scrollers = document.querySelectorAll(".scroller");
 
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -61,7 +61,7 @@ const Upgrade = ({
         });
       });
     }
-  }, [])
+  }, []);
 
   return (
     <UpgradeContainer>
@@ -72,39 +72,35 @@ const Upgrade = ({
               <Icon height="24" width="24" name="premium" alt="premium" />
               <span>Unlock analytics</span>
             </Title>
-            <EntityText>for <strong>{entity}</strong> with our</EntityText>
+            <EntityText>
+              for <strong>{entity}</strong> with our
+            </EntityText>
             <HeroText>{unlockTitle}</HeroText>
             <Subtext>{unlockText}</Subtext>
             <ButtonsContainer>
-              <Button
-                type="submit"
-                text={"Request demo"}
-                onClick={handleRequestDemo}
-              />
+              <Button type="submit" text={"Request demo"} onClick={handleRequestDemo} />
             </ButtonsContainer>
           </TextContainer>
-          <ImageContainer slide={!(!!productTitle)}>
+          <ImageContainer slide={!!!productTitle}>
             <img src={getImageUrl(bannerSrc)} alt={bannerSrc} />
           </ImageContainer>
         </HeroContainer>
-        {
-          (!!productTitle && !!productText) && (
-            <ContentContainer>
-              <ContentTextContainer>
-                <HeroText>{productTitle}</HeroText>
-                <Subtext>{productText}</Subtext>
-              </ContentTextContainer>
-              <VideoContainer className="scroller">
-                <div className="scroller__inner">
-                  <img src={getImageUrl(widgetsSrc)} alt={widgetsSrc} />
-                </div>
-              </VideoContainer>
-            </ContentContainer>
-          )
-        }
+        {!!productTitle && !!productText && (
+          <ContentContainer>
+            <ContentTextContainer>
+              <HeroText>{productTitle}</HeroText>
+              <Subtext>{productText}</Subtext>
+            </ContentTextContainer>
+            <VideoContainer className="scroller">
+              <div className="scroller__inner">
+                <img src={getImageUrl(widgetsSrc)} alt={widgetsSrc} />
+              </div>
+            </VideoContainer>
+          </ContentContainer>
+        )}
       </Wrapper>
-    </UpgradeContainer >
+    </UpgradeContainer>
   );
-}
+};
 
 export default Upgrade;

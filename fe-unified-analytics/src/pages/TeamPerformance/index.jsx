@@ -35,65 +35,60 @@ const TeamPerformance = () => {
       default:
         return mainData;
     }
-  }, [selectedFilter])
+  }, [selectedFilter]);
 
   const widgets = useMemo(() => {
-    return getWidgets(data)
-  }, [data])
-
+    return getWidgets(data);
+  }, [data]);
 
   return (
     <TeamPerformanceContainer>
-      <Subheader
-        title="Sourcer Performance"
-        showSaveSchedule={false}
-      />
+      <Subheader title="Sourcer Performance" showSaveSchedule={false} />
       <FiltersContainer>
         <Icon name="filter" />
-        <span style={{ cursor: "pointer" }} onClick={() => setShowFilters(!showFilters)}>+ Add Filters</span>
-        {
-          selectedFilter && (
-            <SelectedFilters>
-              <Button text={selectedFilter.title} onClick={() => setSelectedFilter(null)} icon="close"
-                style={{
-                  padding: "0.5rem 1rem"
-                }} />
-            </SelectedFilters>
-          )
-        }
-        {
-          showFilters && (
-            <GlobalFilters
-              filters={data.metadata.filters}
-              onClose={() => setShowFilters(false)}
-              onSubmit={(filter) => {
-                setSelectedFilter(filter);
-                setShowFilters(false);
+        <span style={{ cursor: "pointer" }} onClick={() => setShowFilters(!showFilters)}>
+          + Add Filters
+        </span>
+        {selectedFilter && (
+          <SelectedFilters>
+            <Button
+              text={selectedFilter.title}
+              onClick={() => setSelectedFilter(null)}
+              icon="close"
+              style={{
+                padding: "0.5rem 1rem",
               }}
             />
-          )
-        }
+          </SelectedFilters>
+        )}
+        {showFilters && (
+          <GlobalFilters
+            filters={data.metadata.filters}
+            onClose={() => setShowFilters(false)}
+            onSubmit={(filter) => {
+              setSelectedFilter(filter);
+              setShowFilters(false);
+            }}
+          />
+        )}
       </FiltersContainer>
       <ContentContainer>
-        {
-          !!widgets?.length && widgets.map((row, index) => (
+        {!!widgets?.length &&
+          widgets.map((row, index) => (
             <Row key={row[0]?.widgetId} index={index}>
-              {
-                row.map(widget => (
-                  <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
-                    <widget.Component
-                      data={widget.data}
-                      config={widget.config}
-                    />
-                  </SkeletonContainer>
-                ))
-              }
+              {row.map((widget) => (
+                <SkeletonContainer
+                  style={{ flex: widget.widgetPosition.width }}
+                  key={widget.widgetId}
+                >
+                  <widget.Component data={widget.data} config={widget.config} />
+                </SkeletonContainer>
+              ))}
             </Row>
-          ))
-        }
+          ))}
       </ContentContainer>
     </TeamPerformanceContainer>
   );
-}
+};
 
 export default TeamPerformance;

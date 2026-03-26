@@ -1,23 +1,28 @@
 import styled from "styled-components";
 import { ValueText } from "../../../components/common/HorizontalBreakupChart/styles";
-import { Body as LineChartWithBreakupContent, Header as LineChartWithBreakupHeader, BreakupChartContainer, ChartContainer } from "../../common/LineChartWithBreakupWidget/styles"
-import { Body as LineChartWithProgressContent } from "../../common/LineChartWithProgressStatsWidget/styles"
+import {
+  Body as LineChartWithBreakupContent,
+  Header as LineChartWithBreakupHeader,
+  BreakupChartContainer,
+  ChartContainer,
+} from "../../common/LineChartWithBreakupWidget/styles";
+import { Body as LineChartWithProgressContent } from "../../common/LineChartWithProgressStatsWidget/styles";
 
 export const VisitorsEngagementWidgetContainer = styled.div`
-  background: #FFFFFF;
+  background: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "1rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "1rem")};
   flex: 1;
   height: 100%;
-`
+`;
 export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
   padding-right: 0.8rem;
   justify-content: space-between;
-`
+`;
 export const Body = styled.div`
   display: flex;
   flex-direction: column;
@@ -48,4 +53,4 @@ export const Body = styled.div`
   ${ValueText} {
     font-size: 1.2rem;
   }
-`
+`;

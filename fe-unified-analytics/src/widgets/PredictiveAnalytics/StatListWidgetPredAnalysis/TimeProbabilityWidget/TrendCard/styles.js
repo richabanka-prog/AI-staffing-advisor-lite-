@@ -5,7 +5,7 @@ export const TrendCardContainer = styled.div`
   flex-direction: column;
   align-items: strech;
   padding: 0;
-  width:100%;
+  width: 100%;
   padding-top: 16px;
   padding-bottom: 16px;
 `;
@@ -13,7 +13,7 @@ export const TrendCardContainer = styled.div`
 export const LeftSection = styled.div`
   display: flex;
   flex-direction: column;
-  align-items:stretch;
+  align-items: stretch;
   width: 100%;
   gap: 4px;
   // flex: 1;
@@ -27,12 +27,12 @@ export const RightSection = styled.div`
 `;
 
 export const Subheading = styled.h4`
-width: 100%; 
+  width: 100%;
   color: #718096;
   font-size: 14px;
   font-weight: 400;
   line-height: 1.6;
-  font-family: 'San Francisco', sans-serif;
+  font-family: "San Francisco", sans-serif;
 `;
 
 export const ValueRow = styled.div`
@@ -43,13 +43,13 @@ export const ValueRow = styled.div`
 `;
 
 export const Value = styled.h2`
-  color: #3D4759;
+  color: #3d4759;
   width: 100%;
   font-size: 20px;
   font-weight: 600;
   margin: 0;
   line-height: 1.4;
-  font-family: 'San Francisco', sans-serif;
+  font-family: "San Francisco", sans-serif;
 `;
 
 export const ChangeContainer = styled.div`
@@ -63,12 +63,11 @@ export const ChangeText = styled.span`
   font-size: 12px;
   font-weight: 400;
   line-height: 1.4;
-  font-family: 'San Francisco', sans-serif;
-
+  font-family: "San Francisco", sans-serif;
 `;
 
 export const ChartWrapper = styled.div`
-  width: 100%; 
+  width: 100%;
   height: 86px;
   .highcharts-container {
     overflow: visible !important;

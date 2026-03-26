@@ -4,9 +4,9 @@ export const SearchMSAContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   padding: 0.2rem 0.5rem 0.5rem 0.5rem;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   border-radius: 0.3rem;
 `;
 
@@ -19,14 +19,14 @@ export const Result = styled.span`
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  background-color: ${({ selected }) => selected ? "#E8EAF6" : "inherit"};
-  border-radius: ${({ selected }) => selected ? "0.3rem" : "0"};
-  color: ${({ selected }) => selected ? "#303F9F" : "#3D4759"};
-  font-weight: ${({ selected }) => selected ? 600 : 500};
+  background-color: ${({ selected }) => (selected ? "#E8EAF6" : "inherit")};
+  border-radius: ${({ selected }) => (selected ? "0.3rem" : "0")};
+  color: ${({ selected }) => (selected ? "#303F9F" : "#3D4759")};
+  font-weight: ${({ selected }) => (selected ? 600 : 500)};
   font-size: 0.9rem;
 
   &:hover {
-    background-color: #EDF2F7;
+    background-color: #edf2f7;
     border-radius: 0.3rem;
   }
 `;

@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo } from "react";
-import { useShallow } from 'zustand/react/shallow';
+import { useShallow } from "zustand/react/shallow";
 
 import { JobSponsorshipContainer } from "./styles";
-import { EmptyContainer } from '../styles';
+import { EmptyContainer } from "../styles";
 
 import DataTable from "../../../components/common/DataTable";
 import ReportsLoader from "../../../components/common/ReportsLoader";
@@ -11,7 +11,7 @@ import EmptyText from "../../../components/common/EmptyText";
 import { JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
 import { useFetchReportData } from "../../../api/reports";
 import { formatUAData } from "../../../utils/helpers";
-import { parseColumnsForTable, parsePinnedColumns } from '../apiHelpers';
+import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
 import { useGlobalDataStore } from "../../../stores/global";
 
@@ -25,9 +25,11 @@ const JobSponsorshipReport = ({
   onLoad,
   onDownload,
 }) => {
-  const { reports } = useGlobalDataStore(useShallow((state) => ({
-    reports: state.reports,
-  })))
+  const { reports } = useGlobalDataStore(
+    useShallow((state) => ({
+      reports: state.reports,
+    }))
+  );
 
   const {
     data: { data: { data: data = [] } = {} } = {},
@@ -38,16 +40,19 @@ const JobSponsorshipReport = ({
       filters,
       columns: columnSelections,
       advancedFilterOptions,
-      reportId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
+      reportId: reports?.find((report) => report.startsWith(REPORT_API_IDENTIFIER)),
     })
-  )
+  );
 
   const columns = useMemo(() => {
-    if (!columnSelections?.dimensions || !columnSelections?.metrics) return []
+    if (!columnSelections?.dimensions || !columnSelections?.metrics) return [];
 
-    const { dimensions, metrics } = parseColumnsForTable({ dimensions: [columnSelections?.order[0]], metrics: [columnSelections?.order[1]] })
+    const { dimensions, metrics } = parseColumnsForTable({
+      dimensions: [columnSelections?.order[0]],
+      metrics: [columnSelections?.order[1]],
+    });
 
-    if (!dimensions?.length || !metrics?.length) return []
+    if (!dimensions?.length || !metrics?.length) return [];
 
     return [
       ...dimensions.map((item) => ({
@@ -68,7 +73,7 @@ const JobSponsorshipReport = ({
           }
           return formatted;
         },
-        sortingFn: item.sortingFn || "alphanumeric"
+        sortingFn: item.sortingFn || "alphanumeric",
       })),
       ...metrics.map((item) => ({
         header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
@@ -103,33 +108,24 @@ const JobSponsorshipReport = ({
 
   return (
     <JobSponsorshipContainer>
-      {
-        isLoading && !isError && (
-          <ReportsLoader
-            isDownloading={isDownloading}
-            onDownload={onDownload}
-          />
-        )
-      }
-      {
-        (isError && !columns?.length) && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
-        )
-      }
-      {
-        (!isLoading && !!columns?.length) && (
-          <DataTable
-            data={data}
-            columns={columns}
-            pinnedColumns={parsePinnedColumns(columnSelections)}
-            page={page}
-            pageSize={25}
-            onPageCountChange={onPageCountChange}
-          />
-        )
-      }
+      {isLoading && !isError && (
+        <ReportsLoader isDownloading={isDownloading} onDownload={onDownload} />
+      )}
+      {isError && !columns?.length && (
+        <EmptyContainer>
+          <EmptyText />
+        </EmptyContainer>
+      )}
+      {!isLoading && !!columns?.length && (
+        <DataTable
+          data={data}
+          columns={columns}
+          pinnedColumns={parsePinnedColumns(columnSelections)}
+          page={page}
+          pageSize={25}
+          onPageCountChange={onPageCountChange}
+        />
+      )}
     </JobSponsorshipContainer>
   );
 };

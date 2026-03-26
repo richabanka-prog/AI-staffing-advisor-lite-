@@ -1,28 +1,26 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from "react";
 
-import { TooltipContainer, TooltipContent, TooltipTarget, Box } from './styles';
+import { TooltipContainer, TooltipContent, TooltipTarget, Box } from "./styles";
 
-const Tooltip = ({
-	text, position = 'top', children, tooltipStyle = {}, ...props
-}) => {
-	const [isHovering, toggleHovering] = useState(false);
+const Tooltip = ({ text, position = "top", children, tooltipStyle = {}, ...props }) => {
+  const [isHovering, toggleHovering] = useState(false);
 
-	const showTooltip = useCallback(() => {
-		toggleHovering(true);
-	}, []);
+  const showTooltip = useCallback(() => {
+    toggleHovering(true);
+  }, []);
 
-	const hideTooltip = useCallback(() => {
-		toggleHovering(false);
-	}, []);
+  const hideTooltip = useCallback(() => {
+    toggleHovering(false);
+  }, []);
 
-	useEffect(() => {
-		if (!text) {
-			toggleHovering(false)
-		}
-	}, [text])
+  useEffect(() => {
+    if (!text) {
+      toggleHovering(false);
+    }
+  }, [text]);
 
-	if (text) {
-		return (
+  if (text) {
+    return (
       <TooltipContainer {...props}>
         <TooltipTarget
           role="none"
@@ -48,9 +46,9 @@ const Tooltip = ({
         )}
       </TooltipContainer>
     );
-	}
+  }
 
-	return <>{children}</>;
+  return <>{children}</>;
 };
 
 export default Tooltip;

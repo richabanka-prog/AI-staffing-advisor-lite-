@@ -1,13 +1,6 @@
 import { React, useEffect, useState } from "react";
 import { IrisSelect, IrisTextField, IrisTooltip } from "@joveo/react-iris";
-import {
-  Box,
-  Button,
-  CircularProgress,
-  InputAdornment,
-  Skeleton,
-  Typography,
-} from "@mui/material";
+import { Box, Button, CircularProgress, InputAdornment, Skeleton, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import InfoIcon from "@mui/icons-material/Info";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -74,12 +67,9 @@ const AddOrEditCustomer = (props) => {
     setShowMapping(false);
     setIsFeedMappingLoading(true);
     try {
-      const mappingResponse = await jobFeedMappingClient.post(
-        "/feedutils/preview",
-        {
-          url: formState.jobUrl,
-        }
-      );
+      const mappingResponse = await jobFeedMappingClient.post("/feedutils/preview", {
+        url: formState.jobUrl,
+      });
       if (mappingResponse.status === 200 && mappingResponse.data) {
         setJobFeedMapping(mappingResponse.data);
         prepareMappingData(mappingResponse.data);
@@ -87,12 +77,10 @@ const AddOrEditCustomer = (props) => {
       }
     } catch (error) {
       if (selectedClient && formState.schemaMappings) {
-        const updateSchemaMappingMetadata = feedSchemaMappingMetadata.map(
-          (field) => {
-            field.mappedKeyValue = formState?.schemaMappings?.[field.fieldName];
-            return field;
-          }
-        );
+        const updateSchemaMappingMetadata = feedSchemaMappingMetadata.map((field) => {
+          field.mappedKeyValue = formState?.schemaMappings?.[field.fieldName];
+          return field;
+        });
         setFeedSchemaMappingMetadata(updateSchemaMappingMetadata);
         setIsAddManualFeed(true);
       } else {
@@ -169,9 +157,7 @@ const AddOrEditCustomer = (props) => {
 
     setNodesState((prevState) => ({
       ...prevState,
-      unmappedNodes: prevState.unmappedNodes.filter(
-        (node) => node.value !== option[0].value
-      ),
+      unmappedNodes: prevState.unmappedNodes.filter((node) => node.value !== option[0].value),
     }));
   };
   const handleFeedMapInputChange = (e, field) => {
@@ -184,9 +170,7 @@ const AddOrEditCustomer = (props) => {
     setFeedSchemaMappingMetadata(feedMeetaTemp);
   };
   const handleEditModeClose = () => {
-    setFeedSchemaMappingMetadata(
-      JSON.parse(JSON.stringify(FEED_MAPPING_FIELDS))
-    );
+    setFeedSchemaMappingMetadata(JSON.parse(JSON.stringify(FEED_MAPPING_FIELDS)));
     setIsAddEditMode(false);
     setSelectedClient(null);
     setFormState({
@@ -231,8 +215,7 @@ const AddOrEditCustomer = (props) => {
 
     const missingFieldsInFeedMap = feedSchemaMappingMetadata.filter(
       (field) =>
-        (field?.mandatory ||
-          (isDateFieldMapped && field.dbField === "dateFormat")) &&
+        (field?.mandatory || (isDateFieldMapped && field.dbField === "dateFormat")) &&
         !field.mappedKeyValue
     );
 
@@ -250,21 +233,13 @@ const AddOrEditCustomer = (props) => {
         loginRequired: formState.applicationFormComplexity.loginRequired,
         numberOfPagesInApplicationForm:
           formState.applicationFormComplexity.numberOfPagesInApplicationForm,
-        numberOfDocumentsToUpload:
-          formState.applicationFormComplexity.numberOfDocumentsToUpload,
+        numberOfDocumentsToUpload: formState.applicationFormComplexity.numberOfDocumentsToUpload,
       },
       defaultCtaPercentage: Number(formState.defaultCtaPercentage),
       feedCreateRequest: {
         xmlFeedUrl: formState.jobUrl,
         fileType: "XML",
-        mandatoryFields: [
-          "source",
-          "job",
-          "title",
-          "description",
-          "url",
-          "refNumber",
-        ],
+        mandatoryFields: ["source", "job", "title", "description", "url", "refNumber"],
         csvSeparator: "",
         urlParamsToStrip: [""],
         schemaMappings: {
@@ -311,9 +286,7 @@ const AddOrEditCustomer = (props) => {
               numberOfDocumentsToUpload: 0,
             },
           });
-          setFeedSchemaMappingMetadata(
-            JSON.parse(JSON.stringify(FEED_MAPPING_FIELDS))
-          );
+          setFeedSchemaMappingMetadata(JSON.parse(JSON.stringify(FEED_MAPPING_FIELDS)));
         }
       } else {
         const response = await mediaPlannerClient.post("/client", postData);
@@ -339,9 +312,7 @@ const AddOrEditCustomer = (props) => {
               numberOfDocumentsToUpload: 0,
             },
           });
-          setFeedSchemaMappingMetadata(
-            JSON.parse(JSON.stringify(FEED_MAPPING_FIELDS))
-          );
+          setFeedSchemaMappingMetadata(JSON.parse(JSON.stringify(FEED_MAPPING_FIELDS)));
         }
       }
     } catch (error) {
@@ -407,11 +378,7 @@ const AddOrEditCustomer = (props) => {
             // height: "100%",
           }}
         >
-          <Typography
-            variant="subtitle2SemiBold"
-            color="plainGray.700"
-            sx={{ mb: 3 }}
-          >
+          <Typography variant="subtitle2SemiBold" color="plainGray.700" sx={{ mb: 3 }}>
             Overview
           </Typography>
           <Box
@@ -668,9 +635,7 @@ const AddOrEditCustomer = (props) => {
                 arrow
                 arrowColor="white"
               >
-                <InfoIcon
-                  sx={{ color: "icon.main", height: "16px", width: "16px" }}
-                />
+                <InfoIcon sx={{ color: "icon.main", height: "16px", width: "16px" }} />
               </IrisTooltip>
             </Box>
             <Box
@@ -761,9 +726,7 @@ const AddOrEditCustomer = (props) => {
                   {isFeedMappingLoading ? (
                     <CircularProgress size={24} />
                   ) : (
-                    <KeyboardArrowDownIcon
-                      sx={{ height: "24px", width: "24px" }}
-                    />
+                    <KeyboardArrowDownIcon sx={{ height: "24px", width: "24px" }} />
                   )}
                 </Button>
               </Box>
@@ -903,8 +866,7 @@ const AddOrEditCustomer = (props) => {
                           >
                             {field.label}
                             {(field?.mandatory ||
-                              (isDateFieldMapped &&
-                                field.dbField === "dateFormat")) &&
+                              (isDateFieldMapped && field.dbField === "dateFormat")) &&
                               "*"}
                           </Typography>
                           <ArrowForwardIcon
@@ -915,17 +877,11 @@ const AddOrEditCustomer = (props) => {
                             }}
                           />
                           {isFeedMappingLoading ? (
-                            <Skeleton
-                              variant="rectangular"
-                              width={"100%"}
-                              height={"48px"}
-                            />
+                            <Skeleton variant="rectangular" width={"100%"} height={"48px"} />
                           ) : (
                             <IrisSelect
                               options={
-                                field.dbField === "dateFormat"
-                                  ? DATE_FORMATS
-                                  : nodesState.allNodes
+                                field.dbField === "dateFormat" ? DATE_FORMATS : nodesState.allNodes
                               }
                               selectedValues={
                                 field.mappedKeyValue
@@ -945,9 +901,7 @@ const AddOrEditCustomer = (props) => {
                                 gridColumnEnd: 12,
                                 minWidth: "120px",
                               }}
-                              onSelect={(opt) =>
-                                handleFeedMapChange(opt, field)
-                              }
+                              onSelect={(opt) => handleFeedMapChange(opt, field)}
                             />
                           )}
                         </Box>
@@ -982,10 +936,7 @@ const AddOrEditCustomer = (props) => {
                       zIndex: 100,
                     }}
                   >
-                    <Typography
-                      variant="subtitle2SemiBold"
-                      color="plainGray.700"
-                    >
+                    <Typography variant="subtitle2SemiBold" color="plainGray.700">
                       Unmapped Feed Nodes
                     </Typography>
                   </Box>
@@ -1093,8 +1044,7 @@ const AddOrEditCustomer = (props) => {
                   {
                     display:
                       formState.applicationFormComplexity.numberOfDocumentsToUpload.toString(),
-                    value:
-                      formState.applicationFormComplexity.numberOfDocumentsToUpload.toString(),
+                    value: formState.applicationFormComplexity.numberOfDocumentsToUpload.toString(),
                   },
                 ]}
                 onSelect={(opt) => {

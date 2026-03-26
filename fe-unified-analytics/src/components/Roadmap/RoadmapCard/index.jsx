@@ -18,7 +18,12 @@ import Icon from "../../common/Icon";
 import { getItemFromLocalStorage } from "../../../helpers/localStorageHelpers";
 import { LOCAL_STORAGE_KEYS } from "../../../constants/AppConstants";
 
-const RoadmapCard = ({ data, onVoteRoadmapFeature, setRoadmapIframeDetails, setSeenRoadmapFeatures }) => {
+const RoadmapCard = ({
+  data,
+  onVoteRoadmapFeature,
+  setRoadmapIframeDetails,
+  setSeenRoadmapFeatures,
+}) => {
   const { title, description, status, id, detailUrls, imageUrls, updatedAt } = data;
   const imageUrl = imageUrls?.[0];
 
@@ -38,16 +43,20 @@ const RoadmapCard = ({ data, onVoteRoadmapFeature, setRoadmapIframeDetails, setS
       setLocalDislikedState(!isLike);
       await onVoteRoadmapFeature({ featureId: id, isLike });
     } catch (error) {
-      console.log(`error in ${isLike ? 'like' : 'dislike'}`, error);
+      console.log(`error in ${isLike ? "like" : "dislike"}`, error);
     }
   };
 
   const handleLearnMore = (id, status) => {
-    const seenRoadmapFeatures = JSON.parse(getItemFromLocalStorage(LOCAL_STORAGE_KEYS.SEEN_ROADMAP_FEATURES)) || [];
+    const seenRoadmapFeatures =
+      JSON.parse(getItemFromLocalStorage(LOCAL_STORAGE_KEYS.SEEN_ROADMAP_FEATURES)) || [];
     if (!seenRoadmapFeatures.includes(id)) {
       const newSeenRoadmapFeatures = [...seenRoadmapFeatures, id];
       setSeenRoadmapFeatures(newSeenRoadmapFeatures);
-      localStorage.setItem(LOCAL_STORAGE_KEYS.SEEN_ROADMAP_FEATURES, JSON.stringify(newSeenRoadmapFeatures));
+      localStorage.setItem(
+        LOCAL_STORAGE_KEYS.SEEN_ROADMAP_FEATURES,
+        JSON.stringify(newSeenRoadmapFeatures)
+      );
     }
     let navigateUrl;
     if (status === "UPCOMING") {
@@ -63,10 +72,10 @@ const RoadmapCard = ({ data, onVoteRoadmapFeature, setRoadmapIframeDetails, setS
 
   const formatDate = (dateString) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric'
+    return date.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
     });
   };
 
@@ -100,17 +109,15 @@ const RoadmapCard = ({ data, onVoteRoadmapFeature, setRoadmapIframeDetails, setS
             <Title>{title}</Title>
             <Description
               dangerouslySetInnerHTML={{
-                __html: description
+                __html: description,
               }}
             />
           </RoadmapContentText>
           <LearnMoreContainer onClick={() => handleLearnMore(id, status)}>
-            <LearnMoreButton>{status === "UPCOMING" ? "View demo" : "View release notes"}</LearnMoreButton>
-            <Icon
-              name="arrow-full-right"
-              alt="arrow-full-right"
-              className="arrow-full-right"
-            />
+            <LearnMoreButton>
+              {status === "UPCOMING" ? "View demo" : "View release notes"}
+            </LearnMoreButton>
+            <Icon name="arrow-full-right" alt="arrow-full-right" className="arrow-full-right" />
           </LearnMoreContainer>
         </ContentInfoContainer>
         {imageUrl && <ContentImage src={imageUrl} alt="roadmap" />}

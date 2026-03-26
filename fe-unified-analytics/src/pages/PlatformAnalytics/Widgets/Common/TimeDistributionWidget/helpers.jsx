@@ -16,16 +16,7 @@ function getPointCategoryName(point, dimension) {
   return axis.categories[point[isY ? "y" : "x"]];
 }
 
-const TIME_SLOTS = [
-  "00:00",
-  "03:00",
-  "06:00",
-  "09:00",
-  "12:00",
-  "15:00",
-  "18:00",
-  "21:00",
-];
+const TIME_SLOTS = ["00:00", "03:00", "06:00", "09:00", "12:00", "15:00", "18:00", "21:00"];
 const DAY_SLOTS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const MIN_COLOR = "#E8E8E8";
@@ -48,18 +39,14 @@ const parseTimeChartData = ({ data, config }) => {
       const targetValue = value || 0;
       const slotIndex = dayIndex * TIME_SLOTS.length + timeIndex;
       timeSlots[slotIndex].value += targetValue;
-      timeSlots[slotIndex].color =
-        timeSlots[slotIndex].value === 0 ? MIN_COLOR : "";
+      timeSlots[slotIndex].color = timeSlots[slotIndex].value === 0 ? MIN_COLOR : "";
     }
   });
   return timeSlots;
 };
 
-export const constructTimeChart = ({
-  data,
-  config,
-}) => {
-  if (!data || !config) return null
+export const constructTimeChart = ({ data, config }) => {
+  if (!data || !config) return null;
 
   const timeSlots = parseTimeChartData({ data, config });
   const colorAxisRequired = isColorAxisRequired(timeSlots);
@@ -115,11 +102,7 @@ export const constructTimeChart = ({
           type: "standard",
         });
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={`${day} at ${time}`}
-            label={config.label}
-            value={value}
-          />
+          <ChartTooltip title={`${day} at ${time}`} label={config.label} value={value} />
         );
       },
     },

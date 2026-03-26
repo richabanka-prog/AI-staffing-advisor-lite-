@@ -1,29 +1,31 @@
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderToStaticMarkup } from "react-dom/server";
 
-import ChartTooltip from '../../../../components/common/ChartTooltip';
-import { formatPredictiveMetrics } from '../../../../utils/predictiveAnalyticsFormatters';
-import { WidgetLabelText } from '../../../../pages/PredictiveAnalytics/styles';
+import ChartTooltip from "../../../../components/common/ChartTooltip";
+import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
+import { WidgetLabelText } from "../../../../pages/PredictiveAnalytics/styles";
 
-export const PLOT_LEGENDS = [
-  { label: "Average withdrawal rate", color: "#82B2F9" },
-]
-
+export const PLOT_LEGENDS = [{ label: "Average withdrawal rate", color: "#82B2F9" }];
 
 export const constructChart = ({ data, config }) => {
   if (!data?.length || !config) return null;
 
-  const categories = [...new Set(data.map(item => item[config.labelKey]))].filter(Boolean)
+  const categories = [...new Set(data.map((item) => item[config.labelKey]))].filter(Boolean);
 
-  const series = [{
-    name: "Withdrawal rate (%)",
-    data: categories.map(category => data.find(item => item[config.labelKey] === category)?.[config.countKey] || 0)
-  }]
+  const series = [
+    {
+      name: "Withdrawal rate (%)",
+      data: categories.map(
+        (category) =>
+          data.find((item) => item[config.labelKey] === category)?.[config.countKey] || 0
+      ),
+    },
+  ];
 
   const chartOptions = {
     chart: {
-      type: 'column',
+      type: "column",
       height: 350,
-      backgroundColor: 'transparent',
+      backgroundColor: "transparent",
     },
     title: {
       text: null,
@@ -40,20 +42,18 @@ export const constructChart = ({ data, config }) => {
         useHTML: true,
         formatter: function () {
           return renderToStaticMarkup(
-            <WidgetLabelText>
-              {this.value.toLocaleLowerCase()}
-            </WidgetLabelText>
-          )
-        }
-      }
+            <WidgetLabelText>{this.value.toLocaleLowerCase()}</WidgetLabelText>
+          );
+        },
+      },
     },
     yAxis: {
       title: {
         text: "No of orders",
       },
       gridLineWidth: 0.5,
-      gridLineColor: '#E0E0E0',
-      gridLineDashStyle: 'ShortDash',
+      gridLineColor: "#E0E0E0",
+      gridLineDashStyle: "ShortDash",
       // plotLines: [
       //   {
       //     color: "#82B2F9",
@@ -66,7 +66,7 @@ export const constructChart = ({ data, config }) => {
     plotOptions: {
       column: {
         borderRadius: 5,
-        color: '#6E78D9',
+        color: "#6E78D9",
       },
     },
     series,
@@ -77,7 +77,7 @@ export const constructChart = ({ data, config }) => {
         return renderToStaticMarkup(
           <ChartTooltip
             title={this.series.name}
-            label={this.x+"%"}
+            label={this.x + "%"}
             value={`${this.y.toString()} orders`}
           />
         );
@@ -89,6 +89,6 @@ export const constructChart = ({ data, config }) => {
     legend: {
       enabled: false,
     },
-  }
-  return chartOptions
+  };
+  return chartOptions;
 };

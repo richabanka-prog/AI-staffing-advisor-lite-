@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 
 import {
   ReportDownloadFormContainer,
@@ -8,65 +8,65 @@ import {
   Label,
   InputContainer,
   Selections,
-} from "./styles"
+} from "./styles";
 
-import Icon from '../../../components/common/Icon';
-import Button from '../../../components/common/Button';
-import Dropdown from '../../../components/common/Dropdown';
+import Icon from "../../../components/common/Icon";
+import Button from "../../../components/common/Button";
+import Dropdown from "../../../components/common/Dropdown";
 
 export const REPORT_FORMAT_OPTIONS = [
   {
     name: "CSV",
-    value: "csv"
+    value: "csv",
   },
   {
     name: "XLS",
-    value: "xlsx"
-  }
-]
+    value: "xlsx",
+  },
+];
 
 const ReportDownloadForm = ({
   options = REPORT_FORMAT_OPTIONS,
   showLoadingIcon = false,
   isLoading = false,
   onClose,
-  onSubmit
+  onSubmit,
 }) => {
   const [formState, setFormState] = useState({
-    format: REPORT_FORMAT_OPTIONS[0]
-  })
+    format: REPORT_FORMAT_OPTIONS[0],
+  });
 
   const handleSubmit = () => {
-    onSubmit(formState.format.value)
-  }
+    onSubmit(formState.format.value);
+  };
 
   useEffect(() => {
-    setFormState(form => ({
+    setFormState((form) => ({
       ...form,
-      format: options[0]
-    }))
-  }, [options])
+      format: options[0],
+    }));
+  }, [options]);
 
   return (
     <ReportDownloadFormContainer>
       <Header>
         <span>Download Report</span>
-        <Icon name="close" width="14" height="14" style={{ cursor: 'pointer' }} onClick={onClose} />
+        <Icon name="close" width="14" height="14" style={{ cursor: "pointer" }} onClick={onClose} />
       </Header>
       <Body>
         <Selections>
           <InputContainer>
             <Label>Format</Label>
             <Dropdown
-              options={options.map(item => ({ ...item, id: JSON.stringify(item) }))}
+              options={options.map((item) => ({ ...item, id: JSON.stringify(item) }))}
               selected={formState.format}
               valueKey="name"
               className="DownloadSchedule__dropdown"
               onChange={(opt) => {
-                setFormState(form => ({
+                setFormState((form) => ({
                   ...form,
-                  format: opt
-                }))
+                  format: opt,
+                }));
               }}
               customOptionsContainerStyle={{ width: "100%" }}
               dropdownButtonStyle={{ width: "100%", justifyContent: "space-between" }}
@@ -75,10 +75,7 @@ const ReportDownloadForm = ({
         </Selections>
       </Body>
       <Footer>
-        <Button
-          text="Cancel"
-          onClick={onClose}
-        />
+        <Button text="Cancel" onClick={onClose} />
         <Button
           text="Download"
           icon={showLoadingIcon ? (isLoading ? "loading" : "") : ""}
@@ -89,6 +86,6 @@ const ReportDownloadForm = ({
       </Footer>
     </ReportDownloadFormContainer>
   );
-}
+};
 
 export default ReportDownloadForm;

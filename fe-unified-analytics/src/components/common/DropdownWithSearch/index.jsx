@@ -1,6 +1,13 @@
 import React, { useMemo, useState, useRef, useEffect } from "react";
 
-import { DropdownContainer, Button, OptionsContainer, Option, OptionsList, ButtonlabelWrapper } from "./styles";
+import {
+  DropdownContainer,
+  Button,
+  OptionsContainer,
+  Option,
+  OptionsList,
+  ButtonlabelWrapper,
+} from "./styles";
 
 import useOnClickOutside from "../../../utils/useOnClickOutside";
 import Tooltip from "../Tooltip";
@@ -19,7 +26,7 @@ const DropdownWithSearch = ({
   showSelected = true,
   isOpen = false,
   onChange,
-  onClose = () => { },
+  onClose = () => {},
   displayFormatter = (value) => value,
   customOptionsContainerStyle = {},
   customOptionStyle = {},
@@ -37,9 +44,7 @@ const DropdownWithSearch = ({
   const displayValue = useMemo(() => {
     if (!!selected && !!options?.length) {
       return (
-        options.find((option) => option[valueKey] === selected[valueKey])?.[
-        valueKey
-        ] || placeholder
+        options.find((option) => option[valueKey] === selected[valueKey])?.[valueKey] || placeholder
       );
     }
     return placeholder;
@@ -47,9 +52,11 @@ const DropdownWithSearch = ({
 
   const handleSearchInputChange = (e) => {
     setSearchValue(e.target.value);
-    const filteredOptions = options.filter((option) => option[valueKey].toLowerCase().includes(e.target.value.toLowerCase()));
+    const filteredOptions = options.filter((option) =>
+      option[valueKey].toLowerCase().includes(e.target.value.toLowerCase())
+    );
     setFilteredOptions(filteredOptions);
-  }
+  };
 
   useEffect(() => {
     if (isOpen) {
@@ -95,21 +102,22 @@ const DropdownWithSearch = ({
             )
           ) : (
             <Tooltip text={displayValue} position="bottom">
-              {typeof displayFormatter(displayValue) === "string"
-                ? displayValue.length > 25
-                  ? <ButtonlabelWrapper>{`${displayValue.substring(0, 25)}...`}</ButtonlabelWrapper>
-                  : <ButtonlabelWrapper>{displayValue}</ButtonlabelWrapper>
-                : <ButtonlabelWrapper>{displayFormatter(displayValue)}</ButtonlabelWrapper>}
+              {typeof displayFormatter(displayValue) === "string" ? (
+                displayValue.length > 25 ? (
+                  <ButtonlabelWrapper>{`${displayValue.substring(0, 25)}...`}</ButtonlabelWrapper>
+                ) : (
+                  <ButtonlabelWrapper>{displayValue}</ButtonlabelWrapper>
+                )
+              ) : (
+                <ButtonlabelWrapper>{displayFormatter(displayValue)}</ButtonlabelWrapper>
+              )}
             </Tooltip>
           )}
           <Icon name="arrow-down-solid" height="6" width="10" />
         </Button>
       )}
       {isDropdownActive && options?.length && (
-        <OptionsContainer
-          style={customOptionsContainerStyle}
-          fixedSearchBox={fixedSearchBox}
-        >
+        <OptionsContainer style={customOptionsContainerStyle} fixedSearchBox={fixedSearchBox}>
           <SearchBarContainer hideIcon={hideSearchIcon}>
             {!hideSearchIcon && <Icon name="search" />}
             <SearchInput
@@ -119,11 +127,7 @@ const DropdownWithSearch = ({
               value={searchValue}
             />
           </SearchBarContainer>
-          {
-            filteredOptions.length === 0 && (
-              <Option>No results found</Option>
-            )
-          }
+          {filteredOptions.length === 0 && <Option>No results found</Option>}
           {fixedSearchBox ? (
             <OptionsList>
               {filteredOptions.map((option) => (
@@ -139,22 +143,20 @@ const DropdownWithSearch = ({
                 </Option>
               ))}
             </OptionsList>
-          ) :
-            (
-              filteredOptions.map((option) => (
-                <Option
-                  key={option[idKey]}
-                  style={customOptionStyle}
-                  onClick={() => {
-                    onChange(option);
-                    toggleDropdown(false);
-                  }}
-                >
-                  {option[valueKey]}
-                </Option>
-              ))
-            )
-          }
+          ) : (
+            filteredOptions.map((option) => (
+              <Option
+                key={option[idKey]}
+                style={customOptionStyle}
+                onClick={() => {
+                  onChange(option);
+                  toggleDropdown(false);
+                }}
+              >
+                {option[valueKey]}
+              </Option>
+            ))
+          )}
         </OptionsContainer>
       )}
     </DropdownContainer>

@@ -53,7 +53,8 @@ export const Row = styled.div`
   display: flex;
   gap: 1.5rem;
   flex: 1;
-  max-height: ${({ isLoading, index }) => (!isLoading && index === 0) ? "max(38vh, 360px)" : "none"};
+  max-height: ${({ isLoading, index }) =>
+    !isLoading && index === 0 ? "max(38vh, 360px)" : "none"};
 `;
 
 export const HomeButtonLink = styled.div`

@@ -60,7 +60,7 @@ export const FiltersContainer = styled.div`
   .Report__button_dropdown {
     padding: 0.8rem 0.8rem !important;
   }
-`
+`;
 export const MoreFilter = styled.span`
   font-size: 1rem;
   font-weight: 500;
@@ -101,7 +101,7 @@ export const Content = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  flex : 1;
+  flex: 1;
   overflow: auto;
 `;
 export const WidgetContainer = styled.div`
@@ -135,9 +135,9 @@ export const DownloadContainer = styled.div`
   }
 
   ${BC} > img {
-      width: 8px;
-      height: 13px;
-    }
+    width: 8px;
+    height: 13px;
+  }
 
   .loading-svg {
     img {
@@ -154,12 +154,12 @@ export const PaginationTextContainer = styled.div`
   color: #374151;
   font-weight: 400;
   font-size: 0.8rem;
-`
+`;
 export const PaginationContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-`
+`;
 
 export const ButtonContainer = styled.div`
   display: flex;
@@ -177,7 +177,7 @@ export const ButtonContainer = styled.div`
       filter: invert(1);
     }
   }
-`
+`;
 
 export const ButtonsDropdownContainer = styled.div`
   position: absolute;
@@ -196,7 +196,7 @@ export const ButtonsDropdownContainer = styled.div`
     white-space: nowrap;
     width: 100%;
   }
-`
+`;
 
 export const TabDropdownContainer = styled.div`
   display: none;
@@ -275,7 +275,7 @@ export const IconContainer = styled.span`
 export const SelectMoreButtonContainer = styled.div`
   display: flex;
   align-items: center;
-  gap:4px;
+  gap: 4px;
   cursor: pointer;
   position: relative;
   background: #fff;
@@ -291,7 +291,7 @@ export const SelectMoreContainer = styled.div`
 export const SelectMoreButtonText = styled.span`
   font-size: 14px;
   font-weight: 500;
-  color: #303F9F;
+  color: #303f9f;
 `;
 
 export const EmptyContainer = styled.div`

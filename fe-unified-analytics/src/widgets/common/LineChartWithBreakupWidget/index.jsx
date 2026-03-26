@@ -17,17 +17,12 @@ import HorizontalBreakupChart from "../../../components/common/HorizontalBreakup
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import InfoPopup from "../../../components/common/InfoPopup";
 
-import {
-  constructChart,
-  getScore,
-  parseLegends,
-  parseBreakupData
-} from "./helpers";
+import { constructChart, getScore, parseLegends, parseBreakupData } from "./helpers";
 
 const LineChartWithBreakupWidget = ({ data, config }) => {
-  const score = getScore(data, config)
-  const breakupData = parseBreakupData(data, config)
-  const legends = parseLegends(data, config)
+  const score = getScore(data, config);
+  const breakupData = parseBreakupData(data, config);
+  const legends = parseLegends(data, config);
 
   const chartOptions = useMemo(() => {
     return constructChart(data, config);
@@ -37,39 +32,29 @@ const LineChartWithBreakupWidget = ({ data, config }) => {
     <LineChartWithBreakupWidgetContainer isEmpty={!chartOptions && !breakupData?.length && !score}>
       <Header>
         {config?.showTitle && <Title text={config?.title || ""} />}
-        {
-          !!config?.infoText && (
-            <InfoPopup text={config?.infoText || ""} />
-          )
-        }
+        {!!config?.infoText && <InfoPopup text={config?.infoText || ""} />}
       </Header>
       <Body>
-        {
-          (!!chartOptions || !!breakupData?.length || !!score) && (
-            <>
-              <ChartContainer>
-                <ChartScoreContainer>
-                  <ScoreText>{score.value}</ScoreText>
-                  <LabelText>{score.label}</LabelText>
-                </ChartScoreContainer>
-                <Chart options={chartOptions} />
-              </ChartContainer>
-              <BreakupChartContainer>
-                <HorizontalBreakupChart
-                  breakup={breakupData}
-                  colors={config.colors}
-                  legends={legends}
-                  horizontalBreakupChartContainerStyle={{ paddingTop: "5rem" }}
-                />
-              </BreakupChartContainer>
-            </>
-          )
-        }
-        {
-          (!chartOptions && !breakupData?.length && !score) && (
-            <WidgetEmptyState />
-          )
-        }
+        {(!!chartOptions || !!breakupData?.length || !!score) && (
+          <>
+            <ChartContainer>
+              <ChartScoreContainer>
+                <ScoreText>{score.value}</ScoreText>
+                <LabelText>{score.label}</LabelText>
+              </ChartScoreContainer>
+              <Chart options={chartOptions} />
+            </ChartContainer>
+            <BreakupChartContainer>
+              <HorizontalBreakupChart
+                breakup={breakupData}
+                colors={config.colors}
+                legends={legends}
+                horizontalBreakupChartContainerStyle={{ paddingTop: "5rem" }}
+              />
+            </BreakupChartContainer>
+          </>
+        )}
+        {!chartOptions && !breakupData?.length && !score && <WidgetEmptyState />}
       </Body>
     </LineChartWithBreakupWidgetContainer>
   );

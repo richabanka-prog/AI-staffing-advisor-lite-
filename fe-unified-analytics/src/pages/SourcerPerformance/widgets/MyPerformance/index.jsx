@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import Highcharts from 'highcharts';
-import HighchartsReact from 'highcharts-react-official';
+import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
 import {
   Container,
   Header,
@@ -18,12 +18,12 @@ import {
   LegendText,
   InsightBox,
   InsightText,
-} from './styles';
+} from "./styles";
 
-import Title from '../../../../components/common/Title';
-import Icon from '../../../../components/common/Icon';
-import Dropdown from '../../../../components/common/Dropdown';
-import ChartTooltip from '../../../../components/common/ChartTooltip';
+import Title from "../../../../components/common/Title";
+import Icon from "../../../../components/common/Icon";
+import Dropdown from "../../../../components/common/Dropdown";
+import ChartTooltip from "../../../../components/common/ChartTooltip";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -32,35 +32,37 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 };
 
 const Performance = ({ data }) => {
-  const [selectedMetric, setSelectedMetric] = useState({ key: "sourced vs target", display: "Sourced vs target", summaryKey: "sourced_vs_target" });
+  const [selectedMetric, setSelectedMetric] = useState({
+    key: "sourced vs target",
+    display: "Sourced vs target",
+    summaryKey: "sourced_vs_target",
+  });
 
   const [metric1, metric2] = selectedMetric.key.split(" vs ");
   const [display1, display2] = selectedMetric.display.split(" vs ");
 
-
-
   const chartOptions = {
     chart: {
-      type: 'spline',
+      type: "spline",
       height: 250,
-      backgroundColor: 'transparent',
+      backgroundColor: "transparent",
       style: {
-        fontFamily: 'SF Pro Text, sans-serif',
+        fontFamily: "SF Pro Text, sans-serif",
       },
     },
     title: {
-      text: '',
+      text: "",
     },
     xAxis: {
-      categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
       labels: {
         style: {
-          color: '#6B7280',
-          fontSize: '12px',
+          color: "#6B7280",
+          fontSize: "12px",
         },
       },
       tickLength: 0,
-      lineColor: '#E2E8F0',
+      lineColor: "#E2E8F0",
       gridLineWidth: 0,
     },
     yAxis: {
@@ -69,12 +71,12 @@ const Performance = ({ data }) => {
       },
       labels: {
         style: {
-          color: '#6B7280',
-          fontSize: '12px',
+          color: "#6B7280",
+          fontSize: "12px",
         },
       },
-      gridLineColor: '#E2E8F0',
-      gridLineDashStyle: 'Dot',
+      gridLineColor: "#E2E8F0",
+      gridLineDashStyle: "Dot",
       gridLineWidth: 1,
       min: 0,
       // tickInterval: 5,
@@ -83,21 +85,25 @@ const Performance = ({ data }) => {
       {
         name: display1,
         data: data.series[metric1],
-        color: '#525DC2',
+        color: "#525DC2",
         lineWidth: 2,
         marker: {
           enabled: false,
         },
       },
-      ...(!!metric2 ? [{
-        name: display2,
-        data: data.series[metric2],
-        color: '#90CAF9',
-        lineWidth: 2,
-        marker: {
-          enabled: false,
-        },
-      }] : []),
+      ...(!!metric2
+        ? [
+            {
+              name: display2,
+              data: data.series[metric2],
+              color: "#90CAF9",
+              lineWidth: 2,
+              marker: {
+                enabled: false,
+              },
+            },
+          ]
+        : []),
     ],
     legend: {
       enabled: false,
@@ -112,11 +118,7 @@ const Performance = ({ data }) => {
       formatter: function () {
         if (!metric2) {
           return renderToStaticMarkup(
-            <ChartTooltip
-              title={this.x}
-              label={this.series.name}
-              value={this.y.toString()}
-            />
+            <ChartTooltip title={this.x} label={this.series.name} value={this.y.toString()} />
           );
         }
 
@@ -135,10 +137,7 @@ const Performance = ({ data }) => {
         ];
 
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={this.x}
-            multiSeriesList={multiSeriesList}
-          />
+          <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />
         );
       },
     },
@@ -152,9 +151,17 @@ const Performance = ({ data }) => {
           idKey="display"
           valueKey="display"
           options={[
-            { key: "sourced vs target", display: "Sourced vs target", summaryKey: "sourced_vs_target" },
-            { key: "sourced vs outreached", display: "Sourced vs outreached", summaryKey: "sourced_vs_outreached" },
-            { key: "time_to_source", display: "Time to source", summaryKey: "time_to_source" }
+            {
+              key: "sourced vs target",
+              display: "Sourced vs target",
+              summaryKey: "sourced_vs_target",
+            },
+            {
+              key: "sourced vs outreached",
+              display: "Sourced vs outreached",
+              summaryKey: "sourced_vs_outreached",
+            },
+            { key: "time_to_source", display: "Time to source", summaryKey: "time_to_source" },
           ]}
           selected={selectedMetric}
           onChange={(option) => setSelectedMetric(option)}
@@ -179,24 +186,19 @@ const Performance = ({ data }) => {
               <LegendColor color="#525DC2" />
               <LegendText>{display1}</LegendText>
             </LegendItem>
-            {
-              !!metric2 && (
-                <LegendItem>
-                  <LegendColor color="#90CAF9" />
-                  <LegendText>{display2}</LegendText>
-                </LegendItem>
-              )
-            }
+            {!!metric2 && (
+              <LegendItem>
+                <LegendColor color="#90CAF9" />
+                <LegendText>{display2}</LegendText>
+              </LegendItem>
+            )}
           </Legend>
         </ChartContainer>
-
       </MetricsContainer>
 
       <InsightBox>
         <Icon name="ai" />
-        <InsightText>
-          {data.insight}
-        </InsightText>
+        <InsightText>{data.insight}</InsightText>
       </InsightBox>
     </Container>
   );

@@ -71,10 +71,7 @@
       },
       {
         "title": "Sourcer performance",
-        "radioOptions": [
-          "Top 10 performers",
-          "Bottom 10 performers"
-        ],
+        "radioOptions": ["Top 10 performers", "Bottom 10 performers"],
         "options": [
           {
             "title": "By sourcing volume"
@@ -302,11 +299,7 @@
     }
   },
   "bias_monitor": {
-    "dropdowns": [
-      "Gender",
-      "Age group",
-      "Ethnicity"
-    ],
+    "dropdowns": ["Gender", "Age group", "Ethnicity"],
     "gender": {
       "Female": 65,
       "Male": 20,
@@ -431,22 +424,14 @@
       }
     ],
     "filters": {
-      "Metric": [
-        "Engagement score",
-        "Email/SMS sent",
-        "Open rate",
-        "Response rate"
-      ]
+      "Metric": ["Engagement score", "Email/SMS sent", "Open rate", "Response rate"]
     },
     "insights": [
       "Sarah Mitchell achieves 91 engagement score with emergency medicine roles through specialized messaging. Robert Williams scoring 81 with radiology positions showing need for specialty-specific outreach strategies."
     ]
   },
   "channel_breakdown": {
-    "dropdowns": [
-      "Sourced",
-      "Hired"
-    ],
+    "dropdowns": ["Sourced", "Hired"],
     "Sourced": {
       "LinkedIn": 30,
       "Indeed Resume DB": 25,
@@ -474,12 +459,7 @@
   },
   "pipeline_risk_alerts": {
     "summary": "Sourcers with high-risk physician roles that may miss pipeline targets.",
-    "columns": [
-      "Sourcer",
-      "No. of roles at risk",
-      "Average pipeline fill",
-      "Top issues"
-    ],
+    "columns": ["Sourcer", "No. of roles at risk", "Average pipeline fill", "Top issues"],
     "data": [
       {
         "department": "Robert Williams",
@@ -521,102 +501,14 @@
       "Responses"
     ],
     "rows": [
-      [
-        "Sarah Mitchell",
-        25,
-        75,
-        22,
-        22,
-        "52%",
-        91,
-        75,
-        37,
-        23
-      ],
-      [
-        "Michael Chen",
-        23,
-        68,
-        20,
-        21,
-        "50%",
-        89,
-        68,
-        32,
-        20
-      ],
-      [
-        "Rebecca Torres",
-        21,
-        62,
-        18,
-        23,
-        "49%",
-        87,
-        62,
-        29,
-        18
-      ],
-      [
-        "David Kumar",
-        20,
-        70,
-        17,
-        26,
-        "47%",
-        84,
-        70,
-        32,
-        19
-      ],
-      [
-        "Lisa Thompson",
-        18,
-        68,
-        16,
-        25,
-        "46%",
-        86,
-        68,
-        31,
-        18
-      ],
-      [
-        "Ahmed Hassan",
-        17,
-        65,
-        15,
-        24,
-        "45%",
-        85,
-        65,
-        29,
-        16
-      ],
-      [
-        "Jennifer Park",
-        14,
-        58,
-        12,
-        27,
-        "44%",
-        83,
-        58,
-        26,
-        15
-      ],
-      [
-        "Robert Williams",
-        12,
-        54,
-        10,
-        28,
-        "43%",
-        81,
-        54,
-        23,
-        13
-      ]
+      ["Sarah Mitchell", 25, 75, 22, 22, "52%", 91, 75, 37, 23],
+      ["Michael Chen", 23, 68, 20, 21, "50%", 89, 68, 32, 20],
+      ["Rebecca Torres", 21, 62, 18, 23, "49%", 87, 62, 29, 18],
+      ["David Kumar", 20, 70, 17, 26, "47%", 84, 70, 32, 19],
+      ["Lisa Thompson", 18, 68, 16, 25, "46%", 86, 68, 31, 18],
+      ["Ahmed Hassan", 17, 65, 15, 24, "45%", 85, 65, 29, 16],
+      ["Jennifer Park", 14, 58, 12, 27, "44%", 83, 58, 26, 15],
+      ["Robert Williams", 12, 54, 10, 28, "43%", 81, 54, 23, 13]
     ]
   }
 }

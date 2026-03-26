@@ -44,9 +44,7 @@ const TimeProbabilityWidget = ({ data, config }) => {
             {metrics.map((item, index) => {
               // Check if value is N/A (data is null/undefined)
               const isValueNA =
-                item.value === "N/A" ||
-                item.value === null ||
-                item.value === undefined;
+                item.value === "N/A" || item.value === null || item.value === undefined;
 
               // Use TrendCard for trend data, regular Card otherwise
               if (isTrendData) {
@@ -67,8 +65,7 @@ const TimeProbabilityWidget = ({ data, config }) => {
               // Use subtext from API data
               const subtext = item.subtext;
               // Default to arrow-up icon if subtext exists but no changeIcon
-              const changeIcon =
-                item.changeIcon || (subtext ? "arrow-down-solid" : null);
+              const changeIcon = item.changeIcon || (subtext ? "arrow-down-solid" : null);
 
               return (
                 <Card

@@ -1,23 +1,11 @@
 import { CURRENCY_KEY_TO_SIGN_MAP, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
-export const getChartDataOptions = ({
-  value,
-  currency,
-  avgMedianCompensation,
-}) => {
+export const getChartDataOptions = ({ value, currency, avgMedianCompensation }) => {
   const POINTS_IN_INTERVAL = 5;
 
-  const LABELS = [
-    "Low <br/>(25% below median)",
-    "Median",
-    "High <br/>(25% above median)",
-  ];
+  const LABELS = ["Low <br/>(25% below median)", "Median", "High <br/>(25% above median)"];
 
-  const data = [
-    avgMedianCompensation * 0.75,
-    avgMedianCompensation,
-    avgMedianCompensation * 1.25,
-  ];
+  const data = [avgMedianCompensation * 0.75, avgMedianCompensation, avgMedianCompensation * 1.25];
 
   return {
     chart: {
@@ -57,10 +45,7 @@ export const getChartDataOptions = ({
                 });
               }
 
-              if (
-                xValue >= data[currentLabelIndex] &&
-                currentLabelIndex < data.length - 1
-              ) {
+              if (xValue >= data[currentLabelIndex] && currentLabelIndex < data.length - 1) {
                 currentLabelIndex++;
                 labelAssigned = false; // Reset the labelAssigned flag
               }
@@ -124,9 +109,7 @@ export const getChartDataOptions = ({
             suffix = "K";
           }
 
-          return (
-            CURRENCY_KEY_TO_SIGN_MAP[currency] + Math.trunc(value) + suffix
-          );
+          return CURRENCY_KEY_TO_SIGN_MAP[currency] + Math.trunc(value) + suffix;
         },
       },
     },

@@ -22,37 +22,32 @@ import {
   GLOBAL_FILTER_KEYS,
 } from "../../constants/AppConstants";
 
-import {
-  getAvatarText,
-  getMenuItems,
-} from "./helpers";
+import { getAvatarText, getMenuItems } from "./helpers";
 import { logoutAndInvalidate } from "../../helpers/authHelpers";
 import useOnClickOutside from "../../utils/useOnClickOutside";
 import { getItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/localStorageHelpers";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import CURRENCY_LIST_OBJ from "../../constants/Currencies";
 
-const SUPPORTED_CURRENCIES = Object.keys(CURRENCY_LIST_OBJ)
+const SUPPORTED_CURRENCIES = Object.keys(CURRENCY_LIST_OBJ);
 
 const ProfileLogo = () => {
   let [searchParams, setSearchParams] = useSearchParams();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  const {
-    userDetails,
-  } = useGlobalDataStore(useShallow((state) => ({
-    userDetails: state.userDetails,
-  })))
+  const { userDetails } = useGlobalDataStore(
+    useShallow((state) => ({
+      userDetails: state.userDetails,
+    }))
+  );
 
-  const {
-    globalFilters, currentProduct
-  } = useGlobalFiltersStore()
+  const { globalFilters, currentProduct } = useGlobalFiltersStore();
 
   const [isOpen, setIsOpen] = useState(false);
-  const [isExchangeSet, toggleExchange] = useState(false)
+  const [isExchangeSet, toggleExchange] = useState(false);
   const dropdownRef = useRef(null);
 
-  const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL)
+  const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
@@ -73,24 +68,25 @@ const ProfileLogo = () => {
   };
 
   const handleJAXExchange = () => {
-    const toSet = !isExchangeSet
-    const jaxValue = toSet ? EXCHANGE_VISIBILITY_VALUES.OPEN : EXCHANGE_VISIBILITY_VALUES.CLOSE
-    toggleExchange(toSet)
+    const toSet = !isExchangeSet;
+    const jaxValue = toSet ? EXCHANGE_VISIBILITY_VALUES.OPEN : EXCHANGE_VISIBILITY_VALUES.CLOSE;
+    toggleExchange(toSet);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       [GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY]: jaxValue,
     });
-    setItemInLocalStorage(LOCAL_STORAGE_KEYS.EXCHANGE_VISIBILITY, jaxValue)
-    setIsOpen(false)
-  }
+    setItemInLocalStorage(LOCAL_STORAGE_KEYS.EXCHANGE_VISIBILITY, jaxValue);
+    setIsOpen(false);
+  };
 
   useEffect(() => {
     if (userDetails?.exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) {
-      const params = Object.fromEntries([...searchParams])
-      const exchangeSet = params[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] === EXCHANGE_VISIBILITY_VALUES.OPEN
-      toggleExchange(exchangeSet)
+      const params = Object.fromEntries([...searchParams]);
+      const exchangeSet =
+        params[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] === EXCHANGE_VISIBILITY_VALUES.OPEN;
+      toggleExchange(exchangeSet);
     }
-  }, [searchParams, userDetails?.exchangeVisibility])
+  }, [searchParams, userDetails?.exchangeVisibility]);
 
   const MENU_ITEMS = getMenuItems({
     globalFilters,
@@ -104,20 +100,18 @@ const ProfileLogo = () => {
     searchParams,
     navigate,
     setIsOpen,
-    currentProduct
-  })
-
-  useOnClickOutside(dropdownRef, () => {
-    setIsOpen(false)
+    currentProduct,
   });
 
-  if (!userDetails?.name) return null
+  useOnClickOutside(dropdownRef, () => {
+    setIsOpen(false);
+  });
+
+  if (!userDetails?.name) return null;
 
   return (
     <ProfileLogoContainer ref={dropdownRef}>
-      <DropdownButton onClick={toggleDropdown}>
-        {getAvatarText(userDetails?.name)}
-      </DropdownButton>
+      <DropdownButton onClick={toggleDropdown}>{getAvatarText(userDetails?.name)}</DropdownButton>
       <DropdownMenuItemListContainer className={isOpen ? "active" : ""}>
         <Username>{userDetails?.name}</Username>
         <Email>{email}</Email>
@@ -125,16 +119,11 @@ const ProfileLogo = () => {
         <DropdownMenuItemList>
           {MENU_ITEMS.map((menuItem) => (
             <span key={menuItem.text} onClick={menuItem.onClick}>
-              {
-                !!menuItem?.element
-                  ? menuItem.element()
-                  : (
-                    <DropdownMenuItem
-                      key={menuItem.text}
-                      menuItem={menuItem}
-                    />
-                  )
-              }
+              {!!menuItem?.element ? (
+                menuItem.element()
+              ) : (
+                <DropdownMenuItem key={menuItem.text} menuItem={menuItem} />
+              )}
               {menuItem.isSeparatorRequired ? <Separator /> : null}
             </span>
           ))}

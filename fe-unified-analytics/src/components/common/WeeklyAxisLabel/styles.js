@@ -8,7 +8,7 @@ export const WeeklyAxisLabelContainer = styled.div`
 export const Text = styled.p`
   font-size: 0.8rem;
   font-weight: 400;
-  color: #3D4759;
+  color: #3d4759;
 `;
 export const SubText = styled.p`
   font-size: 0.7rem;

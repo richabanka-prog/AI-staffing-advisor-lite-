@@ -7,14 +7,12 @@ export const parseData = (data, scale, colors) => {
     if (!!item) {
       const entry = {
         label: item.label,
-        value: item.removePercentage
-          ? `${Number(item.value)}`
-          : `${Number(item.value)}%`,
-        labelValue: item?.labelValue || (item.removePercentage
-          ? `${Number(item.value)}`
-          : `${Number(item.value)}%`),
+        value: item.removePercentage ? `${Number(item.value)}` : `${Number(item.value)}%`,
+        labelValue:
+          item?.labelValue ||
+          (item.removePercentage ? `${Number(item.value)}` : `${Number(item.value)}%`),
         color: colors[index],
-        width: `${!!scale?.[index] ? scale[index] : (isNaN(item.value) ? 100 : item.value)}%`,
+        width: `${!!scale?.[index] ? scale[index] : isNaN(item.value) ? 100 : item.value}%`,
         left: `${prevLeft}%`,
       };
       breakup.push(entry);

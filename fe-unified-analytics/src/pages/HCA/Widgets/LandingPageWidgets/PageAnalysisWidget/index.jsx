@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   Container,
   Header,
@@ -10,10 +10,10 @@ import {
   PageCount,
   RiskLevelText,
   RiskDescription,
-} from './styles';
-import Title from '../../../../../components/common/Title';
+} from "./styles";
+import Title from "../../../../../components/common/Title";
 
-const PageAnalysisWidget = ({data, setChangeFilter, setScrollToBottom}) => {
+const PageAnalysisWidget = ({ data, setChangeFilter, setScrollToBottom }) => {
   return (
     <Container>
       <Header>
@@ -24,14 +24,18 @@ const PageAnalysisWidget = ({data, setChangeFilter, setScrollToBottom}) => {
         <RiskLevel key={index}>
           <RiskInfo>
             <RiskLevelText>{item.riskLevel}</RiskLevelText>
-            <PageCount color={item.color} style={{cursor: 'pointer'}} onClick={() => {
-              if(index === 0) {
-                setChangeFilter(true)
-                setScrollToBottom(true)
-              }
-            }}>
-            {item.count} Page{item.count > 1 ? 's' : ''}
-          </PageCount>
+            <PageCount
+              color={item.color}
+              style={{ cursor: "pointer" }}
+              onClick={() => {
+                if (index === 0) {
+                  setChangeFilter(true);
+                  setScrollToBottom(true);
+                }
+              }}
+            >
+              {item.count} Page{item.count > 1 ? "s" : ""}
+            </PageCount>
           </RiskInfo>
           <ProgressBarContainer>
             <ProgressBar color={item.color} width={item.count + 10} />

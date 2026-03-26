@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 /**
  * Landmark / cost center icon (building with columns).

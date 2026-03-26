@@ -31,7 +31,7 @@ export const DownloadContainer = styled.div`
 `;
 export const Body = styled.div`
   border: 1px solid #edf2f7;
-  
+
   .Table__right-align {
     text-align: right;
     padding-right: 1rem;
@@ -57,5 +57,5 @@ export const Pacing = styled.span`
 export const Note = styled.p`
   font-size: 0.8rem;
   font-weight: 400;
-  color: #6A7185;
-`
+  color: #6a7185;
+`;

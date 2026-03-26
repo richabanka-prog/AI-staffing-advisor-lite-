@@ -10,7 +10,7 @@ import {
   SubtitleContainer,
   SubtitleHeading,
   SubtitleText,
-  TitleContainer
+  TitleContainer,
 } from "./styles";
 
 const DivisionPerformanceAlertWidget = ({ config, data }) => {
@@ -34,10 +34,10 @@ const DivisionPerformanceAlertWidget = ({ config, data }) => {
         <WidgetEmptyState />
       )}
       {!!config?.showSubtitle && (
-         <SubtitleContainer>
-            <SubtitleHeading>{config?.subTitleHeading || ""}</SubtitleHeading>
-            <SubtitleText>{config?.subTitle || ""}</SubtitleText>
-         </SubtitleContainer>
+        <SubtitleContainer>
+          <SubtitleHeading>{config?.subTitleHeading || ""}</SubtitleHeading>
+          <SubtitleText>{config?.subTitle || ""}</SubtitleText>
+        </SubtitleContainer>
       )}
     </CampaignOverviewWidgetContainer>
   );

@@ -9,7 +9,7 @@ export const TableWidgetContainer = styled.div`
   gap: 1.5rem;
   padding: 1rem 1.5rem;
   height: 100%;
-  overflow: ${props => props.showAllEntries ? "visible" : "auto"};
+  overflow: ${(props) => (props.showAllEntries ? "visible" : "auto")};
   flex: 1;
 `;
 export const Header = styled.div`
@@ -46,15 +46,15 @@ export const Body = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  overflow: ${props => props.showAllEntries ? "visible" : "auto"};
-`
+  overflow: ${(props) => (props.showAllEntries ? "visible" : "auto")};
+`;
 export const TableContainer = styled.div`
   background: #ffffff;
   border: 1px solid #e8eaee;
   border-top: none;
   flex: 1;
   height: 100%;
-  overflow: ${props => props.showAllEntries ? "visible" : "auto"};
+  overflow: ${(props) => (props.showAllEntries ? "visible" : "auto")};
 
   ${EmptyContainer} {
     width: 100%;
@@ -70,9 +70,9 @@ export const PaginationContainer = styled.div`
   align-items: center;
   padding: 0 0.6rem;
   justify-self: flex-end;
-`
+`;
 export const Note = styled.p`
   font-size: 0.8rem;
   font-weight: 400;
-  color: #6A7185;
-`
+  color: #6a7185;
+`;

@@ -1,40 +1,29 @@
-import React from 'react';
+import React from "react";
 
-import { PaginationContainer, Text, Button } from './styles';
+import { PaginationContainer, Text, Button } from "./styles";
 
-import Icon from "../Icon"
+import Icon from "../Icon";
 
-const Pagination = ({
-  currentPage,
-  pageCount,
-  itemsPerPage = 10,
-  onPageChange,
-}) => {
+const Pagination = ({ currentPage, pageCount, itemsPerPage = 10, onPageChange }) => {
   const changeToPage = (page) => {
-    if ((currentPage !== 1) || (currentPage !== pageCount)) {
+    if (currentPage !== 1 || currentPage !== pageCount) {
       onPageChange(page);
     }
-  }
+  };
 
   return (
     <PaginationContainer>
       <Text>{`Page ${currentPage} of ${pageCount}`}</Text>
       <div>
-        <Button
-          disabled={currentPage === 1}
-          onClick={() => changeToPage(currentPage - 1)}
-        >
+        <Button disabled={currentPage === 1} onClick={() => changeToPage(currentPage - 1)}>
           <Icon name="arrow-left" height="24" width="24" />
         </Button>
-        <Button
-          disabled={currentPage === pageCount}
-          onClick={() => changeToPage(currentPage + 1)}
-        >
+        <Button disabled={currentPage === pageCount} onClick={() => changeToPage(currentPage + 1)}>
           <Icon name="arrow-right" height="24" width="24" />
         </Button>
       </div>
     </PaginationContainer>
   );
-}
+};
 
 export default Pagination;

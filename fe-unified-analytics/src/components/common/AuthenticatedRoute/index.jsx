@@ -7,15 +7,13 @@ import Loader from "../Loader";
 import {
   logoutFromUAApp,
   setLocalStorageFromCookies,
-  fetchAndSaveAccessToken
+  fetchAndSaveAccessToken,
 } from "../../../helpers/authHelpers";
 import {
   getItemFromLocalStorage,
   removeItemFromLocalStorage,
 } from "../../../helpers/localStorageHelpers";
-import {
-  LOCAL_STORAGE_KEYS,
-} from "../../../constants/AppConstants";
+import { LOCAL_STORAGE_KEYS } from "../../../constants/AppConstants";
 import { getTokenExpirationTime } from "./helpers";
 
 const THIRTY_MINUTES = 30 * 60 * 1000;
@@ -46,7 +44,7 @@ const AuthenticatedRoute = ({ children }) => {
     } else {
       toggleLoggedIn(true);
     }
-  }, [])
+  }, []);
 
   if (!isLoggedIn) {
     return (

@@ -16,12 +16,7 @@ export const DEMAND_COLOR = "#64B5F6";
 export const constructChartOptions = (data, config, isRatio = false) => {
   if (!data?.length || !config) return null;
 
-  const {
-    monthKey,
-    yearKey,
-    demandKey,
-    supplyKey,
-  } = config;
+  const { monthKey, yearKey, demandKey, supplyKey } = config;
 
   let series;
 
@@ -30,12 +25,7 @@ export const constructChartOptions = (data, config, isRatio = false) => {
       {
         name: "Demand",
         data: data.map((item) => ({
-          x: Date.parse(
-            getDateStringFromMonthAndYear(
-              item[monthKey],
-              item[yearKey]
-            )
-          ),
+          x: Date.parse(getDateStringFromMonthAndYear(item[monthKey], item[yearKey])),
           y: item[demandKey] || 0,
           color: DEMAND_COLOR,
           name: "Demand",
@@ -44,12 +34,7 @@ export const constructChartOptions = (data, config, isRatio = false) => {
       {
         name: "Supply",
         data: data.map((item) => ({
-          x: Date.parse(
-            getDateStringFromMonthAndYear(
-              item[monthKey],
-              item[yearKey]
-            )
-          ),
+          x: Date.parse(getDateStringFromMonthAndYear(item[monthKey], item[yearKey])),
           y: item[supplyKey] || 0,
           color: SUPPLY_COLOR,
           name: "Supply",
@@ -58,19 +43,9 @@ export const constructChartOptions = (data, config, isRatio = false) => {
     ];
   } else {
     const seriesData = data.map((item) => ({
-      x: Date.parse(
-        getDateStringFromMonthAndYear(
-          item[monthKey],
-          item[yearKey]
-        )
-      ),
-      y:
-        item[supplyKey] &&
-          item[demandKey]
-          ? item[supplyKey] /
-          item[demandKey]
-          : 0,
-    }))
+      x: Date.parse(getDateStringFromMonthAndYear(item[monthKey], item[yearKey])),
+      y: item[supplyKey] && item[demandKey] ? item[supplyKey] / item[demandKey] : 0,
+    }));
     seriesData.sort((a, b) => compareAsc(new Date(a.x), new Date(b.x)));
     series = [
       {
@@ -107,12 +82,7 @@ export const constructChartOptions = (data, config, isRatio = false) => {
         const formattedDate = Highcharts.dateFormat("%b %Y", this.x);
         const entryFromData = data.find(
           (item) =>
-            Date.parse(
-              getDateStringFromMonthAndYear(
-                item[monthKey],
-                item[yearKey]
-              )
-            ) === this.x
+            Date.parse(getDateStringFromMonthAndYear(item[monthKey], item[yearKey])) === this.x
         );
         const demandValue = entryFromData[demandKey];
         const supplyValue = entryFromData[supplyKey];
@@ -121,29 +91,16 @@ export const constructChartOptions = (data, config, isRatio = false) => {
           const multiSeriesList = [
             {
               label: "Demand",
-              value: formatNumberThousandSeparatedWithoutCurrency(
-                demandValue,
-                "standard",
-                0,
-                0
-              ),
+              value: formatNumberThousandSeparatedWithoutCurrency(demandValue, "standard", 0, 0),
             },
             {
               label: "Supply",
-              value: formatNumberThousandSeparatedWithoutCurrency(
-                supplyValue,
-                "standard",
-                0,
-                0
-              ),
+              value: formatNumberThousandSeparatedWithoutCurrency(supplyValue, "standard", 0, 0),
             },
           ];
 
           return renderToStaticMarkup(
-            <ChartTooltip
-              title={formattedDate}
-              multiSeriesList={multiSeriesList}
-            />
+            <ChartTooltip title={formattedDate} multiSeriesList={multiSeriesList} />
           );
         }
 
@@ -155,10 +112,7 @@ export const constructChartOptions = (data, config, isRatio = false) => {
         ];
 
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={formattedDate}
-            multiSeriesList={multiSeriesList}
-          />
+          <ChartTooltip title={formattedDate} multiSeriesList={multiSeriesList} />
         );
       },
     },

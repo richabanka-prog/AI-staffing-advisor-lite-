@@ -1,9 +1,16 @@
-import { EVENTS_INSIGHT_WIDGETS, EVENTS_TABLE_WIDGETS, EVENTS_WIDGETS } from "./helpers"
-import { InsightsContainer, Row, SkeletonContainer, ContentContainer, InsightRow, InsightTitle } from "./styles"
+import { EVENTS_INSIGHT_WIDGETS, EVENTS_TABLE_WIDGETS, EVENTS_WIDGETS } from "./helpers";
+import {
+  InsightsContainer,
+  Row,
+  SkeletonContainer,
+  ContentContainer,
+  InsightRow,
+  InsightTitle,
+} from "./styles";
 
-export const EventsPage = ({setSelectedTab, setScrollToBottom}) => {
-   return (
-      <ContentContainer>
+export const EventsPage = ({ setSelectedTab, setScrollToBottom }) => {
+  return (
+    <ContentContainer>
       {!!EVENTS_WIDGETS?.length &&
         EVENTS_WIDGETS.map((row, index) => (
           <Row key={row[0]?.widgetId} index={index}>
@@ -27,13 +34,10 @@ export const EventsPage = ({setSelectedTab, setScrollToBottom}) => {
                   style={{ width: widget.widgetPosition.width }}
                   key={widget.widgetId}
                 >
-                  <widget.Component
-                    data={widget.data}
-                    config={widget.config}
-                  />
+                  <widget.Component data={widget.data} config={widget.config} />
                 </SkeletonContainer>
               ))}
-             </InsightRow>
+            </InsightRow>
           ))}
       </InsightsContainer>
       {!!EVENTS_TABLE_WIDGETS?.length &&
@@ -43,14 +47,18 @@ export const EventsPage = ({setSelectedTab, setScrollToBottom}) => {
               <SkeletonContainer
                 style={{ flex: widget.widgetPosition.width }}
                 key={widget.widgetId}
-            >
-              <widget.Component data={widget.data} setScrollToBottom={setScrollToBottom} setSelectedTab={setSelectedTab}/>
+              >
+                <widget.Component
+                  data={widget.data}
+                  setScrollToBottom={setScrollToBottom}
+                  setSelectedTab={setSelectedTab}
+                />
               </SkeletonContainer>
             ))}
           </Row>
         ))}
     </ContentContainer>
-   )
-}
+  );
+};
 
 export default EventsPage;

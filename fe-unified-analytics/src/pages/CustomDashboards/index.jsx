@@ -1,18 +1,18 @@
-import React, { useMemo } from 'react';
+import React, { useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
-import { useParams } from 'react-router-dom';
+import { useParams } from "react-router-dom";
 
-import { CustomDashboardsContainer, EmptyContainer } from './styles';
+import { CustomDashboardsContainer, EmptyContainer } from "./styles";
 
-import EmbeddedDashboard from '../../components/EmbeddedDashboard';
-import Loader from '../../components/common/Loader';
+import EmbeddedDashboard from "../../components/EmbeddedDashboard";
+import Loader from "../../components/common/Loader";
 
 import { useGlobalFiltersStore } from "../../stores/global";
-import { useFetchCampaigns } from '../../api/careerSite';
-import { buildPayloadForDashboard } from '../CareerAndJobSite/helpers';
-import { CAREER_SITE_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
-import { useFetchEmbeddedUrl } from '../../api/common';
-import { buildEmbedUrlParams } from './helpers';
+import { useFetchCampaigns } from "../../api/careerSite";
+import { buildPayloadForDashboard } from "../CareerAndJobSite/helpers";
+import { CAREER_SITE_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
+import { useFetchEmbeddedUrl } from "../../api/common";
+import { buildEmbedUrlParams } from "./helpers";
 
 const EMPLOYER_BRANDING_ROI_DASHBOARD_ID = "employer_branding_roi";
 
@@ -25,67 +25,62 @@ const CustomDashboards = () => {
     }))
   );
 
-  const {
-    data: { data: { embedUrl } = {} } = {},
-    isPending: isEmbedUrlLoading,
-  } = useFetchEmbeddedUrl(
-    PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey,
-    buildEmbedUrlParams({ filters: globalFilters, dashboardId }),
-    !!globalFilters && !!dashboardId
-  );
+  const { data: { data: { embedUrl } = {} } = {}, isPending: isEmbedUrlLoading } =
+    useFetchEmbeddedUrl(
+      PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey,
+      buildEmbedUrlParams({ filters: globalFilters, dashboardId }),
+      !!globalFilters && !!dashboardId
+    );
 
   const shouldFetchCampaigns = dashboardId?.includes(EMPLOYER_BRANDING_ROI_DASHBOARD_ID);
 
-  const { data: { data: campaigns = [] } = [], status: campaignStatus } =
-    useFetchCampaigns(
-      buildPayloadForDashboard({ filters: globalFilters, selectedTab: CAREER_SITE_IDENTIFIERS.label }),
-      shouldFetchCampaigns
-    );
+  const { data: { data: campaigns = [] } = [], status: campaignStatus } = useFetchCampaigns(
+    buildPayloadForDashboard({
+      filters: globalFilters,
+      selectedTab: CAREER_SITE_IDENTIFIERS.label,
+    }),
+    shouldFetchCampaigns
+  );
 
   const combinedFilters = useMemo(() => {
     const defaultFilters = {
       ...globalFilters,
-      theme: "custom_dashboard_theme"
-    }
+      theme: "custom_dashboard_theme",
+    };
     if (!shouldFetchCampaigns) return defaultFilters;
 
     if (campaignStatus !== "success") return null;
 
     return {
       ...defaultFilters,
-      ...(!!campaigns?.length && { campaigns: JSON.stringify(campaigns) })
+      ...(!!campaigns?.length && { campaigns: JSON.stringify(campaigns) }),
     };
-  }, [globalFilters, campaigns, shouldFetchCampaigns, campaignStatus])
+  }, [globalFilters, campaigns, shouldFetchCampaigns, campaignStatus]);
 
   return (
     <CustomDashboardsContainer>
-      {
-        isEmbedUrlLoading && (
-          <EmptyContainer>
-            <Loader size="medium" />
-          </EmptyContainer>
-        )
-      }
-      {
-        !isEmbedUrlLoading && (
-          shouldFetchCampaigns === false ? (
-            <EmbeddedDashboard
-              embedURL={embedUrl}
-              lookerFilter={combinedFilters}
-              onDbLoad={() => { }}
-            />
-          ) : !!combinedFilters ? (
-            <EmbeddedDashboard
-              embedURL={embedUrl}
-              lookerFilter={combinedFilters}
-              localWidgetFilters={combinedFilters}
-              onDbLoad={() => { }}
-            />
-          ) : null
-        )
-      }
+      {isEmbedUrlLoading && (
+        <EmptyContainer>
+          <Loader size="medium" />
+        </EmptyContainer>
+      )}
+      {!isEmbedUrlLoading &&
+        (shouldFetchCampaigns === false ? (
+          <EmbeddedDashboard
+            embedURL={embedUrl}
+            lookerFilter={combinedFilters}
+            onDbLoad={() => {}}
+          />
+        ) : !!combinedFilters ? (
+          <EmbeddedDashboard
+            embedURL={embedUrl}
+            lookerFilter={combinedFilters}
+            localWidgetFilters={combinedFilters}
+            onDbLoad={() => {}}
+          />
+        ) : null)}
     </CustomDashboardsContainer>
   );
-}
+};
 
 export default CustomDashboards;

@@ -11,10 +11,7 @@ import {
   CUSTOM_OPTIONS_CONTAINER_STYLE,
 } from "./styles";
 import Checkbox from "../../../../components/common/Checkbox";
-import {
-  constructStats,
-  constructChart,
-} from "../../detailedInsights/OrderFunnelAnalysis/helpers";
+import { constructStats, constructChart } from "../../detailedInsights/OrderFunnelAnalysis/helpers";
 import {
   Body,
   StatsContainer,
@@ -65,15 +62,11 @@ const RecruiterHiringFunnelWrapper = ({
   }, [filters, widgetId]);
 
   const groupByOptions = useMemo(() => {
-    return isManagerView
-      ? MANAGER_GROUP_BY_OPTIONS
-      : RECRUITER_GROUP_BY_OPTIONS;
+    return isManagerView ? MANAGER_GROUP_BY_OPTIONS : RECRUITER_GROUP_BY_OPTIONS;
   }, [isManagerView]);
   // Initialize groupBy from filters prop if available (e.g., hiringFunnelGroupBy), otherwise use default
   const [groupBy, setGroupBy] = useState(() => {
-    const options = isManagerView
-      ? MANAGER_GROUP_BY_OPTIONS
-      : RECRUITER_GROUP_BY_OPTIONS;
+    const options = isManagerView ? MANAGER_GROUP_BY_OPTIONS : RECRUITER_GROUP_BY_OPTIONS;
     // Check if there's a groupBy in filters prop
     if (filters?.groupBy) {
       const optionFromProps = options.find((opt) => opt.id === filters.groupBy);
@@ -86,16 +79,12 @@ const RecruiterHiringFunnelWrapper = ({
 
   // Update groupBy when view type changes, but preserve selection if valid
   useEffect(() => {
-    const options = isManagerView
-      ? MANAGER_GROUP_BY_OPTIONS
-      : RECRUITER_GROUP_BY_OPTIONS;
+    const options = isManagerView ? MANAGER_GROUP_BY_OPTIONS : RECRUITER_GROUP_BY_OPTIONS;
     const currentOption = options.find((opt) => opt.id === groupBy?.id);
     if (!currentOption) {
       // Current selection is invalid, check if there's one in filters prop
       if (filters?.groupBy) {
-        const optionFromProps = options.find(
-          (opt) => opt.id === filters.groupBy,
-        );
+        const optionFromProps = options.find((opt) => opt.id === filters.groupBy);
         if (optionFromProps) {
           setGroupBy(optionFromProps);
           return;
@@ -201,15 +190,14 @@ const RecruiterHiringFunnelWrapper = ({
       if (currentFilterValue === null || currentFilterValue === undefined) {
         // Filter is cleared, set to "All" option
         const allOption =
-          secondDropdownOptions.find((opt) => opt.isAllOption) ||
-          secondDropdownOptions[0];
+          secondDropdownOptions.find((opt) => opt.isAllOption) || secondDropdownOptions[0];
         setSecondFilter(allOption);
       } else {
         // Filter has a value, find and set the matching option
         const matchingOption = findMatchingOption(
           secondDropdownOptions,
           filterKey,
-          currentFilterValue,
+          currentFilterValue
         );
         if (matchingOption) {
           setSecondFilter(matchingOption);
@@ -218,15 +206,12 @@ const RecruiterHiringFunnelWrapper = ({
     } else if (currentFilterValue && secondDropdownOptions?.length > 0) {
       // Filter value hasn't changed, but options might have loaded - try to find matching option
       // This handles the case when suggestions load after a filter was set
-      const currentOptionMatchValue = getCurrentOptionMatchValue(
-        secondFilter,
-        filterKey,
-      );
+      const currentOptionMatchValue = getCurrentOptionMatchValue(secondFilter, filterKey);
       if (currentOptionMatchValue !== currentFilterValue) {
         const matchingOption = findMatchingOption(
           secondDropdownOptions,
           filterKey,
-          currentFilterValue,
+          currentFilterValue
         );
         if (matchingOption) {
           setSecondFilter(matchingOption);
@@ -252,7 +237,7 @@ const RecruiterHiringFunnelWrapper = ({
           const matchingOption = findMatchingOption(
             secondDropdownOptions,
             filterKey,
-            filterValueFromProps,
+            filterValueFromProps
           );
           if (matchingOption) {
             setSecondFilter(matchingOption);
@@ -263,8 +248,7 @@ const RecruiterHiringFunnelWrapper = ({
 
         // No filter in props, select "All [option]" (first option) when groupBy changes
         const allOption =
-          secondDropdownOptions.find((opt) => opt.isAllOption) ||
-          secondDropdownOptions[0];
+          secondDropdownOptions.find((opt) => opt.isAllOption) || secondDropdownOptions[0];
         setSecondFilter(allOption);
 
         // Clear the filter when "All" is selected - this triggers API call
@@ -285,7 +269,7 @@ const RecruiterHiringFunnelWrapper = ({
         const matchingOption = findMatchingOption(
           secondDropdownOptions,
           filterKey,
-          filterValueFromProps,
+          filterValueFromProps
         );
         if (matchingOption) {
           setSecondFilter(matchingOption);
@@ -296,8 +280,7 @@ const RecruiterHiringFunnelWrapper = ({
 
       // No filter in props, default to "All"
       const allOption =
-        secondDropdownOptions.find((opt) => opt.isAllOption) ||
-        secondDropdownOptions[0];
+        secondDropdownOptions.find((opt) => opt.isAllOption) || secondDropdownOptions[0];
       setSecondFilter(allOption);
     }
   }, [groupBy.id]); // Removed secondDropdownOptions from dependencies to prevent unnecessary resets
@@ -331,7 +314,7 @@ const RecruiterHiringFunnelWrapper = ({
             totalValueKey: config.backfillStatKey,
           }
         : null,
-    [config],
+    [config]
   );
 
   const sortedData = useMemo(() => {
@@ -346,7 +329,7 @@ const RecruiterHiringFunnelWrapper = ({
       sortedData?.length && chartConfig
         ? constructStats({ data: sortedData, config: chartConfig })
         : [],
-    [sortedData, chartConfig],
+    [sortedData, chartConfig]
   );
 
   const chartOptions = useMemo(
@@ -359,7 +342,7 @@ const RecruiterHiringFunnelWrapper = ({
             showMissedEvents: showBackfill,
           })
         : null,
-    [sortedData, chartConfig, showBackfill],
+    [sortedData, chartConfig, showBackfill]
   );
 
   const statWidth = stats?.length ? chartWidth / stats.length : 0;
@@ -494,14 +477,9 @@ const RecruiterHiringFunnelWrapper = ({
       </HeaderSection>
       <Body>
         {stats?.length > 0 && (
-          <StatsContainer
-            style={{ width: chartWidth ? `${chartWidth}px` : "100%" }}
-          >
+          <StatsContainer style={{ width: chartWidth ? `${chartWidth}px` : "100%" }}>
             {stats.map((stat) => (
-              <Stats
-                key={stat.title}
-                style={{ width: statWidth ? `${statWidth}px` : undefined }}
-              >
+              <Stats key={stat.title} style={{ width: statWidth ? `${statWidth}px` : undefined }}>
                 <span
                   style={{
                     fontSize: 14,
@@ -520,9 +498,7 @@ const RecruiterHiringFunnelWrapper = ({
                   {stat.drop != null && (
                     <DropContainer>
                       {parseFloat(stat.drop) != 0 && <Icon name="redDown" />}
-                      <Drop>
-                        {parseFloat(stat.drop) === 0 ? "0% Drop" : stat.drop}
-                      </Drop>
+                      <Drop>{parseFloat(stat.drop) === 0 ? "0% Drop" : stat.drop}</Drop>
                     </DropContainer>
                   )}
                 </ValueContainer>

@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const DownloadContainer = styled.div`
   position: relative;
@@ -26,9 +26,9 @@ export const ThreeDotsButton = styled.div`
   padding: 0.5rem;
 
   img {
-      filter: invert(50%);
-      opacity: 0.5;
-    }
+    filter: invert(50%);
+    opacity: 0.5;
+  }
 
   &:hover {
     background-color: rgba(133, 133, 135, 0.1);

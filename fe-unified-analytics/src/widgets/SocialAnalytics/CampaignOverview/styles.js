@@ -4,7 +4,7 @@ import { OptionsContainer } from "../../../components/common/Dropdown/styles";
 export const CampaignOverviewWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "1.5rem")};
   padding: 1rem 1.5rem;
   background: #ffffff;
   height: 100%;
@@ -34,7 +34,7 @@ export const DropdownContainer = styled.div`
 
 export const Body = styled.div`
   display: flex;
-  flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
+  flex-direction: ${(props) => (props.orientation === "horizontal" ? "row" : "column")};
   align-items: center;
   gap: 2.5rem;
   justify-content: center;
@@ -67,17 +67,17 @@ export const Marker = styled.div`
   border-radius: 0.3rem;
 `;
 export const Label = styled.div`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 0.9rem;
   font-weight: 400;
 `;
 export const InnerText = styled.p`
-  color: #1A202C;
+  color: #1a202c;
   font-weight: 700;
   font-size: 1.3rem;
   font-family: "San Francisco";
   text-align: center;
-`
+`;
 
 export const SubInnerText = styled.p`
   color: #718096;

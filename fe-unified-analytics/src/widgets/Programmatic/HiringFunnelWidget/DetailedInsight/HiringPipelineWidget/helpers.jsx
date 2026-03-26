@@ -1,7 +1,7 @@
-import React from 'react';
+import React from "react";
 import { RightAlign } from "./styles";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../../utils/helpers";
-import { parseSecondsForLabel } from '../../../../../utils/dateHelpers';
+import { parseSecondsForLabel } from "../../../../../utils/dateHelpers";
 
 export const isNullOrUndefined = (value) => {
   return value === null || value === undefined;
@@ -27,11 +27,14 @@ export const parseTableData = (data, config, sortOrder = []) => {
     });
   }
 
-  const stageNames = sortedData.map(row => row[stageKey]);
+  const stageNames = sortedData.map((row) => row[stageKey]);
   const metricColumns = config.table.columns.slice(1);
-  const totalCandidates = sortedData.reduce((sum, row) => sum + (parseFloat(row["Candidates"]) || 0), 0);
+  const totalCandidates = sortedData.reduce(
+    (sum, row) => sum + (parseFloat(row["Candidates"]) || 0),
+    0
+  );
 
-  const rows = metricColumns.map(column => {
+  const rows = metricColumns.map((column) => {
     const row = { metric: column.title };
 
     sortedData.forEach((dataRow, index) => {
@@ -41,9 +44,13 @@ export const parseTableData = (data, config, sortOrder = []) => {
       if (column.type === "time") {
         row[stageName] = isNullOrUndefined(value) ? "-" : parseSecondsForLabel(value);
       } else if (column.type === "number") {
-        row[stageName] = isNullOrUndefined(value) ? "-" : formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0);
+        row[stageName] = isNullOrUndefined(value)
+          ? "-"
+          : formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0);
       } else if (column.type === "percentage") {
-        row[stageName] = isNullOrUndefined(value) ? "-" : `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 2)}%`;
+        row[stageName] = isNullOrUndefined(value)
+          ? "-"
+          : `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 2)}%`;
       } else {
         row[stageName] = value;
       }
@@ -70,7 +77,7 @@ export const getColumns = ({ data, config, sortOrder = [] }) => {
       backgroundColor: "#F9FAFB",
       cell: (cell) => cell.getValue() || "-",
       sortingFn: "alphanumeric",
-    }
+    },
   ];
 
   stageNames.forEach((stageName, index) => {
@@ -86,14 +93,14 @@ export const getColumns = ({ data, config, sortOrder = [] }) => {
 
           // Compute "Candidates" values for each stage from the column headers (stageNames)
           // Find the "Candidates" row by checking if row.metric === "Candidates"
-          const candidatesRow = data.find(row => row.metric === "Candidates");
+          const candidatesRow = data.find((row) => row.metric === "Candidates");
           if (candidatesRow) {
             // Compose array of values for each stage in given header order
-            const candidateVals = stageNames.map(sname => {
+            const candidateVals = stageNames.map((sname) => {
               const v = candidatesRow[sname];
               // Parse value - might have thousands separator, or be "-" for missing
               if (typeof v === "string") {
-                const num = Number(v.replace(/,/g, ''));
+                const num = Number(v.replace(/,/g, ""));
                 return isNaN(num) ? null : num;
               }
               // Already number
@@ -113,7 +120,8 @@ export const getColumns = ({ data, config, sortOrder = [] }) => {
             }
 
             // Find the max absolute difference between conversions for highlighting
-            let maxDropIdx = -1, maxAbsDrop = -Infinity;
+            let maxDropIdx = -1,
+              maxAbsDrop = -Infinity;
             for (let i = 0; i < conversions.length; i++) {
               if (conversions[i] != null && (i === 0 || conversions[i - 1] != null)) {
                 // abs(diff) from previous conversion (or from 100 for the first)
@@ -130,7 +138,7 @@ export const getColumns = ({ data, config, sortOrder = [] }) => {
             if (idx > 0) {
               const val = conversions[idx - 1];
               if (val == null) return <RightAlign>-</RightAlign>;
-              const highlight = (idx === maxDropIdx);
+              const highlight = idx === maxDropIdx;
               return (
                 <RightAlign>
                   <span style={highlight ? { color: "red", fontWeight: 600 } : {}}>
@@ -145,7 +153,7 @@ export const getColumns = ({ data, config, sortOrder = [] }) => {
         }
         if (cell.row.original.metric === "Average time in stage" && data && data.length > 0) {
           // Find the median across stages for "Average time in stage"
-          const averageTimeInStageRow = data.find(row => row.metric === "Average time in stage");
+          const averageTimeInStageRow = data.find((row) => row.metric === "Average time in stage");
           // const values = averageTimeInStageRow.map(row => row[cell.column.id]);
           const values = stageNames.reduce((acc, sname) => {
             const v = averageTimeInStageRow[sname];
@@ -178,12 +186,10 @@ export const getColumns = ({ data, config, sortOrder = [] }) => {
           }
           const value = cell.getValue();
           if (!value && value !== 0) return <RightAlign>-</RightAlign>;
-          const highlight = (values[value] >= 2 * median);
+          const highlight = values[value] >= 2 * median;
           return (
             <RightAlign>
-              <span style={highlight ? { color: "red", fontWeight: 600 } : {}}>
-                {value}
-              </span>
+              <span style={highlight ? { color: "red", fontWeight: 600 } : {}}>{value}</span>
             </RightAlign>
           );
         }
@@ -200,30 +206,32 @@ export const getColumns = ({ data, config, sortOrder = [] }) => {
 
 export const parseStatsData = ({ data, config }) => {
   if (!data?.length || !config?.stats?.items) return [];
-  return config.stats.items.map(item => {
+  return config.stats.items.map((item) => {
     if (item?.sum) {
       return {
         title: item.title,
-        value: formatNumberThousandSeparatedWithoutCurrency(data.reduce((acc, row) => acc + parseFloat(row?.[item.key] || 0), 0))
+        value: formatNumberThousandSeparatedWithoutCurrency(
+          data.reduce((acc, row) => acc + parseFloat(row?.[item.key] || 0), 0)
+        ),
       };
     }
 
     return {
       title: item.title,
-      value: formatNumberThousandSeparatedWithoutCurrency(data?.[0]?.[item.key] || 0)
+      value: formatNumberThousandSeparatedWithoutCurrency(data?.[0]?.[item.key] || 0),
     };
   });
 };
 
 export const getRowColorClass = (metric) => {
   switch (metric) {
-    case 'Candidates':
-      return 'candidates-row';
-    case 'Percentage of active candidates':
-      return 'percentage-row';
-    case 'Average time in stage':
-      return 'time-row';
+    case "Candidates":
+      return "candidates-row";
+    case "Percentage of active candidates":
+      return "percentage-row";
+    case "Average time in stage":
+      return "time-row";
     default:
-      return '';
+      return "";
   }
 };

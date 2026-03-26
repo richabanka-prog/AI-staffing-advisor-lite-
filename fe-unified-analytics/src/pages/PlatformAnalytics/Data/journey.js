@@ -5,7 +5,7 @@ export const ActiveInJourneyData = {
   diff: "14% from last month",
   diffValue: 14,
   showDiffIcon: true,
-}
+};
 
 export const FullJourneyHiresData = {
   title: "Full Journey Hires",
@@ -14,7 +14,7 @@ export const FullJourneyHiresData = {
   diff: "28% from last month",
   diffValue: 28,
   showDiffIcon: true,
-}
+};
 
 export const AvgTimeToHireData = {
   title: "Average E2E Time to Hire",
@@ -23,7 +23,7 @@ export const AvgTimeToHireData = {
   diff: "17% faster than last month",
   diffValue: 17,
   showDiffIcon: true,
-}
+};
 
 export const AITimeSavedData = {
   title: "AI Time Saved",
@@ -32,8 +32,7 @@ export const AITimeSavedData = {
   diff: "21% from last month",
   diffValue: 21,
   showDiffIcon: true,
-}
-
+};
 
 export const InterviewTimeSavedData = {
   title: "Interview Time Saved",
@@ -42,7 +41,7 @@ export const InterviewTimeSavedData = {
   diff: "18% from last month",
   diffValue: 18,
   showDiffIcon: true,
-}
+};
 
 export const SchedulingTimeSavedData = {
   title: "Scheduling Saved",
@@ -51,7 +50,7 @@ export const SchedulingTimeSavedData = {
   diff: "16% from last month",
   diffValue: 16,
   showDiffIcon: true,
-}
+};
 
 export const BotConversationsData = {
   title: "Bot Conversations",
@@ -60,7 +59,7 @@ export const BotConversationsData = {
   diff: "9% from last month",
   diffValue: 9,
   showDiffIcon: true,
-}
+};
 
 export const TotalSavingsData = {
   title: "Total AI Savings",
@@ -69,14 +68,15 @@ export const TotalSavingsData = {
   diff: "23% from last month",
   diffValue: 23,
   showDiffIcon: true,
-}
+};
 
 export const BiggestLeakConfig = {
   showTitle: true,
   title: "Biggest Leak",
   heroText: "44% drop at Screen → Interview",
   color: "rgb(239, 68, 68)",
-  subTitle: "Candidates contacted within 24 hrs of screening are 3.2x more likely to complete the AI interview. Current gap: 2.8 days. Closing it to under 1 day could recover ~210 candidates/month.",
+  subTitle:
+    "Candidates contacted within 24 hrs of screening are 3.2x more likely to complete the AI interview. Current gap: 2.8 days. Closing it to under 1 day could recover ~210 candidates/month.",
 };
 
 export const FullAIValueConfig = {
@@ -84,7 +84,8 @@ export const FullAIValueConfig = {
   title: "Full AI Value",
   color: "rgb(34, 197, 94)",
   heroText: "$4,120 saved per hire",
-  subTitle: "Full AI journey: 4.5% hire rate at $820/hire. Without AI: 1.1% at $4,940. For 412 monthly hires, the connected flow saves $1.70M/month."
+  subTitle:
+    "Full AI journey: 4.5% hire rate at $820/hire. Without AI: 1.1% at $4,940. For 412 monthly hires, the connected flow saves $1.70M/month.",
 };
 
 export const SpeedAdvantageConfig = {
@@ -92,7 +93,8 @@ export const SpeedAdvantageConfig = {
   title: "Speed Advantage",
   color: "rgb(67, 97, 238)",
   heroText: "76% faster",
-  subTitle: "Post-apply to scheduled: 3.4 days with AI vs. 14.2 days manual. Speed advantage is strongest for RN roles (2.6 days AI vs. 17.1 days manual).",
+  subTitle:
+    "Post-apply to scheduled: 3.4 days with AI vs. 14.2 days manual. Speed advantage is strongest for RN roles (2.6 days AI vs. 17.1 days manual).",
 };
 
 export const HiringFunnelData = [
@@ -186,7 +188,7 @@ export const StageDropOffAnalysisData = [
     title: "Show → Hire",
     drop: 80,
   },
-]
+];
 
 export const StageDropOffAnalysisConfig = {
   showTitle: true,
@@ -242,14 +244,14 @@ export const TimeInStageData = [
     title: "Show → Hire",
     days: 23.0,
   },
-]
+];
 
 export const TimeInStageConfig = {
   showTitle: true,
   title: "Time in Stage (days)",
   labelKey: "title",
   valueKey: "days",
-  label: "Days"
+  label: "Days",
 };
 
 export const SourceToHireJourneyData = {
@@ -297,7 +299,7 @@ export const SourceToHireJourneyData = {
     ["LinkedIn", "34 days", "2.8%", "$450", "$31", 1420, 242, 184],
     ["Indeed", "38 days", "1.7%", "$490", "$35", 980, 168, 124],
   ],
-}
+};
 
 export const BreadownByTableData = {
   title: "Breakdown",
@@ -356,35 +358,8 @@ export const BreadownByTableData = {
       "38 Days",
       "ER Nurses, Surgical Techs",
     ],
-    [
-      "Gulf Coast",
-      8,
-      "98 (160)",
-      "61%",
-      "Behind",
-      920,
-      "46 Days",
-      "ICU RNs, Med/Surg RNs",
-    ],
-    [
-      "Oklahoma",
-      6,
-      "52 (120)",
-      "43%",
-      "Critical",
-      580,
-      "54 Days",
-      "Imaging Techs, RNs",
-    ],
-    [
-      "Tennessee",
-      5,
-      "42 (90)",
-      "47%",
-      "Critical",
-      470,
-      "51 Days",
-      "Pharmacy Techs, ICU RNs",
-    ],
+    ["Gulf Coast", 8, "98 (160)", "61%", "Behind", 920, "46 Days", "ICU RNs, Med/Surg RNs"],
+    ["Oklahoma", 6, "52 (120)", "43%", "Critical", 580, "54 Days", "Imaging Techs, RNs"],
+    ["Tennessee", 5, "42 (90)", "47%", "Critical", 470, "51 Days", "Pharmacy Techs, ICU RNs"],
   ],
 };

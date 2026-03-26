@@ -57,13 +57,13 @@ export const PaginationContainer = styled.div`
   padding: 0 0.6rem;
   justify-self: flex-end;
   margin-top: 1rem;
-`
+`;
 
 export const Note = styled.p`
   font-size: 0.8rem;
   font-weight: 400;
-  color: #6A7185;
-`
+  color: #6a7185;
+`;
 
 export const Tag = styled.div`
   display: inline-block;
@@ -106,15 +106,15 @@ export const TextContainer = styled.div`
 export const ProgressBar = styled.div`
   width: 100%;
   height: 8px;
-  background: #EFF3F8;
+  background: #eff3f8;
   border-radius: 12px;
   overflow: hidden;
 `;
 
 export const Progress = styled.div`
   height: 100%;
-  width: ${props => props.width}%;
-  background-color: ${props => props.color};
+  width: ${(props) => props.width}%;
+  background-color: ${(props) => props.color};
   border-radius: 12px;
 `;
 
@@ -125,7 +125,7 @@ export const SubHeaderContainer = styled.div`
   gap: 1rem;
   margin-bottom: 1rem;
   width: 100%;
-  
+
   /* Ensure SearchBox can have custom width */
   ${SearchBoxContainer} {
     flex: 0 0 auto; /* Don't grow or shrink, use natural size */
@@ -158,7 +158,7 @@ export const HeaderTitleText = styled.div`
 `;
 export const HeaderTitleSubText = styled.div`
   font-size: 12px;
-  color: #3D4759;
+  color: #3d4759;
   font-weight: 500;
   line-height: 18px;
 `;

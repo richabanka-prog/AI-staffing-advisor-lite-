@@ -19,19 +19,19 @@ export const InfoContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-`
+`;
 export const InfoText = styled.p`
-  color: #6B7280;
+  color: #6b7280;
   font-size: 0.8rem;
   font-weight: 500;
-`
+`;
 export const Body = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
   flex: 1;
   height: 100%;
-`
+`;
 export const TableContainer = styled.div`
   background: #ffffff;
   flex: 1;
@@ -45,28 +45,29 @@ export const TableContainer = styled.div`
   }
 
   th {
-    background-color: #FFFFFF !important;
+    background-color: #ffffff !important;
     border: 1px solid rgb(237, 242, 247) !important;
   }
 
   th > div {
-      color: #3D4759;
-      font-size: 0.9rem;
-      font-weight: 400;
-      white-space: nowrap;
-    }
+    color: #3d4759;
+    font-size: 0.9rem;
+    font-weight: 400;
+    white-space: nowrap;
+  }
 
-  td:first-child, th:first-child {
-    background-color: #EFF3F8 !important;
-    color: #1A202C !important;
+  td:first-child,
+  th:first-child {
+    background-color: #eff3f8 !important;
+    color: #1a202c !important;
     font-weight: 600 !important;
     font-size: 0.9rem !important;
     white-space: nowrap;
-    border: 1px solid #E2E8F0 !important;
+    border: 1px solid #e2e8f0 !important;
   }
 
   th:first-child > div {
-    color: #1A202C !important;
+    color: #1a202c !important;
     font-weight: 600 !important;
     font-size: 0.9rem !important;
     white-space: nowrap;
@@ -80,19 +81,19 @@ export const StatsContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 2rem;
-`
+`;
 export const Stat = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-`
+`;
 export const StatsTitle = styled.h3`
   color: #718096;
   font-size: 0.9rem;
   font-weight: 400;
-`
+`;
 export const StatsValue = styled.p`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 1.5rem;
   font-weight: 700;
-`
+`;

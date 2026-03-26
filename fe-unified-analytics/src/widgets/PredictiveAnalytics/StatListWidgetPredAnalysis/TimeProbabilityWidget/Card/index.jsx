@@ -14,14 +14,7 @@ import {
 
 import Icon from "../../../../../components/common/Icon";
 
-const Card = ({
-  subheading,
-  value,
-  subtext,
-  changeIcon,
-  graphImage,
-  graphComponent,
-}) => {
+const Card = ({ subheading, value, subtext, changeIcon, graphImage, graphComponent }) => {
   const hasSubtext = subtext || changeIcon;
 
   // Render graph - either component or image
@@ -30,14 +23,7 @@ const Card = ({
       const GraphComponent = graphComponent;
       return <GraphComponent width={80} height={20} />;
     } else if (graphImage) {
-      return (
-        <GraphImage 
-          src={graphImage} 
-          alt={subheading || "graph"}
-          width={80}
-          height={20}
-        />
-      );
+      return <GraphImage src={graphImage} alt={subheading || "graph"} width={80} height={20} />;
     }
     return null;
   };
@@ -51,13 +37,13 @@ const Card = ({
           {hasSubtext && (
             <SubtextContainer>
               {changeIcon && (
-                <Icon 
-                  name={changeIcon} 
-                  height={12} 
+                <Icon
+                  name={changeIcon}
+                  height={12}
                   width={12}
-                  style={{ 
-                    color: '#718096',
-                    transform: changeIcon === 'arrow-down-solid' ? 'rotate(180deg)' : 'none'
+                  style={{
+                    color: "#718096",
+                    transform: changeIcon === "arrow-down-solid" ? "rotate(180deg)" : "none",
                   }}
                 />
               )}
@@ -66,12 +52,9 @@ const Card = ({
           )}
         </ValueRow>
       </LeftSection>
-      <RightSection>
-        {renderGraph()}
-      </RightSection>
+      <RightSection>{renderGraph()}</RightSection>
     </CardContainer>
   );
 };
 
 export default Card;
-

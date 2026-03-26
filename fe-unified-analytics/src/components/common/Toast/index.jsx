@@ -1,5 +1,5 @@
-import React from 'react';
-import { toast, Slide } from "react-toastify"
+import React from "react";
+import { toast, Slide } from "react-toastify";
 
 const OPTIONS = {
   position: "bottom-right",
@@ -11,19 +11,19 @@ const OPTIONS = {
   progress: undefined,
   theme: "light",
   transition: Slide,
-}
+};
 
 export const alert = (text, type = "success") => {
   switch (type) {
     case "success":
       toast.success(text, OPTIONS);
-      break
+      break;
 
     case "error":
       toast.error(text, OPTIONS);
-      break
+      break;
 
     default:
       toast.info(text, OPTIONS);
   }
-}
+};

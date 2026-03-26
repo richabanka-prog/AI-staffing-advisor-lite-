@@ -9,7 +9,7 @@ export const OptionsContainer = styled.div`
   &.lastColumnOption {
     margin-right: 0.4rem;
   }
-`
+`;
 
 export const ThContainer = styled.div`
   display: flex;
@@ -21,7 +21,7 @@ export const ThContainer = styled.div`
   font-weight: 500;
   color: #374151;
   padding: 0.6rem 0.5rem;
-  position: ${props => props.isPinned ? "sticky" : "relative"};
+  position: ${(props) => (props.isPinned ? "sticky" : "relative")};
   white-space: nowrap;
   min-height: 3rem;
 
@@ -39,22 +39,21 @@ export const ThContainer = styled.div`
   .lastHeaderColumn {
     right: 0.5rem;
   }
-
-`
+`;
 export const HeaderContainer = styled.div`
   flex: 1;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-`
+`;
 export const ImageContainer = styled.div`
   cursor: pointer;
   padding: 0.3rem;
   border-radius: 0.2rem;
-  background-color: ${props => props.active ? "#D8DBEF" : "initial"};
+  background-color: ${(props) => (props.active ? "#D8DBEF" : "initial")};
   transform: ${(props) => (props.sort === "desc" ? "rotateX(180deg)" : "initial")};
 
   &:hover {
-    background-color: #D8DBEF;
+    background-color: #d8dbef;
   }
-`
+`;

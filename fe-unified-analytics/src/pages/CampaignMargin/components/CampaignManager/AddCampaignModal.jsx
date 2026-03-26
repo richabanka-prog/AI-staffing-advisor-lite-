@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { Calendar } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "../../components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "../../components/ui/dialog";
 import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
 import { Label } from "../../components/ui/label";
@@ -47,7 +53,7 @@ export function AddCampaignModal({ open, onOpenChange, onSave, clientId }) {
       campaign: campaignName.trim(),
       margin: margin,
       effective_date: dateStr,
-      clientId: clientId 
+      clientId: clientId,
     });
 
     // Reset form
@@ -68,7 +74,7 @@ export function AddCampaignModal({ open, onOpenChange, onSave, clientId }) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg bg-card border border-border">
+      <DialogContent className="max-w-lg border border-border bg-card">
         <DialogHeader>
           <DialogTitle className="text-foreground">Add New Campaign</DialogTitle>
         </DialogHeader>
@@ -87,9 +93,7 @@ export function AddCampaignModal({ open, onOpenChange, onSave, clientId }) {
               onChange={(e) => setCampaignName(e.target.value)}
               className={`bg-background ${errors.name ? "border-destructive" : ""}`}
             />
-            {errors.name && (
-              <p className="text-sm text-destructive">{errors.name}</p>
-            )}
+            {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
           </div>
 
           {/* Form Inputs */}
@@ -109,9 +113,7 @@ export function AddCampaignModal({ open, onOpenChange, onSave, clientId }) {
                 onChange={(e) => setMarginPct(e.target.value)}
                 className={`bg-background ${errors.margin ? "border-destructive" : ""}`}
               />
-              {errors.margin && (
-                <p className="text-sm text-destructive">{errors.margin}</p>
-              )}
+              {errors.margin && <p className="text-sm text-destructive">{errors.margin}</p>}
             </div>
 
             <div className="space-y-2">
@@ -120,8 +122,8 @@ export function AddCampaignModal({ open, onOpenChange, onSave, clientId }) {
               </Label>
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button 
-                    variant="outline" 
+                  <Button
+                    variant="outline"
                     className={`w-full justify-start bg-background ${errors.date ? "border-destructive" : ""}`}
                   >
                     <Calendar className="mr-2 h-4 w-4" />
@@ -134,28 +136,22 @@ export function AddCampaignModal({ open, onOpenChange, onSave, clientId }) {
                     selected={effectiveDate}
                     onSelect={(date) => date && setEffectiveDate(date)}
                     initialFocus
-                    className="rounded-md border pointer-events-auto"
+                    className="pointer-events-auto rounded-md border"
                   />
                 </PopoverContent>
               </Popover>
-              {errors.date && (
-                <p className="text-sm text-destructive">{errors.date}</p>
-              )}
+              {errors.date && <p className="text-sm text-destructive">{errors.date}</p>}
             </div>
           </div>
         </div>
 
         <DialogFooter className="space-x-2">
-          <Button 
-            variant="outline" 
-            onClick={handleCancel}
-            className="bg-background hover:bg-muted"
-          >
+          <Button variant="outline" onClick={handleCancel} className="bg-background hover:bg-muted">
             Cancel
           </Button>
-          <Button 
+          <Button
             onClick={handleSave}
-            className="bg-primary hover:bg-primary-hover text-primary-foreground"
+            className="bg-primary text-primary-foreground hover:bg-primary-hover"
           >
             Add Campaign
           </Button>
@@ -163,4 +159,4 @@ export function AddCampaignModal({ open, onOpenChange, onSave, clientId }) {
       </DialogContent>
     </Dialog>
   );
-} 
+}

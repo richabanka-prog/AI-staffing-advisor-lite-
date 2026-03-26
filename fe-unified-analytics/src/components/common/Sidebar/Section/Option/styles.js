@@ -1,11 +1,11 @@
 import styled from "styled-components";
 
 export const OptionContainer = styled.div`
-  background: ${props => !!props.active ? "#E4E8FF" : "inherit"};
-  padding: ${props => !props.isExpanded ? "0.8rem" : "0.8rem 1rem"};
+  background: ${(props) => (!!props.active ? "#E4E8FF" : "inherit")};
+  padding: ${(props) => (!props.isExpanded ? "0.8rem" : "0.8rem 1rem")};
   display: flex;
   align-items: center;
-  justify-content: ${props => !props.isExpanded ? "center" : "flex-start"};
+  justify-content: ${(props) => (!props.isExpanded ? "center" : "flex-start")};
   gap: 1rem;
   cursor: pointer;
   border-radius: 0.4rem;
@@ -13,17 +13,17 @@ export const OptionContainer = styled.div`
   height: 3rem;
 
   &:hover {
-    background-color: ${props => !props.active ? "#EDF2F7" : "#E4E8FF"};
+    background-color: ${(props) => (!props.active ? "#EDF2F7" : "#E4E8FF")};
     border-radius: 0.4rem;
   }
 `;
 
 export const Text = styled.p`
-  color: ${props => !!props.active ? "#303F9F" : "#3D4759"};
+  color: ${(props) => (!!props.active ? "#303F9F" : "#3D4759")};
   font-size: 0.9rem;
   font-weight: 500;
   white-space: nowrap;
-`
+`;
 export const TextContainer = styled.div`
   @keyframes fadeIn {
     0% {
@@ -34,7 +34,7 @@ export const TextContainer = styled.div`
     }
   }
   animation: 0.5s fadeIn;
-`
+`;
 export const DropdownDiv = styled.div`
   position: absolute;
   left: calc(100% + 0rem);
@@ -68,9 +68,7 @@ export const DashboardDiv = styled.div`
 `;
 export const DashboardName = styled.span`
   color: ${(props) =>
-    props.selected
-      ? "var(--Neutral-800, #373F50)"
-      : "var(--Neutral-600, #6A7185)"};
+    props.selected ? "var(--Neutral-800, #373F50)" : "var(--Neutral-600, #6A7185)"};
   font-size: 0.9rem;
   font-style: normal;
   font-weight: 500;
