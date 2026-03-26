@@ -20,19 +20,19 @@ export const CheckboxContainer = styled.label`
 
   input[type="checkbox"]:checked + label {
     background-image: ${(props) =>
-      props.isPreSelected
-        ? `url(${getIconUrl("preSelectedCheckbox")})`
-        : `url(${getIconUrl("checked")})`};
+    props.isPreSelected
+      ? `url(${getIconUrl("preSelectedCheckbox")})`
+      : `url(${getIconUrl("checked")})`};
     height: 1rem;
     width: 1rem;
     display: inline-block;
   }
 
   span {
-    text-transform: lowercase;
+    /* text-transform: lowercase; */
 
     &:first-letter {
-      text-transform: uppercase;
+      /* text-transform: uppercase; */
     }
   }
 `;

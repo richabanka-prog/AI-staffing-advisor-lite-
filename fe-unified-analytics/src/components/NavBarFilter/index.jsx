@@ -372,79 +372,65 @@ const NavBarFilter = ({ loadingStates, isNavbarFilterVisible, onFilterChange }) 
               </LabelContainer>
             </NavbarTextContainer>
           )}
+          {
+            isWebFilterOpen && (
+              <NavbarFilterDropdown
+                metadata={Object.values(filtersMetadata || {}).slice(2)}
+                onSubmit={() => handleSubmitAndCancel(toggleWebFilter, "submit")}
+                onClose={() => toggleWebFilter(false)}
+                searchValue={searchValue}
+                onSearchTextChange={(val) => {
+                  setSearchValue(val)
+                  if (!!val) {
+                    toggleSearching(true)
+                  }
+                }}
+                searchResults={searchResults}
+                currentLevel={currentLevel}
+                setCurrentLevel={setCurrentLevel}
+                loadingStates={{ ...loadingStates, get: isSearching }}
+                onFilterChange={(opt, payload) => {
+                  if (opt === "select") {
+                    toggleWebFilter(false)
+                  }
+                  onFilterChange(opt, payload)
+                }}
+              />
+            )
+          }
+          {
+            isFilterChangeModalOpen && (
+              <FilterChangeModal
+                onClose={() => toggleFilterChangeModal(false)}
+                onSubmit={() => {
+                  toggleFilterChangeModal(false)
+                  handleSubmitAndCancel(toggleWebFilter, "submit", true)
+                }}
+              />
+            )
+          }
+          {
+            isAccountsFilterOpen && (
+              <MultiLevelDropdown
+                placeholder="Search accounts/sub-accounts"
+                className="AccountsDropdown"
+                selectedSection={selectedAccountOption}
+                selected={selectedSubAccountOption}
+                sections={accountSubAccountOptions}
+                searchBoxAutoFocus={true}
+                emptyPlaceholder="No accounts found"
+                onSelect={onSubAccountSelect}
+                onClose={() => {
+                  toggleAccountsFilter(false)
+                  setAccountSearchText("")
+                }}
+                fetchSuggestionsFromParent
+                onSearch={setAccountSearchText}
+              />
+            )
+          }
         </NavbarFilters>
       )}
-      {isWebFilterOpen && (
-        <NavbarFilterDropdown
-          metadata={Object.values(filtersMetadata || {}).slice(2)}
-          onSubmit={() => handleSubmitAndCancel(toggleWebFilter, "submit")}
-          onClose={() => toggleWebFilter(false)}
-          searchValue={searchValue}
-          onSearchTextChange={(val) => {
-            setSearchValue(val);
-            if (!!val) {
-              toggleSearching(true);
-            }
-          </NavbarFilters>
-  )
-}
-{
-  isWebFilterOpen && (
-    <NavbarFilterDropdown
-      metadata={Object.values(filtersMetadata || {}).slice(2)}
-      onSubmit={() => handleSubmitAndCancel(toggleWebFilter, "submit")}
-      onClose={() => toggleWebFilter(false)}
-      searchValue={searchValue}
-      onSearchTextChange={(val) => {
-        setSearchValue(val)
-        if (!!val) {
-          toggleSearching(true)
-        }
-      }}
-      searchResults={searchResults}
-      currentLevel={currentLevel}
-      setCurrentLevel={setCurrentLevel}
-      loadingStates={{ ...loadingStates, get: isSearching }}
-      onFilterChange={(opt, payload) => {
-        if (opt === "select") {
-          toggleWebFilter(false)
-        }
-        onFilterChange(opt, payload)
-      }}
-    />
-  )
-}
-{
-  isFilterChangeModalOpen && (
-    <FilterChangeModal
-      onClose={() => toggleFilterChangeModal(false)}
-      onSubmit={() => {
-        toggleFilterChangeModal(false)
-        handleSubmitAndCancel(toggleWebFilter, "submit", true)
-      }}
-    />
-  )
-}
-{
-  isAccountsFilterOpen && (
-    <MultiLevelDropdown
-      placeholder="Search accounts/sub-accounts"
-      className="AccountsDropdown"
-      selectedSection={selectedAccountOption}
-      selected={selectedSubAccountOption}
-      sections={accountSubAccountOptions}
-      searchBoxAutoFocus={true}
-      emptyPlaceholder="No accounts found"
-      onSelect={onSubAccountSelect}
-      onClose={() => {
-        toggleAccountsFilter(false)
-        setAccountSearchText("")
-      }}
-      fetchSuggestionsFromParent
-      onSearch={setAccountSearchText}
-    />
-  )
-}
     </NavbarFilterContainer >
   );
 };

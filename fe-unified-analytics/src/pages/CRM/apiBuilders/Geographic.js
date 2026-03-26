@@ -92,7 +92,7 @@ export const CONFIG = {
       "filterType": "normal",
       "key": "State",
       "type": "string",
-      "columnWidth": "50%",
+      "columnWidth": "40%",
       "textAlign": "left"
     },
     {
@@ -100,7 +100,7 @@ export const CONFIG = {
       key: "Candidates",
       "type": "number",
       "isProgressValue": true,
-      "columnWidth": "20%",
+      "columnWidth": "30%",
       "textAlign": "right"
     },
     {
