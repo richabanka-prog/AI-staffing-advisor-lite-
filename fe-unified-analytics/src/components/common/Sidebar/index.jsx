@@ -17,10 +17,7 @@ import Option from "./Section/Option";
 import Icon from "../Icon";
 import Tooltip from "../Tooltip";
 
-import {
-  useGlobalDataStore,
-  useGlobalFiltersStore,
-} from "../../../stores/global";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 import { getSections } from "./helpers";
 import {
   JOB_SITE_IDENTIFIERS,
@@ -32,10 +29,7 @@ import {
 } from "../../../constants/AppConstants";
 import SideSMPOption from "../../../modules/mediaplanner/components/SideSMPOption";
 
-const Sidebar = ({
-  expanded = false,
-  onSidebarResize,
-}) => {
+const Sidebar = ({ expanded = false, onSidebarResize }) => {
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
   let location = useLocation();
@@ -48,13 +42,12 @@ const Sidebar = ({
     }))
   );
 
-  const { currentProduct, globalFilters } =
-    useGlobalFiltersStore(
-      useShallow((state) => ({
-        currentProduct: state.currentProduct,
-        globalFilters: state.globalFilters,
-      }))
-    );
+  const { currentProduct, globalFilters } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      currentProduct: state.currentProduct,
+      globalFilters: state.globalFilters,
+    }))
+  );
 
   const [selectedOption, setSelectedOption] = useState(null);
   const [isHovering, toggleHovering] = useState(false);
@@ -95,7 +88,7 @@ const Sidebar = ({
       pathname: `${route}/${dashboardId}`,
       search: urlSearchParams,
     });
-  }
+  };
 
   useEffect(() => {
     if (!!currentProduct) {
@@ -110,7 +103,7 @@ const Sidebar = ({
         CAREER_SITE_IDENTIFIERS.productKey,
         JOB_SITE_IDENTIFIERS.productKey,
       ].includes(currentProduct.productKey);
-      if (!!doesBothCsJsExist && isCurrentProductCsJs && currentProduct?.route !== 'reports') {
+      if (!!doesBothCsJsExist && isCurrentProductCsJs && currentProduct?.route !== "reports") {
         setSelectedOption({
           ...CAREER_AND_JOB_SITE_IDENTIFIERS,
         });
@@ -141,8 +134,7 @@ const Sidebar = ({
       return true;
     } else return false;
   };
-  const isSMPViewUser =
-    checkJoveoUserfromEmail() || checkJoveoDemoUserFromEmail();
+  const isSMPViewUser = checkJoveoUserfromEmail() || checkJoveoDemoUserFromEmail();
 
   return (
     <SidebarContainer
@@ -179,9 +171,7 @@ const Sidebar = ({
                 onSelectExpandedOption={handleExpandedOptionsSelect}
               />
             ))}
-          {isSalesMediaPlannerRoute && (
-            <SideSMPOption isExpanded={shouldSidebarExpand} />
-          )}
+          {isSalesMediaPlannerRoute && <SideSMPOption isExpanded={shouldSidebarExpand} />}
           {!isSalesMediaPlannerRoute && isSMPViewUser ? (
             <MediaPlannerLOGOContainer>
               <Option
@@ -194,7 +184,7 @@ const Sidebar = ({
                   navigate({
                     pathname: "/media-planner",
                     search: urlSearchParams,
-                  })
+                  });
                 }}
               />
             </MediaPlannerLOGOContainer>

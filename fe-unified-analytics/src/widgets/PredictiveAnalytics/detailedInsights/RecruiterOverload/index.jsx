@@ -32,34 +32,31 @@ const RecruiterOverload = ({ data, config }) => {
         <Title text={config.title || ""} />
       </Header>
       <Body>
-        {
-          !!chartOptions && (
-            <ChartContainer>
-              <Chart options={chartOptions} />
-            </ChartContainer>
-          )
-        }
-        {
-          !!chartOptions && (
-            <LegendsContainer>
-              {
-                LEGENDS.map(legend => (
-                  <LegendItem key={legend.label}>
-                    <Bullet color={legend.color} />
-                    <LegendLabel>{legend.label}</LegendLabel>
-                    <LegendValue>{formatPredictiveMetrics({ value: data?.[0]?.[config.entityWithdrawalKey], column: "withdrawal" })}</LegendValue>
-                  </LegendItem>
-                ))
-              }
-            </LegendsContainer>
-          )
-        }
-        {
-          !chartOptions && <EmptyStateWithSVG />
-        }
+        {!!chartOptions && (
+          <ChartContainer>
+            <Chart options={chartOptions} />
+          </ChartContainer>
+        )}
+        {!!chartOptions && (
+          <LegendsContainer>
+            {LEGENDS.map((legend) => (
+              <LegendItem key={legend.label}>
+                <Bullet color={legend.color} />
+                <LegendLabel>{legend.label}</LegendLabel>
+                <LegendValue>
+                  {formatPredictiveMetrics({
+                    value: data?.[0]?.[config.entityWithdrawalKey],
+                    column: "withdrawal",
+                  })}
+                </LegendValue>
+              </LegendItem>
+            ))}
+          </LegendsContainer>
+        )}
+        {!chartOptions && <EmptyStateWithSVG />}
       </Body>
     </RecruiterOverloadContainer>
   );
-}
+};
 
 export default RecruiterOverload;

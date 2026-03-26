@@ -6,7 +6,7 @@ export const JobDetailsContainer = styled.div`
   display: flex;
   flex-direction: column;
   overflow-y: scroll;
-`
+`;
 export const EmptyContainer = styled.div`
   min-height: 70vh;
   display: flex;

@@ -10,7 +10,7 @@ import {
   MapContainer,
   TableContainer,
   TableWrapper,
-  EmptyContainer
+  EmptyContainer,
 } from "./styles";
 
 import { getColumns } from "./helpers";
@@ -24,7 +24,7 @@ import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState"
 import WidgetDownload from "../../../../../components/common/WidgetDownload";
 
 const DROPDOWN_STYLE = {
-  minWidth: "8rem"
+  minWidth: "8rem",
 };
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
@@ -32,16 +32,12 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   right: "auto",
   maxHeight: "30vh",
   zIndex: 3,
-  minWidth: "8rem"
+  minWidth: "8rem",
 };
 
 const METRIC_TYPES_FOR_MAP = ["number"];
 
-const ApplicantOverviewWidget = ({
-  data,
-  config,
-  onDownload,
-}) => {
+const ApplicantOverviewWidget = ({ data, config, onDownload }) => {
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [selectedMetric, setSelectedMetric] = useState(null);
   const [chartOptions, setChartOptions] = useState(null);
@@ -55,10 +51,10 @@ const ApplicantOverviewWidget = ({
   const metricOptions = useMemo(() => {
     const tableColumns = config?.tableConfig?.columns || [];
     return tableColumns
-      .filter(col => METRIC_TYPES_FOR_MAP.includes(col.type))
-      .map(col => ({
+      .filter((col) => METRIC_TYPES_FOR_MAP.includes(col.type))
+      .map((col) => ({
         key: col.key,
-        display: col.title
+        display: col.title,
       }));
   }, [config?.tableConfig?.columns]);
 
@@ -90,7 +86,7 @@ const ApplicantOverviewWidget = ({
           ...config.mapConfig,
           countryKey: config.mapConfig.countryKey,
           stateKey: config.mapConfig.stateKey,
-          hcKey: config.mapConfig.hcKey
+          hcKey: config.mapConfig.hcKey,
         };
 
         const filter = { key: selectedMetric.key, display: selectedMetric.display };
@@ -102,7 +98,7 @@ const ApplicantOverviewWidget = ({
             metric: filter,
             country: selectedCountry,
           },
-          containerWidth: containerRef.current?.clientWidth || 400
+          containerWidth: containerRef.current?.clientWidth || 400,
         });
 
         setChartOptions(res);
@@ -138,9 +134,7 @@ const ApplicantOverviewWidget = ({
     <ApplicantOverviewContainer ref={containerRef}>
       <Header>
         <TitleContainer>
-          {config?.showTitle && (
-            <Title text={config?.title || "Applicants overview by"} />
-          )}
+          {config?.showTitle && <Title text={config?.title || "Applicants overview by"} />}
           {/* {metricOptions?.length > 0 && (
             <Dropdown
               idKey="key"
@@ -193,7 +187,7 @@ const ApplicantOverviewWidget = ({
           {columns?.length > 0 && data?.length > 0 ? (
             <TableWrapper>
               <DataTable
-                data={data?.filter(item => !!item?.[config?.mapConfig?.stateKey])}
+                data={data?.filter((item) => !!item?.[config?.mapConfig?.stateKey])}
                 columns={columns}
                 headerOptionsEnabled={false}
                 isLoading={false}

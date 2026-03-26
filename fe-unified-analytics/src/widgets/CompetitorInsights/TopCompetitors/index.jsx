@@ -7,7 +7,7 @@ import {
   TableContainer,
   PaginationContainer,
   Footer,
-  Note
+  Note,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -20,16 +20,10 @@ import { getColumns, NOTE } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import Mixpanel from "../../../services/MixPanel";
 
-const TopCompetitorWidget = ({
-  config,
-  data,
-  filters,
-  onFilterChange,
-  onDownload,
-}) => {
+const TopCompetitorWidget = ({ config, data, filters, onFilterChange, onDownload }) => {
   const [sortSelection, setSortSelection] = useState(null);
-  const [page, setPage] = useState(1)
-  const [pageCount, setPageCount] = useState(0)
+  const [page, setPage] = useState(1);
+  const [pageCount, setPageCount] = useState(0);
 
   const columns = useMemo(() => {
     return getColumns(config, data);
@@ -59,52 +53,41 @@ const TopCompetitorWidget = ({
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         <FiltersContainer>
-          {
-            (!!config?.sortSelection) && (
-              <PerformanceFilters
-                options={config?.sortOptions}
-                selected={sortSelection}
-                onChange={onSortFilterChange}
-              />
-            )
-          }
-          {
-            (!!onDownload) && (
-              <WidgetDownload onDownload={onDownload} />
-            )
-          }
+          {!!config?.sortSelection && (
+            <PerformanceFilters
+              options={config?.sortOptions}
+              selected={sortSelection}
+              onChange={onSortFilterChange}
+            />
+          )}
+          {!!onDownload && <WidgetDownload onDownload={onDownload} />}
         </FiltersContainer>
       </Header>
-      {
-        !!columns?.length && (
-          <TableContainer>
-            <DataTable
-              data={data}
-              columns={columns}
-              headerOptionsEnabled={false}
-              sortingEnabled={false}
-              page={page}
-              onPageCountChange={(count) => {
-                setPageCount(count)
-                setPage(1)
-              }}
-            />
-          </TableContainer>
-        )
-      }
+      {!!columns?.length && (
+        <TableContainer>
+          <DataTable
+            data={data}
+            columns={columns}
+            headerOptionsEnabled={false}
+            sortingEnabled={false}
+            page={page}
+            onPageCountChange={(count) => {
+              setPageCount(count);
+              setPage(1);
+            }}
+          />
+        </TableContainer>
+      )}
       <Footer>
-        <Note><strong>Note: </strong>{NOTE}</Note>
-        {
-          (pageCount > 1 && !!data?.length) && (
-            <PaginationContainer>
-              <Pagination
-                pageCount={pageCount}
-                currentPage={page}
-                onPageChange={setPage}
-              />
-            </PaginationContainer>
-          )
-        }
+        <Note>
+          <strong>Note: </strong>
+          {NOTE}
+        </Note>
+        {pageCount > 1 && !!data?.length && (
+          <PaginationContainer>
+            <Pagination pageCount={pageCount} currentPage={page} onPageChange={setPage} />
+          </PaginationContainer>
+        )}
       </Footer>
     </TopCompetitorWidgetContainer>
   );

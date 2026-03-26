@@ -28,8 +28,7 @@ const RoadmapSidebarOptions = [
   {
     label: "Upcoming",
     value: "UPCOMING",
-    emptyStateText:
-      "No upcoming releases are currently planned. Check back later for updates!",
+    emptyStateText: "No upcoming releases are currently planned. Check back later for updates!",
     icon: "calendar-round",
     iconSelected: "calendar-round-filled",
   },
@@ -43,10 +42,13 @@ const RoadmapSidebarOptions = [
   },
 ];
 
-const Roadmap = ({ roadmapFeatures , roadmapIframeDetails, setRoadmapIframeDetails, setSeenRoadmapFeatures }) => {
-  const [selectedOption, setSelectedOption] = useState(
-    RoadmapSidebarOptions[0].value
-  );
+const Roadmap = ({
+  roadmapFeatures,
+  roadmapIframeDetails,
+  setRoadmapIframeDetails,
+  setSeenRoadmapFeatures,
+}) => {
+  const [selectedOption, setSelectedOption] = useState(RoadmapSidebarOptions[0].value);
   const roadmapIframeUrl = roadmapIframeDetails?.navigateUrl;
   const { mutateAsync: voteRoadmapFeature } = usePostRoadmapFeedback();
 
@@ -69,8 +71,8 @@ const Roadmap = ({ roadmapFeatures , roadmapIframeDetails, setRoadmapIframeDetai
           <RoadmapHeader>
             <RoadmapHeaderText>What’s new?</RoadmapHeaderText>
             <RoadmapSubHeaderText>
-              Stay ahead with our latest updates! Get a sneak peek at the
-              exciting new features and improvements we’re launching soon
+              Stay ahead with our latest updates! Get a sneak peek at the exciting new features and
+              improvements we’re launching soon
             </RoadmapSubHeaderText>
           </RoadmapHeader>
           <RoadmapBodyContainer>
@@ -99,9 +101,8 @@ const Roadmap = ({ roadmapFeatures , roadmapIframeDetails, setRoadmapIframeDetai
                     <EmptyStateHeader>No updates yet!</EmptyStateHeader>
                     <EmptyStateText>
                       {
-                        RoadmapSidebarOptions.find(
-                          (option) => option.value === selectedOption
-                        )?.emptyStateText
+                        RoadmapSidebarOptions.find((option) => option.value === selectedOption)
+                          ?.emptyStateText
                       }
                     </EmptyStateText>
                   </EmptyStateTextContainer>
@@ -113,13 +114,13 @@ const Roadmap = ({ roadmapFeatures , roadmapIframeDetails, setRoadmapIframeDetai
       )}
       {roadmapIframeUrl && (
         <IframeContainer>
-          <iframe 
-            src={roadmapIframeUrl} 
+          <iframe
+            src={roadmapIframeUrl}
             title="Roadmap"
-            style={{ 
-              width: '100%',
-              height: roadmapIframeDetails?.status === "UPCOMING" ? '100%' : 'calc(100vh - 3.5rem)',
-              border: 'none',
+            style={{
+              width: "100%",
+              height: roadmapIframeDetails?.status === "UPCOMING" ? "100%" : "calc(100vh - 3.5rem)",
+              border: "none",
             }}
           />
         </IframeContainer>

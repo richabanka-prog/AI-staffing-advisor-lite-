@@ -75,9 +75,15 @@ const RatingDistribution = ({ config, data }) => {
     <WidgetContainer>
       <Header>
         <TitleContainer>
-          {config?.showTitle !== false && <Title text={config?.title || "Post-Interview Satisfaction"} />}
+          {config?.showTitle !== false && (
+            <Title text={config?.title || "Post-Interview Satisfaction"} />
+          )}
           {!!config?.infoText && (
-            <Tooltip text={config?.infoText} position={config?.tooltipStyle?.position} tooltipStyle={config?.tooltipStyle}>
+            <Tooltip
+              text={config?.infoText}
+              position={config?.tooltipStyle?.position}
+              tooltipStyle={config?.tooltipStyle}
+            >
               <Icon name="info" height={14} width={14} />
             </Tooltip>
           )}
@@ -97,7 +103,9 @@ const RatingDistribution = ({ config, data }) => {
             <DistributionRow>
               {distribution.map((item) => {
                 const ratingValue = item?.rating ?? item?.label;
-                const ratingNumber = Number.isFinite(Number(ratingValue)) ? Number(ratingValue) : null;
+                const ratingNumber = Number.isFinite(Number(ratingValue))
+                  ? Number(ratingValue)
+                  : null;
                 const percentValue = toPercentage(item?.percentage ?? item?.percent ?? item?.value);
                 return (
                   <DistributionItem key={`${ratingValue}-${item?.label || ""}`}>

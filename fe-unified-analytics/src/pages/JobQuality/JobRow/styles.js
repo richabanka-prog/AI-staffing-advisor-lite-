@@ -24,8 +24,7 @@ export const RowContainer = styled.div`
   cursor: pointer;
 
   .JobRow__arrow {
-    transform: ${(props) =>
-    props.isOpen ? "rotate(90deg)" : "rotate(270deg)"};
+    transform: ${(props) => (props.isOpen ? "rotate(90deg)" : "rotate(270deg)")};
   }
 `;
 export const TitleContainer = styled.div`

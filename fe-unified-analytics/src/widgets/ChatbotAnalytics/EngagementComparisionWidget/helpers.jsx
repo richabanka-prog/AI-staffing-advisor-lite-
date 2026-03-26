@@ -1,13 +1,16 @@
-import React from 'react';
+import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import ChartTooltip from '../../../components/common/ChartTooltip';
+import ChartTooltip from "../../../components/common/ChartTooltip";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
-import { formatDateWithTimeFilter, parseDateToCurrentTimezone, parseSeconds, parseSecondsForLabel } from "../../../utils/dateHelpers";
+import {
+  formatDateWithTimeFilter,
+  parseDateToCurrentTimezone,
+  parseSeconds,
+  parseSecondsForLabel,
+} from "../../../utils/dateHelpers";
 
 const LabelText = ({ children }) => (
-  <p style={{ color: '#718096', fontSize: '0.8rem', fontWeight: 400 }}>
-    {children}
-  </p>
+  <p style={{ color: "#718096", fontSize: "0.8rem", fontWeight: 400 }}>{children}</p>
 );
 
 export const getBarChartData = ({ data, config, selectedMetric }) => {
@@ -15,7 +18,7 @@ export const getBarChartData = ({ data, config, selectedMetric }) => {
   const groupedData = data.reduce((acc, item) => {
     const channel = item?.[config.channelKey];
     const metricValue = item?.[selectedMetric?.key] || 0;
-    const weightValue = selectedMetric?.weightKey ? (item?.[selectedMetric.weightKey] || 0) : 1;
+    const weightValue = selectedMetric?.weightKey ? item?.[selectedMetric.weightKey] || 0 : 1;
 
     if (!acc[channel]) {
       acc[channel] = { sum: 0, count: 0, weightedSum: 0, totalWeight: 0 };
@@ -48,7 +51,7 @@ export const getBarChartData = ({ data, config, selectedMetric }) => {
       };
     })
     .sort((a, b) => b.value - a.value);
-}
+};
 
 export const getLineChartData = ({ data, config, selectedMetric }) => {
   // Group data by channel
@@ -62,7 +65,7 @@ export const getLineChartData = ({ data, config, selectedMetric }) => {
     }
     acc[channel].push({
       date: date,
-      value: metricValue
+      value: metricValue,
     });
     return acc;
   }, {});
@@ -72,17 +75,17 @@ export const getLineChartData = ({ data, config, selectedMetric }) => {
     name: channel,
     data: dataPoints
       .sort((a, b) => Date.parse(a.date) - Date.parse(b.date)) // Sort by date ascending
-      .map(point => ({
+      .map((point) => ({
         x: Date.parse(point.date),
-        y: point.value
-      }))
+        y: point.value,
+      })),
   }));
-}
+};
 
 export const constructBarChartOptions = ({ data, config, selectedMetric }) => {
   if (!config || !data?.length) return null;
 
-  const categories = data.map(item => item?.name.charAt(0).toUpperCase() + item?.name.slice(1));
+  const categories = data.map((item) => item?.name.charAt(0).toUpperCase() + item?.name.slice(1));
   const label = data?.[0]?.label || "";
   const yAxisType = selectedMetric?.type || "number";
 
@@ -112,8 +115,8 @@ export const constructBarChartOptions = ({ data, config, selectedMetric }) => {
       lineColor: "#CBD5E0",
       labels: {
         style: {
-          color: '#718096',
-          fontSize: '12px',
+          color: "#718096",
+          fontSize: "12px",
         },
       },
     },
@@ -122,8 +125,8 @@ export const constructBarChartOptions = ({ data, config, selectedMetric }) => {
         enabled: true,
         text: label,
         style: {
-          color: '#718096',
-          fontSize: '12px',
+          color: "#718096",
+          fontSize: "12px",
         },
       },
       lineWidth: 0,
@@ -131,15 +134,15 @@ export const constructBarChartOptions = ({ data, config, selectedMetric }) => {
       min: 0,
       labels: {
         style: {
-          textOverflow: 'none',
-          whiteSpace: 'nowrap',
-          color: '#718096',
-          fontSize: '12px',
+          textOverflow: "none",
+          whiteSpace: "nowrap",
+          color: "#718096",
+          fontSize: "12px",
         },
         formatter: function () {
           if (yAxisType === "time") return parseSecondsForLabel(this.value);
           if (yAxisType === "timeInSeconds") return parseSecondsForLabel(this.value);
-          if (yAxisType === "percentage") return `${this.value}%`
+          if (yAxisType === "percentage") return `${this.value}%`;
           return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0, 2);
         },
       },
@@ -157,13 +160,7 @@ export const constructBarChartOptions = ({ data, config, selectedMetric }) => {
           return formatNumberThousandSeparatedWithoutCurrency(this.y);
         })();
 
-        return renderToStaticMarkup(
-          <ChartTooltip
-            title={this.x}
-            label={label}
-            value={value}
-          />
-        );
+        return renderToStaticMarkup(<ChartTooltip title={this.x} label={label} value={value} />);
       },
     },
     plotOptions: {
@@ -173,9 +170,7 @@ export const constructBarChartOptions = ({ data, config, selectedMetric }) => {
           enabled: !!config.showDataLabels,
           useHTML: true,
           formatter: function () {
-            return renderToStaticMarkup(
-              <LabelText>{this.name}</LabelText>
-            );
+            return renderToStaticMarkup(<LabelText>{this.name}</LabelText>);
           },
         },
         borderRadius: 3,
@@ -184,7 +179,7 @@ export const constructBarChartOptions = ({ data, config, selectedMetric }) => {
       },
       series: {
         pointWidth: 25,
-      }
+      },
     },
     series: [
       {
@@ -192,27 +187,33 @@ export const constructBarChartOptions = ({ data, config, selectedMetric }) => {
         data: data.map((item, index) => ({
           name: item.name,
           y: item.value,
-          color: '#6E78D9'
-        }))
+          color: "#6E78D9",
+        })),
       },
     ],
   };
-}
+};
 
-export const constructLineChartOptions = ({ data, config, selectedMetric, selectedDayFilter, filters }) => {
+export const constructLineChartOptions = ({
+  data,
+  config,
+  selectedMetric,
+  selectedDayFilter,
+  filters,
+}) => {
   if (!data?.length || !config) return null;
 
   const yAxisType = selectedMetric?.type || "number";
   const timeFilter = {
     display: selectedDayFilter?.label || "Daily",
     key: selectedDayFilter?.key || "day",
-  }
+  };
   const weekStartDay = parseInt(filters?.weekStartDay || 1);
   // Transform data to series format with colors
   const series = data.map((item) => ({
     name: item.name.charAt(0).toUpperCase() + item.name.slice(1),
     data: item.data,
-    color: config.channelColors?.[item.name] || '#6E78D9',
+    color: config.channelColors?.[item.name] || "#6E78D9",
   }));
 
   return {
@@ -235,8 +236,8 @@ export const constructLineChartOptions = ({ data, config, selectedMetric, select
       lineColor: "rgba(0, 0, 0, 0.12)",
       labels: {
         style: {
-          color: '#718096',
-          fontSize: '12px',
+          color: "#718096",
+          fontSize: "12px",
         },
         formatter: function () {
           if (yAxisType === "time") return parseSecondsForLabel(this.value);
@@ -256,8 +257,8 @@ export const constructLineChartOptions = ({ data, config, selectedMetric, select
       tickLength: 0,
       labels: {
         style: {
-          color: '#718096',
-          fontSize: '12px',
+          color: "#718096",
+          fontSize: "12px",
         },
         useHTML: timeFilter?.display === "Weekly",
         formatter: function () {
@@ -270,7 +271,12 @@ export const constructLineChartOptions = ({ data, config, selectedMetric, select
             });
             return `${day} ${month}`;
           }
-          return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html", weekStartDay });
+          return formatDateWithTimeFilter({
+            value: this.value,
+            timeFilter,
+            returnType: "html",
+            weekStartDay,
+          });
         },
       },
     },
@@ -281,7 +287,7 @@ export const constructLineChartOptions = ({ data, config, selectedMetric, select
       formatter: function () {
         const formattedDate = formatDateWithTimeFilter({ value: this.x, timeFilter, weekStartDay });
 
-        const multiSeriesList = this.points.map(point => {
+        const multiSeriesList = this.points.map((point) => {
           let value;
           if (yAxisType === "time") {
             value = parseSeconds(point.y);
@@ -296,37 +302,34 @@ export const constructLineChartOptions = ({ data, config, selectedMetric, select
           return {
             label: point.series.name,
             value: value,
-            color: point.color
+            color: point.color,
           };
         });
 
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={formattedDate}
-            multiSeriesList={multiSeriesList}
-          />
+          <ChartTooltip title={formattedDate} multiSeriesList={multiSeriesList} />
         );
       },
     },
     legend: {
       enabled: true,
-      layout: 'horizontal',
-      align: 'center',
-      verticalAlign: 'bottom',
+      layout: "horizontal",
+      align: "center",
+      verticalAlign: "bottom",
       borderWidth: 0,
       itemStyle: {
-        color: '#718096',
-        fontSize: '12px',
-        fontWeight: 'normal'
+        color: "#718096",
+        fontSize: "12px",
+        fontWeight: "normal",
       },
     },
 
     plotOptions: {
       line: {
         marker: {
-          enabled: series.some(item => item.data?.length === 1),
+          enabled: series.some((item) => item.data?.length === 1),
           radius: 2,
-          symbol: 'circle',
+          symbol: "circle",
         },
         lineWidth: config?.strokeWidth || 2,
       },
@@ -338,4 +341,4 @@ export const constructLineChartOptions = ({ data, config, selectedMetric, select
     },
     series: series,
   };
-}
+};

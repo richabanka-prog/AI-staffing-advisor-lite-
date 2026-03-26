@@ -71,14 +71,9 @@ const tabOptionsStyle = () => {
   return css`
     padding: 0.5rem 1rem;
     background-color: #ffffff;
-    color: ${(props) =>
-      props.active ? "#283593" : props.disabled ? "#252F3F66" : "#252F3F"};
+    color: ${(props) => (props.active ? "#283593" : props.disabled ? "#252F3F66" : "#252F3F")};
     border-bottom: ${(props) =>
-      props.active
-        ? "2px solid #283593"
-        : props.disabled
-          ? "none"
-          : "2px solid #FFFFFF"};
+      props.active ? "2px solid #283593" : props.disabled ? "none" : "2px solid #FFFFFF"};
   `;
 };
 
@@ -108,9 +103,9 @@ const SourceAndFunnelWidget = ({
 
   const withdraws = useMemo(() => {
     if (!dataFunnel?.length || !configFunnel) return null;
-    return dataFunnel.find(
-      (item) => item[configFunnel.titleKey] === configFunnel.withdrawsKey
-    )?.[configFunnel.statKey];
+    return dataFunnel.find((item) => item[configFunnel.titleKey] === configFunnel.withdrawsKey)?.[
+      configFunnel.statKey
+    ];
   }, [dataFunnel, configFunnel]);
 
   const sourceMetrics = useMemo(() => {
@@ -202,7 +197,7 @@ const SourceAndFunnelWidget = ({
               onChange={handleSourceFilterChange}
               customOptionsContainerStyle={{
                 padding: "4px",
-                zIndex: "4"
+                zIndex: "4",
               }}
               customOptionStyle={{
                 gap: "0",
@@ -242,7 +237,9 @@ const SourceAndFunnelWidget = ({
         <Separator />
         <Body>
           <WidgetHeaderContainer funnel={true}>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", position: "relative" }}>
+            <div
+              style={{ display: "flex", alignItems: "center", gap: "0.5rem", position: "relative" }}
+            >
               <Title text={configFunnel?.title || ""} />
               <Icon
                 name="info"
@@ -251,23 +248,23 @@ const SourceAndFunnelWidget = ({
                 onMouseEnter={() => toggleHovering(true)}
                 onMouseLeave={() => toggleHovering(false)}
               />
-              {
-                isInfoHovering && (
-                  <>
-                    <IContainer>
-                      {filters?.upToDateParam === "yes" ? UP_TO_DATE_FUNNEL_INFO_TEXT : DATE_RANGE_FUNNEL_INFO_TEXT}
-                    </IContainer>
-                    <Arrow />
-                  </>
-                )
-              }
+              {isInfoHovering && (
+                <>
+                  <IContainer>
+                    {filters?.upToDateParam === "yes"
+                      ? UP_TO_DATE_FUNNEL_INFO_TEXT
+                      : DATE_RANGE_FUNNEL_INFO_TEXT}
+                  </IContainer>
+                  <Arrow />
+                </>
+              )}
             </div>
             <Checkbox
               label="Show missed events"
               checked={showBackfill}
               onClick={(e) => {
-                toggleBackfill(!showBackfill)
-                e.stopPropagation()
+                toggleBackfill(!showBackfill);
+                e.stopPropagation();
               }}
             />
           </WidgetHeaderContainer>
@@ -277,17 +274,15 @@ const SourceAndFunnelWidget = ({
               <InfoValue>{withdraws ? withdraws?.toLocaleString() : 0}</InfoValue>
             </InfoContainer>
           )}
-          {!!dataFunnel?.length &&
-            funnelStats?.length &&
-            !!funnelChartOptions && (
-              <Content>
-                {!!funnelChartOptions && (
-                  <ChartContainer>
-                    <Chart options={funnelChartOptions} />
-                  </ChartContainer>
-                )}
-              </Content>
-            )}
+          {!!dataFunnel?.length && funnelStats?.length && !!funnelChartOptions && (
+            <Content>
+              {!!funnelChartOptions && (
+                <ChartContainer>
+                  <Chart options={funnelChartOptions} />
+                </ChartContainer>
+              )}
+            </Content>
+          )}
           {!funnelChartOptions && <WidgetEmptyState />}
         </Body>
       </WidgetsBodyContainer>

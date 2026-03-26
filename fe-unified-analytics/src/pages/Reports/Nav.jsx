@@ -1,22 +1,18 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-const Nav = ({
-  to
-}) => {
-  const navigate = useNavigate()
+const Nav = ({ to }) => {
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!!to) {
       setTimeout(() => {
-        navigate(to)
-      }, 0)
+        navigate(to);
+      }, 0);
     }
-  }, [to])
+  }, [to]);
 
-  return (
-    <span />
-  );
-}
+  return <span />;
+};
 
 export default Nav;

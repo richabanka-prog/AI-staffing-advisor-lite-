@@ -23,8 +23,7 @@ const ConfigureSekleton = () => {
             Configure your media plan
           </Typography>
           <Typography variant="body1Medium" color="text.main">
-            Choose a performance goal to see real-time adjustments to your media
-            plan.
+            Choose a performance goal to see real-time adjustments to your media plan.
           </Typography>
         </Box>
         <Box
@@ -53,11 +52,7 @@ const ConfigureSekleton = () => {
             CONVERSION METRICS
           </Typography>
 
-          <Typography
-            variant="body2SemiBold"
-            color="text.main"
-            sx={{ flex: "60%", px: 3, py: 1 }}
-          >
+          <Typography variant="body2SemiBold" color="text.main" sx={{ flex: "60%", px: 3, py: 1 }}>
             PERFORMANCE GOALS
           </Typography>
         </Box>
@@ -241,9 +236,7 @@ const ConfigureSekleton = () => {
             <Skeleton variant="text" width={180} height={40} />
           </Box>
 
-          <Box
-            sx={{ display: "flex", justifyContent: "flex-end", gap: 2, p: 2 }}
-          >
+          <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 2, p: 2 }}>
             <Skeleton variant="text" width={60} height={40} />
             <Skeleton variant="text" width={60} height={40} />
           </Box>
@@ -262,9 +255,7 @@ const ConfigureSekleton = () => {
       >
         <Skeleton variant="text" width={180} height={40} />
 
-        <Box
-          sx={{ display: "flex", gap: 10, overflowX: "scroll", width: "100%" }}
-        >
+        <Box sx={{ display: "flex", gap: 10, overflowX: "scroll", width: "100%" }}>
           {/* Expected clicks */}
           <Box
             sx={{
@@ -278,11 +269,7 @@ const ConfigureSekleton = () => {
             <Skeleton variant="text" width={64} height={20} />
             <Skeleton variant="text" width={80} height={20} />
           </Box>
-          <Divider
-            orientation="vertical"
-            flexItem
-            sx={{ height: "48px", alignSelf: "center" }}
-          />
+          <Divider orientation="vertical" flexItem sx={{ height: "48px", alignSelf: "center" }} />
           {/* Expected applies */}
           <Box
             sx={{
@@ -296,11 +283,7 @@ const ConfigureSekleton = () => {
             <Skeleton variant="text" width={64} height={20} />
             <Skeleton variant="text" width={80} height={20} />
           </Box>
-          <Divider
-            orientation="vertical"
-            flexItem
-            sx={{ height: "48px", alignSelf: "center" }}
-          />
+          <Divider orientation="vertical" flexItem sx={{ height: "48px", alignSelf: "center" }} />
           {/* Expected CPA */}
           <Box
             sx={{
@@ -314,11 +297,7 @@ const ConfigureSekleton = () => {
             <Skeleton variant="text" width={64} height={20} />
             <Skeleton variant="text" width={80} height={20} />
           </Box>
-          <Divider
-            orientation="vertical"
-            flexItem
-            sx={{ height: "48px", alignSelf: "center" }}
-          />
+          <Divider orientation="vertical" flexItem sx={{ height: "48px", alignSelf: "center" }} />
           <Box
             sx={{
               display: "flex",
@@ -331,11 +310,7 @@ const ConfigureSekleton = () => {
             <Skeleton variant="text" width={64} height={20} />
             <Skeleton variant="text" width={80} height={20} />
           </Box>
-          <Divider
-            orientation="vertical"
-            flexItem
-            sx={{ height: "48px", alignSelf: "center" }}
-          />
+          <Divider orientation="vertical" flexItem sx={{ height: "48px", alignSelf: "center" }} />
           <Box
             sx={{
               display: "flex",
@@ -348,11 +323,7 @@ const ConfigureSekleton = () => {
             <Skeleton variant="text" width={64} height={20} />
             <Skeleton variant="text" width={80} height={20} />
           </Box>
-          <Divider
-            orientation="vertical"
-            flexItem
-            sx={{ height: "48px", alignSelf: "center" }}
-          />
+          <Divider orientation="vertical" flexItem sx={{ height: "48px", alignSelf: "center" }} />
           <Box
             sx={{
               display: "flex",

@@ -12,12 +12,7 @@ const EmptyTableResults = () => {
         p: 3,
       }}
     >
-      <Box
-        display={"flex"}
-        flexDirection={"column"}
-        alignItems={"center"}
-        gap={1}
-      >
+      <Box display={"flex"} flexDirection={"column"} alignItems={"center"} gap={1}>
         <EmptyTableSVG />
         <Typography
           variant="subtitle2SemiBold"

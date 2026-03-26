@@ -4,95 +4,85 @@ import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 const ADDITIONAL_FILTERS = [
   { globalKey: "category", localKey: "category" },
   { globalKey: "location", localKey: "location" },
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
-]
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+];
 
-const WIDGET_IDENTIFIER = "market_insights_gender_diversity"
+const WIDGET_IDENTIFIER = "market_insights_gender_diversity";
 
-export const buildQueryKey = ({
-  advancedFilterOptions = [],
-  filters,
-}) => {
+export const buildQueryKey = ({ advancedFilterOptions = [], filters }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
-  return [WIDGET_IDENTIFIER, filterMap]
-}
+  return [WIDGET_IDENTIFIER, filterMap];
+};
 
-export const buildPayload = ({
-  filters,
-  advancedFilterOptions = []
-}) => {
+export const buildPayload = ({ filters, advancedFilterOptions = [] }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
   return {
     filters: filterMap,
-  }
-}
+  };
+};
 
 export const buildFilterProps = ({ filters, config }) => {
-  const filterTargets = config?.filterTargets || []
+  const filterTargets = config?.filterTargets || [];
 
   const filterProps = filterTargets.reduce((acc, item) => {
     if (filters[item.globalKey]) {
-      acc[item.localKey] = filters[item.globalKey]
+      acc[item.localKey] = filters[item.globalKey];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
-  return filterProps
-}
+  return filterProps;
+};
 
 export const CONFIG = {
-  "showTitle": true,
-  "title": "Gender diversity",
-  "dataMap": [
+  showTitle: true,
+  title: "Gender diversity",
+  dataMap: [
     {
-      "label": "Male Candidates",
-      "key": "Men",
+      label: "Male Candidates",
+      key: "Men",
     },
     {
-      "label": "Female Candidates",
-      "key": "Women",
-    }
+      label: "Female Candidates",
+      key: "Women",
+    },
   ],
-  "colors": [
-    "#4DCFE1",
-    "#5C6BC0",
-    "#64B4F6"
-  ]
-}
+  colors: ["#4DCFE1", "#5C6BC0", "#64B4F6"],
+};
 export const GENDER_DIVERSITY_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
@@ -100,5 +90,5 @@ export const GENDER_DIVERSITY_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: BreakupChartWidget,
   downloadedFileName: "Gender Diversity",
-  config: CONFIG
-}
+  config: CONFIG,
+};

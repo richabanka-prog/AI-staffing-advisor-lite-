@@ -39,21 +39,15 @@ import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getCurrencyKey } from "../../../utils/helpers";
 import Mixpanel from "../../../services/MixPanel";
 
-const PublisherAnalysisWidget = ({
-  data,
-  config,
-  onDetailedInisights,
-  filters,
-  onDownload
-}) => {
+const PublisherAnalysisWidget = ({ data, config, onDetailedInisights, filters, onDownload }) => {
   const [compareOption, setCompareOption] = useState(null);
   const [initialDropdownSelectedOption, setInitialDropdownSelectedOption] = useState("");
 
   const currencyKey = getCurrencyKey(data);
 
   const parsedData = useMemo(() => {
-    return normalizeData(data, config, filters)
-  }, [data, config, filters?.metric])
+    return normalizeData(data, config, filters);
+  }, [data, config, filters?.metric]);
 
   useEffect(() => {
     if (config?.options?.length && !compareOption) {
@@ -63,9 +57,7 @@ const PublisherAnalysisWidget = ({
 
   useEffect(() => {
     if (!!parsedData?.length && !!filters?.metric) {
-      setInitialDropdownSelectedOption(
-        getInitialDropdownSelectedOptionValue(parsedData, filters)
-      );
+      setInitialDropdownSelectedOption(getInitialDropdownSelectedOptionValue(parsedData, filters));
     }
   }, [parsedData, filters?.metric]);
 
@@ -92,19 +84,8 @@ const PublisherAnalysisWidget = ({
           initialDropdownSelectedOption
         );
 
-        const circles = generateCircles(
-          normalisedData,
-          valueKey2,
-          currencyKey,
-          config
-        );
-        const legends = getLegends(
-          data,
-          config.publisherKey,
-          "value",
-          valueKey1,
-          config
-        );
+        const circles = generateCircles(normalisedData, valueKey2, currencyKey, config);
+        const legends = getLegends(data, config.publisherKey, "value", valueKey1, config);
         const options = constructChart(
           config,
           normalisedData,
@@ -132,34 +113,16 @@ const PublisherAnalysisWidget = ({
           valueKey1,
           valueKey2,
           config.publisherKey,
-          currencyKey,
+          currencyKey
         );
-        const circles = generateCircles(
-          normalisedData,
-          valueKey2,
-          currencyKey,
-          config
-        );
-        const legends = getLegends(
-          normalisedData,
-          config.publisherKey,
-          "value",
-          valueKey1,
-          config
-        );
+        const circles = generateCircles(normalisedData, valueKey2, currencyKey, config);
+        const legends = getLegends(normalisedData, config.publisherKey, "value", valueKey1, config);
         return { options, circles, legends };
       }
     }
 
     return null;
-  }, [
-    config,
-    parsedData,
-    compareOption,
-    initialDropdownSelectedOption,
-    currencyKey,
-    filters,
-  ]);
+  }, [config, parsedData, compareOption, initialDropdownSelectedOption, currencyKey, filters]);
 
   const getTrimmedText = useCallback((config, text) => {
     if (!text) {
@@ -172,114 +135,83 @@ const PublisherAnalysisWidget = ({
     <PublisherAnalysisContainer>
       <Header>
         <TitleContainer isMultiple={!!config?.isInitialDropdown}>
-          {
-            !!config?.showTitle && <Title text={config?.title} />
-          }
+          {!!config?.showTitle && <Title text={config?.title} />}
           <DropdownContainer>
-            {
-              (!!config?.isInitialDropdown && !!parsedData?.length) && (
-                <MultiSelectDropdown
-                  title={filters?.metric}
-                  options={getInitialDropdownOptions(parsedData, filters)}
-                  selected={initialDropdownSelectedOption}
-                  activeDropdown={true}
-                  onChange={(option) => {
-                    setInitialDropdownSelectedOption(option);
-                    Mixpanel.trackEvent("Compensation Performance Action", {
-                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "Publisher Analysis",
-                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "Programmatic Analytics",
-                      [MIXPANEL_ATTRIBUTES_KEY.CATEGORY_SELECTED]: option,
-                      [MIXPANEL_ATTRIBUTES_KEY.METRIC_SELECTED]: compareOption?.display,
-                    });
-                  }}
-                  placeholder={`Search by ${filters?.metric?.toLowerCase()}`}
-                  dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
-                  dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
-                  customOptionsContainerStyle={
-                    MULTISELECT_OPTIONS_CONTAINER_STYLE
-                  }
-                  idKey="value"
-                />
-              )}
-            {
-              (!!config?.optionSelection) && (
-                <Dropdown
-                  options={config?.options}
-                  idKey="label"
-                  valueKey="label"
-                  selected={compareOption}
-                  onChange={(option) => {
-                    setCompareOption(option);
-                    Mixpanel.trackEvent("Compensation Performance Action", {
-                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "Publisher Analysis",
-                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "Programmatic Analytics",
-                      [MIXPANEL_ATTRIBUTES_KEY.CATEGORY_SELECTED]: initialDropdownSelectedOption,
-                      [MIXPANEL_ATTRIBUTES_KEY.METRIC_SELECTED]: option?.display,
-                    });
-                  }}
-                  customOptionStyle={CUSTOM_OPTION_STYLE}
-                  className="Publisher__dropdown"
-                  dropdownButtonStyle={{ minWidth: "4rem" }}
-                  customOptionsContainerStyle={{ minWidth: "4rem", width: "100%" }}
-                />
-              )
-            }
+            {!!config?.isInitialDropdown && !!parsedData?.length && (
+              <MultiSelectDropdown
+                title={filters?.metric}
+                options={getInitialDropdownOptions(parsedData, filters)}
+                selected={initialDropdownSelectedOption}
+                activeDropdown={true}
+                onChange={(option) => {
+                  setInitialDropdownSelectedOption(option);
+                  Mixpanel.trackEvent("Compensation Performance Action", {
+                    [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "Publisher Analysis",
+                    [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]:
+                      config?.screenName || "Programmatic Analytics",
+                    [MIXPANEL_ATTRIBUTES_KEY.CATEGORY_SELECTED]: option,
+                    [MIXPANEL_ATTRIBUTES_KEY.METRIC_SELECTED]: compareOption?.display,
+                  });
+                }}
+                placeholder={`Search by ${filters?.metric?.toLowerCase()}`}
+                dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
+                dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
+                customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
+                idKey="value"
+              />
+            )}
+            {!!config?.optionSelection && (
+              <Dropdown
+                options={config?.options}
+                idKey="label"
+                valueKey="label"
+                selected={compareOption}
+                onChange={(option) => {
+                  setCompareOption(option);
+                  Mixpanel.trackEvent("Compensation Performance Action", {
+                    [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "Publisher Analysis",
+                    [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]:
+                      config?.screenName || "Programmatic Analytics",
+                    [MIXPANEL_ATTRIBUTES_KEY.CATEGORY_SELECTED]: initialDropdownSelectedOption,
+                    [MIXPANEL_ATTRIBUTES_KEY.METRIC_SELECTED]: option?.display,
+                  });
+                }}
+                customOptionStyle={CUSTOM_OPTION_STYLE}
+                className="Publisher__dropdown"
+                dropdownButtonStyle={{ minWidth: "4rem" }}
+                customOptionsContainerStyle={{ minWidth: "4rem", width: "100%" }}
+              />
+            )}
           </DropdownContainer>
         </TitleContainer>
-        {
-          (!!onDownload) && (
-            <WidgetDownload onDownload={onDownload} />
-          )
-        }
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Body>
-        {
-          (!!chartOptions?.legends?.length) && (
-            <LegendsContainer
-              isViewMore={!config?.viewMore}
-            >
-              {
-                chartOptions?.options &&
-                chartOptions?.legends?.map((legend) => (
-                  <LegendContainer
-                    key={legend.name}
-                    isViewMore={!config?.viewMore}
-                  >
-                    <Legend color={legend.color} />
-                    <Tooltip
-                      text={legend.name}
-                    >
-                      <LegendText>
-                        {getTrimmedText(config, legend.name)}
-                      </LegendText>
-                    </Tooltip>
-                  </LegendContainer>
-                ))
-              }
-            </LegendsContainer>
-          )
-        }
-        {
-          (chartOptions?.options && !!chartOptions?.circles?.length) && (
-            <div className="chart-container">
-              {
-                !!chartOptions && <Chart options={chartOptions.options} />
-              }
-              {
-                chartOptions?.options && chartOptions?.circles?.map((item) => item)
-              }
-            </div>
-          )
-        }
-        {
-          !chartOptions?.options && <WidgetEmptyState />
-        }
+        {!!chartOptions?.legends?.length && (
+          <LegendsContainer isViewMore={!config?.viewMore}>
+            {chartOptions?.options &&
+              chartOptions?.legends?.map((legend) => (
+                <LegendContainer key={legend.name} isViewMore={!config?.viewMore}>
+                  <Legend color={legend.color} />
+                  <Tooltip text={legend.name}>
+                    <LegendText>{getTrimmedText(config, legend.name)}</LegendText>
+                  </Tooltip>
+                </LegendContainer>
+              ))}
+          </LegendsContainer>
+        )}
+        {chartOptions?.options && !!chartOptions?.circles?.length && (
+          <div className="chart-container">
+            {!!chartOptions && <Chart options={chartOptions.options} />}
+            {chartOptions?.options && chartOptions?.circles?.map((item) => item)}
+          </div>
+        )}
+        {!chartOptions?.options && <WidgetEmptyState />}
       </Body>
       <Footer>
-        {
-          (!!config?.viewMore && !!chartOptions?.options) && (
-            <DetailedInsightsLink onClick={() => onDetailedInisights()} />
-          )}
+        {!!config?.viewMore && !!chartOptions?.options && (
+          <DetailedInsightsLink onClick={() => onDetailedInisights()} />
+        )}
       </Footer>
     </PublisherAnalysisContainer>
   );

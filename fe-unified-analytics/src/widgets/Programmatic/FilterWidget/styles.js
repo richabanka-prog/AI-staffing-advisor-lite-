@@ -39,12 +39,9 @@ export const Option = styled.div`
   color: #374151;
   font-weight: 500;
   font-size: 0.9rem;
-  padding: ${(props) =>
-    props.isRadioType ? "0.25rem 2rem 0.25rem 1.7rem" : "0.25rem 2rem"};
+  padding: ${(props) => (props.isRadioType ? "0.25rem 2rem 0.25rem 1.7rem" : "0.25rem 2rem")};
   border: ${(props) =>
-    props.isHiringFunnelViewMore
-      ? "0.5px solid var(--cool-gray-300, #E2E8F0)"
-      : "none"};
+    props.isHiringFunnelViewMore ? "0.5px solid var(--cool-gray-300, #E2E8F0)" : "none"};
 
   &.isDraging {
     border: 0.5px solid var(--cool-gray-300, #e2e8f0);

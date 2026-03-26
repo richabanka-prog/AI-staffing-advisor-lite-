@@ -1,12 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useShallow } from 'zustand/react/shallow';
-import {
-  isAfter,
-  isSameDay,
-  startOfMonth,
-  subMonths
-} from "date-fns";
+import { useShallow } from "zustand/react/shallow";
+import { isAfter, isSameDay, startOfMonth, subMonths } from "date-fns";
 
 import {
   JobQualityContainer,
@@ -29,7 +24,7 @@ import {
 import Icon from "../../components/common/Icon";
 import Title from "../../components/common/Title";
 import SearchBox from "../../components/common/SearchBox";
-import JobQualityWidget from "../../widgets/Programmatic/JobQualityWidget"
+import JobQualityWidget from "../../widgets/Programmatic/JobQualityWidget";
 import JobDetails from "./JobDetails";
 import ParameterVsScore from "./ParameterVsScore";
 import Modal from "../../components/common/Modal";
@@ -109,18 +104,22 @@ const JobQuality = () => {
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PROGRAMMATIC_IDENTIFIERS.productKey,
-    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PROGRAMMATIC_IDENTIFIERS.productKey })
+    dashboardId: getDashboardIdForProduct({
+      dashboards,
+      filters: globalFilters,
+      productId: PROGRAMMATIC_IDENTIFIERS.productKey,
+    }),
   });
 
   const combinedFilters = useMemo(() => {
     const date = globalFilters[GLOBAL_FILTER_KEYS.DATE];
     if (!Object.keys(globalFilters || {})?.length) return GLOBAL_FILTERS_INITIAL_VALUES;
-    let useOldNewTable = "OLD"
-    const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
+    let useOldNewTable = "OLD";
+    const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "");
     if (!!startDate) {
-      const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
+      const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3));
       if (isSameDay(startDate, threeMonthsAgo) || isAfter(startDate, threeMonthsAgo)) {
-        useOldNewTable = "NEW"
+        useOldNewTable = "NEW";
       }
     }
     return {
@@ -138,8 +137,8 @@ const JobQuality = () => {
       filters: { ...combinedFilters, groupFilter: groupFilter },
       widgetId: JOB_QUALITY_JOBS_AGGREGATED_WIDGET_IDENTIFIER,
       widgets: widgetList,
-      addAdditionalFilters: true
-    }),
+      addAdditionalFilters: true,
+    })
   );
 
   const {
@@ -151,8 +150,8 @@ const JobQuality = () => {
       filters: combinedFilters,
       widgetId: JOB_QUALITY_SCORE_WIDGET_IDENTIFIER,
       widgets: widgetList,
-      addAdditionalFilters: false
-    }),
+      addAdditionalFilters: false,
+    })
   );
 
   const {
@@ -164,8 +163,8 @@ const JobQuality = () => {
       filters: combinedFilters,
       widgetId: JOB_QUALITY_JOB_INSIGHTS_WIDGET_IDENTIFIER,
       widgets: widgetList,
-      addAdditionalFilters: false
-    }),
+      addAdditionalFilters: false,
+    })
   );
 
   const handleNavigateToHome = () => {
@@ -181,9 +180,8 @@ const JobQuality = () => {
     setExpandedJob(job);
     toggleGetScore(false);
     toggleJobExpansion(true);
-    Mixpanel.trackEvent('Job Details Page Opened', {
-      Job:
-        job?.[JOBS_BREAKDOWN_JOB_TITLE_KEY] || "",
+    Mixpanel.trackEvent("Job Details Page Opened", {
+      Job: job?.[JOBS_BREAKDOWN_JOB_TITLE_KEY] || "",
     });
   };
 
@@ -206,9 +204,9 @@ const JobQuality = () => {
 
   useEffect(() => {
     Mixpanel.trackEvent("Detailed Insights Opened", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: 'Quality of jobs',
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: "Quality of jobs",
     });
-  }, [])
+  }, []);
 
   useOnClickOutside(popupRef, () => {
     toggleBetaPopup(false);
@@ -238,9 +236,7 @@ const JobQuality = () => {
               lineHeight: "2.25rem",
             }}
           />
-          <BetaText
-            onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}
-          >
+          <BetaText onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}>
             beta
             <Icon name="info" alt="info" />
             {isBetaPopupExpanded && (
@@ -248,11 +244,7 @@ const JobQuality = () => {
                 <InfoContainer>
                   <InfoTitle>Beta feature</InfoTitle>
                   {BETA_TEXT[0]}
-                  <Link
-                    href={`mailto:${UNIFIED_ANALYTICS_FEEDBACK_EMAIL}`}
-                  >
-                    {BETA_TEXT[1]}
-                  </Link>
+                  <Link href={`mailto:${UNIFIED_ANALYTICS_FEEDBACK_EMAIL}`}>{BETA_TEXT[1]}</Link>
                 </InfoContainer>
                 <Arrow />
               </div>
@@ -269,9 +261,7 @@ const JobQuality = () => {
               className="Job-quality__SearchBox"
               onChange={setSearchQuery}
             />
-            <GroupFilter
-              onClick={() => toggleGroupDropdown(!isGroupDropdownOpen)}
-            >
+            <GroupFilter onClick={() => toggleGroupDropdown(!isGroupDropdownOpen)}>
               <Icon name="group" alt="group by" style={ICON_STYLE} />
               {`Group by: ${groupFilter}`}
               {isGroupDropdownOpen && (
@@ -292,9 +282,7 @@ const JobQuality = () => {
             widgets={widgetList}
             filters={combinedFilters}
             jobs={jobsAggregated?.filter((item) =>
-              item[groupFilter]
-                .toLocaleLowerCase()
-                .includes(searchQuery.toLocaleLowerCase())
+              item[groupFilter].toLocaleLowerCase().includes(searchQuery.toLocaleLowerCase())
             )}
             type={groupFilter}
             isLoading={isJobsAggregationLoading || isJobsAggregationIdle}
@@ -319,27 +307,20 @@ const JobQuality = () => {
           />
         </ScoreContainer>
       </ContentContainer>
-      {
-        isJobExpanded && (
-          <Modal onClose={() => toggleJobExpansion(false)}>
-            <Dialog onClose={() => toggleJobExpansion(false)}>
-              <JobOptimisation
-                job={expandedJob}
-                onClose={() => toggleJobExpansion(false)}
-              />
-            </Dialog>
-          </Modal>
-        )
-      }
-      {
-        isGetScoreExpanded && (
-          <ScoreModal
-            job={scoreJob}
-            onExpand={handleJobExpand}
-            onClose={() => toggleGetScore(false)}
-          />
-        )
-      }
+      {isJobExpanded && (
+        <Modal onClose={() => toggleJobExpansion(false)}>
+          <Dialog onClose={() => toggleJobExpansion(false)}>
+            <JobOptimisation job={expandedJob} onClose={() => toggleJobExpansion(false)} />
+          </Dialog>
+        </Modal>
+      )}
+      {isGetScoreExpanded && (
+        <ScoreModal
+          job={scoreJob}
+          onExpand={handleJobExpand}
+          onClose={() => toggleGetScore(false)}
+        />
+      )}
     </JobQualityContainer>
   );
 };

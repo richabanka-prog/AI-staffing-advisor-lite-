@@ -161,7 +161,7 @@ export const SCHEDULING_FUNNEL_WIDGETS = [
       config: HiringFunnelConfig,
     },
   ],
-]
+];
 
 export const ADOPTION_AND_SHOW_RATE_WIDGETS = [
   [
@@ -186,7 +186,7 @@ export const ADOPTION_AND_SHOW_RATE_WIDGETS = [
       config: ShowRateTrendConfig,
     },
   ],
-]
+];
 
 export const OUTCOMES_SLOTS_WIDGETS = [
   [
@@ -221,7 +221,7 @@ export const OUTCOMES_SLOTS_WIDGETS = [
       config: ReminderImpactChartConfig,
     },
   ],
-]
+];
 
 export const TABLE_WIDGET = [
   [

@@ -20,12 +20,12 @@ const Header = styled.div`
 const Title = styled.div`
   font-size: 16px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 const Subtitle = styled.div`
   font-size: 14px;
-  color: #64748B;
+  color: #64748b;
 `;
 
 const TableContainer = styled.div`
@@ -42,7 +42,7 @@ const Table = styled.table`
 `;
 
 const Thead = styled.thead`
-  border-bottom: 1px solid #E5E7EB;
+  border-bottom: 1px solid #e5e7eb;
 `;
 
 const Th = styled.th`
@@ -50,7 +50,7 @@ const Th = styled.th`
   padding: 0.75rem 0.5rem;
   font-size: 12px;
   font-weight: 600;
-  color: #64748B;
+  color: #64748b;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 `;
@@ -58,26 +58,26 @@ const Th = styled.th`
 const Tbody = styled.tbody``;
 
 const Tr = styled.tr`
-  border-bottom: 1px solid #F3F4F6;
-  
+  border-bottom: 1px solid #f3f4f6;
+
   &:last-child {
     border-bottom: none;
   }
-  
+
   &:hover {
-    background-color: #FAFAFA;
+    background-color: #fafafa;
   }
 `;
 
 const Td = styled.td`
   padding: 1rem 0.5rem;
   font-size: 14px;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 const RecruiterName = styled.div`
   font-weight: 500;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 const ProgressBarContainer = styled.div`
@@ -89,7 +89,7 @@ const ProgressBarContainer = styled.div`
 const ProgressBar = styled.div`
   flex: 1;
   height: 8px;
-  background-color: #F3F4F6;
+  background-color: #f3f4f6;
   border-radius: 4px;
   overflow: hidden;
   position: relative;
@@ -97,20 +97,20 @@ const ProgressBar = styled.div`
 
 const ProgressFill = styled.div`
   height: 100%;
-  background-color: ${props => {
+  background-color: ${(props) => {
     const percentage = props.percentage;
-    if (percentage >= 50) return '#DC2626';
-    if (percentage >= 30) return '#F59E0B';
-    return '#22C55E';
+    if (percentage >= 50) return "#DC2626";
+    if (percentage >= 30) return "#F59E0B";
+    return "#22C55E";
   }};
   border-radius: 4px;
   transition: width 0.3s ease;
-  width: ${props => props.percentage}%;
+  width: ${(props) => props.percentage}%;
 `;
 
 const ProgressText = styled.span`
   font-size: 12px;
-  color: #64748B;
+  color: #64748b;
   white-space: nowrap;
   min-width: 50px;
 `;
@@ -121,22 +121,32 @@ const BandwidthBadge = styled.span`
   font-size: 12px;
   font-weight: 600;
   text-transform: capitalize;
-  background-color: ${props => {
+  background-color: ${(props) => {
     switch (props.status) {
-      case 'overloaded': return '#FEF2F2';
-      case 'stretched': return '#FEF9E7';
-      case 'optimal': return '#F0FDF4';
-      case 'underutilized': return '#EFF6FF';
-      default: return '#F3F4F6';
+      case "overloaded":
+        return "#FEF2F2";
+      case "stretched":
+        return "#FEF9E7";
+      case "optimal":
+        return "#F0FDF4";
+      case "underutilized":
+        return "#EFF6FF";
+      default:
+        return "#F3F4F6";
     }
   }};
-  color: ${props => {
+  color: ${(props) => {
     switch (props.status) {
-      case 'overloaded': return '#991B1B';
-      case 'stretched': return '#92400E';
-      case 'optimal': return '#166534';
-      case 'underutilized': return '#1E40AF';
-      default: return '#4B5563';
+      case "overloaded":
+        return "#991B1B";
+      case "stretched":
+        return "#92400E";
+      case "optimal":
+        return "#166534";
+      case "underutilized":
+        return "#1E40AF";
+      default:
+        return "#4B5563";
     }
   }};
 `;
@@ -146,7 +156,7 @@ const EmptyState = styled.div`
   align-items: center;
   justify-content: center;
   flex: 1;
-  color: #64748B;
+  color: #64748b;
   font-size: 14px;
 `;
 
@@ -165,11 +175,11 @@ const RecruiterBandwidthWidget = ({ data }) => {
   }, [data]);
 
   const formatNameFromEmail = (email) => {
-    const namePart = email.split('@')[0].replace(/\./g, ' ');
+    const namePart = email.split("@")[0].replace(/\./g, " ");
     return namePart
-      .split(' ')
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(' ');
+      .split(" ")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
   };
 
   if (!recruiters.length) {
@@ -190,7 +200,7 @@ const RecruiterBandwidthWidget = ({ data }) => {
         <Title>Recruiter bandwidth & performance</Title>
         <Subtitle>Individual performance, capacity, and fulfillment tracking</Subtitle>
       </Header>
-      
+
       <TableContainer>
         <Table>
           <Thead>
@@ -205,16 +215,15 @@ const RecruiterBandwidthWidget = ({ data }) => {
           </Thead>
           <Tbody>
             {recruiters.map((recruiter, index) => {
-              const riskPercentage = recruiter.active_orders > 0 
-                ? (recruiter.high_risk_orders / recruiter.active_orders) * 100 
-                : 0;
-              
+              const riskPercentage =
+                recruiter.active_orders > 0
+                  ? (recruiter.high_risk_orders / recruiter.active_orders) * 100
+                  : 0;
+
               return (
                 <Tr key={index}>
                   <Td>
-                    <RecruiterName>
-                      {formatNameFromEmail(recruiter.recruiter_email)}
-                    </RecruiterName>
+                    <RecruiterName>{formatNameFromEmail(recruiter.recruiter_email)}</RecruiterName>
                   </Td>
                   <Td>
                     <ProgressBarContainer>

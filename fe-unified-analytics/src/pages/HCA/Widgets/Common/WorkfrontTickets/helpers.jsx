@@ -33,9 +33,7 @@ export const getLegends = ({ data, config }) => {
 
   return data.map((item, index) => {
     const value = item[config?.valueKey];
-    const percentage = formatNumberThousandSeparatedWithoutCurrency(
-      (value / total) * 100
-    );
+    const percentage = formatNumberThousandSeparatedWithoutCurrency((value / total) * 100);
     const formattedValue = formatData(value, currencyKey, config, "compact");
     return {
       color: colors[index % colors.length],
@@ -119,5 +117,4 @@ export const constructChart = ({ data, config }) => {
       },
     ],
   };
-
 };

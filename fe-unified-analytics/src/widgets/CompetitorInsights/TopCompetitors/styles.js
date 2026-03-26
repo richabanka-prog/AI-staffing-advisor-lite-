@@ -22,7 +22,7 @@ export const FiltersContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-`
+`;
 export const TableContainer = styled.div`
   background: #ffffff;
   border: 1px solid #e8eaee;
@@ -55,11 +55,11 @@ export const Footer = styled.div`
 export const Note = styled.p`
   font-size: 0.8rem;
   font-weight: 400;
-  color: #3D4759;
+  color: #3d4759;
 `;
 export const PaginationContainer = styled.div`
   display: flex;
   align-items: center;
   padding: 0 0.6rem;
   justify-self: flex-end;
-`
+`;

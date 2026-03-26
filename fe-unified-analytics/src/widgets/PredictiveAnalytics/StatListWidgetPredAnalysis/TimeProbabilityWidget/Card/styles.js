@@ -41,7 +41,7 @@ export const ValueRow = styled.div`
 `;
 
 export const Value = styled.h2`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 20px;
   font-weight: 600;
   margin: 0;
@@ -66,4 +66,3 @@ export const GraphImage = styled.img`
   height: 20px;
   object-fit: contain;
 `;
-

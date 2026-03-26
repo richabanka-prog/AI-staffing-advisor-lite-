@@ -20,7 +20,7 @@ const WIDGETS = [
         height: 1,
       },
       Component: OverviewWidget,
-      dataKey: "overview"
+      dataKey: "overview",
     },
     {
       widgetId: "team-performance-2",
@@ -29,7 +29,7 @@ const WIDGETS = [
         height: 1,
       },
       Component: SourcingSummaryWidget,
-      dataKey: "sourcing_summary"
+      dataKey: "sourcing_summary",
     },
     {
       widgetId: "team-performance-3",
@@ -38,7 +38,7 @@ const WIDGETS = [
         height: 1,
       },
       Component: QualityEngagement,
-      dataKey: "quality_and_engagement"
+      dataKey: "quality_and_engagement",
     },
   ],
   [
@@ -49,7 +49,7 @@ const WIDGETS = [
         height: 1,
       },
       Component: SourceComparison,
-      dataKey: "sourced_comparison"
+      dataKey: "sourced_comparison",
     },
   ],
   [
@@ -60,7 +60,7 @@ const WIDGETS = [
         height: 1,
       },
       Component: SourcingQuality,
-      dataKey: "sourcing_quality"
+      dataKey: "sourcing_quality",
     },
     {
       widgetId: "sourcer-performance-6",
@@ -69,7 +69,7 @@ const WIDGETS = [
         height: 1,
       },
       Component: BiasMonitor,
-      dataKey: "bias_monitor"
+      dataKey: "bias_monitor",
     },
   ],
   [
@@ -80,7 +80,7 @@ const WIDGETS = [
         height: 1,
       },
       Component: EngagementBreakdown,
-      dataKey: "engagement_breakdown"
+      dataKey: "engagement_breakdown",
     },
     {
       widgetId: "team-performance-10",
@@ -89,7 +89,7 @@ const WIDGETS = [
         height: 1,
       },
       Component: CompareByDepartment,
-      dataKey: "compare_by_department"
+      dataKey: "compare_by_department",
     },
   ],
   [
@@ -100,7 +100,7 @@ const WIDGETS = [
         height: 1,
       },
       Component: ChannelBreakdown,
-      dataKey: "channel_breakdown"
+      dataKey: "channel_breakdown",
     },
     {
       widgetId: "team-performance-12",
@@ -109,7 +109,7 @@ const WIDGETS = [
         height: 1,
       },
       Component: MissedOpportunities,
-      dataKey: "missed_talent_pool"
+      dataKey: "missed_talent_pool",
     },
   ],
   [
@@ -120,7 +120,7 @@ const WIDGETS = [
         height: 1,
       },
       Component: PipelineRiskAlerts,
-      dataKey: "pipeline_risk_alerts"
+      dataKey: "pipeline_risk_alerts",
     },
   ],
   [
@@ -131,18 +131,18 @@ const WIDGETS = [
         height: 1,
       },
       Component: PerformanceBreakdown,
-      dataKey: "performance_breakdown"
+      dataKey: "performance_breakdown",
     },
   ],
-]
+];
 
 export const getWidgets = (data) => {
   return WIDGETS.map((row) => {
     return row.map((widget) => {
       return {
         ...widget,
-        data: data[widget.dataKey]
-      }
-    })
-  })
-}
+        data: data[widget.dataKey],
+      };
+    });
+  });
+};

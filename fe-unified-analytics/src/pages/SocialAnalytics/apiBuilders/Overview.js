@@ -1,112 +1,107 @@
 import OverviewWidget from "../../../widgets/common/OverviewWidget";
 import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
-const ADDITIONAL_FILTERS = [
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
-]
+const ADDITIONAL_FILTERS = [{ globalKey: "useOldNewTable", localKey: "useOldNewTable" }];
 
-const WIDGET_IDENTIFIER = "social_overview"
+const WIDGET_IDENTIFIER = "social_overview";
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
-  return [WIDGET_IDENTIFIER, filterMap]
-}
+  return [WIDGET_IDENTIFIER, filterMap];
+};
 
-export const buildPayload = ({
-  filters,
-  advancedFilterOptions
-}) => {
+export const buildPayload = ({ filters, advancedFilterOptions }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
   return {
     filters: filterMap,
-  }
-}
+  };
+};
 
 export const buildFilterProps = ({ filters, config }) => {
-  const filterTargets = config?.filterTargets || []
+  const filterTargets = config?.filterTargets || [];
 
   const filterProps = filterTargets.reduce((acc, item) => {
     if (filters[item.globalKey]) {
-      acc[item.localKey] = filters[item.globalKey]
+      acc[item.localKey] = filters[item.globalKey];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
-  return filterProps
-}
+  return filterProps;
+};
 
 export const overviewConfig = {
-  "showTitle": true,
-  "title": "Overview",
-  "prevCurrentKey": "Prev Current",
-  "parseDiffFromPrevious": false,
-  "diffType": "normal",
-  "metrics": [
+  showTitle: true,
+  title: "Overview",
+  prevCurrentKey: "Prev Current",
+  parseDiffFromPrevious: false,
+  diffType: "normal",
+  metrics: [
     {
-      "title": "Impressions",
-      "key": "Impressions",
-      "icon": "eye-outlined",
-      "diffKey": "Impressions Diff",
-      "showDecimal": false
+      title: "Impressions",
+      key: "Impressions",
+      icon: "eye-outlined",
+      diffKey: "Impressions Diff",
+      showDecimal: false,
     },
     {
-      "title": "Clicks",
-      "key": "Clicks",
-      "icon": "clicks-outlined",
-      "diffKey": "Clicks Diff",
-      "showDecimal": false
+      title: "Clicks",
+      key: "Clicks",
+      icon: "clicks-outlined",
+      diffKey: "Clicks Diff",
+      showDecimal: false,
     },
     {
-      "title": "Conversions",
-      "key": "Conversions",
-      "icon": "cpc-orange",
-      "diffKey": "Conversions Diff",
-      "showDecimal": false
+      title: "Conversions",
+      key: "Conversions",
+      icon: "cpc-orange",
+      diffKey: "Conversions Diff",
+      showDecimal: false,
     },
     {
-      "title": "CTR",
-      "key": "CTR (%)",
-      "icon": "hires-blue",
-      "diffKey": "CTR Diff",
-      "showDecimal": true,
-      "type": "percentage"
+      title: "CTR",
+      key: "CTR (%)",
+      icon: "hires-blue",
+      diffKey: "CTR Diff",
+      showDecimal: true,
+      type: "percentage",
     },
-  ]
-}
+  ],
+};
 
 export const OVERVIEW_CONFIG_MAP = {
   buildFilterProps,
@@ -115,5 +110,5 @@ export const OVERVIEW_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: OverviewWidget,
   downloadedFileName: "Overview",
-  config: overviewConfig
-}
+  config: overviewConfig,
+};

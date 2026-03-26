@@ -12,7 +12,7 @@ HSMap(Highcharts);
 const MIN_COLOR = "#E8E8E8";
 
 const CUSTOM_MAPS = {
-  "India": {
+  India: {
     local: "/maps/in.json",
     highcharts: "https://code.highcharts.com/mapdata/countries/in/in-all-disputed.topo.json",
   },
@@ -49,13 +49,11 @@ export const getDefaultCountry = (countriesList, filters) => {
   }
 
   if (!!filters?.defaultCountry) {
-    const country = countriesList.find(country => country.display === filters.defaultCountry)
-    if (!!country) return country
+    const country = countriesList.find((country) => country.display === filters.defaultCountry);
+    if (!!country) return country;
   }
 
-  const usOption = countriesList.find(
-    (country) => country.display === "United States"
-  );
+  const usOption = countriesList.find((country) => country.display === "United States");
 
   if (!usOption) {
     return countriesList[0];
@@ -65,22 +63,22 @@ export const getDefaultCountry = (countriesList, filters) => {
 
 export const parseRawData = (data, config) => {
   if (!data?.length || !config) return [];
-  const filteredData = data.filter(item => !!item[config.stateKey]);
+  const filteredData = data.filter((item) => !!item[config.stateKey]);
   if (!config?.parseFromPrevious) return filteredData;
-  const currentData = filteredData.filter(item => item[config?.prevCurrentKey] === "Current");
+  const currentData = filteredData.filter((item) => item[config?.prevCurrentKey] === "Current");
   return currentData;
-}
+};
 
 const getCountryTopoJsonLink = (country) => {
-  const countryData = JOVEO_COUNTRIES_LIST.find(
-    (countryData) => countryData.name === country
-  );
+  const countryData = JOVEO_COUNTRIES_LIST.find((countryData) => countryData.name === country);
 
   // if (!!CUSTOM_MAPS[country]) {
   //   return CUSTOM_MAPS[country];
   // }
 
-  const localCacheLink = !!CUSTOM_MAPS[country] ? CUSTOM_MAPS[country].local : `/maps/${countryData.code.toLowerCase()}.json`;
+  const localCacheLink = !!CUSTOM_MAPS[country]
+    ? CUSTOM_MAPS[country].local
+    : `/maps/${countryData.code.toLowerCase()}.json`;
   const highchartsLink = `https://code.highcharts.com/mapdata/countries/${countryData.code.toLowerCase()}/${countryData.code.toLowerCase()}-all.topo.json`;
   const countryTopoJsonLink = !!CUSTOM_MAPS[country] ? CUSTOM_MAPS[country] : highchartsLink;
   return {
@@ -89,16 +87,12 @@ const getCountryTopoJsonLink = (country) => {
   };
 };
 
-const parseDataForCountry = ({
-  data,
-  config,
-  selection,
-  mapData,
-  filters
-}) => {
+const parseDataForCountry = ({ data, config, selection, mapData, filters }) => {
   const geometries = mapData.objects.default.geometries;
   const country = selection?.country?.display;
-  const metricKey = !config?.metricKey ? (selection?.metric?.key || filters?.metric) : config?.metricKey;
+  const metricKey = !config?.metricKey
+    ? selection?.metric?.key || filters?.metric
+    : config?.metricKey;
   return data
     .filter((item) => item[config.countryKey] === country)
     .map((item) => {
@@ -130,19 +124,13 @@ const parseDataForCountry = ({
     });
 };
 
-export const constructDemographicChart = async ({
-  data,
-  config,
-  selection,
-  filters
-}) => {
-  if (!data?.length || !config || !selection?.country) return null
-
+export const constructDemographicChart = async ({ data, config, selection, filters }) => {
+  if (!data?.length || !config || !selection?.country) return null;
 
   const isValid = (() => {
-    if (!selection?.metric && !config?.metricKey && !filters?.metric) return false
-    return true
-  })()
+    if (!selection?.metric && !config?.metricKey && !filters?.metric) return false;
+    return true;
+  })();
 
   if (!isValid) {
     return null;
@@ -150,15 +138,15 @@ export const constructDemographicChart = async ({
 
   const countryTopoJsonLinks = getCountryTopoJsonLink(selection?.country?.display);
 
-  let mapData = null
+  let mapData = null;
 
   try {
-    const localMapData = await fetch(countryTopoJsonLinks.local)
-    mapData = await localMapData.json()
+    const localMapData = await fetch(countryTopoJsonLinks.local);
+    mapData = await localMapData.json();
   } catch (error) {
-    console.error("Error fetching map data", error)
-    const highchartsMapData = await fetch(countryTopoJsonLinks.highcharts)
-    mapData = await highchartsMapData.json()
+    console.error("Error fetching map data", error);
+    const highchartsMapData = await fetch(countryTopoJsonLinks.highcharts);
+    mapData = await highchartsMapData.json();
   }
 
   const demographicData = parseDataForCountry({
@@ -166,7 +154,7 @@ export const constructDemographicChart = async ({
     config,
     selection,
     mapData,
-    filters
+    filters,
   });
 
   const colorAxisRequired = isColorAxisRequired(demographicData);
@@ -221,7 +209,11 @@ export const constructDemographicChart = async ({
           type: "standard",
         });
         return renderToStaticMarkup(
-          <ChartTooltip title={this.key} label={config?.metric || selection?.metric?.display || filters?.metric} value={value} />
+          <ChartTooltip
+            title={this.key}
+            label={config?.metric || selection?.metric?.display || filters?.metric}
+            value={value}
+          />
         );
       },
     },
@@ -296,10 +288,13 @@ export const getBannerText = ({ data, config, metricFilter, countryFilter }) => 
   if (!data?.length || !config || !metricFilter || !countryFilter) return "";
 
   const countryData = data.filter((item) => item[config.countryKey] === countryFilter.display);
-  const current = countryData.filter(item => item?.[config.prevCurrentKey] === "Current")
-  if (!current?.length) return ""
-  const noLocationData = current.filter(item => !item?.[config.hcKey]);
-  const noLocationDataCount = noLocationData.reduce((acc, item) => acc + item?.[metricFilter?.key] || 0, 0);
+  const current = countryData.filter((item) => item?.[config.prevCurrentKey] === "Current");
+  if (!current?.length) return "";
+  const noLocationData = current.filter((item) => !item?.[config.hcKey]);
+  const noLocationDataCount = noLocationData.reduce(
+    (acc, item) => acc + item?.[metricFilter?.key] || 0,
+    0
+  );
   if (noLocationDataCount === 0) return "";
-  return `There are ${noLocationDataCount} ${metricFilter?.display?.toLocaleLowerCase() || ""} with no location data mapped to them.`
-}
+  return `There are ${noLocationDataCount} ${metricFilter?.display?.toLocaleLowerCase() || ""} with no location data mapped to them.`;
+};

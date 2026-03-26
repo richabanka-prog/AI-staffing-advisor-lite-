@@ -35,8 +35,7 @@ const InsightSidebar = ({ onClose, params }) => {
       { id: params.get("accountId"), type: "ACCOUNT" },
     ];
 
-    const { id: entityId, type: entityType } =
-      entities.find((entity) => entity.id) || {};
+    const { id: entityId, type: entityType } = entities.find((entity) => entity.id) || {};
 
     return {
       account_id: params.get("accountId"),
@@ -72,56 +71,49 @@ const InsightSidebar = ({ onClose, params }) => {
             style={{ cursor: "pointer" }}
           />
         </InsightSidebarHeader>
-        {insights?.data &&
-          Object.keys(insights?.data).length > 0 &&
-          !isInsightsLoading && (
-            <InsightSidebarContent>
-              <InsightSidebarContentHeader>
-                Here are the Insights to improve your overall performance.
-              </InsightSidebarContentHeader>
-              {Object.keys(insights?.data).map((item) => {
-                const insightData = insights?.data[item];
-                const insightGroupName =
-                  insightData?.length > 0 && insightData[0]?.insightGroup;
-                return (
-                  <InsightContentContainer>
-                    <InsightContentTitle>
-                      {insightGroupName}
-                      <span className="vertical-line"></span>
-                    </InsightContentTitle>
-                    <InsightsContainer>
-                      {insightData.map((content) => {
-                        return (
-                          <InsightContentCard
-                            key={content.id}
-                            content={content}
-                            submitFeedback={postFeedback}
-                          />
-                        );
-                      })}
-                    </InsightsContainer>
-                  </InsightContentContainer>
-                );
-              })}
-            </InsightSidebarContent>
-          )}
-        {(!insights?.data || Object.keys(insights?.data).length === 0) &&
-          !isInsightsLoading && (
-            <InsightSidebarContent
-              style={{ justifyContent: "center", alignItems: "center" }}
-            >
-              <EmptyStateContainer>
-                <Icon name="no-updates-roadmap" alt="no-updates-roadmap" />
-                <EmptyStateTextContainer>
-                  <EmptyStateHeader>No insights</EmptyStateHeader>
-                  <EmptyStateText>
-                    There are no insights at the moment. Check back later for
-                    updates!
-                  </EmptyStateText>
-                </EmptyStateTextContainer>
-              </EmptyStateContainer>
-            </InsightSidebarContent>
-          )}
+        {insights?.data && Object.keys(insights?.data).length > 0 && !isInsightsLoading && (
+          <InsightSidebarContent>
+            <InsightSidebarContentHeader>
+              Here are the Insights to improve your overall performance.
+            </InsightSidebarContentHeader>
+            {Object.keys(insights?.data).map((item) => {
+              const insightData = insights?.data[item];
+              const insightGroupName = insightData?.length > 0 && insightData[0]?.insightGroup;
+              return (
+                <InsightContentContainer>
+                  <InsightContentTitle>
+                    {insightGroupName}
+                    <span className="vertical-line"></span>
+                  </InsightContentTitle>
+                  <InsightsContainer>
+                    {insightData.map((content) => {
+                      return (
+                        <InsightContentCard
+                          key={content.id}
+                          content={content}
+                          submitFeedback={postFeedback}
+                        />
+                      );
+                    })}
+                  </InsightsContainer>
+                </InsightContentContainer>
+              );
+            })}
+          </InsightSidebarContent>
+        )}
+        {(!insights?.data || Object.keys(insights?.data).length === 0) && !isInsightsLoading && (
+          <InsightSidebarContent style={{ justifyContent: "center", alignItems: "center" }}>
+            <EmptyStateContainer>
+              <Icon name="no-updates-roadmap" alt="no-updates-roadmap" />
+              <EmptyStateTextContainer>
+                <EmptyStateHeader>No insights</EmptyStateHeader>
+                <EmptyStateText>
+                  There are no insights at the moment. Check back later for updates!
+                </EmptyStateText>
+              </EmptyStateTextContainer>
+            </EmptyStateContainer>
+          </InsightSidebarContent>
+        )}
       </InsightSidebarContainer>
     </InsightOverlay>
   );

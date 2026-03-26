@@ -709,7 +709,7 @@ export const EventsDistributionConfig = {
     {
       display: "Cost per Lead",
       value: "costPerLead",
-    }
+    },
   ],
   filters: [
     {
@@ -743,212 +743,211 @@ export const EventsDistributionConfig = {
 };
 
 export const HiringFunnelData = [
-   {
-     Metric: "RSVPs",
-     SortBy: 0,
-     Values: 21525,
-     "Conversion from previous state": null,
-     "Drop from previous state": null,
-   },
-   {
-     Metric: "Attendees",
-     SortBy: 1,
-     Values: 18239,
-     "Conversion from previous state": "70.0%",
-     "Drop from previous state": "15%",
-   },
-   {
-     Metric: "Application start",
-     SortBy: 2,
-     Values: 14561,
-     "Conversion from previous state": "83.5%",
-     "Drop from previous state": "20%",
-   },
-   {
-     Metric: "Application finish",
-     SortBy: 3,
-     Values: 12737,
-     "Conversion from previous state": "67.3%",
-     "Drop from previous state": "12%",
-   },
-   {
-     Metric: "Interview",
-     SortBy: 4,
-     Values: 6498,
-     "Conversion from previous state": "20.0%",
-     "Drop from previous state": "48%",
-   },
-   {
-     Metric: "Hire",
-     SortBy: 5,
-     Values: 1475,
-     "Conversion from previous state": "10.6%",
-     "Drop from previous state": "77%",
-   },
- ];
- 
- export const HiringFunnelConfig = {
-   showTitle: true,
-   showLogScale: false,
-   title: "Event hiring funnel",
-   viewMore: true,
-   dataConfig: {
-     titleKey: "Metric",
-     statKey: "Values",
-     conversionKey: "Conversion from previous state",
-     dropKey: "Drop from previous state",
-   },
-   viewMoreDisabled: false
- };
+  {
+    Metric: "RSVPs",
+    SortBy: 0,
+    Values: 21525,
+    "Conversion from previous state": null,
+    "Drop from previous state": null,
+  },
+  {
+    Metric: "Attendees",
+    SortBy: 1,
+    Values: 18239,
+    "Conversion from previous state": "70.0%",
+    "Drop from previous state": "15%",
+  },
+  {
+    Metric: "Application start",
+    SortBy: 2,
+    Values: 14561,
+    "Conversion from previous state": "83.5%",
+    "Drop from previous state": "20%",
+  },
+  {
+    Metric: "Application finish",
+    SortBy: 3,
+    Values: 12737,
+    "Conversion from previous state": "67.3%",
+    "Drop from previous state": "12%",
+  },
+  {
+    Metric: "Interview",
+    SortBy: 4,
+    Values: 6498,
+    "Conversion from previous state": "20.0%",
+    "Drop from previous state": "48%",
+  },
+  {
+    Metric: "Hire",
+    SortBy: 5,
+    Values: 1475,
+    "Conversion from previous state": "10.6%",
+    "Drop from previous state": "77%",
+  },
+];
 
- 
- export const SourcePerformanceInsightData = [
-   {
-     Division: "Facebook",
-     Cost: 156,
-   },
-   {
-     Division: "Indeed",
-     Cost: 128,
-   },
-   {
-     Division: "LinkedIn",
-     Cost: 234,
-   },
-   {
-     Division: "Google Ads",
-     Cost: 189,
-   },
-   {
-     Division: "Organic",
-     Cost: 98,
-   },
- ];
- 
- export const SourcePerformanceInsightConfig = {
-   showTitle: true,
-   showSubtitle: true,
-   title: "Source performance for your Houston event",
-   colors: ["#6E78D9"],
-   barWidth: 20,
-   subTitle: `
+export const HiringFunnelConfig = {
+  showTitle: true,
+  showLogScale: false,
+  title: "Event hiring funnel",
+  viewMore: true,
+  dataConfig: {
+    titleKey: "Metric",
+    statKey: "Values",
+    conversionKey: "Conversion from previous state",
+    dropKey: "Drop from previous state",
+  },
+  viewMoreDisabled: false,
+};
+
+export const SourcePerformanceInsightData = [
+  {
+    Division: "Facebook",
+    Cost: 156,
+  },
+  {
+    Division: "Indeed",
+    Cost: 128,
+  },
+  {
+    Division: "LinkedIn",
+    Cost: 234,
+  },
+  {
+    Division: "Google Ads",
+    Cost: 189,
+  },
+  {
+    Division: "Organic",
+    Cost: 98,
+  },
+];
+
+export const SourcePerformanceInsightConfig = {
+  showTitle: true,
+  showSubtitle: true,
+  title: "Source performance for your Houston event",
+  colors: ["#6E78D9"],
+  barWidth: 20,
+  subTitle: `
      <span>Facebook: 234 RSVPs at $28 each vs LinkedIn: 67 RSVPs at $38 each. 
      Indeed adds 187 RSVPs at $24 cost.
      <span style="color: #6B7280; font-weight: 600; font-size: 14px;">Shift $800 LinkedIn→Facebook for 28-34 additional RSVPs.</span>`,
-   valueKey: "Cost",
-   columnKey: "Division",
-   orientation: "horizontal",
- };
+  valueKey: "Cost",
+  columnKey: "Division",
+  orientation: "horizontal",
+};
 
- export const TampaEventROIInsightData = [
-   {
-     Division: "Current Projection",
-     Cost: 156,
-   },
-   {
-     Division: "With $500 Boost",
-     Cost: 134,
-   }
- ];
- 
- export const TampaEventROIInsightConfig = {
-   showTitle: true,
-   showSubtitle: true,
-   title: "Houston event ROI projection & optimization",
-   colors: ["#83B2F9","#6E78D9"],
-   barWidth: 20,
-   subTitle: `
+export const TampaEventROIInsightData = [
+  {
+    Division: "Current Projection",
+    Cost: 156,
+  },
+  {
+    Division: "With $500 Boost",
+    Cost: 134,
+  },
+];
+
+export const TampaEventROIInsightConfig = {
+  showTitle: true,
+  showSubtitle: true,
+  title: "Houston event ROI projection & optimization",
+  colors: ["#83B2F9", "#6E78D9"],
+  barWidth: 20,
+  subTitle: `
      <span>Houston event projected 187-234 hires at $156-189 cost-per-hire. 
      <span style="color: #6B7280; font-weight: 600; font-size: 14px;">$500 Facebook boost</span> could generate 34-42 additional hires, 
      improving ROI to 4.7x while maintaining sub-$140 cost-per-hire.</span>`,
-   valueKey: "Cost",
-   columnKey: "Division",
-   orientation: "horizontal",
- };
+  valueKey: "Cost",
+  columnKey: "Division",
+  orientation: "horizontal",
+};
 
- export const EventPerformanceMomentumInsightData = [
-   {
-     Division: "Q2 2024",
-     Cost: 189,
-   },
-   {
-     Division: "Q3 2024",
-     Cost: 167,
-   },
-   {
-     Division: "Q4 2024",
-     Cost: 145,
-   },
-   {
-     Division: "Q1 2025",
-     Cost: 134,
-   },
-   {
-     Division: "Current",
-     Cost: 156,
-   }
- ];
- export const EventPerformanceMomentumInsightConfig = {
-   showTitle: true,
-   showSubtitle: true,
-   title: "Your event performance momentum",
-   colors: ["#388E3C"],
-   subTitle: `
+export const EventPerformanceMomentumInsightData = [
+  {
+    Division: "Q2 2024",
+    Cost: 189,
+  },
+  {
+    Division: "Q3 2024",
+    Cost: 167,
+  },
+  {
+    Division: "Q4 2024",
+    Cost: 145,
+  },
+  {
+    Division: "Q1 2025",
+    Cost: 134,
+  },
+  {
+    Division: "Current",
+    Cost: 156,
+  },
+];
+export const EventPerformanceMomentumInsightConfig = {
+  showTitle: true,
+  showSubtitle: true,
+  title: "Your event performance momentum",
+  colors: ["#388E3C"],
+  subTitle: `
      <span><span style="color: #6B7280; font-weight: 600; font-size: 14px;">Houston event (Aug 15)</span> shows strong momentum: 
      2156 RSVPs, 78% from Facebook ads. Projected 1389 attendees (64% show rate).
       Performance 31% above similar events in your portfolio.</span>`,
-   valueKey: "Cost",
-   columnKey: "Division",
-   orientation: "horizontal",
- };
+  valueKey: "Cost",
+  columnKey: "Division",
+  orientation: "horizontal",
+};
 
- export const EventBreakdownTableData = {
-   title: "Event breakdown",
-   columns: [
-     {
-       key: "Event name",
-       type: "textBold",
-     },
-     {
-       key: "Landing page",
-       type: "link",
-     },
-     {
-       key: "RSVPs",
-       type: "number",
-     },
-     {
-       key: "Type",
-       type: "text",
-     },
-     {
-       key: "Average cost (per source)",
-       type: "currencyWithTooltip",
-       tooltipText: "Facebook Ads $52<br>Indeed hiring Events $34<br>LinkedIn Ads $16" 
-     },
-     {
-       key: "Attended",
-       type: "number",
-     },
-     {
-       key: "Interviewed",
-       type: "number",
-     },
-     {
-       key: "Hired",
-       type: "number",
-     },
-   ],
-   rows: [
-     ["TX Nursing Summit", "/nursing-careers", 2156, "Online", "$34", 1389, 234, 187],
-     ["FL Health Fair", "/healthcare-opportunities", 1834, "Hiring", "$28", 1124, 189, 142],
-     ["Gulf Coast RN", "/rn-opportunities", 1567, "Mixer", "$31", 987, 167, 123],
-     ["Central TX Med", "/medical-careers", 2089, "Hiring", "$29", 1298, 223, 168],
-     ["NC Health Unite", "/health-unite", 1456, "Online", "$37", 892, 145, 108],
-     ["VA Health Expo", "/virginia-health", 1923, "Online", "$26", 1167, 198, 154],
-     ["TN Valley Fair", "/tennessee-health", 1634, "Hiring", "$33", 1023, 176, 132],
-     ["South Atlantic", "/south-atlantic-health", 2234, "Online", "$24", 1456, 267, 198],
-     ["Texas Regional Fair", "/texas-regional", 1198, "Mixer", "$42", 734, 123, 89],
-     ["Florida Coastal Event", "/florida-coastal", 987, "Mixer", "$38", 612, 98, 76],
-   ],
- };
+export const EventBreakdownTableData = {
+  title: "Event breakdown",
+  columns: [
+    {
+      key: "Event name",
+      type: "textBold",
+    },
+    {
+      key: "Landing page",
+      type: "link",
+    },
+    {
+      key: "RSVPs",
+      type: "number",
+    },
+    {
+      key: "Type",
+      type: "text",
+    },
+    {
+      key: "Average cost (per source)",
+      type: "currencyWithTooltip",
+      tooltipText: "Facebook Ads $52<br>Indeed hiring Events $34<br>LinkedIn Ads $16",
+    },
+    {
+      key: "Attended",
+      type: "number",
+    },
+    {
+      key: "Interviewed",
+      type: "number",
+    },
+    {
+      key: "Hired",
+      type: "number",
+    },
+  ],
+  rows: [
+    ["TX Nursing Summit", "/nursing-careers", 2156, "Online", "$34", 1389, 234, 187],
+    ["FL Health Fair", "/healthcare-opportunities", 1834, "Hiring", "$28", 1124, 189, 142],
+    ["Gulf Coast RN", "/rn-opportunities", 1567, "Mixer", "$31", 987, 167, 123],
+    ["Central TX Med", "/medical-careers", 2089, "Hiring", "$29", 1298, 223, 168],
+    ["NC Health Unite", "/health-unite", 1456, "Online", "$37", 892, 145, 108],
+    ["VA Health Expo", "/virginia-health", 1923, "Online", "$26", 1167, 198, 154],
+    ["TN Valley Fair", "/tennessee-health", 1634, "Hiring", "$33", 1023, 176, 132],
+    ["South Atlantic", "/south-atlantic-health", 2234, "Online", "$24", 1456, 267, 198],
+    ["Texas Regional Fair", "/texas-regional", 1198, "Mixer", "$42", 734, 123, 89],
+    ["Florida Coastal Event", "/florida-coastal", 987, "Mixer", "$38", 612, 98, 76],
+  ],
+};

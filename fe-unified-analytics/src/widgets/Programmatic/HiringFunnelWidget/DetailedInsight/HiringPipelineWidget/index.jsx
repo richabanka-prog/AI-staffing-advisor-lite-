@@ -8,7 +8,7 @@ import {
   StatTitle,
   StatValue,
   TableContainer,
-  EmptyStateContainer
+  EmptyStateContainer,
 } from "./styles";
 
 import Title from "../../../../../components/common/Title";
@@ -34,46 +34,47 @@ const HiringPipelineWidget = ({ data, config, filters, onDownload }) => {
     return parseStatsData({ data, config });
   }, [data, config]);
 
-  
   return (
     <HiringPipelineWidgetContainer>
-      {(config?.showTitle) && (
+      {config?.showTitle && (
         <Header>
           <Title text={config?.title || "Current hiring pipeline"} />
           {!!onDownload && <WidgetDownload onDownload={onDownload} />}
         </Header>
       )}
 
-      {!!tableData?.length && !!columns?.length && <ContentContainer>
-        {config?.stats?.show && stats?.length > 0 && (
-          <StatsContainer>
-            {stats.map((stat, index) => (
-              <StatCard key={index}>
-                <StatTitle>{stat.title}</StatTitle>
-                <StatValue>{stat.value}</StatValue>
-              </StatCard>
-            ))}
-          </StatsContainer>
-        )}
+      {!!tableData?.length && !!columns?.length && (
+        <ContentContainer>
+          {config?.stats?.show && stats?.length > 0 && (
+            <StatsContainer>
+              {stats.map((stat, index) => (
+                <StatCard key={index}>
+                  <StatTitle>{stat.title}</StatTitle>
+                  <StatValue>{stat.value}</StatValue>
+                </StatCard>
+              ))}
+            </StatsContainer>
+          )}
 
-        {tableData?.length > 0 && columns?.length > 0 && (
-          <TableContainer>
-            <DataTable
-              data={tableData}
-              columns={columns}
-              headerOptionsEnabled={false}
-              // page={page}
-              // onPageCountChange={(count) => {
-              //   setPageCount(count);
-              //   setPage(1);
-              // }}
-              tableAdditionalWidth={0}
-              sortingEnabled={false}
-            />
-          </TableContainer>
-        )}
-      </ContentContainer>}
-      {!tableData?.length || !columns?.length && <WidgetEmptyState />}
+          {tableData?.length > 0 && columns?.length > 0 && (
+            <TableContainer>
+              <DataTable
+                data={tableData}
+                columns={columns}
+                headerOptionsEnabled={false}
+                // page={page}
+                // onPageCountChange={(count) => {
+                //   setPageCount(count);
+                //   setPage(1);
+                // }}
+                tableAdditionalWidth={0}
+                sortingEnabled={false}
+              />
+            </TableContainer>
+          )}
+        </ContentContainer>
+      )}
+      {!tableData?.length || (!columns?.length && <WidgetEmptyState />)}
     </HiringPipelineWidgetContainer>
   );
 };

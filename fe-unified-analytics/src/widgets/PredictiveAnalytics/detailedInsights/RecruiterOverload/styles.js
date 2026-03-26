@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const RecruiterOverloadContainer = styled.div`
   background-color: #fff;
@@ -10,7 +10,7 @@ export const RecruiterOverloadContainer = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "2rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "2rem")};
 `;
 
 export const Header = styled.div`
@@ -24,8 +24,7 @@ export const Body = styled.div`
   flex: 1;
   height: 100%;
 `;
-export const ChartContainer = styled.div`
-`;
+export const ChartContainer = styled.div``;
 
 export const LegendsContainer = styled.div`
   display: flex;
@@ -43,13 +42,13 @@ export const LegendLabel = styled.span`
   font-weight: 400;
   color: #718096;
 `;
-export const Bullet = styled.div` 
+export const Bullet = styled.div`
   width: 10px;
   height: 4px;
-  background-color: ${props => props.color};
+  background-color: ${(props) => props.color};
 `;
 export const LegendValue = styled.span`
   font-size: 14px;
   font-weight: 400;
-  color: #3D4759;
+  color: #3d4759;
 `;

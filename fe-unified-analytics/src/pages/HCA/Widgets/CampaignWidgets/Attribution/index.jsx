@@ -78,9 +78,7 @@ const AttributionByWidget = ({ data, config }) => {
   return (
     <CompareContainer>
       <Header>
-        <TitleContainer>
-          {!!config?.showTitle && <Title text={config.title} />}
-        </TitleContainer>
+        <TitleContainer>{!!config?.showTitle && <Title text={config.title} />}</TitleContainer>
         <DropdownContainer>
           <Dropdown
             options={filters}

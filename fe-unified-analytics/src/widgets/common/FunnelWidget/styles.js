@@ -19,7 +19,7 @@ export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-`
+`;
 export const Body = styled.div`
   flex: 1;
 `;
@@ -45,7 +45,7 @@ export const Stats = styled.div`
   padding-bottom: 0;
   flex: 1 1 0%;
   gap: 0.3rem;
-  border-right: 1px solid #CBD5E0;
+  border-right: 1px solid #cbd5e0;
   text-align: left;
   &:last-child {
     border-right: 0px solid rgb(226, 232, 240);
@@ -76,12 +76,12 @@ export const Value = styled.span`
 export const Drop = styled.span`
   font-size: 0.8rem;
   font-weight: 400;
-  color: #6B7280;
+  color: #6b7280;
   word-break: break-all;
 `;
 export const Diff = styled.span`
   font-size: 0.8rem;
   font-weight: 400;
-  color: #6A7185;
+  color: #6a7185;
   word-break: break-all;
 `;

@@ -222,12 +222,10 @@ export const tableColumnsCampaign = [
           title={
             <Box sx={{ display: "flex", flexDirection: "column", gap: "4px" }}>
               <Typography variant="body2Regular" color="text.dark">
-                Original Jobs: Jobs from the original feed without title or
-                location changes
+                Original Jobs: Jobs from the original feed without title or location changes
               </Typography>
               <Typography variant="body2Regular" color="text.dark">
-                Expanded Jobs: AI-expanded jobs with optimised titles / broader
-                locations
+                Expanded Jobs: AI-expanded jobs with optimised titles / broader locations
               </Typography>
             </Box>
           }
@@ -359,8 +357,7 @@ export const tableColumnsPublisher = [
         <IrisTooltip
           title={
             <Typography variant="body2Regular" color="text.dark">
-              Publisher Quality Score: Measures the quality of a publisher’s
-              traffic and applicants
+              Publisher Quality Score: Measures the quality of a publisher’s traffic and applicants
             </Typography>
           }
         >

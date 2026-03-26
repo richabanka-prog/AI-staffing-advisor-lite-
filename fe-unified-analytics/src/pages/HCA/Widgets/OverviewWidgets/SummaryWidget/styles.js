@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const Container = styled.div`
   display: flex;
@@ -20,7 +20,7 @@ export const Header = styled.div`
 `;
 
 export const Title = styled.div`
-  color: #373F50;
+  color: #373f50;
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
@@ -43,7 +43,7 @@ export const MoreInsightsText = styled.div`
 export const Content = styled.div`
   display: flex;
   justify-content: space-between;
-  border-top: 1px solid #E2E6F1;
+  border-top: 1px solid #e2e6f1;
   padding: 2rem 2rem;
 `;
 
@@ -52,14 +52,14 @@ export const Column = styled.div`
 `;
 
 export const Value = styled.div`
-  color: #373F50;
+  color: #373f50;
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
 `;
 
 export const Label = styled.div`
-  color: #6A7185;
+  color: #6a7185;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;

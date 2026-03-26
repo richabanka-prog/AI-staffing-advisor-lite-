@@ -1,5 +1,8 @@
 import { isSameDay } from "date-fns";
-import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
+import {
+  GLOBAL_FILTER_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+} from "../../../../constants/AppConstants";
 import { FILL_PROBABILITY_LABEL_MAP, RISK_LABEL_MAP } from "../../constants";
 import {
   ACTIVE_JOBS_CONFIG_MAP,
@@ -20,8 +23,8 @@ const WIDGET_LOCAL_FILTERS = {
   breakdownByMetric: "risk",
   performanceAnalysisDimension: "client",
   sourceAndFunnelSourceType: "",
-  tableSourceType: "Sponsored"
-}
+  tableSourceType: "Sponsored",
+};
 
 export const WIDGETS_CONFIG_MAP = {
   [ACTIVE_JOBS_CONFIG_MAP.identifierKey]: ACTIVE_JOBS_CONFIG_MAP,
@@ -34,98 +37,132 @@ export const WIDGETS_CONFIG_MAP = {
   [BREAKDOWN_TABLE_CONFIG_MAP.identifierKey]: BREAKDOWN_TABLE_CONFIG_MAP,
   [HIRING_FUNNEL_CONFIG_MAP.identifierKey]: HIRING_FUNNEL_CONFIG_MAP,
   [ACTIVE_RECRUITERS_CONFIG_MAP.identifierKey]: ACTIVE_RECRUITERS_CONFIG_MAP,
-}
+};
 
 const getOptions = ({ field, parseField, suggestions, allSuggestions, advancedFilters }) => {
-  const doesFilterExist = advancedFilters?.some(filter => filter.field === field)
-  const isFirstFilter = advancedFilters?.findIndex(filter => filter.field === field) === 0
+  const doesFilterExist = advancedFilters?.some((filter) => filter.field === field);
+  const isFirstFilter = advancedFilters?.findIndex((filter) => filter.field === field) === 0;
   if (doesFilterExist && isFirstFilter) {
-    return [...new Set(allSuggestions?.[parseField || field])]?.map(item => ({ id: item, name: item, key: field, label: item.toLowerCase() })) || []
+    return (
+      [...new Set(allSuggestions?.[parseField || field])]?.map((item) => ({
+        id: item,
+        name: item,
+        key: field,
+        label: item.toLowerCase(),
+      })) || []
+    );
   }
-  return [...new Set(suggestions?.[parseField || field])]?.map(item => ({ id: item, name: item, key: field, label: item.toLowerCase() })) || []
-}
-
+  return (
+    [...new Set(suggestions?.[parseField || field])]?.map((item) => ({
+      id: item,
+      name: item,
+      key: field,
+      label: item.toLowerCase(),
+    })) || []
+  );
+};
 
 export const getAdvancedFilterOptions = ({ suggestions, allSuggestions, advancedFilters }) => {
-  if (!Object.keys(suggestions || {})?.length) return []
+  if (!Object.keys(suggestions || {})?.length) return [];
   return [
     {
       id: 1,
       name: "Client",
       field: "client",
-      options: getOptions({ field: "client", suggestions, allSuggestions, advancedFilters })
+      options: getOptions({ field: "client", suggestions, allSuggestions, advancedFilters }),
     },
     {
       id: 2,
       name: "Cost center",
       field: "costCenter",
-      options: getOptions({ field: "costCenter", suggestions, allSuggestions, advancedFilters })
+      options: getOptions({ field: "costCenter", suggestions, allSuggestions, advancedFilters }),
     },
     {
       id: 3,
       name: "Order category",
       field: "jobCategory",
-      options: getOptions({ field: "jobCategory", suggestions, allSuggestions, advancedFilters })
+      options: getOptions({ field: "jobCategory", suggestions, allSuggestions, advancedFilters }),
     },
     {
       id: 4,
       name: "Order type",
       field: "jobType",
-      options: getOptions({ field: "jobType", suggestions, allSuggestions, advancedFilters })
+      options: getOptions({ field: "jobType", suggestions, allSuggestions, advancedFilters }),
     },
     {
       id: 5,
       name: "Campaign",
       field: "campaign",
-      options: getOptions({ field: "campaign", suggestions, allSuggestions, advancedFilters })
+      options: getOptions({ field: "campaign", suggestions, allSuggestions, advancedFilters }),
     },
     {
       id: 6,
       name: "Job group",
       field: "jobGroup",
-      options: getOptions({ field: "jobGroup", suggestions, allSuggestions, advancedFilters })
+      options: getOptions({ field: "jobGroup", suggestions, allSuggestions, advancedFilters }),
     },
     {
       id: 7,
       name: "Source type",
       field: "sourceType",
-      options: ["Sponsored", "Non sponsored"].map(item => ({ id: item, name: item, key: "sourceType", label: item.toLowerCase() }))
+      options: ["Sponsored", "Non sponsored"].map((item) => ({
+        id: item,
+        name: item,
+        key: "sourceType",
+        label: item.toLowerCase(),
+      })),
     },
     {
       id: 8,
       name: "Source name",
       field: "sourceName",
-      options: getOptions({ field: "source", parseField: "sourceName", suggestions, allSuggestions, advancedFilters })
+      options: getOptions({
+        field: "source",
+        parseField: "sourceName",
+        suggestions,
+        allSuggestions,
+        advancedFilters,
+      }),
     },
     {
       id: 9,
       name: "Region",
       field: "region",
-      options: getOptions({ field: "region", suggestions, allSuggestions, advancedFilters })
+      options: getOptions({ field: "region", suggestions, allSuggestions, advancedFilters }),
     },
     {
       id: 10,
       name: "Branch",
       field: "branch",
-      options: getOptions({ field: "branch", suggestions, allSuggestions, advancedFilters })
+      options: getOptions({ field: "branch", suggestions, allSuggestions, advancedFilters }),
     },
     {
       id: 11,
       name: "Recruiter",
       field: "recruiter",
-      options: getOptions({ field: "recruiter", suggestions, allSuggestions, advancedFilters })
+      options: getOptions({ field: "recruiter", suggestions, allSuggestions, advancedFilters }),
     },
     {
       id: 12,
       name: "Risk level",
       field: "riskGroupLabel",
-      options: Object.entries(RISK_LABEL_MAP).map(([key, value]) => ({ id: key, name: key, key: "riskGroupLabel", label: value.label.toLowerCase().replace("_", " ") }))
+      options: Object.entries(RISK_LABEL_MAP).map(([key, value]) => ({
+        id: key,
+        name: key,
+        key: "riskGroupLabel",
+        label: value.label.toLowerCase().replace("_", " "),
+      })),
     },
     {
       id: 13,
       name: "Fill probability",
       field: "fillProbabilityLabel",
-      options: Object.entries(FILL_PROBABILITY_LABEL_MAP).map(([key, value]) => ({ id: key, name: key, key: "fillProbabilityLabel", label: value.label.toLowerCase() }))
+      options: Object.entries(FILL_PROBABILITY_LABEL_MAP).map(([key, value]) => ({
+        id: key,
+        name: key,
+        key: "fillProbabilityLabel",
+        label: value.label.toLowerCase(),
+      })),
     },
     {
       id: 14,
@@ -136,8 +173,13 @@ export const getAdvancedFilterOptions = ({ suggestions, allSuggestions, advanced
         { value: "2 Weeks", label: "7-15 days" },
         { value: "1 Month", label: "15-30 days" },
         { value: "2 Months", label: "30-60 days" },
-        { value: "More than 2 Months", label: "More than 60 days" }
-      ].map(item => ({ id: item.value, name: item.value, key: "timeToFillLabel", label: item.label.toLowerCase() }))
+        { value: "More than 2 Months", label: "More than 60 days" },
+      ].map((item) => ({
+        id: item.value,
+        name: item.value,
+        key: "timeToFillLabel",
+        label: item.label.toLowerCase(),
+      })),
     },
     // {
     //   id: 15,
@@ -149,22 +191,40 @@ export const getAdvancedFilterOptions = ({ suggestions, allSuggestions, advanced
       id: 16,
       name: "Zip",
       field: "zip",
-      options: getOptions({ field: "zip", parseField: "jobZip", suggestions, allSuggestions, advancedFilters })
+      options: getOptions({
+        field: "zip",
+        parseField: "jobZip",
+        suggestions,
+        allSuggestions,
+        advancedFilters,
+      }),
     },
     {
       id: 17,
       name: "Location",
       field: "city",
-      options: getOptions({ field: "city", parseField: "jobCity", suggestions, allSuggestions, advancedFilters })
+      options: getOptions({
+        field: "city",
+        parseField: "jobCity",
+        suggestions,
+        allSuggestions,
+        advancedFilters,
+      }),
     },
     {
       id: 18,
       name: "State",
       field: "state",
-      options: getOptions({ field: "state", parseField: "jobState", suggestions, allSuggestions, advancedFilters })
-    }
-  ]
-}
+      options: getOptions({
+        field: "state",
+        parseField: "jobState",
+        suggestions,
+        allSuggestions,
+        advancedFilters,
+      }),
+    },
+  ];
+};
 
 export const getAdvancedFilterSections = ({ advancedFilters }) => {
   const sections = [
@@ -172,112 +232,124 @@ export const getAdvancedFilterSections = ({ advancedFilters }) => {
       title: "Client details",
       options: [
         {
-          "title": "Client",
-          field: "client"
-        }
-      ]
+          title: "Client",
+          field: "client",
+        },
+      ],
     },
     {
       title: "Location",
       options: [
         {
-          "title": "Cost center",
+          title: "Cost center",
           field: "costCenter",
         },
         {
-          "title": "Region",
-          field: "region"
+          title: "Region",
+          field: "region",
         },
         {
-          "title": "Branch",
-          field: "branch"
+          title: "Branch",
+          field: "branch",
         },
         {
-          "title": "State",
-          field: "state"
+          title: "State",
+          field: "state",
         },
         {
-          "title": "Location",
-          field: "city"
+          title: "Location",
+          field: "city",
         },
         {
-          "title": "Zip",
-          field: "zip"
-        }
-      ]
+          title: "Zip",
+          field: "zip",
+        },
+      ],
     },
     {
       title: "Source",
-      "expandable": true,
+      expandable: true,
       options: [
         {
-          "title": "Source type",
+          title: "Source type",
           field: "sourceType",
-          "expandable": true,
-          "expandableOptions": [
+          expandable: true,
+          expandableOptions: [
             {
-              "name": "Sponsored",
+              name: "Sponsored",
               key: "sourceType",
-              label: "sponsored"
+              label: "sponsored",
             },
             {
-              "name": "Non sponsored",
+              name: "Non sponsored",
               key: "sourceType",
-              label: "non sponsored"
+              label: "non sponsored",
             },
-          ]
+          ],
         },
         // {
         //   "title": "Source name",
         //   field: "sourceName",
         // },
-      ]
+      ],
     },
     {
       title: "Order details",
       options: [
         {
-          "title": "Order type",
+          title: "Order type",
           field: "jobType",
         },
         {
-          "title": "Order category",
+          title: "Order category",
           field: "jobCategory",
         },
         {
-          "title": "Campaign",
+          title: "Campaign",
           field: "campaign",
         },
         {
-          "title": "Job group",
+          title: "Job group",
           field: "jobGroup",
         },
         {
-          "title": "Recruiter",
+          title: "Recruiter",
           field: "recruiter",
         },
-      ]
+      ],
     },
     {
       title: "Metrics",
       options: [
         {
-          "title": "Risk level",
-          "expandable": true,
+          title: "Risk level",
+          expandable: true,
           field: "riskGroupLabel",
-          "expandableOptions": Object.entries(RISK_LABEL_MAP).map(([key, value]) => ({ id: key, name: key, key: "riskGroupLabel", label: value.label.toLowerCase().replace("_", " ") }))
+          expandableOptions: Object.entries(RISK_LABEL_MAP).map(([key, value]) => ({
+            id: key,
+            name: key,
+            key: "riskGroupLabel",
+            label: value.label.toLowerCase().replace("_", " "),
+          })),
         },
         {
-          "title": "Fill probability",
+          title: "Fill probability",
           field: "fillProbabilityLabel",
           expandable: true,
-          expandableOptions: Object.entries(FILL_PROBABILITY_LABEL_MAP).map(([key, value]) => ({ id: key, name: key, key: "fillProbabilityLabel", label: value.label.toLowerCase() }))
+          expandableOptions: Object.entries(FILL_PROBABILITY_LABEL_MAP).map(([key, value]) => ({
+            id: key,
+            name: key,
+            key: "fillProbabilityLabel",
+            label: value.label.toLowerCase(),
+          })),
         },
         {
-          "title": "Time to fill",
+          title: "Time to fill",
           field: "timeToFillLabel",
           expandable: true,
-          expandableOptions: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More than 2 Months"].map(item => ({ id: item, name: item, key: "timeToFillLabel", label: item.toLowerCase() }))
+          expandableOptions: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More than 2 Months"].map(
+            (item) => ({ id: item, name: item, key: "timeToFillLabel", label: item.toLowerCase() })
+          ),
         },
         // {
         //   "title": "Overall health",
@@ -285,65 +357,68 @@ export const getAdvancedFilterSections = ({ advancedFilters }) => {
         //   expandable: true,
         //   expandableOptions: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "healthStatus", label: item.toLowerCase() }))
         // }
-      ]
+      ],
     },
-  ]
-  if (!advancedFilters?.length) return sections
+  ];
+  if (!advancedFilters?.length) return sections;
   return sections
-    .filter(section => {
-      const isFilterValid = section.options.every(option => advancedFilters.some(filter => filter.field === option.field))
-      return !isFilterValid
+    .filter((section) => {
+      const isFilterValid = section.options.every((option) =>
+        advancedFilters.some((filter) => filter.field === option.field)
+      );
+      return !isFilterValid;
     })
-    .map(filter => {
+    .map((filter) => {
       return {
         ...filter,
-        options: filter.options.filter(option => !advancedFilters.some(filter => filter.field === option.field))
-      }
-    })
-}
+        options: filter.options.filter(
+          (option) => !advancedFilters.some((filter) => filter.field === option.field)
+        ),
+      };
+    });
+};
 
 export const getLocalFilters = (campaigns) => {
   return {
     ...WIDGET_LOCAL_FILTERS,
-  }
-}
+  };
+};
 
 export const getOrderedWidgets = (widgets) => {
-  if (!widgets?.length) return []
-  const filteredWidgets = widgets
-    .filter(widget => {
-      const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
-      return !!map
-    })
-  const orderedWidgets = [
-    ...new Set(filteredWidgets.map(widget => widget.widgetPosition.row))
-  ]
+  if (!widgets?.length) return [];
+  const filteredWidgets = widgets.filter((widget) => {
+    const map = Object.keys(WIDGETS_CONFIG_MAP).find((key) => widget.widgetId.startsWith(key));
+    return !!map;
+  });
+  const orderedWidgets = [...new Set(filteredWidgets.map((widget) => widget.widgetPosition.row))]
     .sort((a, b) => a - b)
-    .map(row => {
+    .map((row) => {
       const columns = filteredWidgets
-        .filter(widget => widget.widgetPosition.row === row)
-        .map(widget => {
-          const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
+        .filter((widget) => widget.widgetPosition.row === row)
+        .map((widget) => {
+          const map = Object.keys(WIDGETS_CONFIG_MAP).find((key) =>
+            widget.widgetId.startsWith(key)
+          );
 
           return {
             ...widget,
             ...WIDGETS_CONFIG_MAP[map],
             widgetId: widget.widgetId,
-          }
-        })
-      return columns.sort((a, b) => a.widgetPosition.column - b.widgetPosition.column)
-    })
-  return orderedWidgets
-}
+          };
+        });
+      return columns.sort((a, b) => a.widgetPosition.column - b.widgetPosition.column);
+    });
+  return orderedWidgets;
+};
 
 export const buildPayload = ({
   filters,
   advancedFilterOptions,
   widgets = [],
   enabled = true,
-  suffix = ""
+  suffix = "",
 }) => {
-  const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey
+  const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey;
   const payload = Object.values(widgets).map((widget) => {
     if (!enabled) {
       return {
@@ -351,12 +426,16 @@ export const buildPayload = ({
         payload: null,
         apiIdentifier: widget?.widgetId,
         enabled,
-        suffix
-      }
+        suffix,
+      };
     }
-    const { dashboardId, filterId, ...filtersWithoutDb } = filters
-    const payload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions })
-    const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions, suffix })
+    const { dashboardId, filterId, ...filtersWithoutDb } = filters;
+    const payload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions });
+    const queryKey = widget?.buildQueryKey({
+      filters: filtersWithoutDb,
+      advancedFilterOptions,
+      suffix,
+    });
 
     return {
       queryKey,
@@ -365,64 +444,55 @@ export const buildPayload = ({
       enabled,
       suffix,
       productId,
-    }
-  })
+    };
+  });
 
   return payload;
-}
+};
 
 export const buildSuggestionsPayload = ({ filters, advancedFilters }) => {
-  if (!filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return null
-  const advFilters = advancedFilters
-    ?.reduce(
-      (acc, item) => ({
-        ...acc,
-        [item.field]: item.value,
-      }),
-      {}
-    );
+  if (!filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return null;
+  const advFilters = advancedFilters?.reduce(
+    (acc, item) => ({
+      ...acc,
+      [item.field]: item.value,
+    }),
+    {}
+  );
   return {
     filters: {
       [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.CLIENT_ID]: filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
-      ...advFilters
-    }
-  }
-}
+      ...advFilters,
+    },
+  };
+};
 
 export const buildDateRangePayload = ({ filters }) => {
-  if (!filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return null
+  if (!filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return null;
   return {
     filters: {
       [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.CLIENT_ID]: filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
       [GLOBAL_FILTER_KEYS.AGENCY_ID]: filters?.[GLOBAL_FILTER_KEYS.AGENCY_ID],
-    }
-  }
-}
+    },
+  };
+};
 
 export const getWidgetConfigBasedOnDate = (config, date, clientDateRange) => {
-  const maxDate = parseDateToCurrentTimezone(clientDateRange[0]?.["Max Date"])
+  const maxDate = parseDateToCurrentTimezone(clientDateRange[0]?.["Max Date"]);
 
-  const upToDateParam = (
-    isSameDay(
-      maxDate,
-      date[0]
-    ) && isSameDay(
-      maxDate,
-      date[1]
-    )
-  )
+  const upToDateParam = isSameDay(maxDate, date[0]) && isSameDay(maxDate, date[1]);
   if (upToDateParam) {
     return {
       ...config,
-      timelineView: true
-    }
+      timelineView: true,
+    };
   }
   return {
     ...config,
     title: config?.dynamicTitle ? `Average ${config?.title?.replace("Total", "")}` : config?.title,
-  }
-}
+  };
+};

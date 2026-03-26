@@ -1,19 +1,8 @@
 import React, { useEffect, useState } from "react";
-import {
-  useSearchParams,
-  Route,
-  Routes,
-  useLocation,
-  useNavigate,
-} from "react-router-dom";
+import { useSearchParams, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { mediaPlannerClient } from "../../helpers/axiosClient";
 import MarketInsightsSMP from "./pages/MarketInsights";
-import {
-  Box,
-  CircularProgress,
-  CssBaseline,
-  ThemeProvider,
-} from "@mui/material";
+import { Box, CircularProgress, CssBaseline, ThemeProvider } from "@mui/material";
 import { IrisTheme } from "@joveo/react-iris";
 import { useGlobalDataStore } from "../../stores/global";
 import { useShallow } from "zustand/react/shallow";
@@ -25,13 +14,12 @@ const MediaPlanner = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [isLoading, setIsLoading] = useState(true);
 
-  const { setSelectedSMPCustomerId, selectedSMPCustomerId } =
-    useGlobalDataStore(
-      useShallow((state) => ({
-        setSelectedSMPCustomerId: state.setSelectedSMPCustomerId,
-        selectedSMPCustomerId: state.selectedSMPCustomerId,
-      }))
-    );
+  const { setSelectedSMPCustomerId, selectedSMPCustomerId } = useGlobalDataStore(
+    useShallow((state) => ({
+      setSelectedSMPCustomerId: state.setSelectedSMPCustomerId,
+      selectedSMPCustomerId: state.selectedSMPCustomerId,
+    }))
+  );
 
   // Fetch first customer if we're at the base route
   useEffect(() => {

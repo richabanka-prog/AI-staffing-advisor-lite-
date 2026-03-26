@@ -2,10 +2,10 @@ import styled, { css } from "styled-components";
 
 export const LineChartWithProgressStatsWidgetContainer = styled.div`
   padding: 1.5rem;
-  background: #FFFFFF;
+  background: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "1rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "1rem")};
   height: 100%;
   flex: 1;
 `;
@@ -29,8 +29,8 @@ export const LabelText = styled.p`
 `;
 export const ChartContainer = styled.div`
   border-radius: 0.5rem;
-  border: 1px solid #EDF2F7;
-`
+  border: 1px solid #edf2f7;
+`;
 export const ChartScoreContainer = styled.div`
   display: flex;
   flex-direction: column;
@@ -42,9 +42,9 @@ export const ScoreText = styled.h3`
   color: #374151;
   font-weight: 700;
   font-size: 1.5rem;
-`
+`;
 export const ProgressBarContainer = styled.div`
   flex: 1;
   overflow-y: auto;
   padding: 1rem 1rem 1rem 0;
-`
+`;

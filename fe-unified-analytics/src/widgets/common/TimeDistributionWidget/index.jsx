@@ -28,13 +28,7 @@ const INDEED_CALLOUT_TEXT = [
   ", as Indeed does not provide us with statistics at the required granularity.",
 ];
 
-const TimeDistributionWidget = ({
-  data,
-  config,
-  filters,
-  onDetailedInisights,
-  onDownload
-}) => {
+const TimeDistributionWidget = ({ data, config, filters, onDetailedInisights, onDownload }) => {
   const [timeFilter, setTimeFilter] = useState(null);
 
   useEffect(() => {
@@ -46,18 +40,18 @@ const TimeDistributionWidget = ({
   const timeChartOptions = useMemo(() => {
     if (!!data?.length && !!config) {
       const isValid = (() => {
-        if (config.optionSelection && !!timeFilter) return true
-        if (!config.optionSelection && !!filters?.metric) return true
-        return false
-      })()
-      if (!isValid) return null
+        if (config.optionSelection && !!timeFilter) return true;
+        if (!config.optionSelection && !!filters?.metric) return true;
+        return false;
+      })();
+      if (!isValid) return null;
 
       return constructTimeChart({
         data,
         config,
         filter: timeFilter,
         filters,
-      })
+      });
     }
   }, [data, config, timeFilter, filters?.metric]);
 
@@ -74,29 +68,21 @@ const TimeDistributionWidget = ({
     <TimeDistributionContainer>
       <Header>
         <TitleContainer>
-          {
-            !!config?.showTitle && (
-              <TextContainer>
-                <Title text={config?.title || ""} />
-                {
-                  !!config?.showIndeedCallout && (
-                    <InfoPopup text={INDEED_CALLOUT_TEXT.join(" ")} />
-                  )
-                }
-              </TextContainer>
-            )
-          }
-          {
-            !!config?.optionSelection && (
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={config?.options}
-                selected={timeFilter}
-                onChange={onFilterChange}
-              />
-            )
-          }
+          {!!config?.showTitle && (
+            <TextContainer>
+              <Title text={config?.title || ""} />
+              {!!config?.showIndeedCallout && <InfoPopup text={INDEED_CALLOUT_TEXT.join(" ")} />}
+            </TextContainer>
+          )}
+          {!!config?.optionSelection && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={config?.options}
+              selected={timeFilter}
+              onChange={onFilterChange}
+            />
+          )}
         </TitleContainer>
         <DownloadContainer>
           <InfoPopup
@@ -104,27 +90,17 @@ const TimeDistributionWidget = ({
             className="GlobeIconTextContainer"
             icon="globe"
           />
-          {
-            (!!onDownload) && (
-              <WidgetDownload onDownload={onDownload} />
-            )
-          }
+          {!!onDownload && <WidgetDownload onDownload={onDownload} />}
         </DownloadContainer>
       </Header>
       <Body>
-        {
-          !timeChartOptions && <WidgetEmptyState />
-        }
-        {
-          !!timeChartOptions && <Chart options={timeChartOptions} />
-        }
+        {!timeChartOptions && <WidgetEmptyState />}
+        {!!timeChartOptions && <Chart options={timeChartOptions} />}
       </Body>
       <Footer>
-        {
-          config?.viewMore && !!timeChartOptions && (
-            <DetailedInsightsLink onClick={() => onDetailedInisights()} />
-          )
-        }
+        {config?.viewMore && !!timeChartOptions && (
+          <DetailedInsightsLink onClick={() => onDetailedInisights()} />
+        )}
       </Footer>
     </TimeDistributionContainer>
   );

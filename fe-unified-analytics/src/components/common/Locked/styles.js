@@ -40,13 +40,13 @@ export const ImageContainer = styled.div`
 `;
 
 export const Title = styled.h2`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 1.2rem;
   font-weight: 600;
 `;
 
 export const Text = styled.p`
-   color: #3D4759;
-    font-size: 0.9rem;
-    font-weight: 400;
+  color: #3d4759;
+  font-size: 0.9rem;
+  font-weight: 400;
 `;

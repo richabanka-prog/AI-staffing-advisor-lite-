@@ -1,7 +1,7 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const Container = styled.div`
-  background: #FFFFFF;
+  background: #ffffff;
   /* border: 1px solid #E2E8F0; */
   border-radius: 12px;
   padding: 20px 24px;
@@ -26,8 +26,7 @@ export const Content = styled.div`
   flex: 1;
 `;
 
-export const ChartContainer = styled.div`
-`;
+export const ChartContainer = styled.div``;
 
 export const Legend = styled.div`
   display: flex;
@@ -44,7 +43,7 @@ export const LegendItem = styled.div`
 export const LegendColor = styled.div`
   width: 19.07px;
   height: 8px;
-  background-color: ${props => props.color};
+  background-color: ${(props) => props.color};
   border-radius: 5px;
 `;
 
@@ -52,5 +51,5 @@ export const LegendText = styled.span`
   font-size: 14px;
   font-weight: 400;
   line-height: 1.43;
-  color: #6B7280;
-`; 
+  color: #6b7280;
+`;

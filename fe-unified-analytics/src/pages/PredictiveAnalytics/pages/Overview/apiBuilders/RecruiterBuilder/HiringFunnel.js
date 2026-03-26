@@ -136,17 +136,15 @@ export const CONFIG = {
   options: [
     {
       key: "Sponsored",
-      display: "Sponsored"
+      display: "Sponsored",
     },
     {
       key: "Non sponsored",
-      display: "Non sponsored"
+      display: "Non sponsored",
     },
   ],
-  filterTargets: [
-    { globalKey: "sourceAndFunnelSourceType", localKey: "source" },
-  ],
-  sourceUpdateKey: "sourceAndFunnelSourceType"
+  filterTargets: [{ globalKey: "sourceAndFunnelSourceType", localKey: "source" }],
+  sourceUpdateKey: "sourceAndFunnelSourceType",
 };
 
 export const RECRUITER_HIRING_FUNNEL_CONFIG_MAP = {
@@ -158,4 +156,3 @@ export const RECRUITER_HIRING_FUNNEL_CONFIG_MAP = {
   downloadedFileName: "RecruiterHiringFunnel",
   config: CONFIG,
 };
-

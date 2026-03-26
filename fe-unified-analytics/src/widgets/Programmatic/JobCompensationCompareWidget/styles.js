@@ -60,12 +60,12 @@ export const LegendsContainer = styled.div`
 
   .legend-text {
     margin-left: 0.5rem;
-    color:#475467;
+    color: #475467;
     font-size: 0.9rem;
     font-style: normal;
     font-weight: 400;
     white-space: nowrap;
-  overflow-x: scroll;
+    overflow-x: scroll;
     word-break: break-all;
   }
 `;

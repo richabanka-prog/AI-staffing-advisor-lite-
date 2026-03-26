@@ -6,17 +6,8 @@ import { Box, Typography } from "@mui/material";
 const EthnicDiversity = ({ data }) => {
   const isDataEmpty = !data || Object.keys(data ?? {}).length === 0;
   const ethnicCategories = Object.keys(data ?? {});
-  const ethnicCategoriesColors = [
-    "#525DC2",
-    "#82B2F9",
-    "#7CE0F0",
-    "#C5E08C",
-    "#EAD485",
-  ];
-  const totalCount = Object.values(data ?? {}).reduce(
-    (sum, count) => sum + count,
-    0
-  );
+  const ethnicCategoriesColors = ["#525DC2", "#82B2F9", "#7CE0F0", "#C5E08C", "#EAD485"];
+  const totalCount = Object.values(data ?? {}).reduce((sum, count) => sum + count, 0);
 
   const ethnicCategoriesData = ethnicCategories?.map((category, index) => ({
     color: ethnicCategoriesColors[index],

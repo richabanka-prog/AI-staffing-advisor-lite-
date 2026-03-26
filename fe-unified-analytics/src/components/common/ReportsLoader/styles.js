@@ -13,22 +13,22 @@ export const ReportsLoaderContainer = styled.div`
     height: 10rem;
     width: 10rem;
   }
-`
+`;
 export const ReportsImage = styled.img`
   height: 10rem;
   width: 10rem;
-`
+`;
 export const Title = styled.h2`
   font-size: 1rem;
   font-weight: 600;
-  color: #252F3F;
-`
+  color: #252f3f;
+`;
 export const Text = styled.span`
   font-size: 0.9rem;
   font-weight: 400;
-  color: #6B7280;
+  color: #6b7280;
   text-align: center;
-`
+`;
 export const DownloadReport = styled.button`
   background-color: #283593;
   border: none;
@@ -38,7 +38,7 @@ export const DownloadReport = styled.button`
   justify-content: center;
   align-items: center;
   margin-right: 1.5rem;
-  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
   transition: all 0.3s ease;
 
   .buttonTextContainer {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 import {
   Container,
@@ -15,10 +15,10 @@ import {
   Progress,
   InfoContainer,
   TitleContainer,
-} from './styles';
+} from "./styles";
 
-import Title from '../../../../components/common/Title';
-import Icon from '../../../../components/common/Icon';
+import Title from "../../../../components/common/Title";
+import Icon from "../../../../components/common/Icon";
 
 const QualityEngagement = ({ data }) => {
   const [isInfoHovering, toggleHovering] = useState("");
@@ -30,16 +30,15 @@ const QualityEngagement = ({ data }) => {
         <MetricSection>
           <TitleContainer>
             <MetricLabel>Qualified pipeline ratio</MetricLabel>
-            <Icon name="info"
+            <Icon
+              name="info"
               style={{ cursor: "pointer" }}
               onMouseEnter={() => toggleHovering("Qualified pipeline ratio")}
               onMouseLeave={() => toggleHovering("")}
             />
             {isInfoHovering === "Qualified pipeline ratio" && (
               <>
-                <InfoContainer>
-                  {data.qualified_pipeline_ratio.tooltip}
-                </InfoContainer>
+                <InfoContainer>{data.qualified_pipeline_ratio.tooltip}</InfoContainer>
               </>
             )}
           </TitleContainer>
@@ -48,7 +47,11 @@ const QualityEngagement = ({ data }) => {
               <MetricValue>
                 <Value>{data.qualified_pipeline_ratio.current_month}%</Value>
                 <Change>
-                  <Icon name={data.qualified_pipeline_ratio.last_month_delta > 0 ? "greenUp" : "redDown"} />
+                  <Icon
+                    name={
+                      data.qualified_pipeline_ratio.last_month_delta > 0 ? "greenUp" : "redDown"
+                    }
+                  />
                   <span>{data.qualified_pipeline_ratio.last_month_delta} from last month</span>
                 </Change>
               </MetricValue>
@@ -63,16 +66,15 @@ const QualityEngagement = ({ data }) => {
         <MetricSection>
           <TitleContainer>
             <MetricLabel>Engagement score</MetricLabel>
-            <Icon name="info"
+            <Icon
+              name="info"
               style={{ cursor: "pointer" }}
               onMouseEnter={() => toggleHovering("Engagement score")}
               onMouseLeave={() => toggleHovering("")}
             />
             {isInfoHovering === "Engagement score" && (
               <>
-                <InfoContainer>
-                  {data.engagement_score.tooltip}
-                </InfoContainer>
+                <InfoContainer>{data.engagement_score.tooltip}</InfoContainer>
               </>
             )}
           </TitleContainer>

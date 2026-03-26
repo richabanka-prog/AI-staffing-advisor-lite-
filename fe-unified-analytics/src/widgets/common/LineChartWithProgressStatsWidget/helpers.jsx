@@ -7,84 +7,77 @@ import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/hel
 import { formatDateForWidget, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
-const GREEN = "#89CB8C"
-const RED = "#F57850"
+const GREEN = "#89CB8C";
+const RED = "#F57850";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
   stops: [
     [0, GREEN],
     [1, RED],
-  ]
-}
+  ],
+};
 
 const isDataSame = (data) => {
-  return data.every((item, index, arr) => index > 0 ? item === arr[index - 1] : true)
-}
+  return data.every((item, index, arr) => (index > 0 ? item === arr[index - 1] : true));
+};
 
 const getChartColor = (data) => {
-  const value = data[0]
-  return value >= 70 ? GREEN : RED
-}
+  const value = data[0];
+  return value >= 70 ? GREEN : RED;
+};
 
 const parseScore = (data, config) => {
   if (config?.scoreType === "percentage") {
-    const value = data[config.scoreKey] * 100
-    return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`
+    const value = data[config.scoreKey] * 100;
+    return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`;
   }
-  return formatNumberThousandSeparatedWithoutCurrency(data[config.scoreKey], "standard", 0, 0)
-}
+  return formatNumberThousandSeparatedWithoutCurrency(data[config.scoreKey], "standard", 0, 0);
+};
 
 const parseProgressBarStats = (data, config) => {
   if (config?.type === "percentage") {
-    return Number(data?.[config.key])?.toFixed(2) * 100
+    return Number(data?.[config.key])?.toFixed(2) * 100;
   }
-  return formatNumberThousandSeparatedWithoutCurrency(
-    data?.[config.key],
-    "standard",
-    0,
-    0
-  )
-}
+  return formatNumberThousandSeparatedWithoutCurrency(data?.[config.key], "standard", 0, 0);
+};
 
 const parseProgressBarScale = (data, config) => {
-  const value = data?.[config.key]
-  if (typeof value !== "number") return "N/A"
+  const value = data?.[config.key];
+  if (typeof value !== "number") return "N/A";
 
   if (config?.type === "percentage") {
-    const value = data?.[config.key] * 100
-    return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`
+    const value = data?.[config.key] * 100;
+    return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`;
   }
-  return formatNumberThousandSeparatedWithoutCurrency(
-    data?.[config.key], "standard", 0, 0
-  )
-}
+  return formatNumberThousandSeparatedWithoutCurrency(data?.[config.key], "standard", 0, 0);
+};
 
 const parseChartValues = (data, config) => {
   if (config?.scoreType === "percentage") {
-    return parseFloat(Number(data?.[config.scoreKey]).toFixed(2) * 100)
+    return parseFloat(Number(data?.[config.scoreKey]).toFixed(2) * 100);
   }
-  return parseFloat(Number(data?.[config.scoreKey]).toFixed(2))
-}
+  return parseFloat(Number(data?.[config.scoreKey]).toFixed(2));
+};
 
 export const getScore = (data, config) => {
-  if (!data?.length || !config) return null
+  if (!data?.length || !config) return null;
 
   if (!config?.scoreParseType) {
-    const lastObj = data.at(-1)
+    const lastObj = data.at(-1);
     return {
       value: parseScore(lastObj, config),
-      label: config.scoreLabel
-    }
+      label: config.scoreLabel,
+    };
   }
   if (config?.scoreParseType === "sum") {
-    const sum = data?.reduce((acc, item) => acc + parseChartValues(item, config), 0)
+    const sum = data?.reduce((acc, item) => acc + parseChartValues(item, config), 0);
     return {
       value: formatNumberThousandSeparatedWithoutCurrency(sum, "standard", 0, 0),
-      label: config.scoreLabel
-    }
+      label: config.scoreLabel,
+    };
   }
-}
+};
 
 export const getProgressBarStats = (data, config) => {
   if (!data?.length || !config) return [];
@@ -179,15 +172,20 @@ export const constructChart = (data, config) => {
       },
     },
 
-    series: [{
-      name: config?.title,
-      data: data.map(item => ({
-        y: parseChartValues(item, config),
-        x: Date.parse(item?.[config.xAxisKey]),
-      })),
-      color: isDataSame(data.map(item => item?.[config.scoreKey]))
-        ? getChartColor(data.map(item => item?.[config.scoreKey]), config)
-        : gradient
-    }],
-  }
-}
+    series: [
+      {
+        name: config?.title,
+        data: data.map((item) => ({
+          y: parseChartValues(item, config),
+          x: Date.parse(item?.[config.xAxisKey]),
+        })),
+        color: isDataSame(data.map((item) => item?.[config.scoreKey]))
+          ? getChartColor(
+              data.map((item) => item?.[config.scoreKey]),
+              config
+            )
+          : gradient,
+      },
+    ],
+  };
+};

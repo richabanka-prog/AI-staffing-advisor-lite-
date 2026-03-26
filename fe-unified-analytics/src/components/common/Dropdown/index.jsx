@@ -17,13 +17,13 @@ const Dropdown = ({
   showSelected = true,
   isOpen = false,
   onChange,
-  onClose = () => { },
+  onClose = () => {},
   displayFormatter = (value) => value,
   customOptionsContainerStyle = {},
   customOptionStyle = {},
   dropdownButtonStyle = {},
   style,
-  disabled = false
+  disabled = false,
 }) => {
   const [isDropdownActive, toggleDropdown] = useState(false);
   const wrapperRef = useRef(null);
@@ -31,9 +31,7 @@ const Dropdown = ({
   const displayValue = useMemo(() => {
     if (!!selected && !!options?.length) {
       return (
-        options.find((option) => option[valueKey] === selected[valueKey])?.[
-        valueKey
-        ] || placeholder
+        options.find((option) => option[valueKey] === selected[valueKey])?.[valueKey] || placeholder
       );
     }
     return placeholder;

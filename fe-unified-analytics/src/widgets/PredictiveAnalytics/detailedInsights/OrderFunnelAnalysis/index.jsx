@@ -35,11 +35,8 @@ const OrderFunnelAnalysis = ({ data, config }) => {
   }, [data]);
 
   const stats = useMemo(
-    () =>
-      sortedData?.length && config
-        ? constructStats({ data: sortedData, config })
-        : [],
-    [sortedData, config],
+    () => (sortedData?.length && config ? constructStats({ data: sortedData, config }) : []),
+    [sortedData, config]
   );
 
   const chartOptions = useMemo(
@@ -52,7 +49,7 @@ const OrderFunnelAnalysis = ({ data, config }) => {
             showMissedEvents,
           })
         : null,
-    [sortedData, config, showMissedEvents],
+    [sortedData, config, showMissedEvents]
   );
 
   const statWidth = stats?.length ? chartWidth / stats.length : 0;
@@ -77,14 +74,9 @@ const OrderFunnelAnalysis = ({ data, config }) => {
 
       <Body>
         {stats?.length > 0 && (
-          <StatsContainer
-            style={{ width: chartWidth ? `${chartWidth}px` : "100%" }}
-          >
+          <StatsContainer style={{ width: chartWidth ? `${chartWidth}px` : "100%" }}>
             {stats.map((stat) => (
-              <Stats
-                key={stat.title}
-                style={{ width: statWidth ? `${statWidth}px` : undefined }}
-              >
+              <Stats key={stat.title} style={{ width: statWidth ? `${statWidth}px` : undefined }}>
                 <span
                   style={{
                     fontSize: 14,

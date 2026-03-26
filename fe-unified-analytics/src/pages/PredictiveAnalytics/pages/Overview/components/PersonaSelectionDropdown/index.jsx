@@ -14,10 +14,10 @@ const DropdownButton = styled.button`
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #E8EAF6;
+  background: #e8eaf6;
   padding: 8px 12px;
   border-radius: 8px;
-  color: #303F9F;
+  color: #303f9f;
   border: none;
   cursor: pointer;
   font-size: 14px;
@@ -28,13 +28,13 @@ const DropdownButton = styled.button`
   justify-content: space-between;
 
   &:hover {
-    background: #C5CAE9;
+    background: #c5cae9;
   }
 
   svg {
     margin-left: auto;
     transition: transform 0.2s ease;
-    transform: ${props => props.isOpen ? 'rotate(180deg)' : 'rotate(0deg)'};
+    transform: ${(props) => (props.isOpen ? "rotate(180deg)" : "rotate(0deg)")};
   }
 `;
 
@@ -55,8 +55,8 @@ const AvatarCircle = styled.div`
   justify-content: center;
   font-weight: 600;
   font-size: 11px;
-  color: #4C1D95;
-  background-color: #C7D2FE;
+  color: #4c1d95;
+  background-color: #c7d2fe;
   flex-shrink: 0;
 `;
 
@@ -77,7 +77,7 @@ const UserTypeLabel = styled.span`
 const UserNameDisplay = styled.span`
   font-size: 13px;
   font-weight: 600;
-  color: #303F9F;
+  color: #303f9f;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -110,7 +110,7 @@ const SearchBox = styled.input`
   transition: border-color 0.2s ease;
 
   &:focus {
-    border-color: #5E72E4;
+    border-color: #5e72e4;
   }
 
   &::placeholder {
@@ -145,8 +145,8 @@ const UserTypeOption = styled.div`
 `;
 
 const SubOptionsContainer = styled.div`
-  display: ${props => props.$isVisible ? 'block' : 'none'};
-  position: fixed;  /* Changed to fixed for better positioning */
+  display: ${(props) => (props.$isVisible ? "block" : "none")};
+  position: fixed; /* Changed to fixed for better positioning */
   background: white;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
@@ -155,7 +155,7 @@ const SubOptionsContainer = styled.div`
   overflow-y: auto;
   min-width: 280px;
   max-width: 320px;
-  z-index: 10001;  /* Higher z-index */
+  z-index: 10001; /* Higher z-index */
   padding: 4px 0;
   max-height: 324px;
 `;
@@ -216,19 +216,19 @@ const getInitials = (name) => {
 };
 
 const formatNameFromEmail = (email) => {
-  const namePart = email.split('@')[0].replace(/\./g, ' ');
+  const namePart = email.split("@")[0].replace(/\./g, " ");
   return namePart
-    .split(' ')
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
+    .split(" ")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
 };
 
-const PersonaSelectionDropdown = ({ 
-  recruiters = [], 
+const PersonaSelectionDropdown = ({
+  recruiters = [],
   managers = [],
-  onSelect, 
-  selectedPersonaType, 
-  selectedPersona 
+  onSelect,
+  selectedPersonaType,
+  selectedPersona,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [expandedPersonaType, setExpandedPersonaType] = useState(null);
@@ -249,10 +249,10 @@ const PersonaSelectionDropdown = ({
   // Format recruiters data
   const formattedRecruiters = useMemo(() => {
     return recruiters
-      .map(recruiter => ({
-        id: recruiter.id || '',
+      .map((recruiter) => ({
+        id: recruiter.id || "",
         email: recruiter.email,
-        name: formatNameFromEmail(recruiter.email)
+        name: formatNameFromEmail(recruiter.email),
       }))
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [recruiters]);
@@ -260,10 +260,11 @@ const PersonaSelectionDropdown = ({
   // Format managers data
   const formattedManagers = useMemo(() => {
     return managers
-      .map(manager => ({
-        id: manager.manager_id || '',           // Manager ID
-        email: manager.email || '',
-        name: manager.manager_name || formatNameFromEmail(manager.manager_id || manager.email || '')
+      .map((manager) => ({
+        id: manager.manager_id || "", // Manager ID
+        email: manager.email || "",
+        name:
+          manager.manager_name || formatNameFromEmail(manager.manager_id || manager.email || ""),
       }))
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [managers]);
@@ -273,7 +274,7 @@ const PersonaSelectionDropdown = ({
     if (!searchQuery) return formattedRecruiters;
     const query = searchQuery.toLowerCase();
     return formattedRecruiters.filter(
-      r => r.name.toLowerCase().includes(query) || r.email.toLowerCase().includes(query)
+      (r) => r.name.toLowerCase().includes(query) || r.email.toLowerCase().includes(query)
     );
   }, [formattedRecruiters, searchQuery]);
 
@@ -281,7 +282,7 @@ const PersonaSelectionDropdown = ({
     if (!searchQuery) return formattedManagers;
     const query = searchQuery.toLowerCase();
     return formattedManagers.filter(
-      m => m.name.toLowerCase().includes(query) || m.email.toLowerCase().includes(query)
+      (m) => m.name.toLowerCase().includes(query) || m.email.toLowerCase().includes(query)
     );
   }, [formattedManagers, searchQuery]);
 
@@ -289,10 +290,10 @@ const PersonaSelectionDropdown = ({
     if (e) {
       e.stopPropagation();
     }
-    
-    if (personaType === 'ta_lead') {
+
+    if (personaType === "ta_lead") {
       // TA Lead has no nesting, select immediately
-      onSelect('ta_lead', null);
+      onSelect("ta_lead", null);
       setIsOpen(false);
       setExpandedPersonaType(null);
       setSearchQuery("");
@@ -300,15 +301,15 @@ const PersonaSelectionDropdown = ({
       // Toggle expansion for Manager and Recruiter
       const newExpanded = expandedPersonaType === personaType ? null : personaType;
       setExpandedPersonaType(newExpanded);
-      
+
       // Calculate position for submenu
       if (newExpanded) {
-        const ref = personaType === 'manager' ? managerOptionRef : recruiterOptionRef;
+        const ref = personaType === "manager" ? managerOptionRef : recruiterOptionRef;
         if (ref.current) {
           const rect = ref.current.getBoundingClientRect();
           setSubmenuPosition({
             top: rect.top,
-            right: window.innerWidth - rect.left + 4  // 4px gap
+            right: window.innerWidth - rect.left + 4, // 4px gap
           });
         }
       }
@@ -326,33 +327,28 @@ const PersonaSelectionDropdown = ({
   };
 
   const getDisplayText = () => {
-    if (selectedPersonaType === 'ta_lead') {
-      return 'TA Leader';
-    } else if (selectedPersonaType === 'manager' && selectedPersona) {
+    if (selectedPersonaType === "ta_lead") {
+      return "TA Leader";
+    } else if (selectedPersonaType === "manager" && selectedPersona) {
       return selectedPersona.name;
-    } else if (selectedPersonaType === 'recruiter' && selectedPersona) {
+    } else if (selectedPersonaType === "recruiter" && selectedPersona) {
       return selectedPersona.name;
     }
-    return 'Select User Type';
+    return "Select User Type";
   };
 
   const getPersonaTypeLabel = () => {
-    if (selectedPersonaType === 'ta_lead') return 'TA Lead';
-    if (selectedPersonaType === 'manager') return 'Manager';
-    if (selectedPersonaType === 'recruiter') return 'Recruiter';
-    return 'User type';
+    if (selectedPersonaType === "ta_lead") return "TA Lead";
+    if (selectedPersonaType === "manager") return "Manager";
+    if (selectedPersonaType === "recruiter") return "Recruiter";
+    return "User type";
   };
 
   return (
     <DropdownWrapper ref={wrapperRef}>
-      <DropdownButton 
-        onClick={() => setIsOpen(!isOpen)}
-        isOpen={isOpen}
-      >
+      <DropdownButton onClick={() => setIsOpen(!isOpen)} isOpen={isOpen}>
         <SelectedUserDisplay>
-          <AvatarCircle>
-            {getInitials(getDisplayText())}
-          </AvatarCircle>
+          <AvatarCircle>{getInitials(getDisplayText())}</AvatarCircle>
           <SelectedUserInfo>
             <UserTypeLabel>{getPersonaTypeLabel()}</UserTypeLabel>
             <UserNameDisplay>{getDisplayText()}</UserNameDisplay>
@@ -360,7 +356,7 @@ const PersonaSelectionDropdown = ({
         </SelectedUserDisplay>
         <Icon name="arrow-down-solid" width={12} height={12} />
       </DropdownButton>
-      
+
       {isOpen && (
         <OptionsContainer>
           <SearchBox
@@ -372,12 +368,10 @@ const PersonaSelectionDropdown = ({
           />
 
           {/* TA Lead Option */}
-          <UserTypeOption
-            onClick={(e) => handlePersonaTypeClick('ta_lead', e)}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <AvatarCircle style={{ width: '28px', height: '28px', fontSize: '11px' }}>
-                {getInitials('TA Leader')}
+          <UserTypeOption onClick={(e) => handlePersonaTypeClick("ta_lead", e)}>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <AvatarCircle style={{ width: "28px", height: "28px", fontSize: "11px" }}>
+                {getInitials("TA Leader")}
               </AvatarCircle>
               <span>TA Leader</span>
             </div>
@@ -388,33 +382,31 @@ const PersonaSelectionDropdown = ({
           {/* Manager Option with nested list */}
           <OptionWrapper ref={managerOptionRef}>
             <UserTypeOption
-              onClick={(e) => handlePersonaTypeClick('manager', e)}
-              isExpanded={expandedPersonaType === 'manager'}
+              onClick={(e) => handlePersonaTypeClick("manager", e)}
+              isExpanded={expandedPersonaType === "manager"}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <AvatarCircle style={{ width: '28px', height: '28px', fontSize: '11px' }}>
-                  {getInitials('Manager')}
+              <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                <AvatarCircle style={{ width: "28px", height: "28px", fontSize: "11px" }}>
+                  {getInitials("Manager")}
                 </AvatarCircle>
                 <span>Manager</span>
               </div>
               <Icon name="arrow-right" width={12} height={12} />
             </UserTypeOption>
-            <SubOptionsContainer 
-              $isVisible={expandedPersonaType === 'manager'}
+            <SubOptionsContainer
+              $isVisible={expandedPersonaType === "manager"}
               style={{
                 top: `${submenuPosition.top}px`,
-                right: `${submenuPosition.right}px`
+                right: `${submenuPosition.right}px`,
               }}
             >
               {filteredManagers.length > 0 ? (
                 filteredManagers.map((manager) => (
                   <SubOption
                     key={manager.email}
-                    onClick={(e) => handleSubOptionClick('manager', manager, e)}
+                    onClick={(e) => handleSubOptionClick("manager", manager, e)}
                   >
-                    <AvatarCircle>
-                      {getInitials(manager.name)}
-                    </AvatarCircle>
+                    <AvatarCircle>{getInitials(manager.name)}</AvatarCircle>
                     <UserInfoContainer>
                       <UserName>{manager.name}</UserName>
                       <UserEmail>{manager.email}</UserEmail>
@@ -422,7 +414,7 @@ const PersonaSelectionDropdown = ({
                   </SubOption>
                 ))
               ) : (
-                <div style={{ padding: '12px 16px', color: '#999', fontSize: '13px' }}>
+                <div style={{ padding: "12px 16px", color: "#999", fontSize: "13px" }}>
                   No managers found
                 </div>
               )}
@@ -434,33 +426,31 @@ const PersonaSelectionDropdown = ({
           {/* Recruiter Option with nested list */}
           <OptionWrapper ref={recruiterOptionRef}>
             <UserTypeOption
-              onClick={(e) => handlePersonaTypeClick('recruiter', e)}
-              isExpanded={expandedPersonaType === 'recruiter'}
+              onClick={(e) => handlePersonaTypeClick("recruiter", e)}
+              isExpanded={expandedPersonaType === "recruiter"}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <AvatarCircle style={{ width: '28px', height: '28px', fontSize: '11px' }}>
-                  {getInitials('Recruiter')}
+              <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                <AvatarCircle style={{ width: "28px", height: "28px", fontSize: "11px" }}>
+                  {getInitials("Recruiter")}
                 </AvatarCircle>
                 <span>Recruiter</span>
               </div>
               <Icon name="arrow-right" width={12} height={12} />
             </UserTypeOption>
-            <SubOptionsContainer 
-              $isVisible={expandedPersonaType === 'recruiter'}
+            <SubOptionsContainer
+              $isVisible={expandedPersonaType === "recruiter"}
               style={{
                 top: `${submenuPosition.top}px`,
-                right: `${submenuPosition.right}px`
+                right: `${submenuPosition.right}px`,
               }}
             >
               {filteredRecruiters.length > 0 ? (
                 filteredRecruiters.map((recruiter) => (
                   <SubOption
                     key={recruiter.email}
-                    onClick={(e) => handleSubOptionClick('recruiter', recruiter, e)}
+                    onClick={(e) => handleSubOptionClick("recruiter", recruiter, e)}
                   >
-                    <AvatarCircle>
-                      {getInitials(recruiter.name)}
-                    </AvatarCircle>
+                    <AvatarCircle>{getInitials(recruiter.name)}</AvatarCircle>
                     <UserInfoContainer>
                       <UserName>{recruiter.name}</UserName>
                       <UserEmail>{recruiter.email}</UserEmail>
@@ -468,7 +458,7 @@ const PersonaSelectionDropdown = ({
                   </SubOption>
                 ))
               ) : (
-                <div style={{ padding: '12px 16px', color: '#999', fontSize: '13px' }}>
+                <div style={{ padding: "12px 16px", color: "#999", fontSize: "13px" }}>
                   No recruiters found
                 </div>
               )}
@@ -481,4 +471,3 @@ const PersonaSelectionDropdown = ({
 };
 
 export default PersonaSelectionDropdown;
-

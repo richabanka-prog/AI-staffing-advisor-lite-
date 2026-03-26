@@ -1,11 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
-import {
-  isAfter,
-  isSameDay,
-  startOfMonth,
-  subMonths
-} from "date-fns";
+import { isAfter, isSameDay, startOfMonth, subMonths } from "date-fns";
 
 import {
   OverviewContainer,
@@ -24,33 +19,23 @@ import TALeadView from "./views/TALeadView";
 import RecruiterView from "./views/RecruiterView";
 import ManagerView from "./views/ManagerView";
 
-import {
-  buildPayload,
-  getLocalFilters,
-  getOrderedWidgets,
-} from "./helpers";
+import { buildPayload, getLocalFilters, getOrderedWidgets } from "./helpers";
 import { RECRUITER_CAPACITY_CONFIG_MAP } from "./apiBuilders/RecruiterCapacity";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
-import { GLOBAL_FILTER_KEYS, LOCAL_STORAGE_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
+import {
+  GLOBAL_FILTER_KEYS,
+  LOCAL_STORAGE_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+} from "../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 import Mixpanel from "../../../../services/MixPanel";
 import { getItemFromLocalStorage } from "../../../../helpers/localStorageHelpers";
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../api/common";
 import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
-const Overview = ({
-  onDetailedInsights,
-  onFilterChange,
-  selectedPersonaType,
-  selectedPersona
-}) => {
-  const {
-    hierarchy,
-    products,
-    dashboards,
-    weekStart,
-  } = useGlobalDataStore(
+const Overview = ({ onDetailedInsights, onFilterChange, selectedPersonaType, selectedPersona }) => {
+  const { hierarchy, products, dashboards, weekStart } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
@@ -59,44 +44,47 @@ const Overview = ({
     }))
   );
 
-  const {
-    globalFilters,
-  } = useGlobalFiltersStore(
+  const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
     }))
   );
 
   // Initialize with defaults so filters work on first load and when navigating back
-  const [localFilters, setLocalFilters] = useState(() => getLocalFilters())
+  const [localFilters, setLocalFilters] = useState(() => getLocalFilters());
 
   const {
     data: { data: { overview: widgetList = [] } = {} } = {},
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
-    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+    dashboardId: getDashboardIdForProduct({
+      dashboards,
+      filters: globalFilters,
+      productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    }),
   });
 
   const combinedFilters = useMemo(() => {
-    let useOldNewTable = "OLD"
-    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE]
-    const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
+    let useOldNewTable = "OLD";
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE];
+    const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "");
     if (!!startDate) {
-      const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
+      const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3));
       if (isSameDay(startDate, threeMonthsAgo) || isAfter(startDate, threeMonthsAgo)) {
-        useOldNewTable = "NEW"
+        useOldNewTable = "NEW";
       }
     }
     const {
       [GLOBAL_FILTER_KEYS.DATE]: dateGlobal,
       [GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND]: dateProjectedSpendGlobal,
       ...filters
-    } = globalFilters
+    } = globalFilters;
 
     // For TA Lead view, use current user's email from localStorage
     // For Recruiter/Manager views, use selectedPersona?.email
-    const entityEmail = selectedPersona?.email || getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL) || "";
+    const entityEmail =
+      selectedPersona?.email || getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL) || "";
 
     return {
       ...filters,
@@ -105,25 +93,18 @@ const Overview = ({
       entity: entityEmail,
       ...localFilters,
     };
-  }, [
-    globalFilters,
-    localFilters,
-    weekStart,
-    selectedPersona,
-  ]);
+  }, [globalFilters, localFilters, weekStart, selectedPersona]);
 
   const isLoading = !products?.length || !hierarchy;
 
   const widgets = useMemo(() => {
-    if (!widgetList?.length) return []
+    if (!widgetList?.length) return [];
     // Check if Recruiter Capacity widget exists (with or without _pre_prod suffix)
-    const hasRecruiterCapacity = widgetList.some(w =>
-      w.widgetId?.includes('recruiter_capacity')
-    )
+    const hasRecruiterCapacity = widgetList.some((w) => w.widgetId?.includes("recruiter_capacity"));
 
     // Manually add Recruiter Capacity widget for TA Lead view if not present
     // TA Lead view is the default when selectedPersonaType is not 'recruiter' or 'manager'
-    const isTALeadView = selectedPersonaType !== 'recruiter' && selectedPersonaType !== 'manager'
+    const isTALeadView = selectedPersonaType !== "recruiter" && selectedPersonaType !== "manager";
     // if (!hasRecruiterCapacity && isTALeadView) {
     //   const recruiterCapacityWidget = {
     //     widgetId: "predictive_analytics_region_recruiter_capacity",
@@ -137,65 +118,65 @@ const Overview = ({
     //   widgetList.push(recruiterCapacityWidget)
     // }
 
-    const widgetMap = getOrderedWidgets(widgetList)
-    return widgetMap
-  }, [JSON.stringify(widgetList), selectedPersonaType])
+    const widgetMap = getOrderedWidgets(widgetList);
+    return widgetMap;
+  }, [JSON.stringify(widgetList), selectedPersonaType]);
 
   const configs = useMemo(() => {
-    if (!widgets?.length) return []
+    if (!widgets?.length) return [];
     const widgetsConfig = widgets
-      ?.flatMap(row => row)
-      ?.reduce((acc, widget) => ({ ...acc, [widget.widgetId]: widget.config }), {})
+      ?.flatMap((row) => row)
+      ?.reduce((acc, widget) => ({ ...acc, [widget.widgetId]: widget.config }), {});
 
-    return widgetsConfig
-  }, [widgets])
+    return widgetsConfig;
+  }, [widgets]);
 
-  const apiResponse = useFetchWidgetsData(buildPayload({
-    filters: combinedFilters,
-    widgets: widgets?.flatMap(row => row),
-    enabled: !isLoading,
-  }));
+  const apiResponse = useFetchWidgetsData(
+    buildPayload({
+      filters: combinedFilters,
+      widgets: widgets?.flatMap((row) => row),
+      enabled: !isLoading,
+    })
+  );
 
   const loaders = useMemo(() => {
-    if (!widgets?.length) return {}
-    const allWidgets = widgets?.flatMap(row => row)
-    const widgetLoaders = allWidgets
-      .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle
-        return { ...acc, [widgetId]: !!isLoading }
-      }, {})
-    return widgetLoaders
-  }, [apiResponse, widgets])
+    if (!widgets?.length) return {};
+    const allWidgets = widgets?.flatMap((row) => row);
+    const widgetLoaders = allWidgets.reduce((acc, { widgetId }, index) => {
+      const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle;
+      return { ...acc, [widgetId]: !!isLoading };
+    }, {});
+    return widgetLoaders;
+  }, [apiResponse, widgets]);
 
   const widgetDataMap = useMemo(() => {
-    if (!widgets?.length) return []
-    const allWidgets = widgets?.flatMap(row => row)
-    const widgetData = allWidgets
-      .reduce((acc, { widgetId }, index) => {
-        const data = apiResponse[index]?.data
-        if (!data) return { ...acc, [widgetId]: [] }
-        return { ...acc, [widgetId]: data?.data?.data || [] }
-      }, {})
-    return widgetData
-  }, [apiResponse, widgets])
+    if (!widgets?.length) return [];
+    const allWidgets = widgets?.flatMap((row) => row);
+    const widgetData = allWidgets.reduce((acc, { widgetId }, index) => {
+      const data = apiResponse[index]?.data;
+      if (!data) return { ...acc, [widgetId]: [] };
+      return { ...acc, [widgetId]: data?.data?.data || [] };
+    }, {});
+    return widgetData;
+  }, [apiResponse, widgets]);
 
   const handleFilterChange = (filters) => {
     if (Array.isArray(filters)) {
-      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {})
-      setLocalFilters(lf => ({ ...lf, ...final }))
+      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {});
+      setLocalFilters((lf) => ({ ...lf, ...final }));
     } else {
-      setLocalFilters(lf => ({
+      setLocalFilters((lf) => ({
         ...lf,
-        [filters.field]: filters.value
-      }))
+        [filters.field]: filters.value,
+      }));
     }
-  }
+  };
 
   useEffect(() => {
     if (!!widgets?.length) {
-      setLocalFilters(lf => !lf ? getLocalFilters() : lf)
+      setLocalFilters((lf) => (!lf ? getLocalFilters() : lf));
     }
-  }, [JSON.stringify(widgets)])
+  }, [JSON.stringify(widgets)]);
 
   useEffect(() => {
     Mixpanel.trackEvent("PA Overview Page Opened");
@@ -205,7 +186,7 @@ const Overview = ({
     <LoadingContainer style={{ flex, ...styles }} key={key}>
       <WidgetLoader />
     </LoadingContainer>
-  )
+  );
 
   const renderView = () => {
     // Show loader while data is loading
@@ -218,28 +199,22 @@ const Overview = ({
     }
 
     // Render based on selected persona type
-    if (selectedPersonaType === 'recruiter') {
+    if (selectedPersonaType === "recruiter") {
       return (
-        <RecruiterView
-          selectedPersona={selectedPersona}
-          onDetailedInsights={onDetailedInsights}
-        />
+        <RecruiterView selectedPersona={selectedPersona} onDetailedInsights={onDetailedInsights} />
       );
     }
 
-    if (selectedPersonaType === 'manager') {
+    if (selectedPersonaType === "manager") {
       return (
-        <ManagerView
-          selectedPersona={selectedPersona}
-          onDetailedInsights={onDetailedInsights}
-        />
+        <ManagerView selectedPersona={selectedPersona} onDetailedInsights={onDetailedInsights} />
       );
     }
 
     // Default: TA Lead View
     if (!isLoading && !!widgets?.length) {
       // Filter out negative rows for rendering (those are data-only widgets)
-      const renderableWidgets = widgets.filter(row => row?.[0]?.widgetPosition?.row >= 0);
+      const renderableWidgets = widgets.filter((row) => row?.[0]?.widgetPosition?.row >= 0);
       return (
         <TALeadView
           widgets={renderableWidgets}
@@ -259,11 +234,9 @@ const Overview = ({
 
   return (
     <OverviewContainer>
-      <ContentContainer>
-        {renderView()}
-      </ContentContainer>
+      <ContentContainer>{renderView()}</ContentContainer>
     </OverviewContainer>
   );
-}
+};
 
 export default Overview;

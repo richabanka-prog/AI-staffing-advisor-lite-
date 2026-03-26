@@ -33,10 +33,7 @@ import {
   buildPayload,
 } from "./helpers";
 import Mixpanel from "../../../../services/MixPanel";
-import {
-  useFetchWidgetData,
-  useFetchWidgetsForDashboard,
-} from "../../../../api/common";
+import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../api/common";
 import { getDashboardIdForProduct } from "../../../../utils/helpers";
 import { PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import { useGlobalDataStore } from "../../../../stores/global";
@@ -57,9 +54,7 @@ const BreakdownTable = ({
   const [searchText, setSearchText] = useState("");
   const [isColumnSelectionOpen, toggleColumnSelection] = useState(false);
   const [isDownloadReportOpen, toggleDownloadReport] = useState(false);
-  const [columnSelections, setColumnSelections] = useState(
-    BREAKDOWN_TABLE_DEFAULT_SELECTIONS,
-  );
+  const [columnSelections, setColumnSelections] = useState(BREAKDOWN_TABLE_DEFAULT_SELECTIONS);
   const [showBackfill, setShowBackfill] = useState(false);
   const [pinnedColumns, setPinnedColumns] = useState([]);
   const [isInfoHovering, toggleHovering] = useState(false);
@@ -67,7 +62,7 @@ const BreakdownTable = ({
   const { dashboards } = useGlobalDataStore(
     useShallow((state) => ({
       dashboards: state.dashboards,
-    })),
+    }))
   );
 
   const {
@@ -83,12 +78,11 @@ const BreakdownTable = ({
       searchText,
       pageNumber: page,
       pageSize,
-    }),
+    })
   );
 
   const tableData = table?.length ? table : data;
-  const totalCount =
-    table?.[0]?.["Total Count"] ?? data?.[0]?.["Total Count"] ?? 0;
+  const totalCount = table?.[0]?.["Total Count"] ?? data?.[0]?.["Total Count"] ?? 0;
   const pageCount = Math.ceil(totalCount / pageSize) || 1;
 
   const columns = useMemo(() => {
@@ -106,15 +100,13 @@ const BreakdownTable = ({
   const columnsSelected = useMemo(() => {
     if (!columnSelections) {
       const defaultDimensions = BREAKDOWN_TABLE_COLUMN_DEFAULTS.dimensions;
-      let defaultMetrics = BREAKDOWN_TABLE_COLUMN_DEFAULTS.metrics.map(
-        (item) => ({
-          ...item,
-          options: item.options.map((opt) => ({
-            ...opt,
-            id: JSON.stringify(opt),
-          })),
-        }),
-      );
+      let defaultMetrics = BREAKDOWN_TABLE_COLUMN_DEFAULTS.metrics.map((item) => ({
+        ...item,
+        options: item.options.map((opt) => ({
+          ...opt,
+          id: JSON.stringify(opt),
+        })),
+      }));
 
       return {
         dimensions: defaultDimensions,
@@ -127,10 +119,8 @@ const BreakdownTable = ({
       };
     }
     const selectedDimensions =
-      columnSelections.dimensions ||
-      BREAKDOWN_TABLE_DEFAULT_SELECTIONS.dimensions;
-    let selectedMetrics =
-      columnSelections.metrics || BREAKDOWN_TABLE_DEFAULT_SELECTIONS.metrics;
+      columnSelections.dimensions || BREAKDOWN_TABLE_DEFAULT_SELECTIONS.dimensions;
+    let selectedMetrics = columnSelections.metrics || BREAKDOWN_TABLE_DEFAULT_SELECTIONS.metrics;
     return {
       dimensions: selectedDimensions,
       metrics: selectedMetrics,
@@ -159,8 +149,7 @@ const BreakdownTable = ({
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <Icon name="info" />
             <InfoText>
-              Table shows the latest order data and is not affected by date
-              filters
+              Table shows the latest order data and is not affected by date filters
             </InfoText>
           </div>
         </TitleContainer>
@@ -211,14 +200,10 @@ const BreakdownTable = ({
           <Note>
             {`Showing ${(page - 1) * pageSize + 1}-${Math.min(
               page * pageSize,
-              totalCount,
+              totalCount
             )} of ${totalCount} records.`}
           </Note>
-          <Pagination
-            pageCount={pageCount}
-            currentPage={page}
-            onPageChange={setPage}
-          />
+          <Pagination pageCount={pageCount} currentPage={page} onPageChange={setPage} />
         </PaginationContainer>
       )}
       {isDownloadReportOpen && (

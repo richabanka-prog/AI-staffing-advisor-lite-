@@ -1,24 +1,9 @@
-import React, {
-  useEffect,
-  useState,
-  useRef,
-  useMemo,
-  useCallback,
-} from "react";
+import React, { useEffect, useState, useRef, useMemo, useCallback } from "react";
 import { useShallow } from "zustand/react/shallow";
-import {
-  useSearchParams,
-  Outlet,
-  useLocation,
-  useNavigate,
-} from "react-router-dom";
+import { useSearchParams, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { ChatBot } from "fe-conversation-ai";
 
-import {
-  PagesContainer,
-  EmptyContainer,
-  Body,
-} from "./styles";
+import { PagesContainer, EmptyContainer, Body } from "./styles";
 
 import NavBar from "../components/NavBar";
 import Loader from "../components/common/Loader";
@@ -26,10 +11,7 @@ import Sidebar from "../components/common/Sidebar";
 import Routes from "./routes";
 import Fallback from "./Fallback";
 
-import {
-  getItemFromLocalStorage,
-  setItemInLocalStorage,
-} from "../helpers/localStorageHelpers";
+import { getItemFromLocalStorage, setItemInLocalStorage } from "../helpers/localStorageHelpers";
 
 import {
   hasGlobalFiltersChanged,
@@ -124,21 +106,16 @@ const Pages = () => {
     }))
   );
 
-  const {
-    globalFilters,
-    currentProduct,
-    setGlobalFilters,
-    setCurrentProduct,
-    setViewMode,
-  } = useGlobalFiltersStore(
-    useShallow((state) => ({
-      globalFilters: state.globalFilters,
-      currentProduct: state.currentProduct,
-      setGlobalFilters: state.setGlobalFilters,
-      setCurrentProduct: state.setCurrentProduct,
-      setViewMode: state.setViewMode,
-    }))
-  );
+  const { globalFilters, currentProduct, setGlobalFilters, setCurrentProduct, setViewMode } =
+    useGlobalFiltersStore(
+      useShallow((state) => ({
+        globalFilters: state.globalFilters,
+        currentProduct: state.currentProduct,
+        setGlobalFilters: state.setGlobalFilters,
+        setCurrentProduct: state.setCurrentProduct,
+        setViewMode: state.setViewMode,
+      }))
+    );
 
   const [roadmapIframeDetails, setRoadmapIframeDetails] = useState(null);
   const [seenRoadmapFeatures, setSeenRoadmapFeatures] = useState([]);
@@ -175,10 +152,7 @@ const Pages = () => {
 
   const hierarchyRes = useFetchHierarchies(products);
 
-  const {
-    data: { data: filtersData = [] } = {},
-    isPending: isFiltersLoading
-  } = useFetchFilters();
+  const { data: { data: filtersData = [] } = {}, isPending: isFiltersLoading } = useFetchFilters();
 
   const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
   const isRoadmapFeatureEnabled = !!permissions?.includes(PERMISSIONS.ROADMAP_FEATURE);
@@ -192,14 +166,11 @@ const Pages = () => {
   }, [searchParams]);
 
   useEffect(() => {
-    const roadmapFeatureIds = roadmapFeatures?.data?.content?.map(
-      (item) => item.id
-    );
+    const roadmapFeatureIds = roadmapFeatures?.data?.content?.map((item) => item.id);
     const seenRoadmapFeatures =
       JSON.parse(getItemFromLocalStorage(LOCAL_STORAGE_KEYS.SEEN_ROADMAP_FEATURES)) || [];
     setUnseenRoadmapFeaturesCount(
-      roadmapFeatureIds?.filter((id) => !seenRoadmapFeatures.includes(id))
-        .length
+      roadmapFeatureIds?.filter((id) => !seenRoadmapFeatures.includes(id)).length
     );
   }, [roadmapFeatures, seenRoadmapFeatures]);
 
@@ -207,11 +178,13 @@ const Pages = () => {
     if (!!products?.length) {
       const currentRoute = products.find(
         (item) => location.pathname === item.route || (!!item?.isActive && item?.isActive(location))
-      )
+      );
       const lockedRoute = (() => {
-        const prods = Object.values(PRODUCTS_MAP).filter(item => !!item.isLocked)
-        return prods.find(item => !!item.isActive ? item.isActive(location) : item.route === location.pathname)
-      })()
+        const prods = Object.values(PRODUCTS_MAP).filter((item) => !!item.isLocked);
+        return prods.find((item) =>
+          !!item.isActive ? item.isActive(location) : item.route === location.pathname
+        );
+      })();
       if (!!currentRoute) {
         if (!currentProduct) {
           setCurrentProduct(currentRoute);
@@ -222,11 +195,7 @@ const Pages = () => {
         setCurrentProduct(lockedRoute);
       }
     }
-  }, [
-    location,
-    products,
-    currentProduct,
-  ]);
+  }, [location, products, currentProduct]);
 
   useEffect(() => {
     if (!!Object.keys(userDetailsRes)?.length) {
@@ -250,12 +219,11 @@ const Pages = () => {
   useEffect(() => {
     if (productsStatus === "success") {
       if (!!isProductsError) {
-        navigate(NOT_FOUND_ROUTE); as
+        navigate(NOT_FOUND_ROUTE);
+        as;
       } else if (!!productsRes?.length) {
         setProducts(
-          productsRes
-            .filter((item) => !!PRODUCTS_MAP[item])
-            .map((item) => PRODUCTS_MAP[item])
+          productsRes.filter((item) => !!PRODUCTS_MAP[item]).map((item) => PRODUCTS_MAP[item])
         );
       } else if (!productsRes?.length) {
         navigate(NOT_FOUND_ROUTE);
@@ -296,18 +264,19 @@ const Pages = () => {
     const params = Object.fromEntries([...searchParams]);
     if (location.pathname == "/") return;
 
-    let paramsToSet = { ...params }
+    let paramsToSet = { ...params };
     let shouldSetParams = false;
 
     if (
-      (userDetails?.primaryCurrency?.toLowerCase() !== CURRENCY_KEYS.DOLLAR ||
-        userDetails?.exchangeVisibility === EXCHANGE_VISIBILITY_VALUES.OPEN)
+      userDetails?.primaryCurrency?.toLowerCase() !== CURRENCY_KEYS.DOLLAR ||
+      userDetails?.exchangeVisibility === EXCHANGE_VISIBILITY_VALUES.OPEN
     ) {
       const jaxValue = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EXCHANGE_VISIBILITY);
       const jaxValueFromParams = paramsToSet[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY];
       const currencyFromParams = paramsToSet[GLOBAL_FILTER_KEYS.CURRENCY_RATE];
       if (!jaxValueFromParams) {
-        paramsToSet[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] = jaxValue || EXCHANGE_VISIBILITY_VALUES.CLOSE;
+        paramsToSet[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] =
+          jaxValue || EXCHANGE_VISIBILITY_VALUES.CLOSE;
         shouldSetParams = true;
       }
       if (!currencyFromParams) {
@@ -320,13 +289,13 @@ const Pages = () => {
       ? hierarchy?.[currentProduct?.productKey]
       : hierarchy?.[PROGRAMMATIC_IDENTIFIERS?.productKey];
 
-    if (!!productHierarchy?.length && (!paramsToSet?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID])) {
+    if (!!productHierarchy?.length && !paramsToSet?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) {
       const accountDetails = {
         ...paramsToSet,
         [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: productHierarchy?.[0]?.id,
         [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.id || "",
         [GLOBAL_FILTER_KEYS.AGENCY_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.agencyId || "",
-      }
+      };
       paramsToSet = accountDetails;
     }
     if (shouldSetParams) {
@@ -339,7 +308,7 @@ const Pages = () => {
     isFiltersLoading,
     currentProduct,
     userDetails,
-    location.pathname
+    location.pathname,
   ]);
 
   useEffect(() => {
@@ -365,7 +334,8 @@ const Pages = () => {
   }, [searchParams, currentProduct]);
 
   useEffect(() => {
-    const sidebarExpansion = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.SIDEBAR_EXPANSION) || "false";
+    const sidebarExpansion =
+      getItemFromLocalStorage(LOCAL_STORAGE_KEYS.SIDEBAR_EXPANSION) || "false";
     toggleSidebarExpanded(sidebarExpansion === "true");
   }, []);
 
@@ -378,21 +348,13 @@ const Pages = () => {
     return false;
   }, [hierarchy, location, metadata]);
 
-
   const onAdvancedFilterChange = useCallback(
     (advancedFilters, advancedFilterOptions) => {
       const params = Object.fromEntries([...searchParams]);
       const filterId = params[GLOBAL_FILTER_KEYS.FILTER_ID];
-      const hasGlobalFiltersChanged = hasFiltersChangedInSavedFilter(
-        filterId,
-        views,
-        params
-      );
+      const hasGlobalFiltersChanged = hasFiltersChangedInSavedFilter(filterId, views, params);
       if (!!filterId) {
-        const advFiltersInFilter = getAdvancedFiltersFromFilters(
-          filterId,
-          views
-        );
+        const advFiltersInFilter = getAdvancedFiltersFromFilters(filterId, views);
         if (!!advFiltersInFilter?.length) {
           if (!!advancedFilters?.length && !!advancedFilterOptions?.length) {
             const advFiltersApplied = advancedFilters.map((item) => ({
@@ -435,35 +397,36 @@ const Pages = () => {
 
     const identityProvider = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.IDENTITY_PROVIDER);
     if (!!identityProvider) {
-      payload['identityProvider'] = identityProvider
+      payload["identityProvider"] = identityProvider;
     }
 
     try {
       const response = await getAccessToken(payload);
       if (response?.data?.accessToken) {
-        setItemInLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN, response.data.accessToken)
+        setItemInLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN, response.data.accessToken);
       }
     } catch (error) {
-      console.log({ error })
+      console.log({ error });
       logoutAndValidate();
     }
-  }
+  };
 
   const isConvAIFeedbackRoute = location.pathname === CONVERSATIONAL_AI_FEEDBACK_ROUTE;
   const isMediaPlannerRoute = location.pathname.includes(MEDIA_PLANNER_ROUTE_IDENTIFIER);
 
   const convAiRedirectParams = {
     conversationId: searchParams.get("conversationId"),
-    messageId: searchParams.get("messageId")
-  }
+    messageId: searchParams.get("messageId"),
+  };
 
   const conversationChatbotAPIVersion = (() => {
     if (!demoAccounts?.length || !globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return "v1";
     return demoAccounts.includes(globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) ? "v4" : "v1";
-  })()
+  })();
 
   const isError = isUserDetailsError || isProductsError || isUserMetadataError || isDashboardsError;
-  const isLoading = isUserDetailsLoading || isProductsLoading || isUserMetadataLoading || isDashboardsLoading;
+  const isLoading =
+    isUserDetailsLoading || isProductsLoading || isUserMetadataLoading || isDashboardsLoading;
 
   return (
     <PagesContainer>
@@ -475,80 +438,71 @@ const Pages = () => {
         unseenRoadmapFeaturesCount={unseenRoadmapFeaturesCount}
         onCopilotSelect={() => toggleChatbot(!isChatbotOpen)}
       />
-      {
-        (!isRoadmapRoute && !isProductsError) && (
-          <Sidebar
-            expanded={isSidebarExpanded}
-            onSidebarResize={() => {
-              toggleSidebarExpanded((sb) => {
-                setItemInLocalStorage(LOCAL_STORAGE_KEYS.SIDEBAR_EXPANSION, !sb);
-                return !sb;
-              });
-            }}
+      {!isRoadmapRoute && !isProductsError && (
+        <Sidebar
+          expanded={isSidebarExpanded}
+          onSidebarResize={() => {
+            toggleSidebarExpanded((sb) => {
+              setItemInLocalStorage(LOCAL_STORAGE_KEYS.SIDEBAR_EXPANSION, !sb);
+              return !sb;
+            });
+          }}
+        />
+      )}
+      <Body isSidebarExpanded={isSidebarExpanded} isRoadmapRoute={!!isRoadmapRoute}>
+        {!isError && (
+          <Routes
+            roadmapFeatures={roadmapFeatures}
+            roadmapIframeDetails={roadmapIframeDetails}
+            setRoadmapIframeDetails={setRoadmapIframeDetails}
+            setSeenRoadmapFeatures={setSeenRoadmapFeatures}
+            onCopilotOpen={() => toggleChatbot(true)}
           />
-        )
-      }
-      <Body
-        isSidebarExpanded={isSidebarExpanded}
-        isRoadmapRoute={!!isRoadmapRoute}
-      >
-        {
-          (!isError) && (
-            <Routes
-              roadmapFeatures={roadmapFeatures}
-              roadmapIframeDetails={roadmapIframeDetails}
-              setRoadmapIframeDetails={setRoadmapIframeDetails}
-              setSeenRoadmapFeatures={setSeenRoadmapFeatures}
-              onCopilotOpen={() => toggleChatbot(true)}
-            />
-          )
-        }
-        {
-          (isLoading && !isMediaPlannerRoute) && (
-            <EmptyContainer>
-              <Loader size="medium" />
-            </EmptyContainer>
-          )
-        }
-        {
-          isError && (
-            <Fallback />
-          )
-        }
-        {
-          (!isLoading && !isError) && (
-            <Outlet />
-          )
-        }
+        )}
+        {isLoading && !isMediaPlannerRoute && (
+          <EmptyContainer>
+            <Loader size="medium" />
+          </EmptyContainer>
+        )}
+        {isError && <Fallback />}
+        {!isLoading && !isError && <Outlet />}
         <ChatBot
           botId={CONVERSATIONAL_BOT_ID}
           hierarchy={hierarchy?.[PROGRAMMATIC_IDENTIFIERS?.productKey]}
-          redirect={(isConvAIFeedbackRoute) ? {
-            conversationId: convAiRedirectParams?.conversationId || " ",
-            messageId: convAiRedirectParams?.messageId || ""
-          } : null
+          redirect={
+            isConvAIFeedbackRoute
+              ? {
+                  conversationId: convAiRedirectParams?.conversationId || " ",
+                  messageId: convAiRedirectParams?.messageId || "",
+                }
+              : null
           }
           apiVersion={conversationChatbotAPIVersion}
           entityFilters={{
-            "ACCOUNT": globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
-            "SUB_ACCOUNT": globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-            "CLIENT": globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID] || "",
-            "CAMPAIGN": globalFilters?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] || "",
-            "JOBGROUP": globalFilters?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] || "",
-            "CURRENCY": globalFilters?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] || "",
-            "DATE": globalFilters?.[GLOBAL_FILTER_KEYS.DATE] || "",
-            "EXCHANGE_VISIBILITY": globalFilters?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] || "",
+            ACCOUNT: globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+            SUB_ACCOUNT: globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+            CLIENT: globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID] || "",
+            CAMPAIGN: globalFilters?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] || "",
+            JOBGROUP: globalFilters?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] || "",
+            CURRENCY: globalFilters?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] || "",
+            DATE: globalFilters?.[GLOBAL_FILTER_KEYS.DATE] || "",
+            EXCHANGE_VISIBILITY: globalFilters?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] || "",
           }}
-
-          isOpen={(isConvAIFeedbackRoute && !!convAiRedirectParams?.conversationId && isChatbotOpenInitially) ? true : isChatbotOpen}
+          isOpen={
+            isConvAIFeedbackRoute &&
+            !!convAiRedirectParams?.conversationId &&
+            isChatbotOpenInitially
+              ? true
+              : isChatbotOpen
+          }
           onClose={() => {
-            toggleChatbot(false)
-            setIsChatbotOpenInitially(false)
+            toggleChatbot(false);
+            setIsChatbotOpenInitially(false);
           }}
           onUnauthorized={handleUnauthorizedFromBot}
         />
       </Body>
     </PagesContainer>
   );
-}
+};
 export default Pages;

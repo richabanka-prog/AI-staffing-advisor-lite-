@@ -178,7 +178,11 @@ const PriorityActionsWidget = ({ data, config, insightsData, onViewDetails, isLo
                   </ActionCardHeader>
                   <ActionCardContentContainer>
                     <ActionCardContentLeft>
-                      <ActionTitle>{action.recommendations.actions.filter((action) => action.action_type === "Immediate")[0]?.action || ""}</ActionTitle>
+                      <ActionTitle>
+                        {action.recommendations.actions.filter(
+                          (action) => action.action_type === "Immediate"
+                        )[0]?.action || ""}
+                      </ActionTitle>
                       <ActionDescription>{action.title}</ActionDescription>
                     </ActionCardContentLeft>
                     <ActionCardContentRight>
@@ -200,4 +204,3 @@ const PriorityActionsWidget = ({ data, config, insightsData, onViewDetails, isLo
 };
 
 export default PriorityActionsWidget;
-

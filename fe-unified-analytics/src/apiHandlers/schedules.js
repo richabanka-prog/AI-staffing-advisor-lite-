@@ -11,7 +11,7 @@ export const getScheduledReports = () => {
 };
 
 export const scheduleReport = ({ payload, productId, once = false }) => {
-  const url = `${productId}/scheduled-plans${!!once ? "/run-once" : ""}`
+  const url = `${productId}/scheduled-plans${!!once ? "/run-once" : ""}`;
   return unifiedServiceClient.post(url, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
@@ -33,11 +33,10 @@ export const deleteScheduledReport = (scheduleId) => {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
   });
-}
-
+};
 
 export const scheduleReportForReports = ({ reportId, payload, once = false }) => {
-  const url = `scheduled-plans/reports/${reportId}${!!once ? "/run-once" : ""}`
+  const url = `scheduled-plans/reports/${reportId}${!!once ? "/run-once" : ""}`;
   return unifiedServiceClient.post(url, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
@@ -59,4 +58,4 @@ export const deleteScheduledReportForReports = (scheduleId) => {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
   });
-}
+};

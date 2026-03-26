@@ -60,4 +60,3 @@ export const MANAGER_ASSIGNMENT_END_TRACKER_CONFIG_MAP = {
   downloadedFileName: "ManagerAssignmentEndTracker",
   config: CONFIG,
 };
-

@@ -17,8 +17,8 @@ export const COMMON_COLUMNS = [
 ];
 
 const parseColumnData = (value, currency, column) => {
-  return formatUAData({ value, currency, column, placeholder: "-", type: "standard" })
-}
+  return formatUAData({ value, currency, column, placeholder: "-", type: "standard" });
+};
 
 export const parseMetricsData = (data, config, currencyKey) => {
   const METRICS_KEYS = {
@@ -45,11 +45,12 @@ export const parseMetricsData = (data, config, currencyKey) => {
     CPAS: "CPAS",
     CTAS: "CTAS (%)",
   };
-  return data.filter(
-    (item) =>
-      (item[METRICS_KEYS.STATUS] === "A" || item[METRICS_KEYS.STATUS] === "P") &&
-      !!item[METRICS_KEYS.NAME]
-  )
+  return data
+    .filter(
+      (item) =>
+        (item[METRICS_KEYS.STATUS] === "A" || item[METRICS_KEYS.STATUS] === "P") &&
+        !!item[METRICS_KEYS.NAME]
+    )
     .map((d) => ({
       name: d[METRICS_KEYS.NAME] || "N/A",
       budget: parseColumnData(d[METRICS_KEYS.BUDGET], currencyKey, "spend"),

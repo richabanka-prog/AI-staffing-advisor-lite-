@@ -1,10 +1,10 @@
 import styled from "styled-components";
 
 export const CardContainer = styled.div`
-  background: #FFFFFF;
+  background: #ffffff;
   padding: 1rem;
   border-radius: 12px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -15,7 +15,7 @@ export const CardContainer = styled.div`
   margin: 4px;
 
   &:hover {
-    border: 1px solid #E2E8F0;
+    border: 1px solid #e2e8f0;
     transform: scale(1.01);
     box-shadow: 0 5px 10px rgba(16, 30, 54, 0.04);
   }
@@ -25,7 +25,7 @@ export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-`
+`;
 export const IconContainer = styled.div`
   display: flex;
   align-items: center;
@@ -34,7 +34,7 @@ export const IconContainer = styled.div`
   height: 40px;
   border-radius: 0.8rem;
   background: ${({ bgColor }) => bgColor};
-`
+`;
 export const Tag = styled.div`
   display: inline-block;
   padding: 2px 10px;
@@ -51,26 +51,26 @@ export const SubtitleContainer = styled.div`
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.5rem;
-`
+`;
 export const Header = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-`
+`;
 export const Title = styled.span`
   font-size: 18px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
 `;
 export const Description = styled.span`
   font-size: 14px;
   font-weight: 400;
-  color: #3D4759;
-`
+  color: #3d4759;
+`;
 export const LabelsContainer = styled.div`
   display: flex;
   /* gap: 1rem; */
-`
+`;
 export const Label = styled.div`
   display: flex;
   align-items: center;
@@ -78,19 +78,19 @@ export const Label = styled.div`
   padding: 0 1rem;
 
   &:first-child {
-    border-right: 1px solid #E2E8F0;
+    border-right: 1px solid #e2e8f0;
   }
 `;
 export const Actions = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-`
+`;
 export const Action = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: #E3F2FD91;
+  background: #e3f2fd91;
   padding: 0.5rem 1rem;
   border-radius: 8px;
-`
+`;

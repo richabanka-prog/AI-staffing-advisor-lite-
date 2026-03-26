@@ -5,7 +5,7 @@ import {
   SCHEDULING_FUNNEL_WIDGETS,
   EFFICIENCY_WIDGETS,
   OUTCOMES_SLOTS_WIDGETS,
-  ADOPTION_AND_SHOW_RATE_WIDGETS
+  ADOPTION_AND_SHOW_RATE_WIDGETS,
 } from "./helpers";
 import {
   InsightsContainer,
@@ -22,17 +22,17 @@ export const Scheduling = ({ setSelectedTab }) => {
       <InsightTitle>Summary</InsightTitle>
       {!!SUMMARY_WIDGET?.length &&
         SUMMARY_WIDGET.map((row, index) => (
-          <Row
-            key={row[0]?.widgetId}
-            index={index}
-            minHeight={row[0]?.widgetPosition.height}
-          >
+          <Row key={row[0]?.widgetId} index={index} minHeight={row[0]?.widgetPosition.height}>
             {row.map((widget) => (
               <SkeletonContainer
                 style={{ flex: widget.widgetPosition.width }}
                 key={widget.widgetId}
               >
-                <widget.Component data={widget.data} config={widget.config} setSelectedTab={setSelectedTab} />
+                <widget.Component
+                  data={widget.data}
+                  config={widget.config}
+                  setSelectedTab={setSelectedTab}
+                />
               </SkeletonContainer>
             ))}
           </Row>
@@ -41,17 +41,17 @@ export const Scheduling = ({ setSelectedTab }) => {
       <InsightsContainer>
         {!!EFFICIENCY_WIDGETS?.length &&
           EFFICIENCY_WIDGETS.map((row, index) => (
-            <Row
-              key={row[0]?.widgetId}
-              index={index}
-              minHeight={row[0]?.widgetPosition.height}
-            >
+            <Row key={row[0]?.widgetId} index={index} minHeight={row[0]?.widgetPosition.height}>
               {row.map((widget) => (
                 <SkeletonContainer
                   style={{ flex: widget.widgetPosition.width }}
                   key={widget.widgetId}
                 >
-                  <widget.Component data={widget.data} config={widget.config} setSelectedTab={setSelectedTab} />
+                  <widget.Component
+                    data={widget.data}
+                    config={widget.config}
+                    setSelectedTab={setSelectedTab}
+                  />
                 </SkeletonContainer>
               ))}
             </Row>
@@ -93,17 +93,17 @@ export const Scheduling = ({ setSelectedTab }) => {
       <InsightsContainer>
         {!!ADOPTION_AND_SHOW_RATE_WIDGETS?.length &&
           ADOPTION_AND_SHOW_RATE_WIDGETS.map((row, index) => (
-            <Row
-              key={row[0]?.widgetId}
-              index={index}
-              minHeight={row[0]?.widgetPosition.height}
-            >
+            <Row key={row[0]?.widgetId} index={index} minHeight={row[0]?.widgetPosition.height}>
               {row.map((widget) => (
                 <SkeletonContainer
                   style={{ flex: widget.widgetPosition.width }}
                   key={widget.widgetId}
                 >
-                  <widget.Component data={widget.data} config={widget.config} setSelectedTab={setSelectedTab} />
+                  <widget.Component
+                    data={widget.data}
+                    config={widget.config}
+                    setSelectedTab={setSelectedTab}
+                  />
                 </SkeletonContainer>
               ))}
             </Row>
@@ -113,17 +113,17 @@ export const Scheduling = ({ setSelectedTab }) => {
       <InsightsContainer>
         {!!OUTCOMES_SLOTS_WIDGETS?.length &&
           OUTCOMES_SLOTS_WIDGETS.map((row, index) => (
-            <Row
-              key={row[0]?.widgetId}
-              index={index}
-              minHeight={row[0]?.widgetPosition.height}
-            >
+            <Row key={row[0]?.widgetId} index={index} minHeight={row[0]?.widgetPosition.height}>
               {row.map((widget) => (
                 <SkeletonContainer
                   style={{ flex: widget.widgetPosition.width }}
                   key={widget.widgetId}
                 >
-                  <widget.Component data={widget.data} config={widget.config} setSelectedTab={setSelectedTab} />
+                  <widget.Component
+                    data={widget.data}
+                    config={widget.config}
+                    setSelectedTab={setSelectedTab}
+                  />
                 </SkeletonContainer>
               ))}
             </Row>

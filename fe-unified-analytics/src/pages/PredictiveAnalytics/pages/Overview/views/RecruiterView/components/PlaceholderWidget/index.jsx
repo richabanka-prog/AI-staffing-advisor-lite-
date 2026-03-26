@@ -31,12 +31,9 @@ const PlaceholderWidget = ({ title }) => {
   return (
     <WidgetContainer>
       <Title>{title}</Title>
-      <PlaceholderContent>
-        Coming soon...
-      </PlaceholderContent>
+      <PlaceholderContent>Coming soon...</PlaceholderContent>
     </WidgetContainer>
   );
 };
 
 export default PlaceholderWidget;
-

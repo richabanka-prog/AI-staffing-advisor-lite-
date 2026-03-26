@@ -1,18 +1,8 @@
-import {
-  InfoPopupContainer,
-  PopupContainer,
-  TextContainer,
-  Arrow,
-} from './styles';
+import { InfoPopupContainer, PopupContainer, TextContainer, Arrow } from "./styles";
 
-import Icon from '../Icon';
+import Icon from "../Icon";
 
-const InfoPopup = ({
-  text,
-  icon = "info",
-  className,
-  ...props
-}) => {
+const InfoPopup = ({ text, icon = "info", className, ...props }) => {
   return (
     <InfoPopupContainer>
       <Icon
@@ -30,6 +20,6 @@ const InfoPopup = ({
       </PopupContainer>
     </InfoPopupContainer>
   );
-}
+};
 
 export default InfoPopup;

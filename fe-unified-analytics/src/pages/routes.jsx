@@ -62,15 +62,17 @@ import { useGlobalDataStore } from "../stores/global";
 
 const SuspendedRoute = ({ children }) => {
   return (
-    <Suspense fallback={
-      < Fallback >
-        <Loader size="medium" />
-      </Fallback >
-    }>
+    <Suspense
+      fallback={
+        <Fallback>
+          <Loader size="medium" />
+        </Fallback>
+      }
+    >
       {children}
-    </Suspense >
-  )
-}
+    </Suspense>
+  );
+};
 
 const RoutesPage = ({
   roadmapFeatures,
@@ -81,18 +83,18 @@ const RoutesPage = ({
 }) => {
   let [searchParams] = useSearchParams();
 
-  const { products } = useGlobalDataStore(useShallow((state) => ({
-    products: state.products,
-  })));
+  const { products } = useGlobalDataStore(
+    useShallow((state) => ({
+      products: state.products,
+    }))
+  );
 
   const defaultRoute = (() => {
     if (!products?.length) return "";
     const programmatic = products.find(
       (item) => item?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey
     );
-    const overview = products.find(
-      (item) => item?.productKey === OVERVIEW_IDENTIFIERS.productKey
-    );
+    const overview = products.find((item) => item?.productKey === OVERVIEW_IDENTIFIERS.productKey);
     if (!!programmatic) return programmatic.route;
     if (!!overview) return overview.route;
     return products[0].route;
@@ -116,24 +118,143 @@ const RoutesPage = ({
           </SuspendedRoute>
         }
       />
-      <Route path={SCHEDULES_ROUTE} element={<SuspendedRoute><Schedules /></SuspendedRoute>} />
-      <Route path={STAFFING_ANALYTICS_ROUTE} element={<SuspendedRoute><StaffingAnalytics /></SuspendedRoute>} />
-      <Route path={`${MARKET_INSIGHTS_ROUTE}/*`} element={<SuspendedRoute><MarketInsights /></SuspendedRoute>} />
-      <Route path={SOCIAL_ANALYTICS_ROUTE} element={<SuspendedRoute><SocialAnalytics /></SuspendedRoute>} />
-      <Route path={`${PREDICTIVE_ANALYTICS_ROUTE}/*`} element={<SuspendedRoute><PredictiveAnalytics /></SuspendedRoute>} />
-      <Route path={CAMPAIGN_MARGIN_ROUTE} element={<SuspendedRoute><CampaignMargin /></SuspendedRoute>} />
-      <Route path={APPLY_ANALYTICS_ROUTE} element={<SuspendedRoute><ApplyAnalytics /></SuspendedRoute>} />
-      <Route path={CAREER_SITE_ROUTE} element={<SuspendedRoute><CareerAndJobSite /></SuspendedRoute>} />
-      <Route path={CRM_ROUTE} element={<SuspendedRoute><CRM /></SuspendedRoute>} />
-      <Route path={OVERVIEW_ROUTE} element={<SuspendedRoute><Overview /></SuspendedRoute>} />
-      <Route path={JOB_SITE_ROUTE} element={<SuspendedRoute><CareerAndJobSite /></SuspendedRoute>} />
-      <Route path={CHATBOT_ANALYTICS_ROUTE} element={<SuspendedRoute><ChatbotAnalytics /></SuspendedRoute>} />
+      <Route
+        path={SCHEDULES_ROUTE}
+        element={
+          <SuspendedRoute>
+            <Schedules />
+          </SuspendedRoute>
+        }
+      />
+      <Route
+        path={STAFFING_ANALYTICS_ROUTE}
+        element={
+          <SuspendedRoute>
+            <StaffingAnalytics />
+          </SuspendedRoute>
+        }
+      />
+      <Route
+        path={`${MARKET_INSIGHTS_ROUTE}/*`}
+        element={
+          <SuspendedRoute>
+            <MarketInsights />
+          </SuspendedRoute>
+        }
+      />
+      <Route
+        path={SOCIAL_ANALYTICS_ROUTE}
+        element={
+          <SuspendedRoute>
+            <SocialAnalytics />
+          </SuspendedRoute>
+        }
+      />
+      <Route
+        path={`${PREDICTIVE_ANALYTICS_ROUTE}/*`}
+        element={
+          <SuspendedRoute>
+            <PredictiveAnalytics />
+          </SuspendedRoute>
+        }
+      />
+      <Route
+        path={CAMPAIGN_MARGIN_ROUTE}
+        element={
+          <SuspendedRoute>
+            <CampaignMargin />
+          </SuspendedRoute>
+        }
+      />
+      <Route
+        path={APPLY_ANALYTICS_ROUTE}
+        element={
+          <SuspendedRoute>
+            <ApplyAnalytics />
+          </SuspendedRoute>
+        }
+      />
+      <Route
+        path={CAREER_SITE_ROUTE}
+        element={
+          <SuspendedRoute>
+            <CareerAndJobSite />
+          </SuspendedRoute>
+        }
+      />
+      <Route
+        path={CRM_ROUTE}
+        element={
+          <SuspendedRoute>
+            <CRM />
+          </SuspendedRoute>
+        }
+      />
+      <Route
+        path={OVERVIEW_ROUTE}
+        element={
+          <SuspendedRoute>
+            <Overview />
+          </SuspendedRoute>
+        }
+      />
+      <Route
+        path={JOB_SITE_ROUTE}
+        element={
+          <SuspendedRoute>
+            <CareerAndJobSite />
+          </SuspendedRoute>
+        }
+      />
+      <Route
+        path={CHATBOT_ANALYTICS_ROUTE}
+        element={
+          <SuspendedRoute>
+            <ChatbotAnalytics />
+          </SuspendedRoute>
+        }
+      />
       <Route path={CONVERSATIONAL_AI_FEEDBACK_ROUTE} element={<ConvAIFeedback />} />
-      <Route path={HCA_ROUTE} element={<SuspendedRoute><HCA /></SuspendedRoute>} />
-      <Route path={`${PLATFORM_ANALYTICS_ROUTE}/*`} element={<SuspendedRoute><PlatformAnalytics /></SuspendedRoute>} />
-      <Route path={SOURCER_PERFORMANCE_ROUTE} element={<SuspendedRoute><SourcerPerformance /></SuspendedRoute>} />
-      <Route path={TEAM_PERFORMANCE_ROUTE} element={<SuspendedRoute><TeamPerformance /></SuspendedRoute>} />
-      <Route path={ERROR_ROUTE} element={<SuspendedRoute><ErrorPage /></SuspendedRoute>} />
+      <Route
+        path={HCA_ROUTE}
+        element={
+          <SuspendedRoute>
+            <HCA />
+          </SuspendedRoute>
+        }
+      />
+      <Route
+        path={`${PLATFORM_ANALYTICS_ROUTE}/*`}
+        element={
+          <SuspendedRoute>
+            <PlatformAnalytics />
+          </SuspendedRoute>
+        }
+      />
+      <Route
+        path={SOURCER_PERFORMANCE_ROUTE}
+        element={
+          <SuspendedRoute>
+            <SourcerPerformance />
+          </SuspendedRoute>
+        }
+      />
+      <Route
+        path={TEAM_PERFORMANCE_ROUTE}
+        element={
+          <SuspendedRoute>
+            <TeamPerformance />
+          </SuspendedRoute>
+        }
+      />
+      <Route
+        path={ERROR_ROUTE}
+        element={
+          <SuspendedRoute>
+            <ErrorPage />
+          </SuspendedRoute>
+        }
+      />
       <Route
         path={ROADMAP_ROUTE}
         element={
@@ -147,16 +268,26 @@ const RoutesPage = ({
           </SuspendedRoute>
         }
       />
-      <Route path={`${REPORTS_ROUTE}/*`} element={<SuspendedRoute><Reports /></SuspendedRoute>} />
-      <Route path={`${PROGRAMMATIC_ROUTE}/*`} element={
-        <SuspendedRoute>
-          <Programmatic onCopilotOpen={onCopilotOpen} />
-        </SuspendedRoute>
-      } />
+      <Route
+        path={`${REPORTS_ROUTE}/*`}
+        element={
+          <SuspendedRoute>
+            <Reports />
+          </SuspendedRoute>
+        }
+      />
+      <Route
+        path={`${PROGRAMMATIC_ROUTE}/*`}
+        element={
+          <SuspendedRoute>
+            <Programmatic onCopilotOpen={onCopilotOpen} />
+          </SuspendedRoute>
+        }
+      />
       <Route path="/" exact element={<Nav to={`${defaultRoute}?${searchParams.toString()}`} />} />
       <Route path="*" element={<Nav to={NOT_FOUND_ROUTE} />} />
     </Routes>
   );
-}
+};
 
 export default RoutesPage;

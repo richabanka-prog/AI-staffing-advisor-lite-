@@ -29,8 +29,8 @@ export const NewBadge = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: linear-gradient(90deg, #EAEDFC 0%, #FAEFFF 100%);
-  color: #3D5AFE;
+  background: linear-gradient(90deg, #eaedfc 0%, #faefff 100%);
+  color: #3d5afe;
   padding: 0.5rem 1rem;
   border-radius: 1rem;
   font-size: 0.9rem;
@@ -47,12 +47,12 @@ export const HeaderSection = styled.div`
 export const Title = styled.h2`
   font-size: 1.2rem;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const Subtitle = styled.p`
   font-size: 0.9rem;
-  color: #3D4759;
+  color: #3d4759;
   font-weight: 400;
 `;
 
@@ -86,13 +86,13 @@ export const FeatureContent = styled.div`
 export const FeatureTitle = styled.span`
   font-size: 1rem;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const FeatureExample = styled.span`
   font-size: 0.9rem;
   font-style: italic;
-  color: #3D4759;
+  color: #3d4759;
   font-weight: 400;
   font-family: "San Francisco Italic";
 `;

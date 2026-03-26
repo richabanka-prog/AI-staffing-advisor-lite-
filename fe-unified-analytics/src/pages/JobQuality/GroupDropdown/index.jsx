@@ -1,12 +1,9 @@
-import React, { useRef } from 'react';
+import React, { useRef } from "react";
 
-import {
-  GroupDropdownContainer,
-  Option
-} from './styles';
-import Icon from '../../../components/common/Icon';
+import { GroupDropdownContainer, Option } from "./styles";
+import Icon from "../../../components/common/Icon";
 
-import useOnClickOutside from '../../../utils/useOnClickOutside';
+import useOnClickOutside from "../../../utils/useOnClickOutside";
 
 const GroupDropdown = ({
   options = [],
@@ -14,27 +11,23 @@ const GroupDropdown = ({
   labelKey = "label",
   className = "",
   onSelect,
-  onClose
+  onClose,
 }) => {
-  const ref = useRef(null)
+  const ref = useRef(null);
   useOnClickOutside(ref, () => {
-    onClose()
+    onClose();
   });
 
   return (
     <GroupDropdownContainer className={className} ref={ref}>
-      {
-        options?.map(opt => (
-          <Option active={selected === opt?.[labelKey]} onClick={() => onSelect(opt)}>
-            {opt?.[labelKey]}
-            {
-              selected === opt?.[labelKey] && <Icon name="tick" />
-            }
-          </Option>
-        ))
-      }
+      {options?.map((opt) => (
+        <Option active={selected === opt?.[labelKey]} onClick={() => onSelect(opt)}>
+          {opt?.[labelKey]}
+          {selected === opt?.[labelKey] && <Icon name="tick" />}
+        </Option>
+      ))}
     </GroupDropdownContainer>
   );
-}
+};
 
 export default GroupDropdown;

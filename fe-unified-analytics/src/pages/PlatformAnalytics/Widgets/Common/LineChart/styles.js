@@ -24,13 +24,12 @@ export const TitleContainer = styled.div`
   gap: 4px;
 `;
 
-export const ContentContainer = styled.div`
-`;
+export const ContentContainer = styled.div``;
 
 export const SubtitleContainer = styled.div`
   border-radius: 8px;
-  border: 1px solid #1976D2;
-  background: #F3F5FF;
+  border: 1px solid #1976d2;
+  background: #f3f5ff;
   display: flex;
   padding: 16px;
   flex-direction: column;
@@ -41,7 +40,7 @@ export const SubtitleContainer = styled.div`
 `;
 
 export const SubtitleText = styled.div`
-  color: #6B7280;
+  color: #6b7280;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;

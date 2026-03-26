@@ -14,21 +14,25 @@ import Icon from "../Icon";
 const ProgressiveDataGrid = ({ data, color }) => {
   return (
     <ProgressBarListContainer>
-      {
-        !!data?.length && data.map((dataObj) => {
+      {!!data?.length &&
+        data.map((dataObj) => {
           return (
             <StatContainer key={JSON.stringify(dataObj)}>
               <LabelContainer>
-                {
-                  dataObj?.rowData?.map((row) => {
-                    return <LabelTextContainer key={JSON.stringify(row)} style={{ width: row.width }}>
-                      <LabelContainer style={{ justifyContent: row.textAlign === "right" ? "flex-end" : "flex-start" }}>
+                {dataObj?.rowData?.map((row) => {
+                  return (
+                    <LabelTextContainer key={JSON.stringify(row)} style={{ width: row.width }}>
+                      <LabelContainer
+                        style={{
+                          justifyContent: row.textAlign === "right" ? "flex-end" : "flex-start",
+                        }}
+                      >
                         {row?.diffIcon && <Icon name={row.diffIcon} height="5" width="10" />}
                         <LabelText className="LabelText">{row?.description || ""}</LabelText>
                       </LabelContainer>
                     </LabelTextContainer>
-                  })
-                }
+                  );
+                })}
               </LabelContainer>
               <ProgressBarContainer>
                 <ProgressBar
@@ -46,9 +50,8 @@ const ProgressiveDataGrid = ({ data, color }) => {
                 />
               </ProgressBarContainer>
             </StatContainer>
-          )
-        })
-      }
+          );
+        })}
     </ProgressBarListContainer>
   );
 };

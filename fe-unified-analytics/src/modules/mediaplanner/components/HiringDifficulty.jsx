@@ -59,8 +59,7 @@ const HiringDifficulty = ({ data }) => {
           Hiring Difficulty
         </Typography>
         <Typography variant="body1Medium" color="text.main" sx={{ mb: 3 }}>
-          Calculations are done by analysing jobs for similar clients and
-          supply-demand numbers
+          Calculations are done by analysing jobs for similar clients and supply-demand numbers
         </Typography>
       </Box>
 
@@ -208,9 +207,7 @@ const HiringDifficulty = ({ data }) => {
                 <Typography variant="body1Semibold" color="text.darker">
                   {daysPeriod ? `${daysPeriod} days` : "N/A"}
                 </Typography>
-                <IrisTooltip
-                  title={data?.typicalPostingDurationInfo?.description ?? "N/A"}
-                >
+                <IrisTooltip title={data?.typicalPostingDurationInfo?.description ?? "N/A"}>
                   <Typography
                     variant="captionRegular"
                     color="text.dark"

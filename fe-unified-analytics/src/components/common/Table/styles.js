@@ -85,8 +85,9 @@ export const Table = styled.div`
     transition: opacity 0.3s;
     text-align: center;
 
-    &:hover, &:active {
-      opacity: 1; 
+    &:hover,
+    &:active {
+      opacity: 1;
     }
   }
 

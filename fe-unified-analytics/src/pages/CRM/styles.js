@@ -15,12 +15,12 @@ export const CRMContainer = styled.div`
     justify-content: center;
     align-items: center;
   }
-`
+`;
 export const Header = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-`
+`;
 export const Body = styled.div`
   display: flex;
   flex-direction: column;
@@ -28,7 +28,7 @@ export const Body = styled.div`
   padding-bottom: 2rem;
   height: 100%;
   overflow-y: scroll;
-`
+`;
 export const Row = styled.div`
   display: flex;
   gap: 1.5rem;

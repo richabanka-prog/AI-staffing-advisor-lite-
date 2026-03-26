@@ -46,14 +46,7 @@ import {
   Badge,
 } from "./styles";
 
-import {
-  TriangleAlert,
-  FileInput,
-  Filter,
-  User,
-  CircleCheckBig,
-  X,
-} from "lucide-react";
+import { TriangleAlert, FileInput, Filter, User, CircleCheckBig, X } from "lucide-react";
 
 import OrderCard from "./Card";
 import Icon from "../../../../components/common/Icon";
@@ -133,12 +126,7 @@ const WarningIcon = () => (
   </svg>
 );
 
-const AllOrders = ({
-  data,
-  priorityActionsData,
-  config,
-  onDetailedInsights,
-}) => {
+const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) => {
   const [selectedOrderIndex, setSelectedOrderIndex] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(5);
@@ -202,8 +190,7 @@ const AllOrders = ({
     return orders.filter((o) => o.priorityActionCount > 0).length;
   }, [orders]);
 
-  const selectedOrder =
-    selectedOrderIndex !== null ? orders[selectedOrderIndex] : null;
+  const selectedOrder = selectedOrderIndex !== null ? orders[selectedOrderIndex] : null;
 
   const filteredActions = useMemo(() => {
     let actions = priorityActions;
@@ -212,18 +199,14 @@ const AllOrders = ({
     }
     if (priorityFilter !== "All") {
       actions = actions.filter(
-        (a) =>
-          (a.priorityLevel || "").toLowerCase() ===
-          priorityFilter.toLowerCase(),
+        (a) => (a.priorityLevel || "").toLowerCase() === priorityFilter.toLowerCase()
       );
     }
     return actions;
   }, [selectedOrder, priorityActions, priorityFilter]);
 
   const handleOrderClick = (orderGlobalIndex) => {
-    setSelectedOrderIndex((prev) =>
-      prev === orderGlobalIndex ? null : orderGlobalIndex,
-    );
+    setSelectedOrderIndex((prev) => (prev === orderGlobalIndex ? null : orderGlobalIndex));
   };
 
   const handlePageChange = (page) => {
@@ -240,12 +223,8 @@ const AllOrders = ({
   return (
     <WidgetContainer>
       <WidgetHeader>
-        <WidgetTitle>
-          {config?.title || "All Orders and Priority Actions"}
-        </WidgetTitle>
-        <WidgetSubtitle>
-          Click on orders card to view their priority actions
-        </WidgetSubtitle>
+        <WidgetTitle>{config?.title || "All Orders and Priority Actions"}</WidgetTitle>
+        <WidgetSubtitle>Click on orders card to view their priority actions</WidgetSubtitle>
       </WidgetHeader>
 
       <ContentArea>
@@ -257,9 +236,7 @@ const AllOrders = ({
               {immediateActionCount > 0 && (
                 <>
                   <StatDot />
-                  <StatText>
-                    {immediateActionCount} require immediate action
-                  </StatText>
+                  <StatText>{immediateActionCount} require immediate action</StatText>
                 </>
               )}
             </StatsRow>
@@ -286,10 +263,7 @@ const AllOrders = ({
             <PaginationBar>
               <PaginationGroup>
                 <PaginationText>Items per page:</PaginationText>
-                <ItemsPerPageSelect
-                  value={itemsPerPage}
-                  onChange={handleItemsPerPageChange}
-                >
+                <ItemsPerPageSelect value={itemsPerPage} onChange={handleItemsPerPageChange}>
                   {ITEMS_PER_PAGE_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
                       {opt}
@@ -344,14 +318,10 @@ const AllOrders = ({
             {selectedOrder ? (
               <ShowingActionsContent>
                 <ShowingActionsLabel>Showing actions for:</ShowingActionsLabel>
-                <ShowingActionsOrderTitle>
-                  {selectedOrder.title}
-                </ShowingActionsOrderTitle>
+                <ShowingActionsOrderTitle>{selectedOrder.title}</ShowingActionsOrderTitle>
               </ShowingActionsContent>
             ) : (
-              <PrioritySubtitle>
-                Priority actions for all orders
-              </PrioritySubtitle>
+              <PrioritySubtitle>Priority actions for all orders</PrioritySubtitle>
             )}
           </RightPanelHeader>
 
@@ -376,9 +346,7 @@ const AllOrders = ({
                   <ActionItemHeader>
                     <BadgesContainer>
                       {action.priorityLevel && (
-                        <PriorityLevelBadge
-                          style={getPriorityBadgeStyle(action.priorityLevel)}
-                        >
+                        <PriorityLevelBadge style={getPriorityBadgeStyle(action.priorityLevel)}>
                           {formatPriorityLabel(action.priorityLevel)}
                         </PriorityLevelBadge>
                       )}
@@ -390,9 +358,7 @@ const AllOrders = ({
                           }}
                         >
                           {TAG_ICON_MAP[action.tag]}
-                          <span>
-                            {INSIGHT_TAG_MAP[action.tag]?.label || action.tag}
-                          </span>
+                          <span>{INSIGHT_TAG_MAP[action.tag]?.label || action.tag}</span>
                         </Badge>
                       )}
                     </BadgesContainer>
@@ -416,9 +382,7 @@ const AllOrders = ({
                   <ActionContentBlock>
                     <ActionTitle>{action.heading}</ActionTitle>
                     <ActionDescription>{action.action}</ActionDescription>
-                    {action.orderRef && (
-                      <ActionOrderRef>{action.orderRef}</ActionOrderRef>
-                    )}
+                    {action.orderRef && <ActionOrderRef>{action.orderRef}</ActionOrderRef>}
                   </ActionContentBlock>
                 </ActionItem>
               ))

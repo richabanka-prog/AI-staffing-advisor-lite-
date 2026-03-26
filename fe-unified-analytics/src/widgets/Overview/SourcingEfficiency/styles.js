@@ -4,7 +4,7 @@ import { LabelText } from "../../../components/common/GaugeChart/styles";
 export const SourcingEfficiencyWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
+  gap: ${(props) => (props.isEmpty ? "0" : "1.5rem")};
   padding: 1rem 1.5rem;
   background: #ffffff;
   height: 100%;
@@ -19,19 +19,18 @@ export const Header = styled.div`
 `;
 export const Body = styled.div`
   display: flex;
-  flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
+  flex-direction: ${(props) => (props.orientation === "horizontal" ? "row" : "column")};
   padding: 1rem;
   /* align-items: center; */
   gap: 1rem;
   /* justify-content: center; */
   flex: 1;
-
 `;
 export const StatsContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 2rem;
-`
+`;
 export const ChartContainer = styled.div`
   ${LabelText} {
     width: 12rem;
@@ -44,25 +43,25 @@ export const LegendsContainer = styled.div`
   align-items: center;
   gap: 0.7rem;
   align-self: center;
-`
+`;
 export const Legend = styled.div`
   display: flex;
   align-items: center;
   gap: 0.3rem;
-`
+`;
 export const LegendBullet = styled.div`
   height: 0.5rem;
   width: 1rem;
   border-radius: 0.5rem;
-  background-color: ${props => props.color};
-`
+  background-color: ${(props) => props.color};
+`;
 export const LegendText = styled.p`
   color: #718096;
   font-size: 0.9rem;
   font-weight: 400;
-`
+`;
 export const Banner = styled.div`
-  background: #EFF3F8;
+  background: #eff3f8;
   border-radius: 0.4rem;
   padding: 1rem;
   display: flex;
@@ -71,24 +70,24 @@ export const Banner = styled.div`
   color: #718096;
   font-size: 0.8rem;
   font-weight: 400;
-`
+`;
 export const ChartTextContainer = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.4rem;
-`
+`;
 export const ChartLabel = styled.p`
   color: #718096;
   font-size: 0.8rem;
   font-weight: 400;
   font-family: "San Francisco";
   text-align: center;
-`
+`;
 export const ChartValue = styled.p`
   color: #374151;
   font-size: 1.5rem;
   font-weight: 800;
   font-family: "San Francisco";
   text-align: center;
-`
+`;

@@ -11,7 +11,13 @@ import {
   CURRENCY_KEY_TO_SIGN_MAP,
   GLOBAL_FILTER_KEYS,
 } from "../constants/AppConstants";
-import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE, JOB_SITE_ROUTE } from "../constants/AppRoutes";
+import {
+  CAREER_SITE_ROUTE,
+  CRM_ROUTE,
+  MARKET_INSIGHTS_ROUTE,
+  REPORTS_ROUTE,
+  JOB_SITE_ROUTE,
+} from "../constants/AppRoutes";
 import { UNITS_CONFIG } from "../constants/Units";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 import { parseSecondsForLabel } from "./dateHelpers";
@@ -34,12 +40,17 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 };
 
 export const getDashboardIdForProduct = ({ dashboards, filters, productId }) => {
-  if (!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || !productId || !dashboards?.length) return ""
-  const productDashboard = dashboards.find(dashboard => dashboard.product === productId)
-  if (!productDashboard) return ""
-  const dashboarId = productDashboard?.dashboards?.find(db => db?.accountId === filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID])?.dashboardId || productDashboard?.defaultDashboardId || ""
-  return dashboarId
-}
+  if (!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || !productId || !dashboards?.length) return "";
+  const productDashboard = dashboards.find((dashboard) => dashboard.product === productId);
+  if (!productDashboard) return "";
+  const dashboarId =
+    productDashboard?.dashboards?.find(
+      (db) => db?.accountId === filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
+    )?.dashboardId ||
+    productDashboard?.defaultDashboardId ||
+    "";
+  return dashboarId;
+};
 
 export const formatNumberThousandSeparated = (
   num,
@@ -133,9 +144,7 @@ export const isColorAxisRequired = (data) => {
     return false;
   }
 
-  const valuesArray = data
-    .map((dataObj) => dataObj.value)
-    .filter((value) => notNil(value));
+  const valuesArray = data.map((dataObj) => dataObj.value).filter((value) => notNil(value));
 
   const maxValue = Math.max(...valuesArray);
   const minValue = Math.min(...valuesArray);
@@ -156,7 +165,7 @@ export const getCurrencySign = (data, currencyKey = "") => {
 
   if (!!currencyKey) {
     if (!!firstDataObj[currencyKey]) {
-      return firstDataObj[currencyKey]
+      return firstDataObj[currencyKey];
     }
   }
 
@@ -185,13 +194,9 @@ export const getCurrencyKey = (data) => {
 
 export const parseCurrency = (symbol) => {
   if (!symbol) return CURRENCY_KEYS.DOLLAR;
-  const sign = [...Object.entries(CURRENCY_SIGNS)].find(
-    ([key, value]) => value === symbol
-  );
+  const sign = [...Object.entries(CURRENCY_SIGNS)].find(([key, value]) => value === symbol);
   if (!sign) {
-    const currKey = [...Object.entries(CURRENCY_KEYS)].find(
-      ([key, value]) => value === symbol
-    );
+    const currKey = [...Object.entries(CURRENCY_KEYS)].find(([key, value]) => value === symbol);
     if (currKey) return symbol;
   }
   const key = CURRENCY_KEYS[sign[0]];
@@ -221,43 +226,22 @@ export const formatUAData = ({
     );
   }
 
-  const unit = UNITS_CONFIG.find((item) =>
-    column.toLocaleLowerCase().includes(item.name)
-  )?.type;
-
+  const unit = UNITS_CONFIG.find((item) => column.toLocaleLowerCase().includes(item.name))?.type;
 
   switch (unit) {
     case "currency": {
-      const maxDec = column.toLocaleLowerCase().includes("spend")
-        ? 0
-        : maxDecimal;
-      const minDec = column.toLocaleLowerCase().includes("spend")
-        ? 0
-        : minDecimalNo;
-      return formatNumberThousandSeparated(
-        value,
-        parseCurrency(currency),
-        type,
-        minDec,
-        maxDec
-      );
+      const maxDec = column.toLocaleLowerCase().includes("spend") ? 0 : maxDecimal;
+      const minDec = column.toLocaleLowerCase().includes("spend") ? 0 : minDecimalNo;
+      return formatNumberThousandSeparated(value, parseCurrency(currency), type, minDec, maxDec);
     }
     case "percentage": {
-      return `${formatNumberThousandSeparatedWithoutCurrency(
-        value,
-        type,
-        minDecimalNo
-      )}%`;
+      return `${formatNumberThousandSeparatedWithoutCurrency(value, type, minDecimalNo)}%`;
     }
     case "time": {
       return parseSecondsForLabel(value);
     }
     default: {
-      return formatNumberThousandSeparatedWithoutCurrency(
-        value,
-        type,
-        minDecimalNo
-      );
+      return formatNumberThousandSeparatedWithoutCurrency(value, type, minDecimalNo);
     }
   }
 };
@@ -280,24 +264,15 @@ const escapeSpecialChars = (value) => {
   })();
   if (spaceAtEnd > 0) {
     const trimmed = escaped.trimEnd();
-    escaped = `${trimmed.padEnd(
-      trimmed.length + 4 * spaceAtEnd,
-      SPACE_ESCAPE
-    )}`;
+    escaped = `${trimmed.padEnd(trimmed.length + 4 * spaceAtEnd, SPACE_ESCAPE)}`;
   }
   return escaped;
 };
 
-export const parseFilterExpressions = (
-  { key, matcher, value },
-  filterKeyMap,
-  parseKey = "key"
-) => {
+export const parseFilterExpressions = ({ key, matcher, value }, filterKeyMap, parseKey = "key") => {
   const filterKey = filterKeyMap.find((item) => item[parseKey] === key)?.filter;
   if (!filterKey) return {};
-  const split = value
-    .split(STRING_SEPARATOR)
-    .map((item) => escapeSpecialChars(item));
+  const split = value.split(STRING_SEPARATOR).map((item) => escapeSpecialChars(item));
   const escapedValue = escapeSpecialChars(value);
   switch (matcher) {
     case "is":
@@ -319,11 +294,7 @@ export const parseFilterExpressions = (
   }
 };
 
-export const toFilterExpression = (
-  filter,
-  filterKeyMap,
-  parseKey = "filter"
-) => {
+export const toFilterExpression = (filter, filterKeyMap, parseKey = "filter") => {
   if (!filter || !filterKeyMap?.length) return null;
 
   const [key, value] = Object.entries(filter)[0];
@@ -342,9 +313,7 @@ export const toFilterExpression = (
       return {
         key: option.name,
         matcher: "contains",
-        value: value
-          .replaceAll("%", "")
-          .replaceAll(",", `${STRING_SEPARATOR}$$`),
+        value: value.replaceAll("%", "").replaceAll(",", `${STRING_SEPARATOR}$$`),
       };
     }
     // doesn't contain
@@ -363,9 +332,7 @@ export const toFilterExpression = (
       return {
         key: option.name,
         matcher: `starts with`,
-        value: value
-          .replaceAll("%", "")
-          .replaceAll(",", `${STRING_SEPARATOR}$$`),
+        value: value.replaceAll("%", "").replaceAll(",", `${STRING_SEPARATOR}$$`),
       };
     }
     // ends With
@@ -373,9 +340,7 @@ export const toFilterExpression = (
       return {
         key: option.name,
         matcher: `ends with`,
-        value: value
-          .replaceAll("%", "")
-          .replaceAll(",", `${STRING_SEPARATOR}$$`),
+        value: value.replaceAll("%", "").replaceAll(",", `${STRING_SEPARATOR}$$`),
       };
     }
     return {
@@ -406,30 +371,22 @@ export const getUserAndOtherAttributes = () => {
     [MIXPANEL_ATTRIBUTES_KEY.TIMEFRAME]: JSON.stringify(
       getItemFromLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.TIMEFRAME)
     ),
-    ...(getItemFromLocalStorage(
-      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
-    ) && {
+    ...(getItemFromLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME) && {
       [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: getItemFromLocalStorage(
         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
       ),
     }),
-    ...(getItemFromLocalStorage(
-      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
-    ) && {
+    ...(getItemFromLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME) && {
       [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: getItemFromLocalStorage(
         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
       ),
     }),
-    ...(getItemFromLocalStorage(
-      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
-    ) && {
+    ...(getItemFromLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME) && {
       [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: getItemFromLocalStorage(
         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
       ),
     }),
-    ...(getItemFromLocalStorage(
-      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
-    ) && {
+    ...(getItemFromLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME) && {
       [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: getItemFromLocalStorage(
         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
       ),
@@ -439,8 +396,8 @@ export const getUserAndOtherAttributes = () => {
 };
 
 export const getReadableCronDescription = (expr) => {
-  if (!expr) return ""
-  if (expr === "last_day_of_month") return "Last day of the month"
+  if (!expr) return "";
+  if (expr === "last_day_of_month") return "Last day of the month";
   return cronstrue.toString(expr, { use24HourTimeFormat: true });
 };
 
@@ -466,13 +423,11 @@ export const getDateStringFromMonthAndYear = (month, year) => {
 };
 
 export const generateScheduledEmailMessage = ({ name, title }) => {
-  return `Dear ${name},\n\nPlease find attached the scheduled \"${title}\" report.\n\n Please don't reply on this mail. In case you have any query, reach out to your respective customer success manager.`
-}
+  return `Dear ${name},\n\nPlease find attached the scheduled \"${title}\" report.\n\n Please don't reply on this mail. In case you have any query, reach out to your respective customer success manager.`;
+};
 
 export const detectDeviceType = () =>
-  /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-    navigator.userAgent
-  )
+  /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
     ? "Mobile"
     : "Desktop";
 
@@ -504,12 +459,10 @@ export const getDiffValue = (value) => {
     return parseFloat(value);
   }
   return null;
-}
+};
 
 export const convertNegativePercentageToPositive = (percentage) =>
-  typeof percentage === "string" ?
-    percentage.replace("-", "") : percentage;
-
+  typeof percentage === "string" ? percentage.replace("-", "") : percentage;
 
 export const getDropdownOptionsStyles = () => ({
   customOptionStyle: CUSTOM_OPTION_STYLE,
@@ -518,9 +471,7 @@ export const getDropdownOptionsStyles = () => ({
 });
 
 export const getYAxisLabel = (displayKey, currency) => {
-  const type = UNITS_CONFIG.find(
-    (item) => item.name === displayKey.toLowerCase()
-  )?.type;
+  const type = UNITS_CONFIG.find((item) => item.name === displayKey.toLowerCase())?.type;
   if (type === "currency") {
     return `${displayKey} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`;
   }

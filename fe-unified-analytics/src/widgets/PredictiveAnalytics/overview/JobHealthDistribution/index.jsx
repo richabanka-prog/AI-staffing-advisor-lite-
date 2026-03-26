@@ -17,7 +17,10 @@ import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 
 import { constructChart } from "./helpers";
 import SearchBox from "../../../../components/common/SearchBox";
-import { RISK_LABEL_MAP, FILL_PROBABILITY_LABEL_MAP } from "../../../../pages/PredictiveAnalytics/constants";
+import {
+  RISK_LABEL_MAP,
+  FILL_PROBABILITY_LABEL_MAP,
+} from "../../../../pages/PredictiveAnalytics/constants";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 // Helper function to get proper label from either risk or probability maps
@@ -36,16 +39,16 @@ const getLabel = (value) => {
   }
 
   // Format: capitalize first letter of last two words
-  const words = label.split(' ');
+  const words = label.split(" ");
   if (words.length >= 2) {
     const lastTwoWords = words.slice(-2);
     const otherWords = words.slice(0, -2);
 
-    const formattedLastTwo = lastTwoWords.map(word =>
-      word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+    const formattedLastTwo = lastTwoWords.map(
+      (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
     );
 
-    return [...otherWords, ...formattedLastTwo].join(' ');
+    return [...otherWords, ...formattedLastTwo].join(" ");
   } else {
     // If only one word, just capitalize first letter
     return label.charAt(0).toUpperCase() + label.slice(1).toLowerCase();
@@ -55,16 +58,10 @@ const getLabel = (value) => {
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
   right: "auto",
-  maxHeight: "30vh"
+  maxHeight: "30vh",
 };
 
-const JobHealthDistribution = ({
-  data,
-  config,
-  filters,
-  onFilterChange,
-  onGlobalFilterChange
-}) => {
+const JobHealthDistribution = ({ data, config, filters, onFilterChange, onGlobalFilterChange }) => {
   const [selectedDimension, setSelectedDimension] = useState(null);
   const [selectedMetric, setSelectedMetric] = useState(null);
   const [searchText, setSearchText] = useState("");
@@ -77,99 +74,92 @@ const JobHealthDistribution = ({
       dimension: selectedDimension,
       metric: selectedMetric,
       search: searchText,
-      onFilterChange: onGlobalFilterChange
-    })
-  }, [data, config, selectedDimension, selectedMetric, onGlobalFilterChange, searchText])
+      onFilterChange: onGlobalFilterChange,
+    });
+  }, [data, config, selectedDimension, selectedMetric, onGlobalFilterChange, searchText]);
 
   const handleFilterChange = ({ option, type }) => {
     if (type === "dimension") {
       onFilterChange({
         field: config.dimensionUpdateKey,
-        value: option.key
-      })
+        value: option.key,
+      });
     } else if (type === "metric") {
       onFilterChange({
         field: config.metricUpdateKey,
-        value: option.key
-      })
+        value: option.key,
+      });
     }
-  }
+  };
 
   useEffect(() => {
     if (!!filters?.dimension) {
       if (config?.dimensionOptions?.length) {
-        const option = config?.dimensionOptions?.find(o => o.key === filters?.dimension)
-        setSelectedDimension(option || null)
+        const option = config?.dimensionOptions?.find((o) => o.key === filters?.dimension);
+        setSelectedDimension(option || null);
       }
     }
     if (!!filters?.metric) {
       if (config?.metricOptions?.length) {
-        const option = config?.metricOptions?.find(o => o.key === filters?.metric)
-        setSelectedMetric(option || null)
+        const option = config?.metricOptions?.find((o) => o.key === filters?.metric);
+        setSelectedMetric(option || null);
       }
     }
-  }, [JSON.stringify(config), JSON.stringify(filters)])
+  }, [JSON.stringify(config), JSON.stringify(filters)]);
 
   return (
     <JobHealthDistributionContainer isEmpty={!chartOptions || !data?.length}>
       <Header>
         <TitleContainer>
           <Title text={config?.title || ""} />
-          {
-            !!config?.dimensionOptions?.length && (
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={config?.dimensionOptions || []}
-                selected={selectedDimension}
-                onChange={(option) => handleFilterChange({ option, type: "dimension" })}
-                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                style={{ zIndex: 3 }}
-              />
-            )
-          }
-          {
-            !!config?.metricOptions?.length && (
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={config?.metricOptions || []}
-                selected={selectedMetric}
-                onChange={(option) => handleFilterChange({ option, type: "metric" })}
-                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                style={{ zIndex: 3 }}
-              />
-            )
-          }
+          {!!config?.dimensionOptions?.length && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={config?.dimensionOptions || []}
+              selected={selectedDimension}
+              onChange={(option) => handleFilterChange({ option, type: "dimension" })}
+              customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+              style={{ zIndex: 3 }}
+            />
+          )}
+          {!!config?.metricOptions?.length && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={config?.metricOptions || []}
+              selected={selectedMetric}
+              onChange={(option) => handleFilterChange({ option, type: "metric" })}
+              customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+              style={{ zIndex: 3 }}
+            />
+          )}
         </TitleContainer>
         <SearchBox
-          placeholder={selectedDimension?.placeholder || `Search ${selectedDimension?.display.toLocaleLowerCase()}s`}
+          placeholder={
+            selectedDimension?.placeholder ||
+            `Search ${selectedDimension?.display.toLocaleLowerCase()}s`
+          }
           value={searchText}
           autoFocus={false}
           onChange={setSearchText}
         />
       </Header>
       <Body>
-        {
-          !!chartOptions && (
-            <ChartContainer>
-              <Chart options={chartOptions} />
-            </ChartContainer>
-          )
-        }
-        {
-          (!chartOptions || !data?.length) && <EmptyStateWithSVG />
-        }
-        {
-          !!chartOptions && (
-            <Footer>
-              <Legend>{`${getLabel(selectedMetric.order.at(-1))} to ${getLabel(selectedMetric.order.at(0))} ->`}</Legend>
-            </Footer>
-          )
-        }
+        {!!chartOptions && (
+          <ChartContainer>
+            <Chart options={chartOptions} />
+          </ChartContainer>
+        )}
+        {(!chartOptions || !data?.length) && <EmptyStateWithSVG />}
+        {!!chartOptions && (
+          <Footer>
+            <Legend>{`${getLabel(selectedMetric.order.at(-1))} to ${getLabel(selectedMetric.order.at(0))} ->`}</Legend>
+          </Footer>
+        )}
       </Body>
     </JobHealthDistributionContainer>
   );
-}
+};
 
 export default JobHealthDistribution;

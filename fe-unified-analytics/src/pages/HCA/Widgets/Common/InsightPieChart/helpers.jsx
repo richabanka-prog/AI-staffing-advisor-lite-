@@ -1,34 +1,36 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../../../utils/helpers";
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  getCurrencyKey,
+} from "../../../../../utils/helpers";
 import ChartTooltip from "../../../../../components/common/ChartTooltip";
 
-
 export const formatData = (data, currencyKey, filter, type = "standard") => {
-   if (filter?.type === "currency") {
-     return formatNumberThousandSeparated(data, currencyKey, type);
-   }
-   if (filter?.type === "percentage") {
-     return `${formatNumberThousandSeparatedWithoutCurrency(data)}%`
-   }
-   return formatNumberThousandSeparatedWithoutCurrency(data, type);
- }
+  if (filter?.type === "currency") {
+    return formatNumberThousandSeparated(data, currencyKey, type);
+  }
+  if (filter?.type === "percentage") {
+    return `${formatNumberThousandSeparatedWithoutCurrency(data)}%`;
+  }
+  return formatNumberThousandSeparatedWithoutCurrency(data, type);
+};
 
 export const getLegends = ({ data, config }) => {
-   if (!data?.length || !config) return [];
- 
-   const currencyKey = getCurrencyKey(data)
-   const colors = config.colors;
-   const legendsSuffix = config?.legendsSuffix || "";
- 
-   return data.map((item, index) => {
-     const value = item[config?.valueKey]
-     const formattedValue = formatData(value, currencyKey, config, "compact")
-     return {
-       color: colors[index % colors.length],
-       label: `${item[config?.columnKey]} - ${formattedValue} ${legendsSuffix}`,
-     }
-   });
- }
+  if (!data?.length || !config) return [];
+
+  const currencyKey = getCurrencyKey(data);
+  const colors = config.colors;
+  const legendsSuffix = config?.legendsSuffix || "";
+
+  return data.map((item, index) => {
+    const value = item[config?.valueKey];
+    const formattedValue = formatData(value, currencyKey, config, "compact");
+    return {
+      color: colors[index % colors.length],
+      label: `${item[config?.columnKey]} - ${formattedValue} ${legendsSuffix}`,
+    };
+  });
+};
 
 export const constructPieChart = ({ data, config }) => {
   if (!data?.length || !config) return null;
@@ -53,9 +55,7 @@ export const constructPieChart = ({ data, config }) => {
       formatter: function () {
         const name = this.key;
         const value = formatNumberThousandSeparatedWithoutCurrency(this.y, "compact");
-        return renderToStaticMarkup(
-          <ChartTooltip title={name} value={value} />
-        );
+        return renderToStaticMarkup(<ChartTooltip title={name} value={value} />);
       },
     },
     plotOptions: {
@@ -69,13 +69,15 @@ export const constructPieChart = ({ data, config }) => {
         innerSize: "50%",
       },
     },
-    series: [{
-      name: "Resource",
-      data: data.map((item) => ({
-        name: item[config.columnKey],
-        y: item[config.valueKey],
-        color: colors[data.indexOf(item) % colors.length],
-      })),
-    }],
+    series: [
+      {
+        name: "Resource",
+        data: data.map((item) => ({
+          name: item[config.columnKey],
+          y: item[config.valueKey],
+          color: colors[data.indexOf(item) % colors.length],
+        })),
+      },
+    ],
   };
 };

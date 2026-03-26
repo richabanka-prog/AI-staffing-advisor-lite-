@@ -1,113 +1,110 @@
-import React from 'react';
+import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { format, isSameMonth } from 'date-fns';
+import { format, isSameMonth } from "date-fns";
 
-import { LabelText } from './styles';
+import { LabelText } from "./styles";
 
-import ChartTooltip from '../../../../components/common/ChartTooltip';
+import ChartTooltip from "../../../../components/common/ChartTooltip";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../utils/helpers";
-import { CHART_TYPES } from '../helpers';
-import { parseDateToCurrentTimezone } from '../../../../utils/dateHelpers';
-import { CHART_X_AXIS_LABEL_STYLES } from '../../../../constants/AppConstants';
+import { CHART_TYPES } from "../helpers";
+import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../../constants/AppConstants";
 
 export const isDataEmpty = (data, config) => {
-  if (!data?.length || !config) return true
-  return data.every(item => !(item?.[config.yAxisKey]))
-}
+  if (!data?.length || !config) return true;
+  return data.every((item) => !item?.[config.yAxisKey]);
+};
 
 const getLatestData = (data, config) => {
-  if (!data?.length || !config) return []
+  if (!data?.length || !config) return [];
   const latestMonth = data
-    .map(item => parseDateToCurrentTimezone(item?.[config.dateKey]))
-    .sort((a, b) => b - a)[0]
+    .map((item) => parseDateToCurrentTimezone(item?.[config.dateKey]))
+    .sort((a, b) => b - a)[0];
 
-  return data
-    .filter(item => {
-      const date = parseDateToCurrentTimezone(item?.[config.dateKey])
-      return isSameMonth(date, latestMonth)
-    })
-}
+  return data.filter((item) => {
+    const date = parseDateToCurrentTimezone(item?.[config.dateKey]);
+    return isSameMonth(date, latestMonth);
+  });
+};
 
 const getCategories = (data, config) => {
-  const uniqueData = [...new Set(data.map(item => item?.[config.xAxisKey]))]
-  return uniqueData
-}
+  const uniqueData = [...new Set(data.map((item) => item?.[config.xAxisKey]))];
+  return uniqueData;
+};
 
 export const getDescription = (data, config) => {
-  if (!data?.length || !config) return ""
+  if (!data?.length || !config) return "";
   const latestMonth = data
-    .map(item => parseDateToCurrentTimezone(item?.[config.dateKey]))
-    .sort((a, b) => b - a)[0]
+    .map((item) => parseDateToCurrentTimezone(item?.[config.dateKey]))
+    .sort((a, b) => b - a)[0];
 
-  return `Market share data reflects up to ${format(latestMonth, "MMMM yyyy")}`
-}
+  return `Market share data reflects up to ${format(latestMonth, "MMMM yyyy")}`;
+};
 
 const parseChartData = (data, config, type) => {
-  if (!data?.length || !config) return []
+  if (!data?.length || !config) return [];
 
-  const latestData = getLatestData(data, config)
-  const categories = getCategories(data, config)
+  const latestData = getLatestData(data, config);
+  const categories = getCategories(data, config);
 
   if (type === CHART_TYPES[0]) {
-    const allCompetitors = []
-    categories.forEach(category => {
-      const doesDataExist = latestData.find(item => item?.[config.xAxisKey] === category)
+    const allCompetitors = [];
+    categories.forEach((category) => {
+      const doesDataExist = latestData.find((item) => item?.[config.xAxisKey] === category);
       if (!!doesDataExist) {
-        allCompetitors.push(doesDataExist)
+        allCompetitors.push(doesDataExist);
       } else {
         allCompetitors.push({
           [config.xAxisKey]: category,
-          [config.yAxisKey]: 0
-        })
+          [config.yAxisKey]: 0,
+        });
       }
-    })
+    });
     return [
       {
         name: config.title,
         data: allCompetitors.map((item, index) => {
-          const x = item?.[config.xAxisKey]
-          const y = item?.[config.yAxisKey]
-          const color = y === 0 ? "#A0AEC0" : config.colors[index % config.colors.length]
+          const x = item?.[config.xAxisKey];
+          const y = item?.[config.yAxisKey];
+          const color = y === 0 ? "#A0AEC0" : config.colors[index % config.colors.length];
           return {
             name: x,
             y,
-            color
-          }
-        })
-      }
-    ]
+            color,
+          };
+        }),
+      },
+    ];
   }
 
   const categoryData = categories.map((category, index) => ({
     name: category,
     color: config?.colors[index],
     data: (() => {
-      const allDates = [...new Set(data.map(item =>
-        Date.parse(item[config.dateKey])
-      ))].sort();
-      return allDates.map(date => {
-        const matchingPoint = data.find(item =>
-          item?.[config.xAxisKey] === category &&
-          Date.parse(item[config.dateKey]) === date
+      const allDates = [...new Set(data.map((item) => Date.parse(item[config.dateKey])))].sort();
+      return allDates.map((date) => {
+        const matchingPoint = data.find(
+          (item) =>
+            item?.[config.xAxisKey] === category && Date.parse(item[config.dateKey]) === date
         );
-        const y = (matchingPoint && matchingPoint[config.yAxisKey]) || 0
+        const y = (matchingPoint && matchingPoint[config.yAxisKey]) || 0;
         return {
           x: date,
-          y
+          y,
         };
       });
-    })()
-  }))
-  return categoryData
-}
+    })(),
+  }));
+  return categoryData;
+};
 
 export const constructChart = ({ data, config, type }) => {
-  if (!data?.length || !config) return null
-  if (isDataEmpty(data, config)) return null
+  if (!data?.length || !config) return null;
+  if (isDataEmpty(data, config)) return null;
 
-  const categories = getCategories(data, config)
-  const chartData = parseChartData(data, config, type)
+  const categories = getCategories(data, config);
+  const chartData = parseChartData(data, config, type);
 
   if (type === CHART_TYPES[0]) {
     return {
@@ -134,13 +131,13 @@ export const constructChart = ({ data, config, type }) => {
         min: 0,
         labels: {
           style: {
-            textOverflow: 'none',
-            whiteSpace: 'nowrap',
-            color: '#718096',
-            fontSize: '12px',
+            textOverflow: "none",
+            whiteSpace: "nowrap",
+            color: "#718096",
+            fontSize: "12px",
           },
           formatter: function () {
-            if (config.yAxisType === "percentage") return `${this.value}%`
+            if (config.yAxisType === "percentage") return `${this.value}%`;
             return formatNumberThousandSeparatedWithoutCurrency(this.value);
           },
         },
@@ -171,10 +168,7 @@ export const constructChart = ({ data, config, type }) => {
 
           if (this.y === 0 && !!config.showEntryForEmptyValues) {
             return renderToStaticMarkup(
-              <ChartTooltip
-                title={this.x}
-                label={config.emptyValueTooltipText}
-              />
+              <ChartTooltip title={this.x} label={config.emptyValueTooltipText} />
             );
           }
 
@@ -193,14 +187,12 @@ export const constructChart = ({ data, config, type }) => {
             enabled: !!config.showDataLabels,
             useHTML: true,
             formatter: function () {
-              return renderToStaticMarkup(
-                <LabelText>{this.name}</LabelText>
-              );
+              return renderToStaticMarkup(<LabelText>{this.name}</LabelText>);
             },
           },
-          borderRadius: '3px',
+          borderRadius: "3px",
           pointWidth: 20,
-          pointPadding: 0.6
+          pointPadding: 0.6,
         },
         series: {
           groupPadding: 0,
@@ -208,11 +200,11 @@ export const constructChart = ({ data, config, type }) => {
           pointPadding: 0.5,
           ...(config?.showEntryForEmptyValues && {
             minPointLength: 5,
-          })
-        }
+          }),
+        },
       },
-      series: chartData
-    }
+      series: chartData,
+    };
   }
 
   return {
@@ -220,13 +212,13 @@ export const constructChart = ({ data, config, type }) => {
       height: config?.chartHeight?.trend || 250,
     },
     title: {
-      text: '',
+      text: "",
     },
     subtitle: {
-      enabled: false
+      enabled: false,
     },
     credits: {
-      enabled: false
+      enabled: false,
     },
     tooltip: {
       useHTML: true,
@@ -234,26 +226,22 @@ export const constructChart = ({ data, config, type }) => {
       formatter: function () {
         const date = parseDateToCurrentTimezone(this.x, "T");
         const formattedDate = format(date, "MMMM yyyy");
-        const name = this.series.name
-        const value = `${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
+        const name = this.series.name;
+        const value = `${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`;
 
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={name}
-            label={formattedDate}
-            value={value}
-          />
+          <ChartTooltip title={name} label={formattedDate} value={value} />
         );
       },
     },
     yAxis: {
       title: {
-        enabled: false
+        enabled: false,
       },
     },
     xAxis: {
       title: {
-        enabled: false
+        enabled: false,
       },
       type: "datetime",
       lineColor: "rgba(0, 0, 0, 0.12)",
@@ -279,7 +267,7 @@ export const constructChart = ({ data, config, type }) => {
         textOverflow: "ellipsis",
         fontFamily: "San Francisco",
       },
-      lineHeight: 25
+      lineHeight: 25,
     },
     plotOptions: {
       line: {
@@ -293,6 +281,6 @@ export const constructChart = ({ data, config, type }) => {
         },
       },
     },
-    series: chartData
-  }
-}
+    series: chartData,
+  };
+};

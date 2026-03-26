@@ -130,9 +130,7 @@ const JobFeedInjestion = () => {
   const getClientDetails = async (clientId) => {
     setIsFormDetailsLoading(true);
     try {
-      const response = await mediaPlannerClient.get(
-        `/client?clientId=${clientId}`
-      );
+      const response = await mediaPlannerClient.get(`/client?clientId=${clientId}`);
       if (response.status === 200 && response?.data) {
         setFormState((prevState) => ({
           ...prevState,

@@ -1,10 +1,4 @@
-import React, {
-  useMemo,
-  useState,
-  useRef,
-  useCallback,
-  useEffect,
-} from "react";
+import React, { useMemo, useState, useRef, useCallback, useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -22,11 +16,7 @@ import Icon from "../../../../components/common/Icon";
 import ImpactedJobs from "../../../../widgets/PredictiveAnalytics/detailedInsights/ImpactedJobsTable";
 import Overview from "./Overview";
 
-import {
-  INSIGHT_TAG_MAP,
-  FILL_PROBABILITY_LABEL_MAP,
-  RISK_LABEL_MAP,
-} from "../../constants";
+import { INSIGHT_TAG_MAP, FILL_PROBABILITY_LABEL_MAP, RISK_LABEL_MAP } from "../../constants";
 import {
   buildPayload,
   getDetailedInsightsTableWidgetId,
@@ -38,10 +28,7 @@ import {
   buildPayload as buildRecruiterHiringFunnelPayload,
   buildQueryKey as buildRecruiterHiringFunnelQueryKey,
 } from "../Overview/apiBuilders/RecruiterBuilder/HiringFunnel";
-import {
-  useGlobalDataStore,
-  useGlobalFiltersStore,
-} from "../../../../stores/global";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
 import {
   GLOBAL_FILTER_KEYS,
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
@@ -49,14 +36,7 @@ import {
 import Loader from "../../../../components/common/Loader";
 import WidgetLoader from "../../../../components/common/WidgetLoader";
 import Mixpanel from "../../../../services/MixPanel";
-import {
-  Box,
-  Button,
-  Collapse,
-  Divider,
-  Skeleton,
-  Typography,
-} from "@mui/material";
+import { Box, Button, Collapse, Divider, Skeleton, Typography } from "@mui/material";
 import {
   FocusAreaItem,
   FocusAreasList,
@@ -74,10 +54,7 @@ import PriorityChip from "../InsightsRecommendations/components/PriorityChip";
 import EmptyStateWithSVG from "../../components/EmptyStateWithSVG";
 import PredictedImpactIcon from "../../components/PredictedImpactIcon";
 import LightTooltip from "../../components/LightTooltip";
-import {
-  useFetchWidgetData,
-  useFetchWidgetsForDashboard,
-} from "../../../../api/common";
+import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../api/common";
 import { getDashboardIdForProduct } from "../../../../utils/helpers";
 const ICON_MAP = {
   Critical: "critical",
@@ -113,10 +90,7 @@ const safeJsonParse = (jsonString, fallback = []) => {
         sanitized = sanitized.replace(/""/g, '"');
       }
       // Python-style single quotes: arrays ['a','b'] or objects {'key': 'val'}
-      if (
-        (sanitized.startsWith("[") || sanitized.startsWith("{")) &&
-        sanitized.includes("'")
-      ) {
+      if ((sanitized.startsWith("[") || sanitized.startsWith("{")) && sanitized.includes("'")) {
         sanitized = sanitized.replace(/'/g, '"');
       }
       return JSON.parse(sanitized);
@@ -133,18 +107,12 @@ const ORDER_DETAIL_FIELDS = [
   {
     key: "Order Location",
     label: "Location",
-    orderDetailsResolver: (od) =>
-      [od?.job_city, od?.job_state].filter(Boolean).join(", ") || null,
+    orderDetailsResolver: (od) => [od?.job_city, od?.job_state].filter(Boolean).join(", ") || null,
   },
   { key: "Days Open", label: "Days open", orderDetailsKey: "days_open" },
 ];
 
-const DetailedInsights = ({
-  data,
-  onClose,
-  personaType = "ta_lead",
-  selectedPersona,
-}) => {
+const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPersona }) => {
   const [searchedTableText, setSearchedTableText] = useState("");
   const [shouldScrollToTable, setShouldScrollToTable] = useState(false);
   const [orderDetailsExpanded, setOrderDetailsExpanded] = useState(false);
@@ -154,19 +122,17 @@ const DetailedInsights = ({
   const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
-    })),
+    }))
   );
 
   const { dashboards } = useGlobalDataStore(
     useShallow((state) => ({
       dashboards: state.dashboards,
-    })),
+    }))
   );
 
   const {
-    data: {
-      data: { nestedDashboard: widgetList = [], recruiterDashboard = [] } = {},
-    } = {},
+    data: { data: { nestedDashboard: widgetList = [], recruiterDashboard = [] } = {} } = {},
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
@@ -186,35 +152,28 @@ const DetailedInsights = ({
       filters: {
         insightId: data.ID,
         orderParam: "all^_orders",
-        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]:
-          globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
-        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]:
-          globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [GLOBAL_FILTER_KEYS.CLIENT_ID]:
-          globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
-        [GLOBAL_FILTER_KEYS.CURRENCY_RATE]:
-          globalFilters[GLOBAL_FILTER_KEYS.CURRENCY_RATE],
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
+        [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: globalFilters[GLOBAL_FILTER_KEYS.CURRENCY_RATE],
       },
-    }),
+    })
   );
 
   // Funnel data API call for recruiter view (OrderFunnelAnalysis)
   const funnelPayloadFilters = useMemo(
     () => ({
       insightId: data.ID,
-      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]:
-        globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
-      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]:
-        globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
-      [GLOBAL_FILTER_KEYS.CLIENT_ID]:
-        globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
     }),
     [
       data.ID,
       globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
       globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
-    ],
+    ]
   );
 
   const {
@@ -225,18 +184,14 @@ const DetailedInsights = ({
     buildPayload({
       widgetId: getFunnelBottleneckWidgetId(widgetList),
       filters: funnelPayloadFilters,
-    }),
+    })
   );
 
-  const isFunnelLoading =
-    (isFunnelDataLoading || isFunnelDataFetching) && !funnelData?.length;
+  const isFunnelLoading = (isFunnelDataLoading || isFunnelDataFetching) && !funnelData?.length;
   const tag = data.tag;
   const clientOrderMap = safeJsonParse(data["Client Order Map"], {});
   const costCenterOrderMap = safeJsonParse(data["Cost Center Order Map"], {});
-  const jobCategoriesAffected = safeJsonParse(
-    data["Job Categories Affeted"],
-    {},
-  );
+  const jobCategoriesAffected = safeJsonParse(data["Job Categories Affeted"], {});
   const whatHappened = data["What Happened"];
   const whyHappened = safeJsonParse(data["Why Happened"], []);
   const orders = safeJsonParse(data["Order Ids"], []);
@@ -258,12 +213,9 @@ const DetailedInsights = ({
       };
     }
     const filters = {
-      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]:
-        globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
-      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]:
-        globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
-      [GLOBAL_FILTER_KEYS.CLIENT_ID]:
-        globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
       recruiterId: selectedPersona?.id,
     };
     const payloadResult = buildRecruiterHiringFunnelPayload({
@@ -280,13 +232,7 @@ const DetailedInsights = ({
       enabled: firstOrderId != null && firstOrderId !== "",
       productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
     };
-  }, [
-    personaType,
-    widgetList,
-    firstOrderId,
-    globalFilters,
-    selectedPersona?.id,
-  ]);
+  }, [personaType, widgetList, firstOrderId, globalFilters, selectedPersona?.id]);
 
   const {
     data: recruiterHiringFunnelResponse,
@@ -294,8 +240,7 @@ const DetailedInsights = ({
     isFetching: isRecruiterHiringFunnelFetching,
   } = useFetchWidgetData(recruiterHiringFunnelApi);
 
-  const recruiterHiringFunnelData =
-    recruiterHiringFunnelResponse?.data?.data ?? [];
+  const recruiterHiringFunnelData = recruiterHiringFunnelResponse?.data?.data ?? [];
   const isRecruiterHiringFunnelLoadingState =
     (isRecruiterHiringFunnelLoading || isRecruiterHiringFunnelFetching) &&
     !recruiterHiringFunnelData?.length;
@@ -343,7 +288,7 @@ const DetailedInsights = ({
 
   const firstTableRow = useMemo(
     () => (Array.isArray(table) && table.length > 0 ? table[0] : null),
-    [table],
+    [table]
   );
 
   const recruiterSummaryMetrics = useMemo(() => {
@@ -355,22 +300,19 @@ const DetailedInsights = ({
       VERY_LOW_RISK: "Very low risk",
     };
 
-    const hasOrderDetails =
-      orderDetails && Object.keys(orderDetails).length > 0;
+    const hasOrderDetails = orderDetails && Object.keys(orderDetails).length > 0;
 
     if (!hasOrderDetails && !firstTableRow) return null;
 
     const fillProb = hasOrderDetails
       ? orderDetails.fill_probability
       : firstTableRow?.["Fill Probability"];
-    const fillProbPct =
-      fillProb != null ? parseFloat((Number(fillProb) * 100).toFixed(1)) : null;
+    const fillProbPct = fillProb != null ? parseFloat((Number(fillProb) * 100).toFixed(1)) : null;
 
     const fillProbLabel = firstTableRow?.["Fill Probability Label"] ?? null;
     const fillProbColor = fillProbLabel
-      ? Object.values(FILL_PROBABILITY_LABEL_MAP).find(
-          (item) => item?.label === fillProbLabel,
-        )?.color ?? "#E2E8F0"
+      ? (Object.values(FILL_PROBABILITY_LABEL_MAP).find((item) => item?.label === fillProbLabel)
+          ?.color ?? "#E2E8F0")
       : "#E2E8F0";
 
     const rawTimeToFill = hasOrderDetails
@@ -382,13 +324,13 @@ const DetailedInsights = ({
         : rawTimeToFill;
 
     const riskLabel = hasOrderDetails
-      ? RISK_API_TO_LABEL[orderDetails.risk] ?? orderDetails.risk
+      ? (RISK_API_TO_LABEL[orderDetails.risk] ?? orderDetails.risk)
       : firstTableRow?.["Risk Group Label"];
     const riskEntry =
       riskLabel &&
       (RISK_LABEL_MAP[riskLabel] ??
         Object.values(RISK_LABEL_MAP).find(
-          (r) => r?.label?.toLowerCase() === String(riskLabel).toLowerCase(),
+          (r) => r?.label?.toLowerCase() === String(riskLabel).toLowerCase()
         ));
     const riskStyle = riskEntry ?? { bgColor: "#E2E8F0", color: "#718096" };
 
@@ -405,9 +347,7 @@ const DetailedInsights = ({
   const entityAffected = (() => {
     const entity = data.Category;
     if (entity === "client") {
-      return `${
-        Object.keys(costCenterOrderMap).length
-      } active cost centers affected`;
+      return `${Object.keys(costCenterOrderMap).length} active cost centers affected`;
     } else {
       return `${Object.keys(clientOrderMap).length} clients affected`;
     }
@@ -421,9 +361,7 @@ const DetailedInsights = ({
   useEffect(() => {
     if (shouldScrollToTable && tableRef.current) {
       detailedInsightsContainerRef.current.scrollTo({
-        top:
-          tableRef.current.offsetTop -
-          detailedInsightsContainerRef.current.offsetTop,
+        top: tableRef.current.offsetTop - detailedInsightsContainerRef.current.offsetTop,
         behavior: "smooth",
       });
       setShouldScrollToTable(false);
@@ -444,9 +382,7 @@ const DetailedInsights = ({
   }, [JSON.stringify(data)]);
 
   const copyOrderId = useCallback(() => {
-    const idToCopy = String(
-      firstOrderId ?? orderDetails?.job_id ?? data.ID ?? "",
-    );
+    const idToCopy = String(firstOrderId ?? orderDetails?.job_id ?? data.ID ?? "");
     if (idToCopy && navigator.clipboard?.writeText) {
       setIsOrderIdCopied(true);
       navigator.clipboard.writeText(idToCopy);
@@ -476,15 +412,9 @@ const DetailedInsights = ({
             }}
           >
             <Box sx={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-              <Box
-                sx={{ display: "flex", flexDirection: "column", gap: "8px" }}
-              >
-                <Box
-                  sx={{ display: "flex", alignItems: "center", gap: "24px" }}
-                >
-                  <Box
-                    sx={{ display: "flex", alignItems: "center", gap: "8px" }}
-                  >
+              <Box sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                <Box sx={{ display: "flex", alignItems: "center", gap: "24px" }}>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
                     <Avatar
                       sx={{
                         backgroundColor: "primary.lighter",
@@ -506,15 +436,11 @@ const DetailedInsights = ({
                         lineHeight: "24px",
                       }}
                     >
-                      {data.Category == "recruiter"
-                        ? data.recruiter_name
-                        : data.Entity}
+                      {data.Category == "recruiter" ? data.recruiter_name : data.Entity}
                     </Typography>
                   </Box>
                   <BandwidthChip type={data.recruiter_bandwidth}>
-                    <Typography variant="body2Medium">
-                      {data.recruiter_bandwidth}
-                    </Typography>
+                    <Typography variant="body2Medium">{data.recruiter_bandwidth}</Typography>
                   </BandwidthChip>
                   <PriorityChip insightPriority={data.Priority} />
                 </Box>
@@ -620,9 +546,7 @@ const DetailedInsights = ({
                 <Box
                   sx={{
                     height: "100%",
-                    width: `${
-                      (data.affected_orders / data["Total Orders"]) * 100
-                    }%`,
+                    width: `${(data.affected_orders / data["Total Orders"]) * 100}%`,
                     backgroundColor: "#D32F2F",
                     borderRadius: "100px",
                   }}
@@ -644,9 +568,7 @@ const DetailedInsights = ({
               border: "1px solid",
               borderColor: "#E2E8F0",
               minHeight: 150,
-              justifyContent: isDetailedInsightsTableLoading
-                ? "center"
-                : "flex-start",
+              justifyContent: isDetailedInsightsTableLoading ? "center" : "flex-start",
               alignItems: isDetailedInsightsTableLoading ? "center" : "stretch",
             }}
           >
@@ -654,12 +576,8 @@ const DetailedInsights = ({
               <WidgetLoader />
             ) : (
               <>
-                <Box
-                  sx={{ display: "flex", flexDirection: "column", gap: "8px" }}
-                >
-                  <Box
-                    sx={{ display: "flex", gap: "8px", alignItems: "center" }}
-                  >
+                <Box sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                  <Box sx={{ display: "flex", gap: "8px", alignItems: "center" }}>
                     <Typography variant="subtitle2Medium" color="text.darker">
                       {orderDetails?.job_name || data.Title}
                     </Typography>
@@ -754,9 +672,7 @@ const DetailedInsights = ({
                     <Icon
                       name="chevron-down"
                       style={{
-                        transform: orderDetailsExpanded
-                          ? "rotate(180deg)"
-                          : "none",
+                        transform: orderDetailsExpanded ? "rotate(180deg)" : "none",
                         transition: "transform 0.2s ease",
                       }}
                     />
@@ -782,25 +698,16 @@ const DetailedInsights = ({
                       }}
                     >
                       {ORDER_DETAIL_FIELDS.map(
-                        ({
-                          key,
-                          label,
-                          orderDetailsKey,
-                          orderDetailsResolver,
-                        }) => {
+                        ({ key, label, orderDetailsKey, orderDetailsResolver }) => {
                           const odValue = orderDetailsResolver
                             ? orderDetailsResolver(orderDetails)
                             : orderDetailsKey
-                            ? orderDetails?.[orderDetailsKey]
-                            : null;
+                              ? orderDetails?.[orderDetailsKey]
+                              : null;
                           const value =
-                            odValue != null && odValue !== ""
-                              ? odValue
-                              : firstTableRow?.[key];
+                            odValue != null && odValue !== "" ? odValue : firstTableRow?.[key];
                           const displayValue =
-                            value != null && value !== ""
-                              ? String(value)
-                              : "N/A";
+                            value != null && value !== "" ? String(value) : "N/A";
                           return (
                             <Box
                               key={key}
@@ -832,7 +739,7 @@ const DetailedInsights = ({
                               </Typography>
                             </Box>
                           );
-                        },
+                        }
                       )}
                     </Box>
                   </Box>
@@ -990,12 +897,11 @@ const DetailedInsights = ({
                               sx={{
                                 width: `${Math.min(
                                   100,
-                                  recruiterSummaryMetrics.fillProbPct ?? 0,
+                                  recruiterSummaryMetrics.fillProbPct ?? 0
                                 )}%`,
                                 height: "100%",
                                 borderRadius: "100px",
-                                backgroundColor:
-                                  recruiterSummaryMetrics.fillProbColor,
+                                backgroundColor: recruiterSummaryMetrics.fillProbColor,
                               }}
                             />
                           </Box>
@@ -1090,8 +996,7 @@ const DetailedInsights = ({
                             sx={{
                               padding: "4px 8px",
                               borderRadius: "8px",
-                              backgroundColor:
-                                recruiterSummaryMetrics.riskStyle.bgColor,
+                              backgroundColor: recruiterSummaryMetrics.riskStyle.bgColor,
                               color: recruiterSummaryMetrics.riskStyle.color,
                               fontSize: 12,
                               fontWeight: 500,
@@ -1177,11 +1082,7 @@ const DetailedInsights = ({
                   Perfect storm of factors:
                 </Typography>
                 {whyHappened.map((item, idx) => (
-                  <Typography
-                    variant="body1Regular"
-                    key={idx}
-                    color="text.dark"
-                  >
+                  <Typography variant="body1Regular" key={idx} color="text.dark">
                     {idx + 1}.&nbsp;
                     {item}
                   </Typography>
@@ -1213,8 +1114,7 @@ const DetailedInsights = ({
               // Old mock: { actionLabel, actionDescription, actionType }
               const label = rec.heading || rec.actionLabel;
               const description = rec.action || rec.actionDescription;
-              const isTangible =
-                rec.action_type === "Tangible" || rec.actionType === "Tangible";
+              const isTangible = rec.action_type === "Tangible" || rec.actionType === "Tangible";
 
               return (
                 <React.Fragment key={idx}>
@@ -1226,14 +1126,9 @@ const DetailedInsights = ({
                       alignItems: "flex-start",
                     }}
                   >
-                    <Box
-                      sx={{ display: "flex", alignItems: "center", gap: "4px" }}
-                    >
+                    <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
                       <Icon name="ai" />
-                      <Typography
-                        variant="subtitle2SemiBold"
-                        color="text.darker"
-                      >
+                      <Typography variant="subtitle2SemiBold" color="text.darker">
                         {label}
                       </Typography>
                     </Box>
@@ -1277,10 +1172,7 @@ const DetailedInsights = ({
           }}
         >
           <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
-            <Box
-              component="span"
-              sx={{ display: "inline-flex", color: "success.main" }}
-            >
+            <Box component="span" sx={{ display: "inline-flex", color: "success.main" }}>
               <PredictedImpactIcon width={14} height={20} />
             </Box>
             <Typography variant="subtitle2SemiBold" color="text.darker">

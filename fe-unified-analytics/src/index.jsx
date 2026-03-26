@@ -1,18 +1,18 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import * as Sentry from "@sentry/react";
-import { Replay } from "@sentry/browser"
+import { Replay } from "@sentry/browser";
 import {
   createRoutesFromChildren,
   matchRoutes,
   useLocation,
-  useNavigationType
+  useNavigationType,
 } from "react-router-dom";
 import { ErrorBoundary } from "react-error-boundary";
 
 import App from "./App";
-import Maintenance from "./pages/Maintenance"
-import Fallback from "./pages/Fallback"
+import Maintenance from "./pages/Maintenance";
+import Fallback from "./pages/Fallback";
 
 import { FontStyles, GlobalStyle } from "./styles/GlobalStyles";
 
@@ -20,8 +20,8 @@ import {
   SENTRY_DSN,
   SENTRY_RELEASE,
   SENTRY_ENVIRONMENT,
-  MAINTENANCE_MODE
-} from "./constants/Environment"
+  MAINTENANCE_MODE,
+} from "./constants/Environment";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -55,7 +55,7 @@ Sentry.init({
   replaysOnErrorSampleRate: 1.0,
 });
 
-const AppToRender = MAINTENANCE_MODE ? Maintenance : App
+const AppToRender = MAINTENANCE_MODE ? Maintenance : App;
 
 root.render(
   <>
@@ -65,4 +65,4 @@ root.render(
       <AppToRender />
     </ErrorBoundary>
   </>
-)
+);

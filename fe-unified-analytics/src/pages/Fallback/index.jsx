@@ -4,7 +4,8 @@ import { FallbackContainer, ContentContainer } from "./styles";
 import { logoutAndInvalidate } from "../../helpers/authHelpers";
 
 const TITLE = "Something went wrong!";
-const CONTENT_TEXT = "Unified analytics has encountered an error. Please login again later to resolve this issue. If the problem persists, please contact the system administrator.";
+const CONTENT_TEXT =
+  "Unified analytics has encountered an error. Please login again later to resolve this issue. If the problem persists, please contact the system administrator.";
 
 const Fallback = () => {
   return (

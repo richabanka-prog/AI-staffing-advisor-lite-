@@ -21,10 +21,7 @@ import {
   TIME_OPTIONS,
   getCacheTableValue,
 } from "./helpers";
-import {
-  DEVICE_SIZES_PX,
-  MIXPANEL_ATTRIBUTES_KEY,
-} from "../../../constants/AppConstants";
+import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import Mixpanel from "../../../services/MixPanel";
 
 const DROPDOWN_BUTTON_STYLE = {
@@ -32,16 +29,10 @@ const DROPDOWN_BUTTON_STYLE = {
   marginTop: "1rem",
 };
 
-const PeriodOverPeriodWidget = ({
-  data,
-  config,
-  filters,
-  onFilterChange,
-  onDownload
-}) => {
+const PeriodOverPeriodWidget = ({ data, config, filters, onFilterChange, onDownload }) => {
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
   const [periodOption, setPeriodOption] = useState(null);
-  const [timeFilter, setTimeFilter] = useState(null)
+  const [timeFilter, setTimeFilter] = useState(null);
 
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
@@ -70,8 +61,8 @@ const PeriodOverPeriodWidget = ({
         {
           field: config?.periodCacheTableKey,
           value: cacheTableValue,
-        }
-      ])
+        },
+      ]);
     }
   };
 
@@ -89,12 +80,7 @@ const PeriodOverPeriodWidget = ({
     }
 
     return null;
-  }, [data,
-    trendAnalysisOption,
-    config,
-    timeFilter,
-    filters?.weekStartDay
-  ]);
+  }, [data, trendAnalysisOption, config, timeFilter, filters?.weekStartDay]);
 
   useEffect(() => {
     if (config?.options?.metrics?.length && !trendAnalysisOption) {
@@ -104,96 +90,74 @@ const PeriodOverPeriodWidget = ({
 
   useEffect(() => {
     if (config?.options?.period?.length && filters?.period) {
-      const option = config.options.period?.find(
-        (item) => item.value === filters.period
-      );
+      const option = config.options.period?.find((item) => item.value === filters.period);
       setPeriodOption(option);
     }
   }, [config?.options?.period, filters?.period]);
 
   useEffect(() => {
     if (!!config?.timeFilter && !!filters?.timeFilter) {
-      setTimeFilter(TIME_OPTIONS.find(item => item.key === filters.timeFilter))
+      setTimeFilter(TIME_OPTIONS.find((item) => item.key === filters.timeFilter));
     }
-  }, [config?.timeFilter, filters?.timeFilter])
+  }, [config?.timeFilter, filters?.timeFilter]);
 
   return (
     <PeriodOverPeriodWidgetContainer>
       <Header>
         <TitleContainer>
-          {
-            config?.showTitle && <Title text={config?.title} />
-          }
-          {
-            config?.optionSelection && (
-              <Dropdown
-                options={config?.options?.metrics}
-                idKey="key"
-                valueKey="display"
-                selected={trendAnalysisOption}
-                onChange={onMetricChange}
-              />
-            )
-          }
-          {
-            !!config?.timeFilter && (
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={TIME_OPTIONS}
-                selected={timeFilter}
-                onChange={(option) => {
-                  if (!!onFilterChange) {
-                    onFilterChange({
-                      field: config?.timeFilterUpdateKey,
-                      value: option.key,
-                    })
-                  }
-                  if (!!option) {
-                    Mixpanel.trackEvent("Period over period widget time Option Selected", {
-                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
-                      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.key,
-                    });
-                  }
-                }}
-              />
-            )
-          }
+          {config?.showTitle && <Title text={config?.title} />}
+          {config?.optionSelection && (
+            <Dropdown
+              options={config?.options?.metrics}
+              idKey="key"
+              valueKey="display"
+              selected={trendAnalysisOption}
+              onChange={onMetricChange}
+            />
+          )}
+          {!!config?.timeFilter && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={TIME_OPTIONS}
+              selected={timeFilter}
+              onChange={(option) => {
+                if (!!onFilterChange) {
+                  onFilterChange({
+                    field: config?.timeFilterUpdateKey,
+                    value: option.key,
+                  });
+                }
+                if (!!option) {
+                  Mixpanel.trackEvent("Period over period widget time Option Selected", {
+                    [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                    [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                    [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.key,
+                  });
+                }
+              }}
+            />
+          )}
         </TitleContainer>
         <LegendsContainer>
-          {
-            getCurrentDateLegend(filters)
-          }
-          {
-            !!config?.periodSelection && (
-              <Dropdown
-                options={config?.options?.period}
-                idKey="value"
-                valueKey="display"
-                displayFormatter={(periodFilter) =>
-                  getPeriodCompareLegend(periodFilter)
-                }
-                selected={periodOption}
-                onChange={onPeriodChange}
-                customOptionStyle={{ minWidth: "100%" }}
-              />
-            )
-          }
-          {
-            (!!onDownload) && (
-              <WidgetDownload onDownload={onDownload} />
-            )
-          }
+          {getCurrentDateLegend(filters)}
+          {!!config?.periodSelection && (
+            <Dropdown
+              options={config?.options?.period}
+              idKey="value"
+              valueKey="display"
+              displayFormatter={(periodFilter) => getPeriodCompareLegend(periodFilter)}
+              selected={periodOption}
+              onChange={onPeriodChange}
+              customOptionStyle={{ minWidth: "100%" }}
+            />
+          )}
+          {!!onDownload && <WidgetDownload onDownload={onDownload} />}
         </LegendsContainer>
       </Header>
       <Body>
-        {
-          !chartOptions && <WidgetEmptyState />
-        }
-        {
-          !!chartOptions && <Chart options={chartOptions} />
-        }
+        {!chartOptions && <WidgetEmptyState />}
+        {!!chartOptions && <Chart options={chartOptions} />}
       </Body>
     </PeriodOverPeriodWidgetContainer>
   );

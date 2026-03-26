@@ -12,7 +12,7 @@ export const ButtonContainer = styled.button`
   background-color: ${(props) =>
     props.type === "submit" ? "#283593" : props.type === "active" ? "#E2E6F1" : "#FFFFFF"};
   cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
-  opacity: ${props => props.disabled ? 0.5 : 1};
+  opacity: ${(props) => (props.disabled ? 0.5 : 1)};
   display: flex;
   align-items: center;
   justify-content: center;

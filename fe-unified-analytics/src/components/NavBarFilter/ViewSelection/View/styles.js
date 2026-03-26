@@ -8,10 +8,10 @@ export const ViewContainer = styled.div`
   border-radius: 0.3rem;
   padding: 1rem;
   /* overflow-x: auto; */
-  background-color: ${props => props.selected ? "#DFE4FF" : "inherit"};
+  background-color: ${(props) => (props.selected ? "#DFE4FF" : "inherit")};
 
   &:hover {
-    background-color: ${props => !props.selected ? "#EDF2F7" : "#DFE4FF"};
+    background-color: ${(props) => (!props.selected ? "#EDF2F7" : "#DFE4FF")};
   }
 
   &:last-child {
@@ -20,34 +20,34 @@ export const ViewContainer = styled.div`
       top: -130%;
     }
   }
-`
+`;
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
-`
+`;
 export const Selections = styled.div`
   display: inline-block;
-  color: #6A7185;
+  color: #6a7185;
   font-size: 0.8rem;
   font-weight: 400;
   /* width: 35vw; */
   overflow-x: hidden;
   /* white-space: nowrap; */
   text-overflow: ellipsis;
-`
+`;
 export const Title = styled.h2`
   color: #475569;
   font-size: 1rem;
   font-weight: 500;
-`
+`;
 export const OptionsContainer = styled.div`
   position: relative;
   height: 1.4rem;
   width: 1.2rem;
   border-radius: 0.3rem;
-  border: 1px solid #E2E6F1;
-  border-color: ${props => props.selected ? "#d0d5dd" : "#E8E8E8"};
+  border: 1px solid #e2e6f1;
+  border-color: ${(props) => (props.selected ? "#d0d5dd" : "#E8E8E8")};
   display: flex;
   align-items: center;
   justify-content: center;
@@ -64,7 +64,7 @@ export const OptionsContainer = styled.div`
     right: 0;
     z-index: 2;
   }
-`
+`;
 export const EditContainer = styled.div`
   display: flex;
   align-items: center;
@@ -77,7 +77,7 @@ export const EditContainer = styled.div`
     padding: 0.4rem 0.6rem;
 
     &:hover {
-      background-color: #E2E6F1;
+      background-color: #e2e6f1;
     }
 
     img {
@@ -87,16 +87,15 @@ export const EditContainer = styled.div`
   }
 
   .View__text_input {
-    
     ${ViewContainer}:hover & {
       border-color: #d0d5dd;
       border-radius: 0.3rem;
     }
   }
-`
+`;
 export const TextContainer = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-`
+`;

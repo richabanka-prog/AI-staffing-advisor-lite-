@@ -2,23 +2,18 @@ import React, { useMemo, useState } from "react";
 import styled from "styled-components";
 
 import { useShallow } from "zustand/react/shallow";
-import {
-  isAfter,
-  isSameDay,
-  startOfMonth,
-  subMonths
-} from "date-fns";
+import { isAfter, isSameDay, startOfMonth, subMonths } from "date-fns";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../../../stores/global";
-import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../../../constants/AppConstants";
+import {
+  GLOBAL_FILTER_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+} from "../../../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../../../utils/dateHelpers";
 import { useFetchPredictiveAnalyticsSuggestionsV2 } from "../../../../../../api/predictiveAnalytics";
 import WidgetLoader from "../../../../../../components/common/WidgetLoader";
 
-import {
-  buildPayload,
-  getOrderedWidgets,
-} from "../../helpers";
+import { buildPayload, getOrderedWidgets } from "../../helpers";
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../../../api/common";
 import { getDashboardIdForProduct } from "../../../../../../utils/helpers";
 
@@ -37,9 +32,9 @@ const Row = styled.div`
 `;
 
 const WidgetWrapper = styled.div`
-  flex: ${props => props.flex || 1};
-  min-height: ${props => props.$noMinHeight ? 'auto' : '300px'};
-  height: ${props => props.fixedHeight ? `${props.fixedHeight}px` : 'auto'};
+  flex: ${(props) => props.flex || 1};
+  min-height: ${(props) => (props.$noMinHeight ? "auto" : "300px")};
+  height: ${(props) => (props.fixedHeight ? `${props.fixedHeight}px` : "auto")};
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -54,16 +49,11 @@ const LoadingContainer = styled.div`
   background: white;
   border-radius: 12px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  flex: ${props => props.flex || 1};
+  flex: ${(props) => props.flex || 1};
 `;
 
 const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
-  const {
-    hierarchy,
-    products,
-    dashboards,
-    weekStart,
-  } = useGlobalDataStore(
+  const { hierarchy, products, dashboards, weekStart } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
@@ -72,9 +62,7 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
     }))
   );
 
-  const {
-    globalFilters,
-  } = useGlobalFiltersStore(
+  const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
     }))
@@ -87,7 +75,11 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
-    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+    dashboardId: getDashboardIdForProduct({
+      dashboards,
+      filters: globalFilters,
+      productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    }),
   });
 
   // Build combined filters with selected persona
@@ -125,11 +117,18 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
   const buildSuggestionsPayload = ({ filters }) => {
     if (!filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return null;
     // Extract only hierarchy filters, exclude second filter keys
-    const secondFilterKeys = ['costCenter', 'jobCategory', 'jobType', 'region', 'branch', 'recruiterId'];
+    const secondFilterKeys = [
+      "costCenter",
+      "jobCategory",
+      "jobType",
+      "region",
+      "branch",
+      "recruiterId",
+    ];
     const filteredFilters = { ...filters };
 
     // Remove second filter keys from the filters object
-    secondFilterKeys.forEach(key => {
+    secondFilterKeys.forEach((key) => {
       delete filteredFilters[key];
     });
 
@@ -139,16 +138,18 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
         [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filteredFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
         [GLOBAL_FILTER_KEYS.CLIENT_ID]: filteredFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
         [GLOBAL_FILTER_KEYS.MANAGER_ID]: filteredFilters?.[GLOBAL_FILTER_KEYS.MANAGER_ID],
-      }
+      },
     };
   };
 
   // Fetch suggestions for dropdown options
-  const {
-    data: { data: suggestions = {} } = {},
-  } = useFetchPredictiveAnalyticsSuggestionsV2(
+  const { data: { data: suggestions = {} } = {} } = useFetchPredictiveAnalyticsSuggestionsV2(
     buildSuggestionsPayload({ filters: combinedFilters }),
-    { widgetId: managerDashboard?.find(widget => widget.widgetId?.startsWith('predictive_analytics_filter_value_catalog'))?.widgetId }
+    {
+      widgetId: managerDashboard?.find((widget) =>
+        widget.widgetId?.startsWith("predictive_analytics_filter_value_catalog")
+      )?.widgetId,
+    }
   );
 
   // Get widgets dynamically from apiDashboards
@@ -156,27 +157,28 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
     const widgetList = managerDashboard || [];
     // Filter out data-only widgets (row < 0), but keep assignment_end_tracker for API calls
     const renderableWidgets = widgetList.filter(
-      widget => widget.widgetPosition?.row >= 0 || widget.widgetId?.includes('assignment_end_tracker')
+      (widget) =>
+        widget.widgetPosition?.row >= 0 || widget.widgetId?.includes("assignment_end_tracker")
     );
 
     // Find and reposition quick insights widget to row 1 (below overview)
-    const quickInsightsWidget = renderableWidgets.find(w =>
-      w.widgetId?.includes('quick_insights')
+    const quickInsightsWidget = renderableWidgets.find((w) =>
+      w.widgetId?.includes("quick_insights")
     );
 
     let repositionedWidgets = renderableWidgets;
     if (quickInsightsWidget) {
-      repositionedWidgets = renderableWidgets.map(widget => {
+      repositionedWidgets = renderableWidgets.map((widget) => {
         if (widget.widgetId === quickInsightsWidget.widgetId) {
           return {
             ...widget,
-            widgetPosition: { ...widget.widgetPosition, row: 1, column: 0 }
+            widgetPosition: { ...widget.widgetPosition, row: 1, column: 0 },
           };
         }
         if (widget.widgetPosition.row >= 1) {
           return {
             ...widget,
-            widgetPosition: { ...widget.widgetPosition, row: widget.widgetPosition.row + 1 }
+            widgetPosition: { ...widget.widgetPosition, row: widget.widgetPosition.row + 1 },
           };
         }
         return widget;
@@ -184,18 +186,18 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
     }
 
     // Find the recruiter performance widget (recruiter bandwidth)
-    const recruiterPerformanceWidget = repositionedWidgets.find(w =>
-      w.widgetId?.includes('recruiters_performance')
+    const recruiterPerformanceWidget = repositionedWidgets.find((w) =>
+      w.widgetId?.includes("recruiters_performance")
     );
 
-    const hiringFunnelWidget = repositionedWidgets.find(w =>
-      w.widgetId?.includes('hiring_funnel')
+    const hiringFunnelWidget = repositionedWidgets.find((w) =>
+      w.widgetId?.includes("hiring_funnel")
     );
-    const redeploymentRadarWidget = repositionedWidgets.find(w =>
-      w.widgetId?.includes('redeployment_radar')
+    const redeploymentRadarWidget = repositionedWidgets.find((w) =>
+      w.widgetId?.includes("redeployment_radar")
     );
-    const assignmentEndTrackerWidget = repositionedWidgets.find(w =>
-      w.widgetId?.includes('assignment_end_tracker')
+    const assignmentEndTrackerWidget = repositionedWidgets.find((w) =>
+      w.widgetId?.includes("assignment_end_tracker")
     );
 
     if (hiringFunnelWidget && redeploymentRadarWidget && recruiterPerformanceWidget) {
@@ -204,7 +206,7 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
       const hiringFunnelWidth = 2;
       const redeploymentRadarWidth = 3;
 
-      const updatedWidgets = repositionedWidgets.map(widget => {
+      const updatedWidgets = repositionedWidgets.map((widget) => {
         if (widget.widgetId === hiringFunnelWidget.widgetId) {
           return {
             ...widget,
@@ -212,8 +214,8 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
               ...widget.widgetPosition,
               row: targetRow,
               column: 0,
-              width: hiringFunnelWidth
-            }
+              width: hiringFunnelWidth,
+            },
           };
         }
         if (widget.widgetId === redeploymentRadarWidget.widgetId) {
@@ -223,8 +225,8 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
               ...widget.widgetPosition,
               row: targetRow,
               column: hiringFunnelWidth,
-              width: redeploymentRadarWidth
-            }
+              width: redeploymentRadarWidth,
+            },
           };
         }
         if (widget.widgetId === assignmentEndTrackerWidget?.widgetId) {
@@ -233,43 +235,41 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
             widgetPosition: {
               ...widget.widgetPosition,
               row: -1,
-              column: -1
-            }
+              column: -1,
+            },
           };
         }
-        if (widget.widgetPosition.row >= targetRow &&
+        if (
+          widget.widgetPosition.row >= targetRow &&
           widget.widgetId !== hiringFunnelWidget.widgetId &&
           widget.widgetId !== redeploymentRadarWidget.widgetId &&
-          widget.widgetId !== assignmentEndTrackerWidget?.widgetId) {
+          widget.widgetId !== assignmentEndTrackerWidget?.widgetId
+        ) {
           return {
             ...widget,
             widgetPosition: {
               ...widget.widgetPosition,
-              row: widget.widgetPosition.row + 1
-            }
+              row: widget.widgetPosition.row + 1,
+            },
           };
         }
         return widget;
       });
 
       const widgetMap = getOrderedWidgets(updatedWidgets);
-      return widgetMap.filter(row =>
-        row.length > 0 && row[0]?.widgetPosition?.row >= 0
-      );
+      return widgetMap.filter((row) => row.length > 0 && row[0]?.widgetPosition?.row >= 0);
     }
 
     const widgetMap = getOrderedWidgets(repositionedWidgets);
     // Filter out rows with row < 0 (like assignment_end_tracker) from rendering
-    return widgetMap.filter(row =>
-      row.length > 0 && row[0]?.widgetPosition?.row >= 0
-    );
+    return widgetMap.filter((row) => row.length > 0 && row[0]?.widgetPosition?.row >= 0);
   }, [managerDashboard]);
 
   // Build configs map
   const configs = useMemo(() => {
     if (!widgets?.length) return {};
     const widgetsConfig = widgets
-      ?.flatMap(row => row)
+      ?.flatMap((row) => row)
       ?.reduce((acc, widget) => ({ ...acc, [widget.widgetId]: widget.config }), {});
     return widgetsConfig;
   }, [widgets]);
@@ -278,11 +278,11 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
   // Get all widgets from apiDashboards and process them to get configs
   const widgetsForApi = useMemo(() => {
     const widgetList = managerDashboard || [];
-    const allWidgets = widgets?.flatMap(row => row) || [];
+    const allWidgets = widgets?.flatMap((row) => row) || [];
 
     // Find assignment_end_tracker from original widgetList
-    const assignmentEndTrackerWidget = widgetList.find(w =>
-      w.widgetId?.includes('assignment_end_tracker')
+    const assignmentEndTrackerWidget = widgetList.find((w) =>
+      w.widgetId?.includes("assignment_end_tracker")
     );
 
     // Include all renderable widgets
@@ -290,7 +290,10 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
 
     // Add assignment_end_tracker if it exists and is not already in apiWidgets
     // (it might have row=-1 and be filtered out from widgets)
-    if (assignmentEndTrackerWidget && !apiWidgets.find(w => w.widgetId === assignmentEndTrackerWidget.widgetId)) {
+    if (
+      assignmentEndTrackerWidget &&
+      !apiWidgets.find((w) => w.widgetId === assignmentEndTrackerWidget.widgetId)
+    ) {
       // Get widget config using getOrderedWidgets (which handles config mapping)
       const widgetsWithConfig = getOrderedWidgets([assignmentEndTrackerWidget]);
       if (widgetsWithConfig?.length > 0 && widgetsWithConfig[0]?.length > 0) {
@@ -302,19 +305,21 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
   }, [widgets, managerDashboard]);
 
   // Fetch widget data from API (including assignment_end_tracker)
-  const apiResponse = useFetchWidgetsData(buildPayload({
-    filters: combinedFilters,
-    widgets: widgetsForApi,
-    enabled: !isLoading && !!selectedPersona,
-  }));
+  const apiResponse = useFetchWidgetsData(
+    buildPayload({
+      filters: combinedFilters,
+      widgets: widgetsForApi,
+      enabled: !isLoading && !!selectedPersona,
+    })
+  );
 
   // Build loaders map (use findIndex to map widgets to API responses)
   const loaders = useMemo(() => {
     if (!widgets?.length) return {};
-    const allWidgets = widgets?.flatMap(row => row);
+    const allWidgets = widgets?.flatMap((row) => row);
     const widgetLoaders = allWidgets.reduce((acc, { widgetId }) => {
       // Find the corresponding index in widgetsForApi
-      const apiIndex = widgetsForApi.findIndex(w => w.widgetId === widgetId);
+      const apiIndex = widgetsForApi.findIndex((w) => w.widgetId === widgetId);
       if (apiIndex >= 0) {
         const isWidgetLoading = apiResponse[apiIndex]?.isPending || apiResponse[apiIndex]?.isIdle;
         return { ...acc, [widgetId]: !!isWidgetLoading };
@@ -323,21 +328,29 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
     }, {});
 
     // For redeployment_radar, show loading if either redeployment_radar or assignment_end_tracker is loading
-    const redeploymentRadarWidgetId = allWidgets.find(w => w.widgetId?.includes('redeployment_radar'))?.widgetId;
-    const assignmentEndTrackerWidgetId = widgetsForApi.find(w => w.widgetId?.includes('assignment_end_tracker'))?.widgetId;
+    const redeploymentRadarWidgetId = allWidgets.find((w) =>
+      w.widgetId?.includes("redeployment_radar")
+    )?.widgetId;
+    const assignmentEndTrackerWidgetId = widgetsForApi.find((w) =>
+      w.widgetId?.includes("assignment_end_tracker")
+    )?.widgetId;
 
     if (redeploymentRadarWidgetId) {
-      const redeploymentIndex = widgetsForApi.findIndex(w => w.widgetId?.includes('redeployment_radar'));
+      const redeploymentIndex = widgetsForApi.findIndex((w) =>
+        w.widgetId?.includes("redeployment_radar")
+      );
       const assignmentEndIndex = assignmentEndTrackerWidgetId
-        ? widgetsForApi.findIndex(w => w.widgetId === assignmentEndTrackerWidgetId)
+        ? widgetsForApi.findIndex((w) => w.widgetId === assignmentEndTrackerWidgetId)
         : -1;
 
-      const isRedeploymentLoading = redeploymentIndex >= 0
-        ? (apiResponse[redeploymentIndex]?.isPending || apiResponse[redeploymentIndex]?.isIdle)
-        : false;
-      const isAssignmentEndLoading = assignmentEndIndex >= 0
-        ? (apiResponse[assignmentEndIndex]?.isPending || apiResponse[assignmentEndIndex]?.isIdle)
-        : false;
+      const isRedeploymentLoading =
+        redeploymentIndex >= 0
+          ? apiResponse[redeploymentIndex]?.isPending || apiResponse[redeploymentIndex]?.isIdle
+          : false;
+      const isAssignmentEndLoading =
+        assignmentEndIndex >= 0
+          ? apiResponse[assignmentEndIndex]?.isPending || apiResponse[assignmentEndIndex]?.isIdle
+          : false;
 
       widgetLoaders[redeploymentRadarWidgetId] = isRedeploymentLoading || isAssignmentEndLoading;
     }
@@ -348,31 +361,37 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
   // Build widget data map (combine redeployment_radar and assignment_end_tracker data)
   const widgetDataMap = useMemo(() => {
     if (!widgets?.length) return {};
-    const allWidgets = widgets?.flatMap(row => row);
+    const allWidgets = widgets?.flatMap((row) => row);
     const widgetData = allWidgets.reduce((acc, { widgetId }) => {
       // Find the corresponding index in widgetsForApi
-      const apiIndex = widgetsForApi.findIndex(w => w.widgetId === widgetId);
+      const apiIndex = widgetsForApi.findIndex((w) => w.widgetId === widgetId);
 
       // Special handling for redeployment_radar - combine data from both widgets
-      if (widgetId?.includes('redeployment_radar')) {
-        const redeploymentIndex = widgetsForApi.findIndex(w => w.widgetId?.includes('redeployment_radar'));
-        const assignmentEndIndex = widgetsForApi.findIndex(w => w.widgetId?.includes('assignment_end_tracker'));
+      if (widgetId?.includes("redeployment_radar")) {
+        const redeploymentIndex = widgetsForApi.findIndex((w) =>
+          w.widgetId?.includes("redeployment_radar")
+        );
+        const assignmentEndIndex = widgetsForApi.findIndex((w) =>
+          w.widgetId?.includes("assignment_end_tracker")
+        );
 
         // Get data, use undefined instead of empty array so widget falls back to dummy data
-        const redeploymentData = redeploymentIndex >= 0 && apiResponse[redeploymentIndex]?.data
-          ? (apiResponse[redeploymentIndex]?.data?.data?.data || undefined)
-          : undefined;
+        const redeploymentData =
+          redeploymentIndex >= 0 && apiResponse[redeploymentIndex]?.data
+            ? apiResponse[redeploymentIndex]?.data?.data?.data || undefined
+            : undefined;
 
-        const assignmentEndData = assignmentEndIndex >= 0 && apiResponse[assignmentEndIndex]?.data
-          ? (apiResponse[assignmentEndIndex]?.data?.data?.data || undefined)
-          : undefined;
+        const assignmentEndData =
+          assignmentEndIndex >= 0 && apiResponse[assignmentEndIndex]?.data
+            ? apiResponse[assignmentEndIndex]?.data?.data?.data || undefined
+            : undefined;
 
         return {
           ...acc,
           [widgetId]: {
             redeployment: redeploymentData,
             assignmentEnd: assignmentEndData,
-          }
+          },
         };
       }
 
@@ -391,11 +410,11 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
   const handleFilterChange = (filters) => {
     if (Array.isArray(filters)) {
       const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {});
-      setLocalFilters(lf => ({ ...lf, ...final }));
+      setLocalFilters((lf) => ({ ...lf, ...final }));
     } else {
-      setLocalFilters(lf => ({
+      setLocalFilters((lf) => ({
         ...lf,
-        [filters.field]: filters.value
+        [filters.field]: filters.value,
       }));
     }
   };
@@ -403,7 +422,7 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
   if (!selectedPersona) {
     return (
       <ManagerViewContainer>
-        <div style={{ textAlign: 'center', color: '#666', padding: '2rem' }}>
+        <div style={{ textAlign: "center", color: "#666", padding: "2rem" }}>
           Please select a manager.
         </div>
       </ManagerViewContainer>
@@ -429,10 +448,10 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
 
             // Render widget component dynamically
             // Set fixed height of 700px for hiring funnel and redeployment radar widgets
-            const isHiringFunnel = widget.widgetId?.includes('hiring_funnel');
-            const isRedeploymentRadar = widget.widgetId?.includes('redeployment_radar');
-            const isQuickInsights = widget.widgetId?.includes('quick_insights');
-            const fixedHeight = (isHiringFunnel || isRedeploymentRadar) ? 700 : null;
+            const isHiringFunnel = widget.widgetId?.includes("hiring_funnel");
+            const isRedeploymentRadar = widget.widgetId?.includes("redeployment_radar");
+            const isQuickInsights = widget.widgetId?.includes("quick_insights");
+            const fixedHeight = isHiringFunnel || isRedeploymentRadar ? 700 : null;
 
             return (
               <WidgetWrapper
@@ -448,9 +467,9 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
                     filters={
                       widget?.buildFilterProps
                         ? widget.buildFilterProps({
-                          filters: combinedFilters,
-                          config: configs[widget.widgetId],
-                        })
+                            filters: combinedFilters,
+                            config: configs[widget.widgetId],
+                          })
                         : null
                     }
                     widgetId={widget.widgetId}

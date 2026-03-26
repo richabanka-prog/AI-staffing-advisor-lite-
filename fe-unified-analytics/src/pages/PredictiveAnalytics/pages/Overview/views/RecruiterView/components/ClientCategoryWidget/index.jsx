@@ -15,7 +15,7 @@ const WidgetContainer = styled.div`
 const Title = styled.div`
   font-size: 16px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
   margin-bottom: 0.75rem;
 `;
 
@@ -52,7 +52,7 @@ const MetricLabel = styled.div`
 const MetricValue = styled.div`
   font-size: 18px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
   font-family: "San Francisco";
 `;
 
@@ -61,7 +61,7 @@ const EmptyState = styled.div`
   align-items: center;
   justify-content: center;
   flex: 1;
-  color: #94A3B8;
+  color: #94a3b8;
   font-size: 14px;
 `;
 
@@ -77,28 +77,28 @@ const ClientCategoryWidget = ({ data }) => {
     );
   }
 
-  const primaryClient = parsedData["Primary Client"] || 'N/A';
-  const primaryJobCategory = parsedData["Primary Job Category"] || 'N/A';
+  const primaryClient = parsedData["Primary Client"] || "N/A";
+  const primaryJobCategory = parsedData["Primary Job Category"] || "N/A";
 
   const metrics = [
     {
-      label: 'Primary client',
+      label: "Primary client",
       value: primaryClient,
-      icon: 'calendar-fill',
-      iconColor: '#64748B',
-      bgColor: '#F1F5F9',
+      icon: "calendar-fill",
+      iconColor: "#64748B",
+      bgColor: "#F1F5F9",
       width: 22,
-      height: 22
+      height: 22,
     },
     {
-      label: 'Primary order category',
+      label: "Primary order category",
       value: primaryJobCategory,
-      icon: 'target',
-      iconColor: '#64748B',
-      bgColor: '#F1F5F9',
+      icon: "target",
+      iconColor: "#64748B",
+      bgColor: "#F1F5F9",
       width: 22,
-      height: 22
-    }
+      height: 22,
+    },
   ];
 
   return (
@@ -107,12 +107,12 @@ const ClientCategoryWidget = ({ data }) => {
       <MetricsContainer>
         {metrics.map((metric, index) => (
           <MetricRow key={index}>
-              <Icon 
-                name={metric.icon} 
-                width={metric.width} 
-                height={metric.height}
-                style={{ color: metric.iconColor }}
-              />
+            <Icon
+              name={metric.icon}
+              width={metric.width}
+              height={metric.height}
+              style={{ color: metric.iconColor }}
+            />
             <MetricContent>
               <MetricLabel>{metric.label}</MetricLabel>
               <MetricValue>{metric.value}</MetricValue>

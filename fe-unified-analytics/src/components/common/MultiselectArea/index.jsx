@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect } from "react";
 
 import {
   ContentWrapper,
@@ -9,14 +9,14 @@ import {
   DropdownOptions,
   Option,
   OptionText,
-  EmptySearchResult
-} from './styles'
+  EmptySearchResult,
+} from "./styles";
 
-import Icon from '../Icon'
-import Loader from '../Loader';
+import Icon from "../Icon";
+import Loader from "../Loader";
 
-import useOnClickOutside from '../../../utils/useOnClickOutside';
-import useDebounce from '../../../utils/useDebounce';
+import useOnClickOutside from "../../../utils/useOnClickOutside";
+import useDebounce from "../../../utils/useDebounce";
 
 const MultiselectArea = ({
   selections,
@@ -26,60 +26,59 @@ const MultiselectArea = ({
   isLoading,
   onSelect,
   onRemove,
-  onTextChange
+  onTextChange,
 }) => {
-  const [textInput, setTextInput] = useState("")
+  const [textInput, setTextInput] = useState("");
   const debouncedInputValue = useDebounce(textInput, 600);
-  const [isSuggestionOpen, toggleSuggestion] = useState(false)
+  const [isSuggestionOpen, toggleSuggestion] = useState(false);
 
   const suggestionsRef = useRef(null);
-  const contentRef = useRef(null)
+  const contentRef = useRef(null);
 
   const handleTextChange = (e) => {
     if (e.keyCode === 13) {
-      onSelect(textInput)
-      setTextInput("")
+      onSelect(textInput);
+      setTextInput("");
       const textarea = contentRef.current;
       textarea.scrollTop = textarea.scrollHeight;
     } else {
-      setTextInput(e.target.value)
+      setTextInput(e.target.value);
     }
-  }
+  };
 
   const handleOptionSelect = (option) => {
-    onSelect(option)
-    toggleSuggestion(false)
-    setTextInput("")
-  }
+    onSelect(option);
+    toggleSuggestion(false);
+    setTextInput("");
+  };
 
   useEffect(() => {
     if (type === "autocomplete") {
-      onTextChange(debouncedInputValue)
+      onTextChange(debouncedInputValue);
     }
-  }, [debouncedInputValue])
+  }, [debouncedInputValue]);
 
   useEffect(() => {
     if ((isLoading || !!suggestions?.length) && suggestionsEnabled && !!debouncedInputValue) {
-      toggleSuggestion(true)
+      toggleSuggestion(true);
     }
-  }, [isLoading, suggestions, suggestionsEnabled, debouncedInputValue])
+  }, [isLoading, suggestions, suggestionsEnabled, debouncedInputValue]);
 
   useOnClickOutside(suggestionsRef, () => {
-    toggleSuggestion(false)
+    toggleSuggestion(false);
   });
 
   return (
     <Container>
       <MultiselectContainer>
         <ContentWrapper ref={contentRef}>
-          {
-            !!selections.length && selections.map(selection => (
+          {!!selections.length &&
+            selections.map((selection) => (
               <MultiselectItem key={selection}>
                 {selection}
                 <Icon name="close" width="10" height="10" onClick={() => onRemove(selection)} />
               </MultiselectItem>
-            ))
-          }
+            ))}
           <SearchInput
             autoFocus
             type="text"
@@ -89,39 +88,28 @@ const MultiselectArea = ({
             onChange={handleTextChange}
           />
         </ContentWrapper>
-        {
-          isSuggestionOpen && (
-            <DropdownOptions ref={suggestionsRef}>
-              {
-                isLoading && (
-                  <EmptySearchResult className='Empty'>
-                    <Loader size='small' />
-                  </EmptySearchResult>
-                )
-              }
-              {
-                (suggestions?.length > 0 && !isLoading) && (
-                  suggestions.map((option) => (
-                    <Option
-                      key={option}
-                      onClick={() => handleOptionSelect(option)}
-                    >
-                      <OptionText>{option}</OptionText>
-                    </Option>
-                  ))
-                )
-              }
-              {
-                (!isLoading && !suggestions?.length && debouncedInputValue?.length > 0) && (
-                  <EmptySearchResult className='Empty'>No results found</EmptySearchResult>
-                )
-              }
-            </DropdownOptions>
-          )
-        }
+        {isSuggestionOpen && (
+          <DropdownOptions ref={suggestionsRef}>
+            {isLoading && (
+              <EmptySearchResult className="Empty">
+                <Loader size="small" />
+              </EmptySearchResult>
+            )}
+            {suggestions?.length > 0 &&
+              !isLoading &&
+              suggestions.map((option) => (
+                <Option key={option} onClick={() => handleOptionSelect(option)}>
+                  <OptionText>{option}</OptionText>
+                </Option>
+              ))}
+            {!isLoading && !suggestions?.length && debouncedInputValue?.length > 0 && (
+              <EmptySearchResult className="Empty">No results found</EmptySearchResult>
+            )}
+          </DropdownOptions>
+        )}
       </MultiselectContainer>
     </Container>
   );
-}
+};
 
 export default MultiselectArea;

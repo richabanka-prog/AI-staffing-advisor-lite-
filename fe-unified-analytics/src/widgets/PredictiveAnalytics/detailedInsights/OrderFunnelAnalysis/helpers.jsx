@@ -27,10 +27,7 @@ export const constructStats = ({ data, config }) => {
   if (!data?.length || !config) return [];
   return data.map((item) => ({
     title: item[config.labelKey],
-    value: formatNumberThousandSeparatedWithoutCurrency(
-      item[config.valueKey],
-      "compact",
-    ),
+    value: formatNumberThousandSeparatedWithoutCurrency(item[config.valueKey], "compact"),
     drop: formatDrop(item[config.dropKey]),
   }));
 };
@@ -39,12 +36,7 @@ export const constructStats = ({ data, config }) => {
  * Build Highcharts options: main series (Original Values), optional second series (Total Values when showMissedEvents).
  * Vertical plot lines have high zIndex so they stay on top.
  */
-export const constructChart = ({
-  data,
-  config,
-  onLoad,
-  showMissedEvents = false,
-}) => {
+export const constructChart = ({ data, config, onLoad, showMissedEvents = false }) => {
   if (!data?.length || !config) return null;
 
   const toPoint = (item, valueKey) => {
@@ -89,7 +81,7 @@ export const constructChart = ({
         fillOpacity: 1,
         zIndex: 2,
         states: { inactive: { opacity: 1 } },
-      },
+      }
     );
   } else {
     series.push({
@@ -150,17 +142,15 @@ export const constructChart = ({
 
         // Get both series directly from the chart
         const totalSeries = chart.series.find((s) => s.name === "Total Values");
-        const originalSeries = chart.series.find(
-          (s) => s.name === "Original Values",
-        );
+        const originalSeries = chart.series.find((s) => s.name === "Original Values");
 
         // Get values at the current point index
         const totalValue = totalSeries?.data[pointIndex]?.y;
         const originalValue = originalSeries?.data[pointIndex]?.y;
 
         // Handle the 0.02 placeholder for zero
-        const finalTotal = totalValue === 0.02 ? 0 : totalValue ?? 0;
-        const finalOriginal = originalValue === 0.02 ? 0 : originalValue ?? 0;
+        const finalTotal = totalValue === 0.02 ? 0 : (totalValue ?? 0);
+        const finalOriginal = originalValue === 0.02 ? 0 : (originalValue ?? 0);
 
         // Calculate Missed Events
         const missedValue = finalTotal - finalOriginal;
@@ -183,7 +173,7 @@ export const constructChart = ({
 
         const title = this.point?.name || this.key || "";
         return renderToStaticMarkup(
-          <ChartTooltip title={title} multiSeriesList={multiSeriesList} />,
+          <ChartTooltip title={title} multiSeriesList={multiSeriesList} />
         );
       },
     },

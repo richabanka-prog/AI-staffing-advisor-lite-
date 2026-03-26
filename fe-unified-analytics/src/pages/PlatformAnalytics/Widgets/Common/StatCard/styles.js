@@ -6,7 +6,7 @@ export const StatCard = styled.div`
   opacity: 0.8;
   background: #fff;
   display: flex;
-  flex:1;
+  flex: 1;
   padding: 16px;
   flex-direction: column;
   justify-content: center;
@@ -18,14 +18,14 @@ export const DescriptionIcon = styled.img`
 `;
 
 export const StatTitle = styled.div`
-  color:  #1a202c;
+  color: #1a202c;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
 `;
 
 export const StatValue = styled.div`
-  color:  #1a202c;
+  color: #1a202c;
   font-size: 24px;
   font-weight: 600;
   line-height: 28px;
@@ -36,7 +36,7 @@ export const StatDiff = styled.div`
   display: flex;
   align-items: center;
   padding-top: 4px;
-  color:  #6b7280;
+  color: #6b7280;
   font-size: 12px;
   font-weight: 400;
   line-height: 18px;

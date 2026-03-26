@@ -195,7 +195,7 @@ export const ImmediateFix = styled.div`
   align-items: center;
   gap: 0.5rem;
   white-space: nowrap;
-  border: 1px solid #CBD5E0;
+  border: 1px solid #cbd5e0;
   border-radius: 8px;
   padding: 4px 8px;
 `;

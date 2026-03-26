@@ -10,7 +10,7 @@ import {
   LegendContainer,
   Filters,
   Label,
-  DownloadContainer
+  DownloadContainer,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -20,9 +20,7 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Chart from "../../../components/common/Chart";
 import Download from "../../../components/common/WidgetDownload";
 
-import {
-  MIXPANEL_ATTRIBUTES_KEY,
-} from "../../../constants/AppConstants";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { TIME_OPTIONS, constructChart } from "./helpers";
 import Mixpanel from "../../../services/MixPanel";
 
@@ -64,11 +62,11 @@ const CompareWidget = ({
   filters,
   onDetailedInisights,
   onFilterChange,
-  onDownload
+  onDownload,
 }) => {
   const [compareOption, setCompareOption] = useState(null);
   const [isRatioChecked, toggleRatio] = useState(false);
-  const [timeFilter, setTimeFilter] = useState(null)
+  const [timeFilter, setTimeFilter] = useState(null);
 
   const chartOptions = useMemo(() => {
     if (!!data?.length && !!config && !!filters) {
@@ -83,7 +81,7 @@ const CompareWidget = ({
         filters,
         timeFilter,
         isRatio: isRatioChecked,
-      })
+      });
       return options;
     }
 
@@ -95,7 +93,7 @@ const CompareWidget = ({
     timeFilter,
     isRatioChecked,
     filters?.weekStartDay,
-    filters?.metrics
+    filters?.metrics,
   ]);
 
   const handleFilterChange = (option) => {
@@ -120,166 +118,128 @@ const CompareWidget = ({
 
   useEffect(() => {
     if (!!config?.options?.length) {
-      setCompareOption(co => co || config?.options[0]);
+      setCompareOption((co) => co || config?.options[0]);
     }
   }, [config?.options, setCompareOption]);
 
   useEffect(() => {
     if (!!config?.timeFilter && !!filters?.timeFilter) {
-      setTimeFilter(TIME_OPTIONS.find(item => item.key === filters.timeFilter))
+      setTimeFilter(TIME_OPTIONS.find((item) => item.key === filters.timeFilter));
     }
-  }, [config?.timeFilter, filters?.timeFilter, setTimeFilter])
+  }, [config?.timeFilter, filters?.timeFilter, setTimeFilter]);
 
   return (
     <CompareContainer>
       <Header>
-        {
-          !!config?.viewMore && (
-            <>
-              <TitleContainer>
-                {
-                  !!config?.showTitle && <Title text={config.title} />
-                }
-                {
-                  (!!config?.optionSelection || !!config?.timeFilter) && (
-                    <Filters>
-                      {
-                        (!!config?.optionSelection && !!config?.options) && (
-                          <Dropdown
-                            idKey="display"
-                            valueKey="display"
-                            options={config.options}
-                            selected={compareOption}
-                            onChange={handleFilterChange}
-                            displayFormatter={getLegendOption}
-                          />
-                        )
-                      }
-                      {
-                        !!config?.timeFilter && (
-                          <Dropdown
-                            idKey="display"
-                            valueKey="display"
-                            options={TIME_OPTIONS}
-                            selected={timeFilter}
-                            onChange={(option) => {
-                              if (!!onFilterChange) {
-                                onFilterChange({
-                                  field: config?.timeFilterUpdateKey,
-                                  value: option.key,
-                                })
-                              }
-                              if (!!option) {
-                                Mixpanel.trackEvent("Compare Time Option Selected", {
-                                  [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-                                  [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
-                                  [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.key,
-                                });
-                              }
-                            }}
-                          />
-                        )
-                      }
-                    </Filters>
-                  )
-                }
-              </TitleContainer>
-              {
-                (!!onDownload && !!config?.viewMore) && (
-                  <DownloadContainer>
-                    <Download onDownload={onDownload} />
-                  </DownloadContainer>
-                )
-              }
-            </>
-          )
-        }
-        {
-          !config?.viewMore && (
+        {!!config?.viewMore && (
+          <>
             <TitleContainer>
-              {
-                (!!config?.plotRatio && !!chartOptions && !!data?.length) && (
-                  <Label>
-                    <input
-                      type="checkbox"
-                      onChange={(e) => {
-                        toggleRatio(e.target.checked);
-                        Mixpanel.trackEvent("Compare Widget Action", {
-                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-                          [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
-                          [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: "Plot Ratio",
-                        });
+              {!!config?.showTitle && <Title text={config.title} />}
+              {(!!config?.optionSelection || !!config?.timeFilter) && (
+                <Filters>
+                  {!!config?.optionSelection && !!config?.options && (
+                    <Dropdown
+                      idKey="display"
+                      valueKey="display"
+                      options={config.options}
+                      selected={compareOption}
+                      onChange={handleFilterChange}
+                      displayFormatter={getLegendOption}
+                    />
+                  )}
+                  {!!config?.timeFilter && (
+                    <Dropdown
+                      idKey="display"
+                      valueKey="display"
+                      options={TIME_OPTIONS}
+                      selected={timeFilter}
+                      onChange={(option) => {
+                        if (!!onFilterChange) {
+                          onFilterChange({
+                            field: config?.timeFilterUpdateKey,
+                            value: option.key,
+                          });
+                        }
+                        if (!!option) {
+                          Mixpanel.trackEvent("Compare Time Option Selected", {
+                            [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+                            [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                            [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.key,
+                          });
+                        }
                       }}
                     />
-                    {!!config?.optionSelection ? "Plot ratio" : ratioText}
-                  </Label>
-                )
-              }
-              {
-                (!config?.viewMore && !!data?.length) && (
-                  <Label>
-                    Zoom in the chart by dragging in the plot area. Hold down
-                    shift key to pan
-                  </Label>
-                )
-              }
+                  )}
+                </Filters>
+              )}
             </TitleContainer>
-          )
-        }
-        {
-          !!config?.legends && (
-            <LegendContainer
-              inViewMore={!config?.viewMore}
-              hasDownload={!!onDownload}
-            >
-              {getLegend(filters?.metrics?.[0], filters?.metrics?.[1])}
-              {
-                !!onDownload && (
-                  <Download onDownload={onDownload} />
-                )
-              }
-            </LegendContainer>
-          )
-        }
+            {!!onDownload && !!config?.viewMore && (
+              <DownloadContainer>
+                <Download onDownload={onDownload} />
+              </DownloadContainer>
+            )}
+          </>
+        )}
+        {!config?.viewMore && (
+          <TitleContainer>
+            {!!config?.plotRatio && !!chartOptions && !!data?.length && (
+              <Label>
+                <input
+                  type="checkbox"
+                  onChange={(e) => {
+                    toggleRatio(e.target.checked);
+                    Mixpanel.trackEvent("Compare Widget Action", {
+                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: "Plot Ratio",
+                    });
+                  }}
+                />
+                {!!config?.optionSelection ? "Plot ratio" : ratioText}
+              </Label>
+            )}
+            {!config?.viewMore && !!data?.length && (
+              <Label>
+                Zoom in the chart by dragging in the plot area. Hold down shift key to pan
+              </Label>
+            )}
+          </TitleContainer>
+        )}
+        {!!config?.legends && (
+          <LegendContainer inViewMore={!config?.viewMore} hasDownload={!!onDownload}>
+            {getLegend(filters?.metrics?.[0], filters?.metrics?.[1])}
+            {!!onDownload && <Download onDownload={onDownload} />}
+          </LegendContainer>
+        )}
       </Header>
       <Body>
-        {
-          !!chartOptions && <Chart options={chartOptions} />
-        }
-        {
-          (!chartOptions || !data?.length) && <WidgetEmptyState />
-        }
+        {!!chartOptions && <Chart options={chartOptions} />}
+        {(!chartOptions || !data?.length) && <WidgetEmptyState />}
       </Body>
       <Footer>
-        {
-          !!config?.viewMore && (
-            <>
-              {
-                !!config?.plotRatio && !!chartOptions && !!data?.length && (
-                  <Label>
-                    <input
-                      type="checkbox"
-                      onChange={(e) => {
-                        toggleRatio(e.target.checked);
-                        Mixpanel.trackEvent("Compare Widget Action", {
-                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-                          [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
-                          [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: "Plot Ratio",
-                        });
-                      }}
-                    />
-                    {ratioText}
-                  </Label>
-                )
-              }
-              {
-                !!chartOptions && !!data?.length && (
-                  <DetailedInsightsLink onClick={() => onDetailedInisights()} />
-                )
-              }
-            </>
-          )
-        }
+        {!!config?.viewMore && (
+          <>
+            {!!config?.plotRatio && !!chartOptions && !!data?.length && (
+              <Label>
+                <input
+                  type="checkbox"
+                  onChange={(e) => {
+                    toggleRatio(e.target.checked);
+                    Mixpanel.trackEvent("Compare Widget Action", {
+                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: "Plot Ratio",
+                    });
+                  }}
+                />
+                {ratioText}
+              </Label>
+            )}
+            {!!chartOptions && !!data?.length && (
+              <DetailedInsightsLink onClick={() => onDetailedInisights()} />
+            )}
+          </>
+        )}
       </Footer>
     </CompareContainer>
   );

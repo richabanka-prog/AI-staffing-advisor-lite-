@@ -48,20 +48,13 @@ const LINE_CHART_COLOR = "#82B2F9";
 
 const isStageValid = (stage, config, index) => {
   if ([0, 1].includes(index)) {
-    return (
-      stage[config.titleKey] !== config.withdrawsKey &&
-      !!stage?.[config.statKey]
-    );
+    return stage[config.titleKey] !== config.withdrawsKey && !!stage?.[config.statKey];
   }
   return stage[config.titleKey] !== config.withdrawsKey;
 };
 
 export const getLegendOption = (selectedOptions, isHovering) => {
-  if (
-    !selectedOptions ||
-    !Array.isArray(selectedOptions) ||
-    selectedOptions.length < 2
-  ) {
+  if (!selectedOptions || !Array.isArray(selectedOptions) || selectedOptions.length < 2) {
     return "Please select 2 options";
   }
 
@@ -133,14 +126,9 @@ export const parseMetrics = ({ data, config, filters, type }) => {
       value: formatPredictiveMetrics({
         value:
           filters[0].key === "Total Spend"
-            ? data.reduce(
-                (acc, item) => acc + parseFloat(item[filters[0].key] || 0),
-                0,
-              )
-            : data.reduce(
-                (acc, item) => acc + parseFloat(item[filters[0].key] || 0),
-                0,
-              ) / data.length,
+            ? data.reduce((acc, item) => acc + parseFloat(item[filters[0].key] || 0), 0)
+            : data.reduce((acc, item) => acc + parseFloat(item[filters[0].key] || 0), 0) /
+              data.length,
         column: filters[0].display,
         currencyKey,
         type,
@@ -151,14 +139,9 @@ export const parseMetrics = ({ data, config, filters, type }) => {
       value: formatPredictiveMetrics({
         value:
           filters[1].key === "Total Spend"
-            ? data.reduce(
-                (acc, item) => acc + parseFloat(item[filters[1].key] || 0),
-                0,
-              )
-            : data.reduce(
-                (acc, item) => acc + parseFloat(item[filters[1].key] || 0),
-                0,
-              ) / data.length,
+            ? data.reduce((acc, item) => acc + parseFloat(item[filters[1].key] || 0), 0)
+            : data.reduce((acc, item) => acc + parseFloat(item[filters[1].key] || 0), 0) /
+              data.length,
         column: filters[1].display,
         currencyKey,
         type,
@@ -174,7 +157,7 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
     ...new Set(
       data
         .filter((item, index) => isStageValid(item, config, index))
-        .map((item) => item[config.titleKey]),
+        .map((item) => item[config.titleKey])
     ),
   ].filter(Boolean);
 
@@ -186,9 +169,7 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
           {
             name: "Missed Events",
             data: categories.map((category) => {
-              const item = data.find(
-                (item) => item[config.titleKey] === category,
-              );
+              const item = data.find((item) => item[config.titleKey] === category);
               return {
                 y: item?.[config.backfillStatKey] - item?.[config.statKey],
                 color: "#CBD5E0",
@@ -200,19 +181,12 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
               inside: false,
               x: 10,
               formatter: function () {
-                const entry = data?.find(
-                  (item) => item[config.titleKey] === this.x,
-                );
-                const key = showBackfill
-                  ? config.backfillStatKey
-                  : config.statKey;
+                const entry = data?.find((item) => item[config.titleKey] === this.x);
+                const key = showBackfill ? config.backfillStatKey : config.statKey;
                 return renderToStaticMarkup(
                   <StatContainer>
                     <Value>
-                      {formatNumberThousandSeparatedWithoutCurrency(
-                        entry?.[key],
-                        "compact",
-                      )}
+                      {formatNumberThousandSeparatedWithoutCurrency(entry?.[key], "compact")}
                     </Value>
                     <DropContainer>
                       {!!entry?.[config.backfillDropKey] && (
@@ -220,7 +194,7 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
                       )}
                       <Stat>{entry?.[config.backfillDropKey]}</Stat>
                     </DropContainer>
-                  </StatContainer>,
+                  </StatContainer>
                 );
               },
             },
@@ -230,9 +204,7 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
     {
       name: "Original",
       data: categories.map((category, index) => ({
-        y: data.find((item) => item[config.titleKey] === category)?.[
-          config.statKey
-        ],
+        y: data.find((item) => item[config.titleKey] === category)?.[config.statKey],
         color: COLORS[index % COLORS.length],
       })),
       dataLabels: {
@@ -245,19 +217,12 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
           const key = config.statKey;
           return renderToStaticMarkup(
             <StatContainer>
-              <Value>
-                {formatNumberThousandSeparatedWithoutCurrency(
-                  entry?.[key],
-                  "compact",
-                )}
-              </Value>
+              <Value>{formatNumberThousandSeparatedWithoutCurrency(entry?.[key], "compact")}</Value>
               <DropContainer>
-                {!!entry?.[config.dropKey] && (
-                  <Icon name="redDown" height="5" width="10" />
-                )}
+                {!!entry?.[config.dropKey] && <Icon name="redDown" height="5" width="10" />}
                 <Stat>{entry?.[config.dropKey]}</Stat>
               </DropContainer>
-            </StatContainer>,
+            </StatContainer>
           );
         },
       },
@@ -290,7 +255,7 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
         useHTML: true,
         formatter: function () {
           return renderToStaticMarkup(
-            <WidgetLabelText>{this.value.toLocaleLowerCase()}</WidgetLabelText>,
+            <WidgetLabelText>{this.value.toLocaleLowerCase()}</WidgetLabelText>
           );
         },
       },
@@ -340,11 +305,11 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
             },
           ];
           return renderToStaticMarkup(
-            <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />,
+            <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />
           );
         }
         return renderToStaticMarkup(
-          <ChartTooltip label={this.x} value={this.y.toLocaleString()} />,
+          <ChartTooltip label={this.x} value={this.y.toLocaleString()} />
         );
       },
     },
@@ -366,9 +331,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
   const [valueKey1, valueKey2] = filters.map((filter) => filter.key);
   const [displayKey1, displayKey2] = filters.map((filter) => filter.display);
 
-  const categories = [
-    ...new Set(data.map((item) => item[config.sourceKey])),
-  ].filter(Boolean);
+  const categories = [...new Set(data.map((item) => item[config.sourceKey]))].filter(Boolean);
 
   let series = [];
 
@@ -377,9 +340,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
     name: displayKey1,
     yAxis: 0,
     data: categories.map(
-      (category) =>
-        data.find((item) => item[config.sourceKey] === category)?.[valueKey1] ||
-        0,
+      (category) => data.find((item) => item[config.sourceKey] === category)?.[valueKey1] || 0
     ),
   });
 
@@ -389,9 +350,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
     color: LINE_CHART_COLOR,
     yAxis: 1,
     data: categories.map(
-      (category) =>
-        data.find((item) => item[config.sourceKey] === category)?.[valueKey2] ||
-        0,
+      (category) => data.find((item) => item[config.sourceKey] === category)?.[valueKey2] || 0
     ),
   });
 
@@ -428,7 +387,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
               }}
             >
               {this.value.toLocaleLowerCase()}
-            </WidgetLabelText>,
+            </WidgetLabelText>
           );
         },
       },
@@ -436,9 +395,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
     yAxis: [
       {
         title: {
-          text: `${displayKey1} ${
-            filters[0].suffix ? `(${filters[0].suffix})` : ""
-          }`,
+          text: `${displayKey1} ${filters[0].suffix ? `(${filters[0].suffix})` : ""}`,
         },
         gridLineWidth: 0.5,
         gridLineColor: "#E0E0E0",
@@ -461,9 +418,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
             {
               min: 0,
               title: {
-                text: `${displayKey2} ${
-                  filters[1].suffix ? `(${filters[1].suffix})` : ""
-                }`,
+                text: `${displayKey2} ${filters[1].suffix ? `(${filters[1].suffix})` : ""}`,
               },
               labels: {
                 style: {
@@ -497,9 +452,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       shared: true,
       formatter: function () {
-        const categoryData = data.find(
-          (item) => item[config.sourceKey] === this.x,
-        );
+        const categoryData = data.find((item) => item[config.sourceKey] === this.x);
 
         if (!categoryData) return "";
 
@@ -526,7 +479,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
         ];
 
         return renderToStaticMarkup(
-          <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />,
+          <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />
         );
       },
     },

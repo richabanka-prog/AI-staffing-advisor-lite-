@@ -11,47 +11,47 @@ import HistoricHiringFunnelWidget from "../../widgets/Programmatic/HiringFunnelW
 import ApplicantOverviewWidget from "../../widgets/Programmatic/HiringFunnelWidget/DetailedInsight/ApplicantOverviewWidget";
 import { GLOBAL_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 
-const FUNNEL_WIDGET_IDENTIFIER = "sales_demo_historic_hiring_funnel"
-const PIPELINE_WIDGET_IDENTIFIER = "sales_demo_current_hiring_pipeline"
+const FUNNEL_WIDGET_IDENTIFIER = "sales_demo_historic_hiring_funnel";
+const PIPELINE_WIDGET_IDENTIFIER = "sales_demo_current_hiring_pipeline";
 
 export const DOWNLOAD_FORMAT_OPTIONS = [
   {
     name: "Excel spreadsheet",
-    value: "xlsx"
+    value: "xlsx",
   },
   {
     name: "TXT (Tab Separated Values)",
-    value: "txt"
+    value: "txt",
   },
   {
     name: "CSV",
-    value: "csv"
+    value: "csv",
   },
   {
     name: "JSON",
-    value: "json"
+    value: "json",
   },
   {
     name: "HTML",
-    value: "html"
+    value: "html",
   },
   {
     name: "Markdown",
-    value: "md"
+    value: "md",
   },
-]
+];
 
-export const HIRING_FUNNEL_DASHBOARD_ID = "hiring_funnel_sales_demo"
+export const HIRING_FUNNEL_DASHBOARD_ID = "hiring_funnel_sales_demo";
 
 export const parseDownloadedFile = ({ response, format: fileFormat, name }) => {
   const href = window.URL.createObjectURL(response.data);
-  const link = document.createElement('a');
+  const link = document.createElement("a");
   link.href = href;
-  link.setAttribute('download', `${name}.${fileFormat}`)
+  link.setAttribute("download", `${name}.${fileFormat}`);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-}
+};
 
 export const FILTER_CONFIG = {
   title: "Funnel metrics",
@@ -73,114 +73,110 @@ export const FILTER_CONFIG = {
 };
 
 export const getOrderedWidgets = (widgets) => {
-  if (!widgets?.length) return []
-  const configMap = HIRING_FUNNEL_DETAILED_INSIGHTS_WIDGETS.flatMap(row => row)
-  const filteredWidgets = widgets
-    .filter(widget => {
-      const map = configMap.find(w => widget.widgetId.startsWith(w.widgetId))
-      return !!map
-    })
-  const orderedWidgets = [
-    ...new Set(filteredWidgets.map(widget => widget.widgetPosition.row))
-  ]
+  if (!widgets?.length) return [];
+  const configMap = HIRING_FUNNEL_DETAILED_INSIGHTS_WIDGETS.flatMap((row) => row);
+  const filteredWidgets = widgets.filter((widget) => {
+    const map = configMap.find((w) => widget.widgetId.startsWith(w.widgetId));
+    return !!map;
+  });
+  const orderedWidgets = [...new Set(filteredWidgets.map((widget) => widget.widgetPosition.row))]
     .sort((a, b) => a - b)
-    .map(row => {
+    .map((row) => {
       const columns = filteredWidgets
-        .filter(widget => widget.widgetPosition.row === row)
-        .map(widget => {
-          const map = configMap.find(w => widget.widgetId.startsWith(w.widgetId))
+        .filter((widget) => widget.widgetPosition.row === row)
+        .map((widget) => {
+          const map = configMap.find((w) => widget.widgetId.startsWith(w.widgetId));
           return {
             ...widget,
             ...map,
             widgetId: widget.widgetId,
             config: {
-              ...(map?.config || JSON.parse(widget.widgetConfig || "{}"))
-            }
-          }
-        })
-      return columns.sort((a, b) => a.widgetPosition.column - b.widgetPosition.column)
-    })
-  return orderedWidgets
-}
+              ...(map?.config || JSON.parse(widget.widgetConfig || "{}")),
+            },
+          };
+        });
+      return columns.sort((a, b) => a.widgetPosition.column - b.widgetPosition.column);
+    });
+  return orderedWidgets;
+};
 
-export const buildFilterPayload = ({
-  filters,
-  widgetId,
-  advancedFilterOptions = [],
-}) => {
+export const buildFilterPayload = ({ filters, widgetId, advancedFilterOptions = [] }) => {
   if (!filters) {
     return {
       queryKey: null,
       payload: null,
-    }
+    };
   }
 
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
-  const rows = Object.keys(filters).filter(key => key.startsWith("row") && !!filters[key])
+  const rows = Object.keys(filters).filter((key) => key.startsWith("row") && !!filters[key]);
   rows.forEach((row, index) => {
-    filterMap[`row${index + 1}`] = filters[row]
-  })
+    filterMap[`row${index + 1}`] = filters[row];
+  });
 
-  filterMap["widgetFilter"] = widgetId
+  filterMap["widgetFilter"] = widgetId;
 
   return {
     queryKey: [widgetId, filterMap],
     payload: { filters: filterMap },
-  }
-}
+  };
+};
 
 export const buildQueryKeyForWidget = ({
   widgetId,
   advancedFilterOptions = [],
   filters,
-  type = "graph"
+  type = "graph",
 }) => {
-  if (!filters) return null
+  if (!filters) return null;
 
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-    "date"
-  ]
+    "date",
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
-  if (widgetId.startsWith(FUNNEL_WIDGET_IDENTIFIER) || widgetId.startsWith(PIPELINE_WIDGET_IDENTIFIER)) {
+  if (
+    widgetId.startsWith(FUNNEL_WIDGET_IDENTIFIER) ||
+    widgetId.startsWith(PIPELINE_WIDGET_IDENTIFIER)
+  ) {
     if (filters?.hiringFunnelFilter) {
-      filterMap["statSelection"] = filters.hiringFunnelFilter
+      filterMap["statSelection"] = filters.hiringFunnelFilter;
     }
-    const rows = Object.keys(filters).filter(key => key.startsWith("row") && !!filters[key])
+    const rows = Object.keys(filters).filter((key) => key.startsWith("row") && !!filters[key]);
     rows.forEach((row, index) => {
-      filterMap[`row${index + 1}`] = filters[row]
-    })
+      filterMap[`row${index + 1}`] = filters[row];
+    });
   }
 
   const identifier = (() => {
-    let id = widgetId
+    let id = widgetId;
     // if (type === "graph") id = WIDGET_IDENTIFIER_GRAPH
     // if (type === "table") id = WIDGET_IDENTIFIER_TABLE
     // if (type === "filter") id = FILTER_WIDGET_IDENTIFIER
-    id = `${id}_${type}}`
-    return id
-  })()
+    id = `${id}_${type}}`;
+    return id;
+  })();
 
-  if (type === "filter") return [identifier, filterMap]
+  if (type === "filter") return [identifier, filterMap];
 
   // ADDITIONAL_FILTERS.forEach((item) => {
   //   if (filters[item.globalKey]) {
@@ -188,75 +184,88 @@ export const buildQueryKeyForWidget = ({
   //   }
   // })
 
-  return [identifier, filterMap]
-}
+  return [identifier, filterMap];
+};
 
 export const buildPayloadForWidget = ({
   filters,
   advancedFilterOptions = [],
   type = "graph",
-  widgetId
+  widgetId,
 }) => {
-  if (!filters) return null
+  if (!filters) return null;
 
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-    "date"
-  ]
+    "date",
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
-  if (widgetId.startsWith(FUNNEL_WIDGET_IDENTIFIER) || widgetId.startsWith(PIPELINE_WIDGET_IDENTIFIER)) {
+    return acc;
+  }, {});
+  if (
+    widgetId.startsWith(FUNNEL_WIDGET_IDENTIFIER) ||
+    widgetId.startsWith(PIPELINE_WIDGET_IDENTIFIER)
+  ) {
     if (filters?.hiringFunnelFilter) {
-      filterMap["statSelection"] = filters.hiringFunnelFilter
+      filterMap["statSelection"] = filters.hiringFunnelFilter;
     }
-    const rows = Object.keys(filters).filter(key => key.startsWith("row") && !!filters[key])
+    const rows = Object.keys(filters).filter((key) => key.startsWith("row") && !!filters[key]);
     rows.forEach((row, index) => {
-      filterMap[`row${index + 1}`] = filters[row]
-    })
+      filterMap[`row${index + 1}`] = filters[row];
+    });
   }
 
   return {
     filters: filterMap,
-  }
-}
+  };
+};
 
-export const buildPayload = ({
-  filters,
-  advancedFilterOptions = [],
-  widgets = [],
-  enabled
-}) => {
-  if (!filters || !widgets?.length) return []
-  const { dashboardId, filterId, ...filtersWithoutDb } = filters
-  const productId = PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey
+export const buildPayload = ({ filters, advancedFilterOptions = [], widgets = [], enabled }) => {
+  if (!filters || !widgets?.length) return [];
+  const { dashboardId, filterId, ...filtersWithoutDb } = filters;
+  const productId = PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey;
   const payload = Object.values(widgets).map((widget) => {
-    const payload = buildPayloadForWidget({ filters: filtersWithoutDb, advancedFilterOptions, type: widget.widgetId.includes("table") ? "table" : "graph", widgetId: widget?.widgetId })
-    const queryKey = buildQueryKeyForWidget({ filters: filtersWithoutDb, advancedFilterOptions, type: widget.widgetId.includes("table") ? "table" : "graph", widgetId: widget?.widgetId })
+    const payload = buildPayloadForWidget({
+      filters: filtersWithoutDb,
+      advancedFilterOptions,
+      type: widget.widgetId.includes("table") ? "table" : "graph",
+      widgetId: widget?.widgetId,
+    });
+    const queryKey = buildQueryKeyForWidget({
+      filters: filtersWithoutDb,
+      advancedFilterOptions,
+      type: widget.widgetId.includes("table") ? "table" : "graph",
+      widgetId: widget?.widgetId,
+    });
     return {
       queryKey,
       payload,
       apiIdentifier: widget?.widgetId,
       enabled,
       productId,
-    }
-  })
+    };
+  });
 
   return payload;
-}
+};
 
 export const processWidgetData = ({ data, filters, widget }) => {
-  if (!data?.length || !widget) return []
+  if (!data?.length || !widget) return [];
   if (!!widget?.processWidgetData) {
-    return widget?.processWidgetData({ data, config: widget.config, filters, type: widget.widgetId.includes("table") ? "table" : "graph" })
+    return widget?.processWidgetData({
+      data,
+      config: widget.config,
+      filters,
+      type: widget.widgetId.includes("table") ? "table" : "graph",
+    });
   }
-  return data
-}
+  return data;
+};
 
 export const HIRING_FUNNEL_DETAILED_INSIGHTS_WIDGETS = [
   [
@@ -281,7 +290,7 @@ export const HIRING_FUNNEL_DETAILED_INSIGHTS_WIDGETS = [
       // data: hiringPipelineData,
       config: hiringPipelineConfig,
       downloadedFileName: "Current Hiring Pipeline",
-    }
+    },
   ],
   [
     {
@@ -295,8 +304,7 @@ export const HIRING_FUNNEL_DETAILED_INSIGHTS_WIDGETS = [
       // config: filterConfig,
       // filters: filterWidgetSelections,
       dashboardId: "hiring-funnel-detailed-insights",
-      onFilterChange: (filters) => {
-      },
+      onFilterChange: (filters) => {},
     },
     {
       widgetId: "sales_demo_historic_hiring_funnel",
@@ -308,7 +316,7 @@ export const HIRING_FUNNEL_DETAILED_INSIGHTS_WIDGETS = [
       // data: historicHiringFunnelData,
       config: historicHiringFunnelConfig,
       downloadedFileName: "Historic Hiring Funnel",
-    }
+    },
   ],
   [
     {
@@ -321,6 +329,6 @@ export const HIRING_FUNNEL_DETAILED_INSIGHTS_WIDGETS = [
       // data: applicantOverviewData,
       config: applicantOverviewConfig,
       downloadedFileName: "Applicants Overview",
-    }
-  ]
+    },
+  ],
 ];

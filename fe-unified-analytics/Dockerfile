@@ -41,7 +41,7 @@ RUN npm ci
 COPY ./ /usr/src/app
 
 # RUN export NODE_OPTIONS=--max-old-space-size=4096
-
+RUN npm run format:check
 RUN npm run build
 
 ### STAGE 2: Production Environment ###

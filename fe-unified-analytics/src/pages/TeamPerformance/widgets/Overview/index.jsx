@@ -1,16 +1,10 @@
 import React, { useMemo } from "react";
 
-import {
-  StatListWithIconWidgetContainer,
-  Header,
-  StatsContainer,
-  Insight,
-} from "./styles";
+import { StatListWithIconWidgetContainer, Header, StatsContainer, Insight } from "./styles";
 
 import Title from "../../../../components/common/Title";
 import StatsCard from "./Card";
 import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
-
 
 const StatListWithIconWidget = ({ data }) => {
   const breakdownData = useMemo(() => {
@@ -19,9 +13,9 @@ const StatListWithIconWidget = ({ data }) => {
         title: value.title,
         value: value.value,
         icon: value.icon,
-      }
-    })
-  }, [data])
+      };
+    });
+  }, [data]);
 
   const orientation = "vertical";
 
@@ -31,9 +25,7 @@ const StatListWithIconWidget = ({ data }) => {
         <Title text="Overview" />
       </Header>
       {!!breakdownData?.length && (
-        <StatsContainer
-          orientation={orientation}
-        >
+        <StatsContainer orientation={orientation}>
           {breakdownData.map((item, index) => (
             <StatsCard
               icon={item.icon}

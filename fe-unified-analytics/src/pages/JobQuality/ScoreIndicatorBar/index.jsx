@@ -1,17 +1,15 @@
-import React from 'react';
+import React from "react";
 
 import {
   BaseProgressBar,
   ScoreIndicatorBarContainer,
   Label,
   IconContainer,
-  ProgressBar
-} from "./styles"
+  ProgressBar,
+} from "./styles";
 
-const ScoreIndicatorBar = ({
-  type = "medium"
-}) => {
-  const indicator = type === "low" ? "😔" : type === "medium" ? "👍🏻" : "🤩"
+const ScoreIndicatorBar = ({ type = "medium" }) => {
+  const indicator = type === "low" ? "😔" : type === "medium" ? "👍🏻" : "🤩";
 
   return (
     <ScoreIndicatorBarContainer>
@@ -23,6 +21,6 @@ const ScoreIndicatorBar = ({
       </BaseProgressBar>
     </ScoreIndicatorBarContainer>
   );
-}
+};
 
 export default ScoreIndicatorBar;

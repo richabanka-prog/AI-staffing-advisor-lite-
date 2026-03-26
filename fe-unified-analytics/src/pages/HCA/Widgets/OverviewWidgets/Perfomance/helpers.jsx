@@ -3,7 +3,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getCurrencyKey, getYAxisLabel } from "../../../../../utils/helpers";
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  formatUAData,
+  getCurrencyKey,
+  getYAxisLabel,
+} from "../../../../../utils/helpers";
 
 const COLUMN_COLOR = "#6E78D9";
 const LINE_COLOR = "#30388D80";
@@ -14,13 +19,7 @@ const isDataNull = (data, key) => {
 
 // ... existing code ...
 
-export const constructChart = ({
-  data,
-  config,
-  selectedFilter,
-  selectedMetric,
-  uiConfig
-}) => {
+export const constructChart = ({ data, config, selectedFilter, selectedMetric, uiConfig }) => {
   if (!data?.length || !config || !selectedFilter || !selectedMetric) return null;
 
   const colors = config.colors;
@@ -40,7 +39,7 @@ export const constructChart = ({
     },
     xAxis: {
       type: "category",
-      categories: data.map(item => item.title),
+      categories: data.map((item) => item.title),
       labels: {
         style: {
           fontSize: "12px",
@@ -78,11 +77,7 @@ export const constructChart = ({
         });
 
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={categoryName}
-            label={selectedMetric.title}
-            value={value}
-          />
+          <ChartTooltip title={categoryName} label={selectedMetric.title} value={value} />
         );
       },
     },
@@ -93,7 +88,7 @@ export const constructChart = ({
       column: {
         pointWidth: 20,
         borderRadius: {
-          radius: 5
+          radius: 5,
         },
         dataLabels: {
           enabled: false,

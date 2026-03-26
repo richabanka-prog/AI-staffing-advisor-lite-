@@ -45,7 +45,9 @@ export const DropdownMenu = styled.div`
   border-bottom-left-radius: 0.5rem;
   border-bottom-right-radius: 0.5rem;
   margin-top: 0.9rem;
-  box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.14), 0px 3px 14px rgba(0, 0, 0, 0.12),
+  box-shadow:
+    0px 8px 10px rgba(0, 0, 0, 0.14),
+    0px 3px 14px rgba(0, 0, 0, 0.12),
     0px 5px 5px rgba(0, 0, 0, 0.2);
 
   &.active-dropdown {

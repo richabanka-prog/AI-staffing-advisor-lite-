@@ -2,15 +2,20 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { formatDateForWidget, formatDateWithTimeFilter, parseDateToCurrentTimezone, parseSecondsForLabel } from "../../../utils/dateHelpers";
+import {
+  formatDateForWidget,
+  formatDateWithTimeFilter,
+  parseDateToCurrentTimezone,
+  parseSecondsForLabel,
+} from "../../../utils/dateHelpers";
 import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 export const PERIOD_OPTIONS = [
   { key: "Daily", display: "Daily" },
   { key: "Weekly", display: "Weekly" },
-  { key: "Monthly", display: "Monthly" }
-]
+  { key: "Monthly", display: "Monthly" },
+];
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -27,19 +32,19 @@ export const getOptionsFromFilters = ({ filters, filter }) => {
   if (!parsed || !parsed?.length) return [filter?.defaultOption];
   const options = [
     ...(filter?.defaultOption ? [filter?.defaultOption] : []),
-    ...parsed.map(item => ({
+    ...parsed.map((item) => ({
       key: item,
       display: item,
     })),
-  ]
+  ];
   return options;
 };
 
 export const constructChart = ({ data, config, selections, filters }) => {
   if (!data?.length || !config) return null;
 
-  const metricFilter = selections?.metric || config?.filters?.find(f => f?.type !== "trigger")
-  const selectedPeriod = selections?.period
+  const metricFilter = selections?.metric || config?.filters?.find((f) => f?.type !== "trigger");
+  const selectedPeriod = selections?.period;
 
   const yAxisKey = config?.yAxisKey || metricFilter?.key;
   const yAxisLabel = metricFilter?.label || config?.yAxisLabel;
@@ -47,7 +52,7 @@ export const constructChart = ({ data, config, selections, filters }) => {
   const timeFilter = {
     display: selectedPeriod?.display || selectedPeriod?.label || "Daily",
     key: selectedPeriod?.key || "day",
-  }
+  };
   const weekStartDay = parseInt(filters?.weekStartDay || 1);
 
   return {
@@ -64,21 +69,22 @@ export const constructChart = ({ data, config, selections, filters }) => {
       title: {
         text: yAxisLabel || "",
         style: {
-          color: '#718096',
-          fontSize: '12px',
+          color: "#718096",
+          fontSize: "12px",
         },
       },
       min: 0,
       labels: {
         style: {
-          textOverflow: 'none',
-          whiteSpace: 'nowrap',
-          color: '#718096',
-          fontSize: '12px',
+          textOverflow: "none",
+          whiteSpace: "nowrap",
+          color: "#718096",
+          fontSize: "12px",
         },
         formatter: function () {
-          if (yAxisType === "time") return parseSecondsForLabel(this.value, config?.secondsDecimalPlaces || 0);
-          if (yAxisType === "percentage") return `${this.value * 100}%`
+          if (yAxisType === "time")
+            return parseSecondsForLabel(this.value, config?.secondsDecimalPlaces || 0);
+          if (yAxisType === "percentage") return `${this.value * 100}%`;
           return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0, 2);
         },
       },
@@ -103,7 +109,12 @@ export const constructChart = ({ data, config, selections, filters }) => {
             });
             return `${day} ${month}`;
           }
-          return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html", weekStartDay });
+          return formatDateWithTimeFilter({
+            value: this.value,
+            timeFilter,
+            returnType: "html",
+            weekStartDay,
+          });
         },
       },
     },
@@ -113,7 +124,8 @@ export const constructChart = ({ data, config, selections, filters }) => {
       formatter: function () {
         const formattedDate = formatDateWithTimeFilter({ value: this.x, timeFilter, weekStartDay });
         const value = (() => {
-          if (yAxisType === "time") return parseSecondsForLabel(this.y, config?.secondsDecimalPlaces || 0);
+          if (yAxisType === "time")
+            return parseSecondsForLabel(this.y, config?.secondsDecimalPlaces || 0);
           if (yAxisType === "percentage") {
             return `${Number(this.y * 100).toFixed(2)}%`;
           }
@@ -137,7 +149,7 @@ export const constructChart = ({ data, config, selections, filters }) => {
         marker: {
           enabled: metricFilter?.showMarkers || data?.length === 1,
           radius: metricFilter?.showMarkers ? 2 : 0,
-          symbol: metricFilter?.showMarkers ? 'circle' : null,
+          symbol: metricFilter?.showMarkers ? "circle" : null,
         },
       },
       series: {
@@ -162,7 +174,7 @@ export const constructChart = ({ data, config, selections, filters }) => {
         marker: {
           enabled: data?.length === 1,
           radius: 2,
-          symbol: 'circle',
+          symbol: "circle",
         },
       },
     ],

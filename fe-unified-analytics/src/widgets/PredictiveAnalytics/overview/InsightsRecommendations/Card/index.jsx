@@ -10,22 +10,22 @@ import {
   LabelsContainer,
   Label,
   Actions,
-  Action
-} from './styles';
+  Action,
+} from "./styles";
 
-import Icon from '../../../../../components/common/Icon';
-import BoltRoundedIcon from '@mui/icons-material/BoltRounded';
-import { INSIGHT_TAG_MAP, PRIORITY_COLOR_MAP } from "../../../../../pages/PredictiveAnalytics/constants";
+import Icon from "../../../../../components/common/Icon";
+import BoltRoundedIcon from "@mui/icons-material/BoltRounded";
+import {
+  INSIGHT_TAG_MAP,
+  PRIORITY_COLOR_MAP,
+} from "../../../../../pages/PredictiveAnalytics/constants";
 
-const Card = ({
-  insight,
-  onClick
-}) => {
-  const recommendations = JSON.parse(insight.Recommendations)
+const Card = ({ insight, onClick }) => {
+  const recommendations = JSON.parse(insight.Recommendations);
   console.log("recommendations", recommendations);
-  const clients = JSON.parse(insight["Client Order Map"]).clients
-  const costCenters = JSON.parse(insight["Cost Center Order Map"]).cost_centers
-  const tag = JSON.parse(insight.Tags)[0]
+  const clients = JSON.parse(insight["Client Order Map"]).clients;
+  const costCenters = JSON.parse(insight["Cost Center Order Map"]).cost_centers;
+  const tag = JSON.parse(insight.Tags)[0];
 
   return (
     <CardContainer key={insight.Title} onClick={() => onClick(insight)}>
@@ -33,29 +33,28 @@ const Card = ({
         <TitleContainer>
           <IconContainer bgColor={INSIGHT_TAG_MAP[tag]?.bgColor}>
             <Icon name={INSIGHT_TAG_MAP[tag]?.icon} />
-            
           </IconContainer>
           <Title>{insight.Title}</Title>
         </TitleContainer>
         <Tag
           bgColor={PRIORITY_COLOR_MAP[insight.Priority].bgColor}
           color={PRIORITY_COLOR_MAP[insight.Priority].color}
-        >{PRIORITY_COLOR_MAP[insight.Priority].label}</Tag>
+        >
+          {PRIORITY_COLOR_MAP[insight.Priority].label}
+        </Tag>
       </Header>
       <SubtitleContainer>
         <Description>{insight.Description}</Description>
       </SubtitleContainer>
       <Actions>
-        {
-          recommendations?.actions?.map(action => (
-            <Action key={action.action}>
-              {/* <Icon name="info" /> */}
-              
-              <BoltRoundedIcon sx={{ fontSize: "14px" , color: "#2196F3" }}/>
-              <Description style={{ fontWeight: "500" }}>{action.action}</Description>
-            </Action>
-          ))
-        }
+        {recommendations?.actions?.map((action) => (
+          <Action key={action.action}>
+            {/* <Icon name="info" /> */}
+
+            <BoltRoundedIcon sx={{ fontSize: "14px", color: "#2196F3" }} />
+            <Description style={{ fontWeight: "500" }}>{action.action}</Description>
+          </Action>
+        ))}
       </Actions>
       <LabelsContainer>
         <Label>
@@ -71,6 +70,6 @@ const Card = ({
       </LabelsContainer>
     </CardContainer>
   );
-}
+};
 
 export default Card;

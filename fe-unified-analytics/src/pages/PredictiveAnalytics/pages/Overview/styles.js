@@ -25,7 +25,7 @@ export const ContentContainer = styled.div`
   gap: 1.5rem;
   padding-bottom: 2rem;
   flex: 1;
-`
+`;
 export const EmptyContainer = styled.div`
   width: 100%;
   display: flex;
@@ -40,31 +40,31 @@ export const Col0 = styled.div`
   gap: 1.5rem;
   flex: 3;
   height: 100%;
-`
+`;
 export const Col1 = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   flex: 2;
   height: 100%;
-`
+`;
 export const FirstRow = styled.div`
   display: flex;
   gap: 1.5rem;
-`
+`;
 export const FirstRowCol0 = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   flex: 3;
-`
+`;
 export const FirstRowCol1 = styled.div`
   flex: 2;
-`
+`;
 export const FirstRow00 = styled.div`
   display: flex;
   gap: 1.5rem;
-`
+`;
 export const Row = styled.div`
   display: flex;
   gap: 1.5rem;
@@ -86,12 +86,12 @@ export const SkeletonContainer = styled.div`
   min-height: 350px;
 `;
 export const LoadingContainer = styled.div`
-flex: 1;
-display: flex;
-justify-content: center;
-align-items: center;
-border-radius: 12px;
-background-color: #ffffff;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  background-color: #ffffff;
 `;
 export const TALeadViewContainer = styled.div`
   display: flex;
@@ -113,7 +113,7 @@ export const HealthTabsCard = styled.div`
 export const HealthTabsHeader = styled.div`
   display: flex;
   gap: 1rem;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #e2e8f0;
   padding: 0.5rem 0.8rem 0 0.8rem;
 `;
 
@@ -123,13 +123,15 @@ export const HealthTab = styled.button`
   border: none;
   background: none;
   cursor: pointer;
-  color: ${props => props.isActive ? '#303F9F' : '#3D4759'};
-  font-weight: ${props => props.isActive ? '600' : '400'};
-  border-bottom: ${props => props.isActive ? '2px solid #303F9F' : '2px solid transparent'};
-  transition: color 0.2s, border-bottom-color 0.2s;
+  color: ${(props) => (props.isActive ? "#303F9F" : "#3D4759")};
+  font-weight: ${(props) => (props.isActive ? "600" : "400")};
+  border-bottom: ${(props) => (props.isActive ? "2px solid #303F9F" : "2px solid transparent")};
+  transition:
+    color 0.2s,
+    border-bottom-color 0.2s;
 
   &:hover {
-    color: #303F9F;
+    color: #303f9f;
   }
 `;
 

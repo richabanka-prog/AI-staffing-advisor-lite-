@@ -4,8 +4,15 @@ import {
   INTERVIEW_FUNNEL_WIDGETS,
   PERFORANCE_AND_SOURCE_ATTRIBUTION_WIDGETS,
   TALENT_POOL_WIDGETS,
-} from "./helpers"
-import { InsightsContainer, Row, SkeletonContainer, ContentContainer, InsightRow, InsightTitle } from "./styles"
+} from "./helpers";
+import {
+  InsightsContainer,
+  Row,
+  SkeletonContainer,
+  ContentContainer,
+  InsightRow,
+  InsightTitle,
+} from "./styles";
 
 export const CampaignsPage = ({ setSelectedTab }) => {
   return (
@@ -13,17 +20,17 @@ export const CampaignsPage = ({ setSelectedTab }) => {
       <InsightTitle>Summary</InsightTitle>
       {!!SUMMARY_WIDGET?.length &&
         SUMMARY_WIDGET.map((row, index) => (
-          <Row
-            key={row[0]?.widgetId}
-            index={index}
-            minHeight={row[0]?.widgetPosition.height}
-          >
+          <Row key={row[0]?.widgetId} index={index} minHeight={row[0]?.widgetPosition.height}>
             {row.map((widget) => (
               <SkeletonContainer
                 style={{ flex: widget.widgetPosition.width }}
                 key={widget.widgetId}
               >
-                <widget.Component data={widget.data} config={widget.config} setSelectedTab={setSelectedTab} />
+                <widget.Component
+                  data={widget.data}
+                  config={widget.config}
+                  setSelectedTab={setSelectedTab}
+                />
               </SkeletonContainer>
             ))}
           </Row>
@@ -105,7 +112,7 @@ export const CampaignsPage = ({ setSelectedTab }) => {
           </Row>
         ))} */}
     </ContentContainer>
-  )
-}
+  );
+};
 
 export default CampaignsPage;

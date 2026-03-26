@@ -1,11 +1,9 @@
-import React from 'react';
+import React from "react";
 
-import { ErrorText } from "./styles"
+import { ErrorText } from "./styles";
 
 const ErrorMessage = ({ text }) => {
-  return (
-    <ErrorText>{text}</ErrorText>
-  );
-}
+  return <ErrorText>{text}</ErrorText>;
+};
 
 export default ErrorMessage;

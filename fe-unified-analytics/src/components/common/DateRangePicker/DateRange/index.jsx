@@ -1,11 +1,11 @@
-import React, { Component } from 'react';
-import PropTypes from 'prop-types';
-import Calendar from '../Calendar';
-import { rangeShape } from '../DayCell';
-import { findNextRangeIndex, generateStyles } from '../utils';
-import { isBefore, differenceInCalendarDays, addDays, min, isWithinInterval, max } from 'date-fns';
-import classnames from 'classnames';
-import coreStyles from '../styles';
+import React, { Component } from "react";
+import PropTypes from "prop-types";
+import Calendar from "../Calendar";
+import { rangeShape } from "../DayCell";
+import { findNextRangeIndex, generateStyles } from "../utils";
+import { isBefore, differenceInCalendarDays, addDays, min, isWithinInterval, max } from "date-fns";
+import classnames from "classnames";
+import coreStyles from "../styles";
 
 class DateRange extends Component {
   constructor(props, context) {
@@ -35,7 +35,7 @@ class DateRange extends Component {
     let prevEndDate = endDate;
     const now = new Date();
     let nextFocusRange;
-    
+
     if (!isSingleValue) {
       startDate = value.startDate;
       endDate = value.endDate;
@@ -69,7 +69,7 @@ class DateRange extends Component {
       [startDate, endDate] = [endDate, startDate];
     }
 
-    const inValidDatesWithinRange = disabledDates.filter(disabledDate =>
+    const inValidDatesWithinRange = disabledDates.filter((disabledDate) =>
       isWithinInterval(disabledDate, {
         start: startDate,
         end: endDate,
@@ -88,7 +88,10 @@ class DateRange extends Component {
       const nextFocusRangeIndex = findNextRangeIndex(this.props.ranges, focusedRange[0]);
       nextFocusRange = [nextFocusRangeIndex, 0];
     }
-    if(isWithinInterval(startDate, {start: minDate, end: maxDate}) && isWithinInterval(endDate, {start: minDate, end: maxDate})) {
+    if (
+      isWithinInterval(startDate, { start: minDate, end: maxDate }) &&
+      isWithinInterval(endDate, { start: minDate, end: maxDate })
+    ) {
       return {
         wasValid: !(inValidDatesWithinRange.length > 0),
         range: { startDate, endDate },
@@ -102,7 +105,7 @@ class DateRange extends Component {
     };
   };
   setSelection = (value, isSingleValue) => {
-    const { onChange, ranges, onRangeFocusChange} = this.props;
+    const { onChange, ranges, onRangeFocusChange } = this.props;
     const focusedRange = this.props.focusedRange || this.state.focusedRange;
     const focusedRangeIndex = focusedRange[0];
     const selectedRange = ranges[focusedRangeIndex];
@@ -120,11 +123,11 @@ class DateRange extends Component {
     });
     onRangeFocusChange && onRangeFocusChange(newSelection.nextFocusRange);
   };
-  handleRangeFocusChange = focusedRange => {
+  handleRangeFocusChange = (focusedRange) => {
     this.setState({ focusedRange });
     this.props.onRangeFocusChange && this.props.onRangeFocusChange(focusedRange);
   };
-  updatePreview = val => {
+  updatePreview = (val) => {
     if (!val) {
       this.setState({ preview: null });
       return;
@@ -136,24 +139,24 @@ class DateRange extends Component {
   };
   render() {
     const { hasBanner, shouldAutoFocus, onDateInputChange } = this.props;
-    
+
     return (
       <Calendar
         focusedRange={this.state.focusedRange}
         onRangeFocusChange={this.handleRangeFocusChange}
         preview={this.state.preview}
-        onPreviewChange={value => {
+        onPreviewChange={(value) => {
           this.updatePreview(value ? this.calcNewSelection(value) : null);
         }}
         {...this.props}
         displayMode="dateRange"
         className={classnames(this.styles.dateRangeWrapper, this.props.className)}
         onChange={this.setSelection}
-        updateRange={val => this.setSelection(val, false)}
+        updateRange={(val) => this.setSelection(val, false)}
         hasBanner={hasBanner}
         shouldAutoFocus={shouldAutoFocus}
         onDateInputChange={onDateInputChange}
-        ref={target => {
+        ref={(target) => {
           this.calendar = target;
         }}
       />
@@ -166,7 +169,7 @@ DateRange.defaultProps = {
   ranges: [],
   moveRangeOnFirstSelection: false,
   retainEndDateOnFirstSelection: false,
-  rangeColors: ['#3d91ff', '#3ecf8e', '#fed14c'],
+  rangeColors: ["#3d91ff", "#3ecf8e", "#fed14c"],
   disabledDates: [],
   shouldAutoFocus: false,
 };

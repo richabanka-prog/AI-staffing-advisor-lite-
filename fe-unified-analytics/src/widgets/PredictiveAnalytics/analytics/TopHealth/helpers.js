@@ -1,4 +1,4 @@
-import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters"
+import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
 
 export const METRICS = [
   {
@@ -16,24 +16,28 @@ export const METRICS = [
     title: "Risky positions",
     key: "riskyJobsKey",
   },
-]
+];
 
 export const parseTopHealthEntities = ({ data, config }) => {
-  if (!data?.length || !config) return []
-  const clients = data.map(client => {
-    const name = client[config?.titleKey]
-    const healthStatus = client[config?.healthStatusKey]
-    const metrics = METRICS.map(item => ({
+  if (!data?.length || !config) return [];
+  const clients = data.map((client) => {
+    const name = client[config?.titleKey];
+    const healthStatus = client[config?.healthStatusKey];
+    const metrics = METRICS.map((item) => ({
       title: item.title,
-      value: formatPredictiveMetrics({ value: client[config?.[item.key]], column: item.title, type: "compact" }),
+      value: formatPredictiveMetrics({
+        value: client[config?.[item.key]],
+        column: item.title,
+        type: "compact",
+      }),
       icon: item.icon,
-    }))
+    }));
 
     return {
       title: name,
       healthStatus,
       metrics,
-    }
-  })
-  return clients
-}
+    };
+  });
+  return clients;
+};

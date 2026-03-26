@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { LookerEmbedSDK } from "@looker/embed-sdk";
 import * as Sentry from "@sentry/react";
-import { useShallow } from 'zustand/react/shallow';
+import { useShallow } from "zustand/react/shallow";
 
 import { GLOBAL_FILTER_KEYS } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
@@ -15,20 +15,20 @@ const getLookerFilterWithoutDashboardId = (lookerFilter) => {
 };
 
 const shouldDashboardChange = (current, previous) => {
-  return (!!current && !!previous) && current !== previous
-}
+  return !!current && !!previous && current !== previous;
+};
 
 const EmbeddedDashboard = ({
   id = "looker-dashboard",
   embedURL,
   lookerFilter,
   localWidgetFilters,
-  onDbLoad = () => { },
+  onDbLoad = () => {},
 }) => {
   const [dashboard, setDashboard] = useState(null);
-  const [inInit, toggleInInit] = useState(false)
-  const previousLocalFilters = useRef(null)
-  const previousDashboard = useRef(null)
+  const [inInit, toggleInInit] = useState(false);
+  const previousLocalFilters = useRef(null);
+  const previousDashboard = useRef(null);
 
   const setupDashboard = (d) => {
     setDashboard(d);
@@ -37,10 +37,10 @@ const EmbeddedDashboard = ({
 
   useEffect(() => {
     let lookerUrl = LOOKER_URL || "";
-    lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
+    lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`;
     if (!!embedURL && !inInit && !dashboard) {
       console.log("Initialising dashboard with embedurl", embedURL, inInit, dashboard);
-      toggleInInit(true)
+      toggleInInit(true);
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithUrl(embedURL)
         .appendTo(document.getElementById(id))
@@ -50,11 +50,11 @@ const EmbeddedDashboard = ({
         })
         .on("dashboard:run:start", () => {
           console.log("Dashboard run started");
-          onDbLoad(true)
-          toggleInInit(false)
+          onDbLoad(true);
+          toggleInInit(false);
         })
         .on("dashboard:run:complete", () => {
-          onDbLoad(false)
+          onDbLoad(false);
         })
         .on("dashboard:edit:start", () => {
           console.log("Dashboard edit started");
@@ -71,7 +71,7 @@ const EmbeddedDashboard = ({
         .build()
         .connect()
         .then((d) => {
-          setupDashboard(d)
+          setupDashboard(d);
         })
         .catch((error) => {
           console.error("An unexpected error occurred", error);
@@ -81,14 +81,18 @@ const EmbeddedDashboard = ({
 
   useEffect(() => {
     let lookerUrl = LOOKER_URL || "";
-    lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
+    lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`;
 
     if (!previousDashboard.current) {
-      previousDashboard.current = lookerFilter?.dashboardId
+      previousDashboard.current = lookerFilter?.dashboardId;
     }
-    if (lookerFilter?.dashboardId && dashboard && shouldDashboardChange(lookerFilter.dashboardId, previousDashboard.current)) {
+    if (
+      lookerFilter?.dashboardId &&
+      dashboard &&
+      shouldDashboardChange(lookerFilter.dashboardId, previousDashboard.current)
+    ) {
       console.log("Dashboard update", lookerFilter, previousDashboard.current);
-      onDbLoad(true)
+      onDbLoad(true);
       console.log("Updating dashboard", {
         ...lookerFilter,
         pixelConfig: JSON.stringify({
@@ -101,28 +105,20 @@ const EmbeddedDashboard = ({
         .appendTo(document.getElementById(id))
         .withClassName("embeddedDashboard")
         .on("dashboard:loaded", () => {
-          console.log("Dashboard loaded")
+          console.log("Dashboard loaded");
         })
         .on("dashboard:run:start", () => {
-          console.log("Dashboard run started during update")
-          onDbLoad(true)
+          console.log("Dashboard run started during update");
+          onDbLoad(true);
         })
         .on("dashboard:run:complete", () => {
           console.log("Dashboard loaded during update");
-          onDbLoad(false)
+          onDbLoad(false);
         })
-        .on("dashboard:edit:start", () =>
-          console.log("Dashboard edit started")
-        )
-        .on("dashboard:edit:cancel", () =>
-          console.log("Dashboard edit cancelled")
-        )
-        .on("dashboard:save:complete", () =>
-          console.log("Dashboard save complete")
-        )
-        .on("dashboard:delete:complete", () =>
-          console.log("Dashboard delete complete")
-        )
+        .on("dashboard:edit:start", () => console.log("Dashboard edit started"))
+        .on("dashboard:edit:cancel", () => console.log("Dashboard edit cancelled"))
+        .on("dashboard:save:complete", () => console.log("Dashboard save complete"))
+        .on("dashboard:delete:complete", () => console.log("Dashboard delete complete"))
         .withFilters(
           getLookerFilterWithoutDashboardId({
             ...lookerFilter,
@@ -142,33 +138,33 @@ const EmbeddedDashboard = ({
 
   useEffect(() => {
     if (!!dashboard && !inInit) {
-      let combined = getLookerFilterWithoutDashboardId(localWidgetFilters)
-      Object.keys(previousLocalFilters?.current || {})?.forEach(item => {
+      let combined = getLookerFilterWithoutDashboardId(localWidgetFilters);
+      Object.keys(previousLocalFilters?.current || {})?.forEach((item) => {
         if (!combined[item]) {
-          combined[item] = ""
+          combined[item] = "";
         }
-      })
+      });
       const widgetFilter = (() => {
-        if (!!localWidgetFilters?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID]) return "Jobgroups"
-        if (!!localWidgetFilters?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID]) return "Campaigns"
-        return "Clients"
-      })()
+        if (!!localWidgetFilters?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID]) return "Jobgroups";
+        if (!!localWidgetFilters?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID]) return "Campaigns";
+        return "Clients";
+      })();
       console.log("Updating filters", {
         ...combined,
         pixelConfig: JSON.stringify({
           width: window.innerWidth,
         }),
-        widgetFilter
+        widgetFilter,
       });
       dashboard.updateFilters({
         ...combined,
         pixelConfig: JSON.stringify({
           width: window.innerWidth,
         }),
-        widgetFilter
+        widgetFilter,
       });
       dashboard.run();
-      previousLocalFilters.current = { ...combined }
+      previousLocalFilters.current = { ...combined };
     }
   }, [localWidgetFilters, dashboard, inInit]);
 

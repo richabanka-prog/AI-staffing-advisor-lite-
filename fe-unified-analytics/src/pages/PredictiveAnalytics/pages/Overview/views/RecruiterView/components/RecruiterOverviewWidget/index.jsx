@@ -15,7 +15,7 @@ const WidgetContainer = styled.div`
 const Title = styled.div`
   font-size: 16px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
   margin-bottom: 0.75rem;
 `;
 
@@ -41,7 +41,7 @@ const IconWrapper = styled.div`
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background-color: ${props => props.bgColor || '#F3F4F6'};
+  background-color: ${(props) => props.bgColor || "#F3F4F6"};
   flex-shrink: 0;
 `;
 
@@ -55,19 +55,19 @@ const MetricContent = styled.div`
 const MetricLabel = styled.div`
   font-size: 14px;
   font-weight: 500;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 const MetricValue = styled.div`
   font-size: 20px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
   line-height: 1;
 `;
 
 const CompanyAvg = styled.div`
   font-size: 12px;
-  color: #64748B;
+  color: #64748b;
   margin-top: 0.25rem;
 `;
 
@@ -76,7 +76,7 @@ const EmptyState = styled.div`
   align-items: center;
   justify-content: center;
   flex: 1;
-  color: #94A3B8;
+  color: #94a3b8;
   font-size: 14px;
 `;
 
@@ -95,12 +95,11 @@ const RecruiterOverviewWidget = ({ data }) => {
   const formatValue = (value, isPercentage = false) => {
     if (!value) return isPercentage ? "0%" : "0";
     // Remove % if present and parse as float
-    const numValue = parseFloat(String(value)?.replace('%', ''));
+    const numValue = parseFloat(String(value)?.replace("%", ""));
     if (isNaN(numValue)) return isPercentage ? "0%" : "0";
     // For percentage: multiply first, then format to avoid floating point issues
     return isPercentage ? `${(numValue * 100).toFixed(0)}%` : numValue.toFixed(2);
   };
-
 
   const totalHires = parsedData["Total Hires"] || "0";
   const withdrawalRate = parsedData["Withdrawal Rate"] || "0%";
@@ -109,21 +108,21 @@ const RecruiterOverviewWidget = ({ data }) => {
 
   const metrics = [
     {
-      label: 'Hires',
+      label: "Hires",
       value: totalHires,
       companyAvg: `Benchmark : ${formatValue(companyAvgHires)}`,
-      icon: 'CRM__hire',
-      iconColor: '#6366F1',
-      bgColor: '#EEF2FF'
+      icon: "CRM__hire",
+      iconColor: "#6366F1",
+      bgColor: "#EEF2FF",
     },
     {
-      label: 'Withdrawal rate',
+      label: "Withdrawal rate",
       value: formatValue(withdrawalRate, true),
       companyAvg: `Benchmark : ${formatValue(companyAvgWithdrawalRate, true)}`,
-      icon: 'warning',
-      iconColor: '#64748B',
-      bgColor: '#F1F5F9'
-    }
+      icon: "warning",
+      iconColor: "#64748B",
+      bgColor: "#F1F5F9",
+    },
   ];
 
   return (
@@ -132,12 +131,7 @@ const RecruiterOverviewWidget = ({ data }) => {
       <MetricsContainer>
         {metrics.map((metric, index) => (
           <MetricRow key={index}>
-              <Icon 
-                name={metric.icon} 
-                width={18} 
-                height={18}
-                style={{ color: metric.iconColor }}
-              />
+            <Icon name={metric.icon} width={18} height={18} style={{ color: metric.iconColor }} />
             <MetricContent>
               <MetricLabel>{metric.label}</MetricLabel>
               <MetricValue>{metric.value}</MetricValue>

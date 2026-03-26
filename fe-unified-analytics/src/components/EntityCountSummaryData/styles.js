@@ -66,7 +66,7 @@ export const EntityCountSummaryContainerDiv = styled.div`
 
 export const VerticalSeperator = styled.div`
   height: 16px;
-  background-color: #CBD5E0;
+  background-color: #cbd5e0;
   margin: 4px 0;
   width: 1px;
 `;

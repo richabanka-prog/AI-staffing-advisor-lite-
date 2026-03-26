@@ -10,14 +10,13 @@ export const getSocialAnalyticsCampaigns = (clientId) => {
   });
 };
 
-export const getSocialAnalyticsSuggestions = ({
-  accountId,
-  subaccountId,
-  clientId
-}) => {
-  return unifiedServiceClient.get(`/social-analytics/accounts/${accountId}/sub-accounts/${subaccountId}/clients/${clientId}/segment-suggestions`, {
-    headers: {
-      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
-    },
-  });
+export const getSocialAnalyticsSuggestions = ({ accountId, subaccountId, clientId }) => {
+  return unifiedServiceClient.get(
+    `/social-analytics/accounts/${accountId}/sub-accounts/${subaccountId}/clients/${clientId}/segment-suggestions`,
+    {
+      headers: {
+        accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
+      },
+    }
+  );
 };

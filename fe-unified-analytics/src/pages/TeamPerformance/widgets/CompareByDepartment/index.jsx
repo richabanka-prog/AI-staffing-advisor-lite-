@@ -1,17 +1,13 @@
-import React, { useState } from 'react';
-import Highcharts from 'highcharts';
-import HighchartsReact from 'highcharts-react-official';
-import { renderToStaticMarkup } from 'react-dom/server';
+import React, { useState } from "react";
+import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
+import { renderToStaticMarkup } from "react-dom/server";
 
-import {
-  Container,
-  Header,
-  ChartContainer,
-} from './styles';
+import { Container, Header, ChartContainer } from "./styles";
 
 import Title from "../../../../components/common/Title";
 import Dropdown from "../../../../components/common/Dropdown";
-import ChartTooltip from '../../../../components/common/ChartTooltip';
+import ChartTooltip from "../../../../components/common/ChartTooltip";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -20,33 +16,38 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 };
 
 const SourcingQuality = ({ data }) => {
-  const [selectedMetric, setSelectedMetric] = useState({ key: "engagement_score", display: "Engagement score" });
+  const [selectedMetric, setSelectedMetric] = useState({
+    key: "engagement_score",
+    display: "Engagement score",
+  });
 
-  const series = [{
-    name: selectedMetric.display,
-    data: data.data.map(item => item[selectedMetric.key]),
-    showInLegend: false,
-  }]
+  const series = [
+    {
+      name: selectedMetric.display,
+      data: data.data.map((item) => item[selectedMetric.key]),
+      showInLegend: false,
+    },
+  ];
 
   const chartOptions = {
     chart: {
-      type: 'column',
+      type: "column",
       height: 250,
-      backgroundColor: 'transparent',
+      backgroundColor: "transparent",
     },
     title: {
       text: null,
     },
     xAxis: {
-      categories: data.data.map(item => item.department),
+      categories: data.data.map((item) => item.department),
     },
     yAxis: {
       title: {
         text: selectedMetric.display,
       },
       gridLineWidth: 0.5,
-      gridLineColor: '#E0E0E0',
-      gridLineDashStyle: 'ShortDash',
+      gridLineColor: "#E0E0E0",
+      gridLineDashStyle: "ShortDash",
       // max: 100,
       // tickInterval: 20,
     },
@@ -54,7 +55,7 @@ const SourcingQuality = ({ data }) => {
       column: {
         borderRadius: 5,
         pointWidth: 16,
-        color: '#6E78D9',
+        color: "#6E78D9",
       },
     },
     series,
@@ -64,11 +65,7 @@ const SourcingQuality = ({ data }) => {
       shared: true,
       formatter: function () {
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={this.x}
-            label={this.series.name}
-            value={this.y.toString()}
-          />
+          <ChartTooltip title={this.x} label={this.series.name} value={this.y.toString()} />
         );
       },
     },
@@ -97,14 +94,10 @@ const SourcingQuality = ({ data }) => {
       </Header>
 
       <ChartContainer>
-
-        <HighchartsReact
-          highcharts={Highcharts}
-          options={chartOptions}
-        />
+        <HighchartsReact highcharts={Highcharts} options={chartOptions} />
       </ChartContainer>
     </Container>
   );
 };
 
-export default SourcingQuality; 
+export default SourcingQuality;

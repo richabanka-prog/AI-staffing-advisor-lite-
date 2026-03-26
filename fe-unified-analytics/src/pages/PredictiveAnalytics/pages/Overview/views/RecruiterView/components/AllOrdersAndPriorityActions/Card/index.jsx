@@ -11,10 +11,10 @@ import {
   MetricItem,
   MetricValue,
   ChevronButton,
-} from './styles';
+} from "./styles";
 
-import Icon from '../../../../../components/common/Icon';
-import Tooltip from '../../../../../components/common/Tooltip';
+import Icon from "../../../../../components/common/Icon";
+import Tooltip from "../../../../../components/common/Tooltip";
 import { INSIGHT_TAG_MAP } from "../../../../../pages/PredictiveAnalytics/constants";
 
 const DEFAULT_TAG_STYLE = { bgColor: "#E8EAF6", icon: "info" };
@@ -27,13 +27,8 @@ const METRIC_TOOLTIP_STYLE = {
   arrowColor: "#FFFFFF",
 };
 
-const Card = ({  }) => {
-  
-
-  return (
-    <>
-    </>
-  );
+const Card = ({}) => {
+  return <></>;
 };
 
 export default Card;

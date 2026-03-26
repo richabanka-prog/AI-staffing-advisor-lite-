@@ -7,17 +7,13 @@ import {
   ViewAllContainer,
 } from "./styles";
 
-import Title from '../../../../components/common/Title';
-import Icon from '../../../../components/common/Icon';
-import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
-import Card from './Card';
+import Title from "../../../../components/common/Title";
+import Icon from "../../../../components/common/Icon";
+import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
+import Card from "./Card";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
-const InsightsRecommendations = ({
-  data,
-  config,
-  onDetailedInsights
-}) => {
+const InsightsRecommendations = ({ data, config, onDetailedInsights }) => {
   return (
     <InsightsRecommendationsContainer>
       <Header>
@@ -34,21 +30,18 @@ const InsightsRecommendations = ({
         </ViewAllContainer>
       </Header>
       <Body>
-        {
-          !!data?.length && data.map(insight => (
+        {!!data?.length &&
+          data.map((insight) => (
             <Card
               key={JSON.stringify(insight)}
               onClick={() => onDetailedInsights(insight)}
               insight={insight}
             />
-          ))
-        }
-        {
-          !data?.length && <EmptyStateWithSVG />
-        }
+          ))}
+        {!data?.length && <EmptyStateWithSVG />}
       </Body>
     </InsightsRecommendationsContainer>
   );
-}
+};
 
 export default InsightsRecommendations;

@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 import { SubText, Text, WeeklyAxisLabelContainer } from "./styles";
 
@@ -9,6 +9,6 @@ const WeeklyAxisLabel = ({ weekNo, range }) => {
       {/* <SubText>{range}</SubText> */}
     </WeeklyAxisLabelContainer>
   );
-}
+};
 
 export default WeeklyAxisLabel;

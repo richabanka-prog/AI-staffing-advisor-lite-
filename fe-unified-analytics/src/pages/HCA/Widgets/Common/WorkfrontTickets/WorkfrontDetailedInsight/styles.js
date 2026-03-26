@@ -20,7 +20,7 @@ export const StatCard = styled.div`
   opacity: 0.8;
   background: #fff;
   display: flex;
-  flex:1;
+  flex: 1;
   padding: 16px;
   flex-direction: column;
   justify-content: center;
@@ -32,14 +32,14 @@ export const DescriptionIcon = styled.img`
 `;
 
 export const StatTitle = styled.div`
-  color:  #1a202c;
+  color: #1a202c;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
 `;
 
 export const StatValue = styled.div`
-  color:  #1a202c;
+  color: #1a202c;
   font-size: 20px;
   font-weight: 600;
   line-height: 28px;
@@ -50,7 +50,7 @@ export const StatDiff = styled.div`
   display: flex;
   align-items: center;
   padding-top: 4px;
-  color:  #6b7280;
+  color: #6b7280;
   font-size: 12px;
   font-weight: 400;
   line-height: 18px;
@@ -87,16 +87,15 @@ export const DropdownContainer = styled.div`
 
 export const ContentContainer = styled.div`
   display: flex;
-  flex-direction: ${(props) =>
-    props.orientation === "horizontal" ? "row" : "column"};
+  flex-direction: ${(props) => (props.orientation === "horizontal" ? "row" : "column")};
   align-items: center;
   gap: 2.5rem;
   justify-content: center;
   flex: 1;
   width: 100%;
   border-radius: 12px;
-  border: 1px solid #E2E6F1;
-  background: #FFF;
+  border: 1px solid #e2e6f1;
+  background: #fff;
 
   & > * {
     width: 100%;
@@ -125,9 +124,9 @@ export const SkeletonContainer = styled.div`
 `;
 
 export const ChartContainer = styled.div`
-   display: flex;
-   flex:1;
-   width: 100%;
+  display: flex;
+  flex: 1;
+  width: 100%;
 `;
 
 export const LegendsContainer = styled.div`
@@ -199,7 +198,7 @@ export const DetailedInsightsContainer = styled.div`
   align-items: center;
   justify-content: flex-end;
   padding: 0.5rem;
-  
+
   &:hover {
     opacity: 0.8;
   }
@@ -210,7 +209,7 @@ export const Footer = styled.div`
   justify-content: flex-end;
   align-items: center;
   padding: 0.5rem 0;
-  border-top: 1px solid #E2E6F1;
+  border-top: 1px solid #e2e6f1;
   margin-top: auto;
 `;
 

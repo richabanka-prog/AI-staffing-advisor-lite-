@@ -70,10 +70,7 @@
       },
       {
         "title": "Sourcer performance",
-        "radioOptions": [
-          "Top 10 performers",
-          "Bottom 10 performers"
-        ],
+        "radioOptions": ["Top 10 performers", "Bottom 10 performers"],
         "options": [
           {
             "title": "By sourcing volume"
@@ -327,11 +324,7 @@
     }
   },
   "bias_monitor": {
-    "dropdowns": [
-      "Gender",
-      "Age group",
-      "Ethnicity"
-    ],
+    "dropdowns": ["Gender", "Age group", "Ethnicity"],
     "gender": {
       "Female": 65,
       "Male": 20,
@@ -474,10 +467,7 @@
     ]
   },
   "channel_breakdown": {
-    "dropdowns": [
-      "Sourced",
-      "Hired"
-    ],
+    "dropdowns": ["Sourced", "Hired"],
     "Sourced": {
       "LinkedIn": 30,
       "Indeed Resume DB": 25,
@@ -505,12 +495,7 @@
   },
   "pipeline_risk_alerts": {
     "summary": "Departments with high-risk roles that may miss pipeline targets.",
-    "columns": [
-      "Department",
-      "No. of roles at risk",
-      "Average pipeline fill",
-      "Top issues"
-    ],
+    "columns": ["Department", "No. of roles at risk", "Average pipeline fill", "Top issues"],
     "data": [
       {
         "department": "Laboratory",
@@ -552,126 +537,16 @@
       "Response rate"
     ],
     "rows": [
-      [
-        "Dietary",
-        25,
-        80,
-        20,
-        12,
-        "60%",
-        83,
-        80,
-        "40%",
-        "31%"
-      ],
-      [
-        "Occupational Therapy",
-        50,
-        180,
-        45,
-        20,
-        "58%",
-        81,
-        180,
-        "42%",
-        "32%"
-      ],
-      [
-        "Laboratory",
-        75,
-        260,
-        65,
-        22,
-        "55%",
-        82,
-        260,
-        "42%",
-        "31%"
-      ],
-      [
-        "Respiratory Therapy",
-        75,
-        280,
-        70,
-        21,
-        "54%",
-        80,
-        280,
-        "40%",
-        "30%"
-      ],
-      [
-        "Pharmacy",
-        75,
-        280,
-        80,
-        15,
-        "65%",
-        86,
-        280,
-        "48%",
-        "34%"
-      ],
-      [
-        "Radiology",
-        75,
-        300,
-        85,
-        17,
-        "62%",
-        85,
-        300,
-        "45%",
-        "32%"
-      ],
-      [
-        "Administration",
-        90,
-        285,
-        95,
-        14,
-        "72%",
-        89,
-        285,
-        "50%",
-        "34%"
-      ],
-      [
-        "Medical Technologists",
-        100,
-        380,
-        95,
-        18,
-        "61%",
-        84,
-        380,
-        "44%",
-        "32%"
-      ],
-      [
-        "Physicians",
-        150,
-        520,
-        130,
-        24,
-        "48%",
-        80,
-        520,
-        "42%",
-        "30%"
-      ],
-      [
-        "Nursing",
-        240,
-        770,
-        220,
-        16,
-        "68%",
-        87,
-        770,
-        "45%",
-        "33%"
-      ]
+      ["Dietary", 25, 80, 20, 12, "60%", 83, 80, "40%", "31%"],
+      ["Occupational Therapy", 50, 180, 45, 20, "58%", 81, 180, "42%", "32%"],
+      ["Laboratory", 75, 260, 65, 22, "55%", 82, 260, "42%", "31%"],
+      ["Respiratory Therapy", 75, 280, 70, 21, "54%", 80, 280, "40%", "30%"],
+      ["Pharmacy", 75, 280, 80, 15, "65%", 86, 280, "48%", "34%"],
+      ["Radiology", 75, 300, 85, 17, "62%", 85, 300, "45%", "32%"],
+      ["Administration", 90, 285, 95, 14, "72%", 89, 285, "50%", "34%"],
+      ["Medical Technologists", 100, 380, 95, 18, "61%", 84, 380, "44%", "32%"],
+      ["Physicians", 150, 520, 130, 24, "48%", 80, 520, "42%", "30%"],
+      ["Nursing", 240, 770, 220, 16, "68%", 87, 770, "45%", "33%"]
     ]
   }
 }

@@ -1,34 +1,20 @@
-import React from 'react';
+import React from "react";
 
-import {
-  LockedContainer,
-  TextContainer,
-  Title,
-  Text,
-  ImageContainer
-} from './styles';
+import { LockedContainer, TextContainer, Title, Text, ImageContainer } from "./styles";
 
-import { getImageUrl } from '../../../constants/ApiRoutes';
+import { getImageUrl } from "../../../constants/ApiRoutes";
 
-const COMPETITOR_INSIGHTS_BANNER = "Competitor_insights.png"
+const COMPETITOR_INSIGHTS_BANNER = "Competitor_insights.png";
 
-const Locked = ({
-  title,
-  texts,
-  imageUrl = COMPETITOR_INSIGHTS_BANNER
-}) => {
+const Locked = ({ title, texts, imageUrl = COMPETITOR_INSIGHTS_BANNER }) => {
   return (
     <LockedContainer>
       {
         <TextContainer>
-          {
-            title && <Title>{title}</Title>
-          }
-          {
-            texts?.map((text) => (
-              <Text key={text}>{text}</Text>
-            ))
-          }
+          {title && <Title>{title}</Title>}
+          {texts?.map((text) => (
+            <Text key={text}>{text}</Text>
+          ))}
         </TextContainer>
       }
       <ImageContainer>
@@ -36,6 +22,6 @@ const Locked = ({
       </ImageContainer>
     </LockedContainer>
   );
-}
+};
 
 export default Locked;

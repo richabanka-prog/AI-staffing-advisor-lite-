@@ -38,33 +38,33 @@ import SimpleTableWidget from "../../Widgets/Common/SimpleTableWidget";
 import SummaryWidget from "../../Widgets/OverviewWidgets/SummaryWidget";
 
 export const SUMMARY_WIDGET = [
-   [
-      {
-        widgetId: "campaign-summary",
-        widgetPosition: {
-          width: 2,
-          height: 0.5,
-        },
-        Component: SummaryWidget,
-        data: CampaignSummaryData,
+  [
+    {
+      widgetId: "campaign-summary",
+      widgetPosition: {
+        width: 2,
+        height: 0.5,
       },
-      {
-        widgetId: "event-summary",
-        widgetPosition: {
-          width: 2,
-          height: 0.5,
-        },
-        Component: SummaryWidget,
-        data: EventSummaryData,
+      Component: SummaryWidget,
+      data: CampaignSummaryData,
+    },
+    {
+      widgetId: "event-summary",
+      widgetPosition: {
+        width: 2,
+        height: 0.5,
       },
-      {
-        widgetId: "landing-page-summary",
-        widgetPosition: {
-          width: 3,
-          height: 0.5,
-        },
-        Component: SummaryWidget,
-        data: LandingPageSummaryData,
+      Component: SummaryWidget,
+      data: EventSummaryData,
+    },
+    {
+      widgetId: "landing-page-summary",
+      widgetPosition: {
+        width: 3,
+        height: 0.5,
+      },
+      Component: SummaryWidget,
+      data: LandingPageSummaryData,
     },
   ],
 ];
@@ -143,7 +143,7 @@ export const INSIGHT_WIDGETS = [
     {
       widgetId: "division-performance-alert",
       widgetPosition: {
-      //   width: "50em",
+        //   width: "50em",
         height: 1,
       },
       Component: DivisionPerformanceAlertWidget,

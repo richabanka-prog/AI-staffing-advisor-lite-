@@ -36,17 +36,17 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: ${props => props.showTitle ? "1.5rem" : "0"};
-  padding-bottom: ${props => props.subtitle ? "0.5rem" : props.showTitle ? "1rem" : "0"};
-`
+  padding: ${(props) => (props.showTitle ? "1.5rem" : "0")};
+  padding-bottom: ${(props) => (props.subtitle ? "0.5rem" : props.showTitle ? "1rem" : "0")};
+`;
 export const Title = styled.div`
   font-weight: 600;
   font-size: 1.2rem;
-  color: #252F3F;
+  color: #252f3f;
 `;
 export const Subtitle = styled.div`
   padding: 0 1.5rem;
   font-size: 1rem;
   font-weight: 400;
-  color: #4B5563;
-`
+  color: #4b5563;
+`;

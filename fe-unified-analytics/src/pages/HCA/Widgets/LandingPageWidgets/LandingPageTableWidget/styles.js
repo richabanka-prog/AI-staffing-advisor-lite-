@@ -19,15 +19,15 @@ export const InfoBox = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: #E3F2FD66;
+  background: #e3f2fd66;
   border-radius: 8px;
   padding: 0.8rem 1rem;
-  border: 1px solid #90CAF9;
+  border: 1px solid #90caf9;
 `;
 export const InfoText = styled.p`
   font-size: 14px;
   font-weight: 400;
-  color: #6B7280;
+  color: #6b7280;
 `;
 export const TableContainer = styled.div`
   background: #ffffff;
@@ -48,10 +48,10 @@ export const PaginationContainer = styled.div`
   align-items: center;
   padding: 0 0.6rem;
   justify-self: flex-end;
-`
+`;
 
 export const ColumnHeader = styled.div`
-  color: #1A202C;
+  color: #1a202c;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -61,7 +61,7 @@ export const ColumnHeader = styled.div`
 `;
 
 export const TextBold = styled.div`
-  color: #3D4759;
+  color: #3d4759;
   text-overflow: ellipsis;
   font-size: 14px;
   font-weight: 500;
@@ -69,7 +69,7 @@ export const TextBold = styled.div`
 `;
 
 export const Link = styled.div`
-  color: #303F9F;
+  color: #303f9f;
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;

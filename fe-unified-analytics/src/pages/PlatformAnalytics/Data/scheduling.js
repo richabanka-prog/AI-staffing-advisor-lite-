@@ -5,7 +5,7 @@ export const TotalScheduledData = {
   diff: "22% from last month",
   diffValue: 22,
   showDiffIcon: true,
-}
+};
 
 export const SelfServiceData = {
   title: "Self Service",
@@ -14,7 +14,7 @@ export const SelfServiceData = {
   diff: "8% from last month",
   diffValue: 8,
   showDiffIcon: true,
-}
+};
 
 export const ShowRateData = {
   title: "Show Rate",
@@ -23,7 +23,7 @@ export const ShowRateData = {
   diff: "4% from last month",
   diffValue: 4,
   showDiffIcon: true,
-}
+};
 
 export const AvgTimeToBookData = {
   title: "Avg Time to Book",
@@ -32,7 +32,7 @@ export const AvgTimeToBookData = {
   diff: "18% faster than last month",
   diffValue: 18,
   showDiffIcon: true,
-}
+};
 
 export const HoursSavedData = {
   title: "Hours Saved",
@@ -41,7 +41,7 @@ export const HoursSavedData = {
   diff: "16% from last month",
   diffValue: 16,
   showDiffIcon: true,
-}
+};
 
 export const RescheduleRateData = {
   title: "Reschedule Rate",
@@ -50,7 +50,7 @@ export const RescheduleRateData = {
   diff: "0.6% from last month",
   diffValue: -0.6,
   showDiffIcon: true,
-}
+};
 
 export const NoShowRateData = {
   title: "No-show Rate",
@@ -59,7 +59,7 @@ export const NoShowRateData = {
   diff: "1.4% from last month",
   diffValue: -1.4,
   showDiffIcon: true,
-}
+};
 
 export const CancelRateData = {
   title: "Cancel Rate",
@@ -68,14 +68,15 @@ export const CancelRateData = {
   diff: "0.3% from last month",
   diffValue: -0.3,
   showDiffIcon: true,
-}
+};
 
 export const ReminderImpactConfig = {
   showTitle: true,
   title: "Reminder Impact",
   heroText: "78% → 94% show rate",
   color: "rgb(34, 197, 94)",
-  subTitle: "Automated WhatsApp reminders lifted show rates by 16 points at Dallas General. Scaling to all facilities could prevent ~95 no-shows/month, saving 70+ hiring manager hours.",
+  subTitle:
+    "Automated WhatsApp reminders lifted show rates by 16 points at Dallas General. Scaling to all facilities could prevent ~95 no-shows/month, saving 70+ hiring manager hours.",
 };
 
 export const AdoptionGapConfig = {
@@ -83,7 +84,8 @@ export const AdoptionGapConfig = {
   title: "Adoption Gap",
   heroText: "3 facilities at 0%",
   color: "rgb(239, 68, 68)",
-  subTitle: "Oklahoma City, Tulsa South, and Plano are still fully manual. Combined waste: 140 coordinator hours/month in scheduling back-and-forth.",
+  subTitle:
+    "Oklahoma City, Tulsa South, and Plano are still fully manual. Combined waste: 140 coordinator hours/month in scheduling back-and-forth.",
 };
 
 export const MondayMorningConfig = {
@@ -91,7 +93,8 @@ export const MondayMorningConfig = {
   title: "Monday Mornings",
   color: "rgb(67, 97, 238)",
   heroText: "2.8x avg no-shows",
-  subTitle: "Monday 7 AM slots carry 2.8x the average no-show rate. Consider removing early Monday availability or adding a same-day confirmation prompt."
+  subTitle:
+    "Monday 7 AM slots carry 2.8x the average no-show rate. Consider removing early Monday availability or adding a same-day confirmation prompt.",
 };
 
 export const HiringFunnelData = [
@@ -177,7 +180,7 @@ export const SelfScheduleVsManualData = [
   {
     Month: "Jan",
     Value: 76,
-  }
+  },
 ];
 
 export const SelfScheduleVsManualConfig = {
@@ -235,7 +238,7 @@ export const SchedulingOutcomesData = [
     name: "No-show",
     count: 7,
   },
-]
+];
 
 export const SchedulingOutcomesConfig = {
   showTitle: true,
@@ -246,114 +249,114 @@ export const SchedulingOutcomesConfig = {
   colors: ["#6E78D9", "#649EF5"],
   chartHeight: 280,
   chartWidth: 280,
-}
+};
 
 export const SlotPopularityData = [
   {
     "Time Split": "00:00 - 03:00",
-    "Currency": "₹",
-    "Response": {
-      "Monday": 142,
-      "Tuesday": 138,
-      "Wednesday": 151,
-      "Thursday": 167,
-      "Friday": 128,
-      "Saturday": 89,
-      "Sunday": 74
+    Currency: "₹",
+    Response: {
+      Monday: 142,
+      Tuesday: 138,
+      Wednesday: 151,
+      Thursday: 167,
+      Friday: 128,
+      Saturday: 89,
+      Sunday: 74,
     },
   },
   {
     "Time Split": "03:00 - 06:00",
-    "Currency": "₹",
-    "Response": {
-      "Monday": 198,
-      "Tuesday": 212,
-      "Wednesday": 205,
-      "Thursday": 221,
-      "Friday": 189,
-      "Saturday": 112,
-      "Sunday": 96
+    Currency: "₹",
+    Response: {
+      Monday: 198,
+      Tuesday: 212,
+      Wednesday: 205,
+      Thursday: 221,
+      Friday: 189,
+      Saturday: 112,
+      Sunday: 96,
     },
   },
   {
     "Time Split": "06:00 - 09:00",
-    "Currency": "₹",
-    "Response": {
-      "Monday": 68,
-      "Tuesday": 78,
-      "Wednesday": 82,
-      "Thursday": 80,
-      "Friday": 72,
-      "Saturday": 0,
-      "Sunday": 0
+    Currency: "₹",
+    Response: {
+      Monday: 68,
+      Tuesday: 78,
+      Wednesday: 82,
+      Thursday: 80,
+      Friday: 72,
+      Saturday: 0,
+      Sunday: 0,
     },
   },
   {
     "Time Split": "09:00 - 12:00",
-    "Currency": "₹",
-    "Response": {
-      "Monday": 89,
-      "Tuesday": 92,
-      "Wednesday": 94,
-      "Thursday": 91,
-      "Friday": 88,
-      "Saturday": 0,
-      "Sunday": 0
+    Currency: "₹",
+    Response: {
+      Monday: 89,
+      Tuesday: 92,
+      Wednesday: 94,
+      Thursday: 91,
+      Friday: 88,
+      Saturday: 0,
+      Sunday: 0,
     },
   },
   {
     "Time Split": "12:00 - 15:00",
-    "Currency": "₹",
-    "Response": {
-      "Monday": 91,
-      "Tuesday": 93,
-      "Wednesday": 95,
-      "Thursday": 92,
-      "Friday": 87,
-      "Saturday": 0,
-      "Sunday": 0
+    Currency: "₹",
+    Response: {
+      Monday: 91,
+      Tuesday: 93,
+      Wednesday: 95,
+      Thursday: 92,
+      Friday: 87,
+      Saturday: 0,
+      Sunday: 0,
     },
   },
   {
     "Time Split": "15:00 - 18:00",
-    "Currency": "₹",
-    "Response": {
-      "Monday": 86,
-      "Tuesday": 90,
-      "Wednesday": 92,
-      "Thursday": 89,
-      "Friday": 84,
-      "Saturday": 0,
-      "Sunday": 0
+    Currency: "₹",
+    Response: {
+      Monday: 86,
+      Tuesday: 90,
+      Wednesday: 92,
+      Thursday: 89,
+      Friday: 84,
+      Saturday: 0,
+      Sunday: 0,
     },
   },
   {
     "Time Split": "18:00 - 21:00",
-    "Currency": "₹",
-    "Response": {
-      "Monday": 74,
-      "Tuesday": 82,
-      "Wednesday": 85,
-      "Thursday": 81,
-      "Friday": 71,
-      "Saturday": 0,
-      "Sunday": 0
+    Currency: "₹",
+    Response: {
+      Monday: 74,
+      Tuesday: 82,
+      Wednesday: 85,
+      Thursday: 81,
+      Friday: 71,
+      Saturday: 0,
+      Sunday: 0,
     },
   },
   {
     "Time Split": "21:00 - 24:00",
-    "Currency": "₹",
-    "Response": {
-      "Monday": 89,
-      "Tuesday": 92,
-      "Wednesday": 94,
-      "Thursday": 91,
-      "Friday": 88,
-      "Saturday": 0,
-      "Sunday": 0
+    Currency: "₹",
+    Response: {
+      Monday: 89,
+      Tuesday: 92,
+      Wednesday: 94,
+      Thursday: 91,
+      Friday: 88,
+      Saturday: 0,
+      Sunday: 0,
     },
-  }
-]
+  },
+];
 
 export const SlotPopularityConfig = {
   showTitle: true,
@@ -361,7 +364,7 @@ export const SlotPopularityConfig = {
   valueKey: "Response",
   timeSlotKey: "Time Split",
   chartHeight: 300,
-  label: "Show rate on"
+  label: "Show rate on",
 };
 
 export const ReminderImpactChartData = [
@@ -373,7 +376,7 @@ export const ReminderImpactChartData = [
     name: "Without Reminder",
     count: 78,
   },
-]
+];
 
 export const ReminderImpactChartConfig = {
   showTitle: true,
@@ -421,16 +424,7 @@ export const BreadownByTableData = {
     },
   ],
   rows: [
-    [
-      "Dallas General",
-      812,
-      "82%",
-      "89%",
-      "On-Track",
-      "92%",
-      "3.4 hrs",
-      "Monday early no-shows",
-    ],
+    ["Dallas General", 812, "82%", "89%", "On-Track", "92%", "3.4 hrs", "Monday early no-shows"],
     [
       "Houston Medical Center",
       548,
@@ -441,35 +435,8 @@ export const BreadownByTableData = {
       "4.1 hrs",
       "Rescheduling frequency",
     ],
-    [
-      "Oklahoma City",
-      0,
-      "0%",
-      "0%",
-      "Critical",
-      "-",
-      "Manual",
-      "No adoption — fully manual",
-    ],
-    [
-      "Tulsa South",
-      0,
-      "0%",
-      "0%",
-      "Critical",
-      "-",
-      "Manual",
-      "No adoption — fully manual",
-    ],
-    [
-      "Plano Center",
-      0,
-      "0%",
-      "0%",
-      "Critical",
-      "-",
-      "Manual",
-      "No adoption — fully manual",
-    ],
+    ["Oklahoma City", 0, "0%", "0%", "Critical", "-", "Manual", "No adoption — fully manual"],
+    ["Tulsa South", 0, "0%", "0%", "Critical", "-", "Manual", "No adoption — fully manual"],
+    ["Plano Center", 0, "0%", "0%", "Critical", "-", "Manual", "No adoption — fully manual"],
   ],
 };

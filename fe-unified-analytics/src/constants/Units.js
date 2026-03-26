@@ -21,26 +21,26 @@ export const UNITS_CONFIG = [
   },
   {
     name: "ath",
-    type: "percentage"
+    type: "percentage",
   },
   {
     name: "cpm",
-    type: "currency"
+    type: "currency",
   },
   {
     name: "cost per conversion",
-    type: "currency"
+    type: "currency",
   },
   {
     name: "ctr",
-    type: "percentage"
+    type: "percentage",
   },
   {
     name: "conversion rate",
-    type: "percentage"
+    type: "percentage",
   },
   {
     name: "time",
-    type: "time"
-  }
+    type: "time",
+  },
 ];

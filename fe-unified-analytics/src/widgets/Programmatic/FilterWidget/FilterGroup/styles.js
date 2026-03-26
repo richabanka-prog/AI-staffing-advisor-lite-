@@ -5,8 +5,7 @@ export const GroupContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   padding: 1.2rem 0;
-  border-bottom: ${(props) =>
-    props.border ? "1px solid var(--cool-gray-300, #e2e8f0)" : "none"};
+  border-bottom: ${(props) => (props.border ? "1px solid var(--cool-gray-300, #e2e8f0)" : "none")};
 
   &:last-child {
     border-bottom: none;
@@ -33,12 +32,9 @@ export const Option = styled.div`
   color: #374151;
   font-weight: 500;
   font-size: 0.9rem;
-  padding: ${(props) =>
-    props.isRadioType ? "0.25rem 2rem 0.25rem 1.7rem" : "0.25rem 2rem"};
+  padding: ${(props) => (props.isRadioType ? "0.25rem 2rem 0.25rem 1.7rem" : "0.25rem 2rem")};
   border: ${(props) =>
-    props.isHiringFunnelViewMore
-      ? "0.5px solid var(--cool-gray-300, #E2E8F0)"
-      : "none"};
+    props.isHiringFunnelViewMore ? "0.5px solid var(--cool-gray-300, #E2E8F0)" : "none"};
 
   &.isDraging {
     border: 0.5px solid var(--cool-gray-300, #e2e8f0);
@@ -53,5 +49,4 @@ export const DragAndDropIconContainer = styled.div`
   align-items: center;
 `;
 
-export const GroupTitleContainer = styled.div`
-`;
+export const GroupTitleContainer = styled.div``;

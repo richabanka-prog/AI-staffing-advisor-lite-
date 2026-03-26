@@ -1,7 +1,10 @@
 // helpers.js
 import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../../../components/common/ChartTooltip";
-import { formatNumberThousandSeparatedWithoutCurrency, formatUAData } from "../../../../../utils/helpers";
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  formatUAData,
+} from "../../../../../utils/helpers";
 
 export const constructAreaChart = ({ data, config }) => {
   if (!data?.length || !config) return null;
@@ -40,7 +43,7 @@ export const constructAreaChart = ({ data, config }) => {
       // visible: false,
       labels: {
         // enabled: false,
-      }
+      },
     },
     tooltip: {
       useHTML: true,

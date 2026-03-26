@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from "react";
 
 import {
   DisableAllText,
@@ -13,13 +13,13 @@ import {
   Sections,
   SectionsContainer,
   Title,
-  TitleContainer
-} from './styles';
+  TitleContainer,
+} from "./styles";
 
-import EmptyText from '../EmptyText';
-import SearchBox from '../SearchBox';
+import EmptyText from "../EmptyText";
+import SearchBox from "../SearchBox";
 
-import useOnClickOutside from '../../../utils/useOnClickOutside';
+import useOnClickOutside from "../../../utils/useOnClickOutside";
 
 const MultiLevelDropdown = ({
   placeholder,
@@ -36,24 +36,31 @@ const MultiLevelDropdown = ({
   disableAll = false,
   disableAllHeadingText = "",
   disableAllHoverText = "",
-  searchBoxAutoFocus = false
+  searchBoxAutoFocus = false,
 }) => {
-  const [searchText, setSearchText] = useState("")
-  const [isOptionHover, toggleOptionHoverId] = useState(null)
-  const wrapperRef = useRef(null)
-  const [position, setPosition] = useState("bottom")
+  const [searchText, setSearchText] = useState("");
+  const [isOptionHover, toggleOptionHoverId] = useState(null);
+  const wrapperRef = useRef(null);
+  const [position, setPosition] = useState("bottom");
 
   const filteredSections = useMemo(() => {
-    if (!searchText) return sections
+    if (!searchText) return sections;
     const filtered = sections
-      ?.filter(section =>
-        section?.title?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase()) ||
-        section?.options?.some(option => option?.display?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase()))
+      ?.filter(
+        (section) =>
+          section?.title?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase()) ||
+          section?.options?.some((option) =>
+            option?.display?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase())
+          )
       )
-      ?.map(section => ({ ...section, options: section?.options?.filter(option => option?.display?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase())) }))
-    return filtered
-  }, [sections, searchText])
-
+      ?.map((section) => ({
+        ...section,
+        options: section?.options?.filter((option) =>
+          option?.display?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase())
+        ),
+      }));
+    return filtered;
+  }, [sections, searchText]);
 
   useOnClickOutside(wrapperRef, () => {
     onClose();
@@ -91,13 +98,12 @@ const MultiLevelDropdown = ({
                     <OptionContainer key={option.id}>
                       <Option
                         active={
-                          option.id === selected?.id &&
-                          selectedSection?.name === section?.title
+                          option.id === selected?.id && selectedSection?.name === section?.title
                         }
-                        onClick={() => (!option.disabled && !disableAll) && onSelect(option)}
+                        onClick={() => !option.disabled && !disableAll && onSelect(option)}
                         disabled={option.disabled || disableAll || false}
                         onMouseEnter={(e) => {
-                          toggleOptionHoverId(option.id)
+                          toggleOptionHoverId(option.id);
                           const childRect = e.currentTarget.getBoundingClientRect();
                           const parentRect = wrapperRef.current.getBoundingClientRect();
 
@@ -112,9 +118,11 @@ const MultiLevelDropdown = ({
                       >
                         {option.display}
                       </Option>
-                      {(option.disabled || disableAll) && isOptionHover === option.id && <OptionHoverContainer position={position}>
-                        {disableAll ? disableAllHoverText : option.disabledText}
-                      </OptionHoverContainer>}
+                      {(option.disabled || disableAll) && isOptionHover === option.id && (
+                        <OptionHoverContainer position={position}>
+                          {disableAll ? disableAllHoverText : option.disabledText}
+                        </OptionHoverContainer>
+                      )}
                     </OptionContainer>
                   ))}
                 </OptionsContainer>
@@ -129,6 +137,6 @@ const MultiLevelDropdown = ({
       )}
     </MultiLevelDropdownContainer>
   );
-}
+};
 
 export default MultiLevelDropdown;

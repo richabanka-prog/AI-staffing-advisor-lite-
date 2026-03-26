@@ -7,7 +7,7 @@ export const ParameterVsScoreContainer = styled.div`
   flex-direction: column;
   gap: 0.6rem;
   padding: 1rem;
-`
+`;
 export const EmptyContainer = styled.div`
   min-height: 40vh;
   display: flex;
@@ -21,19 +21,19 @@ export const EmptyContainer = styled.div`
 export const Title = styled.h3`
   font-size: 0.8rem;
   font-weight: 700;
-  color: #6A7185;
-`
+  color: #6a7185;
+`;
 export const ContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
-`
+`;
 export const Label = styled.span`
   font-size: 0.9rem;
   font-weight: 500;
-  color: #373F50;
+  color: #373f50;
   width: 100%;
-`
+`;
 export const ScoreContainer = styled.div`
   display: flex;
   align-items: center;
@@ -41,11 +41,10 @@ export const ScoreContainer = styled.div`
   min-height: 2.8rem;
 
   ${TooltipContainer} {
-   flex: 2;
+    flex: 2;
 
     ${ScoreIndicatorBarContainer} {
       flex: 3;
-      
     }
   }
-`
+`;

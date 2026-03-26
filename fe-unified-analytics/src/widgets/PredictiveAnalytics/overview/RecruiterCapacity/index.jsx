@@ -40,7 +40,7 @@ import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/
 const parseApiData = (apiData, groupByKey) => {
   if (!apiData?.length) return [];
   if (!groupByKey) return [];
-  
+
   // Map groupBy filter values to API field names
   const fieldMapping = {
     client: "Client",
@@ -51,23 +51,32 @@ const parseApiData = (apiData, groupByKey) => {
     region: "Region",
     branch: "Branch",
   };
-  
+
   const apiFieldName = fieldMapping[groupByKey];
   if (!apiFieldName) return [];
-  
+
   // Transform API data to widget format
-  const result = apiData.map(item => {
+  const result = apiData.map((item) => {
     const groupByValue = item[apiFieldName];
-    
+
     // Map widget field names based on groupBy
-    const widgetFieldName = groupByKey === "region" ? "region" : 
-                           groupByKey === "branch" ? "branch" :
-                           groupByKey === "client" ? "client" :
-                           groupByKey === "team" ? "team" :
-                           groupByKey === "cost_center" ? "costCenter" :
-                           groupByKey === "job_category" ? "jobCategory" :
-                           groupByKey === "job_type" ? "jobType" : "groupByValue";
-    
+    const widgetFieldName =
+      groupByKey === "region"
+        ? "region"
+        : groupByKey === "branch"
+          ? "branch"
+          : groupByKey === "client"
+            ? "client"
+            : groupByKey === "team"
+              ? "team"
+              : groupByKey === "cost_center"
+                ? "costCenter"
+                : groupByKey === "job_category"
+                  ? "jobCategory"
+                  : groupByKey === "job_type"
+                    ? "jobType"
+                    : "groupByValue";
+
     return {
       // Use a common key for groupBy value
       groupByValue: groupByValue || "N/A",
@@ -110,18 +119,27 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
   const getInitialGroupBy = () => {
     if (filters?.recruiterCapacityParam) {
       // Check for camelCase values (costCenter, jobCategory, jobType) first
-      const optionById = GROUP_BY_OPTIONS.find(opt => opt.id === filters.recruiterCapacityParam);
+      const optionById = GROUP_BY_OPTIONS.find((opt) => opt.id === filters.recruiterCapacityParam);
       if (optionById) return optionById;
       // Fallback to filterValue for client, region, branch
-      const optionByFilterValue = GROUP_BY_OPTIONS.find(opt => opt.filterValue === filters.recruiterCapacityParam);
+      const optionByFilterValue = GROUP_BY_OPTIONS.find(
+        (opt) => opt.filterValue === filters.recruiterCapacityParam
+      );
       if (optionByFilterValue) return optionByFilterValue;
     }
-    return GROUP_BY_OPTIONS.find(opt => opt.id === "client") || GROUP_BY_OPTIONS[0];
+    return GROUP_BY_OPTIONS.find((opt) => opt.id === "client") || GROUP_BY_OPTIONS[0];
   };
 
   const [groupBy, setGroupBy] = useState(getInitialGroupBy);
-  const [sortBy, setSortBy] = useState(SORT_BY_OPTIONS.find(opt => opt.id === "orders") || SORT_BY_OPTIONS[1]);
-  const [sortDirection, setSortDirection] = useState({ utilization: null, orders: "desc", recruiters: null, bandwidth: null });
+  const [sortBy, setSortBy] = useState(
+    SORT_BY_OPTIONS.find((opt) => opt.id === "orders") || SORT_BY_OPTIONS[1]
+  );
+  const [sortDirection, setSortDirection] = useState({
+    utilization: null,
+    orders: "desc",
+    recruiters: null,
+    bandwidth: null,
+  });
 
   // Update filter when groupBy changes
   const handleGroupByChange = (option) => {
@@ -129,9 +147,10 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
     if (onFilterChange) {
       // Use camelCase (option.id) for costCenter, jobCategory, jobType
       // Use filterValue for client, region, branch
-      const value = option.id === "costCenter" || option.id === "jobCategory" || option.id === "jobType" 
-        ? option.id 
-        : option.filterValue;
+      const value =
+        option.id === "costCenter" || option.id === "jobCategory" || option.id === "jobType"
+          ? option.id
+          : option.filterValue;
       onFilterChange({ field: "recruiterCapacityParam", value });
     }
   };
@@ -141,9 +160,10 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
     if (!filters?.recruiterCapacityParam && onFilterChange) {
       // Use camelCase (groupBy.id) for costCenter, jobCategory, jobType
       // Use filterValue for client, region, branch
-      const value = groupBy.id === "costCenter" || groupBy.id === "jobCategory" || groupBy.id === "jobType" 
-        ? groupBy.id 
-        : groupBy.filterValue;
+      const value =
+        groupBy.id === "costCenter" || groupBy.id === "jobCategory" || groupBy.id === "jobType"
+          ? groupBy.id
+          : groupBy.filterValue;
       onFilterChange({ field: "recruiterCapacityParam", value });
     }
   }, []);
@@ -153,14 +173,14 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
     setSortBy(option);
     // If no direction set for this column, default to desc
     if (!sortDirection[option.id]) {
-      setSortDirection(prev => ({ ...prev, [option.id]: "desc" }));
+      setSortDirection((prev) => ({ ...prev, [option.id]: "desc" }));
     }
   };
 
   // Initialize sort direction for current sortBy if not set
   useEffect(() => {
     if (sortBy?.id && !sortDirection[sortBy.id]) {
-      setSortDirection(prev => ({ ...prev, [sortBy.id]: "desc" }));
+      setSortDirection((prev) => ({ ...prev, [sortBy.id]: "desc" }));
     }
   }, [sortBy?.id]);
 
@@ -174,7 +194,7 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
   // Sort data based on sortBy selection
   const tableData = useMemo(() => {
     if (!parsedData?.length) return [];
-    
+
     const direction = sortDirection[sortBy.id] || "desc";
     const sorted = [...parsedData].sort((a, b) => {
       let result = 0;
@@ -189,14 +209,14 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
           result = (b.recruiters || 0) - (a.recruiters || 0);
           break;
         case "bandwidth":
-          const bandwidthOrder = { 
-            "Overloaded": 4, 
+          const bandwidthOrder = {
+            Overloaded: 4,
             "Over-utilized": 4,
-            "Stretched": 3,
-            "Underutilized": 2,
+            Stretched: 3,
+            Underutilized: 2,
             "Under-utilized": 2,
-            "Underlined": 2,
-            "Optimal": 1 
+            Underlined: 2,
+            Optimal: 1,
           };
           result = (bandwidthOrder[b.bandwidth] || 0) - (bandwidthOrder[a.bandwidth] || 0);
           break;
@@ -210,13 +230,21 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
 
   const getGroupByKey = () => {
     // Return the key that matches the groupBy filter value
-    return groupBy.filterValue === "region" ? "region" : 
-           groupBy.filterValue === "branch" ? "branch" :
-           groupBy.filterValue === "client" ? "client" :
-           groupBy.filterValue === "team" ? "team" :
-           groupBy.filterValue === "cost_center" ? "costCenter" :
-           groupBy.filterValue === "job_category" ? "jobCategory" :
-           groupBy.filterValue === "job_type" ? "jobType" : "groupByValue";
+    return groupBy.filterValue === "region"
+      ? "region"
+      : groupBy.filterValue === "branch"
+        ? "branch"
+        : groupBy.filterValue === "client"
+          ? "client"
+          : groupBy.filterValue === "team"
+            ? "team"
+            : groupBy.filterValue === "cost_center"
+              ? "costCenter"
+              : groupBy.filterValue === "job_category"
+                ? "jobCategory"
+                : groupBy.filterValue === "job_type"
+                  ? "jobType"
+                  : "groupByValue";
   };
 
   const getGroupByLabel = () => {
@@ -228,14 +256,15 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
 
   const handleColumnSort = (columnId) => {
     // Update sortBy to match the clicked column
-    const selectedOption = SORT_BY_OPTIONS.find(opt => opt.id === columnId);
+    const selectedOption = SORT_BY_OPTIONS.find((opt) => opt.id === columnId);
     if (selectedOption) {
       setSortBy(selectedOption);
     }
-    
+
     // Toggle sort direction
     const currentDirection = sortDirection[columnId];
-    const newDirection = currentDirection === "asc" ? "desc" : currentDirection === "desc" ? "asc" : "desc";
+    const newDirection =
+      currentDirection === "asc" ? "desc" : currentDirection === "desc" ? "asc" : "desc";
     setSortDirection({ ...sortDirection, [columnId]: newDirection });
   };
 
@@ -266,13 +295,16 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
             />
           </HeaderLeft>
         </HeaderRow>
-          <div style={{
+        <div
+          style={{
             fontSize: "12px",
             fontWeight: "400",
             color: "#718096",
             marginBottom: "8px",
-          }}>
-          Measures workload efficiency relative to optimal capacity, weighted by portfolio risk and candidate pipeline depth.
+          }}
+        >
+          Measures workload efficiency relative to optimal capacity, weighted by portfolio risk and
+          candidate pipeline depth.
         </div>
       </HeaderSection>
       {tableData?.length > 0 ? (
@@ -295,7 +327,7 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
               <TableHeaderText>Utilization</TableHeaderText>
               <HeaderIconContainer>
                 <SortButton onClick={() => handleColumnSort("utilization")}>
-                  <SortIcon 
+                  <SortIcon
                     isAsc={sortBy.id === "utilization" && sortDirection.utilization === "asc"}
                     isActive={sortBy.id === "utilization"}
                   >
@@ -324,7 +356,7 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
               <TableHeaderText>Orders</TableHeaderText>
               <HeaderIconContainer>
                 <SortButton onClick={() => handleColumnSort("orders")}>
-                  <SortIcon 
+                  <SortIcon
                     isAsc={sortBy.id === "orders" && sortDirection.orders === "asc"}
                     isActive={sortBy.id === "orders"}
                   >
@@ -344,7 +376,7 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
               <TableHeaderText>No. of Recruiters</TableHeaderText>
               <HeaderIconContainer>
                 <SortButton onClick={() => handleColumnSort("recruiters")}>
-                  <SortIcon 
+                  <SortIcon
                     isAsc={sortBy.id === "recruiters" && sortDirection.recruiters === "asc"}
                     isActive={sortBy.id === "recruiters"}
                   >
@@ -364,7 +396,7 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
               <TableHeaderText>Bandwidth</TableHeaderText>
               <HeaderIconContainer>
                 <SortButton onClick={() => handleColumnSort("bandwidth")}>
-                  <SortIcon 
+                  <SortIcon
                     isAsc={sortBy.id === "bandwidth" && sortDirection.bandwidth === "asc"}
                     isActive={sortBy.id === "bandwidth"}
                   >
@@ -376,21 +408,26 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
             {tableData.map((row, index) => (
               <TableRow key={`bandwidth-${row.groupByValue}-${index}`}>
                 <Badge type={row.bandwidth}>
-                  <BadgeText type={row.bandwidth}>{row.bandwidth.charAt(0).toUpperCase() + row.bandwidth.slice(1).toLowerCase() || "N/A"}</BadgeText>
+                  <BadgeText type={row.bandwidth}>
+                    {row.bandwidth.charAt(0).toUpperCase() + row.bandwidth.slice(1).toLowerCase() ||
+                      "N/A"}
+                  </BadgeText>
                 </Badge>
               </TableRow>
             ))}
           </BandwidthColumn>
         </TableContainer>
       ) : (
-        <div style={{ 
-          flex: 1,
-          display: "flex", 
-          alignItems: "center", 
-          justifyContent: "center", 
-          minHeight: "400px",
-          width: "100%"
-        }}>
+        <div
+          style={{
+            flex: 1,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            minHeight: "400px",
+            width: "100%",
+          }}
+        >
           <EmptyStateWithSVG />
         </div>
       )}
@@ -399,4 +436,3 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
 };
 
 export default RecruiterCapacityWidget;
-

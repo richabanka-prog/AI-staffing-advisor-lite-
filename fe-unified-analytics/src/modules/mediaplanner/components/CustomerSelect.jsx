@@ -1,12 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { IrisSelect, IrisTheme } from "@joveo/react-iris";
-import {
-  Box,
-  CircularProgress,
-  CssBaseline,
-  Skeleton,
-  ThemeProvider,
-} from "@mui/material";
+import { Box, CircularProgress, CssBaseline, Skeleton, ThemeProvider } from "@mui/material";
 import { mediaPlannerClient } from "../../../helpers/axiosClient";
 import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import { useGlobalDataStore } from "../../../stores/global";
@@ -20,19 +14,15 @@ const CustomerSelect = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const {
-    isSMPDataLoading,
-    setIsSMPDataLoading,
-    selectedSMPCustomerId,
-    setSelectedSMPCustomerId,
-  } = useGlobalDataStore(
-    useShallow((state) => ({
-      isSMPDataLoading: state.isSMPDataLoading,
-      setIsSMPDataLoading: state.setIsSMPDataLoading,
-      selectedSMPCustomerId: state.selectedSMPCustomerId,
-      setSelectedSMPCustomerId: state.setSelectedSMPCustomerId,
-    }))
-  );
+  const { isSMPDataLoading, setIsSMPDataLoading, selectedSMPCustomerId, setSelectedSMPCustomerId } =
+    useGlobalDataStore(
+      useShallow((state) => ({
+        isSMPDataLoading: state.isSMPDataLoading,
+        setIsSMPDataLoading: state.setIsSMPDataLoading,
+        selectedSMPCustomerId: state.selectedSMPCustomerId,
+        setSelectedSMPCustomerId: state.setSelectedSMPCustomerId,
+      }))
+    );
 
   // Get customerId from query params
   const getCurrentCustomerId = () => {
@@ -50,9 +40,7 @@ const CustomerSelect = () => {
     // Only proceed if we have client options and a customerId
     if (clientListOptions.length > 0 && currentCustomerId) {
       // Check if the customerId exists in the client list
-      const validClient = clientListOptions.find(
-        (client) => client.value === currentCustomerId
-      );
+      const validClient = clientListOptions.find((client) => client.value === currentCustomerId);
 
       if (validClient) {
         // Valid customerId - update selected client if it's different
@@ -194,14 +182,12 @@ const CustomerSelect = () => {
               "& .MuiOutlinedInput-notchedOutline": {
                 border: 0,
               },
-              "& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline":
-                {
-                  border: "none",
-                },
-              "& .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline":
-                {
-                  border: "none",
-                },
+              "& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                border: "none",
+              },
+              "& .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline": {
+                border: "none",
+              },
               "& .MuiInputBase-input": {
                 color: "#FFFFFF",
               },

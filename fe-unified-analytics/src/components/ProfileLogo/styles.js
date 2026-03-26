@@ -8,9 +8,9 @@ export const ProfileLogoContainer = styled.div`
 `;
 
 export const ProfileLogoButton = styled.button`
- color: #ffffff;
- background-color: transparent;
- border: none;
+  color: #ffffff;
+  background-color: transparent;
+  border: none;
 `;
 
 export const DropdownButton = styled.button`
@@ -38,7 +38,7 @@ export const DropdownButton = styled.button`
 
   &:hover {
     box-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
-    background-color: #4F61BE;
+    background-color: #4f61be;
   }
 `;
 
@@ -98,7 +98,6 @@ export const DropdownMenuItemList = styled.ul`
     border-bottom-left-radius: 0.5rem;
     border-bottom-right-radius: 0.5rem;
   }
-
 `;
 
 export const DropdownMenuItemListContainer = styled.div`
@@ -112,7 +111,10 @@ export const DropdownMenuItemListContainer = styled.div`
   box-shadow: 0 1px 0.5rem rgba(0, 0, 0, 0.3);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0.4s;
   z-index: 9999;
 
   &.active {
@@ -178,9 +180,9 @@ export const JAXItemContainer = styled.div`
   .jax {
     margin-left: -0.2rem;
   }
-`
+`;
 export const JAXItemText = styled.span`
   color: #374151;
   font-weight: 400;
   font-size: 0.9rem;
-`
+`;

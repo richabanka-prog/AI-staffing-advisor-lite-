@@ -1,18 +1,12 @@
-import React from 'react';
+import React from "react";
 
-import {
-  MaintenanceContainer,
-  LeftPane,
-  RightPane,
-  AlertMessage,
-  Title,
-  SubTitle
-} from './styles';
-import Icon from '../../components/common/Icon';
+import { MaintenanceContainer, LeftPane, RightPane, AlertMessage, Title, SubTitle } from "./styles";
+import Icon from "../../components/common/Icon";
 
-const ALERT_MESSSAGE = "woof!"
-const TITLE = "Scheduled Maintenance in Progress"
-const SUBTITLE = "We're busy sprucing things up to bring you an even better experience. Thank you for your patience! We'll be back shortly."
+const ALERT_MESSSAGE = "woof!";
+const TITLE = "Scheduled Maintenance in Progress";
+const SUBTITLE =
+  "We're busy sprucing things up to bring you an even better experience. Thank you for your patience! We'll be back shortly.";
 
 const Maintenance = () => {
   return (
@@ -27,6 +21,6 @@ const Maintenance = () => {
       </RightPane>
     </MaintenanceContainer>
   );
-}
+};
 
 export default Maintenance;

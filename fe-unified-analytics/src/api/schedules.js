@@ -12,11 +12,11 @@ import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 
 export const useFetchSchedules = ({ enabled = true }) => {
   return useQuery({
-    queryKey: ['schedules'],
+    queryKey: ["schedules"],
     queryFn: () => getScheduledReports(),
     staleTime: Infinity,
     retry: 1,
-    enabled: enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+    enabled: enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
   });
 };
 
@@ -29,7 +29,7 @@ export const useScheduleReport = () => {
       queryClient.invalidateQueries({ queryKey: ["schedules"] });
     },
   });
-}
+};
 
 export const useScheduleReportForReports = () => {
   const queryClient = useQueryClient();
@@ -40,7 +40,7 @@ export const useScheduleReportForReports = () => {
       queryClient.invalidateQueries({ queryKey: ["schedules"] });
     },
   });
-}
+};
 
 export const useEditScheduleReport = () => {
   const queryClient = useQueryClient();
@@ -51,7 +51,7 @@ export const useEditScheduleReport = () => {
       queryClient.invalidateQueries({ queryKey: ["schedules"] });
     },
   });
-}
+};
 
 export const useDeleteScheduleReport = () => {
   const queryClient = useQueryClient();
@@ -62,4 +62,4 @@ export const useDeleteScheduleReport = () => {
       queryClient.invalidateQueries({ queryKey: ["schedules"] });
     },
   });
-}
+};

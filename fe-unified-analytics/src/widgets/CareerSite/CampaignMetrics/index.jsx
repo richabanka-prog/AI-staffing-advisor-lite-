@@ -26,19 +26,14 @@ import { parseData, parseOptions } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import Mixpanel from "../../../services/MixPanel";
 
-const CampaignMetricsWidget = ({
-  data,
-  config,
-  filters,
-  onDownload
-}) => {
-  const [options, setOptions] = useState([])
+const CampaignMetricsWidget = ({ data, config, filters, onDownload }) => {
+  const [options, setOptions] = useState([]);
   const [selection, setSelection] = useState(null);
 
   const stats = useMemo(() => {
-    if (!data?.length || !config || !selection) return null
-    return parseData(data, config, selection)
-  }, [JSON.stringify(data), JSON.stringify(config), JSON.stringify(selection)])
+    if (!data?.length || !config || !selection) return null;
+    return parseData(data, config, selection);
+  }, [JSON.stringify(data), JSON.stringify(config), JSON.stringify(selection)]);
 
   const handleCampaignFilterChange = (option) => {
     setSelection(option);
@@ -53,7 +48,7 @@ const CampaignMetricsWidget = ({
 
   useEffect(() => {
     setOptions(parseOptions(filters?.[config?.filters?.[0]?.optionsListKey] || [], config));
-  }, [JSON.stringify(filters), JSON.stringify(config)])
+  }, [JSON.stringify(filters), JSON.stringify(config)]);
 
   useEffect(() => {
     if (!!options?.length) {
@@ -61,66 +56,50 @@ const CampaignMetricsWidget = ({
     }
   }, [JSON.stringify(options), JSON.stringify(filters)]);
 
-  const isDataEmpty = !!stats?.isEmpty
+  const isDataEmpty = !!stats?.isEmpty;
 
   return (
     <CampaignMetricsWidgetContainer isEmpty={!data?.length}>
       <Header>
         <TitleContainer>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
-          {
-            !!config?.infoText && (
-              <InfoPopup text={config?.infoText || ""} />
-            )
-          }
-          {
-            !!config?.optionSelection && (
-              <Dropdown
-                options={options}
-                idKey={config?.filters?.[0]?.optionIdKey || "name"}
-                valueKey={config?.filters?.[0]?.optionValueKey || "name"}
-                selected={selection}
-                onChange={handleCampaignFilterChange}
-              />
-            )
-          }
+          {!!config?.infoText && <InfoPopup text={config?.infoText || ""} />}
+          {!!config?.optionSelection && (
+            <Dropdown
+              options={options}
+              idKey={config?.filters?.[0]?.optionIdKey || "name"}
+              valueKey={config?.filters?.[0]?.optionValueKey || "name"}
+              selected={selection}
+              onChange={handleCampaignFilterChange}
+            />
+          )}
         </TitleContainer>
-        {
-          (!!onDownload) && (
-            <WidgetDownload onDownload={onDownload} />
-          )
-        }
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Body>
-        {
-          (!!data?.length && !isDataEmpty) && (
-            <>
-              <SpendContainer>
-                <SpendValueContainer>
-                  <SpendValue>{stats?.spend}</SpendValue>
-                </SpendValueContainer>
-                <DescText>Total Spend</DescText>
-              </SpendContainer>
-              <ImpactContainer>
-                <Impact>
-                  <ProgressBar color="#8089DE" value={stats?.applicationsPercentValue || 0} />
-                  <ImpactValue>{`${stats?.applications} (${stats?.applicationsPercent})`}</ImpactValue>
-                  <DescText>Applications impacted</DescText>
-                </Impact>
-                <Impact>
-                  <ProgressBar color="#8089DE" value={stats?.hiresPercentValue || 0} />
-                  <ImpactValue>{`${stats?.hires} (${stats?.hiresPercent})`}</ImpactValue>
-                  <DescText>Hires impacted</DescText>
-                </Impact>
-              </ImpactContainer>
-            </>
-          )
-        }
-        {
-          (!data?.length || isDataEmpty) && (
-            <WidgetEmptyState />
-          )
-        }
+        {!!data?.length && !isDataEmpty && (
+          <>
+            <SpendContainer>
+              <SpendValueContainer>
+                <SpendValue>{stats?.spend}</SpendValue>
+              </SpendValueContainer>
+              <DescText>Total Spend</DescText>
+            </SpendContainer>
+            <ImpactContainer>
+              <Impact>
+                <ProgressBar color="#8089DE" value={stats?.applicationsPercentValue || 0} />
+                <ImpactValue>{`${stats?.applications} (${stats?.applicationsPercent})`}</ImpactValue>
+                <DescText>Applications impacted</DescText>
+              </Impact>
+              <Impact>
+                <ProgressBar color="#8089DE" value={stats?.hiresPercentValue || 0} />
+                <ImpactValue>{`${stats?.hires} (${stats?.hiresPercent})`}</ImpactValue>
+                <DescText>Hires impacted</DescText>
+              </Impact>
+            </ImpactContainer>
+          </>
+        )}
+        {(!data?.length || isDataEmpty) && <WidgetEmptyState />}
       </Body>
     </CampaignMetricsWidgetContainer>
   );

@@ -1,8 +1,8 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const Container = styled.div`
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 12px;
   padding: 1.5rem;
   display: flex;
@@ -19,7 +19,7 @@ export const Header = styled.div`
 export const Description = styled.p`
   font-size: 12px;
   line-height: 1.67;
-  color: #3D4759;
+  color: #3d4759;
   margin: 0;
 `;
 
@@ -31,10 +31,10 @@ export const Table = styled.div`
 export const TableHeader = styled.div`
   display: grid;
   grid-template-columns: 1.6fr 0.8fr 1fr 2fr;
-  background: #EFF3F8;
+  background: #eff3f8;
   padding: 12px;
   gap: 12px;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #e2e8f0;
 `;
 
 export const TableHeaderCell = styled.div`
@@ -49,19 +49,19 @@ export const TableRow = styled.div`
   grid-template-columns: 1.6fr 0.8fr 1fr 2fr;
   padding: 12px;
   gap: 1.5rem;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #e2e8f0;
   align-items: center;
 `;
 
 export const DepartmentCell = styled.div`
   font-size: 14px;
   line-height: 1.43;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const RiskBadge = styled.div`
-  background: #FFEBEE;
-  color: #D32F2F;
+  background: #ffebee;
+  color: #d32f2f;
   border-radius: 100px;
   padding: 2px 12px;
   font-size: 12px;
@@ -73,7 +73,7 @@ export const RiskBadge = styled.div`
 export const ProgressBarContainer = styled.div`
   width: 100%;
   height: 6px;
-  background: #E8EAF6;
+  background: #e8eaf6;
   border-radius: 2px;
   position: relative;
   display: flex;
@@ -82,21 +82,21 @@ export const ProgressBarContainer = styled.div`
 `;
 
 export const ProgressBar = styled.div`
-  width: ${props => props.value}%;
+  width: ${(props) => props.value}%;
   height: 100%;
-  background: #D32F2F;
+  background: #d32f2f;
   border-radius: 2px;
 `;
 
 export const ProgressValue = styled.span`
   font-size: 12px;
   line-height: 1.5;
-  color: #3D4759;
+  color: #3d4759;
   margin-left: 8px;
 `;
 
 export const IssueCell = styled.div`
   font-size: 14px;
   line-height: 1.5;
-  color: #3D4759;
-`; 
+  color: #3d4759;
+`;

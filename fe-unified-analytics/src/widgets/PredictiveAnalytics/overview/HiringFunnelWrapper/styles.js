@@ -9,9 +9,8 @@ export const WrapperContainer = styled.div`
   height: 100%;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   width: 100%;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
 `;
-
 
 export const HeaderSection = styled.div`
   display: flex;
@@ -19,7 +18,7 @@ export const HeaderSection = styled.div`
   gap: 1rem;
   padding: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #e2e8f0;
   width: 100%;
 `;
 
@@ -33,7 +32,7 @@ export const HeaderLeft = styled.div`
 export const HeaderTitle = styled.span`
   font-size: 16px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const CUSTOM_OPTIONS_CONTAINER_STYLE = {
@@ -41,4 +40,3 @@ export const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   right: "auto",
   maxHeight: "30vh",
 };
-

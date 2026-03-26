@@ -1,19 +1,19 @@
-import styled from 'styled-components'
+import styled from "styled-components";
 
 export const SearchFilterContainer = styled.div`
   border-radius: 0.5rem;
   /* overflow: hidden; */
   box-shadow: 0px 5px 5px 0px #00000033;
-  box-shadow: 0px 3px 14px 0px #0000001F;
+  box-shadow: 0px 3px 14px 0px #0000001f;
   box-shadow: 0px 8px 10px 0px #00000024;
-`
+`;
 export const DropdownSearch = styled.div`
   padding: 0.6rem 1rem;
   border-top: 1px solid #edf2f7;
-  border-bottom: 1px solid #E4E4E4;
+  border-bottom: 1px solid #e4e4e4;
   display: flex;
   align-items: center;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
 
   input {
     color: #4a5568;
@@ -43,7 +43,7 @@ export const DropdownOptions = styled.ul`
   padding: 0;
   max-height: 16rem;
   overflow-y: scroll;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
 `;
 
 export const Option = styled.li`

@@ -15,37 +15,37 @@ import Title from "../../../../components/common/Title";
 import Chart from "../../../../components/common/Chart";
 import ProgressBarList from "../../../../components/common/ProgressBarList";
 
-const GREEN = "#89CB8C"
-const RED = "#F57850"
+const GREEN = "#89CB8C";
+const RED = "#F57850";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
   stops: [
     [0, GREEN],
     [1, RED],
-  ]
-}
+  ],
+};
 
 const LineChartWithProgressStatsWidget = ({ data }) => {
   const chartOptions = {
     chart: {
-      type: 'spline',
+      type: "spline",
       height: 60,
-      backgroundColor: 'transparent',
+      backgroundColor: "transparent",
       style: {
-        fontFamily: 'SF Pro Text, sans-serif',
+        fontFamily: "SF Pro Text, sans-serif",
       },
     },
     title: {
-      text: '',
+      text: "",
     },
     xAxis: {
-      categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
       labels: {
         enabled: false,
       },
       tickLength: 0,
-      lineColor: 'transparent',
+      lineColor: "transparent",
       gridLineWidth: 0,
     },
     yAxis: {
@@ -55,8 +55,8 @@ const LineChartWithProgressStatsWidget = ({ data }) => {
       labels: {
         enabled: false,
       },
-      gridLineColor: '#E2E8F0',
-      gridLineDashStyle: 'Dot',
+      gridLineColor: "#E2E8F0",
+      gridLineDashStyle: "Dot",
       gridLineWidth: 0,
       min: 0,
       // tickInterval: 5,
@@ -64,7 +64,7 @@ const LineChartWithProgressStatsWidget = ({ data }) => {
     series: [
       {
         name: "Engagement score",
-        data: data.data.map(item => item.engagement_score),
+        data: data.data.map((item) => item.engagement_score),
         color: gradient,
         lineWidth: 2,
         marker: {

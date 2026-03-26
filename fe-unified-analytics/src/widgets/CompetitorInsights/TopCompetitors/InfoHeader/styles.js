@@ -1,4 +1,4 @@
-import styled from "styled-components"
+import styled from "styled-components";
 
 export const InfoHeaderContainer = styled.div`
   display: flex;
@@ -6,6 +6,5 @@ export const InfoHeaderContainer = styled.div`
   gap: 0.5rem;
   height: 100%;
   width: 100%;
-`
-export const Title = styled.p`
-`
+`;
+export const Title = styled.p``;

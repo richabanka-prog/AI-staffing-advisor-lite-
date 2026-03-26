@@ -16,8 +16,7 @@ export const FiltersContainer = styled.div`
   .Predictive__Datepicker {
     white-space: nowrap;
   }
-
-`
+`;
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
@@ -27,7 +26,7 @@ export const ContentContainer = styled.div`
   flex: 1;
   overflow-y: auto;
   scrollbar-width: thin;
-`
+`;
 export const EmptyContainer = styled.div`
   width: 100%;
   display: flex;

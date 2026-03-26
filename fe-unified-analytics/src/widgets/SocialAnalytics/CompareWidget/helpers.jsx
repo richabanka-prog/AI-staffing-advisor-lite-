@@ -3,7 +3,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  formatUAData,
+  getCurrencyKey,
+  getYAxisLabel,
+} from "../../../utils/helpers";
 import { Legend, LegendLabel } from "./styles";
 import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
@@ -47,7 +52,7 @@ export const getLegendOption = (selectedOptions) => {
 };
 
 export const getLegend = (selected) => {
-  const [displayKey1, displayKey2] = selected.map((option) => option.display)
+  const [displayKey1, displayKey2] = selected.map((option) => option.display);
 
   return (
     <Legend space="wide">
@@ -69,37 +74,28 @@ const isDataNull = (data, key) => {
 
 export const normaliseData = ({ data, filters }) => {
   if (!filters?.length) return data;
-  if (!filters.find(f => f?.type === "percentage")) return data;
-  const percentageFilters = filters.filter(f => f?.type === "percentage")
-  return data.map(item => {
-    percentageFilters.forEach(filter => {
-      item[`${filter?.key}_converted`] = +item[filter?.key]?.split("%")?.[0] || 0
-    })
-    return item
-  })
-}
+  if (!filters.find((f) => f?.type === "percentage")) return data;
+  const percentageFilters = filters.filter((f) => f?.type === "percentage");
+  return data.map((item) => {
+    percentageFilters.forEach((filter) => {
+      item[`${filter?.key}_converted`] = +item[filter?.key]?.split("%")?.[0] || 0;
+    });
+    return item;
+  });
+};
 
-export const constructChart = ({
-  data,
-  config,
-  entityFilter,
-  metricFilter,
-  isRatio,
-}) => {
+export const constructChart = ({ data, config, entityFilter, metricFilter, isRatio }) => {
   const [valueKey1, valueKey2] = metricFilter.map((option) => option.key);
-  const [displayKey1, displayKey2] = metricFilter.map((option) => option.display)
-  const [type1, type2] = metricFilter.map((option) => option?.type)
-  const [scale1, scale2] = metricFilter.map((option) => option?.scale || "linear")
+  const [displayKey1, displayKey2] = metricFilter.map((option) => option.display);
+  const [type1, type2] = metricFilter.map((option) => option?.type);
+  const [scale1, scale2] = metricFilter.map((option) => option?.scale || "linear");
 
-  if (
-    (!!valueKey1 && isDataNull(data, valueKey1)) &&
-    (!!valueKey2 && isDataNull(data, valueKey2))
-  ) {
+  if (!!valueKey1 && isDataNull(data, valueKey1) && !!valueKey2 && isDataNull(data, valueKey2)) {
     return null;
   }
 
   const xAxisKey = entityFilter?.xAxisKey || config?.xAxisKey;
-  
+
   let series = [];
 
   if (!isRatio) {
@@ -141,7 +137,9 @@ export const constructChart = ({
         },
         fillColor: "rgba(198, 208, 255, 0.3)",
         data: data.map((item) => ({
-          y: (type1 === "percentage" ? item[`${valueKey1}_converted`] || 0 : item[valueKey1] || 0) / (type2 === "percentage" ? item[`${valueKey2}_converted`] || 0 : item[valueKey2] || 0),
+          y:
+            (type1 === "percentage" ? item[`${valueKey1}_converted`] || 0 : item[valueKey1] || 0) /
+            (type2 === "percentage" ? item[`${valueKey2}_converted`] || 0 : item[valueKey2] || 0),
           name: item[xAxisKey],
         })),
       },
@@ -177,11 +175,7 @@ export const constructChart = ({
 
         if (this.series.name.includes("ratio") || !(displayKey2 && valueKey2)) {
           return renderToStaticMarkup(
-            <ChartTooltip
-              title={categoryName}
-              label={this.series.name}
-              value={value1.toString()}
-            />
+            <ChartTooltip title={categoryName} label={this.series.name} value={value1.toString()} />
           );
         }
         const key = this.series.name === displayKey1 ? valueKey2 : valueKey1;
@@ -211,10 +205,7 @@ export const constructChart = ({
         ];
 
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={categoryName}
-            multiSeriesList={multiSeriesList}
-          />
+          <ChartTooltip title={categoryName} multiSeriesList={multiSeriesList} />
         );
       },
     },
@@ -232,7 +223,7 @@ export const constructChart = ({
     ],
     yAxis: [
       {
-        min: scale1 === "logarithmic" ? isRatio ? 1 : 1 : 0,
+        min: scale1 === "logarithmic" ? (isRatio ? 1 : 1) : 0,
         type: scale1,
         title: {
           text: getYAxisLabel(displayKey1, currencyKey),
@@ -250,25 +241,25 @@ export const constructChart = ({
       },
       ...(!!displayKey2
         ? [
-          {
-            min: scale2 === "logarithmic" ? isRatio ? 1 : 1 : 0,
-            type: scale2,
-            title: {
-              text: getYAxisLabel(displayKey2, currencyKey),
-              enabled: !isRatio,
-            },
-            labels: {
-              style: {
-                color: "#777777",
+            {
+              min: scale2 === "logarithmic" ? (isRatio ? 1 : 1) : 0,
+              type: scale2,
+              title: {
+                text: getYAxisLabel(displayKey2, currencyKey),
+                enabled: !isRatio,
               },
-              formatter: function () {
-                const val = this.value;
-                return formatNumberThousandSeparatedWithoutCurrency(val, "compact");
+              labels: {
+                style: {
+                  color: "#777777",
+                },
+                formatter: function () {
+                  const val = this.value;
+                  return formatNumberThousandSeparatedWithoutCurrency(val, "compact");
+                },
               },
+              opposite: true,
             },
-            opposite: true,
-          },
-        ]
+          ]
         : []),
     ],
     legend: {
@@ -279,7 +270,7 @@ export const constructChart = ({
       series: {
         lineWidth: 1,
         borderRadius: {
-          radius: 5
+          radius: 5,
         },
         states: {
           inactive: {

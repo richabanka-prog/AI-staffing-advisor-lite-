@@ -6,7 +6,7 @@ import {
   MetricCard,
   MetricTitle,
   MetricValue,
-  MetricChange
+  MetricChange,
 } from "./styles";
 
 import Title from "../../../../../components/common/Title";
@@ -31,7 +31,7 @@ const SummaryWidget = ({ data, config, onDownload }) => {
 
   return (
     <SummaryWidgetContainer>
-      {(config?.showTitle) && (
+      {config?.showTitle && (
         <Header>
           <Title text={config?.title || "Summary"} />
           {!!onDownload && <WidgetDownload onDownload={onDownload} />}

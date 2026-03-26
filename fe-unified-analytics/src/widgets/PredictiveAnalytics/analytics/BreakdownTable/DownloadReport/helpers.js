@@ -1,12 +1,15 @@
-import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../../constants/AppConstants";
+import {
+  GLOBAL_FILTER_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+} from "../../../../../constants/AppConstants";
 import { downloadPredictiveAnalyticsTableReport } from "../../../../../apiHandlers/predictiveAnalytics";
 import Mixpanel from "../../../../../services/MixPanel";
 
 export const downloadCSV = async (csvData, selectedTab, format) => {
   const href = window.URL.createObjectURL(csvData.data);
-  const link = document.createElement('a');
+  const link = document.createElement("a");
   link.href = href;
-  link.setAttribute('download', `${selectedTab} report ${getCurrentFormattedDate()}.${format}`)
+  link.setAttribute("download", `${selectedTab} report ${getCurrentFormattedDate()}.${format}`);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -34,34 +37,34 @@ export const getCurrentFormattedDate = () => {
   const year = currentDate.getFullYear();
 
   return `${day}-${month}-${year}`;
-}
+};
 
 export const buildPayload = ({
   filters,
   advancedFilters,
   isFiltersApplied,
-  advancedFilterOptions
+  advancedFilterOptions,
 }) => {
   let keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.field),
-  ]
+  ];
 
   if (!isFiltersApplied) {
-    keys = keys.filter((key) => !advancedFilters?.some((item) => item.key === key))
+    keys = keys.filter((key) => !advancedFilters?.some((item) => item.key === key));
   }
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   return {
     filters: filterMap,
-  }
-}
+  };
+};
 
 export const handleDownload = async ({
   filters,
@@ -70,7 +73,7 @@ export const handleDownload = async ({
   formData,
   onClose,
   setIsDownloading,
-  widgetId
+  widgetId,
 }) => {
   try {
     setIsDownloading(true);
@@ -78,12 +81,18 @@ export const handleDownload = async ({
       filters,
       advancedFilters,
       isFiltersApplied: formData.dataSelection === "appliedFilters",
-      advancedFilterOptions: formData.dataSelection === "appliedFilters" ? advancedFiltersOptions : []
+      advancedFilterOptions:
+        formData.dataSelection === "appliedFilters" ? advancedFiltersOptions : [],
     });
 
     const format = formData.fileFormat === "xlsx" ? "xlsx" : "csv";
     const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey;
-    const response = await downloadPredictiveAnalyticsTableReport(payload, widgetId, format, productId)
+    const response = await downloadPredictiveAnalyticsTableReport(
+      payload,
+      widgetId,
+      format,
+      productId
+    );
 
     downloadCSV(response, formData.fileName, format);
     Mixpanel.trackEvent("PA Orders Report Downloaded");

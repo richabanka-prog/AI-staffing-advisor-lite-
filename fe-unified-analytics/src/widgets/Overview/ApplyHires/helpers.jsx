@@ -1,27 +1,26 @@
-
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
-import ChartTooltip from '../../../components/common/ChartTooltip';
+import ChartTooltip from "../../../components/common/ChartTooltip";
 import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 export const getLegends = ({ data, config }) => {
-  if (!config) return []
+  if (!config) return [];
 
   return data.map((item, index) => ({
     name: item?.[config.labelKey],
-    color: config?.colors[index % config?.colors?.length]
-  }))
-}
+    color: config?.colors[index % config?.colors?.length],
+  }));
+};
 
 const parseChartData = ({ data, config, labels = ["Applies", "Hires"] }) => {
-  if (!data?.length || !config) return []
+  if (!data?.length || !config) return [];
 
-  const labelsArr = labels.map(label => label.toLocaleLowerCase())
-  const seriesData = labelsArr.map(label => {
-    return data.find(item => item?.[config.labelKey]?.toLocaleLowerCase() === label)
-  })
+  const labelsArr = labels.map((label) => label.toLocaleLowerCase());
+  const seriesData = labelsArr.map((label) => {
+    return data.find((item) => item?.[config.labelKey]?.toLocaleLowerCase() === label);
+  });
 
   const series = seriesData.map((item, index) => ({
     name: item?.[config.labelKey],
@@ -31,20 +30,20 @@ const parseChartData = ({ data, config, labels = ["Applies", "Hires"] }) => {
     marker: {
       enabled: !!data && data.length === 1,
     },
-    data: config?.dataMap?.map(mapItem => {
-      return item?.[mapItem.key]
+    data: config?.dataMap?.map((mapItem) => {
+      return item?.[mapItem.key];
     }),
-  }))
-  return series
-}
+  }));
+  return series;
+};
 
 export const constructChart = ({ data, config, labels = ["Applies", "Hires"] }) => {
-  if (!data?.length || !config) return null
-  const chartData = parseChartData({ data, config })
+  if (!data?.length || !config) return null;
+  const chartData = parseChartData({ data, config });
 
   return {
     chart: {
-      type: 'column',
+      type: "column",
       height: config?.chartHeight || 280,
     },
     credits: {
@@ -58,11 +57,11 @@ export const constructChart = ({ data, config, labels = ["Applies", "Hires"] }) 
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const title = this.key;
-        const dataSet1 = data.find(item => item[config.labelKey] === labels[0])
-        const dataSet2 = data.find(item => item[config.labelKey] === labels[1])
-        const dataMap = config.dataMap.find(item => item.name === title)
-        const value1 = dataSet1[dataMap.key]
-        const value2 = dataSet2[dataMap.key]
+        const dataSet1 = data.find((item) => item[config.labelKey] === labels[0]);
+        const dataSet2 = data.find((item) => item[config.labelKey] === labels[1]);
+        const dataMap = config.dataMap.find((item) => item.name === title);
+        const value1 = dataSet1[dataMap.key];
+        const value2 = dataSet2[dataMap.key];
 
         const multiSeriesList = [
           {
@@ -76,17 +75,14 @@ export const constructChart = ({ data, config, labels = ["Applies", "Hires"] }) 
         ];
 
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={title}
-            multiSeriesList={multiSeriesList}
-          />
+          <ChartTooltip title={title} multiSeriesList={multiSeriesList} />
         );
       },
     },
     xAxis: [
       {
         type: "category",
-        categories: config?.dataMap.map(item => item.name),
+        categories: config?.dataMap.map((item) => item.name),
         tickLength: 0.8,
         lineColor: "rgba(0, 0, 0, 0.12)",
         lineWidth: 1,
@@ -128,7 +124,7 @@ export const constructChart = ({ data, config, labels = ["Applies", "Hires"] }) 
       series: {
         lineWidth: 1,
         borderRadius: {
-          radius: 5
+          radius: 5,
         },
         states: {
           inactive: {
@@ -141,4 +137,4 @@ export const constructChart = ({ data, config, labels = ["Applies", "Hires"] }) 
       },
     },
   };
-}
+};

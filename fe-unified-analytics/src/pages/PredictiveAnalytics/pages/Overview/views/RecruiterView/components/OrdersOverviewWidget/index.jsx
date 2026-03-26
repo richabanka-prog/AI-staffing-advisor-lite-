@@ -292,8 +292,7 @@ const OrdersOverviewWidget = ({ data }) => {
 
   const getSegmentIndexAt = useCallback(
     (clientX, clientY) => {
-      if (!donutRef.current || segments.length === 0 || totalOrders === 0)
-        return null;
+      if (!donutRef.current || segments.length === 0 || totalOrders === 0) return null;
       const rect = donutRef.current.getBoundingClientRect();
       const x = clientX - rect.left;
       const y = clientY - rect.top;
@@ -302,14 +301,9 @@ const OrdersOverviewWidget = ({ data }) => {
       const dx = x - cx;
       const dy = y - cy;
       const distSq = dx * dx + dy * dy;
-      if (
-        distSq > radius * radius + 100 ||
-        distSq < (radius - 16) * (radius - 16)
-      )
-        return null;
+      if (distSq > radius * radius + 100 || distSq < (radius - 16) * (radius - 16)) return null;
       const angle = Math.atan2(dy, dx);
-      const angleFromTop =
-        ((angle + Math.PI / 2 + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI);
+      const angleFromTop = ((angle + Math.PI / 2 + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI);
       let cum = 0;
       for (let i = 0; i < segments.length; i++) {
         const p = segments[i].value / totalOrders;
@@ -318,7 +312,7 @@ const OrdersOverviewWidget = ({ data }) => {
       }
       return segments.length - 1;
     },
-    [segments, totalOrders],
+    [segments, totalOrders]
   );
 
   const handleDonutMouseMove = useCallback(
@@ -327,7 +321,7 @@ const OrdersOverviewWidget = ({ data }) => {
       setHoveredSegmentIndex(index);
       setTooltipPos({ x: e.clientX, y: e.clientY });
     },
-    [getSegmentIndexAt],
+    [getSegmentIndexAt]
   );
 
   const handleDonutMouseLeave = useCallback(() => {
@@ -354,14 +348,7 @@ const OrdersOverviewWidget = ({ data }) => {
           onMouseLeave={handleDonutMouseLeave}
         >
           <DonutSVG width="120" height="120" viewBox="0 0 120 120">
-            <circle
-              cx="60"
-              cy="60"
-              r={radius}
-              fill="none"
-              stroke="#E5E7EB"
-              strokeWidth="16"
-            />
+            <circle cx="60" cy="60" r={radius} fill="none" stroke="#E5E7EB" strokeWidth="16" />
             {segments.map((segment, index) => (
               <circle
                 key={index}
@@ -396,16 +383,13 @@ const OrdersOverviewWidget = ({ data }) => {
           >
             <TooltipBox>
               <TooltipLine>
-                {segments[hoveredSegmentIndex].label} -{" "}
-                {segments[hoveredSegmentIndex].value} (
+                {segments[hoveredSegmentIndex].label} - {segments[hoveredSegmentIndex].value} (
                 {segments[hoveredSegmentIndex].percentage}%)
               </TooltipLine>
               <TooltipLine>
                 Fill probability -{" "}
                 {parsedData["Fill Probability"] != null
-                  ? `${(Number(parsedData["Fill Probability"]) * 100).toFixed(
-                      0,
-                    )}%`
+                  ? `${(Number(parsedData["Fill Probability"]) * 100).toFixed(0)}%`
                   : "—"}
               </TooltipLine>
               <TooltipLine>

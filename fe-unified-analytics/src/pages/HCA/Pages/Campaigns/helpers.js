@@ -3,25 +3,25 @@ import PerformanceOverviewWidget from "../../Widgets/Common/PerformanceOverview"
 import WorkfrontTicketsWidget from "../../Widgets/Common/WorkfrontTickets";
 
 import {
-   ActiveCampaignPerformanceSummaryConfig,
-   ActiveCampaignPerformanceSummaryData,
-   AttributionByConfig,
-   AttributionByData,
-   CampaignBreakdownTableData,
-   HiringFunnelConfig,
-   HiringFunnelData,
-   OverviewConfig,
-   OverviewData,
-   PerformanceConfig,
-   PerformanceData,
-   PerformanceOverviewConfig,
-   PerformanceOverviewData,
-   WorkfrontConfig,
-   WorkfrontData,
-   YourCampaignAttributionConfig,
-   YourCampaignAttributionData,
-   YourSourceBudgetEfficiencyConfig,
-   YourSourceBudgetEfficiencyData,
+  ActiveCampaignPerformanceSummaryConfig,
+  ActiveCampaignPerformanceSummaryData,
+  AttributionByConfig,
+  AttributionByData,
+  CampaignBreakdownTableData,
+  HiringFunnelConfig,
+  HiringFunnelData,
+  OverviewConfig,
+  OverviewData,
+  PerformanceConfig,
+  PerformanceData,
+  PerformanceOverviewConfig,
+  PerformanceOverviewData,
+  WorkfrontConfig,
+  WorkfrontData,
+  YourCampaignAttributionConfig,
+  YourCampaignAttributionData,
+  YourSourceBudgetEfficiencyConfig,
+  YourSourceBudgetEfficiencyData,
 } from "../../Data/campaignData";
 
 import AttributionByWidget from "../../Widgets/CampaignWidgets/Attribution";
@@ -105,7 +105,7 @@ export const CAMPAIGN_INSIGHT_WIDGETS = [
     {
       widgetId: "hard-to-fill-prediction-alert",
       widgetPosition: {
-      //   width: "20rem",
+        //   width: "20rem",
         height: 1,
       },
       Component: InsightPieChartWidget,
@@ -115,7 +115,7 @@ export const CAMPAIGN_INSIGHT_WIDGETS = [
     {
       widgetId: "cross-division-budget-optimization",
       widgetPosition: {
-         // width: "20rem",
+        // width: "20rem",
         height: 1,
       },
       Component: InsightBarChartWidget,
@@ -125,7 +125,7 @@ export const CAMPAIGN_INSIGHT_WIDGETS = [
     {
       widgetId: "active-campaign-performance-summary",
       widgetPosition: {
-         width: "50rem",
+        width: "50rem",
         height: 1,
       },
       Component: InsightBarChartWidget,
@@ -144,7 +144,7 @@ export const CAMPAIGN_TABLE_WIDGET = [
         height: 1,
       },
       Component: SimpleTableWidget,
-      data: CampaignBreakdownTableData
+      data: CampaignBreakdownTableData,
     },
   ],
 ];

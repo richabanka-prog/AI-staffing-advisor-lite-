@@ -18,7 +18,7 @@ const constructMiniChart = (data, config) => {
   if (!data?.length || !config) return null;
 
   const sortedData = [...data].sort(
-    (a, b) => new Date(a[config.dateKey]) - new Date(b[config.dateKey]),
+    (a, b) => new Date(a[config.dateKey]) - new Date(b[config.dateKey])
   );
 
   const isEmpty = sortedData.every((item) => !item[config.key]);
@@ -129,7 +129,7 @@ const calculateChange = (data, config) => {
   if (!data?.length || data.length < 2) return null;
 
   const sortedData = [...data].sort(
-    (a, b) => new Date(a[config.dateKey]) - new Date(b[config.dateKey]),
+    (a, b) => new Date(a[config.dateKey]) - new Date(b[config.dateKey])
   );
 
   // Get the latest value
@@ -163,9 +163,7 @@ const calculateChange = (data, config) => {
   })();
 
   const formattedDiff =
-    Math.abs(diff) < 1
-      ? Math.abs(diff).toFixed(1)
-      : Math.abs(Math.round(diff)).toString();
+    Math.abs(diff) < 1 ? Math.abs(diff).toFixed(1) : Math.abs(Math.round(diff)).toString();
 
   const compareValueString = () => {
     if (config.key === "Average Time to Fill(in days)") {
@@ -199,7 +197,7 @@ export const parseTrendStatList = ({ data, config }) => {
 
   // Sort by date
   const sortedData = [...currentData].sort(
-    (a, b) => new Date(a[config.dateKey]) - new Date(b[config.dateKey]),
+    (a, b) => new Date(a[config.dateKey]) - new Date(b[config.dateKey])
   );
 
   // Get the latest item for current values

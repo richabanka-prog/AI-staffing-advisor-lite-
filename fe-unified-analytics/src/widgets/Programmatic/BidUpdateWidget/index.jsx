@@ -11,7 +11,7 @@ import {
   CurrentCPALabel,
   CurrentCPAValue,
   Header,
-  StatsContainer
+  StatsContainer,
 } from "./styles";
 
 import Chart from "../../../components/common/Chart";
@@ -47,9 +47,7 @@ const BidUpdateWidget = ({
   return (
     <BidUpdateWidgetContainer>
       <Header>
-        {config?.showTitle && (
-          <Title text={config?.title || "Realtime Bid Updates"} />
-        )}
+        {config?.showTitle && <Title text={config?.title || "Realtime Bid Updates"} />}
         {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Body>
@@ -63,12 +61,13 @@ const BidUpdateWidget = ({
           <ChartContainer>
             <StatsContainer>
               <CurrentCPALabel>Current CPA</CurrentCPALabel>
-              <CurrentCPAValue>
-                {statsData?.currentCPA || "$48-$49"}
-              </CurrentCPAValue>
+              <CurrentCPAValue>{statsData?.currentCPA || "$48-$49"}</CurrentCPAValue>
               <ApplicationsContainer>
-                  <ApplicationsLabel>New applications</ApplicationsLabel>
-                  <ApplicationsChange>{statsData?.newApplications || "24"} <span>{statsData?.applicationsChange || "+4 from last bid"}</span></ApplicationsChange>
+                <ApplicationsLabel>New applications</ApplicationsLabel>
+                <ApplicationsChange>
+                  {statsData?.newApplications || "24"}{" "}
+                  <span>{statsData?.applicationsChange || "+4 from last bid"}</span>
+                </ApplicationsChange>
                 <ApplicationsProgress>
                   {statsData?.progress || "244/430 achieved"}
                 </ApplicationsProgress>
@@ -76,11 +75,7 @@ const BidUpdateWidget = ({
             </StatsContainer>
 
             {chartOptions && (
-              <Chart
-                options={chartOptions}
-                constructorType={"stockChart"}
-                key="stockChart"
-              />
+              <Chart options={chartOptions} constructorType={"stockChart"} key="stockChart" />
             )}
           </ChartContainer>
         )}

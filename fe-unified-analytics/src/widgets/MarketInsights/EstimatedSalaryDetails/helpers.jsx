@@ -1,4 +1,7 @@
-import { CHART_X_AXIS_LABEL_STYLES, CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
+import {
+  CHART_X_AXIS_LABEL_STYLES,
+  CURRENCY_SIGN_TO_KEY_MAP,
+} from "../../../constants/AppConstants";
 import { formatNumberThousandSeparated } from "../../../utils/helpers";
 
 export const constructChart = ({
@@ -6,13 +9,9 @@ export const constructChart = ({
   lowMarketCompensation,
   medianMarketCompensation,
   highMarketCompensation,
-  config
+  config,
 }) => {
-  const data = [
-    lowMarketCompensation,
-    medianMarketCompensation,
-    highMarketCompensation,
-  ];
+  const data = [lowMarketCompensation, medianMarketCompensation, highMarketCompensation];
 
   return {
     chart: {
@@ -20,10 +19,7 @@ export const constructChart = ({
       events: {
         load: function () {
           const extremeValuesObj = this.xAxis[0].getExtremes();
-          const maxValue =
-            medianMarketCompensation > data[2]
-              ? medianMarketCompensation
-              : data[2];
+          const maxValue = medianMarketCompensation > data[2] ? medianMarketCompensation : data[2];
           if (extremeValuesObj.dataMax < maxValue) {
             extremeValuesObj.max = maxValue * 1.1;
           }

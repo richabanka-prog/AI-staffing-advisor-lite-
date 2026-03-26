@@ -23,7 +23,7 @@ const RouterTab = ({
       search: urlSearchParams,
     });
     onTabChange(opt[displayKey]);
-  }
+  };
 
   return (
     <Tab

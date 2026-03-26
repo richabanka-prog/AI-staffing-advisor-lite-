@@ -14,9 +14,11 @@ import { getStats } from "./helper";
 import { useGlobalFiltersStore } from "../../stores/global";
 
 const EntityCountSummary = ({ entityCountData }) => {
-  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
-    globalFilters: state.globalFilters,
-  })))
+  const { globalFilters } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+    }))
+  );
 
   const stats = getStats({ globalFilters, entityCountData });
 
@@ -26,24 +28,20 @@ const EntityCountSummary = ({ entityCountData }) => {
 
   return (
     <EntityCountSummaryContainer>
-      {
-        stats?.map((statSectionData, index1) => (
-          <EntityCountSummaryContainerDiv key={JSON.stringify(statSectionData)}>
-            {statSectionData.list.map((stat, index2) => (
-              <EntityCountSummaryDiv
-                key={JSON.stringify(stat)}
-                className={index1 === 0 && index2 === 0 ? "first-child" : ""}
-              >
-                <EntityCountSummaryLabel>{stat.label}</EntityCountSummaryLabel>
-                <EntityCountSummaryValue>
-                  {stat.value.toLocaleString()}
-                </EntityCountSummaryValue>
-              </EntityCountSummaryDiv>
-            ))}
-            {index1 < stats?.length - 1 && <VerticalSeperator />}
-          </EntityCountSummaryContainerDiv>
-        ))
-      }
+      {stats?.map((statSectionData, index1) => (
+        <EntityCountSummaryContainerDiv key={JSON.stringify(statSectionData)}>
+          {statSectionData.list.map((stat, index2) => (
+            <EntityCountSummaryDiv
+              key={JSON.stringify(stat)}
+              className={index1 === 0 && index2 === 0 ? "first-child" : ""}
+            >
+              <EntityCountSummaryLabel>{stat.label}</EntityCountSummaryLabel>
+              <EntityCountSummaryValue>{stat.value.toLocaleString()}</EntityCountSummaryValue>
+            </EntityCountSummaryDiv>
+          ))}
+          {index1 < stats?.length - 1 && <VerticalSeperator />}
+        </EntityCountSummaryContainerDiv>
+      ))}
     </EntityCountSummaryContainer>
   );
 };

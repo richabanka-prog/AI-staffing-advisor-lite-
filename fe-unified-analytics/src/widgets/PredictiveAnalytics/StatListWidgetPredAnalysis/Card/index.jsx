@@ -82,10 +82,7 @@ const Card = ({
                   width={12}
                   style={{
                     color: "#718096",
-                    transform:
-                      changeIcon === "arrow-down-solid"
-                        ? "rotate(180deg)"
-                        : "none",
+                    transform: changeIcon === "arrow-down-solid" ? "rotate(180deg)" : "none",
                   }}
                 />
               )}

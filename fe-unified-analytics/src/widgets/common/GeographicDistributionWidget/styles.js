@@ -80,7 +80,7 @@ export const ContentContainer = styled.div`
   align-items: center;
   justify-content: space-evenly;
   gap: 2rem;
-`
+`;
 export const ChartContainer = styled.div``;
 
 export const TitleTextContainer = styled.div`
@@ -90,16 +90,16 @@ export const TitleTextContainer = styled.div`
 `;
 
 export const Banner = styled.div`
-  background: #E8EAF6;
+  background: #e8eaf6;
   border-radius: 0.5rem;
   padding: 4px 12px;
   display: flex;
   align-items: center;
   gap: 0.5rem;
   align-self: stretch;
-  color: #6B7280;
+  color: #6b7280;
   font-size: 0.8rem;
   font-weight: 400;
   line-height: 30px;
   flex: 1;
-`
+`;

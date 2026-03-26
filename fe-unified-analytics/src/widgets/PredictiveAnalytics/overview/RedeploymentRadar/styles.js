@@ -10,12 +10,12 @@ export const RedeploymentRadarContainer = styled.div`
   background: white;
   /* Remove overflow: hidden; to allow tooltips to show */
   border-radius: 12px;
-  outline: 1px #E2E8F0 solid;
+  outline: 1px #e2e8f0 solid;
   outline-offset: -1px;
   display: flex;
   flex-direction: column;
   gap: 20px;
-  position: relative;  /* Add this for tooltip positioning */
+  position: relative; /* Add this for tooltip positioning */
 `;
 
 export const HeaderSection = styled.div`
@@ -25,7 +25,7 @@ export const HeaderSection = styled.div`
 `;
 
 export const Title = styled.span`
-  color: #1A202C;
+  color: #1a202c;
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
@@ -40,7 +40,7 @@ export const Subtitle = styled.span`
 
 export const TabsContainer = styled.div`
   align-self: stretch;
-  border-bottom: 1px #E2E8F0 solid;
+  border-bottom: 1px #e2e8f0 solid;
   display: flex;
   gap: 32px;
 `;
@@ -51,15 +51,15 @@ export const Tab = styled.button`
   background: none;
   border: none;
   cursor: pointer;
-  color: ${props => props.active ? '#303F9F' : '#3D4759'};
+  color: ${(props) => (props.active ? "#303F9F" : "#3D4759")};
   font-size: 14px;
-  font-weight: ${props => props.active ? '600' : '400'};
+  font-weight: ${(props) => (props.active ? "600" : "400")};
   line-height: 20px;
-  border-bottom: ${props => props.active ? '2px solid #303F9F' : 'none'};
+  border-bottom: ${(props) => (props.active ? "2px solid #303F9F" : "none")};
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: ${props => props.active ? '10px' : '4px'};
+  gap: ${(props) => (props.active ? "10px" : "4px")};
 `;
 
 export const ContentArea = styled.div`
@@ -80,7 +80,7 @@ export const RedeploymentList = styled.div`
 export const RedeploymentCard = styled.div`
   background: white;
   border-radius: 8px;
-  outline: 1px #E2E8F0 solid;
+  outline: 1px #e2e8f0 solid;
   outline-offset: -1px;
   display: flex;
   flex-direction: column;
@@ -94,7 +94,7 @@ export const CardHeader = styled.div`
 `;
 
 export const EmployeeName = styled.span`
-  color: #1A202C;
+  color: #1a202c;
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
@@ -120,14 +120,14 @@ export const EndDateLabel = styled.span`
 `;
 
 export const EndDateValue = styled.span`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
 `;
 
 export const DaysLeft = styled.span`
-  color: ${props => props.urgent ? '#D32F2F' : '#1A202C'};
+  color: ${(props) => (props.urgent ? "#D32F2F" : "#1A202C")};
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -138,7 +138,7 @@ export const CardDetails = styled.div`
   padding-bottom: 16px;
   padding-left: 16px;
   padding-right: 16px;
-  background: #F7FAFC;
+  background: #f7fafc;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -147,7 +147,7 @@ export const CardDetails = styled.div`
 
 export const SectionContainer = styled.div`
   flex: 1;
-  min-width: 0;  /* Allow flex item to shrink below content size */
+  min-width: 0; /* Allow flex item to shrink below content size */
   max-width: 300px;
   display: flex;
   flex-direction: column;
@@ -168,7 +168,7 @@ export const RoleLabel = styled.span`
 `;
 
 export const RoleTitle = styled.span`
-  color: #1A202C;
+  color: #1a202c;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -203,7 +203,7 @@ export const Separator = styled.div`
 `;
 
 export const RecruiterInfo = styled.span`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -240,13 +240,13 @@ export const AssignmentEndHeader = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px #E2E8F0 solid;
+  border-bottom: 1px #e2e8f0 solid;
   margin-bottom: 8px;
 `;
 
 export const HeaderColumn = styled.div`
   display: flex;
-  justify-content: ${props => props.align === 'end' ? 'flex-end' : 'flex-start'};
+  justify-content: ${(props) => (props.align === "end" ? "flex-end" : "flex-start")};
   align-items: center;
   gap: 4px;
 `;
@@ -267,14 +267,14 @@ export const AssignmentEndList = styled.div`
 export const AssignmentEndCard = styled.div`
   background: white;
   border-radius: 8px;
-  outline: 1px #E2E8F0 solid;
+  outline: 1px #e2e8f0 solid;
   outline-offset: -1px;
   display: flex;
   flex-direction: column;
 `;
 
 export const AssignmentEndRow = styled.div`
-  padding:16px;
+  padding: 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -320,33 +320,32 @@ export const DaysLeftColumn = styled.div`
 `;
 
 export const ColumnValue = styled.span`
-  color: ${props => props.urgent ? '#D32F2F' : props.color || '#3D4759'};
-  font-size: ${props => props.fontSize || '14px'};
-  font-weight: ${props => props.fontWeight || '500'};
+  color: ${(props) => (props.urgent ? "#D32F2F" : props.color || "#3D4759")};
+  font-size: ${(props) => props.fontSize || "14px"};
+  font-weight: ${(props) => props.fontWeight || "500"};
   line-height: 20px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 `;
 
-
 export const AssignmentEndDetails = styled.div`
   padding-top: 12px;
   padding-bottom: 16px;
   padding-left: 16px;
   padding-right: 16px;
-  border-top: 1px dashed #E2E8F0;
+  border-top: 1px dashed #e2e8f0;
   display: flex;
   flex-direction: column;
   gap: 4px;
 `;
 
 export const CurrentRoleTitle = styled.span`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  
+
   span {
     color: #718096;
     font-weight: 400;
@@ -374,13 +373,12 @@ export const EmptyStateContainer = styled.div`
   flex: 1;
 `;
 export const ColumnValueCategory = styled.span`
-  color: ${props => props.urgent ? '#D32F2F' : props.color || '#3D4759'};
-  font-size: ${props => props.fontSize || '14px'};
-  font-weight: ${props => props.fontWeight || '500'};
+  color: ${(props) => (props.urgent ? "#D32F2F" : props.color || "#3D4759")};
+  font-size: ${(props) => props.fontSize || "14px"};
+  font-weight: ${(props) => props.fontWeight || "500"};
   line-height: 20px;
   word-wrap: break-word;
   overflow-wrap: break-word;
   max-width: 120px;
   /* Remove: white-space: nowrap; overflow: hidden; text-overflow: ellipsis; */
 `;
-

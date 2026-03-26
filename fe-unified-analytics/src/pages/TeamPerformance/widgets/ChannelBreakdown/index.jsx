@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import Highcharts from 'highcharts';
-import HighchartsReact from 'highcharts-react-official';
+import React, { useState } from "react";
+import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import {
@@ -14,12 +14,12 @@ import {
   LegendText,
   InsightBox,
   InsightText,
-} from './styles';
+} from "./styles";
 
-import Dropdown from '../../../../components/common/Dropdown';
-import Title from '../../../../components/common/Title';
-import Icon from '../../../../components/common/Icon';
-import ChartTooltip from '../../../../components/common/ChartTooltip';
+import Dropdown from "../../../../components/common/Dropdown";
+import Title from "../../../../components/common/Title";
+import Icon from "../../../../components/common/Icon";
+import ChartTooltip from "../../../../components/common/ChartTooltip";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -27,31 +27,25 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
-const COLORS = [
-  '#525DC2',
-  '#7CE0F0',
-  '#85CB8B',
-  '#7681E8',
-  '#649EF5'
-];
+const COLORS = ["#525DC2", "#7CE0F0", "#85CB8B", "#7681E8", "#649EF5"];
 
 const ChannelBreakdown = ({ data }) => {
   const [selectedMetric, setSelectedMetric] = useState({ key: "Sourced", display: "Sourced" });
 
   const chartOptions = {
     chart: {
-      type: 'pie',
+      type: "pie",
       height: 220,
       width: 220,
-      backgroundColor: 'transparent',
+      backgroundColor: "transparent",
     },
     title: {
-      text: '',
+      text: "",
     },
     plotOptions: {
       pie: {
         allowPointSelect: false,
-        cursor: 'pointer',
+        cursor: "pointer",
         dataLabels: {
           enabled: false,
         },
@@ -64,15 +58,17 @@ const ChannelBreakdown = ({ data }) => {
         },
       },
     },
-    series: [{
-      name: selectedMetric.display,
-      colorByPoint: true,
-      data: Object.entries(data[selectedMetric.key]).map(([key, value], index) => ({
-        name: key,
-        y: value,
-        color: COLORS[index % COLORS.length],
-      })),
-    }],
+    series: [
+      {
+        name: selectedMetric.display,
+        colorByPoint: true,
+        data: Object.entries(data[selectedMetric.key]).map(([key, value], index) => ({
+          name: key,
+          y: value,
+          color: COLORS[index % COLORS.length],
+        })),
+      },
+    ],
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
@@ -110,24 +106,21 @@ const ChannelBreakdown = ({ data }) => {
       </Header>
       <Content>
         <ChartContainer>
-          <HighchartsReact
-            highcharts={Highcharts}
-            options={chartOptions}
-          />
+          <HighchartsReact highcharts={Highcharts} options={chartOptions} />
           <Legend>
             {Object.entries(data[selectedMetric.key]).map(([key, value], index) => (
               <LegendItem key={index}>
                 <LegendColor color={COLORS[index % COLORS.length]} />
-                <LegendText>{key} ({value}%)</LegendText>
+                <LegendText>
+                  {key} ({value}%)
+                </LegendText>
               </LegendItem>
             ))}
           </Legend>
         </ChartContainer>
         <InsightBox>
           <Icon name="ai" />
-          <InsightText>
-            {data.insight}
-          </InsightText>
+          <InsightText>{data.insight}</InsightText>
         </InsightBox>
       </Content>
     </Container>

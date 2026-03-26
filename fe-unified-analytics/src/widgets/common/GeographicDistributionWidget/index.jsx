@@ -50,7 +50,7 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   right: "auto",
   maxHeight: "30vh",
   zIndex: 3,
-  minWidth: "7rem"
+  minWidth: "7rem",
 };
 
 const GeographicDistributionWidget = ({
@@ -59,7 +59,7 @@ const GeographicDistributionWidget = ({
   filters,
   onFilterChange,
   onDownload,
-  onDetailedInisights
+  onDetailedInisights,
 }) => {
   const [selection, setSelection] = useState({
     metric: null,
@@ -71,18 +71,17 @@ const GeographicDistributionWidget = ({
 
   const filteredData = useMemo(() => {
     if (!config || !data?.length) return [];
-    const filtered = parseRawData(data, config)
+    const filtered = parseRawData(data, config);
     return filtered;
   }, [data, config]);
 
   const countriesList = useMemo(() => {
     if (!config || !filteredData?.length) return [];
-    return getCountriesList(filteredData, config)
+    return getCountriesList(filteredData, config);
   }, [filteredData, config]);
 
-
   const handleFilterChange = (opt, type = "metric") => {
-    setSelection(sf => ({ ...sf, [type]: opt }));
+    setSelection((sf) => ({ ...sf, [type]: opt }));
     setChartOptions(null);
     Mixpanel.trackEvent("Geographic Distribution Option selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
@@ -100,7 +99,7 @@ const GeographicDistributionWidget = ({
         const payload = {
           [config.countryFilterUpdateKey]: option.display,
         };
-        setSelection(sf => ({ ...sf, country: option }));
+        setSelection((sf) => ({ ...sf, country: option }));
         toggleCountryDropdown(false);
         setChartOptions(null);
         onFilterChange(payload);
@@ -112,9 +111,7 @@ const GeographicDistributionWidget = ({
     if (!!config?.countryFilter && !!countriesList?.length) {
       if (countriesList.length > MAX_COUNTRIES) {
         if (
-          !!countriesList
-            .slice(MAX_COUNTRIES)
-            .find((item) => item.key === selection?.country?.key)
+          !!countriesList.slice(MAX_COUNTRIES).find((item) => item.key === selection?.country?.key)
         ) {
           const slice = countriesList.slice(0, MAX_COUNTRIES - 1);
           const option = countriesList
@@ -131,11 +128,7 @@ const GeographicDistributionWidget = ({
   }, [countriesList, !!config?.countryFilter, selection?.country]);
 
   const dropdownOptions = useMemo(() => {
-    if (
-      !!config?.countryFilter &&
-      !!countriesList?.length &&
-      !!selection?.country
-    ) {
+    if (!!config?.countryFilter && !!countriesList?.length && !!selection?.country) {
       const slice = countriesList.slice(0, MAX_COUNTRIES - 1);
       if (!!slice.find((item) => item.key === selection?.country?.key)) {
         return countriesList.slice(MAX_COUNTRIES);
@@ -150,7 +143,7 @@ const GeographicDistributionWidget = ({
 
   useEffect(() => {
     if (config?.options?.length && !selection?.metric) {
-      setSelection(sf => ({ ...sf, metric: config?.options[0] }));
+      setSelection((sf) => ({ ...sf, metric: config?.options[0] }));
     }
   }, [config?.options, selection?.metric, JSON.stringify(filters)]);
 
@@ -158,7 +151,7 @@ const GeographicDistributionWidget = ({
     if (!selection?.country) {
       if (!!countriesList?.length && !!config) {
         const defaultCountry = getDefaultCountry(countriesList, filters);
-        setSelection(sf => ({ ...sf, country: defaultCountry }));
+        setSelection((sf) => ({ ...sf, country: defaultCountry }));
         if (config.countryFilter) {
           onFilterChange({
             [config.countryFilterUpdateKey]: defaultCountry.display,
@@ -187,74 +180,75 @@ const GeographicDistributionWidget = ({
         setChartOptions(null);
       }
     };
-    if (
-      filteredData?.length &&
-      !!config &&
-      !!selection?.country &&
-      !chartOptions
-    ) {
+    if (filteredData?.length && !!config && !!selection?.country && !chartOptions) {
       get();
     }
   }, [filteredData, config, selection, chartOptions, JSON.stringify(filters)]);
 
-  const bannerText = getBannerText({ data, config, metricFilter: selection?.metric, countryFilter: selection?.country });
+  const bannerText = getBannerText({
+    data,
+    config,
+    metricFilter: selection?.metric,
+    countryFilter: selection?.country,
+  });
 
   return (
     <GeographicDistributionContainer>
       <Header>
-        {
-          (!!config?.showTitle || !!config?.optionSelection || !!config?.countrySelection) && (
-            <TitleContainer>
-              <TitleTextContainer>
-                {
-                  !!config?.showTitle && <Title text={config?.title || ""} />
-                }
-                {
-                  !!config?.infoText && (
-                    <InfoPopup text={config?.infoText || ""} />
-                  )
-                }
-              </TitleTextContainer>
-              {
-                !!config?.optionSelection && (
-                  <Dropdown
-                    idKey="display"
-                    valueKey="display"
-                    options={config?.options}
-                    selected={selection?.metric}
-                    onChange={(option) => handleFilterChange(option, "metric")}
-                    customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                    dropdownButtonStyle={{ minWidth: "7rem" }}
-                  />
-                )
-              }
-              {
-                !!config?.countrySelection &&
-                (!!countriesList?.length ? (
-                  <Dropdown
-                    idKey="display"
-                    valueKey="display"
-                    options={countriesList}
-                    selected={selection?.country}
-                    onChange={(option) => handleFilterChange(option, "country")}
-                    customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                    style={{ zIndex: 3 }}
-                  />
-                ) : selection?.country && !!selection?.country?.display ? (
-                  <span className="Demographic__label">
-                    {selection?.country?.display}
-                  </span>
-                ) : null)
-              }
-            </TitleContainer>
-          )
-        }
-        {
-          (!!config?.countryFilter && !!countryOptions.length && !!selection?.country) && (
-            <CountryFilterContainer>
-              <TabFilter
-                options={countryOptions}
-                selected={isCountryDropdownOpen ? MORE_OPTION : selection?.country}
+        {(!!config?.showTitle || !!config?.optionSelection || !!config?.countrySelection) && (
+          <TitleContainer>
+            <TitleTextContainer>
+              {!!config?.showTitle && <Title text={config?.title || ""} />}
+              {!!config?.infoText && <InfoPopup text={config?.infoText || ""} />}
+            </TitleTextContainer>
+            {!!config?.optionSelection && (
+              <Dropdown
+                idKey="display"
+                valueKey="display"
+                options={config?.options}
+                selected={selection?.metric}
+                onChange={(option) => handleFilterChange(option, "metric")}
+                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                dropdownButtonStyle={{ minWidth: "7rem" }}
+              />
+            )}
+            {!!config?.countrySelection &&
+              (!!countriesList?.length ? (
+                <Dropdown
+                  idKey="display"
+                  valueKey="display"
+                  options={countriesList}
+                  selected={selection?.country}
+                  onChange={(option) => handleFilterChange(option, "country")}
+                  customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                  style={{ zIndex: 3 }}
+                />
+              ) : selection?.country && !!selection?.country?.display ? (
+                <span className="Demographic__label">{selection?.country?.display}</span>
+              ) : null)}
+          </TitleContainer>
+        )}
+        {!!config?.countryFilter && !!countryOptions.length && !!selection?.country && (
+          <CountryFilterContainer>
+            <TabFilter
+              options={countryOptions}
+              selected={isCountryDropdownOpen ? MORE_OPTION : selection?.country}
+              onChange={(option) => {
+                onCountryFilterChange(option);
+                Mixpanel.trackEvent("Geographic Distribution Option selected", {
+                  [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+                  [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                  [MIXPANEL_ATTRIBUTES_KEY.COUNTRY_SELECTED]: option?.display,
+                });
+              }}
+            />
+            {isCountryDropdownOpen && (
+              <Dropdown
+                idKey="key"
+                valueKey="display"
+                showSelected={false}
+                isOpen
+                options={dropdownOptions}
                 onChange={(option) => {
                   onCountryFilterChange(option);
                   Mixpanel.trackEvent("Geographic Distribution Option selected", {
@@ -263,100 +257,69 @@ const GeographicDistributionWidget = ({
                     [MIXPANEL_ATTRIBUTES_KEY.COUNTRY_SELECTED]: option?.display,
                   });
                 }}
+                onClose={() => toggleCountryDropdown(false)}
+                customOptionsContainerStyle={{
+                  ...CUSTOM_OPTIONS_CONTAINER_STYLE,
+                  minWidth: "7rem",
+                  right: "1rem",
+                  maxWidth: "10rem",
+                  left: "auto",
+                }}
+                customOptionStyle={{
+                  padding: "1rem 0.8rem",
+                }}
               />
-              {
-                isCountryDropdownOpen && (
-                  <Dropdown
-                    idKey="key"
-                    valueKey="display"
-                    showSelected={false}
-                    isOpen
-                    options={dropdownOptions}
-                    onChange={(option) => {
-                      onCountryFilterChange(option);
-                      Mixpanel.trackEvent("Geographic Distribution Option selected", {
-                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-                        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
-                        [MIXPANEL_ATTRIBUTES_KEY.COUNTRY_SELECTED]: option?.display,
-                      });
-                    }}
-                    onClose={() => toggleCountryDropdown(false)}
-                    customOptionsContainerStyle={{
-                      ...CUSTOM_OPTIONS_CONTAINER_STYLE,
-                      minWidth: "7rem",
-                      right: "1rem",
-                      maxWidth: "10rem",
-                      left: "auto",
-                    }}
-                    customOptionStyle={{
-                      padding: "1rem 0.8rem",
-                    }}
-                  />
-                )
-              }
-            </CountryFilterContainer>
-          )}
-        {
-          (!!onDownload) && (
-            <WidgetDownload onDownload={onDownload} />
-          )
-        }
+            )}
+          </CountryFilterContainer>
+        )}
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Body>
-        {
-          isLoading && (
-            <EmptyContainer>
-              <Loader />
-            </EmptyContainer>
-          )
-        }
-        {
-          (!filteredData?.length || (!isLoading && !chartOptions)) && <WidgetEmptyState />
-        }
-        {
-          (!!chartOptions && !isLoading && !!filteredData?.length) && (
-            !!config?.showLegends ? (
-              <ContentContainer>
-                <ChartContainer>
-                  <HighchartsReact
-                    highcharts={Highcharts}
-                    options={chartOptions}
-                    constructorType={"mapChart"}
-                    key="mapChart"
-                  />
-                </ChartContainer>
-                <Legends
-                  data={data}
-                  config={config}
-                  countryFilter={selection?.country}
-                  metricFilter={selection?.metric}
+        {isLoading && (
+          <EmptyContainer>
+            <Loader />
+          </EmptyContainer>
+        )}
+        {(!filteredData?.length || (!isLoading && !chartOptions)) && <WidgetEmptyState />}
+        {!!chartOptions &&
+          !isLoading &&
+          !!filteredData?.length &&
+          (!!config?.showLegends ? (
+            <ContentContainer>
+              <ChartContainer>
+                <HighchartsReact
+                  highcharts={Highcharts}
+                  options={chartOptions}
+                  constructorType={"mapChart"}
+                  key="mapChart"
                 />
-              </ContentContainer>
-            ) : (
-              <HighchartsReact
-                highcharts={Highcharts}
-                options={chartOptions}
-                constructorType={"mapChart"}
-                key="mapChart"
+              </ChartContainer>
+              <Legends
+                data={data}
+                config={config}
+                countryFilter={selection?.country}
+                metricFilter={selection?.metric}
               />
-            )
-          )
-        }
+            </ContentContainer>
+          ) : (
+            <HighchartsReact
+              highcharts={Highcharts}
+              options={chartOptions}
+              constructorType={"mapChart"}
+              key="mapChart"
+            />
+          ))}
       </Body>
       <Footer>
-        {
-          !!config?.showBanner && bannerText && (
-            <Banner>
-              <Icon name="info" alt="info" />
-              {bannerText}
-            </Banner>
-          )
-        }
-        {
-          (config?.viewMore && !!chartOptions && !isLoading && !!data?.length) && (
-            <DetailedInsightsLink onClick={() => onDetailedInisights()} />
-          )
-        }
+        {!!config?.showBanner && bannerText && (
+          <Banner>
+            <Icon name="info" alt="info" />
+            {bannerText}
+          </Banner>
+        )}
+        {config?.viewMore && !!chartOptions && !isLoading && !!data?.length && (
+          <DetailedInsightsLink onClick={() => onDetailedInisights()} />
+        )}
       </Footer>
     </GeographicDistributionContainer>
   );

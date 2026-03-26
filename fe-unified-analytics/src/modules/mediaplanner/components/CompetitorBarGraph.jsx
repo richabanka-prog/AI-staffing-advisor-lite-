@@ -11,13 +11,7 @@ const CompetitorBarGraph = ({ data }) => {
 
   // If data exists, proceed with the original component
   const competitorCatgeories = Object.keys(data ?? {});
-  const bargraphColors = [
-    "#7681E8",
-    "#82B2F9",
-    "#59CEE0",
-    "#85CB8B",
-    "#FFC296",
-  ];
+  const bargraphColors = ["#7681E8", "#82B2F9", "#59CEE0", "#85CB8B", "#FFC296"];
 
   // Function to truncate long names
   const truncateName = (name, maxLength = 20) => {
@@ -27,9 +21,7 @@ const CompetitorBarGraph = ({ data }) => {
   };
 
   // Create truncated categories for display
-  const truncatedCategories = competitorCatgeories.map((name) =>
-    truncateName(name)
-  );
+  const truncatedCategories = competitorCatgeories.map((name) => truncateName(name));
 
   const plotSeriesData = competitorCatgeories?.map((key, index) => ({
     y: data[key],

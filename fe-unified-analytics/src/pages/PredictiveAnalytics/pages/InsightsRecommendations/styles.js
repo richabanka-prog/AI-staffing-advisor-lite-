@@ -56,7 +56,9 @@ export const Tab = styled.button`
   // border-radius: 100px;
   // border: 1px solid #E2E8F0;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
   white-space: nowrap;
   border: none;
   ${({ selected }) =>

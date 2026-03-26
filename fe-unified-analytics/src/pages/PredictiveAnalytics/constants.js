@@ -139,5 +139,5 @@ export const INSIGHT_TAG_MAP = {
     color: "#D32F2F",
     label: "Focus area",
     iconSvg: "FocusArea",
-  }
+  },
 };

@@ -37,11 +37,7 @@ export const buildQueryKey = ({ filters }) => {
   // Add hiring funnel specific filters to query key (so React Query detects changes)
 
   hiringFunnelFilters.forEach((filterKey) => {
-    if (
-      filters[filterKey] &&
-      filters[filterKey] !== null &&
-      filters[filterKey] !== undefined
-    ) {
+    if (filters[filterKey] && filters[filterKey] !== null && filters[filterKey] !== undefined) {
       filterMap[filterKey] = filters[filterKey];
     }
   });
@@ -76,17 +72,12 @@ export const buildPayload = ({ filters }) => {
   // ];
 
   hiringFunnelFilters.forEach((filterKey) => {
-    if (
-      filters[filterKey] &&
-      filters[filterKey] !== null &&
-      filters[filterKey] !== undefined
-    ) {
+    if (filters[filterKey] && filters[filterKey] !== null && filters[filterKey] !== undefined) {
       if (filterKey === "recruiterId") {
         filterMap["recruiter"] = filters[filterKey];
       } else {
         filterMap[filterKey] = filters[filterKey];
       }
-
     }
   });
 
@@ -150,9 +141,7 @@ export const CONFIG = {
       display: "Non sponsored",
     },
   ],
-  filterTargets: [
-    { globalKey: "sourceAndFunnelSourceType", localKey: "source" },
-  ],
+  filterTargets: [{ globalKey: "sourceAndFunnelSourceType", localKey: "source" }],
   sourceUpdateKey: "sourceAndFunnelSourceType",
 };
 

@@ -3,12 +3,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getYAxisLabel } from "../../../../../utils/helpers";
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  formatUAData,
+  getYAxisLabel,
+} from "../../../../../utils/helpers";
 
-export const constructChart = ({
-  data,
-  config,
-}) => {
+export const constructChart = ({ data, config }) => {
   if (!data?.length || !config) return null;
   const lineSeries = config?.series.find((option) => option.type === "line");
   const columnSeries = config?.series.find((option) => option.type === "column");
@@ -76,10 +77,7 @@ export const constructChart = ({
         ];
 
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={categoryName}
-            multiSeriesList={multiSeriesList}
-          />
+          <ChartTooltip title={categoryName} multiSeriesList={multiSeriesList} />
         );
       },
     },
@@ -132,14 +130,11 @@ export const constructChart = ({
           },
           formatter: function () {
             const val = this.value;
-            return formatNumberThousandSeparatedWithoutCurrency(
-              val,
-              "compact"
-            );
+            return formatNumberThousandSeparatedWithoutCurrency(val, "compact");
           },
         },
         opposite: true,
-      }
+      },
     ],
     legend: {
       enabled: false,

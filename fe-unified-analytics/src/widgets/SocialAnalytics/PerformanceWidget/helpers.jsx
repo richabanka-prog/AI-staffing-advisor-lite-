@@ -3,7 +3,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  formatUAData,
+  getCurrencyKey,
+  getYAxisLabel,
+} from "../../../utils/helpers";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 import { Legend, LegendLabel } from "./styles";
 import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
@@ -26,18 +31,18 @@ const LINE_COLOR = "#30388D80";
 export const TIME_OPTIONS = [
   { key: "day", display: "Daily" },
   { key: "week", display: "Weekly" },
-  { key: "month", display: "Monthly" }
-]
+  { key: "month", display: "Monthly" },
+];
 
 export const ALL_CAMPAIGNS_OPTION = {
   display: "All Campaigns",
-  value: ""
-}
+  value: "",
+};
 
 export const ALL_PLATFORMS_OPTION = {
   display: "All Platforms",
-  value: ""
-}
+  value: "",
+};
 
 export const getLegendOption = (selectedOptions) => {
   if (!selectedOptions || !Array.isArray(selectedOptions) || selectedOptions.length < 2) {
@@ -81,48 +86,42 @@ export const getLegend = (key1, key2) => {
 export const TAB_OPTIONS = [
   {
     key: "campaign",
-    display: "Campaign"
+    display: "Campaign",
   },
   {
     key: "platform",
-    display: "Platform"
-  }
-]
+    display: "Platform",
+  },
+];
 
 export const normaliseData = ({ data, filters }) => {
   if (!filters?.length) return data;
-  if (!filters.find(f => f?.type === "percentage")) return data;
-  const percentageFilters = filters.filter(f => f?.type === "percentage")
-  return data.map(item => {
-    percentageFilters.forEach(filter => {
-      item[`${filter?.metricKey}_converted`] = +item[filter?.metricKey]?.split("%")?.[0] || 0
-    })
-    return item
-  })
-}
+  if (!filters.find((f) => f?.type === "percentage")) return data;
+  const percentageFilters = filters.filter((f) => f?.type === "percentage");
+  return data.map((item) => {
+    percentageFilters.forEach((filter) => {
+      item[`${filter?.metricKey}_converted`] = +item[filter?.metricKey]?.split("%")?.[0] || 0;
+    });
+    return item;
+  });
+};
 
 export const getFilteredData = ({ data, selectedTab, campaignOptionSelected }) => {
   if (!campaignOptionSelected || !selectedTab) return data;
   if (!!campaignOptionSelected?.value) {
     return data.filter((item) => item?.[selectedTab?.display] === campaignOptionSelected?.value);
   }
-  return data.filter(item => !item?.[selectedTab?.display]);
-}
+  return data.filter((item) => !item?.[selectedTab?.display]);
+};
 
 const isDataNull = (data, key) => {
   return data.every((item) => item[key] === null);
 };
 
-export const constructChart = ({
-  data,
-  config,
-  selectedOption,
-  filters,
-  timeFilter,
-}) => {
+export const constructChart = ({ data, config, selectedOption, filters, timeFilter }) => {
   const [valueKey1, valueKey2] = selectedOption.map((option) => option.metricKey);
   const [displayKey1, displayKey2] = selectedOption.map((option) => option.display);
-  const [type1, type2] = selectedOption.map((option) => option?.type)
+  const [type1, type2] = selectedOption.map((option) => option?.type);
 
   if (
     (!!valueKey1 && isDataNull(data, valueKey1)) ||
@@ -131,7 +130,7 @@ export const constructChart = ({
     return null;
   }
 
-  const dateKey = timeFilter?.display || "Daily"
+  const dateKey = timeFilter?.display || "Daily";
 
   const sortedData = data.sort((a, b) =>
     config?.xAxisKeyType === "date"
@@ -139,7 +138,7 @@ export const constructChart = ({
       : a[dateKey] - b[dateKey]
   );
 
-  const weekStart = parseInt(filters?.weekStartDay || 1)
+  const weekStart = parseInt(filters?.weekStartDay || 1);
 
   let series = [];
 
@@ -196,7 +195,9 @@ export const constructChart = ({
       shared: true,
       formatter: function () {
         const formattedDate =
-          config?.xAxisKeyType === "date" ? formatDateWithTimeFilter({ value: this.x, timeFilter, weekStartDay: weekStart }) : this.key;
+          config?.xAxisKeyType === "date"
+            ? formatDateWithTimeFilter({ value: this.x, timeFilter, weekStartDay: weekStart })
+            : this.key;
         const value1 = Number(this.y.toFixed(2));
         const key = this.series.name === displayKey1 ? valueKey2 : valueKey1;
         const value2 =
@@ -230,10 +231,7 @@ export const constructChart = ({
         ];
 
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={formattedDate}
-            multiSeriesList={multiSeriesList}
-          />
+          <ChartTooltip title={formattedDate} multiSeriesList={multiSeriesList} />
         );
       },
     },
@@ -260,7 +258,12 @@ export const constructChart = ({
               });
               return `${day} ${month}`;
             }
-            return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html", weekStartDay: weekStart });
+            return formatDateWithTimeFilter({
+              value: this.value,
+              timeFilter,
+              returnType: "html",
+              weekStartDay: weekStart,
+            });
           },
         },
       },
@@ -278,28 +281,28 @@ export const constructChart = ({
           formatter: function () {
             const val = this.value;
             return formatNumberThousandSeparatedWithoutCurrency(val, "compact");
-          }
+          },
         },
       },
       ...(!!displayKey2
         ? [
-          {
-            min: 0,
-            title: {
-              text: getYAxisLabel(displayKey2, currencyKey),
-            },
-            labels: {
-              style: {
-                color: "#777777",
+            {
+              min: 0,
+              title: {
+                text: getYAxisLabel(displayKey2, currencyKey),
               },
-              formatter: function () {
-                const val = this.value;
-                return formatNumberThousandSeparatedWithoutCurrency(val, "compact");
+              labels: {
+                style: {
+                  color: "#777777",
+                },
+                formatter: function () {
+                  const val = this.value;
+                  return formatNumberThousandSeparatedWithoutCurrency(val, "compact");
+                },
               },
+              opposite: true,
             },
-            opposite: true,
-          },
-        ]
+          ]
         : []),
     ],
     legend: {
@@ -310,7 +313,7 @@ export const constructChart = ({
       series: {
         lineWidth: 1,
         borderRadius: {
-          radius: 5
+          radius: 5,
         },
         states: {
           inactive: {

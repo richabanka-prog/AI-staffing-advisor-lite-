@@ -8,7 +8,7 @@ export const HiringFunnelContainer = styled.div`
   padding: 1rem 1.5rem;
   display: flex;
   flex-direction: column;
-  /* gap: ${props => props.isEmpty ? "0" : "1.5rem"}; */
+  /* gap: ${(props) => (props.isEmpty ? "0" : "1.5rem")}; */
   height: 100%;
   flex: 1;
 `;
@@ -41,7 +41,7 @@ export const InfoContainer = styled.div`
 export const InfoValue = styled.span`
   font-size: 18px;
   font-weight: 600;
-  color: #252F3F;
+  color: #252f3f;
 `;
 export const Content = styled.div`
   display: flex;
@@ -87,14 +87,14 @@ export const StatContainer = styled.div`
 export const Value = styled.span`
   font-size: 14px;
   font-weight: 600;
-  color: #252F3F;
+  color: #252f3f;
   width: max-content;
   white-space: nowrap;
 `;
 export const Stat = styled.span`
   font-size: 12px;
   font-weight: 400;
-  color: #6B7280;
+  color: #6b7280;
   white-space: nowrap;
   width: max-content;
 `;
@@ -144,19 +144,19 @@ export const MetricLabel = styled.div`
   font-weight: 500;
   font-size: 12px;
   line-height: 1.5;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const MetricValue = styled.div`
   font-weight: 600;
   font-size: 18px;
   line-height: 1.56;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const Separator = styled.div`
   height: 100%;
-  background-color: #E0E0E0;
+  background-color: #e0e0e0;
   width: 1px;
 `;
 
@@ -170,10 +170,10 @@ export const WidgetHeaderContainer = styled.div`
   ${CheckboxContainer} {
     gap: 0;
     font-size: 16px;
-    font-family: 'San Francisco';
+    font-family: "San Francisco";
 
     span {
-      color: ${props => props.funnel ? "#303F9F" : "initial"} !important;
+      color: ${(props) => (props.funnel ? "#303F9F" : "initial")} !important;
       font-weight: 500;
     }
   }
@@ -202,12 +202,12 @@ export const DropdownLegend = styled.span`
   .l1 {
     width: 0.8rem;
     height: 0.4rem;
-    background-color: #6E78D9;
+    background-color: #6e78d9;
   }
   .l2 {
     width: 0.8rem;
     height: 0.1rem;
-    background-color: #30388D80;
+    background-color: #30388d80;
   }
 `;
 export const DropdownLegendContainer = styled.div`
@@ -238,7 +238,7 @@ export const TabsContainer = styled.div`
 export const Divider = styled.div`
   width: 100%;
   height: 1px;
-  background-color: #E0E0E0;
+  background-color: #e0e0e0;
 `;
 
 export const IContainer = styled.div`

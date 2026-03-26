@@ -16,11 +16,7 @@ import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { parseData } from "./helpers";
 
-const StatListWithBreakupChartWidget = ({
-  data,
-  config,
-  onDownload
-}) => {
+const StatListWithBreakupChartWidget = ({ data, config, onDownload }) => {
   const breakupData = useMemo(() => parseData(data, config), [data, config]);
 
   const orientation = config?.orientation || "vertical";
@@ -29,37 +25,25 @@ const StatListWithBreakupChartWidget = ({
     <StatListWithBreakupChartWidgetContainer isEmpty={!data?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {
-          (!!onDownload) && (
-            <WidgetDownload onDownload={onDownload} />
-          )
-        }
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Body orientation={orientation}>
-        {
-          !!breakupData?.length && (
-            <>
-              {
-                breakupData.map(item => (
-                  <StatsContainer key={item.label}>
-                    <StatTitle>{item.label}</StatTitle>
-                    <StatValue>{item.value}</StatValue>
-                    <HorizontalBreakupChart
-                      breakup={item.breakup}
-                      colors={config.colors}
-                      horizontalBreakupChartContainerStyle={{ paddingTop: "5rem" }}
-                    />
-                  </StatsContainer>
-                ))
-              }
-            </>
-          )
-        }
-        {
-          (!data?.length || !breakupData?.length) && (
-            <WidgetEmptyState />
-          )
-        }
+        {!!breakupData?.length && (
+          <>
+            {breakupData.map((item) => (
+              <StatsContainer key={item.label}>
+                <StatTitle>{item.label}</StatTitle>
+                <StatValue>{item.value}</StatValue>
+                <HorizontalBreakupChart
+                  breakup={item.breakup}
+                  colors={config.colors}
+                  horizontalBreakupChartContainerStyle={{ paddingTop: "5rem" }}
+                />
+              </StatsContainer>
+            ))}
+          </>
+        )}
+        {(!data?.length || !breakupData?.length) && <WidgetEmptyState />}
       </Body>
     </StatListWithBreakupChartWidgetContainer>
   );

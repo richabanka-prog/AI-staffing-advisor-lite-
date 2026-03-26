@@ -8,7 +8,7 @@ export const PriorityActionsContainer = styled.div`
   background: white;
   overflow: hidden;
   border-radius: 12px;
-  outline: 1px #1976D2 solid;
+  outline: 1px #1976d2 solid;
   outline-offset: -1px;
   flex-direction: column;
   justify-content: flex-start;
@@ -45,7 +45,7 @@ export const HeaderLeft = styled.div`
 export const AIIconContainer = styled.div`
   display: flex;
   align-items: center;
-  
+
   img {
     width: 30px;
     height: 30px;
@@ -53,7 +53,7 @@ export const AIIconContainer = styled.div`
 `;
 
 export const TitleText = styled.span`
-  color: #1A202C;
+  color: #1a202c;
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
@@ -63,8 +63,8 @@ export const HeaderRight = styled.div`
   height: 32px;
   overflow: hidden;
   border-radius: 8px;
-  outline: 1px #CBD5E0 solid;
-  outline-offset: -0.50px;
+  outline: 1px #cbd5e0 solid;
+  outline-offset: -0.5px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -75,8 +75,8 @@ export const FilterButtonsContainer = styled.div`
   height: 32px;
   border-radius: 8px;
   overflow: hidden;
-  outline: 1px #CBD5E0 solid;
-  outline-offset: -0.50px;
+  outline: 1px #cbd5e0 solid;
+  outline-offset: -0.5px;
   align-items: center;
   justify-content: center;
 `;
@@ -84,33 +84,37 @@ export const FilterButtonsContainer = styled.div`
 export const FilterButton = styled.button`
   height: 32px;
   padding: 10px 16px;
-  background: ${props => props.active ? "#EFF3F8" : "white"};
+  background: ${(props) => (props.active ? "#EFF3F8" : "white")};
   border: none;
   cursor: pointer;
-  color: #3D4759;
+  color: #3d4759;
   font-size: 14px;
-  font-weight: ${props => props.active ? "600" : "500"};
+  font-weight: ${(props) => (props.active ? "600" : "500")};
   line-height: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  
-  ${props => props.isFirst && `
+
+  ${(props) =>
+    props.isFirst &&
+    `
     border-top-left-radius: 4px;
     border-bottom-left-radius: 4px;
   `}
-  
-  ${props => props.isLast && `
+
+  ${(props) =>
+    props.isLast &&
+    `
     border-top-right-radius: 4px;
     border-bottom-right-radius: 4px;
   `}
   
   &:hover {
-    background: ${props => props.active ? "#EFF3F8" : "#F7FAFC"};
+    background: ${(props) => (props.active ? "#EFF3F8" : "#F7FAFC")};
   }
-  
+
   &:not(:last-child) {
-    border-right: 1px #CBD5E0 solid;
+    border-right: 1px #cbd5e0 solid;
   }
 `;
 
@@ -127,7 +131,7 @@ export const Body = styled.div`
   max-height: calc(700px - 80px);
 
   scrollbar-width: thin;
-  scrollbar-color: #CBD5E0 transparent;
+  scrollbar-color: #cbd5e0 transparent;
 
   &::-webkit-scrollbar {
     width: 4px;
@@ -136,7 +140,7 @@ export const Body = styled.div`
     background: transparent;
   }
   &::-webkit-scrollbar-thumb {
-    background: #CBD5E0;
+    background: #cbd5e0;
     border-radius: 4px;
   }
 `;
@@ -158,7 +162,7 @@ export const ActionCard = styled.div`
   align-self: stretch;
   padding: 16px;
   border-radius: 8px;
-  outline: 1px #E2E8F0 solid;
+  outline: 1px #e2e8f0 solid;
   outline-offset: -1px;
   flex-direction: column;
   justify-content: center;
@@ -171,7 +175,6 @@ export const ActionCard = styled.div`
     box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
   }
 `;
-
 
 export const ActionCardHeader = styled.div`
   align-self: stretch;
@@ -197,7 +200,7 @@ export const PriorityBadge = styled.div`
 
 export const CategoryBadge = styled.div`
   padding: 6px 8px;
-  background: #EFF3F8;
+  background: #eff3f8;
   border-radius: 8px;
   color: #718096;
   font-size: 12px;
@@ -211,14 +214,14 @@ export const ViewDetailsContainer = styled.div`
   gap: 4px;
   display: flex;
   cursor: pointer;
-  
+
   &:hover {
     opacity: 0.8;
   }
 `;
 
 export const ViewDetailsText = styled.span`
-  color: #303F9F;
+  color: #303f9f;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -244,12 +247,11 @@ export const ActionCardContentRight = styled.div`
 `;
 
 export const ActionTitle = styled.div`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 16px;
   font-weight: 600;
   line-height: 24px;
 `;
-
 
 export const ActionDescription = styled.div`
   color: #718096;
@@ -267,4 +269,3 @@ export const EmptyStateContainer = styled.div`
   min-height: 200px;
   padding: 24px;
 `;
-

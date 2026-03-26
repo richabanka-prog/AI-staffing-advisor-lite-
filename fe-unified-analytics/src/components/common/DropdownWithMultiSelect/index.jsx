@@ -1,15 +1,23 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
-import useOnClickOutside from '../../../utils/useOnClickOutside'
-import Icon from '../Icon'
-import { DEVICE_SIZES_PX } from '../../../constants/AppConstants'
-import Tooltip from '../Tooltip'
-import { CheckboxContainer, SubmitButton, OptionsContainer, DropdownContainer, Button, OptionsList, CustomTooltip } from './styles'
-import Checkbox from '../Checkbox'
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import useOnClickOutside from "../../../utils/useOnClickOutside";
+import Icon from "../Icon";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import Tooltip from "../Tooltip";
+import {
+  CheckboxContainer,
+  SubmitButton,
+  OptionsContainer,
+  DropdownContainer,
+  Button,
+  OptionsList,
+  CustomTooltip,
+} from "./styles";
+import Checkbox from "../Checkbox";
 
 const DropdownWithMultiSelect = ({
   options,
   selected,
-  onClose = () => { },
+  onClose = () => {},
   onSubmit,
   onChange,
   maxSelectionLimit = 1,
@@ -99,7 +107,6 @@ const DropdownWithMultiSelect = ({
     }
   }, [selected]);
 
-
   return (
     <DropdownContainer
       className={className ? className : ""}
@@ -143,21 +150,18 @@ const DropdownWithMultiSelect = ({
                   key={option[idKey]}
                   id={option[idKey]}
                   label={option[displayKey]}
-                  checked={
-                    !!optionsSelected?.find((s) => s[idKey] === option[idKey])
-                  }
+                  checked={!!optionsSelected?.find((s) => s[idKey] === option[idKey])}
                   disabled={isOptionDisabled(option)}
                   onChange={() => handleOnChange(option)}
                   customCheckboxContainerStyle={customOptionStyle}
                   disabledTextColor={disabledTextColor}
                 />
-                {tooltipOptionId === option[idKey] &&
-                  isOptionDisabled(option) && (
-                    <CustomTooltip text={option[displayKey]} position="bottom">
-                      {isOptionDisabled(option) &&
-                        `You can select a maximum of ${maxSelectionLimit} metrics`}
-                    </CustomTooltip>
-                  )}
+                {tooltipOptionId === option[idKey] && isOptionDisabled(option) && (
+                  <CustomTooltip text={option[displayKey]} position="bottom">
+                    {isOptionDisabled(option) &&
+                      `You can select a maximum of ${maxSelectionLimit} metrics`}
+                  </CustomTooltip>
+                )}
               </CheckboxContainer>
             ))}
           </OptionsList>
@@ -168,6 +172,6 @@ const DropdownWithMultiSelect = ({
       )}
     </DropdownContainer>
   );
-}
+};
 
-export default DropdownWithMultiSelect
+export default DropdownWithMultiSelect;

@@ -12,12 +12,11 @@ import {
   Submit,
   TextContainer,
   Title,
-  Text
+  Text,
 } from "./styles";
 
-import Checkbox from '../../Checkbox'
+import Checkbox from "../../Checkbox";
 import Tooltip from "../../Tooltip";
-
 
 const WeekSelection = ({
   options,
@@ -35,54 +34,62 @@ const WeekSelection = ({
   const wrapperRef = useRef(null);
 
   const handleOnChange = (option) => {
-    const doesExist = selectedOptions.find(item => item[idKey] === option[idKey])
+    const doesExist = selectedOptions.find((item) => item[idKey] === option[idKey]);
     if (!!doesExist) {
-      setSelectedOptions(so => so.filter(item => item[idKey] !== option[idKey]))
+      setSelectedOptions((so) => so.filter((item) => item[idKey] !== option[idKey]));
     } else {
-      const sorted = [...selectedOptions, option].sort((a, b) => compareAsc(a[idKey], b[idKey]))
-      setSelectedOptions(sorted)
+      const sorted = [...selectedOptions, option].sort((a, b) => compareAsc(a[idKey], b[idKey]));
+      setSelectedOptions(sorted);
     }
-  }
+  };
 
   const handleSubmit = () => {
-    const all = selectedOptions.find(item => item.name === "All")
+    const all = selectedOptions.find((item) => item.name === "All");
     if (!!all) {
-      onSubmit(options.filter(item => item.name !== "All"))
+      onSubmit(options.filter((item) => item.name !== "All"));
     } else {
       onSubmit(selectedOptions);
     }
-  }
+  };
 
   const isDisabled = (option) => {
-    if (!selectedOptions?.length) return false
-    const isSelected = selectedOptions.find(item => item[idKey] === option[idKey])
-    if (!!isSelected) return false
-    const prev = options.findIndex(item => item[idKey] === (option[idKey] - 1))
-    const next = options.findIndex(item => item[idKey] === (option[idKey] + 1))
-    const isPreviousSelected = !!selectedOptions.find(item => item[idKey] === options?.[prev]?.[idKey])
-    const isNextSelected = !!selectedOptions.find(item => item[idKey] === options?.[next]?.[idKey])
-    return !(isPreviousSelected || isNextSelected)
-  }
+    if (!selectedOptions?.length) return false;
+    const isSelected = selectedOptions.find((item) => item[idKey] === option[idKey]);
+    if (!!isSelected) return false;
+    const prev = options.findIndex((item) => item[idKey] === option[idKey] - 1);
+    const next = options.findIndex((item) => item[idKey] === option[idKey] + 1);
+    const isPreviousSelected = !!selectedOptions.find(
+      (item) => item[idKey] === options?.[prev]?.[idKey]
+    );
+    const isNextSelected = !!selectedOptions.find(
+      (item) => item[idKey] === options?.[next]?.[idKey]
+    );
+    return !(isPreviousSelected || isNextSelected);
+  };
 
   const isSelectionValid = () => {
-    if (!selectedOptions?.length) return false
-    const weekNumbers = selectedOptions.map(item => item[idKey])
+    if (!selectedOptions?.length) return false;
+    const weekNumbers = selectedOptions.map((item) => item[idKey]);
     const isConsecutive = weekNumbers.every((item, index) => {
-      if (index === 0) return true
-      return item - weekNumbers[index - 1] === 1
-    })
+      if (index === 0) return true;
+      return item - weekNumbers[index - 1] === 1;
+    });
 
-    return isConsecutive
-  }
+    return isConsecutive;
+  };
 
-  const disabledText = !selectedOptions?.length ? "Select at least one week" : isSelectionValid() ? "" : "Select adjacent weeks"
+  const disabledText = !selectedOptions?.length
+    ? "Select at least one week"
+    : isSelectionValid()
+      ? ""
+      : "Select adjacent weeks";
 
   useEffect(() => {
-    setSelectedOptions(!!selected?.length ? selected : [])
+    setSelectedOptions(!!selected?.length ? selected : []);
   }, [selected]);
 
   useOnClickOutside(wrapperRef, () => {
-    onClose()
+    onClose();
   });
 
   return (
@@ -95,25 +102,28 @@ const WeekSelection = ({
                 key={JSON.stringify(option)}
                 text={isDisabled(option) ? "Select adjacent weeks" : ""}
                 position={index === 0 ? "bottom" : "top"}
-                style={{display: "flex", width: "100%"}}
+                style={{ display: "flex", width: "100%" }}
               >
-                <CheckboxContainer disabled={isDisabled(option)} onClick={() => {
-                  if (!isDisabled(option)) {
-                    handleOnChange(option)
-                  }
-                }}>
+                <CheckboxContainer
+                  disabled={isDisabled(option)}
+                  onClick={() => {
+                    if (!isDisabled(option)) {
+                      handleOnChange(option);
+                    }
+                  }}
+                >
                   <Checkbox
                     key={option[idKey]}
                     id={option[idKey]}
                     disabled={isDisabled(option)}
-                    checked={!!selectedOptions?.find(s => s[idKey] === option[idKey])}
+                    checked={!!selectedOptions?.find((s) => s[idKey] === option[idKey])}
                     onChange={(e) => {
                       if (!isDisabled(option)) {
-                        handleOnChange(option)
+                        handleOnChange(option);
                       }
                     }}
                     onClick={(e) => {
-                      e.stopPropagation()
+                      e.stopPropagation();
                     }}
                   />
                   <TextContainer>

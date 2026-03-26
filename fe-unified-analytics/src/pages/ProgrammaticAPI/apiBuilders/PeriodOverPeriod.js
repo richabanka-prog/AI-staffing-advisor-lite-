@@ -5,72 +5,69 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "periodSelection", localKey: "periodSelection" },
   { globalKey: "periodOverPeriodDatePeriod", localKey: "datePeriod" },
   { globalKey: "weekStartDay", localKey: "weekStartDay" },
-  { globalKey: "periodOverPeriodUseOldNewTable", localKey: "useOldNewTable" }
-]
+  { globalKey: "periodOverPeriodUseOldNewTable", localKey: "useOldNewTable" },
+];
 
-const WIDGET_IDENTIFIER = "period_over_period_comparison"
+const WIDGET_IDENTIFIER = "period_over_period_comparison";
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
-  return [WIDGET_IDENTIFIER, filterMap]
-}
+  return [WIDGET_IDENTIFIER, filterMap];
+};
 
-export const buildPayload = ({
-  filters,
-  advancedFilterOptions
-}) => {
+export const buildPayload = ({ filters, advancedFilterOptions }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-  ]
+  ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
-      acc[key] = filters[key]
+      acc[key] = filters[key];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
+      filterMap[item.localKey] = filters[item.globalKey];
     }
-  })
+  });
 
   return {
     filters: filterMap,
-  }
-}
+  };
+};
 
 export const buildFilterProps = ({ filters, config }) => {
-  const filterTargets = config?.filterTargets || []
+  const filterTargets = config?.filterTargets || [];
 
   const filterProps = filterTargets.reduce((acc, item) => {
     if (filters[item.globalKey]) {
-      acc[item.localKey] = filters[item.globalKey]
+      acc[item.localKey] = filters[item.globalKey];
     }
-    return acc
-  }, {})
+    return acc;
+  }, {});
 
-  return filterProps
-}
+  return filterProps;
+};
 
 export const PERIOD_OVER_PERIOD_CONFIG_MAP = {
   buildFilterProps,
@@ -78,5 +75,5 @@ export const PERIOD_OVER_PERIOD_CONFIG_MAP = {
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: PeriodOverPeriodWidget,
-  downloadedFileName: "Period over period comparison"
-}
+  downloadedFileName: "Period over period comparison",
+};

@@ -28,11 +28,11 @@ export const Header = styled.div`
 export const Title = styled.h3`
   font-size: 12px;
   font-weight: 500;
-  color: #3D4759;
+  color: #3d4759;
 `;
 export const Body = styled.div`
   display: flex;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   border-radius: 0.8rem;
 `;
 export const EmptyContainer = styled.div`
@@ -40,7 +40,7 @@ export const EmptyContainer = styled.div`
   align-items: center;
   justify-content: center;
   min-height: 15vh;
-`
+`;
 export const SectionContainer = styled.div`
   display: flex;
   flex-direction: column;
@@ -60,23 +60,23 @@ export const Option = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  color: #3D4759;
+  color: #3d4759;
   font-weight: 400;
   font-size: 0.9rem;
   padding: 0.7rem 1rem;
   border-radius: 0.3rem;
   width: 100%;
-`
+`;
 export const OrderNo = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0 0.5rem;
   border-radius: 50%;
-  background: #E2E8F0;
+  background: #e2e8f0;
   font-size: 1rem;
   font-weight: 600;
-  color: #2D3748;
+  color: #2d3748;
   height: 2rem;
   width: 2rem;
-`
+`;

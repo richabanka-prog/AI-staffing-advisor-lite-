@@ -12,7 +12,7 @@ export const Selection = styled.button`
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   padding: 0.5rem 1rem;
   border: 1px solid rgba(0, 0, 0, 0.12);
   cursor: pointer;
@@ -51,9 +51,11 @@ export const Content = styled.div`
   z-index: 2;
   display: flex;
   flex-direction: column;
-  background-color: #FFFFFF;
-  box-shadow: 0px 4px 6px 0px #0000001A, 0px 2px 4px 0px #0000000F;
-  box-shadow: 0px 2px 4px 0px #0000000F;
+  background-color: #ffffff;
+  box-shadow:
+    0px 4px 6px 0px #0000001a,
+    0px 2px 4px 0px #0000000f;
+  box-shadow: 0px 2px 4px 0px #0000000f;
   border-radius: 0.5rem;
 
   .msaselection {

@@ -45,8 +45,7 @@ const DUMMY_INSIGHT_DATA = {
       value: "46%",
     },
   ],
-  bottomDescription:
-    "Gain valuable insights into your performance with our detailed reports.",
+  bottomDescription: "Gain valuable insights into your performance with our detailed reports.",
 };
 
 // Generate report options
@@ -99,9 +98,7 @@ const InsightWidget = ({
             </CardHeader>
 
             <MainPerformanceMetric>
-              <MainDescription>
-                {data.mainPerformance.description}
-              </MainDescription>
+              <MainDescription>{data.mainPerformance.description}</MainDescription>
               <MainPercentage>{data.mainPerformance.percentage}</MainPercentage>
             </MainPerformanceMetric>
 
@@ -133,8 +130,7 @@ const InsightWidget = ({
               border: "1px solid #E2E8F0",
               background: "#FFF",
               padding: "4px",
-              boxShadow:
-                "0 1px 2px 0 rgba(0, 0, 0, 0.06), 0 1px 3px 0 rgba(0, 0, 0, 0.10)",
+              boxShadow: "0 1px 2px 0 rgba(0, 0, 0, 0.06), 0 1px 3px 0 rgba(0, 0, 0, 0.10)",
             }}
             customOptionStyle={{
               padding: "6px 12px",

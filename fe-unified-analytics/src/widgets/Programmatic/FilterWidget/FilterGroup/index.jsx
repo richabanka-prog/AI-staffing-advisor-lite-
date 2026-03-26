@@ -40,20 +40,12 @@ const FilterGroup = ({
         <GroupTitleContainer isFirstChild={groupIndex === 0}>
           {" "}
           <GroupTitle>{item.name}</GroupTitle>
-          {collapsible && (
-            <Icon
-              name={isOpen ? "minus" : "plus"}
-              onClick={toggleCollapse}
-            />
-          )}
+          {collapsible && <Icon name={isOpen ? "minus" : "plus"} onClick={toggleCollapse} />}
         </GroupTitleContainer>
       ) : null}
       {isOpen && (
         <DragDropContext onDragEnd={(result) => onDragEnd(result, item.name)}>
-          <Droppable
-            droppableId={item.name}
-            isDropDisabled={!isDragAndDropEnabled}
-          >
+          <Droppable droppableId={item.name} isDropDisabled={!isDragAndDropEnabled}>
             {(provided) => (
               <Options ref={provided.innerRef} {...provided.droppableProps}>
                 {!!item?.options &&
@@ -83,9 +75,7 @@ const FilterGroup = ({
                                 selected.length === config?.maxSelection
                               }
                               onChange={() => handleSelect(option.filterValue)}
-                              isPreSelected={isPreSelectedItem(
-                                option.filterValue
-                              )}
+                              isPreSelected={isPreSelectedItem(option.filterValue)}
                             />
                             <DragAndDropIconContainer
                               {...provided.dragHandleProps}
@@ -93,11 +83,7 @@ const FilterGroup = ({
                               shouldShow={isDragAndDropEnabled}
                             >
                               <Icon
-                                name={
-                                  snapshot.isDragging
-                                    ? "activeDragAndDrop"
-                                    : "dragAndDrop"
-                                }
+                                name={snapshot.isDragging ? "activeDragAndDrop" : "dragAndDrop"}
                                 alt="Drag and Drop icon"
                                 height="7"
                                 width="14"
@@ -119,9 +105,7 @@ const FilterGroup = ({
                                 !selected.includes(option.filterValue) &&
                                 selected.length === config?.maxSelection
                               }
-                              onChange={() =>
-                                handleRadioButtonSelect(option, groupIndex)
-                              }
+                              onChange={() => handleRadioButtonSelect(option, groupIndex)}
                             />
                           </Option>
                         )

@@ -174,7 +174,7 @@ export const INTERVIEW_FUNNEL_WIDGETS = [
       config: HiringFunnelConfig,
     },
   ],
-]
+];
 
 export const DROP_OFF_WIDGETS = [
   [

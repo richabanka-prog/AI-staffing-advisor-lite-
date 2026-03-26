@@ -4,13 +4,7 @@ import { Table as TableStyles } from "./styles";
 
 import EmptyText from "../EmptyText";
 
-const Table = ({
-  data,
-  columns,
-  fillEmptyRows = false,
-  maxRows = 10,
-  className
-}) => (
+const Table = ({ data, columns, fillEmptyRows = false, maxRows = 10, className }) => (
   <TableStyles className={className}>
     <table>
       <thead>
@@ -33,8 +27,7 @@ const Table = ({
             <tr key={id}>
               {elements.map(({ id: uuid, element }) => (
                 <td key={uuid}>
-                  {typeof element === "string" ||
-                    typeof element === "number" ? (
+                  {typeof element === "string" || typeof element === "number" ? (
                     <span className="Table__text">{element}</span>
                   ) : (
                     element
