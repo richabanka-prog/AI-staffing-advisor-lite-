@@ -50,18 +50,34 @@ export const TitleContainer = styled.div`
 export const TableContainer = styled.div`
   background: #ffffff;
   border: 1px solid #e8eaee;
-  border-top: none;
+  border-radius: 8px;
+  overflow: hidden;
   flex: 1;
   height: 100%;
-  /* overflow: auto; */
-  border-top: none;
 
   ${ThContainer} {
     white-space: nowrap;
+    padding: 0 !important;
   }
 
   ${EmptyContainer} {
     min-height: 40vh;
+  }
+
+  td {
+    padding: 16px 12px !important;
+  }
+
+  th {
+    padding: 24px 12px !important;
+  }
+
+  th:first-child {
+    padding: 12px !important;
+  }
+
+  tbody tr:hover td {
+    background-color: #F7FAFC !important;
   }
 `;
 export const RightAlign = styled.div`

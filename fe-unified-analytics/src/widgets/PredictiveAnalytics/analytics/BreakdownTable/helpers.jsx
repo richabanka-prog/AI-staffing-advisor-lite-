@@ -17,6 +17,7 @@ import {
   RightAlign,
   Tag,
   TextContainer,
+  TextContainer,
 } from "./styles";
 
 import Funnel from "./Funnel";
@@ -25,7 +26,12 @@ import {
   formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
   getCurrencyKey,
+  getCurrencyKey,
 } from "../../../../utils/helpers";
+import {
+  FILL_PROBABILITY_LABEL_MAP,
+  RISK_LABEL_MAP,
+} from "../../../../pages/PredictiveAnalytics/constants";
 import {
   FILL_PROBABILITY_LABEL_MAP,
   RISK_LABEL_MAP,
@@ -33,7 +39,13 @@ import {
 import { parseColumnOrder } from "../../../../pages/Reports/helpers";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
 import { useState } from "react";
+import { Tooltip } from "@mui/material";
+import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import FunnelHeader from "./FunnelHeader";
+import {
+  GLOBAL_FILTER_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+} from "../../../../constants/AppConstants";
 import {
   GLOBAL_FILTER_KEYS,
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
@@ -51,36 +63,11 @@ const CopyOrderId = ({ orderId }) => {
   };
 
   return (
-    <CopyIconButton onClick={handleCopy} title={copied ? "Copied!" : "Copy Order ID"}>
-      {copied ? (
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <polyline points="20 6 9 17 4 12" />
-        </svg>
-      ) : (
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-        </svg>
-      )}
-    </CopyIconButton>
+    <Tooltip title={copied ? "Copied!" : "Copy Order ID"} arrow>
+      <CopyIconButton onClick={handleCopy}>
+        <ContentCopyOutlinedIcon sx={{ fontSize: 14 }} />
+      </CopyIconButton>
+    </Tooltip>
   );
 };
 
@@ -94,9 +81,11 @@ export const ISSUE_TYPES = [
 
 export const ISSUE_TAG_COLORS = {
   Stale: { bgColor: "#FFF3E0", color: "#E65100" },
+  Stale: { bgColor: "#FFF3E0", color: "#E65100" },
   "Client communication": { bgColor: "#E3F2FD", color: "#1565C0" },
   "Order Management": { bgColor: "#FFF2F4", color: "#D32F2F" },
   "Recruiter Management": { bgColor: "#EDE7F6", color: "#5C6BC0" },
+  Sourcing: { bgColor: "#E8F5E9", color: "#2E7D32" },
   Sourcing: { bgColor: "#E8F5E9", color: "#2E7D32" },
   "Funnel Bottleneck": { bgColor: "#FFF8E1", color: "#F57C00" },
 };
@@ -106,7 +95,12 @@ const MOCK_ISSUES_POOL = [
   [],
   ["Stale", "Client communication"],
   ["Client communication"],
-  ["Stale", "Client communication", "Recruiter Management", "Funnel Bottleneck"],
+  [
+    "Stale",
+    "Client communication",
+    "Recruiter Management",
+    "Funnel Bottleneck",
+  ],
   [],
   ["Sourcing"],
   ["Client communication", "Order Management"],
@@ -132,9 +126,11 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
 ];
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+];
 
 const COLUMNS = [
-  { name: "Order title", key: "Order Title", size: 250 },
+  { name: "Order title", key: "Order Title", size: 350 },
   { name: "Risk level", key: "Risk Group Label", size: 100 },
   { name: "Issues", key: "Issues", size: 200 },
   { name: "Order status", key: "Order Status", size: 250 },
@@ -155,16 +151,18 @@ const COLUMNS = [
   { name: "Spend", key: "Total Spend", size: 100 },
   { name: "Recruiter", key: "Recruiter", size: 150 },
 ];
+];
 
 export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
   dimensions: [
     {
       title: "Order details",
       options: [
-        { name: "Order title", key: "Order Title", size: 250 },
+        { name: "Order title", key: "Order Title", size: 350 },
         { name: "Order status", key: "Order Status", size: 150 },
         { name: "Job group", key: "Job Group", size: 200 },
         { name: "Campaign", key: "Campaign Name", size: 150 },
+      ],
       ],
     },
     {
@@ -176,13 +174,17 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
         { name: "Branch", key: "Branch", size: 100 },
         { name: "Sub brand", key: "Subbrand", size: 100 },
       ],
+      ],
     },
     {
       title: "Location details",
       options: [{ name: "Location", key: "Order Location", size: 250 }],
+      options: [{ name: "Location", key: "Order Location", size: 250 }],
     },
     {
       title: "Recruiter details",
+      options: [{ name: "Recruiter assigned", key: "Recruiter", size: 200 }],
+    },
       options: [{ name: "Recruiter assigned", key: "Recruiter", size: 200 }],
     },
   ],
@@ -193,13 +195,19 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
         { name: "Risk level", key: "Risk Group Label", size: 150 },
         { name: "Issues", key: "Issues", size: 200 },
       ],
+      ],
     },
     {
       title: "Time metrics",
       options: [
         { name: "Days open", key: "Days Open", size: 100 },
-        { name: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
+        {
+          name: "Time to fill",
+          key: "Average Time to Fill(in days)",
+          size: 150,
+        },
         { name: "Fill probability", key: "Fill Probability", size: 180 },
+      ],
       ],
     },
     {
@@ -208,9 +216,14 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
         { name: "Funnel", key: "Order Type", size: 120 },
         { name: "Withdrawals", key: "Withdrawns", size: 150 },
       ],
+      ],
     },
     {
       title: "Spend metric",
+      options: [{ name: "Spend", key: "Total Spend", size: 120 }],
+    },
+  ],
+};
       options: [{ name: "Spend", key: "Total Spend", size: 120 }],
     },
   ],
@@ -221,10 +234,11 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
     {
       title: "Order details",
       options: [
-        { name: "Order title", key: "Order Title", size: 250 },
+        { name: "Order title", key: "Order Title", size: 350 },
         { name: "Order status", key: "Order Status", size: 150 },
         { name: "Job group", key: "Job Group", size: 200 },
         { name: "Campaign", key: "Campaign Name", size: 150 },
+      ],
       ],
     },
     {
@@ -236,13 +250,17 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
         { name: "Branch", key: "Branch", size: 100 },
         { name: "Sub brand", key: "Subbrand", size: 100 },
       ],
+      ],
     },
     {
       title: "Location details",
       options: [{ name: "Location", key: "Order Location", size: 250 }],
+      options: [{ name: "Location", key: "Order Location", size: 250 }],
     },
     {
       title: "Recruiter details",
+      options: [{ name: "Recruiter assigned", key: "Recruiter", size: 200 }],
+    },
       options: [{ name: "Recruiter assigned", key: "Recruiter", size: 200 }],
     },
   ],
@@ -253,13 +271,19 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
         { name: "Risk level", key: "Risk Group Label", size: 150 },
         { name: "Issues", key: "Issues", size: 200 },
       ],
+      ],
     },
     {
       title: "Time metrics",
       options: [
         { name: "Days open", key: "Days Open", size: 100 },
-        { name: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
+        {
+          name: "Time to fill",
+          key: "Average Time to Fill(in days)",
+          size: 150,
+        },
         { name: "Fill probability", key: "Fill Probability", size: 180 },
+      ],
       ],
     },
     {
@@ -268,6 +292,7 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
         { name: "Funnel", key: "Order Type", size: 120 },
         { name: "Withdrawals", key: "Withdrawns", size: 150 },
       ],
+      ],
     },
     {
       title: "Spend metric",
@@ -275,10 +300,18 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
     },
   ],
 };
+      options: [{ name: "Spend", key: "Total Spend", size: 120 }],
+    },
+  ],
+};
 
 export const parsePinnedColumns = (columns) => {
   if (!columns?.order?.length) return [];
+  if (!columns?.order?.length) return [];
   return columns.order?.[0].options
+    .map((item) => ({ ...item }))
+    .map((item) => JSON.stringify(item));
+};
     .map((item) => ({ ...item }))
     .map((item) => JSON.stringify(item));
 };
@@ -291,21 +324,39 @@ export const getColumnsFromSelections = ({
   showBackfill,
   toggleBackfill,
 }) => {
+export const getColumnsFromSelections = ({
+  data,
+  config,
+  source,
+  selections,
+  showBackfill,
+  toggleBackfill,
+}) => {
   const currencyKey = getCurrencyKey(data);
 
-  const dimensions = selections?.dimensions || BREAKDOWN_TABLE_DEFAULT_SELECTIONS.dimensions;
+  const dimensions =
+    selections?.dimensions || BREAKDOWN_TABLE_DEFAULT_SELECTIONS.dimensions;
 
-  const metrics = selections?.metrics || BREAKDOWN_TABLE_DEFAULT_SELECTIONS.metrics;
+  const metrics =
+    selections?.metrics || BREAKDOWN_TABLE_DEFAULT_SELECTIONS.metrics;
 
   const columnsSelected = {
     dimensions,
     metrics,
-    order: parseColumnOrderByColumns({ dimensions, metrics, order: selections?.order }),
+    order: parseColumnOrderByColumns({
+      dimensions,
+      metrics,
+      order: selections?.order,
+    }),
   };
 
   const selectedColumns = columnsSelected.order?.length
     ? columnsSelected.order.flatMap((orderGroup) => orderGroup.options || [])
+    ? columnsSelected.order.flatMap((orderGroup) => orderGroup.options || [])
     : [
+        ...(dimensions.flatMap((dim) => dim.options) || []),
+        ...(metrics.flatMap((metric) => metric.options) || []),
+      ];
         ...(dimensions.flatMap((dim) => dim.options) || []),
         ...(metrics.flatMap((metric) => metric.options) || []),
       ];
@@ -325,22 +376,27 @@ export const getColumnsFromSelections = ({
           ? () => (
               <HeaderTitle>
                 <HeaderTitleText>Order</HeaderTitleText>
-                <HeaderTitleSubText>Order category • Order ID</HeaderTitleSubText>
+                <HeaderTitleSubText>
+                  Order category • Order ID
+                </HeaderTitleSubText>
               </HeaderTitle>
             )
           : col.name,
     accessorFn: (row) => row[col.key],
     id: JSON.stringify(col),
-    backgroundColor: "#F9FAFB",
+    backgroundColor: "#FCFDFE",
     size: col.size || 150,
     cell: (cell) => {
       let formatted = cell.getValue();
       if (col.name === "Risk level") {
         const key = Object.entries(RISK_LABEL_MAP).find(
-          ([key, item]) => item.label === formatted
+          ([key, item]) => item.label === formatted,
         )?.[0];
         return (
-          <Tag bgColor={RISK_LABEL_MAP[key]?.bgColor} color={RISK_LABEL_MAP[key]?.color}>
+          <Tag
+            bgColor={RISK_LABEL_MAP[key]?.bgColor}
+            color={RISK_LABEL_MAP[key]?.color}
+          >
             {RISK_LABEL_MAP[formatted]?.label || formatted}
           </Tag>
         );
@@ -393,17 +449,22 @@ export const getColumnsFromSelections = ({
       }
       if (col.name === "Location") {
         return <JobTitleSubText>{formatted}</JobTitleSubText>;
+        return <JobTitleSubText>{formatted}</JobTitleSubText>;
       }
       if (col.name === "Time to fill") {
-        return formatPredictiveMetrics({ value: cell.getValue(), column: col.name });
+        return formatPredictiveMetrics({
+          value: cell.getValue(),
+          column: col.name,
+        });
       }
       if (col.name === "Fill probability") {
         const row = cell.row.original;
         const fillProbability = parseInt(cell.getValue() * 100);
         const probablityLabel = row["Fill Probability Label"];
+        const probablityLabel = row["Fill Probability Label"];
         const color = (() => {
           const key = Object.entries(FILL_PROBABILITY_LABEL_MAP).find(
-            ([key, item]) => item.label === probablityLabel
+            ([key, item]) => item.label === probablityLabel,
           )?.[0];
           return FILL_PROBABILITY_LABEL_MAP[key]?.color;
         })();
@@ -411,10 +472,15 @@ export const getColumnsFromSelections = ({
           <FillProbability>
             <TextContainer>
               <JobTitleText>
-                {formatPredictiveMetrics({ value: cell.getValue(), column: col.name })}
+                {formatPredictiveMetrics({
+                  value: cell.getValue(),
+                  column: col.name,
+                })}
               </JobTitleText>{" "}
               |{" "}
-              <JobTitleSubText style={{ whiteSpace: "nowrap" }}>{probablityLabel}</JobTitleSubText>
+              <JobTitleSubText style={{ whiteSpace: "nowrap" }}>
+                {probablityLabel}
+              </JobTitleSubText>
             </TextContainer>
             <ProgressBar>
               <Progress width={fillProbability} color={color} />
@@ -424,7 +490,9 @@ export const getColumnsFromSelections = ({
       }
       if (col.name === "Funnel") {
         const row = cell.row.original;
-        return <Funnel data={row} source={source} showBackfill={showBackfill} />;
+        return (
+          <Funnel data={row} source={source} showBackfill={showBackfill} />
+        );
       }
       if (col.name === "Spend") {
         return formatNumberThousandSeparated(
@@ -432,18 +500,23 @@ export const getColumnsFromSelections = ({
           currencyKey,
           "standard",
           0,
-          2
+          2,
         );
       }
       if (col.name === "Withdrawals") {
         const row = cell.row.original;
         const explanations = JSON.parse(row["Funnel Stages"]);
         return explanations?.["Original Withdrawn"] || "N/A";
+        const explanations = JSON.parse(row["Funnel Stages"]);
+        return explanations?.["Original Withdrawn"] || "N/A";
       }
       if (typeof formatted === "number") {
-        formatted = `${formatNumberThousandSeparatedWithoutCurrency(cell.getValue())}`;
+        formatted = `${formatNumberThousandSeparatedWithoutCurrency(
+          cell.getValue(),
+        )}`;
         return <RightAlign>{formatted}</RightAlign>;
       }
+      if (!formatted) return "N/A";
       if (!formatted) return "N/A";
       return formatted;
     },
@@ -452,16 +525,19 @@ export const getColumnsFromSelections = ({
       const b = rowB.original[columnId];
 
       if (typeof a === "number" && typeof b === "number") {
+      if (typeof a === "number" && typeof b === "number") {
         return a - b;
       }
 
+      if (typeof a === "string" && typeof b === "string") {
       if (typeof a === "string" && typeof b === "string") {
         return a.localeCompare(b);
       }
 
       return 0;
     },
-    sortingFn: col.name === "Withdrawals" ? "withdrawnSortingFn" : "alphanumeric",
+    sortingFn:
+      col.name === "Withdrawals" ? "withdrawnSortingFn" : "alphanumeric",
   }));
 };
 
@@ -471,10 +547,19 @@ export const parseColumnOrderByColumns = ({
   order,
   columnsReference = COLUMNS,
 }) => {
+export const parseColumnOrderByColumns = ({
+  dimensions,
+  metrics,
+  order,
+  columnsReference = COLUMNS,
+}) => {
   const MAX_FREEZE_LENGTH = 2;
-  if (order?.length && order[0].options.length <= MAX_FREEZE_LENGTH) return order;
+  if (order?.length && order[0].options.length <= MAX_FREEZE_LENGTH)
+    return order;
 
   const allAvailableOptions = [
+    ...dimensions.flatMap((dim) => dim.options),
+    ...metrics.flatMap((metric) => metric.options),
     ...dimensions.flatMap((dim) => dim.options),
     ...metrics.flatMap((metric) => metric.options),
   ];
@@ -486,6 +571,7 @@ export const parseColumnOrderByColumns = ({
 
   const orderedOptions = columnsReference
     .map((col) => availableOptionsMap[col.key])
+    .map((col) => availableOptionsMap[col.key])
     .filter(Boolean);
 
   const pinnedOptions = orderedOptions.slice(0, MAX_FREEZE_LENGTH);
@@ -495,9 +581,12 @@ export const parseColumnOrderByColumns = ({
     {
       title: "Pinned columns (Max 2)",
       options: pinnedOptions,
+      options: pinnedOptions,
     },
     {
       title: "Scrollable columns",
+      options: scrollableOptions,
+    },
       options: scrollableOptions,
     },
   ];
@@ -513,22 +602,29 @@ export const buildPayload = ({
   enabled = true,
 }) => {
   const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey;
+  const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey;
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.field),
+  ];
   ];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
       acc[key] = filters[key];
+      acc[key] = filters[key];
     }
+    return acc;
+  }, {});
     return acc;
   }, {});
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
       filterMap[item.localKey] = filters[item.globalKey];
+      filterMap[item.localKey] = filters[item.globalKey];
     }
+  });
   });
 
   const payload = {
@@ -539,6 +635,7 @@ export const buildPayload = ({
       pageSize,
     },
   };
+  };
 
   return {
     queryKey: [widgetId, filters, searchText, pageNumber, pageSize],
@@ -546,5 +643,8 @@ export const buildPayload = ({
     apiIdentifier: widgetId,
     enabled: !!enabled && !!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
     productId,
+  };
+};
+
   };
 };
