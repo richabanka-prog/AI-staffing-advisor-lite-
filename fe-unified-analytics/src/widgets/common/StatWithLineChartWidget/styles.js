@@ -56,6 +56,11 @@ export const LabelText = styled.span`
   color: #374151;
   font-size: 0.8rem;
   font-weight: 400;
+  text-transform: lowercase;
+
+  &:first-letter {
+    text-transform: uppercase;
+  }
 `;
 
 export const LegendsContainer = styled.div`

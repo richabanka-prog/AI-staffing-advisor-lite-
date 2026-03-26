@@ -25,9 +25,13 @@ export const Title = styled.div`
   color: #8b8b8b;
   font-weight: 500;
   font-size: 0.7rem;
-  text-transform: uppercase;
   letter-spacing: 1px;
   word-break: break-word;
+  text-transform: lowercase;
+
+  &:first-letter {
+    text-transform: uppercase;
+  }
 `;
 export const Body = styled.div`
   display: flex;

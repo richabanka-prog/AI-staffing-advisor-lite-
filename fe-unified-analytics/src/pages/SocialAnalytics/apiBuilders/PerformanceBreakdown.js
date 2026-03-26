@@ -104,7 +104,7 @@ export const CONFIG = {
       type: "number",
     },
     {
-      title: "Cost per Conversion",
+      title: "Cost per conversion",
       key: "Cost per Conversion",
       type: "currency",
     },
@@ -114,7 +114,7 @@ export const CONFIG = {
       type: "currency",
     },
     {
-      title: "Total Spend",
+      title: "Total spend",
       key: "Total Spend",
       type: "currency",
     },

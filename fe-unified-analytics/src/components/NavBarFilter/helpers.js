@@ -17,17 +17,17 @@ import {
 
 const ACCOUNTS = [{ id: "", value: "All Accounts" }];
 
-const SUB_ACCOUNTS = [{ id: "", value: "All Subaccounts" }];
+const SUB_ACCOUNTS = [{ id: "", value: "All subaccounts" }];
 
-const SITES = [{ id: "", value: "All Sites" }];
+const SITES = [{ id: "", value: "All sites" }];
 
 const AGENCIES = [{ id: "", value: "All Instances" }];
 
-const CLIENTS = [{ id: "", value: "All Clients" }];
+const CLIENTS = [{ id: "", value: "All clients" }];
 
-const CAMPAIGNS = [{ id: "", value: "All Campaigns" }];
+const CAMPAIGNS = [{ id: "", value: "All campaigns" }];
 
-const JOB_GROUPS = [{ id: "", value: "All Job Groups" }];
+const JOB_GROUPS = [{ id: "", value: "All job groups" }];
 
 export const DROPDOWN_ENTITY = {
   ACCOUNTS: "Accounts",
@@ -167,23 +167,31 @@ export const getJobGroupOptions = (campaignFilter, campaignOptions) => {
   return JOB_GROUPS.concat(mappedJobGroupOptions);
 };
 
-export const getAccountSubAccountOptions = (hierarchy) => {
+export const getAccountSubAccountOptions = (hierarchy, accountSearchText = "") => {
   if (!hierarchy?.length) {
     return [];
   }
-  return hierarchy.map((account) => ({
-    id: account.id,
-    title: account.name,
-    options: [
-      { id: SUB_ACCOUNTS[0].id, display: SUB_ACCOUNTS[0].value, accountId: account.id },
-      ...account.subAccounts.map((subAccount) => ({
-        id: subAccount.id,
-        display: subAccount.name,
-        accountId: account.id,
-        agencyId: subAccount.agencyId,
-      })),
-    ],
-  }));
+  return hierarchy
+    .filter((account) =>
+      account.name.toLocaleLowerCase().includes(accountSearchText.toLocaleLowerCase())
+    )
+    .map((account) => ({
+      id: account.id,
+      title: account.name,
+      options: [
+        { id: SUB_ACCOUNTS[0].id, display: SUB_ACCOUNTS[0].value, accountId: account.id },
+        ...account.subAccounts
+          .filter((subAccount) =>
+            subAccount.name.toLocaleLowerCase().includes(accountSearchText.toLocaleLowerCase())
+          )
+          .map((subAccount) => ({
+            id: subAccount.id,
+            display: subAccount.name,
+            accountId: account.id,
+            agencyId: subAccount.agencyId,
+          })),
+      ],
+    }));
 };
 
 export const getCurrentLevel = (navFilters, product) => {

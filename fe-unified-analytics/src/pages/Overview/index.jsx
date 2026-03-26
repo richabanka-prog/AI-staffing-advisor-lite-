@@ -8,7 +8,7 @@ import Subheader from "../../components/common/Subheader";
 import Loader from "../../components/common/Loader";
 import WidgetLoader from "../../components/common/WidgetLoader";
 import WidgetSkeleton from "../../components/common/WidgetSkeleton";
-import ReportDownloadForm from "../Reports/ReportDownloadForm";
+import ReportDownloadForm from "../../components/common/ReportDownloadForm";
 import Modal from "../../components/common/Modal";
 import Upgrade from "../Upgrade";
 

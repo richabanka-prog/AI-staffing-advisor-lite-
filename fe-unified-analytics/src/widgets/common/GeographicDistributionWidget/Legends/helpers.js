@@ -78,7 +78,7 @@ const getDesciptionFields = (value, column, metricFilter) => {
 };
 
 export const getDataValue = (dataItem, column, metricFilter, isPercentage = false) => {
-  if (column.filterType === "metricFilter") {
+  if (column?.filterType === "metricFilter") {
     const metricKey = column.key;
     const isPercentageKey = metricFilter?.type === "percentage";
     if (isPercentageKey) {
@@ -88,7 +88,7 @@ export const getDataValue = (dataItem, column, metricFilter, isPercentage = fals
     }
     return dataItem[metricFilter.key];
   }
-  return dataItem[column.key] || 0;
+  return dataItem?.[column?.key] || 0;
 };
 
 const getDescription = (value, column, metricFilter, currencyKey, data) => {
@@ -110,18 +110,16 @@ const getDescription = (value, column, metricFilter, currencyKey, data) => {
     }
 
     const currentMetricType = metricFilter?.type;
-    if (currentMetricType === "number") {
-      const formatted = formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0);
-      return {
-        description: `${formatted}${metricFilter?.type === "percentage" ? "%" : ""}`,
-      };
-    }
     if (currentMetricType === "currency") {
       const formatted = formatNumberThousandSeparated(value, currencyKey, "standard", 0, 0);
       return {
         description: formatted,
       };
     }
+    const formatted = formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0);
+    return {
+      description: `${formatted}${metricFilter?.type === "percentage" ? "%" : ""}`,
+    };
   }
   if (column.type === "diff") {
     const diffValue = getDiffValue(data?.[metricFilter?.diffKey]);
@@ -162,13 +160,9 @@ const getTotalProgressValue = (data, config, metricFilter, countryFilter) => {
 };
 
 export const getTotalData = (data, config, metricFilter, countryFilter) => {
-  const filteredData = filterData(data, config, metricFilter, countryFilter);
-  const totalProgressValue = getTotalProgressValue(
-    filteredData,
-    config,
-    metricFilter,
-    countryFilter
-  );
+  const mf = metricFilter || { key: config?.metricKey };
+  const filteredData = filterData(data, config, mf, countryFilter);
+  const totalProgressValue = getTotalProgressValue(filteredData, config, mf, countryFilter);
   const currencyKey = getCurrencyKey(data);
   const dataWithStateAndHc = data.filter(
     (item) => !!item?.[config.stateKey] && !!item?.[config.hcKey]
@@ -195,10 +189,10 @@ export const getTotalData = (data, config, metricFilter, countryFilter) => {
         (column) => column.isProgressValue
       );
       const current = currentData.reduce((acc, item) => {
-        return acc + getDataValue(item, progressValueColumn, metricFilter) || 0;
+        return acc + getDataValue(item, progressValueColumn, mf) || 0;
       }, 0);
       const previous = previousData.reduce((acc, item) => {
-        return acc + getDataValue(item, progressValueColumn, metricFilter) || 0;
+        return acc + getDataValue(item, progressValueColumn, mf) || 0;
       }, 0);
       const diffValue =
         previous !== 0 ? Number((((current - previous) / previous) * 100).toFixed(2)) : null;
@@ -224,12 +218,12 @@ export const getTotalData = (data, config, metricFilter, countryFilter) => {
     } else {
       // For number columns
       const totalValue = filteredData.reduce((acc, item) => {
-        return acc + (getDataValue(item, column, metricFilter) || 0);
+        return acc + (getDataValue(item, column, mf) || 0);
       }, 0);
       return {
         width: column.columnWidth,
         textAlign: column.textAlign,
-        ...getDescription(totalValue, column, metricFilter, currencyKey),
+        ...getDescription(totalValue, column, mf, currencyKey),
       };
     }
   });
@@ -242,29 +236,24 @@ export const getTotalData = (data, config, metricFilter, countryFilter) => {
 };
 
 export const parseLegendData = ({ data, config, metricFilter, countryFilter }) => {
-  const filteredData = filterData(data, config, metricFilter, countryFilter);
-  const totalProgressValue = getTotalProgressValue(
-    filteredData,
-    config,
-    metricFilter,
-    countryFilter
-  );
+  const mf = metricFilter || { key: config?.metricKey, diffKey: config?.diffKey };
+  const filteredData = filterData(data, config, mf, countryFilter);
+  const totalProgressValue = getTotalProgressValue(filteredData, config, mf, countryFilter);
   const currencyKey = getCurrencyKey(data);
 
   const legendData = filteredData.map((item) => {
     const rowData = config?.legendsTableColumns.map((column) => {
-      const value = getDataValue(item, column, metricFilter, true);
+      const value = getDataValue(item, column, mf, true);
       return {
         width: column.columnWidth,
         textAlign: column.textAlign,
-        ...getDescription(value, column, metricFilter, currencyKey, item),
+        ...getDescription(value, column, mf, currencyKey, item),
       };
     });
     const progressValueColumn = config?.legendsTableColumns.find(
       (column) => column.isProgressValue
     );
-    const progressValue =
-      (getDataValue(item, progressValueColumn, metricFilter) / totalProgressValue) * 100;
+    const progressValue = (getDataValue(item, progressValueColumn, mf) / totalProgressValue) * 100;
     return {
       rowData,
       progressValue,

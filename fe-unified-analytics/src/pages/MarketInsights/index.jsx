@@ -25,7 +25,7 @@ import Locked from "../../components/common/Locked";
 import CountryFilter from "./CountryFilter";
 import WidgetLoader from "../../components/common/WidgetLoader";
 import WidgetSkeleton from "../../components/common/WidgetSkeleton";
-import ReportDownloadForm from "../Reports/ReportDownloadForm";
+import ReportDownloadForm from "../../components/common/ReportDownloadForm";
 import Modal from "../../components/common/Modal";
 
 import {

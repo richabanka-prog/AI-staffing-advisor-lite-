@@ -66,7 +66,7 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   showTitle: true,
-  title: "Applies vs Hires",
+  title: "Applies vs hires",
   labelKey: "Conversion Type",
   dataMap: [
     {

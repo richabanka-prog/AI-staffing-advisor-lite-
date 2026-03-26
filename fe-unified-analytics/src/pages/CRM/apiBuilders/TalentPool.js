@@ -71,7 +71,7 @@ export const CONFIG = {
   iconWidth: 24,
   metrics: [
     {
-      title: "Total Size",
+      title: "Total size",
       key: "Total candidates",
       icon: "CRM__totalSize",
     },

@@ -76,6 +76,14 @@ export const Legend = styled.span`
     display: flex;
     align-items: center;
     gap: 0.3rem;
+
+    .legend-text {
+      text-transform: lowercase;
+
+      &:first-letter {
+        text-transform: uppercase;
+      }
+    }
   }
   .l1 {
     width: 0.8rem;
@@ -94,6 +102,11 @@ export const LegendLabel = styled.span`
   font-weight: 400;
   color: #718096;
   line-height: 20px;
+  text-transform: lowercase;
+
+  &:first-letter {
+    text-transform: uppercase;
+  }
 `;
 
 export const LegendContainer = styled.div`
@@ -110,7 +123,7 @@ export const LegendContainer = styled.div`
 `;
 
 export const DropdownContainer = styled.div`
-  z-index: 4;
+  z-index: 6;
   display: flex;
   align-items: center;
   gap: 1rem;

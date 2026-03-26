@@ -19,7 +19,7 @@ import Loader from "../../components/common/Loader";
 import WidgetLoader from "../../components/common/WidgetLoader";
 import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 import Modal from "../../components/common/Modal";
-import ReportDownloadForm from "../../pages/Reports/ReportDownloadForm";
+import ReportDownloadForm from "../../components/common/ReportDownloadForm";
 import { alert } from "../../components/common/Toast";
 
 import {

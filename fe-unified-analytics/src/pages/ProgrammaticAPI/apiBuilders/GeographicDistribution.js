@@ -76,10 +76,32 @@ const config = {
   viewMore: true,
   chartWidth: 350,
   chartHeight: 320,
+  showLegends: true,
+  progressBarColor: "#3F51B5",
+  legendsTableColumns: [
+    {
+      display: "State",
+      filterType: "normal",
+      key: "Joveo State",
+      type: "string",
+      columnWidth: "50%",
+      textAlign: "left",
+    },
+    {
+      display: "dynamicTitle",
+      filterType: "metricFilter",
+      key: "key",
+      type: "dynamic",
+      isProgressValue: true,
+      columnWidth: "50%",
+      textAlign: "right",
+    },
+  ],
   options: [
     {
       key: "Spend",
       display: "Spend",
+      type: "currency",
     },
     {
       key: "Clicks",

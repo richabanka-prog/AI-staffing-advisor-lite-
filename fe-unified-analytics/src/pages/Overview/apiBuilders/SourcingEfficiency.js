@@ -66,7 +66,7 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   showTitle: true,
-  title: "Sourcing Efficiency",
+  title: "Sourcing efficiency",
   prevCurrentKey: "Prev Current",
   oversourcedApplicationsKey: "Oversourced Applications",
   oversourcedApplicationsDiffKey: "Oversourced Application diff",

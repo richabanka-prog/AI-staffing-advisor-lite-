@@ -106,7 +106,7 @@ export const CONFIG = {
     },
   ],
   colors: ["#7681E8", "#649EF5", "#59CEE0", "#85CB8B", "#C5E08C", "#EAD485", "#FFC296"],
-  orientation: "horizontal",
+  orientation: "vertical",
   chartHeight: 200,
   chartWidth: 200,
 };

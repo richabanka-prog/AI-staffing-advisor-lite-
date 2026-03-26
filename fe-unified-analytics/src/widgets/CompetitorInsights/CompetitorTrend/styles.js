@@ -42,7 +42,11 @@ export const ToggleText = styled.p`
   color: #3d4759;
   font-size: 0.9rem;
   font-weight: 500;
-  text-transform: capitalize;
+  text-transform: lowercase;
+
+  &:first-letter {
+    text-transform: uppercase;
+  }
 `;
 export const Body = styled.div`
   display: flex;

@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { Text } from "../../../components/common/Title/styles";
 
 export const FunnelWidgetContainer = styled.div`
   background: #ffffff;
@@ -49,6 +50,14 @@ export const Stats = styled.div`
   text-align: left;
   &:last-child {
     border-right: 0px solid rgb(226, 232, 240);
+  }
+
+  ${Text} {
+    text-transform: lowercase;
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
   }
 `;
 export const ValueContainer = styled.div`
