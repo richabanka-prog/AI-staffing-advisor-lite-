@@ -58,7 +58,7 @@ const Tab = ({
             {!!item?.[iconKey] && (
               <Icon
                 name={
-                  (active === item[displayKey] || active === item[valueKey])
+                  active === item[displayKey] || active === item[valueKey]
                     ? item?.[activeIconKey] || item[iconKey]
                     : item[iconKey]
                 }
