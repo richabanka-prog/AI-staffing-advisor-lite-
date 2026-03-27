@@ -33,10 +33,8 @@ import {
   parseColumnOrderByColumns,
   parsePinnedColumns,
   buildPayload,
-  injectMockIssues,
 } from "./helpers";
 import Mixpanel from "../../../../services/MixPanel";
-import { useFetchWidgetData } from "../../../../api/common";
 import { useFetchWidgetData } from "../../../../api/common";
 import { PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import { useGlobalDataStore } from "../../../../stores/global";
@@ -80,33 +78,19 @@ const BreakdownTable = ({
       filters: combinedFilters,
       enabled: true,
       searchText,
+      issuesFilter: selectedIssues,
       pageNumber: page,
       pageSize,
     })
   );
 
   const rawTableData = table?.length ? table : data;
-  const tableData = useMemo(
-    () => injectMockIssues(rawTableData),
-    [rawTableData],
-  );
+  const tableData = useMemo(() => rawTableData, [rawTableData]);
 
-  const filteredTableData = useMemo(() => {
-    if (!selectedIssues.length) return tableData;
-    return (
-      tableData?.filter((row) =>
-        row.Issues?.some((issue) => selectedIssues.includes(issue)),
-      ) || []
-    );
-  }, [tableData, selectedIssues]);
-
-  const totalCount = selectedIssues.length
-    ? filteredTableData.length
-    : (table?.[0]?.["Total Count"] ?? data?.[0]?.["Total Count"] ?? 0);
+  const totalCount = table?.[0]?.["Total Count"] ?? data?.[0]?.["Total Count"] ?? 0;
   const pageCount = Math.ceil(totalCount / pageSize) || 1;
 
-  const displayData = selectedIssues.length ? filteredTableData : tableData;
-  const displayData = selectedIssues.length ? filteredTableData : tableData;
+  const displayData = tableData;
 
   const columns = useMemo(() => {
     if (!config) return [];
@@ -189,8 +173,7 @@ const BreakdownTable = ({
             {/* <Icon name="info" /> */}
             <InfoOutlinedIcon sx={{ fontSize: "16px", color: "info.main" }} />
             <Typography variant="body1Regular" color="info.main">
-              Table shows the latest order data and is not affected by date
-              filters
+              Table shows the latest order data and is not affected by date filters
             </Typography>
           </Box>
         </TitleContainer>
@@ -203,10 +186,7 @@ const BreakdownTable = ({
               flex: 1,
             }}
           >
-            <IssuesFilter
-              selectedIssues={selectedIssues}
-              onApply={setSelectedIssues}
-            />
+            <IssuesFilter selectedIssues={selectedIssues} onApply={setSelectedIssues} />
             <SearchBox
               placeholder={"Search by order title, order id, category, etc"}
               value={searchText}
@@ -255,15 +235,11 @@ const BreakdownTable = ({
               <option key={size} value={size}>
                 {size}
               </option>
-              <option key={size} value={size}>
-                {size}
-              </option>
             ))}
           </select>
         </PageSizeSelector>
         <PageInfo>{`${rangeStart}-${rangeEnd} of ${totalCount}`}</PageInfo>
         <div style={{ display: "flex", gap: "4px" }}>
-          <PageButton disabled={page === 1} onClick={() => setPage(page - 1)}>
           <PageButton disabled={page === 1} onClick={() => setPage(page - 1)}>
             <Icon name="arrow-left" height="18" width="18" />
           </PageButton>

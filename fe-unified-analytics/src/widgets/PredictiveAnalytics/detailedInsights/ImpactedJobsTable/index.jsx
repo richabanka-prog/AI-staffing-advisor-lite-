@@ -20,6 +20,7 @@ import Icon from "../../../../components/common/Icon";
 import Modal from "../../../../components/common/Modal";
 import ColumnSelection from "../../../../components/ColumnSelection";
 import PerformanceFilters from "./PerformanceFilters";
+import IssuesFilter from "./IssuesFilter";
 
 import {
   getColumnsFromSelections,
@@ -49,6 +50,7 @@ const ImpactedJobs = ({ config, searchedTableText, setSearchedTableText, insight
   const [selectedFilter, setSelectedFilter] = useState(JOB_FILTERS[0]);
   const [showBackfill, toggleBackfill] = useState(false);
   const [pinnedColumns, setPinnedColumns] = useState([]);
+  const [selectedIssues, setSelectedIssues] = useState([]);
 
   const isImpactedSelected = selectedFilter?.key === "Impacted orders";
   const activePage = isImpactedSelected ? impactedPage : allOrdersPage;
@@ -60,6 +62,8 @@ const ImpactedJobs = ({ config, searchedTableText, setSearchedTableText, insight
     }))
   );
 
+  const issuesFilterStr = selectedIssues.length ? selectedIssues.join(", ") : "";
+
   const commonFilters = {
     insightId: insight?.ID,
     [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
@@ -67,6 +71,7 @@ const ImpactedJobs = ({ config, searchedTableText, setSearchedTableText, insight
     [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
     [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: globalFilters[GLOBAL_FILTER_KEYS.CURRENCY_RATE],
     searchFilter: searchedTableText || "",
+    ...(issuesFilterStr && { issuesFilter: issuesFilterStr }),
     pageSize,
   };
 
@@ -167,7 +172,7 @@ const ImpactedJobs = ({ config, searchedTableText, setSearchedTableText, insight
   useEffect(() => {
     setImpactedPage(1);
     setAllOrdersPage(1);
-  }, [searchedTableText, pageSize]);
+  }, [searchedTableText, pageSize, selectedIssues]);
 
   return (
     <ImpactedJobsContainer>
@@ -182,14 +187,26 @@ const ImpactedJobs = ({ config, searchedTableText, setSearchedTableText, insight
           </div>
         </TitleContainer>
         <SubHeaderContainer>
-          <SearchBox
-            placeholder={"Search by order title, order id, location, category, etc"}
-            value={searchedTableText}
-            clearIcon={true}
-            autoFocus={false}
-            onChange={setSearchedTableText}
-            searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "50%" }}
-          />
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "0.75rem",
+              flex: 1,
+            }}
+          >
+            <IssuesFilter selectedIssues={selectedIssues} onApply={setSelectedIssues} />
+            <SearchBox
+              placeholder={"Search by order title, order id, location, category, etc"}
+              value={searchedTableText}
+              clearIcon={true}
+              autoFocus={false}
+              onChange={setSearchedTableText}
+              searchBoxContainerStyle={{
+                borderRadius: "8px",
+              }}
+            />
+          </div>
           <PerformanceButtonContainer>
             <PerformanceFilters
               options={tableFilters}

@@ -187,6 +187,7 @@ export const constructChart = ({ data, source, showBackfill }) => {
       height: 40,
       width: 220,
       type: "areaspline",
+      backgroundColor: "transparent",
       spacing: [0, 0, 0, 0],
       margin: [0, 0, 0, 0],
       plotBorderWidth: 0,

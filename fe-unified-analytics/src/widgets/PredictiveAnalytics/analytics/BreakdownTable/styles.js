@@ -58,6 +58,7 @@ export const TableContainer = styled.div`
   ${ThContainer} {
     white-space: nowrap;
     padding: 0 !important;
+    min-height: unset !important;
   }
 
   ${EmptyContainer} {
@@ -77,7 +78,7 @@ export const TableContainer = styled.div`
   }
 
   tbody tr:hover td {
-    background-color: #F7FAFC !important;
+    background-color: #f7fafc !important;
   }
 `;
 export const RightAlign = styled.div`
@@ -110,6 +111,7 @@ export const JobTitle = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  max-width: 350px;
 `;
 export const JobTitleText = styled.div`
   font-size: 14px;
@@ -117,15 +119,19 @@ export const JobTitleText = styled.div`
   color: #101828;
 `;
 export const JobTitleSubText = styled.div`
-  font-size: 14px;
-  color: #475467;
+  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  color: #718096;
   font-weight: 400;
   text-transform: capitalize;
 `;
 export const OrderLink = styled.a`
+  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14px;
-  font-weight: 400;
-  color: #1E6FD9;
+  font-weight: 500;
+  line-height: 20px;
+  color: #303F9F;
   cursor: pointer;
   text-decoration: none;
   overflow: hidden;
@@ -149,12 +155,12 @@ export const CopyIconButton = styled.button`
   border: none;
   padding: 2px;
   cursor: pointer;
-  color: #475467;
+  color: #303F9F;
   border-radius: 4px;
 
   &:hover {
-    color: #1E6FD9;
-    background: #EFF6FF;
+    color: #303F9F;
+    background: #eff6ff;
   }
 `;
 export const FillProbability = styled.div`
@@ -248,21 +254,26 @@ export const IssueTag = styled.span`
   align-items: center;
   padding: 2px 8px;
   border-radius: 4px;
-  font-size: 12px;
-  font-weight: 500;
+  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 16px;
   white-space: nowrap;
-  background: ${({ bgColor }) => bgColor};
-  color: ${({ color }) => color};
+  background: #E2E8F0;
+  color: #1A202C;
 `;
 export const IssueOverflowTag = styled.span`
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
   border-radius: 4px;
-  font-size: 12px;
-  font-weight: 500;
-  background: #F1F5F9;
-  color: #475467;
+  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 16px;
+  background: #E2E8F0;
+  color: #1A202C;
+  cursor: pointer;
 `;
 
 export const IssuesFilterWrapper = styled.div`
@@ -273,9 +284,9 @@ export const IssuesFilterButton = styled.button`
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   border-radius: 8px;
-  background: #FFFFFF;
+  background: #ffffff;
   color: #374151;
   font-size: 14px;
   font-weight: 400;
@@ -283,14 +294,14 @@ export const IssuesFilterButton = styled.button`
   white-space: nowrap;
 
   &:hover {
-    background: #F9FAFB;
+    background: #f9fafb;
   }
 
   svg {
     width: 12px;
     height: 12px;
     transition: transform 0.2s;
-    transform: ${({ $isOpen }) => $isOpen ? 'rotate(180deg)' : 'rotate(0)'};
+    transform: ${({ $isOpen }) => ($isOpen ? "rotate(180deg)" : "rotate(0)")};
   }
 `;
 export const IssuesDropdown = styled.div`
@@ -298,8 +309,8 @@ export const IssuesDropdown = styled.div`
   top: calc(100% + 4px);
   left: 0;
   min-width: 220px;
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 8px;
   box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
   z-index: 10;
@@ -319,17 +330,17 @@ export const IssueCheckboxItem = styled.label`
   cursor: pointer;
   font-size: 14px;
   font-weight: 400;
-  color: ${({ $isSelected }) => $isSelected ? '#1E6FD9' : '#374151'};
-  background: ${({ $isSelected }) => $isSelected ? '#EFF6FF' : 'transparent'};
+  color: ${({ $isSelected }) => ($isSelected ? "#1E6FD9" : "#374151")};
+  background: ${({ $isSelected }) => ($isSelected ? "#EFF6FF" : "transparent")};
 
   &:hover {
-    background: #F9FAFB;
+    background: #f9fafb;
   }
 
   input[type="checkbox"] {
     width: 16px;
     height: 16px;
-    accent-color: #1E6FD9;
+    accent-color: #1e6fd9;
     cursor: pointer;
   }
 `;
@@ -339,7 +350,7 @@ export const IssuesDropdownDone = styled.button`
   margin: 8px 16px 4px;
   padding: 6px 12px;
   border: none;
-  border-top: 1px solid #E2E8F0;
+  border-top: 1px solid #e2e8f0;
   background: transparent;
   color: #374151;
   font-size: 14px;
@@ -349,7 +360,7 @@ export const IssuesDropdownDone = styled.button`
   padding-top: 12px;
 
   &:hover {
-    color: #1E6FD9;
+    color: #1e6fd9;
   }
 `;
 
@@ -358,9 +369,9 @@ export const ActionButton = styled.button`
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   border-radius: 8px;
-  background: #FFFFFF;
+  background: #ffffff;
   color: #374151;
   font-size: 14px;
   font-weight: 500;
@@ -368,7 +379,7 @@ export const ActionButton = styled.button`
   white-space: nowrap;
 
   &:hover {
-    background: #F9FAFB;
+    background: #f9fafb;
   }
 `;
 
@@ -389,7 +400,7 @@ export const PageSizeSelector = styled.div`
   font-weight: 400;
 
   select {
-    border: 1px solid #E2E8F0;
+    border: 1px solid #e2e8f0;
     border-radius: 4px;
     padding: 2px 6px;
     font-size: 13px;
@@ -408,15 +419,15 @@ export const PageButton = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   border-radius: 4px;
-  background: #FFFFFF;
+  background: #ffffff;
   padding: 4px;
-  cursor: ${({ disabled }) => disabled ? 'not-allowed' : 'pointer'};
-  opacity: ${({ disabled }) => disabled ? 0.4 : 1};
+  cursor: ${({ disabled }) => (disabled ? "not-allowed" : "pointer")};
+  opacity: ${({ disabled }) => (disabled ? 0.4 : 1)};
 
   &:hover:not(:disabled) {
-    background: #F9FAFB;
+    background: #f9fafb;
   }
 `;
 export const SelectedIssueTag = styled.span`
@@ -427,6 +438,6 @@ export const SelectedIssueTag = styled.span`
   border-radius: 4px;
   font-size: 12px;
   font-weight: 500;
-  background: #EFF6FF;
-  color: #1E6FD9;
+  background: #eff6ff;
+  color: #1e6fd9;
 `;

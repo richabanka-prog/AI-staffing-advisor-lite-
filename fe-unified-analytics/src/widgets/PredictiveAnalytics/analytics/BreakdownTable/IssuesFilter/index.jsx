@@ -12,7 +12,13 @@ import {
 
 const ChevronDown = () => (
   <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path
+      d="M3 4.5L6 7.5L9 4.5"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
@@ -38,9 +44,7 @@ const IssuesFilter = ({ selectedIssues, onApply }) => {
 
   const handleToggle = (issueKey) => {
     setLocalSelection((prev) =>
-      prev.includes(issueKey)
-        ? prev.filter((k) => k !== issueKey)
-        : [...prev, issueKey]
+      prev.includes(issueKey) ? prev.filter((k) => k !== issueKey) : [...prev, issueKey]
     );
   };
 
@@ -49,9 +53,7 @@ const IssuesFilter = ({ selectedIssues, onApply }) => {
     setIsOpen(false);
   };
 
-  const buttonLabel = selectedIssues.length > 0
-    ? `Issues (${selectedIssues.length})`
-    : "Issues";
+  const buttonLabel = selectedIssues.length > 0 ? `Issues (${selectedIssues.length})` : "Issues";
 
   return (
     <IssuesFilterWrapper ref={dropdownRef}>

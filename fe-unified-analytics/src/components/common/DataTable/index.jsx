@@ -232,8 +232,12 @@ const DataTable = ({
                     style: {
                       border: "1px solid #EDF2F7",
                       background: columns[index].backgroundColor,
-                      width: isNaN(header.column.getSize()) ? "auto" : `${header.column.getSize()}px`,
-                      minWidth: isNaN(header.column.getSize()) ? "auto" : `${header.column.getSize()}px`,
+                      width: isNaN(header.column.getSize())
+                        ? "auto"
+                        : `${header.column.getSize()}px`,
+                      minWidth: isNaN(header.column.getSize())
+                        ? "auto"
+                        : `${header.column.getSize()}px`,
                       // left: getLeftStickyPos(index, headerGroup, "header"),
                       position: columns.find((col) => col.id === header.id).isPinned
                         ? "sticky"
@@ -276,40 +280,43 @@ const DataTable = ({
                   <EmptyContainer>
                     <EmptyStateWithSVG />
                   </EmptyContainer>
-                    :
-                    <EmptyContainer>
-                      <EmptyText />
-                    </EmptyContainer>}
-                </td>
+                ) : (
+                  <EmptyContainer>
+                    <EmptyText />
+                  </EmptyContainer>
+                )}
+              </td>
+            </tr>
+          )}
+          {!!table.getRowModel().rows.length &&
+            table.getRowModel().rows.map((row) => (
+              <tr key={row.id}>
+                {row.getVisibleCells().map((cell, index, self) => (
+                  <Td
+                    key={cell.id}
+                    {...{
+                      style: {
+                        width: isNaN(cell.column.getSize()) ? "auto" : `${cell.column.getSize()}px`,
+                        minWidth: isNaN(cell.column.getSize())
+                          ? "auto"
+                          : `${cell.column.getSize()}px`,
+                        position: columns.find((col) => col.id === cell.column.id)?.isPinned
+                          ? "sticky"
+                          : "static",
+                        zIndex: columns.find((col) => col.id === cell.column.id)?.isPinned
+                          ? "2"
+                          : "1",
+                      },
+                      isPinned: columns.find((col) => col.id === cell.column.id)?.isPinned,
+                      isLast: index === self.length - 1,
+                    }}
+                    column={cell.column}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </Td>
+                ))}
               </tr>
-            )
-          }
-          {
-            !!table.getRowModel().rows.length && (
-              table.getRowModel().rows.map((row) => (
-                <tr key={row.id}>
-                  {row.getVisibleCells().map((cell, index, self) => (
-                    <Td
-                      key={cell.id}
-                      {...{
-                        style: {
-                          width: isNaN(cell.column.getSize()) ? "auto" : `${cell.column.getSize()}px`,
-                          minWidth: isNaN(cell.column.getSize()) ? "auto" : `${cell.column.getSize()}px`,
-                          position: columns.find(col => col.id === cell.column.id)?.isPinned ? "sticky" : "static",
-                          zIndex: columns.find(col => col.id === cell.column.id)?.isPinned ? "2" : "1"
-                        },
-                        isPinned: columns.find(col => col.id === cell.column.id)?.isPinned,
-                        isLast: index === (self.length - 1)
-                      }}
-                      column={cell.column}
-                    >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </Td>
-                  ))}
-                </tr>
-              ))
-            )
-          }
+            ))}
         </tbody>
       </table>
     </TableContainer>
