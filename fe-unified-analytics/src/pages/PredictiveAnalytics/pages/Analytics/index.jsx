@@ -52,7 +52,7 @@ import Mixpanel from "../../../../services/MixPanel";
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../api/common";
 import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
-const Analytics = ({ advancedFilters, onAdvancedFiltersChange }) => {
+const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
   const { hierarchy, products, dashboards, weekStart } = useGlobalDataStore(
@@ -366,6 +366,7 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange }) => {
                           advancedFilters={advancedFilters}
                           advancedFiltersOptions={advancedFilterOptions}
                           combinedFilters={combinedFilters}
+                          onOrderClick={onOrderClick}
                         />
                       </WidgetSkeleton>
                     )
@@ -417,6 +418,7 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange }) => {
                           advancedFiltersOptions={advancedFilterOptions}
                           combinedFilters={combinedFilters}
                           widgetId={widget.widgetId}
+                          onOrderClick={onOrderClick}
                         />
                       </WidgetSkeleton>
                     )

@@ -50,6 +50,7 @@ const BreakdownTable = ({
   advancedFilters,
   advancedFiltersOptions,
   widgetId,
+  onOrderClick,
 }) => {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
@@ -101,8 +102,9 @@ const BreakdownTable = ({
       selections: columnSelections,
       showBackfill,
       toggleBackfill: setShowBackfill,
+      onOrderClick,
     });
-  }, [displayData, config, filters?.source, columnSelections, showBackfill]);
+  }, [displayData, config, filters?.source, columnSelections, showBackfill, onOrderClick]);
 
   const columnsSelected = useMemo(() => {
     if (!columnSelections) {

@@ -211,3 +211,130 @@ export const EmptyContainer = styled.div`
   border: 1px solid #e2e8f0;
   border-radius: 12px;
 `;
+
+// ── Order Highlights ──
+export const OrderHighlightsContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #fff8e1;
+  border-radius: 8px;
+  border: 1px solid #ffe082;
+`;
+
+export const OrderHighlightsText = styled.div`
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #3d4759;
+`;
+
+// ── Assigned To & Recommended Reallocation ──
+export const AssignedToContainer = styled.div`
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+`;
+
+export const AssignedToSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  border-right: 1px solid #e2e8f0;
+  padding-right: 24px;
+`;
+
+export const ReallocationSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+`;
+
+export const ReallocationTitle = styled.div`
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #303f9f;
+`;
+
+export const ReallocationSubtext = styled.div`
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #718096;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+`;
+
+export const ReallocationChipList = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+`;
+
+export const ReallocationChip = styled.div`
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f7fafc;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #1a202c;
+`;
+
+export const MetricRow = styled.div`
+  display: flex;
+  gap: 24px;
+`;
+
+export const MetricItem = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+`;
+
+export const MetricLabel = styled.div`
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #718096;
+`;
+
+export const MetricValue = styled.div`
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #1a202c;
+`;
+
+export const MetricBenchmark = styled.span`
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #718096;
+`;
+
+export const PredictedImpactBanner = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #ede7f6;
+  border-radius: 8px;
+  border: 1px solid #d1c4e9;
+`;
+
+export const PredictedImpactText = styled.div`
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #3d4759;
+`;

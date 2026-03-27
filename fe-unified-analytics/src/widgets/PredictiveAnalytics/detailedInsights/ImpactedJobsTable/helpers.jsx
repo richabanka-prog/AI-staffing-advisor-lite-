@@ -55,13 +55,23 @@ const CopyOrderId = ({ orderId }) => {
   );
 };
 
-export const ISSUE_TYPES = [
-  { key: "Client communication", label: "Client communication" },
-  { key: "Order Management", label: "Order Management" },
-  { key: "Recruiter Management", label: "Recruiter Management" },
-  { key: "Sourcing", label: "Sourcing" },
-  { key: "Funnel Bottleneck", label: "Funnel Bottleneck" },
-];
+export const formatIssueLabel = (value) => {
+  if (!value || typeof value !== "string") return "";
+  return value.replace(/_/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
+};
+
+export const getUniqueIssuesFromData = (data) => {
+  if (!Array.isArray(data) || !data.length) return [];
+  const issueSet = new Set();
+  data.forEach((row) => {
+    const issues = parseIssues(row?.issues);
+    issues.forEach((issue) => issueSet.add(issue));
+  });
+  return Array.from(issueSet).map((key) => ({
+    key,
+    label: formatIssueLabel(key),
+  }));
+};
 
 export const parseIssues = (issuesValue) => {
   if (!issuesValue) return [];
@@ -223,6 +233,7 @@ export const getColumnsFromSelections = ({
   selections,
   showBackfill,
   toggleBackfill,
+  onOrderClick,
 }) => {
   const currencyKey = getCurrencyKey(data);
 
@@ -285,7 +296,7 @@ export const getColumnsFromSelections = ({
         return (
           <IssueTagsContainer>
             {visible.map((issue) => (
-              <IssueTag key={issue}>{issue}</IssueTag>
+              <IssueTag key={issue}>{formatIssueLabel(issue)}</IssueTag>
             ))}
             {overflow.length > 0 && (
               <Tooltip
@@ -323,7 +334,7 @@ export const getColumnsFromSelections = ({
                     </Box>
                     <Box sx={{ display: "flex", flexWrap: "wrap", gap: "4px" }}>
                       {overflow.map((issue) => (
-                        <IssueTag key={issue}>{issue}</IssueTag>
+                        <IssueTag key={issue}>{formatIssueLabel(issue)}</IssueTag>
                       ))}
                     </Box>
                   </Box>
@@ -347,6 +358,9 @@ export const getColumnsFromSelections = ({
             <OrderLink
               onClick={(e) => {
                 e.stopPropagation();
+                if (onOrderClick) {
+                  onOrderClick(row);
+                }
               }}
             >
               {row["Order Title"]}
@@ -365,11 +379,18 @@ export const getColumnsFromSelections = ({
       }
       if (col.name === "Recruiter assigned") {
         const row = cell.row.original;
-        const recruiterEmail = row["Recruiter Email"] || row["recruiter_email"] || "";
+        const recruiterName = row["recruiter_name"];
+        const recruiterEmail = row["Recruiter"];
+        if (!recruiterName && !recruiterEmail) return "N/A";
         return (
           <JobTitle>
-            <JobTitleText>{formatted || "N/A"}</JobTitleText>
-            {recruiterEmail && <JobTitleSubText>{recruiterEmail}</JobTitleSubText>}
+            {recruiterName && <JobTitleText>{recruiterName}</JobTitleText>}
+            {recruiterEmail && (
+              <OrderSubRow>
+                <JobTitleSubText>{recruiterEmail}</JobTitleSubText>
+                <CopyOrderId orderId={recruiterEmail} />
+              </OrderSubRow>
+            )}
           </JobTitle>
         );
       }

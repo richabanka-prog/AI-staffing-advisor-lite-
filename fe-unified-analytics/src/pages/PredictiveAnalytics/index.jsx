@@ -23,6 +23,7 @@ import {
 import Analytics from "./pages/Analytics";
 import InsightsRecommendations from "./pages/InsightsRecommendations";
 import DetailedInsights from "./pages/DetailedInsights";
+import InsightDetailsWrapper from "./pages/InsightDetailsWrapper";
 import Settings from "./pages/Settings";
 import Subheader from "../../components/common/Subheader";
 import Overview from "./pages/Overview";
@@ -36,6 +37,7 @@ import {
   PREDICTIVE_ANALYTICS_ANALYTICS_ROUTE_IDENTIFIER,
   PREDICTIVE_ANALYTICS_INSIGHTS_RECOMMENDATIONS_ROUTE_IDENTIFIER,
   PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
+  PREDICTIVE_ANALYTICS_INSIGHT_DETAILS_ROUTE_IDENTIFIER,
 } from "../../constants/AppRoutes";
 import { TABS } from "./helpers";
 import { useGlobalFiltersStore, useGlobalDataStore } from "../../stores/global";
@@ -622,6 +624,18 @@ const PredictiveAnalytics = () => {
                             "Screen Name": "PA Analytics",
                           });
                         }}
+                        onOrderClick={(row) => {
+                          const insightId = row?.insight_id || row?.insightId || row?.ID;
+                          if (insightId) {
+                            const params = Object.fromEntries([...searchParams]);
+                            params.view = "recruiter";
+                            const urlSearchParams = new URLSearchParams(params).toString();
+                            navigate({
+                              pathname: `${PREDICTIVE_ANALYTICS_INSIGHT_DETAILS_ROUTE_IDENTIFIER}/${insightId}`,
+                              search: `?${urlSearchParams}`,
+                            });
+                          }
+                        }}
                       />
                     }
                   />
@@ -646,6 +660,15 @@ const PredictiveAnalytics = () => {
                         }}
                         advancedFilters={insightsAdvancedFilters}
                         selectedPersonaType={selectedPersonaType}
+                        selectedPersona={selectedPersona}
+                      />
+                    }
+                  />
+                  <Route
+                    path={`${PREDICTIVE_ANALYTICS_INSIGHT_DETAILS_ROUTE_IDENTIFIER}/:insightId`}
+                    element={
+                      <InsightDetailsWrapper
+                        personaType={selectedPersonaType}
                         selectedPersona={selectedPersona}
                       />
                     }
@@ -690,6 +713,21 @@ const PredictiveAnalytics = () => {
             }}
             personaType={selectedPersonaType}
             selectedPersona={selectedPersona}
+            onOrderClick={(row) => {
+              const insightId = row?.insight_id || row?.insightId || row?.ID;
+              if (insightId) {
+                // Close current drawer and navigate to recruiter insight details route
+                toggleDetailedInsights(false);
+                setInsightSelected(null);
+                const params = Object.fromEntries([...searchParams]);
+                params.view = "recruiter";
+                const urlSearchParams = new URLSearchParams(params).toString();
+                navigate({
+                  pathname: `${PREDICTIVE_ANALYTICS_INSIGHT_DETAILS_ROUTE_IDENTIFIER}/${insightId}`,
+                  search: `?${urlSearchParams}`,
+                });
+              }
+            }}
           />
         )}
         <Routes>

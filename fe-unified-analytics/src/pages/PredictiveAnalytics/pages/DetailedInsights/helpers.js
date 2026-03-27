@@ -61,3 +61,56 @@ export const buildPayload = ({ filters, widgetId }) => {
     productId,
   };
 };
+
+// ── Why Happened V2: why_key → widget mapping (TA Lead / Manager) ──
+
+export const WHY_KEY_WIDGET_MAP = {
+  low_pipeline_density: "predictive_analytics_low_pipeline_plot_pre_prod",
+  missing_salaries: "predictive_analytics_missing_salaries_plot_pre_prod",
+  stale_orders: "predictive_analytics_stale_orders_plot_pre_prod",
+  low_salaries: "predictive_analytics_low_salary_plot_pre_prod",
+  untouched_orders: "predictive_analytics_untouched_orders_plot_pre_prod",
+};
+
+export const WHY_KEY_CHART_TYPE = {
+  low_pipeline_density: "scatter",
+  missing_salaries: "pie",
+  stale_orders: "scatter",
+  low_salaries: "scatter",
+  untouched_orders: "stacked_bar",
+};
+
+// ── Why Happened V2: Recruiter-specific widget mapping ──
+
+export const RECRUITER_WHY_KEY_WIDGET_MAP = {
+  high_withdrawal: "predictive_analytics_recruiter_high_withdrawal_plot_pre_prod",
+  low_salary: "predictive_analytics_low_salary_plot_pre_prod",
+  low_pipeline: "predictive_analytics_low_pipeline_plot_pre_prod",
+  untouched_order: "predictive_analytics_recruiter_untouched_orders_plot_pre_prod",
+};
+
+export const RECRUITER_WHY_KEY_CHART_TYPE = {
+  high_withdrawal: "bar",
+  low_salary: "scatter",
+  low_pipeline: "scatter",
+  untouched_order: "scatter",
+};
+
+export const buildWhyKeyPlotPayload = ({ whyKey, insightId, globalFilters, personaType }) => {
+  const widgetMap = personaType === "recruiter" ? RECRUITER_WHY_KEY_WIDGET_MAP : WHY_KEY_WIDGET_MAP;
+  const widgetId = widgetMap[whyKey];
+  if (!widgetId) return null;
+  const filters = {
+    insightId,
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+    [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
+  };
+  return {
+    queryKey: [widgetId, filters],
+    payload: { filters },
+    apiIdentifier: widgetId,
+    enabled: !!insightId && !!filters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
+  };
+};

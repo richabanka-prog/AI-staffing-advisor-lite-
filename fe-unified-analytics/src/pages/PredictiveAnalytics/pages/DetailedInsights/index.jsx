@@ -9,8 +9,24 @@ import {
   Body,
   EmptyContainer,
   ImmediateFix,
+  OrderHighlightsContainer,
+  OrderHighlightsText,
+  AssignedToContainer,
+  AssignedToSection,
+  ReallocationSection,
+  ReallocationTitle,
+  ReallocationSubtext,
+  ReallocationChipList,
+  ReallocationChip,
+  MetricRow,
+  MetricItem,
+  MetricLabel,
+  MetricValue,
+  MetricBenchmark,
+  PredictedImpactBanner,
+  PredictedImpactText,
 } from "./styles";
-import { Target, Calendar, MousePointerClick } from "lucide-react";
+import { Target, Calendar, MousePointerClick, ArrowRight } from "lucide-react";
 
 import Icon from "../../../../components/common/Icon";
 import ImpactedJobs from "../../../../widgets/PredictiveAnalytics/detailedInsights/ImpactedJobsTable";
@@ -56,6 +72,7 @@ import PredictedImpactIcon from "../../components/PredictedImpactIcon";
 import LightTooltip from "../../components/LightTooltip";
 import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../api/common";
 import { getDashboardIdForProduct } from "../../../../utils/helpers";
+import WhyHappenedSection from "./WhyHappened";
 const ICON_MAP = {
   Critical: "critical",
   "Conversion drop": "trend-down-yellow",
@@ -112,7 +129,13 @@ const ORDER_DETAIL_FIELDS = [
   { key: "Days Open", label: "Days open", orderDetailsKey: "days_open" },
 ];
 
-const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPersona }) => {
+const DetailedInsights = ({
+  data,
+  onClose,
+  personaType = "ta_lead",
+  selectedPersona,
+  onOrderClick,
+}) => {
   const [searchedTableText, setSearchedTableText] = useState("");
   const [shouldScrollToTable, setShouldScrollToTable] = useState(false);
   const [orderDetailsExpanded, setOrderDetailsExpanded] = useState(false);
@@ -194,10 +217,29 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
   const jobCategoriesAffected = safeJsonParse(data["Job Categories Affeted"], {});
   const whatHappened = data["What Happened"];
   const whyHappened = safeJsonParse(data["Why Happened"], []);
+  const whyHappenedV2 = safeJsonParse(data?.why_happened_v2, []);
   const orders = safeJsonParse(data["Order Ids"], []);
   const totalOrders = data?.["Total Orders"];
   const firstOrderId = orders?.[0];
   const orderDetails = safeJsonParse(data?.order_details, {});
+  const orderHighlights = data?.order_highlights || data?.["Order Highlights"] || null;
+  const assignedRecruiter = useMemo(() => {
+    const name = data?.recruiter_name || data?.["Recruiter Name"] || orderDetails?.recruiter_name;
+    const email = data?.recruiter_email || orderDetails?.recruiter_email;
+    const bandwidth = data?.recruiter_bandwidth;
+    const avgTtf = orderDetails?.avg_ttf ?? orderDetails?.recruiter_avg_ttf;
+    const benchmarkTtf = orderDetails?.benchmark_ttf ?? orderDetails?.benchmark_avg_ttf;
+    const fillProb = orderDetails?.fill_probability ?? orderDetails?.recruiter_fill_probability;
+    const benchmarkFillProb = orderDetails?.benchmark_fill_probability;
+    if (!name) return null;
+    return { name, email, bandwidth, avgTtf, benchmarkTtf, fillProb, benchmarkFillProb };
+  }, [data, orderDetails]);
+  const reallocationCandidates = useMemo(() => {
+    const candidates = data?.reallocation_candidates || data?.to_recruiters;
+    if (typeof candidates === "string") return safeJsonParse(candidates, []);
+    return Array.isArray(candidates) ? candidates : [];
+  }, [data]);
+  const predictedImpactText = data?.predicted_impact_text || data?.reallocation_impact;
   const detailedInsightsContainerRef = useRef(null);
 
   // Recruiter hiring funnel API (overview widget with single orderId) – used when recruiter and firstOrderId exist
@@ -1025,143 +1067,258 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
               )}
             </Box>
           )}
-        <Box
-          sx={{
-            padding: "24px",
-            backgroundColor: "#ffffff",
-            borderRadius: "8px",
-            border: "1px solid",
-            borderColor: "border.light",
-            display: "flex",
-            flexDirection: "row",
-            gap: "24px",
-          }}
-        >
+        {/* Recruiter: Assigned To & Recommended Reallocation (shown when coming from manager view) */}
+        {personaType === "recruiter" && assignedRecruiter && (
+          <AssignedToContainer>
+            <AssignedToSection>
+              <Typography
+                sx={{ fontSize: 14, fontWeight: 600, lineHeight: "20px", color: "#1A202C" }}
+              >
+                Assigned to
+              </Typography>
+              <Box sx={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                <Avatar
+                  sx={{
+                    backgroundColor: "primary.lighter",
+                    height: "40px",
+                    width: "40px",
+                    fontSize: "14px",
+                    fontWeight: 500,
+                  }}
+                >
+                  <Typography variant="body2Medium" color="primary.main">
+                    {getInitials(assignedRecruiter.name)}
+                  </Typography>
+                </Avatar>
+                <Box sx={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                    <Typography sx={{ fontSize: 14, fontWeight: 600, color: "#1A202C" }}>
+                      {assignedRecruiter.name}
+                    </Typography>
+                    {assignedRecruiter.bandwidth && (
+                      <BandwidthChip type={assignedRecruiter.bandwidth}>
+                        <Typography variant="body2Medium">{assignedRecruiter.bandwidth}</Typography>
+                      </BandwidthChip>
+                    )}
+                  </Box>
+                  {assignedRecruiter.email && (
+                    <Typography sx={{ fontSize: 12, fontWeight: 400, color: "#718096" }}>
+                      {assignedRecruiter.email}
+                    </Typography>
+                  )}
+                </Box>
+              </Box>
+              <MetricRow>
+                <MetricItem>
+                  <MetricLabel>Avg Time to Fill</MetricLabel>
+                  <MetricValue>
+                    {assignedRecruiter.avgTtf != null
+                      ? `${Math.round(assignedRecruiter.avgTtf)}d`
+                      : "—"}
+                    {assignedRecruiter.benchmarkTtf != null && (
+                      <MetricBenchmark>
+                        {" "}
+                        &bull; Benchmark: {Math.round(assignedRecruiter.benchmarkTtf)}d
+                      </MetricBenchmark>
+                    )}
+                  </MetricValue>
+                </MetricItem>
+                <MetricItem>
+                  <MetricLabel>Fill probability</MetricLabel>
+                  <MetricValue>
+                    {assignedRecruiter.fillProb != null
+                      ? `${(Number(assignedRecruiter.fillProb) * 100).toFixed(0)}%`
+                      : "—"}
+                    {assignedRecruiter.benchmarkFillProb != null && (
+                      <MetricBenchmark>
+                        {" "}
+                        &bull; Benchmark:{" "}
+                        {(Number(assignedRecruiter.benchmarkFillProb) * 100).toFixed(0)}%
+                      </MetricBenchmark>
+                    )}
+                  </MetricValue>
+                </MetricItem>
+              </MetricRow>
+            </AssignedToSection>
+            {reallocationCandidates?.length > 0 && (
+              <ReallocationSection>
+                <ReallocationTitle>Recommended reallocation</ReallocationTitle>
+                <ReallocationSubtext>
+                  can be reallocated to <ArrowRight size={14} />
+                </ReallocationSubtext>
+                <ReallocationChipList>
+                  {reallocationCandidates.map((candidate, idx) => (
+                    <ReallocationChip key={idx}>
+                      {typeof candidate === "string"
+                        ? candidate
+                        : candidate?.name || candidate?.recruiter_name || ""}
+                    </ReallocationChip>
+                  ))}
+                </ReallocationChipList>
+                {predictedImpactText && (
+                  <PredictedImpactBanner>
+                    <PredictedImpactIcon width={14} height={20} />
+                    <PredictedImpactText>{predictedImpactText}</PredictedImpactText>
+                  </PredictedImpactBanner>
+                )}
+              </ReallocationSection>
+            )}
+          </AssignedToContainer>
+        )}
+        {/* Recruiter: Order Highlights */}
+        {personaType === "recruiter" && orderHighlights && (
+          <OrderHighlightsContainer>
+            <Box component="span" sx={{ display: "inline-flex", color: "#6E78D9" }}>
+              <Icon name="ai" />
+            </Box>
+            <OrderHighlightsText>{orderHighlights}</OrderHighlightsText>
+          </OrderHighlightsContainer>
+        )}
+        {/* Why Happened V2 + Analysis & Recommendations (all personas) */}
+        {whyHappenedV2?.length > 0 ? (
+          <WhyHappenedSection
+            whyHappenedV2={whyHappenedV2}
+            recommendations={recommendations}
+            insightId={data.ID}
+            personaType={personaType}
+          />
+        ) : (
+          /* Fallback: old What happened / Why happened / Recommendations layout */
           <Box
             sx={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "24px",
+              padding: "24px",
+              backgroundColor: "#ffffff",
+              borderRadius: "8px",
               border: "1px solid",
               borderColor: "border.light",
-              borderRadius: "8px",
-              padding: "20px",
-              height: "400px",
-              minHeight: "400px",
-              overflowY: "auto",
-              flex: 1,
+              display: "flex",
+              flexDirection: "row",
+              gap: "24px",
             }}
           >
             <Box
               sx={{
                 display: "flex",
                 flexDirection: "column",
-                gap: "20px",
+                gap: "24px",
+                border: "1px solid",
+                borderColor: "border.light",
+                borderRadius: "8px",
+                padding: "20px",
+                height: "400px",
+                minHeight: "400px",
+                overflowY: "auto",
+                flex: 1,
               }}
             >
-              <Typography variant="subtitle2SemiBold" color="text.darker">
-                What happened:
-              </Typography>
-              <Typography variant="body1Regular" color="text.darker">
-                {whatHappened}
-              </Typography>
-            </Box>
-            <Divider />
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "20px",
-              }}
-            >
-              <Typography variant="subtitle2SemiBold" color="text.darker">
-                Why it happened:
-              </Typography>
-              <Box>
-                <Typography variant="body1Regular" color="text.dark">
-                  Perfect storm of factors:
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "20px",
+                }}
+              >
+                <Typography variant="subtitle2SemiBold" color="text.darker">
+                  What happened:
                 </Typography>
-                {whyHappened.map((item, idx) => (
-                  <Typography variant="body1Regular" key={idx} color="text.dark">
-                    {idx + 1}.&nbsp;
-                    {item}
+                <Typography variant="body1Regular" color="text.darker">
+                  {whatHappened}
+                </Typography>
+              </Box>
+              <Divider />
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "20px",
+                }}
+              >
+                <Typography variant="subtitle2SemiBold" color="text.darker">
+                  Why it happened:
+                </Typography>
+                <Box>
+                  <Typography variant="body1Regular" color="text.dark">
+                    Perfect storm of factors:
                   </Typography>
-                ))}
+                  {whyHappened.map((item, idx) => (
+                    <Typography variant="body1Regular" key={idx} color="text.dark">
+                      {idx + 1}.&nbsp;
+                      {item}
+                    </Typography>
+                  ))}
+                </Box>
               </Box>
             </Box>
-          </Box>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "24px",
-              border: "1px solid",
-              borderColor: "#1976D2",
-              borderRadius: "8px",
-              padding: "20px",
-              height: "400px",
-              minHeight: "400px",
-              overflowY: "auto",
-              flex: 1,
-            }}
-          >
-            <Typography variant="subtitle2Medium" color="text.darker">
-              Recommendations
-            </Typography>
-            {recommendations.map((rec, idx) => {
-              // Handle both formats:
-              // New API: { heading, action, action_type }
-              // Old mock: { actionLabel, actionDescription, actionType }
-              const label = rec.heading || rec.actionLabel;
-              const description = rec.action || rec.actionDescription;
-              const isTangible = rec.action_type === "Tangible" || rec.actionType === "Tangible";
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "24px",
+                border: "1px solid",
+                borderColor: "#1976D2",
+                borderRadius: "8px",
+                padding: "20px",
+                height: "400px",
+                minHeight: "400px",
+                overflowY: "auto",
+                flex: 1,
+              }}
+            >
+              <Typography variant="subtitle2Medium" color="text.darker">
+                Recommendations
+              </Typography>
+              {recommendations.map((rec, idx) => {
+                const label = rec.heading || rec.actionLabel;
+                const description = rec.action || rec.actionDescription;
+                const isTangible = rec.action_type === "Tangible" || rec.actionType === "Tangible";
 
-              return (
-                <React.Fragment key={idx}>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "8px",
-                      alignItems: "flex-start",
-                    }}
-                  >
-                    <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                      <Icon name="ai" />
-                      <Typography variant="subtitle2SemiBold" color="text.darker">
-                        {label}
-                      </Typography>
-                    </Box>
+                return (
+                  <React.Fragment key={idx}>
                     <Box
                       sx={{
                         display: "flex",
-                        flexDirection: "row",
-                        gap: "0px",
-                        alignItems: "center",
-                        justifyContent: "space-between",
+                        flexDirection: "column",
+                        gap: "8px",
+                        alignItems: "flex-start",
                       }}
                     >
-                      <Typography
-                        variant="body1Regular"
-                        color="text.dark"
-                        style={{ width: isTangible ? "70%" : "100%" }}
+                      <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                        <Icon name="ai" />
+                        <Typography variant="subtitle2SemiBold" color="text.darker">
+                          {label}
+                        </Typography>
+                      </Box>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          gap: "0px",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}
                       >
-                        {description}
-                      </Typography>
-                      {isTangible && (
-                        <ImmediateFix>
-                          <Icon name="lightning" />
-                          Immediate fix
-                        </ImmediateFix>
-                      )}
+                        <Typography
+                          variant="body1Regular"
+                          color="text.dark"
+                          style={{ width: isTangible ? "70%" : "100%" }}
+                        >
+                          {description}
+                        </Typography>
+                        {isTangible && (
+                          <ImmediateFix>
+                            <Icon name="lightning" />
+                            Immediate fix
+                          </ImmediateFix>
+                        )}
+                      </Box>
                     </Box>
-                  </Box>
-                  {idx !== recommendations.length - 1 && <Divider />}
-                </React.Fragment>
-              );
-            })}
+                    {idx !== recommendations.length - 1 && <Divider />}
+                  </React.Fragment>
+                );
+              })}
+            </Box>
           </Box>
-        </Box>
+        )}
         <Box
           sx={{
             padding: "24px",
@@ -1237,6 +1394,7 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
               setSearchedTableText={handleSearchTableTextChange}
               insight={data}
               widgetId={getDetailedInsightsTableWidgetId(widgetList)}
+              onOrderClick={onOrderClick}
             />
           </div>
         )}

@@ -24,6 +24,7 @@ import IssuesFilter from "./IssuesFilter";
 
 import {
   getColumnsFromSelections,
+  getUniqueIssuesFromData,
   IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS,
   IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS,
   JOB_FILTERS,
@@ -40,7 +41,14 @@ import { buildPayload } from "../../../../pages/PredictiveAnalytics/pages/Detail
 
 const DEFAULT_PAGE_SIZE = 10;
 
-const ImpactedJobs = ({ config, searchedTableText, setSearchedTableText, insight, widgetId }) => {
+const ImpactedJobs = ({
+  config,
+  searchedTableText,
+  setSearchedTableText,
+  insight,
+  widgetId,
+  onOrderClick,
+}) => {
   const [impactedPage, setImpactedPage] = useState(1);
   const [allOrdersPage, setAllOrdersPage] = useState(1);
   const [pageSize] = useState(DEFAULT_PAGE_SIZE);
@@ -101,6 +109,11 @@ const ImpactedJobs = ({ config, searchedTableText, setSearchedTableText, insight
   const isTableLoading = isImpactedSelected ? isImpactedPending : isAllPending;
   const isTableFetching = isImpactedSelected ? isImpactedFetching : isAllFetching;
 
+  const issueOptions = useMemo(() => {
+    const combined = [...(impactedData || []), ...(allOrdersData || [])];
+    return getUniqueIssuesFromData(combined);
+  }, [impactedData, allOrdersData]);
+
   const impactedCountRef = useRef(0);
   const allOrdersCountRef = useRef(0);
 
@@ -124,8 +137,9 @@ const ImpactedJobs = ({ config, searchedTableText, setSearchedTableText, insight
       selections: columnSelections,
       showBackfill,
       toggleBackfill,
+      onOrderClick,
     });
-  }, [tableData, config, columnSelections, showBackfill, toggleBackfill]);
+  }, [tableData, config, columnSelections, showBackfill, toggleBackfill, onOrderClick]);
 
   const columnsSelected = useMemo(() => {
     if (!columnSelections) {
@@ -195,7 +209,11 @@ const ImpactedJobs = ({ config, searchedTableText, setSearchedTableText, insight
               flex: 1,
             }}
           >
-            <IssuesFilter selectedIssues={selectedIssues} onApply={setSelectedIssues} />
+            <IssuesFilter
+              selectedIssues={selectedIssues}
+              onApply={setSelectedIssues}
+              issueOptions={issueOptions}
+            />
             <SearchBox
               placeholder={"Search by order title, order id, location, category, etc"}
               value={searchedTableText}

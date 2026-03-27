@@ -249,6 +249,7 @@ export const getColumnsFromSelections = ({
   selections,
   showBackfill,
   toggleBackfill,
+  onOrderClick,
 }) => {
   const currencyKey = getCurrencyKey(data);
 
@@ -378,7 +379,9 @@ export const getColumnsFromSelections = ({
             <OrderLink
               onClick={(e) => {
                 e.stopPropagation();
-                console.log("Order ID:", orderId);
+                if (onOrderClick) {
+                  onOrderClick(row);
+                }
               }}
             >
               {row["Order Title"]}
@@ -397,11 +400,18 @@ export const getColumnsFromSelections = ({
       }
       if (col.name === "Recruiter assigned") {
         const row = cell.row.original;
-        const recruiterEmail = row["Recruiter Email"] || row["recruiter_email"] || "";
+        const recruiterName = row["recruiter_name"];
+        const recruiterEmail = row["Recruiter"];
+        if (!recruiterName && !recruiterEmail) return "N/A";
         return (
           <JobTitle>
-            <JobTitleText>{formatted || "N/A"}</JobTitleText>
-            {recruiterEmail && <JobTitleSubText>{recruiterEmail}</JobTitleSubText>}
+            {recruiterName && <JobTitleText>{recruiterName}</JobTitleText>}
+            {recruiterEmail && (
+              <OrderSubRow>
+                <JobTitleSubText>{recruiterEmail}</JobTitleSubText>
+                <CopyOrderId orderId={recruiterEmail} />
+              </OrderSubRow>
+            )}
           </JobTitle>
         );
       }

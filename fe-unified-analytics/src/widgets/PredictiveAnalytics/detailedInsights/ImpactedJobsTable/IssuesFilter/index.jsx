@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from "react";
-import { ISSUE_TYPES } from "../helpers";
 import {
   IssuesFilterWrapper,
   IssuesFilterButton,
@@ -21,7 +20,7 @@ const ChevronDown = () => (
   </svg>
 );
 
-const IssuesFilter = ({ selectedIssues, onApply }) => {
+const IssuesFilter = ({ selectedIssues, onApply, issueOptions = [] }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [localSelection, setLocalSelection] = useState(selectedIssues);
   const dropdownRef = useRef(null);
@@ -63,7 +62,7 @@ const IssuesFilter = ({ selectedIssues, onApply }) => {
       {isOpen && (
         <IssuesDropdown>
           <IssuesDropdownTitle>Issues</IssuesDropdownTitle>
-          {ISSUE_TYPES.map((issue) => {
+          {issueOptions.map((issue) => {
             const isSelected = localSelection.includes(issue.key);
             return (
               <IssueCheckboxItem key={issue.key} $isSelected={isSelected}>
