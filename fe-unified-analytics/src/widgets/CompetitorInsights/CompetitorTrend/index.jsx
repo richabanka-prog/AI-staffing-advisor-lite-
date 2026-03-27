@@ -19,14 +19,14 @@ import WidgetDownload from "../../../components/common/WidgetDownload";
 import { CHART_TYPES, TAB_OPTIONS } from "./helpers.js";
 
 const CompetitorTrendWidget = ({ data, config, filters, onFilterChange, onDownload }) => {
-  const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS[0].name);
+  const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS[0].value);
   const [chartType, setChartType] = useState(CHART_TYPES[0]);
 
   const onTabChange = (opt) => {
     if (!!onFilterChange) {
       onFilterChange({
         field: config?.tabUpdateKey,
-        value: opt.name,
+        value: opt.value,
       });
     }
   };
@@ -34,9 +34,9 @@ const CompetitorTrendWidget = ({ data, config, filters, onFilterChange, onDownlo
   useEffect(() => {
     if (!!filters?.tab) {
       const tab = TAB_OPTIONS.find(
-        (item) => item.name.toLocaleLowerCase() === filters.tab.toLocaleLowerCase()
+        (item) => item.value.toLocaleLowerCase() === filters.tab.toLocaleLowerCase()
       );
-      setSelectedTab(tab.name);
+      setSelectedTab(tab.value);
     }
   }, [filters]);
 
@@ -47,7 +47,8 @@ const CompetitorTrendWidget = ({ data, config, filters, onFilterChange, onDownlo
       <Header>
         <Tab
           options={TAB_OPTIONS}
-          displayKey="name"
+          displayKey="label"
+          valueKey="value"
           selected={selectedTab}
           onTabChange={onTabChange}
         />
@@ -66,7 +67,7 @@ const CompetitorTrendWidget = ({ data, config, filters, onFilterChange, onDownlo
       <Body>
         {!!data?.length && (
           <>
-            {selectedTab === TAB_OPTIONS[0].name && (
+            {selectedTab === TAB_OPTIONS[0].value && (
               <RecruitementSpend
                 data={data}
                 config={config?.recruitmentSpend}
@@ -74,10 +75,10 @@ const CompetitorTrendWidget = ({ data, config, filters, onFilterChange, onDownlo
                 type={chartType}
               />
             )}
-            {selectedTab === TAB_OPTIONS[1].name && (
+            {selectedTab === TAB_OPTIONS[1].value && (
               <MarketShare data={data} config={config?.marketShare} type={chartType} />
             )}
-            {selectedTab === TAB_OPTIONS[2].name && (
+            {selectedTab === TAB_OPTIONS[2].value && (
               <RecruitementSpend
                 data={data}
                 config={config?.salary}

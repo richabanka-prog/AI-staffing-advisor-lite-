@@ -7,6 +7,7 @@ import Icon from "../Icon";
 const Tab = ({
   options,
   displayKey = "title",
+  valueKey = "value",
   badgeKey = "badge",
   iconKey = "icon",
   activeIconKey = "activeIcon",
@@ -30,7 +31,7 @@ const Tab = ({
         options.map((item) => (
           <Option
             key={JSON.stringify(item)}
-            active={active === item[displayKey]}
+            active={active === item[displayKey] || active === item[valueKey]}
             disabled={item.disabled}
             onMouseEnter={() => {
               if (item?.disabled || enableTabRemoval) {
@@ -57,11 +58,11 @@ const Tab = ({
             {!!item?.[iconKey] && (
               <Icon
                 name={
-                  active === item[displayKey]
+                  (active === item[displayKey] || active === item[valueKey])
                     ? item?.[activeIconKey] || item[iconKey]
                     : item[iconKey]
                 }
-                alt={item[displayKey]}
+                alt={item[displayKey] || item[valueKey]}
                 height="20"
                 width="20"
               />

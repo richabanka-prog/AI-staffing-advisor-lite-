@@ -172,9 +172,13 @@ export const getAccountSubAccountOptions = (hierarchy, accountSearchText = "") =
     return [];
   }
   return hierarchy
-    .filter((account) =>
-      account.name.toLocaleLowerCase().includes(accountSearchText.toLocaleLowerCase())
-    )
+    .filter((account) => {
+      const doesAccountMatch = account.name.toLocaleLowerCase().includes(accountSearchText.toLocaleLowerCase());
+      if (doesAccountMatch) return true
+      const subaccounts = account.subAccounts.filter((subAccount) => subAccount.name.toLocaleLowerCase().includes(accountSearchText.toLocaleLowerCase()))
+      if (subaccounts.length > 0) return true
+      return false
+    })
     .map((account) => ({
       id: account.id,
       title: account.name,
