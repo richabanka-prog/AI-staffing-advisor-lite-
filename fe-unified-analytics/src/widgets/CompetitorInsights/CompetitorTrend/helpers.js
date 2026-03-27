@@ -7,14 +7,17 @@ const SALARY_DESCRIPTION =
 
 export const TAB_OPTIONS = [
   {
-    name: "Recruitment spend",
+    label: "Recruitment spend",
+    value: "Recruitment spend",
     description: RECRUITMENT_SPEND_DESCRIPTION,
   },
   {
-    name: "Market share",
+    label: "Market share",
+    value: "Market Share",
   },
   {
-    name: "Salary",
+    label: "Salary",
+    value: "Salary",
     description: SALARY_DESCRIPTION,
   },
 ];
