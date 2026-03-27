@@ -32,7 +32,11 @@ export const Dropdown = styled.div`
 
 export const DropdownItem = styled.div`
   padding: 8px 12px;
-  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    "SF Pro Text",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   font-size: 14px;
   line-height: 20px;
   font-weight: ${({ $isSelected }) => ($isSelected ? "600" : "400")};

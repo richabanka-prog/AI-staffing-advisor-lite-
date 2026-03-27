@@ -57,7 +57,7 @@ export const TableContainer = styled.div`
   }
 
   tbody tr:hover td {
-    background-color: #F7FAFC !important;
+    background-color: #f7fafc !important;
   }
 `;
 export const RightAlign = styled.div`
@@ -104,7 +104,11 @@ export const JobTitleText = styled.div`
   color: #101828;
 `;
 export const JobTitleSubText = styled.div`
-  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    "SF Pro Text",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   font-size: 12px;
   line-height: 18px;
   color: #718096;
@@ -112,11 +116,15 @@ export const JobTitleSubText = styled.div`
   text-transform: capitalize;
 `;
 export const OrderLink = styled.a`
-  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    "SF Pro Text",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  color: #303F9F;
+  color: #303f9f;
   cursor: pointer;
   text-decoration: none;
   overflow: hidden;
@@ -140,11 +148,11 @@ export const CopyIconButton = styled.button`
   border: none;
   padding: 2px;
   cursor: pointer;
-  color: #303F9F;
+  color: #303f9f;
   border-radius: 4px;
 
   &:hover {
-    color: #303F9F;
+    color: #303f9f;
     background: #eff6ff;
   }
 `;
@@ -234,24 +242,32 @@ export const IssueTag = styled.span`
   align-items: center;
   padding: 2px 8px;
   border-radius: 4px;
-  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    "SF Pro Text",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   font-size: 10px;
   font-weight: 400;
   line-height: 16px;
   white-space: nowrap;
-  background: #E2E8F0;
-  color: #1A202C;
+  background: #e2e8f0;
+  color: #1a202c;
 `;
 export const IssueOverflowTag = styled.span`
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
   border-radius: 4px;
-  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    "SF Pro Text",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   font-size: 10px;
   font-weight: 400;
   line-height: 16px;
-  background: #E2E8F0;
-  color: #1A202C;
+  background: #e2e8f0;
+  color: #1a202c;
   cursor: pointer;
 `;

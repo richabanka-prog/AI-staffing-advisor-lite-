@@ -153,9 +153,7 @@ export const IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS = {
     },
     {
       title: "Funnel details",
-      options: [
-        { name: "Funnel", key: "Order Type", size: 120 },
-      ],
+      options: [{ name: "Funnel", key: "Order Type", size: 120 }],
     },
     {
       title: "Hire & Spend metrics",
@@ -171,9 +169,7 @@ export const IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS = {
   dimensions: [
     {
       title: "Order details",
-      options: [
-        { name: "Order title", key: "Order Title", size: 350 },
-      ],
+      options: [{ name: "Order title", key: "Order Title", size: 350 }],
     },
     {
       title: "Organisational details",
@@ -216,9 +212,7 @@ export const IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS = {
     },
     {
       title: "Funnel details",
-      options: [
-        { name: "Funnel", key: "Order Type", size: 120 },
-      ],
+      options: [{ name: "Funnel", key: "Order Type", size: 120 }],
     },
   ],
 };
@@ -278,10 +272,7 @@ export const getColumnsFromSelections = ({
           ([key, item]) => item.label === formatted
         )?.[0];
         return (
-          <Tag
-            bgColor={RISK_LABEL_MAP[key]?.bgColor}
-            color={RISK_LABEL_MAP[key]?.color}
-          >
+          <Tag bgColor={RISK_LABEL_MAP[key]?.bgColor} color={RISK_LABEL_MAP[key]?.color}>
             {RISK_LABEL_MAP[formatted]?.label || formatted}
           </Tag>
         );
@@ -314,17 +305,19 @@ export const getColumnsFromSelections = ({
                 }}
                 title={
                   <Box>
-                    <Box sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "4px",
-                      mb: "6px",
-                      fontFamily: "'SF Pro Text', -apple-system, BlinkMacSystemFont, sans-serif",
-                      fontWeight: 500,
-                      fontSize: "12px",
-                      lineHeight: "18px",
-                      color: "#3D4759",
-                    }}>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "4px",
+                        mb: "6px",
+                        fontFamily: "'SF Pro Text', -apple-system, BlinkMacSystemFont, sans-serif",
+                        fontWeight: 500,
+                        fontSize: "12px",
+                        lineHeight: "18px",
+                        color: "#3D4759",
+                      }}
+                    >
                       <InfoOutlinedIcon sx={{ fontSize: 14, color: "#718096" }} />
                       Issues
                     </Box>

@@ -1,11 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import {
-  HeaderContainer,
-  HeaderTitle,
-  HeaderTitleRow,
-  Dropdown,
-  DropdownItem,
-} from "./styles";
+import { HeaderContainer, HeaderTitle, HeaderTitleRow, Dropdown, DropdownItem } from "./styles";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 
 const FUNNEL_OPTIONS = [
