@@ -117,7 +117,7 @@ const COLUMNS = [
   { name: "Spend", key: "Total Spend", size: 100 },
   { name: "Campaign", key: "Campaign Name", size: 150 },
   { name: "Country", key: "Country", size: 150 },
-  { name: "Total hires", key: "Total Hires", size: 120 },
+  { name: "Total hires", key: "total_hires", size: 120 },
 ];
 
 export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
@@ -176,7 +176,7 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
     {
       title: "Hire & Spend metrics",
       options: [
-        { name: "Total hires", key: "Total Hires", size: 120 },
+        { name: "Total hires", key: "total_hires", size: 120 },
         { name: "Spend", key: "Total Spend", size: 120 },
       ],
     },
