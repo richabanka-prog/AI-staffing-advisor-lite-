@@ -58,7 +58,7 @@ import Expansions from "./Expansions";
 import EventReport from "./Event";
 import TotalStatsReport from "./TotalStats";
 import Button from "../../components/common/Button";
-import ReportDownloadForm from "./ReportDownloadForm";
+import ReportDownloadForm from "../../components/common/ReportDownloadForm";
 import SaveOrSchedule from "../../components/common/SaveSchedule";
 import CareerSiteReport from "./CareerSite";
 import Nav from "./Nav";
