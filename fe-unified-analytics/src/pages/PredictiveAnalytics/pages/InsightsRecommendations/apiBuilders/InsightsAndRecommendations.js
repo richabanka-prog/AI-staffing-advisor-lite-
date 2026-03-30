@@ -6,6 +6,7 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
   { globalKey: "managerId", localKey: "managerId" },
   { globalKey: "recruiterId", localKey: "recruiterId" },
+  { globalKey: "insightId", localKey: "insightId" },
 ];
 
 export const buildQueryKey = ({ filters, suffix = "" }) => {

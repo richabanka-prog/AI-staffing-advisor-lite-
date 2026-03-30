@@ -53,7 +53,7 @@ const InsightDetailsWrapper = ({ personaType, selectedPersona }) => {
     return getInsightsWidget({ dashboards: widgetList });
   }, [widgetList]);
 
-  // Build combined filters with persona info (same as InsightsRecommendations)
+  // Build combined filters with persona info and insightId for single-insight fetch
   const combinedFilters = useMemo(() => {
     const filters = { ...globalFilters };
 
@@ -64,12 +64,15 @@ const InsightDetailsWrapper = ({ personaType, selectedPersona }) => {
       filters.recruiterId = selectedPersona.id;
     }
 
-    return filters;
-  }, [globalFilters, effectivePersonaType, selectedPersona]);
+    // Pass insightId so the API returns only the matching insight
+    if (insightId) {
+      filters.insightId = insightId;
+    }
 
-  // Fetch the full insights list (same API as InsightsRecommendations page).
-  // The widget API does not support filtering by insightId — we fetch all
-  // insights and find the matching one client-side.
+    return filters;
+  }, [globalFilters, effectivePersonaType, selectedPersona, insightId]);
+
+  // Build payload with insightId included — API will return only the matching insight
   const widgetPayload = useMemo(() => {
     return buildInsightsWidgetPayload({
       filters: combinedFilters,
@@ -78,18 +81,17 @@ const InsightDetailsWrapper = ({ personaType, selectedPersona }) => {
     });
   }, [combinedFilters, insightsWidget]);
 
-  // Fetch the insight data
+  // Fetch the insight data — insightId is part of queryKey via filters so
+  // navigating to a different insight always triggers a fresh fetch
   const { data: insightsResponse, isLoading } = useFetchWidgetData(widgetPayload);
 
-  // Find the matching insight from the response
+  // The API returns a filtered list with the matching insight
   const insightData = useMemo(() => {
     const data = insightsResponse?.data?.data || [];
     return (
       data.find(
         (i) => i?.ID === insightId || i?.insight_id === insightId || i?.insightId === insightId
-      ) ||
-      data[0] ||
-      null
+      ) || null
     );
   }, [insightsResponse, insightId]);
 
