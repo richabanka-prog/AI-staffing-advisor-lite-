@@ -121,6 +121,7 @@ const InsightDetailsWrapper = ({ personaType, selectedPersona }) => {
         onClose={() => navigate(-1)}
         personaType={effectivePersonaType}
         selectedPersona={selectedPersona}
+        isRedirectedFromTable={viewOverride === "recruiter"}
         onOrderClick={(row) => {
           const newInsightId = row?.insight_id || row?.insightId || row?.ID;
           if (newInsightId) {

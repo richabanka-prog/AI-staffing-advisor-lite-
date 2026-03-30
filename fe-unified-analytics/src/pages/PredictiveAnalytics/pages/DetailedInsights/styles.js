@@ -1,4 +1,4 @@
-import styled, { css } from "styled-components";
+import styled from "styled-components";
 
 export const DetailedInsightsContainer = styled.div`
   display: flex;
@@ -213,14 +213,29 @@ export const EmptyContainer = styled.div`
 `;
 
 // ── Order Highlights ──
+export const OrderHighlightsWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+`;
+
+export const OrderHighlightsOuter = styled.div`
+  border-radius: 8px;
+  padding: 1px;
+  background: linear-gradient(301.12deg, #1976d2 -16.61%, #283593 43.06%, #ec407a 166.73%);
+`;
+
 export const OrderHighlightsContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 12px 16px;
-  background: #fff8e1;
-  border-radius: 8px;
-  border: 1px solid #ffe082;
+  background: linear-gradient(0deg, #e8eaf66e, #e8eaf66e), #ffffff;
+  border-radius: 7px;
 `;
 
 export const OrderHighlightsText = styled.div`
@@ -233,7 +248,8 @@ export const OrderHighlightsText = styled.div`
 // ── Assigned To & Recommended Reallocation ──
 export const AssignedToContainer = styled.div`
   display: flex;
-  gap: 24px;
+  flex-direction: column;
+  gap: 16px;
   padding: 24px;
   background: #ffffff;
   border-radius: 12px;
@@ -242,11 +258,8 @@ export const AssignedToContainer = styled.div`
 
 export const AssignedToSection = styled.div`
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-  flex: 1;
-  border-right: 1px solid #e2e8f0;
-  padding-right: 24px;
+  align-items: center;
+  gap: 24px;
 `;
 
 export const ReallocationSection = styled.div`

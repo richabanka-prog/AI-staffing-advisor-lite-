@@ -35,7 +35,8 @@ import DownloadReport from "./DownloadReport";
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { useGlobalFiltersStore } from "../../../../stores/global";
 import { useShallow } from "zustand/react/shallow";
-import { InfoText } from "../../analytics/BreakdownTable/styles";
+import { Box, Typography } from "@mui/material";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import { useFetchWidgetData } from "../../../../api/common";
 import { buildPayload } from "../../../../pages/PredictiveAnalytics/pages/DetailedInsights/helpers";
 
@@ -193,12 +194,21 @@ const ImpactedJobs = ({
       <Header>
         <TitleContainer>
           <Title text={config?.title || "Impacted jobs table"} />
-          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <Icon name="info" />
-            <InfoText>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: "4px",
+              backgroundColor: "info.lighter",
+              p: 1,
+              borderRadius: "8px",
+            }}
+          >
+            <InfoOutlinedIcon sx={{ fontSize: "16px", color: "info.main" }} />
+            <Typography variant="body1Regular" color="info.main">
               Table shows the latest order data and is not affected by date filters
-            </InfoText>
-          </div>
+            </Typography>
+          </Box>
         </TitleContainer>
         <SubHeaderContainer>
           <div

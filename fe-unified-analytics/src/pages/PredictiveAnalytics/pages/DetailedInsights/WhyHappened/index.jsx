@@ -1,9 +1,9 @@
 import React, { useState, useMemo, useCallback } from "react";
 import { useShallow } from "zustand/react/shallow";
-import { Box, Divider, Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 import CheckIcon from "@mui/icons-material/Check";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import { Repeat } from "lucide-react";
 
 import Icon from "../../../../../components/common/Icon";
 import { useGlobalFiltersStore } from "../../../../../stores/global";
@@ -14,21 +14,22 @@ import {
   RECRUITER_WHY_KEY_WIDGET_MAP,
 } from "../helpers";
 import { ImmediateFix } from "../styles";
+import EmptyStateWithSVG from "../../../components/EmptyStateWithSVG";
 import WhyHappenedPlot from "./WhyHappenedPlot";
 import {
   WhyHappenedContainer,
   LeftPanel,
   LeftPanelHeader,
   WhyCard,
-  WhyCardFocusArea,
-  WhyCardText,
+  WhyCardRecSection,
   WhyCardRecLink,
   SelectedIndicator,
   RightPanel,
+  RightPanelTopSection,
   RightPanelHeader,
   RightPanelTitle,
   SwitchAllRecsLink,
-  ShowingDetailsText,
+  RecommendationCardOuter,
   RecommendationCardNew,
   RecCardHeader,
   RecCardTitle,
@@ -88,14 +89,21 @@ const WhyHappenedSection = ({
   const plotData = plotResponse?.data?.data ?? [];
   const isLoading = (isPlotLoading || isPlotFetching) && !plotData?.length;
 
-  // Count recommendations per why_key (simplified: show total count for each card)
-  const getRecCountForItem = useCallback(
-    (item) => {
-      // Each why item can have associated recommendations
-      // For now, show total recommendations count as they apply to all
-      return recommendations?.length || 0;
+  // Filter recommendations matching a specific why_key
+  const getRecsForWhyKey = useCallback(
+    (whyKey) => {
+      if (!recommendations?.length || !whyKey) return [];
+      return recommendations.filter((rec) => rec.why_key === whyKey);
     },
     [recommendations]
+  );
+
+  // Count recommendations for a why card
+  const getRecCountForItem = useCallback(
+    (item) => {
+      return getRecsForWhyKey(item?.why_key)?.length || 0;
+    },
+    [getRecsForWhyKey]
   );
 
   const handleCardClick = (index) => {
@@ -127,44 +135,71 @@ const WhyHappenedSection = ({
                 <CheckIcon sx={{ fontSize: 12 }} />
               </SelectedIndicator>
             )}
-            <WhyCardFocusArea>{formatWhyKeyLabel(item.why_key)}</WhyCardFocusArea>
-            <WhyCardText>{item.text}</WhyCardText>
-            <WhyCardRecLink>
-              {getRecCountForItem(item)} Recommendation{getRecCountForItem(item) !== 1 ? "s" : ""}
-              <ChevronRightIcon sx={{ fontSize: 14 }} />
-            </WhyCardRecLink>
+            <Typography variant="body2Medium" color="text.main">
+              {formatWhyKeyLabel(item.why_key)}
+            </Typography>
+            <Typography variant="body1Regular" color="text.darker">
+              {item.text}
+            </Typography>
+            {getRecCountForItem(item) > 0 && (
+              <WhyCardRecSection>
+                <WhyCardRecLink>
+                  <Typography variant="body1Medium" color="primary.main">
+                    {getRecCountForItem(item)} Recommendation
+                    {getRecCountForItem(item) !== 1 ? "s" : ""}
+                  </Typography>
+                  <ChevronRightIcon sx={{ fontSize: 14, color: "primary.main" }} />
+                </WhyCardRecLink>
+              </WhyCardRecSection>
+            )}
           </WhyCard>
         ))}
       </LeftPanel>
 
       {/* Right Panel: Analysis & Recommendations */}
       <RightPanel>
-        <RightPanelHeader>
-          <RightPanelTitle>
-            <Icon name="ai" />
-            Analysis & Recommendations
-          </RightPanelTitle>
-          {!showAllRecs && recommendations?.length > 0 && (
-            <SwitchAllRecsLink onClick={toggleAllRecs}>
-              <OpenInNewIcon sx={{ fontSize: 14 }} />
-              switch to all recommendations
-            </SwitchAllRecsLink>
+        <RightPanelTopSection>
+          <RightPanelHeader>
+            <RightPanelTitle>
+              <Icon name="ai" style={{ fontSize: 16 }} />
+              <Typography variant="subtitle2SemiBold" color="text.darker">
+                {showAllRecs
+                  ? `All recommendations (${recommendations?.length || 0})`
+                  : "Analysis & Recommendations"}
+              </Typography>
+            </RightPanelTitle>
+            {!showAllRecs && recommendations?.length > 0 && (
+              <SwitchAllRecsLink onClick={toggleAllRecs}>
+                <Repeat size={14} />
+                <Typography variant="body1Medium" color="primary.main">
+                  switch to all recommendations
+                </Typography>
+              </SwitchAllRecsLink>
+            )}
+            {showAllRecs && (
+              <SwitchAllRecsLink onClick={toggleAllRecs}>
+                <Repeat size={14} />
+                <Typography variant="body1Medium" color="primary.main">
+                  back to analysis
+                </Typography>
+              </SwitchAllRecsLink>
+            )}
+          </RightPanelHeader>
+
+          {!showAllRecs && selectedItem && (
+            <div>
+              <Typography variant="body1Regular" color="text.main">
+                Showing more details for:
+              </Typography>
+              <Typography variant="body1Regular" color="primary.main">
+                {selectedItem.text}
+              </Typography>
+            </div>
           )}
-          {showAllRecs && (
-            <SwitchAllRecsLink onClick={toggleAllRecs}>
-              <OpenInNewIcon sx={{ fontSize: 14 }} />
-              back to analysis
-            </SwitchAllRecsLink>
-          )}
-        </RightPanelHeader>
+        </RightPanelTopSection>
 
         {!showAllRecs && selectedItem && (
           <>
-            <ShowingDetailsText>
-              Showing more details for:{"\n"}
-              {selectedItem.text}
-            </ShowingDetailsText>
-
             {/* Chart Plot (if available for this why_key) */}
             {hasPlot && (
               <WhyHappenedPlot
@@ -175,36 +210,42 @@ const WhyHappenedSection = ({
               />
             )}
 
-            {/* Recommendations below the chart */}
-            {recommendations?.map((rec, idx) => {
-              const label = rec.heading || rec.actionLabel;
-              const description = rec.action || rec.actionDescription;
-              const isTangible = rec.action_type === "Tangible" || rec.actionType === "Tangible";
+            {/* Recommendations matching the selected why_key */}
+            {getRecsForWhyKey(selectedWhyKey)?.length > 0 ? (
+              getRecsForWhyKey(selectedWhyKey).map((rec, idx) => {
+                const label = rec.heading || rec.actionLabel;
+                const description = rec.action || rec.actionDescription;
+                const isTangible = rec.action_type === "Tangible" || rec.actionType === "Tangible";
 
-              return (
-                <RecommendationCardNew key={idx}>
-                  <RecCardHeader>
-                    <RecCardTitle>
-                      <Icon name="ai" />
-                      {label}
-                    </RecCardTitle>
-                    {isTangible && (
-                      <ImmediateFix>
-                        <Icon name="lightning" />
-                        Immediate fix
-                      </ImmediateFix>
-                    )}
-                  </RecCardHeader>
-                  <RecCardDescription>{description}</RecCardDescription>
-                </RecommendationCardNew>
-              );
-            })}
+                return (
+                  <RecommendationCardOuter key={idx}>
+                    <RecommendationCardNew>
+                      <RecCardHeader>
+                        <RecCardTitle>
+                          <Icon name="ai" />
+                          {label}
+                        </RecCardTitle>
+                        {isTangible && (
+                          <ImmediateFix>
+                            <Icon name="lightning" />
+                            Immediate fix
+                          </ImmediateFix>
+                        )}
+                      </RecCardHeader>
+                      <RecCardDescription>{description}</RecCardDescription>
+                    </RecommendationCardNew>
+                  </RecommendationCardOuter>
+                );
+              })
+            ) : (
+              <EmptyStateWithSVG text="No analysis and recommendation to show here" />
+            )}
           </>
         )}
 
         {showAllRecs && (
           <>
-            <Typography
+            {/* <Typography
               sx={{
                 fontSize: "13px",
                 fontWeight: 400,
@@ -213,30 +254,36 @@ const WhyHappenedSection = ({
               }}
             >
               All recommendations for this insight
-            </Typography>
-            {recommendations?.map((rec, idx) => {
-              const label = rec.heading || rec.actionLabel;
-              const description = rec.action || rec.actionDescription;
-              const isTangible = rec.action_type === "Tangible" || rec.actionType === "Tangible";
+            </Typography> */}
+            {recommendations?.length > 0 ? (
+              recommendations.map((rec, idx) => {
+                const label = rec.heading || rec.actionLabel;
+                const description = rec.action || rec.actionDescription;
+                const isTangible = rec.action_type === "Tangible" || rec.actionType === "Tangible";
 
-              return (
-                <RecommendationCardNew key={idx}>
-                  <RecCardHeader>
-                    <RecCardTitle>
-                      <Icon name="ai" />
-                      {label}
-                    </RecCardTitle>
-                    {isTangible && (
-                      <ImmediateFix>
-                        <Icon name="lightning" />
-                        Immediate fix
-                      </ImmediateFix>
-                    )}
-                  </RecCardHeader>
-                  <RecCardDescription>{description}</RecCardDescription>
-                </RecommendationCardNew>
-              );
-            })}
+                return (
+                  <RecommendationCardOuter key={idx}>
+                    <RecommendationCardNew>
+                      <RecCardHeader>
+                        <RecCardTitle>
+                          <Icon name="ai" />
+                          {label}
+                        </RecCardTitle>
+                        {isTangible && (
+                          <ImmediateFix>
+                            <Icon name="lightning" />
+                            Immediate fix
+                          </ImmediateFix>
+                        )}
+                      </RecCardHeader>
+                      <RecCardDescription>{description}</RecCardDescription>
+                    </RecommendationCardNew>
+                  </RecommendationCardOuter>
+                );
+              })
+            ) : (
+              <EmptyStateWithSVG text="No analysis and recommendation" subtext="to show here" />
+            )}
           </>
         )}
       </RightPanel>

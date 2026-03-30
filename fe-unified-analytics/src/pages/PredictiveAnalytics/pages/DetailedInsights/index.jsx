@@ -9,8 +9,9 @@ import {
   Body,
   EmptyContainer,
   ImmediateFix,
+  OrderHighlightsWrapper,
+  OrderHighlightsOuter,
   OrderHighlightsContainer,
-  OrderHighlightsText,
   AssignedToContainer,
   AssignedToSection,
   ReallocationSection,
@@ -18,10 +19,6 @@ import {
   ReallocationSubtext,
   ReallocationChipList,
   ReallocationChip,
-  MetricRow,
-  MetricItem,
-  MetricLabel,
-  MetricValue,
   MetricBenchmark,
   PredictedImpactBanner,
   PredictedImpactText,
@@ -135,6 +132,7 @@ const DetailedInsights = ({
   personaType = "ta_lead",
   selectedPersona,
   onOrderClick,
+  isRedirectedFromTable = false,
 }) => {
   const [searchedTableText, setSearchedTableText] = useState("");
   const [shouldScrollToTable, setShouldScrollToTable] = useState(false);
@@ -222,12 +220,11 @@ const DetailedInsights = ({
   const totalOrders = data?.["Total Orders"];
   const firstOrderId = orders?.[0];
   const orderDetails = safeJsonParse(data?.order_details, {});
-  const orderHighlights = data?.order_highlights || data?.["Order Highlights"] || null;
   const assignedRecruiter = useMemo(() => {
     const name = data?.recruiter_name || data?.["Recruiter Name"] || orderDetails?.recruiter_name;
     const email = data?.recruiter_email || orderDetails?.recruiter_email;
     const bandwidth = data?.recruiter_bandwidth;
-    const avgTtf = orderDetails?.avg_ttf ?? orderDetails?.recruiter_avg_ttf;
+    const avgTtf = orderDetails?.ttf ?? orderDetails?.avg_ttf ?? orderDetails?.recruiter_avg_ttf;
     const benchmarkTtf = orderDetails?.benchmark_ttf ?? orderDetails?.benchmark_avg_ttf;
     const fillProb = orderDetails?.fill_probability ?? orderDetails?.recruiter_fill_probability;
     const benchmarkFillProb = orderDetails?.benchmark_fill_probability;
@@ -291,6 +288,39 @@ const DetailedInsights = ({
     firstOrderId != null &&
     firstOrderId !== "" &&
     recruiterHiringFunnelData?.length > 0;
+
+  // Compute order highlights from hiring funnel data — find stages with highest dropoff
+  const orderHighlightsFromFunnel = useMemo(() => {
+    if (!recruiterHiringFunnelData?.length) return null;
+    const sorted = [...recruiterHiringFunnelData]
+      .filter((row) => row["Funnel Stage"] !== "Withdrawn")
+      .sort((a, b) => (a["Sort By"] ?? 0) - (b["Sort By"] ?? 0));
+
+    // Get stages with valid positive dropoff
+    const stagesWithDrop = sorted
+      .filter((row) => {
+        const drop = row["Original Drop From Prev State"];
+        return drop != null && typeof drop === "number" && drop > 0;
+      })
+      .sort((a, b) => b["Original Drop From Prev State"] - a["Original Drop From Prev State"]);
+
+    if (!stagesWithDrop.length) return null;
+
+    // Take top 2 stages with highest dropoff
+    const topStages = stagesWithDrop.slice(0, 2);
+    const stageNames = topStages.map((s) => s["Funnel Stage"]);
+
+    if (stageNames.length === 1) {
+      return {
+        stages: stageNames,
+        text: `Candidates on ${stageNames[0]} stage has highest dropouts, needs immediate attention`,
+      };
+    }
+    return {
+      stages: stageNames,
+      text: `Candidates on ${stageNames[0]} and ${stageNames[1]} stage has highest dropouts, needs immediate attention`,
+    };
+  }, [recruiterHiringFunnelData]);
 
   // Handle recommendations - could be array (Recommendations) or JSON string (actions)
   const recommendations = useMemo(() => {
@@ -840,6 +870,187 @@ const DetailedInsights = ({
             totalOrders={totalOrders}
           />
         )}
+
+        {/* Recruiter: Assigned To & Recommended Reallocation (shown only when redirected from table row click) */}
+        {personaType === "recruiter" && isRedirectedFromTable && assignedRecruiter && (
+          <AssignedToContainer>
+            <Typography variant="subtitle2SemiBold" color="text.darker">
+              Assigned to
+            </Typography>
+            <AssignedToSection>
+              {/* Section 1: Recruiter Info */}
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  flex: "1 1 0",
+                  border: "1px solid #E2E8F0",
+                  borderRadius: "12px",
+                  padding: "12px 16px",
+                }}
+              >
+                <Avatar
+                  sx={{
+                    backgroundColor: "primary.lighter",
+                    height: "40px",
+                    width: "40px",
+                    fontSize: "14px",
+                    fontWeight: 500,
+                  }}
+                >
+                  <Typography variant="body2Medium" color="primary.main">
+                    {getInitials(assignedRecruiter.name)}
+                  </Typography>
+                </Avatar>
+                <Box sx={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                    <Typography variant="body1SemiBold" color="text.darker">
+                      {assignedRecruiter.name}
+                    </Typography>
+                    {assignedRecruiter.bandwidth && (
+                      <BandwidthChip type={assignedRecruiter.bandwidth}>
+                        <Typography variant="body2Medium">{assignedRecruiter.bandwidth}</Typography>
+                      </BandwidthChip>
+                    )}
+                  </Box>
+                  {assignedRecruiter.email && (
+                    <Box sx={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                      <Typography variant="body1Regular" color="text.main">
+                        {assignedRecruiter.email}
+                      </Typography>
+                      <Box
+                        component="span"
+                        sx={{
+                          cursor: "pointer",
+                          display: "inline-flex",
+                          color: "primary.main",
+                          "&:hover": { opacity: 0.7 },
+                        }}
+                        onClick={() => {
+                          navigator.clipboard.writeText(assignedRecruiter.email);
+                        }}
+                      >
+                        <Icon name="copy" style={{ fontSize: 14 }} />
+                      </Box>
+                    </Box>
+                  )}
+                </Box>
+              </Box>
+              {/* Section 2: Avg Time to Fill */}
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "4px",
+                  flex: "1 1 0",
+                  borderRight: "1px solid #E2E8F0",
+                  paddingRight: "24px",
+                }}
+              >
+                <Typography variant="body1Regular" color="text.main">
+                  Avg Time to Fill
+                </Typography>
+                <Box sx={{ display: "flex", alignItems: "baseline", gap: "4px" }}>
+                  <Typography variant="h6" color="text.darker">
+                    {assignedRecruiter.avgTtf != null
+                      ? `${Math.round(assignedRecruiter.avgTtf)}d`
+                      : "—"}
+                  </Typography>
+                  {assignedRecruiter.benchmarkTtf != null && (
+                    <MetricBenchmark>
+                      &bull; Benchmark: {Math.round(assignedRecruiter.benchmarkTtf)}d
+                    </MetricBenchmark>
+                  )}
+                </Box>
+              </Box>
+              {/* Section 3: Fill Probability */}
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "4px",
+                  flex: "1 1 0",
+                }}
+              >
+                <Typography variant="body1Regular" color="text.main">
+                  Fill Probability
+                </Typography>
+                <Box sx={{ display: "flex", alignItems: "baseline", gap: "4px" }}>
+                  <Typography variant="h6" color="text.darker">
+                    {assignedRecruiter.fillProb != null
+                      ? `${(Number(assignedRecruiter.fillProb) * 100).toFixed(1)}%`
+                      : "—"}
+                  </Typography>
+                  {assignedRecruiter.benchmarkFillProb != null && (
+                    <MetricBenchmark>
+                      &bull; Benchmark:{" "}
+                      {(Number(assignedRecruiter.benchmarkFillProb) * 100).toFixed(0)}%
+                    </MetricBenchmark>
+                  )}
+                </Box>
+              </Box>
+            </AssignedToSection>
+            {reallocationCandidates?.length > 0 && (
+              <ReallocationSection>
+                <ReallocationTitle>Recommended reallocation</ReallocationTitle>
+                <ReallocationSubtext>
+                  can be reallocated to <ArrowRight size={14} />
+                </ReallocationSubtext>
+                <ReallocationChipList>
+                  {reallocationCandidates.map((candidate, idx) => (
+                    <ReallocationChip key={idx}>
+                      {typeof candidate === "string"
+                        ? candidate
+                        : candidate?.name || candidate?.recruiter_name || ""}
+                    </ReallocationChip>
+                  ))}
+                </ReallocationChipList>
+                {predictedImpactText && (
+                  <PredictedImpactBanner>
+                    <PredictedImpactIcon width={14} height={20} />
+                    <PredictedImpactText>{predictedImpactText}</PredictedImpactText>
+                  </PredictedImpactBanner>
+                )}
+              </ReallocationSection>
+            )}
+          </AssignedToContainer>
+        )}
+        {/* Recruiter: Order Highlights from funnel dropout data */}
+        {personaType === "recruiter" && orderHighlightsFromFunnel && (
+          <OrderHighlightsWrapper>
+            <Typography variant="subtitle2SemiBold" color="text.darker">
+              Order highlights
+            </Typography>
+            <OrderHighlightsOuter>
+              <OrderHighlightsContainer>
+                <Box
+                  component="span"
+                  sx={{
+                    display: "inline-flex",
+                    color: "#6E78D9",
+                    background: "transparent",
+                    "& svg": { background: "transparent" },
+                  }}
+                >
+                  <Icon name="ai" style={{ fontSize: 16, width: 16, height: 16 }} />
+                </Box>
+                <Typography variant="body1Regular" color="text.main">
+                  Candidates on{" "}
+                  {orderHighlightsFromFunnel.stages.map((stage, idx) => (
+                    <React.Fragment key={stage}>
+                      {idx > 0 && " and "}
+                      <Typography component="span" variant="body1Medium" color="text.main">
+                        {stage}
+                      </Typography>
+                    </React.Fragment>
+                  ))}{" "}
+                  stage has highest dropouts, needs immediate attention
+                </Typography>
+              </OrderHighlightsContainer>
+            </OrderHighlightsOuter>
+          </OrderHighlightsWrapper>
+        )}
         {personaType === "recruiter" &&
           (isDetailedInsightsTableLoading || recruiterSummaryMetrics) && (
             <Box
@@ -1067,113 +1278,7 @@ const DetailedInsights = ({
               )}
             </Box>
           )}
-        {/* Recruiter: Assigned To & Recommended Reallocation (shown when coming from manager view) */}
-        {personaType === "recruiter" && assignedRecruiter && (
-          <AssignedToContainer>
-            <AssignedToSection>
-              <Typography
-                sx={{ fontSize: 14, fontWeight: 600, lineHeight: "20px", color: "#1A202C" }}
-              >
-                Assigned to
-              </Typography>
-              <Box sx={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                <Avatar
-                  sx={{
-                    backgroundColor: "primary.lighter",
-                    height: "40px",
-                    width: "40px",
-                    fontSize: "14px",
-                    fontWeight: 500,
-                  }}
-                >
-                  <Typography variant="body2Medium" color="primary.main">
-                    {getInitials(assignedRecruiter.name)}
-                  </Typography>
-                </Avatar>
-                <Box sx={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                  <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <Typography sx={{ fontSize: 14, fontWeight: 600, color: "#1A202C" }}>
-                      {assignedRecruiter.name}
-                    </Typography>
-                    {assignedRecruiter.bandwidth && (
-                      <BandwidthChip type={assignedRecruiter.bandwidth}>
-                        <Typography variant="body2Medium">{assignedRecruiter.bandwidth}</Typography>
-                      </BandwidthChip>
-                    )}
-                  </Box>
-                  {assignedRecruiter.email && (
-                    <Typography sx={{ fontSize: 12, fontWeight: 400, color: "#718096" }}>
-                      {assignedRecruiter.email}
-                    </Typography>
-                  )}
-                </Box>
-              </Box>
-              <MetricRow>
-                <MetricItem>
-                  <MetricLabel>Avg Time to Fill</MetricLabel>
-                  <MetricValue>
-                    {assignedRecruiter.avgTtf != null
-                      ? `${Math.round(assignedRecruiter.avgTtf)}d`
-                      : "—"}
-                    {assignedRecruiter.benchmarkTtf != null && (
-                      <MetricBenchmark>
-                        {" "}
-                        &bull; Benchmark: {Math.round(assignedRecruiter.benchmarkTtf)}d
-                      </MetricBenchmark>
-                    )}
-                  </MetricValue>
-                </MetricItem>
-                <MetricItem>
-                  <MetricLabel>Fill probability</MetricLabel>
-                  <MetricValue>
-                    {assignedRecruiter.fillProb != null
-                      ? `${(Number(assignedRecruiter.fillProb) * 100).toFixed(0)}%`
-                      : "—"}
-                    {assignedRecruiter.benchmarkFillProb != null && (
-                      <MetricBenchmark>
-                        {" "}
-                        &bull; Benchmark:{" "}
-                        {(Number(assignedRecruiter.benchmarkFillProb) * 100).toFixed(0)}%
-                      </MetricBenchmark>
-                    )}
-                  </MetricValue>
-                </MetricItem>
-              </MetricRow>
-            </AssignedToSection>
-            {reallocationCandidates?.length > 0 && (
-              <ReallocationSection>
-                <ReallocationTitle>Recommended reallocation</ReallocationTitle>
-                <ReallocationSubtext>
-                  can be reallocated to <ArrowRight size={14} />
-                </ReallocationSubtext>
-                <ReallocationChipList>
-                  {reallocationCandidates.map((candidate, idx) => (
-                    <ReallocationChip key={idx}>
-                      {typeof candidate === "string"
-                        ? candidate
-                        : candidate?.name || candidate?.recruiter_name || ""}
-                    </ReallocationChip>
-                  ))}
-                </ReallocationChipList>
-                {predictedImpactText && (
-                  <PredictedImpactBanner>
-                    <PredictedImpactIcon width={14} height={20} />
-                    <PredictedImpactText>{predictedImpactText}</PredictedImpactText>
-                  </PredictedImpactBanner>
-                )}
-              </ReallocationSection>
-            )}
-          </AssignedToContainer>
-        )}
-        {/* Recruiter: Order Highlights */}
-        {personaType === "recruiter" && orderHighlights && (
-          <OrderHighlightsContainer>
-            <Box component="span" sx={{ display: "inline-flex", color: "#6E78D9" }}>
-              <Icon name="ai" />
-            </Box>
-            <OrderHighlightsText>{orderHighlights}</OrderHighlightsText>
-          </OrderHighlightsContainer>
-        )}
+
         {/* Why Happened V2 + Analysis & Recommendations (all personas) */}
         {whyHappenedV2?.length > 0 ? (
           <WhyHappenedSection

@@ -13,7 +13,9 @@ import {
   constructMissingSalariesChart,
   constructUntouchedOrdersChart,
   LOW_PIPELINE_LEGENDS,
+  LOW_PIPELINE_STATS,
   STALE_ORDERS_LEGENDS,
+  STALE_ORDERS_STATS,
   LOW_SALARY_LEGENDS,
   MISSING_SALARIES_STATS,
   constructRecruiterHighWithdrawalChart,
@@ -39,22 +41,24 @@ import {
   StatItem,
   StatLabel,
   StatValue,
+  StatSubtext,
 } from "./styles";
 
 // ── TA Lead / Manager chart titles & descriptions ──
 const CHART_TITLE_MAP = {
   low_pipeline_density: "Pipeline density vs. time to fill",
   missing_salaries: "Orders with no salary specified",
-  stale_orders: "Stale orders vs. time to fill",
+  stale_orders: "Days open vs time to fill",
   low_salaries: "Salary vs. time to fill",
   untouched_orders: "Untouched orders by days open",
 };
 
 const CHART_DESCRIPTION_MAP = {
   low_pipeline_density:
-    "Orders with low pipeline density compared to the benchmark. Affected orders are highlighted.",
+    "Each dot is one order. Orders below the benchmark pipeline density in red - scope includes all orders for the client / cost center / recruiter.",
   missing_salaries: "Distribution of orders with and without salary specified.",
-  stale_orders: "Orders plotted by days open and time to fill. Stale threshold is highlighted.",
+  stale_orders:
+    "Each dot is one order. Stale orders (open beyond threshold) are flagged in red - scope includes all orders for this client/ cost center /recruiter.",
   low_salaries: "Orders plotted by salary and time to fill. Benchmark salary is highlighted.",
   untouched_orders:
     "Percentage of orders with zero candidates vs orders with candidates, by days open range.",
@@ -158,8 +162,14 @@ const WhyHappenedPlot = ({ whyKey, plotData, isLoading, personaType = "ta_lead" 
           return null;
       }
     }
+    if (whyKey === "low_pipeline_density" && plotData?.length) {
+      return LOW_PIPELINE_STATS(plotData);
+    }
     if (whyKey === "missing_salaries" && plotData?.length) {
       return MISSING_SALARIES_STATS(plotData);
+    }
+    if (whyKey === "stale_orders" && plotData?.length) {
+      return STALE_ORDERS_STATS(plotData);
     }
     return null;
   }, [whyKey, plotData, isRecruiter]);
@@ -212,6 +222,7 @@ const WhyHappenedPlot = ({ whyKey, plotData, isLoading, personaType = "ta_lead" 
                 <StatItem key={stat.label}>
                   <StatLabel>{stat.label}</StatLabel>
                   <StatValue>{stat.value}</StatValue>
+                  {stat.subtext && <StatSubtext>{stat.subtext}</StatSubtext>}
                 </StatItem>
               ))}
             </StatsRow>

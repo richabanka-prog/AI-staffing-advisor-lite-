@@ -224,7 +224,9 @@ export const constructChart = ({ data, source, showBackfill }) => {
       useHTML: true,
       followPointer: true,
       shared: showBackfill,
+      outside: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
+      style: { fontSize: "10px" },
       formatter: function () {
         if (!showBackfill) {
           const value = formatNumberThousandSeparatedWithoutCurrency(this.y === 0.02 ? 0 : this.y);

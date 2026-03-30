@@ -352,7 +352,7 @@ export const getColumnsFromSelections = ({
         const category = row["Order Category"];
         const categoryLabel = category
           ? category.charAt(0).toUpperCase() + category.slice(1).toLowerCase()
-          : "";
+          : "N/A";
         return (
           <JobTitle>
             <OrderLink

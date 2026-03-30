@@ -1,4 +1,4 @@
-import styled, { css } from "styled-components";
+import styled from "styled-components";
 
 // ── Main container: side-by-side layout ──
 export const WhyHappenedContainer = styled.div`
@@ -17,8 +17,7 @@ export const LeftPanel = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
-  min-width: 280px;
-  max-width: 320px;
+  flex: 1;
   overflow-y: auto;
   max-height: 600px;
 `;
@@ -37,7 +36,7 @@ export const WhyCard = styled.div`
   padding: 12px 16px;
   border-radius: 8px;
   border: 1px solid ${({ $isSelected }) => ($isSelected ? "#303F9F" : "#E2E8F0")};
-  background: ${({ $isSelected }) => ($isSelected ? "#F5F5FF" : "#FFFFFF")};
+  background: #ffffff;
   cursor: pointer;
   transition: all 0.15s ease;
   position: relative;
@@ -47,29 +46,22 @@ export const WhyCard = styled.div`
   }
 `;
 
-export const WhyCardFocusArea = styled.div`
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 16px;
-  color: #718096;
-`;
-
-export const WhyCardText = styled.div`
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 18px;
-  color: #3d4759;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+export const WhyCardRecSection = styled.div`
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 8px;
+  margin-top: 4px;
+  background: linear-gradient(
+    115.64deg,
+    rgba(25, 118, 210, 0.05) -35.94%,
+    rgba(40, 53, 147, 0.05) 30.57%,
+    rgba(236, 64, 122, 0.05) 168.42%
+  );
+  border-radius: 0 0 8px 8px;
+  margin: 4px -16px -12px -16px;
+  padding: 8px 16px 12px 16px;
 `;
 
 export const WhyCardRecLink = styled.div`
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-  color: #303f9f;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -93,12 +85,24 @@ export const SelectedIndicator = styled.div`
 
 // ── Right panel: Analysis & Recommendations ──
 export const RightPanel = styled.div`
-  flex: 1;
+  width: 710px;
+  min-width: 710px;
   display: flex;
   flex-direction: column;
   gap: 16px;
   overflow-y: auto;
   max-height: 600px;
+  border-left: 1px solid #e2e8f0;
+  padding-left: 24px;
+`;
+
+export const RightPanelTopSection = styled.div`
+  background: #f7fafc;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 `;
 
 export const RightPanelHeader = styled.div`
@@ -111,33 +115,19 @@ export const RightPanelTitle = styled.div`
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
-  color: #1a202c;
 `;
 
 export const SwitchAllRecsLink = styled.div`
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 18px;
-  color: #303f9f;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 4px;
   white-space: nowrap;
-`;
-
-export const ShowingDetailsText = styled.div`
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 4px 12px;
   color: #303f9f;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 `;
 
 // ── Plot container ──
@@ -188,21 +178,27 @@ export const LegendLabel = styled.span`
   color: #718096;
 `;
 
-// ── Stats row (for pie chart) ──
+// ── Stats row ──
 export const StatsRow = styled.div`
   display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding-top: 8px;
+  gap: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 8px;
 `;
 
 export const StatItem = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 12px;
-  background: #f7fafc;
-  border-radius: 6px;
+  gap: 4px;
+  padding: 12px 16px;
+  flex: 1;
+  border-right: 1px solid #e2e8f0;
+
+  &:last-child {
+    border-right: none;
+  }
 `;
 
 export const StatLabel = styled.div`
@@ -212,19 +208,30 @@ export const StatLabel = styled.div`
 `;
 
 export const StatValue = styled.div`
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 600;
   color: #1a202c;
 `;
 
+export const StatSubtext = styled.div`
+  font-size: 11px;
+  font-weight: 400;
+  color: #a0aec0;
+`;
+
 // ── Recommendation cards within right panel ──
+export const RecommendationCardOuter = styled.div`
+  border-radius: 8px;
+  padding: 1px;
+  background: linear-gradient(115.64deg, #1976d2 -35.94%, #283593 30.57%, #ec407a 168.42%);
+`;
+
 export const RecommendationCardNew = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 16px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border-radius: 7px;
   background: #fcfcff;
 `;
 
