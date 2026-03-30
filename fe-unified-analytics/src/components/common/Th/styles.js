@@ -5,7 +5,7 @@ export const OptionsContainer = styled.div`
   align-items: center;
   gap: 0.1rem;
   flex-shrink: 0;
-  visibility: ${props => props.isActive ? "visible" : "hidden"};
+  visibility: ${(props) => (props.isActive ? "visible" : "hidden")};
 
   ${(props) =>
     !props.isActive &&
@@ -14,7 +14,7 @@ export const OptionsContainer = styled.div`
       filter: brightness(1.8) contrast(0.9) saturate(0.6);
     }
   `}
-`
+`;
 
 export const ThContainer = styled.div`
   display: flex;
@@ -23,11 +23,11 @@ export const ThContainer = styled.div`
   font-weight: 500;
   color: #374151;
   padding: 24px 12px;
-  position: ${props => props.isPinned ? "sticky" : "relative"};
+  position: ${(props) => (props.isPinned ? "sticky" : "relative")};
   white-space: nowrap;
   min-height: 3rem;
   gap: 4px;
-  justify-content: ${props => props.align === "right" ? "flex-end" : "flex-start"};
+  justify-content: ${(props) => (props.align === "right" ? "flex-end" : "flex-start")};
 
   &:hover ${OptionsContainer} {
     visibility: visible;
@@ -60,5 +60,5 @@ export const ImageContainer = styled.div`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transform: ${props => props.sort === "asc" ? "rotate(180deg)" : "rotate(0deg)"};
-`
+  transform: ${(props) => (props.sort === "asc" ? "rotate(180deg)" : "rotate(0deg)")};
+`;

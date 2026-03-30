@@ -7,14 +7,14 @@ import { EmptyContainer } from "../styles";
 import DataTable from "../../../components/common/DataTable";
 import ReportsLoader from "../../../components/common/ReportsLoader";
 
-import { TOTAL_STATS_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
-import { useFetchReportData } from '../../../api/reports';
-import { formatUAData, getCurrencySign } from '../../../utils/helpers'
-import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers"
-import { REPORTS_CONFIG_MAP, TOTAL_STATS_REPORT_TITLE } from '../../../constants/ReportsConstants';
-import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
-import { useGlobalDataStore } from '../../../stores/global';
-import { calculateColumnSize } from '../../../utils/helpers';
+import { TOTAL_STATS_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
+import { useFetchReportData } from "../../../api/reports";
+import { formatUAData, getCurrencySign } from "../../../utils/helpers";
+import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
+import { REPORTS_CONFIG_MAP, TOTAL_STATS_REPORT_TITLE } from "../../../constants/ReportsConstants";
+import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
+import { useGlobalDataStore } from "../../../stores/global";
+import { calculateColumnSize } from "../../../utils/helpers";
 
 const TotalStatsReport = ({
   filters,
@@ -116,33 +116,24 @@ const TotalStatsReport = ({
 
   return (
     <TotalStatsContainer>
-      {
-        (isLoading && !isError) && (
-          <ReportsLoader
-            isDownloading={isDownloading}
-            onDownload={onDownload}
-          />
-        )
-      }
-      {
-        (isError && !columns?.length) && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
-        )
-      }
-      {
-        (!isLoading && !!columns?.length) && (
-          <DataTable
-            data={data}
-            columns={columns}
-            enableInfiniteScroll={true}
-            pinnedColumns={parsePinnedColumns(columnSelections)}
-            enableResizing={true}
-            searchText={tableSearchText}
-          />
-        )
-      }
+      {isLoading && !isError && (
+        <ReportsLoader isDownloading={isDownloading} onDownload={onDownload} />
+      )}
+      {isError && !columns?.length && (
+        <EmptyContainer>
+          <EmptyText />
+        </EmptyContainer>
+      )}
+      {!isLoading && !!columns?.length && (
+        <DataTable
+          data={data}
+          columns={columns}
+          enableInfiniteScroll={true}
+          pinnedColumns={parsePinnedColumns(columnSelections)}
+          enableResizing={true}
+          searchText={tableSearchText}
+        />
+      )}
     </TotalStatsContainer>
   );
 };

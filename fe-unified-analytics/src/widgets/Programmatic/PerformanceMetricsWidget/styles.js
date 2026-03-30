@@ -97,8 +97,8 @@ export const Pacing = styled.span`
 export const Note = styled.p`
   font-size: 0.8rem;
   font-weight: 400;
-  color: #6A7185;
-`
+  color: #6a7185;
+`;
 export const BudgetUtilization = styled.p`
   color: ${(props) => (props.value > 100 ? "#C62828" : "#3D4759")};
   font-size: 12px;
@@ -107,9 +107,8 @@ export const BudgetUtilization = styled.p`
 `;
 
 export const SpendValue = styled.p`
-  color: #1A202C;
+  color: #1a202c;
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
 `;
-

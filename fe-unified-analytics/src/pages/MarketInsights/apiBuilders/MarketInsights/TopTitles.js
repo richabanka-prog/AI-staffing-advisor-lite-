@@ -69,9 +69,9 @@ export const buildFilterProps = ({ filters, config }) => {
 };
 
 export const CONFIG = {
-  "showTitle": true,
-  "title": "Top titles",
-  "columns": [
+  showTitle: true,
+  title: "Top titles",
+  columns: [
     {
       title: "Title",
       key: "Title",

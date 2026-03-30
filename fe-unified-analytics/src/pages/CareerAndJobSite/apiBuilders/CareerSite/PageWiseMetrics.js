@@ -68,21 +68,21 @@ export const buildFilterProps = ({ filters, config }) => {
 };
 
 export const CONFIG = {
-  "showTitle": true,
-  "title": "Page wise metrics",
-  "sortSelection": true,
-  "sortFilterKey": "pageWiseMetricsSort",
-  "tableHeight": "50vh",
-  "enableInfiniteScroll": true,
-  "enableResizing": true,
-  "searchEnabled": true,
-  "showTotalRow": true,
-  "searchPlaceholder": "Search across all columns...",
-  "columns": [
+  showTitle: true,
+  title: "Page wise metrics",
+  sortSelection: true,
+  sortFilterKey: "pageWiseMetricsSort",
+  tableHeight: "50vh",
+  enableInfiniteScroll: true,
+  enableResizing: true,
+  searchEnabled: true,
+  showTotalRow: true,
+  searchPlaceholder: "Search across all columns...",
+  columns: [
     {
-      "title": "Page",
-      "key": "Page Name",
-      "isTotalLabelMetric": true,
+      title: "Page",
+      key: "Page Name",
+      isTotalLabelMetric: true,
     },
     {
       title: "Bounce rate",
@@ -116,7 +116,7 @@ export const CONFIG = {
       alignRight: true,
     },
   ],
-  "filterTargets": [
+  filterTargets: [
     {
       globalKey: "pageWiseMetricsSort",
       localKey: "sort",

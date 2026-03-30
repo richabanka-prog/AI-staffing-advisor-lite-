@@ -7,17 +7,17 @@ export const TableContainer = styled.div`
   border-spacing: 0;
   overflow-x: auto;
   overflow-y: auto;
-  border-bottom: 1px solid #EDF2F7;
-  border-right: 1px solid #EDF2F7;
-  border-left: 1px solid #EDF2F7;
+  border-bottom: 1px solid #edf2f7;
+  border-right: 1px solid #edf2f7;
+  border-left: 1px solid #edf2f7;
 
   table,
   .divTable {
     min-width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    background-color: #FFFFFF;
-    border: 1px solid #EDF2F7;
+    background-color: #ffffff;
+    border: 1px solid #edf2f7;
     table-layout: fixed;
   }
 
@@ -31,7 +31,8 @@ export const TableContainer = styled.div`
     height: 30px;
   }
 
-  th, .th {
+  th,
+  .th {
     position: relative;
   }
 
@@ -48,7 +49,9 @@ export const TableContainer = styled.div`
     user-select: none;
     touch-action: none;
     opacity: 0;
-    transition: opacity 0.2s, background-color 0.2s;
+    transition:
+      opacity 0.2s,
+      background-color 0.2s;
   }
 
   .resizer.ltr {
@@ -60,13 +63,13 @@ export const TableContainer = styled.div`
   }
 
   .resizer.isResizing {
-    background: #CBD5E0;
+    background: #cbd5e0;
     opacity: 1;
   }
 
   th:hover .resizer,
   .th:hover .resizer {
-    background: #CBD5E0;
+    background: #cbd5e0;
     opacity: 1;
   }
 
@@ -95,7 +98,7 @@ export const Thead = styled.thead`
   position: sticky;
   top: 0;
   z-index: 3;
-  background: #FFFFFF;
+  background: #ffffff;
   /* box-shadow: 0 1px 0 0 #EDF2F7; */
 
   .tr,
@@ -116,7 +119,7 @@ export const TotalRowTr = styled.tr`
   position: sticky;
   top: 30px;
   z-index: 2;
-  background: #FFFFFF;
+  background: #ffffff;
   font-weight: 600;
 `;
 

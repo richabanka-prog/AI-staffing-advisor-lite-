@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
   Header,
@@ -76,8 +76,8 @@ const MultiselectList = ({
   };
 
   const totalSelectedOptions = useMemo(() => {
-    return value?.reduce((acc, item) => acc + (item.options?.length ?? 0), 0) ?? 0
-  }, [value])
+    return value?.reduce((acc, item) => acc + (item.options?.length ?? 0), 0) ?? 0;
+  }, [value]);
 
   useEffect(() => {
     if (value?.length) {
@@ -88,7 +88,12 @@ const MultiselectList = ({
   return (
     <MultiselectContainer>
       <Header type={type}>
-        <div style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>{title} <span style={{ fontWeight: "400", fontSize: "0.9rem" }}>({totalSelectedOptions} selected)</span></div>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+          {title}{" "}
+          <span style={{ fontWeight: "400", fontSize: "0.9rem" }}>
+            ({totalSelectedOptions} selected)
+          </span>
+        </div>
       </Header>
       <SectionContainer>
         {!!options?.length &&
@@ -109,38 +114,39 @@ const MultiselectList = ({
                 />
                 {option.title}
               </SectionTitle>
-              {
-                openSections.includes(option.title) && (
-                  <SectionBody>
-                    {
-                      !!option.options.length && option.options.map(item => {
-                        const checked = !!value.find(s => s.title === option.title)?.options.some(o => o[valueKey] === item[valueKey])
-                        const wouldExceedLimit = isAtLimit && !checked
-                        const checkbox = (
-                          <Checkbox
-                            key={JSON.stringify(item)}
-                            id={JSON.stringify(item)}
-                            label={item[valueKey]}
-                            checked={checked}
-                            disabled={wouldExceedLimit || item.isFrozen}
-                            onChange={() => handleSelect(item, option.title)}
-                          />
-                        )
-                        return wouldExceedLimit ? (
-                          <Tooltip
-                            key={JSON.stringify(item)}
-                            text={MAX_COLUMNS_TOOLTIP}
-                            position="top"
-                            tooltipStyle={{ '--arrowLeft': '0.5rem'}}
-                          >
-                            {checkbox}
-                          </Tooltip>
-                        ) : checkbox
-                      })
-                    }
-                  </SectionBody>
-                )
-              }
+              {openSections.includes(option.title) && (
+                <SectionBody>
+                  {!!option.options.length &&
+                    option.options.map((item) => {
+                      const checked = !!value
+                        .find((s) => s.title === option.title)
+                        ?.options.some((o) => o[valueKey] === item[valueKey]);
+                      const wouldExceedLimit = isAtLimit && !checked;
+                      const checkbox = (
+                        <Checkbox
+                          key={JSON.stringify(item)}
+                          id={JSON.stringify(item)}
+                          label={item[valueKey]}
+                          checked={checked}
+                          disabled={wouldExceedLimit || item.isFrozen}
+                          onChange={() => handleSelect(item, option.title)}
+                        />
+                      );
+                      return wouldExceedLimit ? (
+                        <Tooltip
+                          key={JSON.stringify(item)}
+                          text={MAX_COLUMNS_TOOLTIP}
+                          position="top"
+                          tooltipStyle={{ "--arrowLeft": "0.5rem" }}
+                        >
+                          {checkbox}
+                        </Tooltip>
+                      ) : (
+                        checkbox
+                      );
+                    })}
+                </SectionBody>
+              )}
             </Section>
           ))}
         {!options?.length && (

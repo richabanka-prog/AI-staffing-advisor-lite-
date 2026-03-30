@@ -16,11 +16,7 @@ const ProgressBar = ({
   return (
     <ProgressBarContainer>
       <BaseBar backgroundColor={backgroundColor} style={baseBarStyle} />
-      <Progress
-        width={`${displayWidth}%`}
-        color={fillColor}
-        style={progressBarStyle}
-      />
+      <Progress width={`${displayWidth}%`} color={fillColor} style={progressBarStyle} />
     </ProgressBarContainer>
   );
 };

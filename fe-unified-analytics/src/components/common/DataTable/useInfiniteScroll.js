@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo } from "react";
 
 const useInfiniteScroll = ({
   data = [],
@@ -17,14 +17,14 @@ const useInfiniteScroll = ({
   }, [data, enabled, initialRows]);
 
   const loadMore = useCallback(() => {
-    setVisibleCount(prev => Math.min(prev + rowsPerLoad, data.length));
+    setVisibleCount((prev) => Math.min(prev + rowsPerLoad, data.length));
   }, [data.length, rowsPerLoad]);
 
   useEffect(() => {
     if (!enabled || !containerRef?.current) return;
 
     const container = containerRef.current;
-    
+
     const handleScroll = () => {
       const { scrollTop, scrollHeight, clientHeight } = container;
       if (scrollHeight - scrollTop - clientHeight < threshold) {
@@ -32,8 +32,8 @@ const useInfiniteScroll = ({
       }
     };
 
-    container.addEventListener('scroll', handleScroll, { passive: true });
-    return () => container.removeEventListener('scroll', handleScroll);
+    container.addEventListener("scroll", handleScroll, { passive: true });
+    return () => container.removeEventListener("scroll", handleScroll);
   }, [enabled, containerRef, threshold, loadMore]);
 
   const visibleData = useMemo(() => {

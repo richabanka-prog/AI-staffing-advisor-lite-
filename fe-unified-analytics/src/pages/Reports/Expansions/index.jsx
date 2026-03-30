@@ -8,14 +8,19 @@ import DataTable from "../../../components/common/DataTable";
 import ReportsLoader from "../../../components/common/ReportsLoader";
 import EmptyText from "../../../components/common/EmptyText";
 
-import { EXPANSIONS_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
-import { useFetchReportData } from '../../../api/reports';
-import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency } from '../../../utils/helpers'
-import { parseColumnsForTable, parsePinnedColumns } from '../apiHelpers';
-import { EXPANSIONS_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
-import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
-import { useGlobalDataStore } from '../../../stores/global';
-import { calculateColumnSize } from '../../../utils/helpers';
+import { EXPANSIONS_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
+import { useFetchReportData } from "../../../api/reports";
+import {
+  formatNumberThousandSeparated,
+  formatUAData,
+  getCurrencySign,
+  parseCurrency,
+} from "../../../utils/helpers";
+import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
+import { EXPANSIONS_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants";
+import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
+import { useGlobalDataStore } from "../../../stores/global";
+import { calculateColumnSize } from "../../../utils/helpers";
 
 const ExpansionsReport = ({
   filters,
@@ -58,15 +63,23 @@ const ExpansionsReport = ({
       REPORTS_CONFIG_MAP[EXPANSIONS_REPORT_TITLE].CURRENCY_KEY
     );
 
-    const { dimensions, metrics } = parseColumnsForTable({ dimensions: [columnSelections?.order[0]], metrics: [columnSelections?.order[1]] })
-    if (!dimensions?.length && !metrics?.length) return []
-    const selectedDimensionOptions = (columnSelections?.dimensions || []).flatMap(group => group.options || []);
+    const { dimensions, metrics } = parseColumnsForTable({
+      dimensions: [columnSelections?.order[0]],
+      metrics: [columnSelections?.order[1]],
+    });
+    if (!dimensions?.length && !metrics?.length) return [];
+    const selectedDimensionOptions = (columnSelections?.dimensions || []).flatMap(
+      (group) => group.options || []
+    );
     const selectedDimensionKeys = new Set(
       selectedDimensionOptions.map((option) => (option.columnFilterKey ? option.name : option.key))
     );
-    const firstSelectedDimension = dimensions.find((dimension) => selectedDimensionKeys.has(dimension.dataTargetKey));
-    const totalLabelDimensionKey = firstSelectedDimension?.dataTargetKey || dimensions?.[0]?.dataTargetKey;
-    
+    const firstSelectedDimension = dimensions.find((dimension) =>
+      selectedDimensionKeys.has(dimension.dataTargetKey)
+    );
+    const totalLabelDimensionKey =
+      firstSelectedDimension?.dataTargetKey || dimensions?.[0]?.dataTargetKey;
+
     return [
       ...dimensions.map((item, index) => ({
         header: item.label,
@@ -89,14 +102,14 @@ const ExpansionsReport = ({
         },
         totalCell: ({ value }) => {
           if (item.dataTargetKey === totalLabelDimensionKey) {
-            return <div style={{ textAlign: "left" , fontWeight: 600}}>Total</div>
+            return <div style={{ textAlign: "left", fontWeight: 600 }}>Total</div>;
           }
-          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`
-          return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>
+          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`;
+          return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>;
         },
-        sortingFn: item.sortingFn || "alphanumeric"
+        sortingFn: item.sortingFn || "alphanumeric",
       })),
-      ...metrics.map(item => ({
+      ...metrics.map((item) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
@@ -118,16 +131,19 @@ const ExpansionsReport = ({
           return <div style={{ textAlign: "right" }}>{formatted}</div>;
         },
         totalCell: ({ value }) => {
-          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`
-          return <div style={{ textAlign: "right", fontWeight: 600}}>{formatted}</div>
+          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`;
+          return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>;
         },
-        sortingFn: "alphanumeric"
-      }))
-    ]
-  }, [data, columnSelections])
+        sortingFn: "alphanumeric",
+      })),
+    ];
+  }, [data, columnSelections]);
 
   useEffect(() => {
-    window.dataLayer.push({ event: 'pageview', page: `reports/${EXPANSIONS_REPORT_ROUTE_IDENTIFIER}` });
+    window.dataLayer.push({
+      event: "pageview",
+      page: `reports/${EXPANSIONS_REPORT_ROUTE_IDENTIFIER}`,
+    });
   }, []);
 
   useEffect(() => {
@@ -136,34 +152,25 @@ const ExpansionsReport = ({
 
   return (
     <ExpansionsReportContainer>
-      {
-        (isLoading && !isError) && (
-          <ReportsLoader
-            isDownloading={isDownloading}
-            onDownload={onDownload}
-          />
-        )
-      }
-      {
-        (isError && !columns?.length) && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
-        )
-      }
-      {
-        (!isLoading && !!columns?.length) && (
-          <DataTable
-            data={data}
-            columns={columns}
-            enableInfiniteScroll={true}
-            pinnedColumns={parsePinnedColumns(columnSelections)}
-            enableResizing={true}
-            searchText={tableSearchText}
-            showTotalRow={true}
-          />
-        )
-      }
+      {isLoading && !isError && (
+        <ReportsLoader isDownloading={isDownloading} onDownload={onDownload} />
+      )}
+      {isError && !columns?.length && (
+        <EmptyContainer>
+          <EmptyText />
+        </EmptyContainer>
+      )}
+      {!isLoading && !!columns?.length && (
+        <DataTable
+          data={data}
+          columns={columns}
+          enableInfiniteScroll={true}
+          pinnedColumns={parsePinnedColumns(columnSelections)}
+          enableResizing={true}
+          searchText={tableSearchText}
+          showTotalRow={true}
+        />
+      )}
     </ExpansionsReportContainer>
   );
 };

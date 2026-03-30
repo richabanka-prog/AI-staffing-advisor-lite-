@@ -71,15 +71,15 @@ const config = {
   infoText: "Metrics are shown only for job categories with completed applications.",
   searchEnabled: true,
   showTotalRow: true,
-  "searchPlaceholder": "Search by job category",
-  "tableHeight": "50vh",
-  "enableInfiniteScroll": true,
-  "enableResizing": true,
-  "columns": [
+  searchPlaceholder: "Search by job category",
+  tableHeight: "50vh",
+  enableInfiniteScroll: true,
+  enableResizing: true,
+  columns: [
     {
-      "title": "Job category",
-      "key": "Job Category",
-      "isTotalLabelMetric": true,
+      title: "Job category",
+      key: "Job Category",
+      isTotalLabelMetric: true,
     },
     {
       title: "Conversations",

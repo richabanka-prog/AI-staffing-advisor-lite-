@@ -1,8 +1,8 @@
-import React from 'react';
+import React from "react";
 
 import { ThContainer, OptionsContainer, ImageContainer, HeaderContainer } from "./styles";
 
-import Icon from "../Icon"
+import Icon from "../Icon";
 
 const Th = ({
   header,
@@ -20,8 +20,14 @@ const Th = ({
 
   const hasMultiSortDimensions = header.column.columnDef.meta?.multiSortDimensions;
   const sortingIcon = sortingEnabled && !hasMultiSortDimensions && (
-    <OptionsContainer className={isLastHeaderColumn && 'lastColumnOption'} isActive={header.column.getIsSorted()}>
-      <ImageContainer sort={header.column.getIsSorted()} onClick={header.column.getToggleSortingHandler()}>
+    <OptionsContainer
+      className={isLastHeaderColumn && "lastColumnOption"}
+      isActive={header.column.getIsSorted()}
+    >
+      <ImageContainer
+        sort={header.column.getIsSorted()}
+        onClick={header.column.getToggleSortingHandler()}
+      >
         <Icon name="arrow-down" alt="sort" height={8} width={8} />
       </ImageContainer>
     </OptionsContainer>
@@ -29,7 +35,7 @@ const Th = ({
 
   return (
     <ThContainer isPinned={isPinned} align={align} {...props}>
-      {align === 'right' ? (
+      {align === "right" ? (
         <>
           {sortingIcon}
           {headerContent}

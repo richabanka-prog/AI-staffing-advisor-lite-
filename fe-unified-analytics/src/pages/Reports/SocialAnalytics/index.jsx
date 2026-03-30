@@ -8,14 +8,17 @@ import DataTable from "../../../components/common/DataTable";
 import ReportsLoader from "../../../components/common/ReportsLoader";
 import EmptyText from "../../../components/common/EmptyText";
 
-import { SOCIAL_ANALYTICS_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
-import { useFetchReportData } from '../../../api/reports';
-import { formatUAData, getCurrencySign } from '../../../utils/helpers'
-import { SOCIAL_ANALYTICS_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
-import { useGlobalDataStore } from '../../../stores/global';
-import { parseColumnsForTable, parsePinnedColumns } from '../apiHelpers';
-import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
-import { calculateColumnSize } from '../../../utils/helpers';
+import { SOCIAL_ANALYTICS_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
+import { useFetchReportData } from "../../../api/reports";
+import { formatUAData, getCurrencySign } from "../../../utils/helpers";
+import {
+  SOCIAL_ANALYTICS_REPORT_TITLE,
+  REPORTS_CONFIG_MAP,
+} from "../../../constants/ReportsConstants";
+import { useGlobalDataStore } from "../../../stores/global";
+import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
+import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
+import { calculateColumnSize } from "../../../utils/helpers";
 
 const SocialAnalyticsReport = ({
   filters,
@@ -113,33 +116,24 @@ const SocialAnalyticsReport = ({
 
   return (
     <SocialAnalyticsReportContainer>
-      {
-        (isLoading && !isError) && (
-          <ReportsLoader
-            isDownloading={isDownloading}
-            onDownload={onDownload}
-          />
-        )
-      }
-      {
-        (isError && !columns?.length) && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
-        )
-      }
-      {
-        (!isLoading && !!columns?.length) && (
-          <DataTable
-            data={data}
-            columns={columns}
-            enableInfiniteScroll={true}
-            pinnedColumns={parsePinnedColumns(columnSelections)}
-            enableResizing={true}
-            searchText={tableSearchText}
-          />
-        )
-      }
+      {isLoading && !isError && (
+        <ReportsLoader isDownloading={isDownloading} onDownload={onDownload} />
+      )}
+      {isError && !columns?.length && (
+        <EmptyContainer>
+          <EmptyText />
+        </EmptyContainer>
+      )}
+      {!isLoading && !!columns?.length && (
+        <DataTable
+          data={data}
+          columns={columns}
+          enableInfiniteScroll={true}
+          pinnedColumns={parsePinnedColumns(columnSelections)}
+          enableResizing={true}
+          searchText={tableSearchText}
+        />
+      )}
     </SocialAnalyticsReportContainer>
   );
 };

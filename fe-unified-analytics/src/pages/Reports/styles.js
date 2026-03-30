@@ -107,14 +107,14 @@ export const Content = styled.div`
 export const WidgetContainer = styled.div`
   flex: 1 1 auto;
   min-height: 0;
-  background: ${props => !props.isLoading ? "#FFF" : "transparent"};
+  background: ${(props) => (!props.isLoading ? "#FFF" : "transparent")};
   border-radius: 8px;
   display: flex;
   flex-direction: column;
   gap: 12px;
   position: relative;
   overflow: hidden;
-  padding: ${props => !props.isLoading ? "24px" : "0"};
+  padding: ${(props) => (!props.isLoading ? "24px" : "0")};
 `;
 export const WidgetHeader = styled.div`
   display: flex;
@@ -334,4 +334,4 @@ export const PaginationTextContainer = styled.div`
   font-weight: 400;
   font-size: 0.8rem;
   padding-bottom: 1rem;
-`
+`;

@@ -129,7 +129,7 @@ const PerformanceMetrics = ({
     <PerformanceMetricsContainer>
       <Header>
         <TitleContainer>
-          <div style={{display: "flex", alignItems: "center", gap: "0.8rem"}}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.8rem" }}>
             <Title text="Performance breakdown" />
             <Dropdown
               options={config?.levelOptions}
@@ -185,20 +185,16 @@ const PerformanceMetrics = ({
             columnVisibility={columnVisibility}
           />
         </TableContainer>
-        {
-          !!tableData?.length && (
-            <PaginationContainer>
-              {
-                !!level && (
-                  <Note>
-                    <strong>Note : </strong>
-                    {`Showing only ${level?.display?.toLocaleLowerCase()} with activity. ${tableData.length - 1} ${tableData.length - 1 === 1 ? "row" : "rows"} shown`}
-                  </Note>
-                )
-              }
-            </PaginationContainer>
-          )
-        }
+        {!!tableData?.length && (
+          <PaginationContainer>
+            {!!level && (
+              <Note>
+                <strong>Note : </strong>
+                {`Showing only ${level?.display?.toLocaleLowerCase()} with activity. ${tableData.length - 1} ${tableData.length - 1 === 1 ? "row" : "rows"} shown`}
+              </Note>
+            )}
+          </PaginationContainer>
+        )}
       </Body>
       {isColumnSelectionOpen && (
         <Modal

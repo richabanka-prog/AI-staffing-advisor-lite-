@@ -1,5 +1,10 @@
 import React from "react";
-import { calculateColumnSize, formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../utils/helpers";
+import {
+  calculateColumnSize,
+  formatNumberThousandSeparated,
+  formatNumberThousandSeparatedWithoutCurrency,
+  getCurrencyKey,
+} from "../../../utils/helpers";
 import { RightAlign } from "./styles";
 import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../constants/AppConstants";
 
@@ -40,98 +45,112 @@ const parseSeconds = (secondsValue) => {
 
 export const getColumns = ({ data, config, filter }) => {
   if (!config || !config?.columns) return [];
-  if (!!config?.filters?.length && !filter) return []
-  const currency = getCurrencyKey(data)
+  if (!!config?.filters?.length && !filter) return [];
+  const currency = getCurrencyKey(data);
   return config.columns.map((col) => {
     const align = getColumnAlign(col);
     return {
-    header: () => {
-      if (col.title.includes("$$")) {
-        return (
-          filter?.entity?.value ||
-          config?.filters?.find((f) => f?.name === "entity")?.defaultOption?.value
-        );
-      }
-      if (NUMBER_TYPES.includes(col.type) || col.alignRight) {
-        return <RightAlign>{col.title}</RightAlign>;
-      }
-      return col.title;
-    },
-    accessorFn: (row) => {
-      if (col.key.includes("$$")) {
-        return row[filter?.entity?.value];
-      }
-      return row[col.key];
-    },
-    id: `${JSON.stringify(col)}`,
-    backgroundColor: "#F7FAFC",
-    align,
-    cell: (cell) => {
-      if (!cell.getValue() && cell.getValue() !== 0) {
-        if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
-          return <RightAlign>-</RightAlign>;
+      header: () => {
+        if (col.title.includes("$$")) {
+          return (
+            filter?.entity?.value ||
+            config?.filters?.find((f) => f?.name === "entity")?.defaultOption?.value
+          );
         }
-        return "-";
-      }
-      if (col.type === "time") {
-        const parsedValue = parseSeconds(cell.getValue(), col);
-        return col.alignRight ? <RightAlign>{parsedValue}</RightAlign> : parsedValue;
-      }
-      if (!NUMBER_TYPES.includes(col?.type)) {
-        return col.alignRight ? <RightAlign>{cell.getValue()}</RightAlign> : cell.getValue();
-      }
-      let formatted = `${formatNumberThousandSeparatedWithoutCurrency(cell.getValue())}`;
-      if (col.type === "currency") {
-        formatted = formatNumberThousandSeparated(cell.getValue(), currency, "standard", 2, 2, "-");
-      }
-      if (col.type === "percentage") {
-        formatted += "%";
-      }
-      return <RightAlign>{formatted}</RightAlign>;
-    },
-    totalCell: ({ value }) => {
-      const isTotalLabelMetric = !!col?.isTotalLabelMetric;
-      if (isTotalLabelMetric) {
-        if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
-          return <RightAlign style={{ fontWeight: 600 }}>Total</RightAlign>;
+        if (NUMBER_TYPES.includes(col.type) || col.alignRight) {
+          return <RightAlign>{col.title}</RightAlign>;
         }
-        return <div style={{ fontWeight: 600 }}>Total</div>;
-      }
-
-      if (!value && value !== 0) {
-        if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
-          return <RightAlign style={{ fontWeight: 600 }}>-</RightAlign>;
+        return col.title;
+      },
+      accessorFn: (row) => {
+        if (col.key.includes("$$")) {
+          return row[filter?.entity?.value];
         }
-        return <div style={{ fontWeight: 600 }}>-</div>;
-      }
+        return row[col.key];
+      },
+      id: `${JSON.stringify(col)}`,
+      backgroundColor: "#F7FAFC",
+      align,
+      cell: (cell) => {
+        if (!cell.getValue() && cell.getValue() !== 0) {
+          if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
+            return <RightAlign>-</RightAlign>;
+          }
+          return "-";
+        }
+        if (col.type === "time") {
+          const parsedValue = parseSeconds(cell.getValue(), col);
+          return col.alignRight ? <RightAlign>{parsedValue}</RightAlign> : parsedValue;
+        }
+        if (!NUMBER_TYPES.includes(col?.type)) {
+          return col.alignRight ? <RightAlign>{cell.getValue()}</RightAlign> : cell.getValue();
+        }
+        let formatted = `${formatNumberThousandSeparatedWithoutCurrency(cell.getValue())}`;
+        if (col.type === "currency") {
+          formatted = formatNumberThousandSeparated(
+            cell.getValue(),
+            currency,
+            "standard",
+            2,
+            2,
+            "-"
+          );
+        }
+        if (col.type === "percentage") {
+          formatted += "%";
+        }
+        return <RightAlign>{formatted}</RightAlign>;
+      },
+      totalCell: ({ value }) => {
+        const isTotalLabelMetric = !!col?.isTotalLabelMetric;
+        if (isTotalLabelMetric) {
+          if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
+            return <RightAlign style={{ fontWeight: 600 }}>Total</RightAlign>;
+          }
+          return <div style={{ fontWeight: 600 }}>Total</div>;
+        }
 
-      if (col.type === "time") {
-        const parsedValue = parseSeconds(value, col);
-        return col.alignRight
-          ? <RightAlign style={{ fontWeight: 600 }}>{parsedValue}</RightAlign>
-          : <div style={{ fontWeight: 600 }}>{parsedValue}</div>;
-      }
+        if (!value && value !== 0) {
+          if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
+            return <RightAlign style={{ fontWeight: 600 }}>-</RightAlign>;
+          }
+          return <div style={{ fontWeight: 600 }}>-</div>;
+        }
 
-      if (!NUMBER_TYPES.includes(col?.type)) {
-        return col.alignRight
-          ? <RightAlign style={{ fontWeight: 600 }}>{value}</RightAlign>
-          : <div style={{ fontWeight: 600 }}>{value}</div>;
-      }
+        if (col.type === "time") {
+          const parsedValue = parseSeconds(value, col);
+          return col.alignRight ? (
+            <RightAlign style={{ fontWeight: 600 }}>{parsedValue}</RightAlign>
+          ) : (
+            <div style={{ fontWeight: 600 }}>{parsedValue}</div>
+          );
+        }
 
-      let formatted = `${formatNumberThousandSeparatedWithoutCurrency(value)}`;
-      if (col.type === "currency") {
-        formatted = formatNumberThousandSeparated(value, currency, "standard", 2, 2, "-");
-      }
-      if (col.type === "percentage") {
-        formatted += "%";
-      }
-      return <RightAlign style={{ fontWeight: 600 }}>{formatted}</RightAlign>;
-    },
-    sortingFn: col.sortingFn || "alphanumeric",
-    size: !!col?.size ? col.size : col.type === "number" ? SIMPLE_TABLE_WIDGET_COLUMN_SIZE.NUMBER : calculateColumnSize(col.title),
-    minSize: !!col?.size ? col.size : calculateColumnSize(col.title),
-    infoText: col?.infoText || "",
-    
-  };
+        if (!NUMBER_TYPES.includes(col?.type)) {
+          return col.alignRight ? (
+            <RightAlign style={{ fontWeight: 600 }}>{value}</RightAlign>
+          ) : (
+            <div style={{ fontWeight: 600 }}>{value}</div>
+          );
+        }
+
+        let formatted = `${formatNumberThousandSeparatedWithoutCurrency(value)}`;
+        if (col.type === "currency") {
+          formatted = formatNumberThousandSeparated(value, currency, "standard", 2, 2, "-");
+        }
+        if (col.type === "percentage") {
+          formatted += "%";
+        }
+        return <RightAlign style={{ fontWeight: 600 }}>{formatted}</RightAlign>;
+      },
+      sortingFn: col.sortingFn || "alphanumeric",
+      size: !!col?.size
+        ? col.size
+        : col.type === "number"
+          ? SIMPLE_TABLE_WIDGET_COLUMN_SIZE.NUMBER
+          : calculateColumnSize(col.title),
+      minSize: !!col?.size ? col.size : calculateColumnSize(col.title),
+      infoText: col?.infoText || "",
+    };
   });
 };

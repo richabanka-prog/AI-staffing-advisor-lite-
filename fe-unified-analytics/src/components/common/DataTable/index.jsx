@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import {
   useReactTable,
   getCoreRowModel,
@@ -8,14 +8,14 @@ import {
   getSortedRowModel,
 } from "@tanstack/react-table";
 
-import { EmptyContainer, TableContainer, Thead, TotalRowTr } from './styles'
+import { EmptyContainer, TableContainer, Thead, TotalRowTr } from "./styles";
 import Th from "../Th";
 import Td from "../Td";
-import EmptyText from '../EmptyText';
-import Loader from '../Loader';
-import useInfiniteScroll from './useInfiniteScroll';
-import { DATA_TABLE_SORTING_FNS } from '../../../utils/sortingHelpers';
-import EmptyStateWithSVG from '../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG';
+import EmptyText from "../EmptyText";
+import Loader from "../Loader";
+import useInfiniteScroll from "./useInfiniteScroll";
+import { DATA_TABLE_SORTING_FNS } from "../../../utils/sortingHelpers";
+import EmptyStateWithSVG from "../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 const DataTable = ({
   data,
@@ -51,13 +51,16 @@ const DataTable = ({
     if (!!pinnedColumns?.length) setColumnPinning({ left: pinnedColumns, right: [] });
   }, [pinnedColumns]);
 
-  const handleColumnPinningChange = useCallback((updater) => {
-    setColumnPinning((currentPinning) => {
-      const newPinning = updater instanceof Function ? updater(currentPinning) : updater;
-      onPinnedColumnsChange?.(newPinning.left);
-      return newPinning;
-    });
-  }, [onPinnedColumnsChange]);
+  const handleColumnPinningChange = useCallback(
+    (updater) => {
+      setColumnPinning((currentPinning) => {
+        const newPinning = updater instanceof Function ? updater(currentPinning) : updater;
+        onPinnedColumnsChange?.(newPinning.left);
+        return newPinning;
+      });
+    },
+    [onPinnedColumnsChange]
+  );
 
   const { dataRows, totalRow } = useMemo(() => {
     if (showTotalRow && data?.length > 1) {
@@ -130,13 +133,13 @@ const DataTable = ({
   const getPinningStyles = (column, isHeader = false) => {
     const isPinned = column.getIsPinned();
     if (!isPinned) {
-      return { position: 'relative', zIndex: isHeader ? 'initial' : 1 };
+      return { position: "relative", zIndex: isHeader ? "initial" : 1 };
     }
     return {
-      position: 'sticky',
-      left: `${column.getStart('left')}px`,
+      position: "sticky",
+      left: `${column.getStart("left")}px`,
       zIndex: isHeader ? 4 : 2,
-      boxShadow: column.getIsLastColumn('left') ? '4px 0 8px -2px rgba(0, 0, 0, 0.08)' : undefined,
+      boxShadow: column.getIsLastColumn("left") ? "4px 0 8px -2px rgba(0, 0, 0, 0.08)" : undefined,
     };
   };
 
@@ -174,11 +177,13 @@ const DataTable = ({
                       onDoubleClick={() => header.column.resetSize()}
                       onMouseDown={header.getResizeHandler()}
                       onTouchStart={header.getResizeHandler()}
-                      className={`resizer ${table.options.columnResizeDirection || 'ltr'} ${header.column.getIsResizing() ? 'isResizing' : ''}`}
+                      className={`resizer ${table.options.columnResizeDirection || "ltr"} ${header.column.getIsResizing() ? "isResizing" : ""}`}
                       style={{
-                        transform: table.options.columnResizeMode === 'onEnd' && header.column.getIsResizing()
-                          ? `translateX(${(table.options.columnResizeDirection === 'rtl' ? -1 : 1) * (table.getState().columnSizingInfo.deltaOffset ?? 0)}px)`
-                          : '',
+                        transform:
+                          table.options.columnResizeMode === "onEnd" &&
+                          header.column.getIsResizing()
+                            ? `translateX(${(table.options.columnResizeDirection === "rtl" ? -1 : 1) * (table.getState().columnSizingInfo.deltaOffset ?? 0)}px)`
+                            : "",
                       }}
                     />
                   )}
@@ -200,17 +205,19 @@ const DataTable = ({
                 const totalCell = column.columnDef.totalCell;
                 const cellContent = totalCell
                   ? totalCell({ value, column, table })
-                  : (value == null || value === '' ? '-' : String(value));
+                  : value == null || value === ""
+                    ? "-"
+                    : String(value);
 
                 return (
                   <Td
                     key={header.id}
                     style={{
                       width: column.getSize(),
-                      border: '1px solid #EDF2F7',
-                      borderLeft: 'none',
-                      borderRight: index === leafHeaders.length - 1 ? 'none' : '1px solid #EDF2F7',
-                      overflow: 'hidden',
+                      border: "1px solid #EDF2F7",
+                      borderLeft: "none",
+                      borderRight: index === leafHeaders.length - 1 ? "none" : "1px solid #EDF2F7",
+                      overflow: "hidden",
                       ...getPinningStyles(column, false),
                     }}
                     isPinned={!!column.getIsPinned()}
@@ -227,20 +234,24 @@ const DataTable = ({
           {isLoading && !rows.length && (
             <tr>
               <td colSpan={cols.length}>
-                <EmptyContainer><Loader size="small" /></EmptyContainer>
+                <EmptyContainer>
+                  <Loader size="small" />
+                </EmptyContainer>
               </td>
             </tr>
           )}
           {!rows.length && !isLoading && (
             <tr>
               <td colSpan={cols.length}>
-                {emptyStateWithSVG ? <EmptyContainer>
-                  <EmptyStateWithSVG />
-                </EmptyContainer>
-                  :
+                {emptyStateWithSVG ? (
+                  <EmptyContainer>
+                    <EmptyStateWithSVG />
+                  </EmptyContainer>
+                ) : (
                   <EmptyContainer>
                     <EmptyText />
-                  </EmptyContainer>}
+                  </EmptyContainer>
+                )}
               </td>
             </tr>
           )}

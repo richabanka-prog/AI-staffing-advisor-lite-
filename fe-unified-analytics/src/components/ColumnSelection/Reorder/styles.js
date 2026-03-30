@@ -7,7 +7,7 @@ export const ReorderContainer = styled.div`
   background-color: #fafafa;
 `;
 export const Header = styled.div`
-  background-color: #E4E8FF;
+  background-color: #e4e8ff;
   padding: 0.5rem 1rem;
   font-size: 0.9rem;
   font-weight: 600;
@@ -15,7 +15,7 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #D7DAEB;
+  border-bottom: 1px solid #d7daeb;
 `;
 export const SectionContainer = styled.div`
   overflow-y: scroll;

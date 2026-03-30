@@ -1,35 +1,31 @@
-import React, { useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import React, { useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
-import { DimensionContainer, Campaign } from "./styles"
+import { DimensionContainer, Campaign } from "./styles";
 
-import OptionsList from '../../../../components/common/OptionsList';
+import OptionsList from "../../../../components/common/OptionsList";
 
-import { GLOBAL_FILTER_KEYS } from '../../../../constants/AppConstants';
-import useOnClickOutside from '../../../../utils/useOnClickOutside';
+import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
+import useOnClickOutside from "../../../../utils/useOnClickOutside";
 
 const OPTIONS = [
   { id: 1, title: "View jobs", icon: "link" },
-  { id: 2, title: "View job group insights", icon: "link" }
-]
+  { id: 2, title: "View job group insights", icon: "link" },
+];
 
-const Dimension = ({
-  data,
-  filters,
-  onFilterChange
-}) => {
-  const [isDropdownOpen, toggleDropdown] = useState(false)
-  const [dropdownPosition, setDropdownPosition] = useState({ top: 0, left: 0 })
-  const optionsRef = useRef(null)
-  const campaignRef = useRef(null)
+const Dimension = ({ data, filters, onFilterChange }) => {
+  const [isDropdownOpen, toggleDropdown] = useState(false);
+  const [dropdownPosition, setDropdownPosition] = useState({ top: 0, left: 0 });
+  const optionsRef = useRef(null);
+  const campaignRef = useRef(null);
 
   const handleSelect = (option) => {
     onFilterChange({
       [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: data.entityId,
-      type: option.title
+      type: option.title,
     });
-    toggleDropdown(false)
-  }
+    toggleDropdown(false);
+  };
 
   const openDropdown = () => {
     if (!campaignRef.current) return;
@@ -52,50 +48,62 @@ const Dimension = ({
       if (!!filters?.level?.toLocaleLowerCase().includes("client")) {
         onFilterChange({
           [GLOBAL_FILTER_KEYS.CLIENT_ID]: data.entityId,
-        })
+        });
       }
       if (!!filters?.level?.toLocaleLowerCase().includes("campaign")) {
         onFilterChange({
           [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: data.entityId,
-        })
+        });
       }
     }
-  }
+  };
 
   const isActive = (() => {
-    if (filters?.level?.toLocaleLowerCase().includes("client") && (data.entityId === filters?.clientId)) return false
-    if (filters?.level?.toLocaleLowerCase().includes("campaign") && (data.entityId === filters?.campaignId)) return false
-    if (filters?.level?.toLocaleLowerCase().includes("jobgroup") && (data.entityId === filters?.jobgroupId)) return false
-    return true
-  })()
+    if (
+      filters?.level?.toLocaleLowerCase().includes("client") &&
+      data.entityId === filters?.clientId
+    )
+      return false;
+    if (
+      filters?.level?.toLocaleLowerCase().includes("campaign") &&
+      data.entityId === filters?.campaignId
+    )
+      return false;
+    if (
+      filters?.level?.toLocaleLowerCase().includes("jobgroup") &&
+      data.entityId === filters?.jobgroupId
+    )
+      return false;
+    return true;
+  })();
 
   useOnClickOutside(optionsRef, () => {
-    toggleDropdown(false)
+    toggleDropdown(false);
   });
 
-  if (!filters || !data) return null
+  if (!filters || !data) return null;
 
   return (
     <DimensionContainer>
-      <Campaign
-        ref={campaignRef}
-        active={isActive}
-        onClick={onDimensionClick}
-      >
+      <Campaign ref={campaignRef} active={isActive} onClick={onDimensionClick}>
         {data.name}
       </Campaign>
-      {isDropdownOpen && createPortal(
-        <div style={{ position: "fixed", top: dropdownPosition.top, left: dropdownPosition.left, zIndex: 10000 }}>
-          <OptionsList
-            options={OPTIONS}
-            ref={optionsRef}
-            onSelect={handleSelect}
-          />
-        </div>,
-        document.body
-      )}
+      {isDropdownOpen &&
+        createPortal(
+          <div
+            style={{
+              position: "fixed",
+              top: dropdownPosition.top,
+              left: dropdownPosition.left,
+              zIndex: 10000,
+            }}
+          >
+            <OptionsList options={OPTIONS} ref={optionsRef} onSelect={handleSelect} />
+          </div>,
+          document.body
+        )}
     </DimensionContainer>
   );
-}
+};
 
 export default Dimension;

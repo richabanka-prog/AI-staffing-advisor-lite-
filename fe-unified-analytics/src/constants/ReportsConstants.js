@@ -140,8 +140,8 @@ export const REPORTS_TABS = [
     disabledText: SOCIAL_ANALYTICS_REPORT_DISABLED_TEXT,
     productKey: SOCIAL_ANALYTICS_IDENTIFIERS.productKey,
     identifier: "social_analytics_overview",
-  }
-]
+  },
+];
 
 export const CAMPAIGN_PERFORMANCE_ADVANCED_FILTERS = [
   { name: "Campaign name", field: "campaignName" },
@@ -193,45 +193,59 @@ export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
     title: "Client",
     options: [
       { name: "Client name", key: "Client name", size: 150 },
-      { name: "Client ID", key: "Client ID", size: 180 }
-    ]
+      { name: "Client ID", key: "Client ID", size: 180 },
+    ],
   },
   {
     title: "Campaign",
     options: [
       { name: "Status", key: "Status", size: 80, isFrozen: true },
       { name: "Campaign name", key: "Campaign name", size: 180, isFrozen: true },
-      { name: "Campaign ID", key: "Campaign ID", size: 150 }
-    ]
+      { name: "Campaign ID", key: "Campaign ID", size: 150 },
+    ],
   },
   {
     title: "Job group",
     options: [
       { name: "Job group name", key: "Job group name", size: 200 },
-      { name: "Job group ID", key: "Job group ID", size: 150 }
-    ]
+      { name: "Job group ID", key: "Job group ID", size: 150 },
+    ],
   },
   {
     title: "Publisher",
-    options: [
-      { name: "Publisher name", key: "Publisher name", size: 180 },
-    ]
+    options: [{ name: "Publisher name", key: "Publisher name", size: 180 }],
   },
   {
     title: "Date",
     options: [
-      { name: "Day wise", key: "Day wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY, size: 120 },
-      { name: "Week wise", key: "Week wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK, size: 180 },
-      { name: "Month wise", key: "Month wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH, size: 100 },
-    ]
+      {
+        name: "Day wise",
+        key: "Day wise",
+        sortingFn: "dateSortingFn",
+        sortType: DATE_SORT_TYPES.DAY,
+        size: 120,
+      },
+      {
+        name: "Week wise",
+        key: "Week wise",
+        sortingFn: "dateSortingFn",
+        sortType: DATE_SORT_TYPES.WEEK,
+        size: 180,
+      },
+      {
+        name: "Month wise",
+        key: "Month wise",
+        sortingFn: "dateSortingFn",
+        sortType: DATE_SORT_TYPES.MONTH,
+        size: 100,
+      },
+    ],
   },
   {
     title: "Week",
-    options: [
-      { name: "Week number", key: "Week number", size: 120 },
-    ]
-  }
-]
+    options: [{ name: "Week number", key: "Week number", size: 120 }],
+  },
+];
 
 export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
   {
@@ -530,7 +544,7 @@ export const CAREER_SITE_DIMENSION_GROUPS = [
   {
     title: "Channel",
     options: [
-      { name: "Source", key: "Source", size: 120},
+      { name: "Source", key: "Source", size: 120 },
       { name: "DSP", key: "DSP" },
       { name: "Referrer", key: "Referrer" },
     ],
@@ -554,8 +568,8 @@ export const CAREER_SITE_DIMENSION_GROUPS = [
     options: [
       { name: "Page name", key: "Page Name" },
       { name: "Website ID", key: "Website ID" },
-      { name: "Page URL", type: "url", key: "Page URL", size: 450 }
-    ]
+      { name: "Page URL", type: "url", key: "Page URL", size: 450 },
+    ],
   },
   {
     title: "Device info",
@@ -579,10 +593,10 @@ export const CRM_DIMENSION_GROUPS = [
   {
     title: "Candidate",
     options: [
-      { name: "Source", key: "Source" , size: 200},
-      { name: "Country", key: "Country" , size: 160},
-      { name: "State", key: "State" , size: 160}
-    ]
+      { name: "Source", key: "Source", size: 200 },
+      { name: "Country", key: "Country", size: 160 },
+      { name: "State", key: "State", size: 160 },
+    ],
   },
   {
     title: "Campaign",
@@ -614,9 +628,9 @@ export const SOCIAL_ANALYTICS_DIMENSION_GROUPS = [
   {
     title: "Geography",
     options: [
-      { name: "State", key: "State", size: 160},
-      { name: "Country", key: "Country", size: 160},
-    ]
+      { name: "State", key: "State", size: 160 },
+      { name: "Country", key: "Country", size: 160 },
+    ],
   },
   {
     title: "Segments",
@@ -654,7 +668,7 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
   {
     title: "Clicks",
     options: [
-      { name: "Clicks", key: "Clicks", size: 100},
+      { name: "Clicks", key: "Clicks", size: 100 },
       { name: "CPC", key: "CPC", size: 120 },
       { name: "Latent clicks", key: "Latent clicks", size: 120 },
       { name: "Foreign clicks", key: "Foreign clicks", size: 120 },
@@ -680,7 +694,7 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
     options: [
       { name: "Spend", key: "Spend", size: 120 },
       { name: "Media spend", key: "Media spend", size: 120 },
-    ]
+    ],
   },
   {
     title: "Hires",
@@ -689,7 +703,7 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
       { name: "CPH", key: "CPH", size: 120 },
       { name: "ATH (%)", key: "ATH (%)", size: 120 },
       { name: "Average time to hire (days)", key: "Average time to hire (days)", size: 120 },
-    ]
+    ],
   },
   {
     title: "Goals",
@@ -697,7 +711,7 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
       { name: "Spend goal", key: "Spend goal", size: 120 },
       { name: "CPA goal", key: "CPA goal", size: 120 },
       { name: "COE goal", key: "Apply goal", size: 120 },
-    ]
+    ],
   },
 ];
 
@@ -922,20 +936,16 @@ export const CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS = {
       title: "Campaign",
       options: [
         { name: "Status", key: "Status", size: 80, isFrozen: true },
-        { name: "Campaign name", key: "Campaign name" , size: 180, isFrozen: true },
-      ]
+        { name: "Campaign name", key: "Campaign name", size: 180, isFrozen: true },
+      ],
     },
     {
       title: "Client",
-      options: [
-        { name: "Client name", key: "Client name" , size: 150},
-      ]
+      options: [{ name: "Client name", key: "Client name", size: 150 }],
     },
     {
       title: "Job group",
-      options: [
-        { name: "Job group name", key: "Job group name" , size: 150},
-      ]
+      options: [{ name: "Job group name", key: "Job group name", size: 150 }],
     },
   ],
   metrics: [
@@ -943,21 +953,19 @@ export const CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS = {
       title: "Clicks",
       options: [
         { name: "Clicks", key: "Clicks" },
-        { name: "CPC", key: "CPC" }
+        { name: "CPC", key: "CPC" },
       ],
     },
     {
       title: "Spend",
-      options: [
-        { name: "Spend", key: "Spend" },
-      ]
+      options: [{ name: "Spend", key: "Spend" }],
     },
     {
       title: "Hires",
       options: [
         { name: "Hires", key: "Hires" },
         { name: "CPH", key: "CPH" },
-      ]
+      ],
     },
     {
       title: "Applies",
@@ -975,10 +983,10 @@ export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
     {
       title: "Job",
       options: [
-        { name: "Status", key: "Status", size: 80 , isFrozen: true},
+        { name: "Status", key: "Status", size: 80, isFrozen: true },
         { name: "Job title", key: "Job title", mojoKey: "title", isFrozen: true },
-        { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber" }
-      ]
+        { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber" },
+      ],
     },
   ],
   metrics: [

@@ -69,19 +69,19 @@ export const buildFilterProps = ({ filters, config }) => {
 };
 
 export const CONFIG = {
-  "showTitle": true,
-  "title": "Performance breakdown by",
-  "optionSelection": true,
-  "tableHeight": "50vh",
-  "enableInfiniteScroll": true,
-  "enableResizing": true,
-  "searchEnabled": true,
-  "showTotalRow": true,
-  "searchPlaceholder": "Search across all columns...",
-  "columns": [
+  showTitle: true,
+  title: "Performance breakdown by",
+  optionSelection: true,
+  tableHeight: "50vh",
+  enableInfiniteScroll: true,
+  enableResizing: true,
+  searchEnabled: true,
+  showTotalRow: true,
+  searchPlaceholder: "Search across all columns...",
+  columns: [
     {
-      "title": "$$1",
-      "key": "$$1",
+      title: "$$1",
+      key: "$$1",
       size: 500,
       isTotalLabelMetric: true,
     },

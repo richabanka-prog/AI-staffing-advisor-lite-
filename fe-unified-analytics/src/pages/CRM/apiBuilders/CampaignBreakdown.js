@@ -68,20 +68,20 @@ export const buildFilterProps = ({ filters, config }) => {
 };
 
 export const CONFIG = {
-  "showTitle": true,
-  "title": "Campaign breakdown",
-  "sortSelection": true,
-  "sortFilterKey": "campaignBreakdownSort",
-  "tableHeight": "50vh",
-  "enableInfiniteScroll": true,
-  "enableResizing": true,
-  "searchEnabled": true,
-  "searchPlaceholder": "Search across all columns...",
-  "columns": [
+  showTitle: true,
+  title: "Campaign breakdown",
+  sortSelection: true,
+  sortFilterKey: "campaignBreakdownSort",
+  tableHeight: "50vh",
+  enableInfiniteScroll: true,
+  enableResizing: true,
+  searchEnabled: true,
+  searchPlaceholder: "Search across all columns...",
+  columns: [
     {
-      "title": "Campaign",
-      "key": "Campaign",
-      "size": 250
+      title: "Campaign",
+      key: "Campaign",
+      size: 250,
     },
     {
       title: "Campaign type",
@@ -115,7 +115,7 @@ export const CONFIG = {
       type: "number",
     },
   ],
-  "filterTargets": [
+  filterTargets: [
     {
       globalKey: "campaignBreakdownSort",
       localKey: "sort",

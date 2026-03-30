@@ -102,15 +102,19 @@ const TableWidget = ({ config, data, filters, onFilterChange, onDownload }) => {
 
   useEffect(() => {
     if (!!config && !!filters) {
-      const entityFilter = config?.filters?.find(f => f?.name === "entity")
-      const entityFilterOptions = options ? options : !!entityFilter?.getOptionsFromFilters ? filters?.[entityFilter?.optionsKey] : entityFilter?.options
-      const selected = entityFilterOptions?.find(o => o?.key === filters[entityFilter?.name])
+      const entityFilter = config?.filters?.find((f) => f?.name === "entity");
+      const entityFilterOptions = options
+        ? options
+        : !!entityFilter?.getOptionsFromFilters
+          ? filters?.[entityFilter?.optionsKey]
+          : entityFilter?.options;
+      const selected = entityFilterOptions?.find((o) => o?.key === filters[entityFilter?.name]);
       if (!selected) return;
       setSelectedFilter({
-        [entityFilter?.name]: selected
-      })
+        [entityFilter?.name]: selected,
+      });
     }
-  }, [filters, config, options])
+  }, [filters, config, options]);
 
   const totalRows = data?.[0]?.["Row Count"] || data?.length || 0;
 
@@ -150,74 +154,62 @@ const TableWidget = ({ config, data, filters, onFilterChange, onDownload }) => {
           {!!onDownload && <WidgetDownload onDownload={onDownload} />}
         </FiltersContainer>
       </Header>
-      {
-        config?.searchEnabled && (
-          <SearchBox
-            placeholder={config?.searchPlaceholder}
-            value={searchText}
-            autoFocus={false}
-            clearIcon={true}
-            onChange={setSearchText}
-            searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "50%" }}
-          />
-        )
-      }
+      {config?.searchEnabled && (
+        <SearchBox
+          placeholder={config?.searchPlaceholder}
+          value={searchText}
+          autoFocus={false}
+          clearIcon={true}
+          onChange={setSearchText}
+          searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "50%" }}
+        />
+      )}
       <Body useInfiniteScrollMode={useInfiniteScrollMode}>
-        {
-          !!columns?.length && (
-            <TableContainer
-              useInfiniteScrollMode={useInfiniteScrollMode}
-              tableHeight={config?.tableHeight}
-            >
-              <DataTable
-                data={data}
-                columns={columns}
-                headerOptionsEnabled={false}
-                searchText={searchText}
-                enableInfiniteScroll={!!config?.enableInfiniteScroll}
-                enableResizing={!!config?.enableResizing}
-                page={useInfiniteScrollMode ? undefined : page}
-                pageSize={config?.pageSize ?? 10}
-                onPageCountChange={useInfiniteScrollMode ? undefined : setPageCount}
-                initialRowsToShow={config?.initialRowsToShow ?? 25}
-                rowsToLoadOnScroll={config?.rowsToLoadOnScroll ?? 25}
-                showTotalRow={!!config?.showTotalRow}
-              />
-            </TableContainer>
-          )
-        }
+        {!!columns?.length && (
+          <TableContainer
+            useInfiniteScrollMode={useInfiniteScrollMode}
+            tableHeight={config?.tableHeight}
+          >
+            <DataTable
+              data={data}
+              columns={columns}
+              headerOptionsEnabled={false}
+              searchText={searchText}
+              enableInfiniteScroll={!!config?.enableInfiniteScroll}
+              enableResizing={!!config?.enableResizing}
+              page={useInfiniteScrollMode ? undefined : page}
+              pageSize={config?.pageSize ?? 10}
+              onPageCountChange={useInfiniteScrollMode ? undefined : setPageCount}
+              initialRowsToShow={config?.initialRowsToShow ?? 25}
+              rowsToLoadOnScroll={config?.rowsToLoadOnScroll ?? 25}
+              showTotalRow={!!config?.showTotalRow}
+            />
+          </TableContainer>
+        )}
         {/* For infinite scroll */}
-        {
-          !!data?.length && useInfiniteScrollMode && (
-            <PaginationContainer>
-              <Note>
-                <strong>Note : </strong>
-                {`Showing ${totalRows} rows`}
-              </Note>
-            </PaginationContainer>
-          )
-        }
+        {!!data?.length && useInfiniteScrollMode && (
+          <PaginationContainer>
+            <Note>
+              <strong>Note : </strong>
+              {`Showing ${totalRows} rows`}
+            </Note>
+          </PaginationContainer>
+        )}
         {/*  For pagination */}
-        {
-          !!data?.length && !useInfiniteScrollMode && pageCount > 1 && (
-            <PaginationContainer>
-              <Note>
-                <strong>Note : </strong>
-                {(() => {
-                  const pageSize = config?.pageSize ?? 10;
-                  const startRecord = (page - 1) * pageSize + 1;
-                  const endRecord = Math.min(page * pageSize, totalRows);
-                  return `Showing ${startRecord}-${endRecord} of ${totalRows} records.`;
-                })()}
-              </Note>
-              <Pagination
-                currentPage={page}
-                pageCount={pageCount}
-                onPageChange={setPage}
-              />
-            </PaginationContainer>
-          )
-        }
+        {!!data?.length && !useInfiniteScrollMode && pageCount > 1 && (
+          <PaginationContainer>
+            <Note>
+              <strong>Note : </strong>
+              {(() => {
+                const pageSize = config?.pageSize ?? 10;
+                const startRecord = (page - 1) * pageSize + 1;
+                const endRecord = Math.min(page * pageSize, totalRows);
+                return `Showing ${startRecord}-${endRecord} of ${totalRows} records.`;
+              })()}
+            </Note>
+            <Pagination currentPage={page} pageCount={pageCount} onPageChange={setPage} />
+          </PaginationContainer>
+        )}
         {/* {
           (!data?.length && !columns?.length) && (
             <WidgetEmptyState />

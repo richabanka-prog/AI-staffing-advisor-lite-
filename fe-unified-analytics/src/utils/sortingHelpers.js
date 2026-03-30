@@ -30,7 +30,6 @@ export function dateSortingFn(rowA, rowB, columnId) {
   }
 }
 
-
 export function withdrawnSortingFn(rowA, rowB) {
   const rowAStages = JSON.parse(rowA.original["Funnel Stages"] || "{}");
   const rowBStages = JSON.parse(rowB.original["Funnel Stages"] || "{}");
@@ -42,11 +41,7 @@ export function withdrawnSortingFn(rowA, rowB) {
 function parseNumericSortValue(value) {
   if (value == null || value === "") return NaN;
   if (typeof value === "number") return Number.isFinite(value) ? value : NaN;
-  const str = String(value)
-    .replace(/,/g, "")
-    .replace(/\$/g, "")
-    .replace(/%/g, "")
-    .trim();
+  const str = String(value).replace(/,/g, "").replace(/\$/g, "").replace(/%/g, "").trim();
   const num = parseFloat(str);
   return Number.isFinite(num) ? num : NaN;
 }
@@ -57,13 +52,11 @@ export function numericSortingFn(rowA, rowB, columnId) {
   if (Number.isFinite(a) && Number.isFinite(b)) return a - b;
   if (Number.isFinite(a)) return 1;
   if (Number.isFinite(b)) return -1;
-  return String(rowA.getValue(columnId) ?? "").localeCompare(
-    String(rowB.getValue(columnId) ?? "")
-  );
+  return String(rowA.getValue(columnId) ?? "").localeCompare(String(rowB.getValue(columnId) ?? ""));
 }
 
 export const DATA_TABLE_SORTING_FNS = {
   dateSortingFn,
   withdrawnSortingFn,
-  numericSortingFn
+  numericSortingFn,
 };
