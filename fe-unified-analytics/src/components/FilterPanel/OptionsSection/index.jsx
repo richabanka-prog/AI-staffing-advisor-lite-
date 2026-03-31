@@ -16,7 +16,7 @@ import { PUBLISHER_FILTERS } from "../../../constants/AppConstants";
 
 const MATCHER_OPTIONS = [
   { value: "is", label: "Is" },
-  { value: "is not", label: "Is not" }
+  { value: "is not", label: "Is not" },
 ];
 
 const OptionsSection = ({
@@ -54,7 +54,7 @@ const OptionsSection = ({
           placeholder="Is"
           onChange={(option) => onMatcherChange(option.value)}
           showSelected={true}
-          dropdownButtonStyle={{minWidth: "0.5rem"}}
+          dropdownButtonStyle={{ minWidth: "0.5rem" }}
         />
         <OptionsSearchWrap>
           <SearchBox
@@ -73,61 +73,59 @@ const OptionsSection = ({
         )}
         {!isLoading && (!options || options.length === 0) && (
           <EmptyOptions>
-            {optionsSearchText?.trim()
-              ? "No results found"
-              : "Type to search or select from list"}
+            {optionsSearchText?.trim() ? "No results found" : "Type to search or select from list"}
           </EmptyOptions>
         )}
         {!isLoading && options?.length > 0 && (
           <>
-            {!!optionsSearchText?.trim() && (() => {
-              const allDisplayedSelected = options.every((opt) =>
-                selectedValues.includes(opt?.value ?? opt?.name ?? opt)
-              );
+            {!!optionsSearchText?.trim() &&
+              (() => {
+                const allDisplayedSelected = options.every((opt) =>
+                  selectedValues.includes(opt?.value ?? opt?.name ?? opt)
+                );
+                return (
+                  <OptionCheckboxRow
+                    key="select-all"
+                    selected={allDisplayedSelected}
+                    onClick={onToggleSelectAll}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={allDisplayedSelected}
+                      readOnly
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleSelectAll();
+                      }}
+                    />
+                    <span>Select all matching results ({options.length})</span>
+                  </OptionCheckboxRow>
+                );
+              })()}
+            {options.map((option, index) => {
+              const optValue = option?.value ?? option?.name ?? option;
               return (
                 <OptionCheckboxRow
-                  key="select-all"
-                  selected={allDisplayedSelected}
-                  onClick={onToggleSelectAll}
+                  key={index}
+                  selected={selectedValues.includes(optValue)}
+                  onClick={() => onToggleOption(index, option, option?.value, option?.name)}
                 >
                   <input
                     type="checkbox"
-                    checked={allDisplayedSelected}
-                    readOnly
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onToggleSelectAll();
-                    }}
+                    checked={selectedValues.includes(optValue)}
+                    onClick={(e) => e.stopPropagation()}
+                    onChange={() => onToggleOption(index, option, option?.value, option?.name)}
                   />
-                  <span>Select all matching results ({options.length})</span>
+                  <span>{option?.name ?? option?.value ?? String(option)}</span>
                 </OptionCheckboxRow>
               );
-            })()}
-            {options.map((option, index) => {
-            const optValue = option?.value ?? option?.name ?? option;
-            return (
-              <OptionCheckboxRow
-                key={index}
-                selected={selectedValues.includes(optValue)}
-                onClick={() => onToggleOption(index, option, option?.value, option?.name)}
-              >
-                <input
-                  type="checkbox"
-                  checked={selectedValues.includes(optValue)}
-                  onClick={(e) => e.stopPropagation()}
-                  onChange={() => onToggleOption(index, option, option?.value, option?.name)}
-                />
-                <span>{option?.name ?? option?.value ?? String(option)}</span>
-              </OptionCheckboxRow>
-            );
-          })}
+            })}
           </>
         )}
       </OptionsList>
       {showBanner && isPublisherFilter && (
         <Banner>
-          <strong>Note</strong>: Sponsored job count will not be impacted with
-          this filter
+          <strong>Note</strong>: Sponsored job count will not be impacted with this filter
         </Banner>
       )}
     </StyledOptionsSection>

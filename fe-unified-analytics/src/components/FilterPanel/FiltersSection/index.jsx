@@ -24,9 +24,7 @@ const FilterOnSection = ({
   const filteredOptions = React.useMemo(() => {
     if (!searchText?.trim()) return filterOptions;
     const q = searchText.toLowerCase().trim();
-    return filterOptions.filter((item) =>
-      (item.name || "").toLowerCase().includes(q)
-    );
+    return filterOptions.filter((item) => (item.name || "").toLowerCase().includes(q));
   }, [filterOptions, searchText]);
 
   return (

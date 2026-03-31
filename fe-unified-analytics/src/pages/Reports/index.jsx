@@ -136,15 +136,15 @@ import {
   REPORTS_API_CONFIG_MAP,
 } from "./apiHelpers";
 
-import Mixpanel from '../../services/MixPanel';
-import { getAdvancedFiltersFromFilters } from '../../pages/Programmatic/helpers';
-import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
-import useInterval from '../../utils/useInterval';
-import { useFetchCampaigns, useFetchSuggestions } from '../../api/socialAnalytics';
-import { getItemFromLocalStorage, setItemInLocalStorage } from '../../helpers/localStorageHelpers';
-import { searchHierarchyData } from '../../utils/searchHelpers';
-import { PERMISSIONS } from '../../constants/Permissions';
-import AdvancedFiltersNew from '../../components/AdvancedFiltersNew';
+import Mixpanel from "../../services/MixPanel";
+import { getAdvancedFiltersFromFilters } from "../../pages/Programmatic/helpers";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import useInterval from "../../utils/useInterval";
+import { useFetchCampaigns, useFetchSuggestions } from "../../api/socialAnalytics";
+import { getItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/localStorageHelpers";
+import { searchHierarchyData } from "../../utils/searchHelpers";
+import { PERMISSIONS } from "../../constants/Permissions";
+import AdvancedFiltersNew from "../../components/AdvancedFiltersNew";
 
 const Reports = ({ onAdvancedFilterChange = () => {} }) => {
   let [searchParams, setSearchParams] = useSearchParams();

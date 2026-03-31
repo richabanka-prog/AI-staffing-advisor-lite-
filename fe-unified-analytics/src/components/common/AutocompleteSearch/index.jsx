@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   AutocompleteContainer,
@@ -13,16 +13,16 @@ import {
   OptionsList,
   OptionRow,
   EmptyState,
-} from './styles'
+} from "./styles";
 
-import Icon from '../Icon'
-import Dropdown from '../Dropdown';
-import SearchBox from '../SearchBox';
-import Loader from '../Loader';
-import Tooltip from '../Tooltip';
+import Icon from "../Icon";
+import Dropdown from "../Dropdown";
+import SearchBox from "../SearchBox";
+import Loader from "../Loader";
+import Tooltip from "../Tooltip";
 
-import useOnClickOutside from '../../../utils/useOnClickOutside';
-import useDebounce from '../../../utils/useDebounce.jsx';
+import useOnClickOutside from "../../../utils/useOnClickOutside";
+import useDebounce from "../../../utils/useDebounce.jsx";
 
 import { PUBLISHER_FILTERS, STRING_SEPARATOR } from "../../../constants/AppConstants";
 
@@ -44,9 +44,9 @@ const AutocompleteSearch = ({
   valueKey = "value",
   ...props
 }) => {
-  const [expandedFilter, setExpandedFilter] = useState("")
-  const [selections, setSelections] = useState([])
-  const [searchText, setSearchText] = useState("")
+  const [expandedFilter, setExpandedFilter] = useState("");
+  const [selections, setSelections] = useState([]);
+  const [searchText, setSearchText] = useState("");
   const wrapperRef = useRef(null);
   const debouncedSearchText = useDebounce(searchText, 600);
 
@@ -79,7 +79,9 @@ const AutocompleteSearch = ({
       return;
     }
     setSelections((s) =>
-      s.filter((item) => String(item).toLocaleLowerCase() !== String(valueToUse).toLocaleLowerCase())
+      s.filter(
+        (item) => String(item).toLocaleLowerCase() !== String(valueToUse).toLocaleLowerCase()
+      )
     );
   };
 
@@ -106,9 +108,9 @@ const AutocompleteSearch = ({
 
   useEffect(() => {
     if (AUTOCOMPLETE_FILTERS.includes(expandedFilter)) {
-      onTextChange(debouncedSearchText)
+      onTextChange(debouncedSearchText);
     }
-  }, [debouncedSearchText, expandedFilter, onTextChange])
+  }, [debouncedSearchText, expandedFilter, onTextChange]);
 
   useOnClickOutside(wrapperRef, () => {
     onClose();
@@ -118,7 +120,7 @@ const AutocompleteSearch = ({
     <AutocompleteContainer className={className} ref={wrapperRef} {...props}>
       <Header>
         <Title>{title}</Title>
-        <Icon name="close" className="Close_Icon" onClick={onClose} height="10" width="10"/>
+        <Icon name="close" className="Close_Icon" onClick={onClose} height="10" width="10" />
       </Header>
       <Body isPublisher={PUBLISHER_FILTERS.includes(title)}>
         <ControlsRow>
@@ -127,12 +129,12 @@ const AutocompleteSearch = ({
             selected={{ id: expandedFilter, value: expandedFilter }}
             placeholder="is"
             onChange={(option) => {
-              setExpandedFilter(option.value)
-              setSearchText("")
+              setExpandedFilter(option.value);
+              setSearchText("");
               if (selected?.matcher !== option.value) {
-                setSelections([])
+                setSelections([]);
               } else {
-                setSelections(selected.value.split(STRING_SEPARATOR))
+                setSelections(selected.value.split(STRING_SEPARATOR));
               }
             }}
             dropdownButtonStyle={{ minWidth: "0.5rem", padding: "0.5rem 0.75rem" }}

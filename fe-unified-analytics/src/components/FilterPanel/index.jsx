@@ -2,13 +2,7 @@ import React, { useEffect, useMemo, useState, useRef } from "react";
 import useOnClickOutside from "../../utils/useOnClickOutside";
 import FilterOnSection from "./FiltersSection";
 import OptionsSection from "./OptionsSection";
-import {
-  FilterPanelContainer,
-  PanelBody,
-  PanelFooter,
-  FooterButton,
-  ApplyButton,
-} from "./styles";
+import { FilterPanelContainer, PanelBody, PanelFooter, FooterButton, ApplyButton } from "./styles";
 import { STRING_SEPARATOR } from "../../constants/AppConstants";
 import { removeDuplicateOptions } from "../../utils/helpers";
 import { MULTISELECT_FILTERS } from "../AdvancedFilters";
@@ -39,10 +33,11 @@ const FilterPanel = ({
   const [optionsSearchText, setOptionsSearchText] = useState("");
 
   const displayFilter = activeFilter;
-  const isMultiSelectFilter = !!MULTISELECT_FILTERS?.find((item) => item.name === displayFilter?.name);
+  const isMultiSelectFilter = !!MULTISELECT_FILTERS?.find(
+    (item) => item.name === displayFilter?.name
+  );
   const currentMatcher = matcherByFilter[displayFilter?.name] ?? DEFAULT_MATCHER;
   const currentSelectedOptions = selectedOptionsByFilter[displayFilter?.name] ?? [];
-
 
   const handleFilterToggle = (filter) => {
     setActiveFilter(filter);
@@ -57,20 +52,15 @@ const FilterPanel = ({
       const opts = MULTISELECT_FILTERS.find((item) => item.name === displayFilter.name).options;
       return opts;
     }
-    const list = (isJobFilter(displayFilter) && !fetchSuggestionsFromParent) ? jobSuggestions : suggestions;
+    const list =
+      isJobFilter(displayFilter) && !fetchSuggestionsFromParent ? jobSuggestions : suggestions;
     if (!Array.isArray(list)) return [];
     const mapped = list.map((item) =>
       typeof item === "object" && item !== null ? item : { value: item, name: item }
     );
     return removeDuplicateOptions(mapped);
-  }, [
-    displayFilter,
-    optionsSearchText,
-    jobSuggestions,
-    suggestions,
-    isMultiSelectFilter,
-  ]);
-  
+  }, [displayFilter, optionsSearchText, jobSuggestions, suggestions, isMultiSelectFilter]);
+
   const handleOptionsSearchChange = (text) => {
     setOptionsSearchText(text);
     onOptionsSearchChange?.(text);
@@ -100,8 +90,9 @@ const FilterPanel = ({
 
   const handleToggleSelectAll = () => {
     if (!displayFilter || !options?.length) return;
-    const allValues = options.map((opt) =>
-      (typeof opt === "object" && opt !== null ? opt?.value ?? opt?.name : opt) ?? String(opt)
+    const allValues = options.map(
+      (opt) =>
+        (typeof opt === "object" && opt !== null ? (opt?.value ?? opt?.name) : opt) ?? String(opt)
     );
     setSelectedOptionsByFilter((prev) => {
       const current = prev[displayFilter.name] ?? [];
@@ -132,7 +123,6 @@ const FilterPanel = ({
     onApply?.(payloads);
     onClose();
   };
-
 
   useEffect(() => {
     if (!isOpen) return;
@@ -199,11 +189,7 @@ const FilterPanel = ({
         <FooterButton type="button" onClick={onClose}>
           Cancel
         </FooterButton>
-        <ApplyButton
-          type="button"
-          disabled={!canApply}
-          onClick={handleApply}
-        >
+        <ApplyButton type="button" disabled={!canApply} onClick={handleApply}>
           Apply
         </ApplyButton>
       </PanelFooter>

@@ -31,7 +31,7 @@ export const Header = styled.div`
   border-bottom: 1px solid #e5e7eb;
 `;
 export const Title = styled.span`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
@@ -99,7 +99,7 @@ export const OptionRow = styled.div`
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 400;
-  color: #3D4759;
+  color: #3d4759;
   background-color: ${({ selected }) => (selected ? "#EFF3F8" : "transparent")};
 
   &:hover {

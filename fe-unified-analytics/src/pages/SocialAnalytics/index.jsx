@@ -261,10 +261,17 @@ const SocialAnalytics = () => {
     }
   };
 
-  const handleFilterSearchTextChange = useCallback(({ filter, searchText }) => {
-    if (!filter?.key || !segments?.[filter?.key]) return
-    setSuggestions(segments[filter.key]?.filter(item => item.toLowerCase().includes(searchText.toLowerCase())))
-  }, [segments])
+  const handleFilterSearchTextChange = useCallback(
+    ({ filter, searchText }) => {
+      if (!filter?.key || !segments?.[filter?.key]) return;
+      setSuggestions(
+        segments[filter.key]?.filter((item) =>
+          item.toLowerCase().includes(searchText.toLowerCase())
+        )
+      );
+    },
+    [segments]
+  );
 
   useEffect(() => {
     Mixpanel.trackEvent("Social Analytics Opened", {});

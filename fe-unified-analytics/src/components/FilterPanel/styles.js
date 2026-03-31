@@ -9,7 +9,9 @@ export const FilterPanelContainer = styled.div`
   display: flex;
   flex-direction: column;
   background-color: #ffffff;
-  box-shadow: 0px 4px 6px 0px #0000001a, 0px 2px 4px 0px #0000000f;
+  box-shadow:
+    0px 4px 6px 0px #0000001a,
+    0px 2px 4px 0px #0000000f;
   border-radius: 0.5rem;
   border: 1px solid #e5e7eb;
 `;

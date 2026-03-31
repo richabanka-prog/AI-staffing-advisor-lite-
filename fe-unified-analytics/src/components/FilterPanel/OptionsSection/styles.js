@@ -22,7 +22,7 @@ export const SectionHeader = styled.div`
   color: #718096;
   margin-bottom: 0.5rem;
   padding: 0.75rem 1.5rem;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #e2e8f0;
 `;
 
 export const OptionsHeaderRow = styled.div`
@@ -52,7 +52,7 @@ export const OptionsList = styled.div`
   flex-direction: column;
   gap: 0.125rem;
   min-height: 16rem;
-  max-height:16rem;
+  max-height: 16rem;
   overflow: auto;
   padding: 0 0.75rem 0.75rem 0.75rem;
 `;
@@ -64,7 +64,7 @@ export const OptionCheckboxRow = styled.div`
   padding: 0.5rem 0.75rem;
   font-size: 0.9rem;
   font-weight: 400;
-  color: #3D4759;
+  color: #3d4759;
   background-color: ${({ selected }) => (selected ? "#EFF3F8" : "transparent")};
   border-radius: 0.3rem;
   cursor: pointer;

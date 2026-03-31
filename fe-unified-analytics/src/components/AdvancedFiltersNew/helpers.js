@@ -6,11 +6,7 @@ import {
 } from "../../constants/AppConstants";
 import { DEVICE_TYPES } from "../../constants/ReportsConstants";
 
-export const HIERARCHY_FIELDS = [
-  "Client name",
-  "Campaign name",
-  "Job group name",
-];
+export const HIERARCHY_FIELDS = ["Client name", "Campaign name", "Job group name"];
 
 const getSuggestionsFromHierarchy = (hierarchy, filters, search, type = "campaign") => {
   const results = [];
@@ -26,15 +22,15 @@ const getSuggestionsFromHierarchy = (hierarchy, filters, search, type = "campaig
       for (const client of subAccount.clients) {
         if (!!clientId && client.id !== clientId) continue;
         if (type.startsWith("client")) {
-         if (!search || search.trim() === "") {
-           results.push(client);
-           continue;
-         }
-         if (client.name?.toLocaleLowerCase().includes(search.toLocaleLowerCase())) {
-           results.push(client);
-         }
-         continue;
-       }
+          if (!search || search.trim() === "") {
+            results.push(client);
+            continue;
+          }
+          if (client.name?.toLocaleLowerCase().includes(search.toLocaleLowerCase())) {
+            results.push(client);
+          }
+          continue;
+        }
         for (const campaign of client.campaigns) {
           if (type.startsWith("campaign")) {
             if (!search || search.trim() === "") {
@@ -74,14 +70,23 @@ export async function getSuggestions({
   const hierarchy = hierarchyData?.[product?.productKey];
   const params = globalFilters;
   if (HIERARCHY_FIELDS.includes(currentFilter.name)) {
-    const sugs = getSuggestionsFromHierarchy(hierarchy, params, search, currentFilter.name.toLocaleLowerCase());
+    const sugs = getSuggestionsFromHierarchy(
+      hierarchy,
+      params,
+      search,
+      currentFilter.name.toLocaleLowerCase()
+    );
     return sugs.map((item) => item.name);
   }
   if (currentFilter.name.toLocaleLowerCase() === "publisher name") {
-    return publishers.filter((item) => item.toLocaleLowerCase().includes(search.toLocaleLowerCase()));
+    return publishers.filter((item) =>
+      item.toLocaleLowerCase().includes(search.toLocaleLowerCase())
+    );
   }
   if (currentFilter.name === "Device Type") {
-    return DEVICE_TYPES.filter((item) => item.toLocaleLowerCase().includes(search.toLocaleLowerCase()));
+    return DEVICE_TYPES.filter((item) =>
+      item.toLocaleLowerCase().includes(search.toLocaleLowerCase())
+    );
   }
 }
 
@@ -118,54 +123,50 @@ export const buildJobFilterPayload = (globalFilters, currentFilter, search) => {
 };
 
 export const MULTISELECT_FILTERS = [
-   {
-      name: "Publisher type",
-      placeholder: "Search publishers",
-      options: PUBLISHER_TYPES,
-   },
-   {
-      name: "Expansion status",
-      placeholder: "Search expansions",
-      options: EXPANSIONS_TYPES,
-   },
+  {
+    name: "Publisher type",
+    placeholder: "Search publishers",
+    options: PUBLISHER_TYPES,
+  },
+  {
+    name: "Expansion status",
+    placeholder: "Search expansions",
+    options: EXPANSIONS_TYPES,
+  },
 ];
 
-export const EXTENDED_FILTERS = [
-   { title: "is" },
-   { title: "is not" }
-];
+export const EXTENDED_FILTERS = [{ title: "is" }, { title: "is not" }];
 
 const PANEL_WIDTH_REM = 36;
 const VIEWPORT_PADDING_PX = 16;
 
-
-
 export const isJobFilter = (currentFilter) => {
-   if (!currentFilter?.name) return false
-   if (HIERARCHY_FIELDS.includes(currentFilter.name)) return false
-   if (currentFilter.name.toLocaleLowerCase() === "publisher name") return false
-   if (currentFilter.name === "Device Type") return false
-   return true
-}
+  if (!currentFilter?.name) return false;
+  if (HIERARCHY_FIELDS.includes(currentFilter.name)) return false;
+  if (currentFilter.name.toLocaleLowerCase() === "publisher name") return false;
+  if (currentFilter.name === "Device Type") return false;
+  return true;
+};
 
 export const getPanelPosition = (containerRef, clickedLabelIndex) => {
-   const nodes = containerRef.current?.childNodes;
-   if (!nodes?.length || clickedLabelIndex >= nodes.length) return { left: 0 };
-   const node = nodes[clickedLabelIndex];
-   const baseLeft = node?.offsetLeft ?? 0;
+  const nodes = containerRef.current?.childNodes;
+  if (!nodes?.length || clickedLabelIndex >= nodes.length) return { left: 0 };
+  const node = nodes[clickedLabelIndex];
+  const baseLeft = node?.offsetLeft ?? 0;
 
-   const container = containerRef.current;
-   if (!container) return { left: baseLeft };
+  const container = containerRef.current;
+  if (!container) return { left: baseLeft };
 
-   const containerRect = container.getBoundingClientRect();
-   const remInPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-   const panelWidthPx = PANEL_WIDTH_REM * remInPx;
-   const panelRightOnScreen = containerRect.left + baseLeft + panelWidthPx;
+  const containerRect = container.getBoundingClientRect();
+  const remInPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const panelWidthPx = PANEL_WIDTH_REM * remInPx;
+  const panelRightOnScreen = containerRect.left + baseLeft + panelWidthPx;
 
-   if (panelRightOnScreen > window.innerWidth - VIEWPORT_PADDING_PX) {
-      const adjustedLeft = window.innerWidth - VIEWPORT_PADDING_PX - panelWidthPx - containerRect.left;
-      return { left: Math.max(0, adjustedLeft) };
-   }
+  if (panelRightOnScreen > window.innerWidth - VIEWPORT_PADDING_PX) {
+    const adjustedLeft =
+      window.innerWidth - VIEWPORT_PADDING_PX - panelWidthPx - containerRect.left;
+    return { left: Math.max(0, adjustedLeft) };
+  }
 
-   return { left: baseLeft };
+  return { left: baseLeft };
 };

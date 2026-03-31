@@ -28,7 +28,7 @@ export const SectionHeader = styled.div`
   font-weight: 600;
   color: #718096;
   padding: 0.75rem 1.5rem;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #e2e8f0;
 `;
 
 export const FilterOnSearchWrap = styled.div`
@@ -47,7 +47,7 @@ export const FilterList = styled.div`
   gap: 0.5rem;
   padding: 0 0.75rem;
   min-height: 16rem;
-  max-height:16rem;
+  max-height: 16rem;
   overflow: auto;
 `;
 
@@ -60,7 +60,7 @@ export const FilterListItem = styled.button`
   text-align: left;
   font-size: 0.9rem;
   font-weight: 500;
-  color: #252F3F;
+  color: #252f3f;
   background-color: ${({ active }) => (active ? "#EFF3F8" : "transparent")};
   border: none;
   border-radius: 0.3rem;
@@ -91,9 +91,9 @@ export const OptionsSelectedCountCell = styled.div`
   align-items: center;
   justify-content: center;
   border-radius: 0.3rem;
-  background-color: #E8EAF6;
+  background-color: #e8eaf6;
   padding: 0.25rem 0.5rem;
-  color: #303F9F;
+  color: #303f9f;
   font-size: 10px;
   font-weight: 600;
   line-height: 16px;

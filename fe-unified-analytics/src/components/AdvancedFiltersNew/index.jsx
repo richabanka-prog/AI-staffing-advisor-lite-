@@ -1,10 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import {
-  AdvancedFilterContainer,
-  MoreFilter,
-} from "../AdvancedFilters/styles";
+import { AdvancedFilterContainer, MoreFilter } from "../AdvancedFilters/styles";
 import { FilterContainerWithPanel } from "./styles";
 
 import FilterLabel from "../common/FilterLabel";
@@ -38,10 +35,7 @@ const AdvancedFiltersNew = ({
   onExternalSearchChange,
   onChange,
 }) => {
-  const {
-    globalFilters,
-    currentProduct,
-  } = useGlobalFiltersStore(
+  const { globalFilters, currentProduct } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
       currentProduct: state.currentProduct,
@@ -54,18 +48,12 @@ const AdvancedFiltersNew = ({
     }))
   );
 
-  const filterOptions = useMemo(
-    () => filters?.filter((item) => !!item.enabled) || [],
-    [filters]
-  );
+  const filterOptions = useMemo(() => filters?.filter((item) => !!item.enabled) || [], [filters]);
 
   const selectedFilters = value ?? [];
 
   const availableFilterOptions = useMemo(
-    () =>
-      filterOptions.filter(
-        (f) => !selectedFilters.some((s) => s.key === f.name)
-      ),
+    () => filterOptions.filter((f) => !selectedFilters.some((s) => s.key === f.name)),
     [filterOptions, selectedFilters]
   );
 
@@ -78,15 +66,16 @@ const AdvancedFiltersNew = ({
 
   const containerRef = useRef(null);
 
-  const {
-    data: { data: { data: publishers = [] } = {} } = {},
-  } = useFetchPublishers(buildParams(globalFilters), buildParams(globalFilters));
+  const { data: { data: { data: publishers = [] } = {} } = {} } = useFetchPublishers(
+    buildParams(globalFilters),
+    buildParams(globalFilters)
+  );
 
   const {
     data: { data: { data: jobSuggestions = [] } = {} } = {},
     isLoading: isJobSuggestionsLoading,
   } = useFetchJobsSuggestions(
-    (isJobFilter(currentFilter) && !fetchSuggestionsFromParent)
+    isJobFilter(currentFilter) && !fetchSuggestionsFromParent
       ? buildJobFilterPayload(globalFilters, currentFilter, optionsSearchText)
       : null
   );
@@ -223,7 +212,8 @@ const AdvancedFiltersNew = ({
       .filter(Boolean);
     if (!selectedValues.length) return list;
     const getVal = (opt) => {
-      const v = typeof opt === "object" && opt != null ? (opt.value ?? opt.name ?? "") : String(opt);
+      const v =
+        typeof opt === "object" && opt != null ? (opt.value ?? opt.name ?? "") : String(opt);
       return String(v).toLowerCase();
     };
     const isSelected = (opt) => selectedValues.includes(getVal(opt));
@@ -284,23 +274,23 @@ const AdvancedFiltersNew = ({
         )}
 
         {shouldShowEditAutoCompleteSearch && (
-            <AutocompleteSearch
-              suggestions={getSuggestionsForFilter(currentFilter)}
-              title={currentFilter?.name}
-              displayKey="name"
-              valueKey="value"
-              filters={EXTENDED_FILTERS}
-              selected={clickedLabel}
-              suggestionsEnabled={currentFilter?.suggestionsEnabled}
-              isLoading={isJobSuggestionsLoading}
-              onClose={closePanels}
-              onSubmit={(payload) => handleFilterOptionsSelection([payload])}
-              onTextChange={setOptionsSearchText}
-              onSelect={() => {}}
-              style={{ left: `${getPanelPosition(containerRef, clickedLabelIndex).left}px` }}
-              data-filter-panel
-            />
-          )}
+          <AutocompleteSearch
+            suggestions={getSuggestionsForFilter(currentFilter)}
+            title={currentFilter?.name}
+            displayKey="name"
+            valueKey="value"
+            filters={EXTENDED_FILTERS}
+            selected={clickedLabel}
+            suggestionsEnabled={currentFilter?.suggestionsEnabled}
+            isLoading={isJobSuggestionsLoading}
+            onClose={closePanels}
+            onSubmit={(payload) => handleFilterOptionsSelection([payload])}
+            onTextChange={setOptionsSearchText}
+            onSelect={() => {}}
+            style={{ left: `${getPanelPosition(containerRef, clickedLabelIndex).left}px` }}
+            data-filter-panel
+          />
+        )}
       </FilterContainerWithPanel>
     </AdvancedFilterContainer>
   );
