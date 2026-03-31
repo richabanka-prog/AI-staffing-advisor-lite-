@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState, useEffect, useCallback } from "react";
 
 import {
   BreakdownTableContainer,
@@ -25,6 +25,7 @@ import Icon from "../../../../components/common/Icon";
 import Modal from "../../../../components/common/Modal";
 import DownloadReport from "./DownloadReport";
 import IssuesFilter from "./IssuesFilter";
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 import {
   BREAKDOWN_TABLE_COLUMN_DEFAULTS,
@@ -55,6 +56,7 @@ const BreakdownTable = ({
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [searchText, setSearchText] = useState("");
+  const [debouncedSearchText, setDebouncedSearchText] = useState("");
   const [isColumnSelectionOpen, toggleColumnSelection] = useState(false);
   const [isDownloadReportOpen, toggleDownloadReport] = useState(false);
   const [columnSelections, setColumnSelections] = useState(BREAKDOWN_TABLE_DEFAULT_SELECTIONS);
@@ -68,6 +70,14 @@ const BreakdownTable = ({
     }))
   );
 
+  // Debounce search text — 400ms delay
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearchText(searchText);
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [searchText]);
+
   const {
     data: { data: { data: table = [] } = {} } = {},
     isPending: isTableLoading,
@@ -78,17 +88,16 @@ const BreakdownTable = ({
       advancedFilterOptions: advancedFiltersOptions,
       filters: combinedFilters,
       enabled: true,
-      searchText,
+      searchText: debouncedSearchText,
       issuesFilter: selectedIssues,
       pageNumber: page,
       pageSize,
     })
   );
 
-  const rawTableData = table?.length ? table : data;
-  const tableData = useMemo(() => rawTableData, [rawTableData]);
+  const tableData = table || [];
 
-  const totalCount = table?.[0]?.["Total Count"] ?? data?.[0]?.["Total Count"] ?? 0;
+  const totalCount = table?.[0]?.["Total Count"] ?? 0;
   const pageCount = Math.ceil(totalCount / pageSize) || 1;
 
   const displayData = tableData;
@@ -143,7 +152,7 @@ const BreakdownTable = ({
 
   useEffect(() => {
     setPage(1);
-  }, [searchText, pageSize, selectedIssues]);
+  }, [debouncedSearchText, pageSize, selectedIssues]);
 
   const handleColumnSelection = (selections) => {
     setColumnSelections(selections);
@@ -219,14 +228,21 @@ const BreakdownTable = ({
       </Header>
       {!!columns?.length && (
         <TableContainer>
-          <DataTable
-            data={isTableFetching ? [] : displayData || []}
-            columns={columns}
-            headerOptionsEnabled={false}
-            isLoading={isTableLoading || isTableFetching}
-            pinnedColumns={parsePinnedColumns(columnsSelected)}
-            onPinnedColumnsChange={setPinnedColumns}
-          />
+          {!isTableLoading && !isTableFetching && !displayData?.length ? (
+            <EmptyStateWithSVG
+              text="No orders found"
+              subtext="Try adjusting your search or filters to find what you're looking for."
+            />
+          ) : (
+            <DataTable
+              data={isTableFetching ? [] : displayData || []}
+              columns={columns}
+              headerOptionsEnabled={false}
+              isLoading={isTableLoading || isTableFetching}
+              pinnedColumns={parsePinnedColumns(columnsSelected)}
+              onPinnedColumnsChange={setPinnedColumns}
+            />
+          )}
         </TableContainer>
       )}
       <PaginationWrapper>

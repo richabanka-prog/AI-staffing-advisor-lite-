@@ -37,6 +37,7 @@ import { useGlobalFiltersStore } from "../../../../stores/global";
 import { useShallow } from "zustand/react/shallow";
 import { Box, Typography } from "@mui/material";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 import { useFetchWidgetData } from "../../../../api/common";
 import { buildPayload } from "../../../../pages/PredictiveAnalytics/pages/DetailedInsights/helpers";
 
@@ -61,9 +62,19 @@ const ImpactedJobs = ({
   const [pinnedColumns, setPinnedColumns] = useState([]);
   const [selectedIssues, setSelectedIssues] = useState([]);
 
+  const [debouncedSearchText, setDebouncedSearchText] = useState(searchedTableText || "");
+
   const isImpactedSelected = selectedFilter?.key === "Impacted orders";
   const activePage = isImpactedSelected ? impactedPage : allOrdersPage;
   const setActivePage = isImpactedSelected ? setImpactedPage : setAllOrdersPage;
+
+  // Debounce search text — 400ms delay
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearchText(searchedTableText);
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [searchedTableText]);
 
   const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
@@ -79,7 +90,7 @@ const ImpactedJobs = ({
     [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
     [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
     [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: globalFilters[GLOBAL_FILTER_KEYS.CURRENCY_RATE],
-    searchFilter: searchedTableText || "",
+    searchFilter: debouncedSearchText || "",
     ...(issuesFilterStr && { issuesFilter: issuesFilterStr }),
     pageSize,
   };
@@ -187,7 +198,7 @@ const ImpactedJobs = ({
   useEffect(() => {
     setImpactedPage(1);
     setAllOrdersPage(1);
-  }, [searchedTableText, pageSize, selectedIssues]);
+  }, [debouncedSearchText, pageSize, selectedIssues]);
 
   return (
     <ImpactedJobsContainer>
@@ -258,14 +269,21 @@ const ImpactedJobs = ({
       </Header>
       {!!columns?.length && (
         <TableContainer>
-          <DataTable
-            data={isTableFetching ? [] : tableData}
-            columns={columns}
-            headerOptionsEnabled={false}
-            isLoading={isTableLoading || isTableFetching}
-            pinnedColumns={parsePinnedColumns(columnsSelected)}
-            onPinnedColumnsChange={setPinnedColumns}
-          />
+          {!isTableLoading && !isTableFetching && !tableData?.length ? (
+            <EmptyStateWithSVG
+              text="No orders found"
+              subtext="Try adjusting your search or filters to find what you're looking for."
+            />
+          ) : (
+            <DataTable
+              data={isTableFetching ? [] : tableData}
+              columns={columns}
+              headerOptionsEnabled={false}
+              isLoading={isTableLoading || isTableFetching}
+              pinnedColumns={parsePinnedColumns(columnsSelected)}
+              onPinnedColumnsChange={setPinnedColumns}
+            />
+          )}
         </TableContainer>
       )}
       {totalCount > 0 && (

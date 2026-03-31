@@ -420,12 +420,13 @@ export const buildPayload = ({
 }) => {
   const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey;
   const payload = Object.values(widgets).map((widget) => {
-    if (!enabled) {
+    // Skip BreakdownTable from batch — it manages its own paginated API calls
+    if (!enabled || widget?.widgetId?.startsWith("predictive_analytics_job_performance_table")) {
       return {
         queryKey: null,
         payload: null,
         apiIdentifier: widget?.widgetId,
-        enabled,
+        enabled: false,
         suffix,
       };
     }

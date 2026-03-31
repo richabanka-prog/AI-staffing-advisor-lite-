@@ -178,6 +178,10 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
     if (!widgets?.length) return {};
     const allWidgets = widgets?.flatMap((row) => row);
     const widgetLoaders = allWidgets.reduce((acc, { widgetId }, index) => {
+      // BreakdownTable manages its own loading — always mount it immediately
+      if (widgetId?.startsWith("predictive_analytics_job_performance_table")) {
+        return { ...acc, [widgetId]: false };
+      }
       const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle;
       return { ...acc, [widgetId]: !!isLoading };
     }, {});
