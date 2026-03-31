@@ -22,7 +22,8 @@ const ChevronDown = () => (
   </svg>
 );
 
-const IssuesFilter = ({ selectedIssues, onApply }) => {
+const IssuesFilter = ({ selectedIssues, onApply, issueOptions }) => {
+  const issues = issueOptions?.length ? issueOptions : ISSUE_TYPES;
   const [isOpen, setIsOpen] = useState(false);
   const [localSelection, setLocalSelection] = useState(selectedIssues);
   const dropdownRef = useRef(null);
@@ -64,7 +65,7 @@ const IssuesFilter = ({ selectedIssues, onApply }) => {
       {isOpen && (
         <IssuesDropdown>
           <IssuesDropdownTitle>Issues</IssuesDropdownTitle>
-          {ISSUE_TYPES.map((issue) => {
+          {issues.map((issue) => {
             const isSelected = localSelection.includes(issue.key);
             return (
               <IssueCheckboxItem key={issue.key} $isSelected={isSelected}>

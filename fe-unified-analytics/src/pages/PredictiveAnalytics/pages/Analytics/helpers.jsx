@@ -483,6 +483,7 @@ export const buildDateRangePayload = ({ filters }) => {
 };
 
 export const getWidgetConfigBasedOnDate = (config, date, clientDateRange) => {
+  if (!clientDateRange?.length || !date) return config || {};
   const maxDate = parseDateToCurrentTimezone(clientDateRange[0]?.["Max Date"]);
 
   const upToDateParam = isSameDay(maxDate, date[0]) && isSameDay(maxDate, date[1]);

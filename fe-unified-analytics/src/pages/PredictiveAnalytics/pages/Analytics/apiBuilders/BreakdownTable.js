@@ -58,6 +58,7 @@ export const buildPayload = ({ filters, advancedFilterOptions }) => {
 };
 
 export const buildFilterProps = ({ filters, config }) => {
+  if (!filters) return {};
   const filterTargets = config?.filterTargets || [];
 
   const filterProps = filterTargets.reduce((acc, item) => {

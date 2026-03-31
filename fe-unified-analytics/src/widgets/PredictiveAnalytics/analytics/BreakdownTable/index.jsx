@@ -31,6 +31,7 @@ import {
   BREAKDOWN_TABLE_COLUMN_DEFAULTS,
   BREAKDOWN_TABLE_DEFAULT_SELECTIONS,
   getColumnsFromSelections,
+  getUniqueIssuesFromData,
   parseColumnOrderByColumns,
   parsePinnedColumns,
   buildPayload,
@@ -101,6 +102,12 @@ const BreakdownTable = ({
   const pageCount = Math.ceil(totalCount / pageSize) || 1;
 
   const displayData = tableData;
+
+  // Derive issue filter options from table data + parent data
+  const issueOptions = useMemo(() => {
+    const combined = [...(tableData || []), ...(data || [])];
+    return getUniqueIssuesFromData(combined);
+  }, [tableData, data]);
 
   const columns = useMemo(() => {
     if (!config) return [];
@@ -197,7 +204,11 @@ const BreakdownTable = ({
               flex: 1,
             }}
           >
-            <IssuesFilter selectedIssues={selectedIssues} onApply={setSelectedIssues} />
+            <IssuesFilter
+              selectedIssues={selectedIssues}
+              onApply={setSelectedIssues}
+              issueOptions={issueOptions}
+            />
             <SearchBox
               placeholder={"Search by order title, order id, category, etc"}
               value={searchText}

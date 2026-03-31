@@ -70,6 +70,19 @@ export const ISSUE_TYPES = [
   { key: "Funnel Bottleneck", label: "Funnel Bottleneck" },
 ];
 
+export const getUniqueIssuesFromData = (data) => {
+  if (!Array.isArray(data) || !data.length) return [];
+  const issueSet = new Set();
+  data.forEach((row) => {
+    const issues = parseIssues(row?.issues);
+    issues.forEach((issue) => issueSet.add(issue));
+  });
+  return Array.from(issueSet).map((key) => ({
+    key,
+    label: key.replace(/_/g, " ").replace(/\b\w/g, (char) => char.toUpperCase()),
+  }));
+};
+
 export const ISSUE_TAG_COLORS = {
   Stale: { bgColor: "#FFF3E0", color: "#E65100" },
   "Client communication": { bgColor: "#E3F2FD", color: "#1565C0" },
@@ -536,6 +549,9 @@ export const buildPayload = ({
   enabled = true,
 }) => {
   const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey;
+  if (!filters) {
+    return { queryKey: null, payload: null, apiIdentifier: widgetId, enabled: false, productId };
+  }
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.field),
