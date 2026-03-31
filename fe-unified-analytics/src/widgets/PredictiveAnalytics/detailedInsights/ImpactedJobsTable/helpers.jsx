@@ -35,7 +35,7 @@ import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import FunnelHeader from "./FunnelHeader";
 
-const CopyOrderId = ({ orderId }) => {
+const CopyOrderId = ({ orderId, tooltipLabel = "Copy Order ID" }) => {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = (e) => {
@@ -47,7 +47,7 @@ const CopyOrderId = ({ orderId }) => {
   };
 
   return (
-    <Tooltip title={copied ? "Copied!" : "Copy Order ID"} arrow>
+    <Tooltip title={copied ? "Copied!" : tooltipLabel} arrow>
       <CopyIconButton onClick={handleCopy}>
         <ContentCopyOutlinedIcon sx={{ fontSize: 14 }} />
       </CopyIconButton>
@@ -375,7 +375,7 @@ export const getColumnsFromSelections = ({
         );
       }
       if (col.name === "Location") {
-        return <JobTitleSubText>{formatted}</JobTitleSubText>;
+        return formatted;
       }
       if (col.name === "Recruiter assigned") {
         const row = cell.row.original;
@@ -388,7 +388,7 @@ export const getColumnsFromSelections = ({
             {recruiterEmail && (
               <OrderSubRow>
                 <JobTitleSubText>{recruiterEmail}</JobTitleSubText>
-                <CopyOrderId orderId={recruiterEmail} />
+                <CopyOrderId orderId={recruiterEmail} tooltipLabel="Copy email" />
               </OrderSubRow>
             )}
           </JobTitle>

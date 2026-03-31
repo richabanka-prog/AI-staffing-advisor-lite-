@@ -769,10 +769,16 @@ export const constructRecruiterLowSalaryChart = (data) => {
   const benchmarkSalary = data[0]?.benchmark_salary;
 
   const currentOrder = data.filter(
-    (d) => d.is_current_order === true || d.is_current_order === "Yes"
+    (d) =>
+      d["is_affected_order (Yes / No)"] === "Yes" ||
+      d.is_current_order === true ||
+      d.is_current_order === "Yes"
   );
   const otherOrders = data.filter(
-    (d) => d.is_current_order !== true && d.is_current_order !== "Yes"
+    (d) =>
+      d["is_affected_order (Yes / No)"] !== "Yes" &&
+      d.is_current_order !== true &&
+      d.is_current_order !== "Yes"
   );
 
   const series = [

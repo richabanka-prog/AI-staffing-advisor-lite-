@@ -49,7 +49,7 @@ import {
 import Loader from "../../../../components/common/Loader";
 import WidgetLoader from "../../../../components/common/WidgetLoader";
 import Mixpanel from "../../../../services/MixPanel";
-import { Box, Button, Collapse, Divider, Skeleton, Typography } from "@mui/material";
+import { Box, Button, Collapse, Divider, Skeleton, Tooltip, Typography } from "@mui/material";
 import {
   FocusAreaItem,
   FocusAreasList,
@@ -138,6 +138,7 @@ const DetailedInsights = ({
   const [shouldScrollToTable, setShouldScrollToTable] = useState(false);
   const [orderDetailsExpanded, setOrderDetailsExpanded] = useState(false);
   const [isOrderIdCopied, setIsOrderIdCopied] = useState(false);
+  const [isEmailCopied, setIsEmailCopied] = useState(false);
   const tableRef = useRef(null);
 
   const { globalFilters } = useGlobalFiltersStore(
@@ -221,15 +222,22 @@ const DetailedInsights = ({
   const firstOrderId = orders?.[0];
   const orderDetails = safeJsonParse(data?.order_details, {});
   const assignedRecruiter = useMemo(() => {
-    const name = data?.recruiter_name || data?.["Recruiter Name"] || orderDetails?.recruiter_name;
-    const email = data?.recruiter_email || orderDetails?.recruiter_email;
+    const name = data?.recruiter_name || null;
+    const email = data?.["Recruiter"] || null;
     const bandwidth = data?.recruiter_bandwidth;
     const avgTtf = orderDetails?.ttf ?? orderDetails?.avg_ttf ?? orderDetails?.recruiter_avg_ttf;
     const benchmarkTtf = orderDetails?.benchmark_ttf ?? orderDetails?.benchmark_avg_ttf;
     const fillProb = orderDetails?.fill_probability ?? orderDetails?.recruiter_fill_probability;
     const benchmarkFillProb = orderDetails?.benchmark_fill_probability;
-    if (!name) return null;
-    return { name, email, bandwidth, avgTtf, benchmarkTtf, fillProb, benchmarkFillProb };
+    return {
+      name: name || "N/A",
+      email: email || "N/A",
+      bandwidth,
+      avgTtf,
+      benchmarkTtf,
+      fillProb,
+      benchmarkFillProb,
+    };
   }, [data, orderDetails]);
   const reallocationCandidates = useMemo(() => {
     const candidates = data?.reallocation_candidates || data?.to_recruiters;
@@ -919,20 +927,42 @@ const DetailedInsights = ({
                       <Typography variant="body1Regular" color="text.main">
                         {assignedRecruiter.email}
                       </Typography>
-                      <Box
-                        component="span"
-                        sx={{
-                          cursor: "pointer",
-                          display: "inline-flex",
-                          color: "primary.main",
-                          "&:hover": { opacity: 0.7 },
-                        }}
-                        onClick={() => {
-                          navigator.clipboard.writeText(assignedRecruiter.email);
+                      <Tooltip
+                        title={isEmailCopied ? "Copied!" : "Copy email"}
+                        arrow
+                        componentsProps={{
+                          tooltip: {
+                            sx: {
+                              backgroundColor: "#FFFFFF",
+                              color: "text.main",
+                              border: "1px solid #E2E8F0",
+                              fontSize: "12px",
+                              "& .MuiTooltip-arrow": {
+                                color: "#FFFFFF",
+                                "&::before": { border: "1px solid #E2E8F0" },
+                              },
+                            },
+                          },
                         }}
                       >
-                        <Icon name="copy" style={{ fontSize: 14 }} />
-                      </Box>
+                        <Box
+                          component="span"
+                          sx={{
+                            cursor: "pointer",
+                            display: "inline-flex",
+                            color: "primary.main",
+                            "&:hover": { opacity: 0.7 },
+                          }}
+                          onClick={() => {
+                            navigator.clipboard.writeText(assignedRecruiter.email).then(() => {
+                              setIsEmailCopied(true);
+                              setTimeout(() => setIsEmailCopied(false), 1500);
+                            });
+                          }}
+                        >
+                          <Icon name="copy" style={{ fontSize: 14 }} />
+                        </Box>
+                      </Tooltip>
                     </Box>
                   )}
                 </Box>
