@@ -2,18 +2,19 @@ import React from "react";
 import Icon from "../../common/Icon";
 import SearchBox from "../../common/SearchBox";
 import {
-  FilterOnSection as StyledFilterOnSection,
+  FiltersSection as StyledFiltersSection,
   SectionHeader,
   FilterOnSearchWrap,
   FilterList,
   FilterListItem,
-  FilterOnSectionContentContainer,
+  FiltersSectionContentContainer,
   OptionsSelectedCountCell,
   FilterListItemTitleContainer,
+  EmptyFilters,
 } from "./styles";
 
-const FilterOnSection = ({
-  filterOptions,
+const FiltersSection = ({
+  filteredOptions,
   selectedOptionsByFilter = {},
   activeFilter,
   searchText,
@@ -21,41 +22,39 @@ const FilterOnSection = ({
   onFilterToggle,
   disabled,
 }) => {
-  const filteredOptions = React.useMemo(() => {
-    if (!searchText?.trim()) return filterOptions;
-    const q = searchText.toLowerCase().trim();
-    return filterOptions.filter((item) => (item.name || "").toLowerCase().includes(q));
-  }, [filterOptions, searchText]);
-
   return (
-    <StyledFilterOnSection>
+    <StyledFiltersSection>
       <SectionHeader>Filter on</SectionHeader>
-      <FilterOnSectionContentContainer>
+      <FiltersSectionContentContainer>
         <FilterOnSearchWrap>
           <SearchBox placeholder="Search" value={searchText} onChange={onSearchChange} />
         </FilterOnSearchWrap>
-        <FilterList>
-          {filteredOptions.map((item) => {
-            const count = (selectedOptionsByFilter[item.name] ?? []).length;
-            return (
-              <FilterListItem
-                key={item.name}
-                type="button"
-                active={activeFilter?.name === item.name}
-                onClick={() => !disabled && onFilterToggle(item)}
-              >
-                <FilterListItemTitleContainer>
-                  <span>{item.name}</span>
-                  {count > 0 && <OptionsSelectedCountCell>{count}</OptionsSelectedCountCell>}
-                </FilterListItemTitleContainer>
-                <Icon name="arrow-right" height="12" width="12" />
-              </FilterListItem>
-            );
-          })}
-        </FilterList>
-      </FilterOnSectionContentContainer>
-    </StyledFilterOnSection>
+        {filteredOptions.length === 0 && !!searchText?.trim() ? (
+          <EmptyFilters>No results found</EmptyFilters>
+        ) : (
+          <FilterList>
+            {filteredOptions.map((item) => {
+              const count = (selectedOptionsByFilter[item.name] ?? []).length;
+              return (
+                <FilterListItem
+                  key={item.name}
+                  type="button"
+                  active={activeFilter?.name === item.name}
+                  onClick={() => !disabled && onFilterToggle(item)}
+                >
+                  <FilterListItemTitleContainer>
+                    <span>{item.name}</span>
+                    {count > 0 && <OptionsSelectedCountCell>{count}</OptionsSelectedCountCell>}
+                  </FilterListItemTitleContainer>
+                  <Icon name="arrow-right" height="12" width="12" />
+                </FilterListItem>
+              );
+            })}
+          </FilterList>
+        )}
+      </FiltersSectionContentContainer>
+    </StyledFiltersSection>
   );
 };
 
-export default FilterOnSection;
+export default FiltersSection;

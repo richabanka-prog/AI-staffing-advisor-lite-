@@ -102,6 +102,32 @@ const AdvancedFiltersNew = ({
     setOptionsSearchText("");
   };
 
+  const filtersToDisplay = useMemo(() => {
+    const multiSelectOptionsByFilter = MULTISELECT_FILTERS.reduce((acc, filter) => {
+      acc[filter.name] = (filter.options || []).reduce((optMap, option) => {
+        optMap[String(option.value)] = option.name ?? String(option.value);
+        return optMap;
+      }, {});
+      return acc;
+    }, {});
+
+    return selectedFilters.map((item) => {
+      const valueMap = multiSelectOptionsByFilter[item.key];
+      if (!valueMap) return { ...item, displayValue: item.value };
+
+      const displayValue = String(item.value ?? "")
+        .split(STRING_SEPARATOR)
+        .map((token) => {
+          const normalizedToken = String(token).trim();
+          return valueMap[normalizedToken] ?? normalizedToken;
+        })
+        .filter(Boolean)
+        .join(STRING_SEPARATOR);
+
+      return { ...item, displayValue };
+    });
+  }, [selectedFilters]);
+
   const handleFilterOptionsSelection = (payloads) => {
     if (!payloads?.length) return;
 
@@ -226,11 +252,11 @@ const AdvancedFiltersNew = ({
     <AdvancedFilterContainer className={className}>
       <Icon name="filter" alt="filter" className="FilterIcon" height="24" width="16" />
       <FilterContainerWithPanel ref={containerRef}>
-        {selectedFilters?.map((item, index) => (
+        {filtersToDisplay?.map((item, index) => (
           <FilterLabel
             key={item.key}
             label={`${item.key} ${item.matcher}`}
-            text={item.value}
+            text={item.displayValue ?? item.value}
             disabled={disabled}
             onClick={() => handleLabelClick(item, index)}
             onRemove={() => handleRemoveFilter(item)}

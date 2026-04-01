@@ -16,7 +16,7 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 import Loader from "../../components/common/Loader";
 import Modal from "../../components/common/Modal";
-import ReportDownloadForm from "../Reports/ReportDownloadForm";
+import ReportDownloadForm from "../../components/common/ReportDownloadForm";
 import AdvancedFiltersNew from "../../components/AdvancedFiltersNew";
 import Locked from "../../components/common/Locked";
 

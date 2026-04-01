@@ -95,6 +95,10 @@ export const EmptyOptions = styled.div`
   font-size: 0.875rem;
   color: #9ca3af;
   text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
 `;
 
 export const Banner = styled.div`

@@ -8,13 +8,13 @@ const Section = styled.div`
   min-width: 0;
 `;
 
-export const FilterOnSection = styled(Section)`
+export const FiltersSection = styled(Section)`
   width: 15rem;
   min-width: 15rem;
   max-width: 15rem;
 `;
 
-export const FilterOnSectionContentContainer = styled.div`
+export const FiltersSectionContentContainer = styled.div`
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -49,6 +49,18 @@ export const FilterList = styled.div`
   min-height: 16rem;
   max-height: 16rem;
   overflow: auto;
+`;
+
+export const EmptyFilters = styled.div`
+  padding: 1.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #9ca3af;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 16rem;
 `;
 
 export const FilterListItem = styled.button`

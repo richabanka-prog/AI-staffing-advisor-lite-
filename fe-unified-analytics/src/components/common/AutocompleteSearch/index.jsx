@@ -192,7 +192,7 @@ const AutocompleteSearch = ({
       )}
       <Footer onClick={!!selections.length ? handleSubmit : null} disabled={!selections.length}>
         <Tooltip text={!selections.length ? "Select atleast 1 option" : ""}>
-          <Submit>DONE</Submit>
+          <Submit disabled={!selections.length}>DONE</Submit>
         </Tooltip>
       </Footer>
     </AutocompleteContainer>

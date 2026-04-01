@@ -61,6 +61,8 @@ export const Submit = styled.span`
   font-size: 0.9rem;
   font-weight: 500;
   color: #3f51b5;
+  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
+  opacity: ${(props) => (props.disabled ? 0.5 : 1)};
 `;
 export const Banner = styled.div`
   border: 1px solid #edf2f7;

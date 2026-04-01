@@ -1,12 +1,13 @@
 import React, { useEffect, useMemo, useState, useRef } from "react";
 import useOnClickOutside from "../../utils/useOnClickOutside";
-import FilterOnSection from "./FiltersSection";
+import FiltersSection from "./FiltersSection";
 import OptionsSection from "./OptionsSection";
 import { FilterPanelContainer, PanelBody, PanelFooter, FooterButton, ApplyButton } from "./styles";
 import { STRING_SEPARATOR } from "../../constants/AppConstants";
 import { removeDuplicateOptions } from "../../utils/helpers";
 import { MULTISELECT_FILTERS } from "../AdvancedFilters";
 import { isJobFilter } from "../AdvancedFiltersNew/helpers";
+import useDebounce from "../../utils/useDebounce";
 
 const DEFAULT_MATCHER = "is";
 
@@ -31,13 +32,23 @@ const FilterPanel = ({
   const [selectedOptionsByFilter, setSelectedOptionsByFilter] = useState({});
   const [matcherByFilter, setMatcherByFilter] = useState({});
   const [optionsSearchText, setOptionsSearchText] = useState("");
+  const debouncedOptionsSearchText = useDebounce(optionsSearchText, 600);
 
-  const displayFilter = activeFilter;
-  const isMultiSelectFilter = !!MULTISELECT_FILTERS?.find(
-    (item) => item.name === displayFilter?.name
+  const filteredOptions = useMemo(() => {
+    if (!filterOnSearchText?.trim()) return filterOptions;
+    const q = filterOnSearchText.toLowerCase().trim();
+    return filterOptions.filter((item) => (item.name || "").toLowerCase().includes(q));
+  }, [filterOptions, filterOnSearchText]);
+
+  const shouldShowActiveFilter = useMemo(
+    () => filteredOptions?.some((f) => f.name === activeFilter?.name),
+    [filteredOptions, activeFilter]
   );
-  const currentMatcher = matcherByFilter[displayFilter?.name] ?? DEFAULT_MATCHER;
-  const currentSelectedOptions = selectedOptionsByFilter[displayFilter?.name] ?? [];
+  const isMultiSelectFilter = !!MULTISELECT_FILTERS?.find(
+    (item) => item.name === activeFilter?.name
+  );
+  const currentMatcher = matcherByFilter[activeFilter?.name] ?? DEFAULT_MATCHER;
+  const currentSelectedOptions = selectedOptionsByFilter[activeFilter?.name] ?? [];
 
   const handleFilterToggle = (filter) => {
     setActiveFilter(filter);
@@ -47,32 +58,31 @@ const FilterPanel = ({
   };
 
   const options = useMemo(() => {
-    if (!displayFilter) return [];
+    if (!activeFilter) return [];
     if (isMultiSelectFilter) {
-      const opts = MULTISELECT_FILTERS.find((item) => item.name === displayFilter.name).options;
+      const opts = MULTISELECT_FILTERS.find((item) => item.name === activeFilter.name).options;
       return opts;
     }
     const list =
-      isJobFilter(displayFilter) && !fetchSuggestionsFromParent ? jobSuggestions : suggestions;
+      isJobFilter(activeFilter) && !fetchSuggestionsFromParent ? jobSuggestions : suggestions;
     if (!Array.isArray(list)) return [];
     const mapped = list.map((item) =>
       typeof item === "object" && item !== null ? item : { value: item, name: item }
     );
     return removeDuplicateOptions(mapped);
-  }, [displayFilter, optionsSearchText, jobSuggestions, suggestions, isMultiSelectFilter]);
+  }, [activeFilter, debouncedOptionsSearchText, jobSuggestions, suggestions, isMultiSelectFilter]);
 
   const handleOptionsSearchChange = (text) => {
     setOptionsSearchText(text);
-    onOptionsSearchChange?.(text);
   };
 
   const handleMatcherChange = (newMatcher) => {
-    if (!displayFilter) return;
-    setMatcherByFilter((prev) => ({ ...prev, [displayFilter.name]: newMatcher }));
+    if (!activeFilter) return;
+    setMatcherByFilter((prev) => ({ ...prev, [activeFilter.name]: newMatcher }));
   };
 
   const handleToggleOption = (_index, option, optionValue, displayLabel) => {
-    if (!displayFilter) return;
+    if (!activeFilter) return;
     const valueToUse =
       optionValue ??
       (typeof option === "object" && option?.value) ??
@@ -80,27 +90,27 @@ const FilterPanel = ({
       String(option);
 
     setSelectedOptionsByFilter((prev) => {
-      const current = prev[displayFilter.name] ?? [];
+      const current = prev[activeFilter.name] ?? [];
       const next = current.includes(valueToUse)
         ? current.filter((v) => v !== valueToUse)
         : [...current, valueToUse];
-      return { ...prev, [displayFilter.name]: next };
+      return { ...prev, [activeFilter.name]: next };
     });
   };
 
   const handleToggleSelectAll = () => {
-    if (!displayFilter || !options?.length) return;
+    if (!activeFilter || !options?.length) return;
     const allValues = options.map(
       (opt) =>
         (typeof opt === "object" && opt !== null ? (opt?.value ?? opt?.name) : opt) ?? String(opt)
     );
     setSelectedOptionsByFilter((prev) => {
-      const current = prev[displayFilter.name] ?? [];
+      const current = prev[activeFilter.name] ?? [];
       const allDisplayedSelected = allValues.every((val) => current.includes(val));
       const next = allDisplayedSelected
         ? current.filter((v) => !allValues.includes(v))
         : [...new Set([...current, ...allValues])];
-      return { ...prev, [displayFilter.name]: next };
+      return { ...prev, [activeFilter.name]: next };
     });
   };
 
@@ -138,10 +148,14 @@ const FilterPanel = ({
   }, [isOpen, filterOptions, onFilterSelect, onOptionsSearchChange]);
 
   useEffect(() => {
-    if (!displayFilter) return;
+    if (!activeFilter) return;
     setOptionsSearchText("");
     onOptionsSearchChange?.("");
-  }, [displayFilter?.name]);
+  }, [activeFilter?.name]);
+
+  useEffect(() => {
+    onOptionsSearchChange?.(debouncedOptionsSearchText);
+  }, [debouncedOptionsSearchText, onOptionsSearchChange]);
 
   useEffect(() => {
     setSelectedFilters(
@@ -162,8 +176,8 @@ const FilterPanel = ({
   return (
     <FilterPanelContainer ref={panelRef} data-filter-panel style={style}>
       <PanelBody>
-        <FilterOnSection
-          filterOptions={filterOptions}
+        <FiltersSection
+          filteredOptions={filteredOptions}
           selectedOptionsByFilter={selectedOptionsByFilter}
           activeFilter={activeFilter}
           searchText={filterOnSearchText}
@@ -172,7 +186,7 @@ const FilterPanel = ({
           disabled={disabled}
         />
         <OptionsSection
-          selectedFilter={displayFilter}
+          selectedFilter={shouldShowActiveFilter ? activeFilter : null}
           matcher={currentMatcher}
           onMatcherChange={handleMatcherChange}
           optionsSearchText={optionsSearchText}

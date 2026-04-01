@@ -369,7 +369,8 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
         })),
       ];
     }
-    if (config.DIMENSIONS) {
+    const hasClientId = !!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID];
+    if (config.DIMENSIONS && hasClientId) {
       jobFilters = [
         ...jobFilters,
         ...getDimensionFilters(
