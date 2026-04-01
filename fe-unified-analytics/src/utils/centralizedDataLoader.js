@@ -15,25 +15,25 @@ export const loadCentralizedData = async () => {
   }
 
   try {
-    console.log('🔄 Loading centralized data from /centralized_dashboard_data.json...');
-    const response = await fetch('/centralized_dashboard_data.json');
+    console.log("🔄 Loading centralized data from /centralized_dashboard_data.json...");
+    const response = await fetch("/centralized_dashboard_data.json");
     if (!response.ok) {
       throw new Error(`Failed to load centralized data: ${response.statusText}`);
     }
     centralizedData = await response.json();
-    console.log('✅ Centralized data loaded successfully:', {
+    console.log("✅ Centralized data loaded successfully:", {
       overview1Sections: Object.keys(centralizedData.overview1_data?.business_leader || {}),
-      programmaticSections: Object.keys(centralizedData.programmatic_intelligence_data || {})
+      programmaticSections: Object.keys(centralizedData.programmatic_intelligence_data || {}),
     });
     return centralizedData;
   } catch (error) {
-    console.error('❌ Error loading centralized data:', error);
+    console.error("❌ Error loading centralized data:", error);
     // Return empty structure to prevent crashes
     return {
       overview1_data: {
-        business_leader: {}
+        business_leader: {},
       },
-      programmatic_intelligence_data: {}
+      programmatic_intelligence_data: {},
     };
   }
 };
@@ -64,12 +64,12 @@ export const getProgrammaticIntelligenceData = async () => {
 export const getOverview1Section = async (section) => {
   const data = await loadCentralizedData();
   const overview1Data = data.overview1_data || {};
-  
+
   // If requesting 'recruiter' section, return the entire recruiter object
-  if (section === 'recruiter') {
+  if (section === "recruiter") {
     return overview1Data.recruiter || {};
   }
-  
+
   // Otherwise, look in business_leader section (existing behavior)
   const businessLeaderData = overview1Data.business_leader || {};
   return businessLeaderData[section] || [];
@@ -91,12 +91,12 @@ export const getProgrammaticIntelligenceSection = async (section) => {
  * @returns {Array} Transformed insights data with JSON stringified fields
  */
 export const transformInsightsRecommendations = (insights) => {
-  return insights.map(insight => ({
+  return insights.map((insight) => ({
     ...insight,
     Recommendations: JSON.stringify(insight.Recommendations || []),
     "Client Order Map": JSON.stringify(insight.Client_Order_Map || {}),
     "Cost Center Order Map": JSON.stringify(insight.Cost_Center_Order_Map || {}),
-    Tags: JSON.stringify(insight.Tags || [])
+    Tags: JSON.stringify(insight.Tags || []),
   }));
 };
 

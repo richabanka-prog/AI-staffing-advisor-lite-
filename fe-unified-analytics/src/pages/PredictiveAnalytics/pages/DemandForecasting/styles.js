@@ -29,7 +29,7 @@ export const HeaderSection = styled.div`
 export const HeaderTitle = styled.h1`
   font-size: 24px;
   font-weight: 600;
-  color: #1A202C;
+  color: #1a202c;
   margin: 0 0 0.5rem 0;
   font-family: "San Francisco";
 `;
@@ -46,9 +46,9 @@ export const FiltersSection = styled.div`
   gap: 1.5rem;
   margin-bottom: 2rem;
   padding: 1rem;
-  background: #F7FAFC;
+  background: #f7fafc;
   border-radius: 8px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
 `;
 
 export const FilterGroup = styled.div`
@@ -60,7 +60,7 @@ export const FilterGroup = styled.div`
 export const FilterLabel = styled.label`
   font-size: 12px;
   font-weight: 600;
-  color: #4A5568;
+  color: #4a5568;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-family: "San Francisco";
@@ -68,17 +68,17 @@ export const FilterLabel = styled.label`
 
 export const FilterSelect = styled.select`
   padding: 0.5rem;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   border-radius: 6px;
   background: white;
   font-size: 14px;
-  color: #2D3748;
+  color: #2d3748;
   font-family: "San Francisco";
   min-width: 150px;
-  
+
   &:focus {
     outline: none;
-    border-color: #303F9F;
+    border-color: #303f9f;
     box-shadow: 0 0 0 3px rgba(48, 63, 159, 0.1);
   }
 `;
@@ -94,14 +94,14 @@ export const MetricCard = styled.div`
   background: white;
   padding: 1.5rem;
   border-radius: 12px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 `;
 
 export const MetricValue = styled.div`
   font-size: 32px;
   font-weight: 700;
-  color: #1A202C;
+  color: #1a202c;
   margin-bottom: 0.5rem;
   font-family: "San Francisco";
 `;
@@ -116,7 +116,7 @@ export const MetricLabel = styled.div`
 export const MetricChange = styled.div`
   font-size: 12px;
   font-weight: 500;
-  color: ${props => props.positive ? '#38A169' : props.negative ? '#E53E3E' : '#718096'};
+  color: ${(props) => (props.positive ? "#38A169" : props.negative ? "#E53E3E" : "#718096")};
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -137,24 +137,24 @@ export const ForecastGrid = styled.div`
 export const ForecastCard = styled.div`
   background: white;
   border-radius: 12px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   overflow: hidden;
 `;
 
 export const ForecastHeader = styled.div`
   padding: 1rem 1.5rem;
-  background: #F7FAFC;
-  border-bottom: 1px solid #E2E8F0;
+  background: #f7fafc;
+  border-bottom: 1px solid #e2e8f0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  
+
   h3 {
     margin: 0;
     font-size: 16px;
     font-weight: 600;
-    color: #1A202C;
+    color: #1a202c;
     font-family: "San Francisco";
   }
 `;
@@ -170,17 +170,17 @@ export const ForecastMetric = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  
+
   span {
     font-size: 13px;
     color: #718096;
     font-family: "San Francisco";
   }
-  
+
   strong {
     font-size: 16px;
     font-weight: 600;
-    color: #1A202C;
+    color: #1a202c;
     font-family: "San Francisco";
   }
 `;
@@ -195,39 +195,39 @@ export const ChartsSection = styled.div`
 export const ChartContainer = styled.div`
   background: white;
   border-radius: 12px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   overflow: hidden;
 `;
 
 export const ChartTitle = styled.div`
   padding: 1rem 1.5rem;
-  background: #F7FAFC;
-  border-bottom: 1px solid #E2E8F0;
+  background: #f7fafc;
+  border-bottom: 1px solid #e2e8f0;
   font-size: 16px;
   font-weight: 600;
-  color: #1A202C;
+  color: #1a202c;
   font-family: "San Francisco";
 `;
 
 export const InsightCard = styled.div`
   background: white;
   border-radius: 12px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   overflow: hidden;
 `;
 
 export const InsightHeader = styled.div`
   padding: 1rem 1.5rem;
-  background: #F7FAFC;
-  border-bottom: 1px solid #E2E8F0;
-  
+  background: #f7fafc;
+  border-bottom: 1px solid #e2e8f0;
+
   h3 {
     margin: 0;
     font-size: 16px;
     font-weight: 600;
-    color: #1A202C;
+    color: #1a202c;
     font-family: "San Francisco";
   }
 `;
@@ -244,7 +244,7 @@ export const RecommendationsList = styled.div`
 
 export const RecommendationItem = styled.div`
   font-size: 13px;
-  color: #4A5568;
+  color: #4a5568;
   line-height: 1.5;
   display: flex;
   align-items: flex-start;
