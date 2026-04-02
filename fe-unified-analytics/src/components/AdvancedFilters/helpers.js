@@ -22,19 +22,13 @@ export const getSuggestionsFromHierarchy = (hierarchy, filters, search, type = "
         if (!!clientId && client.id !== clientId) continue;
         for (const campaign of client.campaigns) {
           if (type.startsWith("campaign")) {
-            if (!search || search.trim() === "") {
-              results.push(campaign);
-              continue;
-            } else if (campaign.name.toLocaleLowerCase().includes(search.toLocaleLowerCase())) {
+            if (campaign.name.toLocaleLowerCase().includes(search.toLocaleLowerCase())) {
               results.push(campaign);
             }
           }
           if (type.startsWith("job")) {
             for (const jobGroup of campaign.jobGroups) {
-              if (!search || search.trim() === "") {
-                results.push(jobGroup);
-                continue;
-              } else if (jobGroup.name.toLocaleLowerCase().includes(search.toLocaleLowerCase())) {
+              if (jobGroup.name.toLocaleLowerCase().includes(search.toLocaleLowerCase())) {
                 results.push(jobGroup);
               }
             }
@@ -104,9 +98,10 @@ export const buildParams = (globalFilters) => {
 };
 
 export const buildJobFilterPayload = (globalFilters, currentFilter, search) => {
+  if (!search) return null;
   const params = globalFilters;
   if (!params[GLOBAL_FILTER_KEYS.CLIENT_ID]) return null;
-  const filterKey = currentFilter?.mojoKey || currentFilter?.name || "";
+  const filterKey = currentFilter?.mojoKey || currentFilter.name;
   const payload = {
     clientId: params[GLOBAL_FILTER_KEYS.CLIENT_ID],
     query: `${filterKey}:${search}`,
