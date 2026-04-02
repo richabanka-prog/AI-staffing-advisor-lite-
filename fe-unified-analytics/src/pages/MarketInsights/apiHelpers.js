@@ -9,12 +9,12 @@ export const buildCategoriesPayload = ({ filters }) => {
   agencyId = filters?.[GLOBAL_FILTER_KEYS.AGENCY_ID] || "";
   clientId = filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID] || "";
 
-  if (!accountId || !subAccountId) return null;
+  if (!accountId) return null;
 
   const payload = {
     filters: {
       [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId,
-      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
+      ...(subAccountId && { [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId }),
       ...(agencyId && { [GLOBAL_FILTER_KEYS.AGENCY_ID]: agencyId }),
       ...(clientId && { [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId }),
     },
@@ -29,7 +29,9 @@ export const buildMILocationsPayload = ({ categoryId, filters }) => {
     filters: {
       talentProfileId: categoryId,
       [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
-      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      ...(filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] && {
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      }),
       ...(filters?.[GLOBAL_FILTER_KEYS.AGENCY_ID] && {
         [GLOBAL_FILTER_KEYS.AGENCY_ID]: filters[GLOBAL_FILTER_KEYS.AGENCY_ID],
       }),
