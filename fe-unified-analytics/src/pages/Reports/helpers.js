@@ -308,7 +308,9 @@ export const constructTabsInReportsDropdown = (tabs) => {
   }));
   const tabsInReportsDropdown = REPORTS_GROUPS.map((group) => ({
     title: group + " reports",
-    options: formattedTabs.filter((tab) => tab.group === group),
+    options: formattedTabs.filter(
+      (tab) => tab.group?.toLocaleLowerCase() === group?.toLocaleLowerCase()
+    ),
   }));
   // remove the groups which doesn't have any tabs in it
   const filteredTabsInReportsDropdown = tabsInReportsDropdown.filter(
