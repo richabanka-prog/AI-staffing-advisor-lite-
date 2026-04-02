@@ -629,6 +629,7 @@ const PredictiveAnalytics = () => {
                           if (insightId) {
                             const params = Object.fromEntries([...searchParams]);
                             params.view = "recruiter";
+                            params.source = "analytics";
                             const urlSearchParams = new URLSearchParams(params).toString();
                             navigate({
                               pathname: `${PREDICTIVE_ANALYTICS_INSIGHT_DETAILS_ROUTE_IDENTIFIER}/${insightId}`,

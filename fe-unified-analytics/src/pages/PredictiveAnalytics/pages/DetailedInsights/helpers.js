@@ -4,13 +4,25 @@ import {
 } from "../../../../constants/AppConstants";
 
 const DETAILED_INSIGHTS_TABLE_WIDGET_IDENTIFIER = "predictive_analytics_table_nested";
+const DETAILED_INSIGHTS_TABLE_REPORTS_WIDGET_IDENTIFIER = "predictive_analytics_table_nested_reports";
 const FUNNEL_BOTTLENECK_WIDGET_IDENTIFIER = "predictive_analytics_funnel_bottleneck_nested";
 const RECRUITER_HIRING_FUNNEL_WIDGET_IDENTIFIER = "predictive_analytics_recruiter_hiring_funnel";
+const RECRUITER_PERFORMANCE_OVERVIEW_WIDGET_IDENTIFIER = "predictive_analytics_recruiter_performance_overview";
+const TIME_PROBABILITY_TREND_WIDGET_IDENTIFIER = "predictive_analytics_time_n_probability_trend";
+const REALLOCATION_RECOMMENDATIONS_WIDGET_IDENTIFIER = "predictive_analytics_manager_reallocation_recommendations";
 
 export const getDetailedInsightsTableWidgetId = (widgets) => {
   return (
     widgets?.find((item) => item?.widgetId.startsWith(DETAILED_INSIGHTS_TABLE_WIDGET_IDENTIFIER))
       ?.widgetId || ""
+  );
+};
+
+export const getDetailedInsightsTableReportsWidgetId = (widgets) => {
+  return (
+    widgets?.find((item) =>
+      item?.widgetId?.startsWith(DETAILED_INSIGHTS_TABLE_REPORTS_WIDGET_IDENTIFIER)
+    )?.widgetId || ""
   );
 };
 
@@ -26,6 +38,30 @@ export const getRecruiterHiringFunnelWidgetId = (widgets) => {
   return (
     widgets?.find((item) => item?.widgetId?.startsWith(RECRUITER_HIRING_FUNNEL_WIDGET_IDENTIFIER))
       ?.widgetId || ""
+  );
+};
+
+export const getRecruiterPerformanceOverviewWidgetId = (widgets) => {
+  return (
+    widgets?.find((item) =>
+      item?.widgetId?.startsWith(RECRUITER_PERFORMANCE_OVERVIEW_WIDGET_IDENTIFIER)
+    )?.widgetId || ""
+  );
+};
+
+export const getTimeProbabilityTrendWidgetId = (widgets) => {
+  return (
+    widgets?.find((item) =>
+      item?.widgetId?.startsWith(TIME_PROBABILITY_TREND_WIDGET_IDENTIFIER)
+    )?.widgetId || ""
+  );
+};
+
+export const getReallocationRecommendationsWidgetId = (widgets) => {
+  return (
+    widgets?.find((item) =>
+      item?.widgetId?.startsWith(REALLOCATION_RECOMMENDATIONS_WIDGET_IDENTIFIER)
+    )?.widgetId || ""
   );
 };
 

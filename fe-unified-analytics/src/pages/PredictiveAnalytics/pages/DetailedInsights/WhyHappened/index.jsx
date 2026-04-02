@@ -172,7 +172,7 @@ const WhyHappenedSection = ({
               <SwitchAllRecsLink onClick={toggleAllRecs}>
                 <Repeat size={14} />
                 <Typography variant="body1Medium" color="primary.main">
-                  switch to all recommendations
+                  Switch to all recommendations
                 </Typography>
               </SwitchAllRecsLink>
             )}
@@ -180,7 +180,7 @@ const WhyHappenedSection = ({
               <SwitchAllRecsLink onClick={toggleAllRecs}>
                 <Repeat size={14} />
                 <Typography variant="body1Medium" color="primary.main">
-                  back to analysis
+                  Back to analysis
                 </Typography>
               </SwitchAllRecsLink>
             )}

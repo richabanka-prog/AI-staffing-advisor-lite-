@@ -156,6 +156,14 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
     return widgetMap;
   }, [JSON.stringify(widgetList)]);
 
+  const reportsWidgetId = useMemo(() => {
+    return (
+      widgetList?.find((w) =>
+        w?.widgetId?.startsWith("predictive_analytics_job_performance_table_reports")
+      )?.widgetId || ""
+    );
+  }, [widgetList]);
+
   const configs = useMemo(() => {
     if (!widgets?.length) return [];
     const widgetsConfig = widgets
@@ -422,6 +430,7 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
                           advancedFiltersOptions={advancedFilterOptions}
                           combinedFilters={combinedFilters}
                           widgetId={widget.widgetId}
+                          reportsWidgetId={reportsWidgetId}
                           onOrderClick={onOrderClick}
                         />
                       </WidgetSkeleton>

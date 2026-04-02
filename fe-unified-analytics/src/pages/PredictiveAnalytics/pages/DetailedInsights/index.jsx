@@ -14,14 +14,13 @@ import {
   OrderHighlightsContainer,
   AssignedToContainer,
   AssignedToSection,
-  ReallocationSection,
-  ReallocationTitle,
-  ReallocationSubtext,
+  AssignedToSplitContainer,
+  AssignedToLeftPanel,
+  AssignedToRightPanel,
+  MetricWithSparkline,
+  SparklineWrapper,
   ReallocationChipList,
-  ReallocationChip,
   MetricBenchmark,
-  PredictedImpactBanner,
-  PredictedImpactText,
 } from "./styles";
 import { Target, Calendar, MousePointerClick, ArrowRight } from "lucide-react";
 
@@ -33,8 +32,12 @@ import { INSIGHT_TAG_MAP, FILL_PROBABILITY_LABEL_MAP, RISK_LABEL_MAP } from "../
 import {
   buildPayload,
   getDetailedInsightsTableWidgetId,
+  getDetailedInsightsTableReportsWidgetId,
   getFunnelBottleneckWidgetId,
   getRecruiterHiringFunnelWidgetId,
+  getRecruiterPerformanceOverviewWidgetId,
+  getTimeProbabilityTrendWidgetId,
+  getReallocationRecommendationsWidgetId,
   RECRUITER_HIRING_FUNNEL_CONFIG,
 } from "./helpers";
 import {
@@ -70,6 +73,9 @@ import LightTooltip from "../../components/LightTooltip";
 import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../api/common";
 import { getDashboardIdForProduct } from "../../../../utils/helpers";
 import WhyHappenedSection from "./WhyHappened";
+import Chart from "../../../../components/common/Chart";
+import { parseTrendStatList } from "../../../../widgets/PredictiveAnalytics/StatListWidgetPredAnalysis/TimeProbabilityWidget/trendHelpers";
+import { CONFIG as TIME_PROBABILITY_CONFIG } from "../Overview/apiBuilders/TimeProbability";
 const ICON_MAP = {
   Critical: "critical",
   "Conversion drop": "trend-down-yellow",
@@ -85,6 +91,15 @@ const getInitials = (name) => {
     return (parts[0][0] + parts[1][0]).toUpperCase();
   }
   return name.slice(0, 2).toUpperCase();
+};
+
+const formatNameFromEmail = (email) => {
+  if (!email) return "";
+  const namePart = email.split("@")[0].replace(/[._]/g, " ");
+  return namePart
+    .split(" ")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
 };
 
 // Helper to safely parse JSON that may contain NaN, single quotes (Python-style), or double-escaped quotes
@@ -133,6 +148,7 @@ const DetailedInsights = ({
   selectedPersona,
   onOrderClick,
   isRedirectedFromTable = false,
+  source,
 }) => {
   const [searchedTableText, setSearchedTableText] = useState("");
   const [shouldScrollToTable, setShouldScrollToTable] = useState(false);
@@ -221,24 +237,6 @@ const DetailedInsights = ({
   const totalOrders = data?.["Total Orders"];
   const firstOrderId = orders?.[0];
   const orderDetails = safeJsonParse(data?.order_details, {});
-  const assignedRecruiter = useMemo(() => {
-    const name = data?.recruiter_name || null;
-    const email = data?.["Recruiter"] || null;
-    const bandwidth = data?.recruiter_bandwidth;
-    const avgTtf = orderDetails?.ttf ?? orderDetails?.avg_ttf ?? orderDetails?.recruiter_avg_ttf;
-    const benchmarkTtf = orderDetails?.benchmark_ttf ?? orderDetails?.benchmark_avg_ttf;
-    const fillProb = orderDetails?.fill_probability ?? orderDetails?.recruiter_fill_probability;
-    const benchmarkFillProb = orderDetails?.benchmark_fill_probability;
-    return {
-      name: name || "N/A",
-      email: email || "N/A",
-      bandwidth,
-      avgTtf,
-      benchmarkTtf,
-      fillProb,
-      benchmarkFillProb,
-    };
-  }, [data, orderDetails]);
   const reallocationCandidates = useMemo(() => {
     const candidates = data?.reallocation_candidates || data?.to_recruiters;
     if (typeof candidates === "string") return safeJsonParse(candidates, []);
@@ -296,6 +294,171 @@ const DetailedInsights = ({
     firstOrderId != null &&
     firstOrderId !== "" &&
     recruiterHiringFunnelData?.length > 0;
+
+  // ── AssignedTo widget: Performance Overview API ──
+  const assignedRecruiterId = selectedPersona?.id || data?.user_id;
+
+  const performanceOverviewApi = useMemo(() => {
+    const widgetId = getRecruiterPerformanceOverviewWidgetId(widgetList);
+    if (personaType !== "recruiter" || !isRedirectedFromTable || !widgetId) {
+      return {
+        queryKey: ["perf-overview-disabled"],
+        payload: null,
+        apiIdentifier: widgetId || "disabled",
+        enabled: false,
+        productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
+      };
+    }
+    const filters = {
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
+      recruiterId: assignedRecruiterId,
+    };
+    return {
+      queryKey: [widgetId, filters],
+      payload: { filters },
+      apiIdentifier: widgetId,
+      enabled: !!assignedRecruiterId,
+      productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
+    };
+  }, [personaType, isRedirectedFromTable, widgetList, globalFilters, assignedRecruiterId]);
+
+  const { data: perfOverviewResponse, isLoading: isPerfOverviewLoading } =
+    useFetchWidgetData(performanceOverviewApi);
+  const perfOverviewData = perfOverviewResponse?.data?.data?.[0];
+
+  const assignedRecruiter = useMemo(() => {
+    // Map all fields from Performance Overview API, fallback to insight data
+    const name = perfOverviewData?.recruiter_name || data?.recruiter_name || "N/A";
+    const email = perfOverviewData?.recruiter_email || data?.["Recruiter"] || "N/A";
+    const bandwidth = perfOverviewData?.bandwidth_status || data?.recruiter_bandwidth;
+    const avgTtf = perfOverviewData?.["Avg Time to Fill"] ?? null;
+    const benchmarkTtf = perfOverviewData?.["Company Avg Time to Fill"] ?? null;
+    const fillProb = perfOverviewData?.["Fill Probability"] ?? null;
+    const benchmarkFillProb = perfOverviewData?.["Company Fill Probability"] ?? null;
+    const avgRiskScore = perfOverviewData?.["Avg Risk Score"] ?? null;
+    const benchmarkRiskScore = perfOverviewData?.["Company Avg Risk Score"] ?? null;
+    return {
+      name,
+      email,
+      bandwidth,
+      avgTtf,
+      benchmarkTtf,
+      fillProb,
+      benchmarkFillProb,
+      avgRiskScore,
+      benchmarkRiskScore,
+    };
+  }, [data, perfOverviewData]);
+
+  // ── AssignedTo widget: Time & Probability Trend API (sparkline graphs) ──
+  const timeProbabilityApi = useMemo(() => {
+    const widgetId = getTimeProbabilityTrendWidgetId(widgetList);
+    if (personaType !== "recruiter" || !isRedirectedFromTable || !widgetId) {
+      return {
+        queryKey: ["time-prob-disabled"],
+        payload: null,
+        apiIdentifier: widgetId || "disabled",
+        enabled: false,
+        productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
+      };
+    }
+    const filters = {
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
+      recruiterId: assignedRecruiterId,
+    };
+    return {
+      queryKey: [widgetId, filters],
+      payload: { filters },
+      apiIdentifier: widgetId,
+      enabled: !!assignedRecruiterId,
+      productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
+    };
+  }, [personaType, isRedirectedFromTable, widgetList, globalFilters, assignedRecruiterId]);
+
+  const { data: timeProbResponse, isLoading: isTimeProbLoading } =
+    useFetchWidgetData(timeProbabilityApi);
+  const timeProbData = timeProbResponse?.data?.data ?? [];
+
+  // Parse trend data into sparkline chart options
+  const trendMetrics = useMemo(() => {
+    if (!timeProbData?.length) return [];
+    return parseTrendStatList({ data: timeProbData, config: TIME_PROBABILITY_CONFIG });
+  }, [timeProbData]);
+
+  const ttfChartOptions = useMemo(() => {
+    const opts = trendMetrics?.[0]?.chartOptions;
+    if (!opts) return null;
+    return { ...opts, chart: { ...opts.chart, height: 60 } };
+  }, [trendMetrics]);
+
+  const fillProbChartOptions = useMemo(() => {
+    const opts = trendMetrics?.[1]?.chartOptions;
+    if (!opts) return null;
+    return { ...opts, chart: { ...opts.chart, height: 60 } };
+  }, [trendMetrics]);
+
+  // ── AssignedTo widget: Reallocation Recommendations API ──
+  const reallocationApi = useMemo(() => {
+    const widgetId = getReallocationRecommendationsWidgetId(widgetList);
+    if (personaType !== "recruiter" || !isRedirectedFromTable || !widgetId) {
+      return {
+        queryKey: ["reallocation-disabled"],
+        payload: null,
+        apiIdentifier: widgetId || "disabled",
+        enabled: false,
+        productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
+      };
+    }
+    const filters = {
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
+      orderId: firstOrderId,
+    };
+    return {
+      queryKey: [widgetId, filters],
+      payload: { filters },
+      apiIdentifier: widgetId,
+      enabled: firstOrderId != null && firstOrderId !== "",
+      productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
+    };
+  }, [personaType, isRedirectedFromTable, widgetList, globalFilters, firstOrderId]);
+
+  const { data: reallocationResponse, isLoading: isReallocationLoading } =
+    useFetchWidgetData(reallocationApi);
+  const reallocationApiData = reallocationResponse?.data?.data ?? [];
+
+  // Parse reallocation recommendations from API
+  const reallocationRecommendations = useMemo(() => {
+    try {
+      if (!reallocationApiData?.length) return [];
+      const firstItem = reallocationApiData[0];
+      let parsedData;
+      if (typeof firstItem === "string") {
+        parsedData = JSON.parse(firstItem);
+      } else if (firstItem?.["Reallocation Recommendations"]) {
+        parsedData = JSON.parse(firstItem["Reallocation Recommendations"]);
+      } else if (firstItem?.type && firstItem?.from_recruiter) {
+        parsedData = reallocationApiData;
+      } else {
+        return [];
+      }
+      return parsedData.map((item) => ({
+        to_recruiters: Array.isArray(item.to_recruiters) ? item.to_recruiters : [],
+        reason: item.reason || "",
+        expected_improvement: item.expected_improvement || "",
+      }));
+    } catch {
+      return [];
+    }
+  }, [reallocationApiData]);
+
+  const hasReallocationData = reallocationRecommendations?.length > 0;
+  const isAssignedToLoading = isPerfOverviewLoading || isTimeProbLoading || isReallocationLoading;
 
   // Compute order highlights from hiring funnel data — find stages with highest dropoff
   const orderHighlightsFromFunnel = useMemo(() => {
@@ -476,7 +639,9 @@ const DetailedInsights = ({
       <Header>
         <BackContainer onClick={onClose}>
           <Icon name="arrow-circle-left" height="20" width="20" />
-          <BackText>Back to insights list</BackText>
+          <BackText>
+            {source === "analytics" ? "Back to Analytics" : "Back to insights list"}
+          </BackText>
         </BackContainer>
         {/* Manager View Header */}
         {personaType === "manager" && (
@@ -885,164 +1050,383 @@ const DetailedInsights = ({
             <Typography variant="subtitle2SemiBold" color="text.darker">
               Assigned to
             </Typography>
-            <AssignedToSection>
-              {/* Section 1: Recruiter Info */}
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "12px",
-                  flex: "1 1 0",
-                  border: "1px solid #E2E8F0",
-                  borderRadius: "12px",
-                  padding: "12px 16px",
-                }}
-              >
-                <Avatar
-                  sx={{
-                    backgroundColor: "primary.lighter",
-                    height: "40px",
-                    width: "40px",
-                    fontSize: "14px",
-                    fontWeight: 500,
-                  }}
-                >
-                  <Typography variant="body2Medium" color="primary.main">
-                    {getInitials(assignedRecruiter.name)}
-                  </Typography>
-                </Avatar>
-                <Box sx={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                  <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <Typography variant="body1SemiBold" color="text.darker">
-                      {assignedRecruiter.name}
-                    </Typography>
-                    {assignedRecruiter.bandwidth && (
-                      <BandwidthChip type={assignedRecruiter.bandwidth}>
-                        <Typography variant="body2Medium">{assignedRecruiter.bandwidth}</Typography>
-                      </BandwidthChip>
-                    )}
-                  </Box>
-                  {assignedRecruiter.email && (
-                    <Box sx={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                      <Typography variant="body1Regular" color="text.main">
-                        {assignedRecruiter.email}
+            {isAssignedToLoading ? (
+              <Box sx={{ display: "flex", gap: "24px" }}>
+                <Skeleton variant="rounded" width="100%" height={120} />
+              </Box>
+            ) : hasReallocationData ? (
+              /* ── View A: 50/50 split — recruiter info + reallocation ── */
+              <AssignedToSplitContainer>
+                <AssignedToLeftPanel>
+                  {/* Recruiter Info */}
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "12px",
+                      border: "1px solid #E2E8F0",
+                      borderRadius: "12px",
+                      padding: "12px 16px",
+                    }}
+                  >
+                    <Avatar
+                      sx={{
+                        backgroundColor: "primary.lighter",
+                        height: "40px",
+                        width: "40px",
+                        fontSize: "14px",
+                        fontWeight: 500,
+                      }}
+                    >
+                      <Typography variant="body2Medium" color="primary.main">
+                        {getInitials(assignedRecruiter.name)}
                       </Typography>
-                      <Tooltip
-                        title={isEmailCopied ? "Copied!" : "Copy email"}
-                        arrow
-                        componentsProps={{
-                          tooltip: {
-                            sx: {
-                              backgroundColor: "#FFFFFF",
-                              color: "text.main",
-                              border: "1px solid #E2E8F0",
-                              fontSize: "12px",
-                              "& .MuiTooltip-arrow": {
-                                color: "#FFFFFF",
-                                "&::before": { border: "1px solid #E2E8F0" },
+                    </Avatar>
+                    <Box sx={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                      <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                        <Typography variant="body1SemiBold" color="text.darker">
+                          {assignedRecruiter.name}
+                        </Typography>
+                        {assignedRecruiter.bandwidth && (
+                          <BandwidthChip type={assignedRecruiter.bandwidth}>
+                            <Typography variant="body2Medium">
+                              {assignedRecruiter.bandwidth}
+                            </Typography>
+                          </BandwidthChip>
+                        )}
+                      </Box>
+                      {assignedRecruiter.email && (
+                        <Box sx={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                          <Typography variant="body1Regular" color="text.main">
+                            {assignedRecruiter.email}
+                          </Typography>
+                          <Tooltip
+                            title={isEmailCopied ? "Copied!" : "Copy email"}
+                            arrow
+                            componentsProps={{
+                              tooltip: {
+                                sx: {
+                                  backgroundColor: "#FFFFFF",
+                                  color: "text.main",
+                                  border: "1px solid #E2E8F0",
+                                  fontSize: "12px",
+                                  "& .MuiTooltip-arrow": {
+                                    color: "#FFFFFF",
+                                    "&::before": { border: "1px solid #E2E8F0" },
+                                  },
+                                },
                               },
-                            },
-                          },
-                        }}
-                      >
+                            }}
+                          >
+                            <Box
+                              component="span"
+                              sx={{
+                                cursor: "pointer",
+                                display: "inline-flex",
+                                color: "primary.main",
+                                "&:hover": { opacity: 0.7 },
+                              }}
+                              onClick={() => {
+                                navigator.clipboard.writeText(assignedRecruiter.email).then(() => {
+                                  setIsEmailCopied(true);
+                                  setTimeout(() => setIsEmailCopied(false), 1500);
+                                });
+                              }}
+                            >
+                              <Icon name="copy" style={{ fontSize: 14 }} />
+                            </Box>
+                          </Tooltip>
+                        </Box>
+                      )}
+                    </Box>
+                  </Box>
+                  {/* Avg Time to Fill with sparkline */}
+                  <MetricWithSparkline>
+                    <Box sx={{ display: "flex", flexDirection: "column", gap: "4px", flex: 1 }}>
+                      <Typography variant="body1Regular" color="text.main">
+                        Avg Time to Fill for recruiter
+                      </Typography>
+                      <Box sx={{ display: "flex", alignItems: "baseline", gap: "4px" }}>
+                        <Typography variant="h6" color="text.darker">
+                          {assignedRecruiter.avgTtf != null
+                            ? `${Math.round(assignedRecruiter.avgTtf)}d`
+                            : "—"}
+                        </Typography>
+                        {assignedRecruiter.benchmarkTtf != null && (
+                          <MetricBenchmark>
+                            &bull; Benchmark: {Math.round(assignedRecruiter.benchmarkTtf)}d
+                          </MetricBenchmark>
+                        )}
+                      </Box>
+                    </Box>
+                    {ttfChartOptions && (
+                      <SparklineWrapper>
+                        <Chart options={ttfChartOptions} />
+                      </SparklineWrapper>
+                    )}
+                  </MetricWithSparkline>
+                  {/* Fill Probability with sparkline */}
+                  <MetricWithSparkline>
+                    <Box sx={{ display: "flex", flexDirection: "column", gap: "4px", flex: 1 }}>
+                      <Typography variant="body1Regular" color="text.main">
+                        Fill Probability for recruiter
+                      </Typography>
+                      <Box sx={{ display: "flex", alignItems: "baseline", gap: "4px" }}>
+                        <Typography variant="h6" color="text.darker">
+                          {assignedRecruiter.fillProb != null
+                            ? `${(Number(assignedRecruiter.fillProb) * 100).toFixed(1)}%`
+                            : "—"}
+                        </Typography>
+                        {assignedRecruiter.benchmarkFillProb != null && (
+                          <MetricBenchmark>
+                            &bull; Benchmark:{" "}
+                            {(Number(assignedRecruiter.benchmarkFillProb) * 100).toFixed(0)}%
+                          </MetricBenchmark>
+                        )}
+                      </Box>
+                    </Box>
+                    {fillProbChartOptions && (
+                      <SparklineWrapper>
+                        <Chart options={fillProbChartOptions} />
+                      </SparklineWrapper>
+                    )}
+                  </MetricWithSparkline>
+                </AssignedToLeftPanel>
+                <Divider orientation="vertical" flexItem sx={{ borderColor: "#CBD5E0" }} />
+                <AssignedToRightPanel>
+                  <Typography variant="subtitle2SemiBold" color="text.dark">
+                    Recommended reallocation
+                  </Typography>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                    <Typography variant="body2Regular" color="text.main">
+                      can be reallocated to
+                    </Typography>
+                    <ArrowRight size={14} />
+                  </Box>
+                  <ReallocationChipList>
+                    {reallocationRecommendations.flatMap((rec) =>
+                      rec.to_recruiters.map((recruiter, idx) => (
                         <Box
-                          component="span"
+                          key={`${recruiter}-${idx}`}
                           sx={{
-                            cursor: "pointer",
-                            display: "inline-flex",
-                            color: "primary.main",
-                            "&:hover": { opacity: 0.7 },
-                          }}
-                          onClick={() => {
-                            navigator.clipboard.writeText(assignedRecruiter.email).then(() => {
-                              setIsEmailCopied(true);
-                              setTimeout(() => setIsEmailCopied(false), 1500);
-                            });
+                            padding: "8px 12px",
+                            borderRadius: "8px",
+                            border: "1px solid #E2E8F0",
+                            background: "#F7FAFC",
                           }}
                         >
-                          <Icon name="copy" style={{ fontSize: 14 }} />
+                          <Typography variant="body1Regular" color="text.dark">
+                            {formatNameFromEmail(recruiter)}
+                          </Typography>
                         </Box>
-                      </Tooltip>
+                      ))
+                    )}
+                  </ReallocationChipList>
+                  {reallocationRecommendations[0]?.expected_improvement && (
+                    <div
+                      style={{
+                        borderRadius: "8px",
+                        padding: "1px",
+                        background:
+                          "linear-gradient(115.64deg, #1976D2 -35.94%, #283593 30.57%, #EC407A 168.42%)",
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "8px",
+                          padding: "10px 16px",
+                          background: "linear-gradient(0deg, #E4E8FF6E, #E4E8FF6E), #FFFFFF",
+                          borderRadius: "7px",
+                        }}
+                      >
+                        <svg width="0" height="0" style={{ position: "absolute" }}>
+                          <defs>
+                            <linearGradient
+                              id="predictedImpactIconGradient"
+                              x1="0%"
+                              y1="100%"
+                              x2="100%"
+                              y2="0%"
+                            >
+                              <stop offset="-16.61%" stopColor="#1976D2" />
+                              <stop offset="43.06%" stopColor="#283593" />
+                              <stop offset="166.73%" stopColor="#EC407A" />
+                            </linearGradient>
+                          </defs>
+                        </svg>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            flexShrink: 0,
+                            "& svg path": {
+                              fill: "url(#predictedImpactIconGradient)",
+                            },
+                          }}
+                        >
+                          <PredictedImpactIcon width={14} height={20} />
+                        </Box>
+                        <Box>
+                          <Typography variant="body1Regular" color="text.main">
+                            You need to Balance workload across team
+                          </Typography>
+                          <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                            <Typography variant="body1Regular" color="text.darker">
+                              Predicted Impact:
+                            </Typography>
+                            <Typography variant="body1Regular" color="text.main">
+                              {reallocationRecommendations[0].expected_improvement}
+                            </Typography>
+                          </Box>
+                        </Box>
+                      </div>
+                    </div>
+                  )}
+                </AssignedToRightPanel>
+              </AssignedToSplitContainer>
+            ) : (
+              /* ── View B: Full width — no reallocation, with sparkline graphs ── */
+              <AssignedToSection>
+                {/* Section 1: Recruiter Info */}
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "12px",
+                    flex: "1 1 0",
+                    border: "1px solid #E2E8F0",
+                    borderRadius: "12px",
+                    padding: "12px 16px",
+                  }}
+                >
+                  <Avatar
+                    sx={{
+                      backgroundColor: "primary.lighter",
+                      height: "40px",
+                      width: "40px",
+                      fontSize: "14px",
+                      fontWeight: 500,
+                    }}
+                  >
+                    <Typography variant="body2Medium" color="primary.main">
+                      {getInitials(assignedRecruiter.name)}
+                    </Typography>
+                  </Avatar>
+                  <Box sx={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                    <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                      <Typography variant="body1SemiBold" color="text.darker">
+                        {assignedRecruiter.name}
+                      </Typography>
+                      {assignedRecruiter.bandwidth && (
+                        <BandwidthChip type={assignedRecruiter.bandwidth}>
+                          <Typography variant="body2Medium">
+                            {assignedRecruiter.bandwidth}
+                          </Typography>
+                        </BandwidthChip>
+                      )}
                     </Box>
-                  )}
+                    {assignedRecruiter.email && (
+                      <Box sx={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                        <Typography variant="body1Regular" color="text.main">
+                          {assignedRecruiter.email}
+                        </Typography>
+                        <Tooltip
+                          title={isEmailCopied ? "Copied!" : "Copy email"}
+                          arrow
+                          componentsProps={{
+                            tooltip: {
+                              sx: {
+                                backgroundColor: "#FFFFFF",
+                                color: "text.main",
+                                border: "1px solid #E2E8F0",
+                                fontSize: "12px",
+                                "& .MuiTooltip-arrow": {
+                                  color: "#FFFFFF",
+                                  "&::before": { border: "1px solid #E2E8F0" },
+                                },
+                              },
+                            },
+                          }}
+                        >
+                          <Box
+                            component="span"
+                            sx={{
+                              cursor: "pointer",
+                              display: "inline-flex",
+                              color: "primary.main",
+                              "&:hover": { opacity: 0.7 },
+                            }}
+                            onClick={() => {
+                              navigator.clipboard.writeText(assignedRecruiter.email).then(() => {
+                                setIsEmailCopied(true);
+                                setTimeout(() => setIsEmailCopied(false), 1500);
+                              });
+                            }}
+                          >
+                            <Icon name="copy" style={{ fontSize: 14 }} />
+                          </Box>
+                        </Tooltip>
+                      </Box>
+                    )}
+                  </Box>
                 </Box>
-              </Box>
-              {/* Section 2: Avg Time to Fill */}
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "4px",
-                  flex: "1 1 0",
-                  borderRight: "1px solid #E2E8F0",
-                  paddingRight: "24px",
-                }}
-              >
-                <Typography variant="body1Regular" color="text.main">
-                  Avg Time to Fill
-                </Typography>
-                <Box sx={{ display: "flex", alignItems: "baseline", gap: "4px" }}>
-                  <Typography variant="h6" color="text.darker">
-                    {assignedRecruiter.avgTtf != null
-                      ? `${Math.round(assignedRecruiter.avgTtf)}d`
-                      : "—"}
-                  </Typography>
-                  {assignedRecruiter.benchmarkTtf != null && (
-                    <MetricBenchmark>
-                      &bull; Benchmark: {Math.round(assignedRecruiter.benchmarkTtf)}d
-                    </MetricBenchmark>
+                {/* Section 2: Avg Time to Fill with sparkline */}
+                <MetricWithSparkline
+                  style={{ borderRight: "1px solid #E2E8F0", paddingRight: "24px" }}
+                >
+                  <Box sx={{ display: "flex", flexDirection: "column", gap: "4px", flex: 1 }}>
+                    <Typography variant="body1Regular" color="text.main">
+                      Avg Time to Fill
+                    </Typography>
+                    <Box sx={{ display: "flex", alignItems: "baseline", gap: "4px" }}>
+                      <Typography variant="h6" color="text.darker">
+                        {assignedRecruiter.avgTtf != null
+                          ? `${Math.round(assignedRecruiter.avgTtf)}d`
+                          : "—"}
+                      </Typography>
+                      {assignedRecruiter.benchmarkTtf != null && (
+                        <MetricBenchmark>
+                          &bull; Benchmark: {Math.round(assignedRecruiter.benchmarkTtf)}d
+                        </MetricBenchmark>
+                      )}
+                    </Box>
+                  </Box>
+                  {ttfChartOptions && (
+                    <SparklineWrapper>
+                      <Chart options={ttfChartOptions} />
+                    </SparklineWrapper>
                   )}
-                </Box>
-              </Box>
-              {/* Section 3: Fill Probability */}
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "4px",
-                  flex: "1 1 0",
-                }}
-              >
-                <Typography variant="body1Regular" color="text.main">
-                  Fill Probability
-                </Typography>
-                <Box sx={{ display: "flex", alignItems: "baseline", gap: "4px" }}>
-                  <Typography variant="h6" color="text.darker">
-                    {assignedRecruiter.fillProb != null
-                      ? `${(Number(assignedRecruiter.fillProb) * 100).toFixed(1)}%`
-                      : "—"}
-                  </Typography>
-                  {assignedRecruiter.benchmarkFillProb != null && (
-                    <MetricBenchmark>
-                      &bull; Benchmark:{" "}
-                      {(Number(assignedRecruiter.benchmarkFillProb) * 100).toFixed(0)}%
-                    </MetricBenchmark>
+                </MetricWithSparkline>
+                {/* Section 3: Fill Probability with sparkline */}
+                <MetricWithSparkline>
+                  <Box sx={{ display: "flex", flexDirection: "column", gap: "4px", flex: 1 }}>
+                    <Typography variant="body1Regular" color="text.main">
+                      Fill Probability
+                    </Typography>
+                    <Box sx={{ display: "flex", alignItems: "baseline", gap: "4px" }}>
+                      <Typography variant="h6" color="text.darker">
+                        {assignedRecruiter.fillProb != null
+                          ? `${(Number(assignedRecruiter.fillProb) * 100).toFixed(1)}%`
+                          : "—"}
+                      </Typography>
+                      {assignedRecruiter.benchmarkFillProb != null && (
+                        <MetricBenchmark>
+                          &bull; Benchmark:{" "}
+                          {(Number(assignedRecruiter.benchmarkFillProb) * 100).toFixed(0)}%
+                        </MetricBenchmark>
+                      )}
+                    </Box>
+                  </Box>
+                  {fillProbChartOptions && (
+                    <SparklineWrapper>
+                      <Chart options={fillProbChartOptions} />
+                    </SparklineWrapper>
                   )}
-                </Box>
-              </Box>
-            </AssignedToSection>
-            {reallocationCandidates?.length > 0 && (
-              <ReallocationSection>
-                <ReallocationTitle>Recommended reallocation</ReallocationTitle>
-                <ReallocationSubtext>
-                  can be reallocated to <ArrowRight size={14} />
-                </ReallocationSubtext>
-                <ReallocationChipList>
-                  {reallocationCandidates.map((candidate, idx) => (
-                    <ReallocationChip key={idx}>
-                      {typeof candidate === "string"
-                        ? candidate
-                        : candidate?.name || candidate?.recruiter_name || ""}
-                    </ReallocationChip>
-                  ))}
-                </ReallocationChipList>
-                {predictedImpactText && (
-                  <PredictedImpactBanner>
-                    <PredictedImpactIcon width={14} height={20} />
-                    <PredictedImpactText>{predictedImpactText}</PredictedImpactText>
-                  </PredictedImpactBanner>
-                )}
-              </ReallocationSection>
+                </MetricWithSparkline>
+              </AssignedToSection>
             )}
           </AssignedToContainer>
         )}
@@ -1529,6 +1913,7 @@ const DetailedInsights = ({
               setSearchedTableText={handleSearchTableTextChange}
               insight={data}
               widgetId={getDetailedInsightsTableWidgetId(widgetList)}
+              reportsWidgetId={getDetailedInsightsTableReportsWidgetId(widgetList)}
               onOrderClick={onOrderClick}
             />
           </div>

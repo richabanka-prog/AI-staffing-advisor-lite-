@@ -49,6 +49,7 @@ const ImpactedJobs = ({
   setSearchedTableText,
   insight,
   widgetId,
+  reportsWidgetId,
   onOrderClick,
 }) => {
   const [impactedPage, setImpactedPage] = useState(1);
@@ -306,7 +307,7 @@ const ImpactedJobs = ({
             insight={insight}
             onClose={() => toggleDownloadReport(false)}
             type={selectedFilter}
-            widgetId={widgetId}
+            widgetId={reportsWidgetId}
           />
         </Modal>
       )}

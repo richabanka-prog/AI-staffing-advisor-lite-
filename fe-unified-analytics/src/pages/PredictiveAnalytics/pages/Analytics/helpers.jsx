@@ -388,7 +388,10 @@ export const getOrderedWidgets = (widgets) => {
   if (!widgets?.length) return [];
   const filteredWidgets = widgets.filter((widget) => {
     const map = Object.keys(WIDGETS_CONFIG_MAP).find((key) => widget.widgetId.startsWith(key));
-    return !!map;
+    if (!map) return false;
+    // Widgets with row/column -1 are not meant to be rendered (e.g. reports widgets)
+    if (widget.widgetPosition?.row === -1 || widget.widgetPosition?.column === -1) return false;
+    return true;
   });
   const orderedWidgets = [...new Set(filteredWidgets.map((widget) => widget.widgetPosition.row))]
     .sort((a, b) => a - b)

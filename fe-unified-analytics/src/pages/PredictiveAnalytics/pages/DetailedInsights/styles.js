@@ -262,6 +262,41 @@ export const AssignedToSection = styled.div`
   gap: 24px;
 `;
 
+export const AssignedToSplitContainer = styled.div`
+  display: flex;
+  gap: 24px;
+`;
+
+export const AssignedToLeftPanel = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+export const AssignedToRightPanel = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+`;
+
+export const MetricWithSparkline = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1 1 0;
+`;
+
+export const SparklineWrapper = styled.div`
+  width: 120px;
+  height: 60px;
+  flex-shrink: 0;
+  .highcharts-container {
+    overflow: visible !important;
+  }
+`;
+
 export const ReallocationSection = styled.div`
   display: flex;
   flex-direction: column;

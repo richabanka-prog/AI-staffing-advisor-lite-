@@ -23,6 +23,7 @@ const InsightDetailsWrapper = ({ personaType, selectedPersona }) => {
   // When navigated from Analytics table or TA Lead/Manager ImpactedJobsTable,
   // the URL contains ?view=recruiter to force the recruiter detailed view.
   const viewOverride = searchParams.get("view");
+  const source = searchParams.get("source");
   const effectivePersonaType = viewOverride === "recruiter" ? "recruiter" : personaType;
 
   const { globalFilters } = useGlobalFiltersStore(
@@ -122,6 +123,7 @@ const InsightDetailsWrapper = ({ personaType, selectedPersona }) => {
         personaType={effectivePersonaType}
         selectedPersona={selectedPersona}
         isRedirectedFromTable={viewOverride === "recruiter"}
+        source={source}
         onOrderClick={(row) => {
           const newInsightId = row?.insight_id || row?.insightId || row?.ID;
           if (newInsightId) {

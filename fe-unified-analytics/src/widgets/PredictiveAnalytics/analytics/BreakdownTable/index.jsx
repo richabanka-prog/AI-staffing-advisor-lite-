@@ -52,6 +52,7 @@ const BreakdownTable = ({
   advancedFilters,
   advancedFiltersOptions,
   widgetId,
+  reportsWidgetId,
   onOrderClick,
 }) => {
   const [page, setPage] = useState(1);
@@ -289,7 +290,7 @@ const BreakdownTable = ({
             filters={combinedFilters}
             advancedFilters={advancedFilters}
             advancedFiltersOptions={advancedFiltersOptions}
-            widgetId={widgetId}
+            widgetId={reportsWidgetId}
           />
         </Modal>
       )}
