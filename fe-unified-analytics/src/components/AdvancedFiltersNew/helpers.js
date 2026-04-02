@@ -8,20 +8,48 @@ import { DEVICE_TYPES } from "../../constants/ReportsConstants";
 
 export const HIERARCHY_FIELDS = ["Client name", "Campaign name", "Job group name"];
 
-const getSuggestionsFromHierarchy = (hierarchy, filters, search, type = "campaign") => {
+const getSuggestionsFromHierarchy = (
+  hierarchy,
+  filters,
+  search,
+  type = "campaign",
+  selectedFilterValues = {}
+) => {
   const results = [];
   const {
     [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
     [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
     [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId = "",
   } = filters || {};
+
+  const normalize = (str) =>
+    String(str ?? "")
+      .toLocaleLowerCase()
+      .trim();
+  const selectedClients = (selectedFilterValues["Client name"] ?? []).map(normalize);
+  const selectedCampaigns = (selectedFilterValues["Campaign name"] ?? []).map(normalize);
+  const selectedJobGroups = (selectedFilterValues["Job group name"] ?? []).map(normalize);
+
   for (const account of hierarchy) {
     if (!!accountId && account.id !== accountId) continue;
     for (const subAccount of account.subAccounts) {
       if (!!subAccountId && subAccount.id !== subAccountId) continue;
       for (const client of subAccount.clients) {
         if (!!clientId && client.id !== clientId) continue;
+
         if (type.startsWith("client")) {
+          if (selectedCampaigns.length > 0) {
+            const hasMatch = client.campaigns?.some((c) =>
+              selectedCampaigns.includes(normalize(c.name))
+            );
+            if (!hasMatch) continue;
+          }
+          if (selectedJobGroups.length > 0) {
+            const hasMatch = client.campaigns?.some((c) =>
+              c.jobGroups?.some((jg) => selectedJobGroups.includes(normalize(jg.name)))
+            );
+            if (!hasMatch) continue;
+          }
           if (!search || search.trim() === "") {
             results.push(client);
             continue;
@@ -31,8 +59,19 @@ const getSuggestionsFromHierarchy = (hierarchy, filters, search, type = "campaig
           }
           continue;
         }
+
+        if (selectedClients.length > 0 && !selectedClients.includes(normalize(client.name))) {
+          continue;
+        }
+
         for (const campaign of client.campaigns) {
           if (type.startsWith("campaign")) {
+            if (selectedJobGroups.length > 0) {
+              const hasMatch = campaign.jobGroups?.some((jg) =>
+                selectedJobGroups.includes(normalize(jg.name))
+              );
+              if (!hasMatch) continue;
+            }
             if (!search || search.trim() === "") {
               results.push(campaign);
               continue;
@@ -42,6 +81,12 @@ const getSuggestionsFromHierarchy = (hierarchy, filters, search, type = "campaig
             }
           }
           if (type.startsWith("job")) {
+            if (
+              selectedCampaigns.length > 0 &&
+              !selectedCampaigns.includes(normalize(campaign.name))
+            ) {
+              continue;
+            }
             for (const jobGroup of campaign.jobGroups) {
               if (!search || search.trim() === "") {
                 results.push(jobGroup);
@@ -66,6 +111,7 @@ export async function getSuggestions({
   hierarchyData,
   publishers,
   product,
+  selectedFilterValues,
 }) {
   const hierarchy = hierarchyData?.[product?.productKey];
   const params = globalFilters;
@@ -74,7 +120,8 @@ export async function getSuggestions({
       hierarchy,
       params,
       search,
-      currentFilter.name.toLocaleLowerCase()
+      currentFilter.name.toLocaleLowerCase(),
+      selectedFilterValues
     );
     return sugs.map((item) => item.name);
   }

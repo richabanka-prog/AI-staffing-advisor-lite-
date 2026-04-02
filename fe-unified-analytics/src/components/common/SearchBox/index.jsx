@@ -11,6 +11,7 @@ const SearchBox = ({
   autoFocus = true,
   className,
   onChange,
+  onKeyDown,
   searchBoxContainerStyle = {},
   ...props
 }) => {
@@ -37,6 +38,7 @@ const SearchBox = ({
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        onKeyDown={onKeyDown}
         autoFocus={autoFocus}
       />
       {clearIcon && !!value && (

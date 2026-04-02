@@ -6,13 +6,13 @@ import { FilterContainerWithPanel } from "./styles";
 
 import FilterLabel from "../common/FilterLabel";
 import Icon from "../common/Icon";
-import FilterPanel from "../FilterPanel";
-import AutocompleteSearch from "../common/AutocompleteSearch";
+import FilterPanel from "./components/FilterPanel";
+import AutocompleteSearch from "./components/AutocompleteSearch";
 
 import { useFetchPublishers } from "../../api/publishers";
 import { useFetchJobsSuggestions } from "../../api/jobs";
 import Mixpanel from "../../services/MixPanel";
-import { getScreenName, removeDuplicateOptions } from "../../utils/helpers";
+import { getScreenName, removeDuplicateAndNullOptions } from "../../utils/helpers";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { STRING_SEPARATOR } from "../../constants/AppConstants";
 import {
@@ -63,6 +63,20 @@ const AdvancedFiltersNew = ({
   const [optionsSearchText, setOptionsSearchText] = useState("");
   const [clickedLabel, setClickedLabel] = useState(null);
   const [clickedLabelIndex, setClickedLabelIndex] = useState(0);
+  const [panelSelectedOptions, setPanelSelectedOptions] = useState({});
+
+  const effectiveFilterValues = useMemo(() => {
+    const fromApplied = selectedFilters.reduce((acc, filter) => {
+      if (filter.value) {
+        acc[filter.key] = filter.value
+          .split(STRING_SEPARATOR)
+          .map((v) => v.trim())
+          .filter(Boolean);
+      }
+      return acc;
+    }, {});
+    return { ...fromApplied, ...panelSelectedOptions };
+  }, [selectedFilters, panelSelectedOptions]);
 
   const containerRef = useRef(null);
 
@@ -85,6 +99,7 @@ const AdvancedFiltersNew = ({
     setClickedLabel(null);
     setCurrentFilter(null);
     setOptionsSearchText("");
+    setPanelSelectedOptions({});
   };
 
   const openCreateFilterPanel = () => {
@@ -92,6 +107,7 @@ const AdvancedFiltersNew = ({
     setCurrentFilter(null);
     setPanelMode("create");
     setOptionsSearchText("");
+    setPanelSelectedOptions({});
   };
 
   const openEditFilterPanel = (item, index) => {
@@ -117,9 +133,9 @@ const AdvancedFiltersNew = ({
 
       const displayValue = String(item.value ?? "")
         .split(STRING_SEPARATOR)
-        .map((token) => {
-          const normalizedToken = String(token).trim();
-          return valueMap[normalizedToken] ?? normalizedToken;
+        .map((item) => {
+          const normalizedItem = String(item).trim();
+          return valueMap[normalizedItem] ?? normalizedItem;
         })
         .filter(Boolean)
         .join(STRING_SEPARATOR);
@@ -181,6 +197,7 @@ const AdvancedFiltersNew = ({
           hierarchyData: hierarchy,
           publishers,
           product: currentProduct,
+          selectedFilterValues: effectiveFilterValues,
         });
         setSuggestions(suggestionsFromApi);
       } catch (error) {
@@ -203,6 +220,7 @@ const AdvancedFiltersNew = ({
     optionsSearchText,
     JSON.stringify(hierarchy),
     JSON.stringify(globalFilters),
+    JSON.stringify(effectiveFilterValues),
     currentFilter,
     currentProduct,
     fetchSuggestionsFromParent,
@@ -226,9 +244,9 @@ const AdvancedFiltersNew = ({
     if (MULTISELECT_FILTERS?.find((item) => item.name === filter.name)) {
       list = MULTISELECT_FILTERS.find((item) => item.name === filter.name).options;
     } else if (isJobFilter(filter) && !fetchSuggestionsFromParent) {
-      list = removeDuplicateOptions(jobSuggestions);
+      list = removeDuplicateAndNullOptions(jobSuggestions);
     } else {
-      list = removeDuplicateOptions(suggestions);
+      list = removeDuplicateAndNullOptions(suggestions);
     }
     if (!list?.length || !clickedLabel?.value?.trim()) return list;
     // Keeping the selected values at top for AutoCompleteSearch
@@ -294,6 +312,7 @@ const AdvancedFiltersNew = ({
             isJobSuggestionsLoading={isJobSuggestionsLoading}
             onOptionsSearchChange={setOptionsSearchText}
             onFilterSelect={setCurrentFilter}
+            onSelectedOptionsChange={setPanelSelectedOptions}
             onApply={(payloads) => handleFilterOptionsSelection(payloads)}
             disabled={disabled}
           />
@@ -312,7 +331,6 @@ const AdvancedFiltersNew = ({
             onClose={closePanels}
             onSubmit={(payload) => handleFilterOptionsSelection([payload])}
             onTextChange={setOptionsSearchText}
-            onSelect={() => {}}
             style={{ left: `${getPanelPosition(containerRef, clickedLabelIndex).left}px` }}
             data-filter-panel
           />
