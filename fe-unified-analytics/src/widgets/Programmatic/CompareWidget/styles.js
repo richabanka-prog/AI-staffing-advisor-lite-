@@ -48,11 +48,11 @@ export const Label = styled.label`
   font-weight: 400;
   font-size: 0.8rem;
   gap: 0.5rem;
-  text-transform: lowercase;
+  /* text-transform: lowercase;
 
   &:first-letter {
     text-transform: uppercase;
-  }
+  } */
 `;
 export const Legend = styled.span`
   display: flex;
