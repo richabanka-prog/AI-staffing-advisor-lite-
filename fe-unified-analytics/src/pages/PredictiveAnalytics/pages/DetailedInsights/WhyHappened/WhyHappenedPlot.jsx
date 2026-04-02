@@ -75,12 +75,10 @@ const RECRUITER_CHART_TITLE_MAP = {
 const RECRUITER_CHART_DESCRIPTION_MAP = {
   high_withdrawal:
     "This chart compares the average withdrawal rate percentage with the current order.",
-  low_salary:
-    "The sourcing benchmark marks the benchmark salary. Orders below this line are flagged unfocused.",
-  low_pipeline:
-    "The sourcing benchmark marks the benchmark pipeline density level. Orders below this line are flagged unfocused.",
+  low_salary: "The chart shows how  time to fill varies with the salary of the orders.'",
+  low_pipeline: "The chart shows how  time to fill varies with pipeline density of the orders.",
   untouched_order:
-    "The sourcing benchmark marks the benchmark candidates. Orders are plotted by candidates in funnel vs time to fill.",
+    "Orders with zero candidates in the funnel, segmented by how long the job has been open.",
 };
 
 const WhyHappenedPlot = ({ whyKey, plotData, isLoading, personaType = "ta_lead" }) => {

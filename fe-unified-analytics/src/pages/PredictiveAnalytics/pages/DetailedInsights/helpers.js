@@ -16,8 +16,11 @@ const REALLOCATION_RECOMMENDATIONS_WIDGET_IDENTIFIER =
 
 export const getDetailedInsightsTableWidgetId = (widgets) => {
   return (
-    widgets?.find((item) => item?.widgetId.startsWith(DETAILED_INSIGHTS_TABLE_WIDGET_IDENTIFIER))
-      ?.widgetId || ""
+    widgets?.find(
+      (item) =>
+        item?.widgetId.startsWith(DETAILED_INSIGHTS_TABLE_WIDGET_IDENTIFIER) &&
+        !item?.widgetId.startsWith(DETAILED_INSIGHTS_TABLE_REPORTS_WIDGET_IDENTIFIER)
+    )?.widgetId || ""
   );
 };
 

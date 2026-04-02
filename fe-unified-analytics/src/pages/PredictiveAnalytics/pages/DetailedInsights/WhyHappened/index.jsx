@@ -35,6 +35,7 @@ import {
   RecCardTitle,
   RecCardDescription,
 } from "./styles";
+import MagicAiIcon from "../../../components/MagicAiIcon";
 
 // Format why_key into a readable focus area label
 const formatWhyKeyLabel = (whyKey) => {
@@ -48,7 +49,6 @@ const WhyHappenedSection = ({
   insightId,
   personaType = "ta_lead",
 }) => {
-  const [selectedIndex, setSelectedIndex] = useState(0);
   const [showAllRecs, setShowAllRecs] = useState(false);
 
   const { globalFilters } = useGlobalFiltersStore(
@@ -56,6 +56,17 @@ const WhyHappenedSection = ({
   );
 
   const widgetMap = personaType === "recruiter" ? RECRUITER_WHY_KEY_WIDGET_MAP : WHY_KEY_WIDGET_MAP;
+
+  const defaultSelectedIndex = useMemo(() => {
+    if (!whyHappenedV2?.length || !recommendations?.length) return 0;
+    const idx = whyHappenedV2.findIndex(
+      (item) =>
+        recommendations.some((rec) => rec.why_key === item.why_key) || !!widgetMap[item.why_key]
+    );
+    return idx >= 0 ? idx : 0;
+  }, [whyHappenedV2, recommendations, widgetMap]);
+
+  const [selectedIndex, setSelectedIndex] = useState(defaultSelectedIndex);
 
   const selectedItem = whyHappenedV2?.[selectedIndex] || null;
   const selectedWhyKey = selectedItem?.why_key;
@@ -107,6 +118,8 @@ const WhyHappenedSection = ({
   );
 
   const handleCardClick = (index) => {
+    const item = whyHappenedV2?.[index];
+    if (!getRecCountForItem(item) && !widgetMap[item?.why_key]) return;
     setSelectedIndex(index);
     setShowAllRecs(false);
   };
@@ -124,36 +137,40 @@ const WhyHappenedSection = ({
       {/* Left Panel: Why it happened cards */}
       <LeftPanel>
         <LeftPanelHeader>Why it happened({whyHappenedV2.length})</LeftPanelHeader>
-        {whyHappenedV2.map((item, idx) => (
-          <WhyCard
-            key={idx}
-            $isSelected={idx === selectedIndex}
-            onClick={() => handleCardClick(idx)}
-          >
-            {idx === selectedIndex && (
-              <SelectedIndicator>
-                <CheckIcon sx={{ fontSize: 12 }} />
-              </SelectedIndicator>
-            )}
-            <Typography variant="body2Medium" color="text.main">
-              {formatWhyKeyLabel(item.why_key)}
-            </Typography>
-            <Typography variant="body1Regular" color="text.darker">
-              {item.text}
-            </Typography>
-            {getRecCountForItem(item) > 0 && (
-              <WhyCardRecSection>
-                <WhyCardRecLink>
-                  <Typography variant="body1Medium" color="primary.main">
-                    {getRecCountForItem(item)} Recommendation
-                    {getRecCountForItem(item) !== 1 ? "s" : ""}
-                  </Typography>
-                  <ChevronRightIcon sx={{ fontSize: 14, color: "primary.main" }} />
-                </WhyCardRecLink>
-              </WhyCardRecSection>
-            )}
-          </WhyCard>
-        ))}
+        {whyHappenedV2.map((item, idx) => {
+          const hasContent = getRecCountForItem(item) > 0 || !!widgetMap[item?.why_key];
+          return (
+            <WhyCard
+              key={idx}
+              $isSelected={idx === selectedIndex}
+              onClick={() => handleCardClick(idx)}
+              style={!hasContent ? { opacity: 0.6, cursor: "default" } : {}}
+            >
+              {idx === selectedIndex && (
+                <SelectedIndicator>
+                  <CheckIcon sx={{ fontSize: 12 }} />
+                </SelectedIndicator>
+              )}
+              <Typography variant="body2Medium" color="text.main">
+                {formatWhyKeyLabel(item.why_key)}
+              </Typography>
+              <Typography variant="body1Regular" color="text.darker">
+                {item.text}
+              </Typography>
+              {getRecCountForItem(item) > 0 && (
+                <WhyCardRecSection>
+                  <WhyCardRecLink>
+                    <Typography variant="body1Medium" color="primary.main">
+                      {getRecCountForItem(item)} Recommendation
+                      {getRecCountForItem(item) !== 1 ? "s" : ""}
+                    </Typography>
+                    <ChevronRightIcon sx={{ fontSize: 14, color: "primary.main" }} />
+                  </WhyCardRecLink>
+                </WhyCardRecSection>
+              )}
+            </WhyCard>
+          );
+        })}
       </LeftPanel>
 
       {/* Right Panel: Analysis & Recommendations */}
@@ -161,7 +178,8 @@ const WhyHappenedSection = ({
         <RightPanelTopSection>
           <RightPanelHeader>
             <RightPanelTitle>
-              <Icon name="ai" style={{ fontSize: 16 }} />
+              {/* <Icon name="ai" style={{ fontSize: 16 }} /> */}
+              <MagicAiIcon width={16} height={24} />
               <Typography variant="subtitle2SemiBold" color="text.darker">
                 {showAllRecs
                   ? `All recommendations (${recommendations?.length || 0})`

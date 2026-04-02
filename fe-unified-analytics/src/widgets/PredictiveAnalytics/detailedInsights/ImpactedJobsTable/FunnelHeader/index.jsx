@@ -3,8 +3,8 @@ import { HeaderContainer, HeaderTitle, HeaderTitleRow, Dropdown, DropdownItem } 
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 
 const FUNNEL_OPTIONS = [
-  { label: "Original", value: false },
-  { label: "Missed Events", value: true },
+  { label: "Show original events", value: false },
+  { label: "Show missed events", value: true },
 ];
 
 const FunnelHeader = ({ onToggleBackfill, showBackfill, header }) => {

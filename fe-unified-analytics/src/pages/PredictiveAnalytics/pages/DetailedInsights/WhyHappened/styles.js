@@ -157,7 +157,6 @@ export const LegendBullet = styled.div`
   height: 10px;
   border-radius: 50%;
   background-color: ${(props) => props.color};
-  opacity: 0.7;
 `;
 
 export const LegendDash = styled.div`
@@ -216,7 +215,7 @@ export const StatValue = styled.div`
 export const StatSubtext = styled.div`
   font-size: 11px;
   font-weight: 400;
-  color: #a0aec0;
+  color: #718096;
 `;
 
 // ── Recommendation cards within right panel ──

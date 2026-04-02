@@ -205,7 +205,7 @@ const ImpactedJobs = ({
     <ImpactedJobsContainer>
       <Header>
         <TitleContainer>
-          <Title text={config?.title || "Impacted jobs table"} />
+          <Title text={config?.title || "Impacted order table"} />
           <Box
             sx={{
               display: "flex",

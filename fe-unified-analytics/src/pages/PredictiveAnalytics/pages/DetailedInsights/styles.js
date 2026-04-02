@@ -234,7 +234,8 @@ export const OrderHighlightsContainer = styled.div`
   align-items: center;
   gap: 8px;
   padding: 12px 16px;
-  background: linear-gradient(0deg, #e8eaf66e, #e8eaf66e), #ffffff;
+  background: #e8eaf6;
+  // background: linear-gradient(0deg, #e8eaf66e, #e8eaf66e), #ffffff;
   border-radius: 7px;
 `;
 

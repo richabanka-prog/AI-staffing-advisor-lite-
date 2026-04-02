@@ -129,7 +129,7 @@ const COLUMNS = [
   { name: "Location", key: "Order Location", size: 250 },
   { name: "Spend", key: "Total Spend", size: 100 },
   { name: "Campaign", key: "Campaign Name", size: 150 },
-  { name: "Country", key: "Country", size: 150 },
+  { name: "Country", key: "Order Country", size: 150 },
   { name: "Total hires", key: "total_hires", size: 120 },
 ];
 
@@ -150,7 +150,7 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
         { name: "Region", key: "Region", size: 100 },
         { name: "Branch", key: "Branch", size: 100 },
         { name: "Sub brand", key: "Subbrand", size: 100 },
-        { name: "Country", key: "Country", size: 150 },
+        { name: "Country", key: "Order Country", size: 150 },
       ],
     },
     {
@@ -389,16 +389,37 @@ export const getColumnsFromSelections = ({
           : "N/A";
         return (
           <JobTitle>
-            <OrderLink
-              onClick={(e) => {
-                e.stopPropagation();
-                if (onOrderClick) {
-                  onOrderClick(row);
-                }
+            <Tooltip
+              title={row["Order Title"] || ""}
+              arrow
+              placement="top"
+              componentsProps={{
+                tooltip: {
+                  sx: {
+                    backgroundColor: "#FFFFFF",
+                    color: "text.main",
+                    fontSize: "12px",
+                    fontWeight: 400,
+                    border: "1px solid #E2E8F0",
+                    "& .MuiTooltip-arrow": {
+                      color: "#FFFFFF",
+                      "&::before": { border: "1px solid #E2E8F0" },
+                    },
+                  },
+                },
               }}
             >
-              {row["Order Title"]}
-            </OrderLink>
+              <OrderLink
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (onOrderClick) {
+                    onOrderClick(row);
+                  }
+                }}
+              >
+                {row["Order Title"]}
+              </OrderLink>
+            </Tooltip>
             <OrderSubRow>
               <JobTitleSubText>
                 {categoryLabel} &bull; {orderId}

@@ -7,35 +7,40 @@ export const constructLowPipelineChart = (data) => {
   if (!data?.length) return null;
   const benchmarkLine = data[0]?.benchmark_pipeline_density;
 
-  // Compute axis ranges
-  const maxPipeline = Math.max(...data.map((d) => d.pipeline_density || 0));
-  const xMax = Math.ceil(maxPipeline / 10) * 10 + 5;
+  // Compute axis ranges — scale dynamically based on data values
+  const maxPipeline = Math.max(...data.map((d) => d.pipeline_density || 0), benchmarkLine || 0);
+  const xMax =
+    maxPipeline <= 1
+      ? Math.ceil(maxPipeline * 10) / 10 + 0.2
+      : maxPipeline <= 10
+        ? Math.ceil(maxPipeline) + 1
+        : Math.ceil(maxPipeline / 10) * 10 + 5;
   const maxTtf = Math.max(...data.map((d) => d.ttf || 0));
   const yMax = Math.ceil(maxTtf / 10) * 10 + 10;
 
   const series = [
     {
       name: "All orders",
+      color: "#303F9F",
       data: data
         .filter((d) => d["is_affected_order (Yes / No)"] !== "Yes")
         .map((d) => ({
-          x: d.pipeline_density,
+          x: parseFloat((d.pipeline_density || 0).toFixed(2)),
           y: Math.round(d.ttf),
           orderId: d.order_id,
-          color: "#303F9F",
           marker: { radius: 5 },
         })),
       marker: { symbol: "circle" },
     },
     {
       name: "Low pipeline density (affected)",
+      color: "#FB5C5B",
       data: data
         .filter((d) => d["is_affected_order (Yes / No)"] === "Yes")
         .map((d) => ({
-          x: d.pipeline_density,
+          x: parseFloat((d.pipeline_density || 0).toFixed(2)),
           y: Math.round(d.ttf),
           orderId: d.order_id,
-          color: "#FB5C5B",
           marker: { radius: 5 },
         })),
       marker: { symbol: "circle" },
@@ -47,16 +52,13 @@ export const constructLowPipelineChart = (data) => {
     title: { text: "" },
     xAxis: {
       title: {
-        text: "Pipeline density (candidates in funnel per open position)",
+        text: "Pipeline density (candidates in funnel per day)",
         style: { fontSize: "12px", fontWeight: "400", color: "#718096" },
       },
       min: 0,
-      max: xMax,
-      tickInterval: 10,
+      tickInterval: xMax <= 1 ? 0.1 : xMax <= 5 ? 0.5 : xMax <= 20 ? 2 : 5,
       labels: {
-        formatter: function () {
-          return `${this.value}d`;
-        },
+        format: "{value}",
         style: { fontSize: "11px", color: "#718096" },
       },
       lineColor: "rgba(0, 0, 0, 0.12)",
@@ -73,7 +75,7 @@ export const constructLowPipelineChart = (data) => {
                 width: 2,
                 zIndex: 3,
                 label: {
-                  text: `Benchmark\n${benchmarkLine} candidates/ positions`,
+                  text: `Benchmark\n${Number(benchmarkLine).toFixed(2)} candidates/ day`,
                   align: "left",
                   x: 5,
                   verticalAlign: "top",
@@ -129,7 +131,7 @@ export const constructLowPipelineChart = (data) => {
           <ChartTooltip
             title={`Order: ${this.point.orderId}`}
             multiSeriesList={[
-              { label: "Pipeline density", value: this.x },
+              { label: "Pipeline density", value: this.x?.toFixed(2) },
               { label: "Time to fill", value: `${Math.round(this.y)}d` },
             ]}
           />
@@ -150,7 +152,7 @@ export const constructLowPipelineChart = (data) => {
 };
 
 export const LOW_PIPELINE_LEGENDS = [
-  { label: "All orders", color: "#303F9F" },
+  { label: "Benchmark orders", color: "#303F9F" },
   { label: "Low pipeline density (affected)", color: "#FB5C5B" },
   { label: "Benchmark pipeline density", color: "#4CAF50", type: "line" },
 ];
@@ -174,7 +176,7 @@ export const LOW_PIPELINE_STATS = (data) => {
     {
       label: "Below benchmark",
       value: belowCount,
-      subtext: `Open with pipeline density < ${benchmarkLine} benchmark`,
+      subtext: `Open with pipeline density ${Number(benchmarkLine).toFixed(2)} benchmark`,
     },
     {
       label: "Avg ttf (stale)",
@@ -201,26 +203,26 @@ export const constructStaleOrdersChart = (data) => {
   const series = [
     {
       name: "All orders",
+      color: "#303F9F",
       data: data
         .filter((d) => d["is_affected_order (Yes / No)"] !== "Yes")
         .map((d) => ({
           x: d.days_open,
           y: Math.round(d.ttf),
           orderId: d.order_id,
-          color: "#303F9F",
           marker: { radius: 5 },
         })),
       marker: { symbol: "circle" },
     },
     {
       name: "Stale orders (affected)",
+      color: "#FB5C5B",
       data: data
         .filter((d) => d["is_affected_order (Yes / No)"] === "Yes")
         .map((d) => ({
           x: d.days_open,
           y: Math.round(d.ttf),
           orderId: d.order_id,
-          color: "#FB5C5B",
           marker: { radius: 5 },
         })),
       marker: { symbol: "circle" },
@@ -259,7 +261,7 @@ export const constructStaleOrdersChart = (data) => {
             text: "Stale threshold",
             align: "center",
             verticalAlign: "top",
-            y: -5,
+            y: 50,
             style: { fontSize: "11px", fontWeight: "500", color: "#FB5C5B" },
           },
         },
@@ -322,7 +324,10 @@ export const STALE_ORDERS_STATS = (data) => {
   const staleCount = staleOrders.length;
   const staleThreshold = data[0]?.stale_threshold || 180;
   const nonStaleOrders = data.filter((d) => d["is_affected_order (Yes / No)"] !== "Yes");
-  const avgTtf = nonStaleOrders.length
+  const staleAvgTtf = staleOrders.length
+    ? Math.round(staleOrders.reduce((sum, d) => sum + (d.ttf || 0), 0) / staleOrders.length)
+    : 0;
+  const nonStaleAvgTtf = nonStaleOrders.length
     ? Math.round(nonStaleOrders.reduce((sum, d) => sum + (d.ttf || 0), 0) / nonStaleOrders.length)
     : 0;
 
@@ -339,8 +344,8 @@ export const STALE_ORDERS_STATS = (data) => {
     },
     {
       label: "Avg ttf (stale)",
-      value: `${avgTtf}d`,
-      subtext: "vs. 2x'd avg for all other orders",
+      value: `${staleAvgTtf}d`,
+      subtext: `vs. ${nonStaleAvgTtf}d avg for non-stale orders`,
     },
   ];
 };
@@ -354,26 +359,26 @@ export const constructLowSalaryChart = (data) => {
   const series = [
     {
       name: "Affected orders",
+      color: "#FB5C5B",
       data: data
         .filter((d) => d["is_affected_order (Yes / No)"] === "Yes")
         .map((d) => ({
           x: d.salary,
           y: d.ttf,
           orderId: d["Order ID"],
-          color: "#FB5C5B",
           marker: { radius: 6 },
         })),
       marker: { symbol: "circle" },
     },
     {
       name: "Other orders",
+      color: "#A0AEC0",
       data: data
         .filter((d) => d["is_affected_order (Yes / No)"] !== "Yes")
         .map((d) => ({
           x: d.salary,
           y: d.ttf,
           orderId: d["Order ID"],
-          color: "#A0AEC0",
           marker: { radius: 6 },
         })),
       marker: { symbol: "circle" },
@@ -393,7 +398,23 @@ export const constructLowSalaryChart = (data) => {
       tickLength: 0,
       plotLines:
         benchmarkSalary != null
-          ? [{ color: "#7681E8", dashStyle: "ShortDash", value: benchmarkSalary, width: 2 }]
+          ? [
+              {
+                color: "#7681E8",
+                dashStyle: "ShortDash",
+                value: benchmarkSalary,
+                width: 2,
+                zIndex: 3,
+                label: {
+                  text: `Benchmark: $${Number(benchmarkSalary).toLocaleString()}`,
+                  align: "left",
+                  x: 5,
+                  verticalAlign: "top",
+                  y: -5,
+                  style: { fontSize: "11px", fontWeight: "500", color: "#7681E8" },
+                },
+              },
+            ]
           : [],
     },
     yAxis: {
@@ -656,7 +677,7 @@ export const constructRecruiterHighWithdrawalChart = (data) => {
       width: 2,
       zIndex: 5,
       label: {
-        text: `benchmark withdrawal: ${Math.round(benchmarkPct)}%`,
+        text: `Benchmark withdrawal: ${Math.round(benchmarkPct)}%`,
         align: "left",
         x: 4,
         y: 15,
@@ -758,8 +779,8 @@ export const constructRecruiterHighWithdrawalChart = (data) => {
 
 export const RECRUITER_HIGH_WITHDRAWAL_LEGENDS = [
   { label: "No. of orders", color: "#6E78D9" },
-  { label: "benchmark withdrawal", color: "#283593", type: "line" },
-  { label: "Current order", color: "#FB5C5B", type: "line" },
+  { label: "Benchmark withdrawal", color: "#283593", type: "line" },
+  { label: "This order", color: "#FB5C5B", type: "line" },
 ];
 
 // ── Recruiter Low Salary: Scatter (salary vs TTF, highlight current order) ──
@@ -784,22 +805,22 @@ export const constructRecruiterLowSalaryChart = (data) => {
   const series = [
     {
       name: "This order",
+      color: "#FB5C5B",
       data: currentOrder.map((d) => ({
         x: d.salary,
         y: d.ttf,
         orderId: d.order_id || d["Order ID"],
-        color: "#FB5C5B",
         marker: { radius: 8 },
       })),
       marker: { symbol: "circle" },
     },
     {
       name: "Other orders",
+      color: "#A0AEC0",
       data: otherOrders.map((d) => ({
         x: d.salary,
         y: d.ttf,
         orderId: d.order_id || d["Order ID"],
-        color: "#A0AEC0",
         marker: { radius: 6 },
       })),
       marker: { symbol: "circle" },
@@ -819,7 +840,23 @@ export const constructRecruiterLowSalaryChart = (data) => {
       tickLength: 0,
       plotLines:
         benchmarkSalary != null
-          ? [{ color: "#7681E8", dashStyle: "ShortDash", value: benchmarkSalary, width: 2 }]
+          ? [
+              {
+                color: "#7681E8",
+                dashStyle: "ShortDash",
+                value: benchmarkSalary,
+                width: 2,
+                zIndex: 3,
+                label: {
+                  text: `Benchmark: ${Number(benchmarkSalary).toLocaleString()}`,
+                  align: "left",
+                  x: 5,
+                  verticalAlign: "top",
+                  y: -5,
+                  style: { fontSize: "11px", fontWeight: "500", color: "#7681E8" },
+                },
+              },
+            ]
           : [],
     },
     yAxis: {
@@ -870,37 +907,40 @@ export const constructRecruiterLowPipelineChart = (data) => {
   if (!data?.length) return null;
   const benchmarkPipeline = data[0]?.benchmark_pipeline_density;
 
-  const currentOrder = data.filter(
-    (d) => d.is_current_order === true || d.is_current_order === "Yes"
-  );
-  const otherOrders = data.filter(
-    (d) => d.is_current_order !== true && d.is_current_order !== "Yes"
-  );
+  const isCurrentOrder = (d) =>
+    d.is_current_order === true ||
+    d.is_current_order === "Yes" ||
+    d["is_affected_order (Yes / No)"] === "Yes";
+  const currentOrder = data.filter(isCurrentOrder);
+  const otherOrders = data.filter((d) => !isCurrentOrder(d));
 
   const series = [
     {
       name: "This order",
+      color: "#FB5C5B",
       data: currentOrder.map((d) => ({
-        x: d.pipeline_density,
-        y: d.ttf,
+        x: d.pipeline_density || 0,
+        y: Math.round(d.ttf || 0),
         orderId: d.order_id,
-        color: "#FB5C5B",
         marker: { radius: 8 },
       })),
       marker: { symbol: "circle" },
     },
     {
       name: "Other orders",
+      color: "#A0AEC0",
       data: otherOrders.map((d) => ({
-        x: d.pipeline_density,
-        y: d.ttf,
+        x: d.pipeline_density || 0,
+        y: Math.round(d.ttf || 0),
         orderId: d.order_id,
-        color: "#A0AEC0",
         marker: { radius: 6 },
       })),
       marker: { symbol: "circle" },
     },
   ];
+
+  const allPipelineValues = data.map((d) => d.pipeline_density || 0);
+  const maxPipeline = Math.max(...allPipelineValues, benchmarkPipeline || 0);
 
   return {
     chart: { type: "scatter", height: 300, backgroundColor: "transparent" },
@@ -910,21 +950,61 @@ export const constructRecruiterLowPipelineChart = (data) => {
         text: "Pipeline density (candidates/day)",
         style: { fontSize: "12px", fontWeight: "400", color: "#718096" },
       },
+      min: 0,
+      labels: {
+        format: "{value}",
+        style: { fontSize: "11px", color: "#718096" },
+      },
+      tickInterval:
+        maxPipeline <= 0.01
+          ? 0.001
+          : maxPipeline <= 0.1
+            ? 0.01
+            : maxPipeline <= 1
+              ? 0.1
+              : maxPipeline <= 5
+                ? 0.5
+                : 2,
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
       tickLength: 0,
       plotLines:
         benchmarkPipeline != null
-          ? [{ color: "#7681E8", dashStyle: "ShortDash", value: benchmarkPipeline, width: 2 }]
+          ? [
+              {
+                color: "#7681E8",
+                dashStyle: "ShortDash",
+                value: benchmarkPipeline,
+                width: 2,
+                zIndex: 3,
+                label: {
+                  text: `Benchmark\n${benchmarkPipeline?.toFixed(4)}`,
+                  align: "left",
+                  x: 5,
+                  verticalAlign: "top",
+                  y: 10,
+                  style: { fontSize: "11px", fontWeight: "500", color: "#7681E8" },
+                },
+              },
+            ]
           : [],
     },
     yAxis: {
       title: {
         text: "Time to fill (days)",
         style: { fontSize: "12px", fontWeight: "400", color: "#718096" },
+        rotation: 270,
+      },
+      min: 0,
+      labels: {
+        formatter: function () {
+          return `${this.value}d`;
+        },
+        style: { fontSize: "11px", color: "#718096" },
       },
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
+      gridLineColor: "rgba(0, 0, 0, 0.06)",
     },
     tooltip: {
       useHTML: true,
@@ -935,7 +1015,7 @@ export const constructRecruiterLowPipelineChart = (data) => {
             title={`Order: ${this.point.orderId}`}
             multiSeriesList={[
               { label: "Pipeline density", value: this.x?.toFixed(4) },
-              { label: "Time to fill", value: `${Math.round(this.y)} days` },
+              { label: "Time to fill", value: `${Math.round(this.y)}d` },
             ]}
           />
         );
@@ -945,7 +1025,7 @@ export const constructRecruiterLowPipelineChart = (data) => {
       scatter: {
         marker: { symbol: "circle", states: { hover: { enabled: true } } },
         states: { inactive: { enabled: false } },
-        jitter: { x: 0.005 },
+        jitter: { x: maxPipeline * 0.02 },
       },
     },
     series,
@@ -976,22 +1056,22 @@ export const constructRecruiterUntouchedOrderChart = (data) => {
   const series = [
     {
       name: "This order",
+      color: "#FB5C5B",
       data: currentOrder.map((d) => ({
         x: d.candidates_in_funnel || d.total_candidates,
         y: d.ttf,
         orderId: d.order_id,
-        color: "#FB5C5B",
         marker: { radius: 8 },
       })),
       marker: { symbol: "circle" },
     },
     {
       name: "Other orders",
+      color: "#A0AEC0",
       data: otherOrders.map((d) => ({
         x: d.candidates_in_funnel || d.total_candidates,
         y: d.ttf,
         orderId: d.order_id,
-        color: "#A0AEC0",
         marker: { radius: 6 },
       })),
       marker: { symbol: "circle" },
