@@ -414,10 +414,6 @@ export const EXPANSIONS_DIMENSION_GROUPS = [
 
 export const EVENT_DIMENSION_GROUPS = [
   {
-    title: "Client",
-    options: [{ name: "Client name", key: "Client name" }],
-  },
-  {
     title: "Job",
     options: [
       { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber" },
