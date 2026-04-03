@@ -381,7 +381,7 @@ export const removeDuplicateAndNullOptions = (array) => {
     const key =
       typeof item === "object" && item !== null ? (item?.value ?? item?.name ?? item) : item;
     if (key == null) return false;
-    const keyStr = String(key);
+    const keyStr = String(key).trim().toLowerCase();
     if (keyStr === "") return false;
     if (seen.has(keyStr)) return false;
     seen.add(keyStr);

@@ -5,7 +5,6 @@ import { FilterLabelContainer, Text, RemoveContainer } from "./styles";
 import Tooltip from "../Tooltip";
 import Icon from "../Icon";
 import { STRING_SEPARATOR } from "../../../constants/AppConstants";
-
 const FilterLabel = ({ label, text, disabled, onClick, onRemove }) => {
   const [isHovering, toggleHovering] = useState(false);
 
