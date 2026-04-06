@@ -35,8 +35,17 @@ const DataTable = ({
   tableAdditionalWidth = 0,
   isLoading = false,
   emptyStateWithSVG = false,
+  onSortingChange: onSortingChangeProp,
 }) => {
   const [sorting, setSorting] = useState([]);
+
+  const handleSortingChange = (updater) => {
+    setSorting((prev) => {
+      const next = typeof updater === "function" ? updater(prev) : updater;
+      if (onSortingChangeProp) onSortingChangeProp(next);
+      return next;
+    });
+  };
 
   const columns = useMemo(() => {
     if (!!pinnedColumns?.length) {
@@ -64,7 +73,7 @@ const DataTable = ({
         pageIndex: page - 1,
       },
     },
-    onSortingChange: setSorting,
+    onSortingChange: handleSortingChange,
     sortingFns: {
       dateSortingFn: (rowA, rowB, columnId) => {
         const { key, sortType } = JSON.parse(columnId);

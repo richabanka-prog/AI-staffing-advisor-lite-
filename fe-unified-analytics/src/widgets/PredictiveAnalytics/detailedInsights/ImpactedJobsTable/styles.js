@@ -190,7 +190,7 @@ export const SubHeaderContainer = styled.div`
   width: 100%;
 
   ${SearchBoxContainer} {
-    flex: 0 0 auto;
+    flex: 1 1 auto;
   }
 `;
 

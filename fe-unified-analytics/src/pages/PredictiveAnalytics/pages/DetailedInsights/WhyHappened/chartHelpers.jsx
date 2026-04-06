@@ -28,6 +28,7 @@ export const constructLowPipelineChart = (data) => {
           x: parseFloat((d.pipeline_density || 0).toFixed(2)),
           y: Math.round(d.ttf),
           orderId: d.order_id,
+          rawPipelineDensity: d.pipeline_density || 0,
           marker: { radius: 5 },
         })),
       marker: { symbol: "circle" },
@@ -41,6 +42,7 @@ export const constructLowPipelineChart = (data) => {
           x: parseFloat((d.pipeline_density || 0).toFixed(2)),
           y: Math.round(d.ttf),
           orderId: d.order_id,
+          rawPipelineDensity: d.pipeline_density || 0,
           marker: { radius: 5 },
         })),
       marker: { symbol: "circle" },
@@ -58,7 +60,9 @@ export const constructLowPipelineChart = (data) => {
       min: 0,
       tickInterval: xMax <= 1 ? 0.1 : xMax <= 5 ? 0.5 : xMax <= 20 ? 2 : 5,
       labels: {
-        format: "{value}",
+        formatter: function () {
+          return parseFloat(this.value.toFixed(2));
+        },
         style: { fontSize: "11px", color: "#718096" },
       },
       lineColor: "rgba(0, 0, 0, 0.12)",
@@ -127,11 +131,13 @@ export const constructLowPipelineChart = (data) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
+        const raw = this.point.rawPipelineDensity;
+        const pipelineDisplay = raw > 0 && raw < 0.01 ? "~0" : this.x?.toFixed(2);
         return renderToStaticMarkup(
           <ChartTooltip
             title={`Order: ${this.point.orderId}`}
             multiSeriesList={[
-              { label: "Pipeline density", value: this.x?.toFixed(2) },
+              { label: "Pipeline density", value: pipelineDisplay },
               { label: "Time to fill", value: `${Math.round(this.y)}d` },
             ]}
           />
@@ -919,9 +925,10 @@ export const constructRecruiterLowPipelineChart = (data) => {
       name: "This order",
       color: "#FB5C5B",
       data: currentOrder.map((d) => ({
-        x: d.pipeline_density || 0,
+        x: parseFloat((d.pipeline_density || 0).toFixed(2)),
         y: Math.round(d.ttf || 0),
         orderId: d.order_id,
+        rawPipelineDensity: d.pipeline_density || 0,
         marker: { radius: 8 },
       })),
       marker: { symbol: "circle" },
@@ -930,9 +937,10 @@ export const constructRecruiterLowPipelineChart = (data) => {
       name: "Other orders",
       color: "#A0AEC0",
       data: otherOrders.map((d) => ({
-        x: d.pipeline_density || 0,
+        x: parseFloat((d.pipeline_density || 0).toFixed(2)),
         y: Math.round(d.ttf || 0),
         orderId: d.order_id,
+        rawPipelineDensity: d.pipeline_density || 0,
         marker: { radius: 6 },
       })),
       marker: { symbol: "circle" },
@@ -952,7 +960,9 @@ export const constructRecruiterLowPipelineChart = (data) => {
       },
       min: 0,
       labels: {
-        format: "{value}",
+        formatter: function () {
+          return parseFloat(this.value.toFixed(2));
+        },
         style: { fontSize: "11px", color: "#718096" },
       },
       tickInterval:
@@ -978,7 +988,7 @@ export const constructRecruiterLowPipelineChart = (data) => {
                 width: 2,
                 zIndex: 3,
                 label: {
-                  text: `Benchmark\n${benchmarkPipeline?.toFixed(4)}`,
+                  text: `Benchmark\n${benchmarkPipeline?.toFixed(2)}`,
                   align: "left",
                   x: 5,
                   verticalAlign: "top",
@@ -1010,11 +1020,13 @@ export const constructRecruiterLowPipelineChart = (data) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
+        const raw = this.point.rawPipelineDensity;
+        const pipelineDisplay = raw > 0 && raw < 0.01 ? "~0" : this.x?.toFixed(2);
         return renderToStaticMarkup(
           <ChartTooltip
             title={`Order: ${this.point.orderId}`}
             multiSeriesList={[
-              { label: "Pipeline density", value: this.x?.toFixed(4) },
+              { label: "Pipeline density", value: pipelineDisplay },
               { label: "Time to fill", value: `${Math.round(this.y)}d` },
             ]}
           />

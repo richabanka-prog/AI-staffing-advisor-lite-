@@ -105,6 +105,16 @@ export const parseIssues = (issuesValue) => {
 
 const MAX_VISIBLE_ISSUES = 3;
 
+// Maps column display name → API sortBy value for server-side sorting
+export const SORTABLE_COLUMNS = {
+  "Days open": "daysOpen",
+  "Time to fill": "timeToFill",
+  "Fill probability": "fillProbability",
+  Spend: "spend",
+  "Total hires": "totalHires",
+  "Risk level": "risk",
+};
+
 const ADDITIONAL_FILTERS = [
   { globalKey: "sourceType", localKey: "sourceType" },
   { globalKey: "searchText", localKey: "searchFilter" },
@@ -308,6 +318,7 @@ export const getColumnsFromSelections = ({
           : col.name,
     accessorFn: (row) => row[col.key],
     id: JSON.stringify(col),
+    enableSorting: !!SORTABLE_COLUMNS[col.name],
     backgroundColor: "#FCFDFE",
     size: col.size || 150,
     cell: (cell) => {
@@ -503,21 +514,9 @@ export const getColumnsFromSelections = ({
       if (!formatted) return "N/A";
       return formatted;
     },
-    sortType: (rowA, rowB, columnId) => {
-      const a = rowA.original[columnId];
-      const b = rowB.original[columnId];
-
-      if (typeof a === "number" && typeof b === "number") {
-        return a - b;
-      }
-
-      if (typeof a === "string" && typeof b === "string") {
-        return a.localeCompare(b);
-      }
-
-      return 0;
-    },
-    sortingFn: "alphanumeric",
+    ...(SORTABLE_COLUMNS[col.name] && {
+      sortingFn: "alphanumeric",
+    }),
   }));
 };
 
@@ -567,6 +566,8 @@ export const buildPayload = ({
   issuesFilter = [],
   pageNumber = 1,
   pageSize = 10,
+  sortBy = "",
+  sortOrder = "DESC",
   enabled = true,
 }) => {
   const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey;
@@ -600,11 +601,22 @@ export const buildPayload = ({
       ...(issuesFilterStr && { issuesFilter: issuesFilterStr }),
       pageNumber,
       pageSize,
+      ...(sortBy && { sortBy }),
+      ...(sortBy && { sortOrder }),
     },
   };
 
   return {
-    queryKey: [widgetId, filters, searchText, issuesFilterStr, pageNumber, pageSize],
+    queryKey: [
+      widgetId,
+      filters,
+      searchText,
+      issuesFilterStr,
+      pageNumber,
+      pageSize,
+      sortBy,
+      sortOrder,
+    ],
     payload,
     apiIdentifier: widgetId,
     enabled: !!enabled && !!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],

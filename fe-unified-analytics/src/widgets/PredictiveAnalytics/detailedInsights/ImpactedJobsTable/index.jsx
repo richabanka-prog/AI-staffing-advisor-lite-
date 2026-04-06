@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect, useRef } from "react";
+import React, { useMemo, useState, useEffect, useRef, useCallback } from "react";
 
 import {
   ImpactedJobsContainer,
@@ -30,6 +30,7 @@ import {
   JOB_FILTERS,
   parseColumnOrderByColumns,
   parsePinnedColumns,
+  SORTABLE_COLUMNS,
 } from "./helpers";
 import DownloadReport from "./DownloadReport";
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
@@ -64,6 +65,31 @@ const ImpactedJobs = ({
   const [selectedIssues, setSelectedIssues] = useState([]);
 
   const [debouncedSearchText, setDebouncedSearchText] = useState(searchedTableText || "");
+  const [sortBy, setSortBy] = useState("");
+  const [sortOrder, setSortOrder] = useState("DESC");
+
+  const handleSortingChange = useCallback((sortingState) => {
+    if (sortingState.length > 0) {
+      const { id, desc } = sortingState[0];
+      try {
+        const col = JSON.parse(id);
+        const apiSortKey = SORTABLE_COLUMNS[col.name];
+        if (apiSortKey) {
+          setSortBy(apiSortKey);
+          setSortOrder(desc ? "DESC" : "ASC");
+          setImpactedPage(1);
+          setAllOrdersPage(1);
+        }
+      } catch {
+        /* ignore parse errors */
+      }
+    } else {
+      setSortBy("");
+      setSortOrder("DESC");
+      setImpactedPage(1);
+      setAllOrdersPage(1);
+    }
+  }, []);
 
   const isImpactedSelected = selectedFilter?.key === "Impacted orders";
   const activePage = isImpactedSelected ? impactedPage : allOrdersPage;
@@ -104,6 +130,8 @@ const ImpactedJobs = ({
     buildPayload({
       widgetId,
       filters: { ...commonFilters, orderParam: "affected^_orders", pageNumber: impactedPage },
+      sortBy,
+      sortOrder,
     })
   );
 
@@ -115,6 +143,8 @@ const ImpactedJobs = ({
     buildPayload({
       widgetId,
       filters: { ...commonFilters, orderParam: "all^_orders", pageNumber: allOrdersPage },
+      sortBy,
+      sortOrder,
     })
   );
 
@@ -171,8 +201,10 @@ const ImpactedJobs = ({
         }),
       };
     }
-    const selectedDimensions = IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS.dimensions;
-    let selectedMetrics = IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS.metrics;
+    const selectedDimensions =
+      columnSelections.dimensions || IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS.dimensions;
+    let selectedMetrics =
+      columnSelections.metrics || IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS.metrics;
     return {
       dimensions: selectedDimensions,
       metrics: selectedMetrics,
@@ -205,7 +237,7 @@ const ImpactedJobs = ({
     <ImpactedJobsContainer>
       <Header>
         <TitleContainer>
-          <Title text={config?.title || "Impacted order table"} />
+          <Title text={config?.title || "Impacted orders table"} />
           <Box
             sx={{
               display: "flex",
@@ -283,6 +315,7 @@ const ImpactedJobs = ({
               isLoading={isTableLoading || isTableFetching}
               pinnedColumns={parsePinnedColumns(columnsSelected)}
               onPinnedColumnsChange={setPinnedColumns}
+              onSortingChange={handleSortingChange}
             />
           )}
         </TableContainer>
@@ -323,6 +356,7 @@ const ImpactedJobs = ({
             metrics={IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS.metrics}
             selections={columnsSelected}
             onSubmit={handleColumnSelection}
+            maxPinnedColumns={2}
             onClose={() => {
               toggleColumnSelection(false);
             }}

@@ -46,7 +46,10 @@ const Th = ({
         </HeaderContainer>
       )}
       {(optionsEnabled || sortingEnabled) && (
-        <OptionsContainer className={isLastHeaderColumn && "lastColumnOption"}>
+        <OptionsContainer
+          className={isLastHeaderColumn && "lastColumnOption"}
+          isSortActive={!!header.column.getIsSorted()}
+        >
           {optionsEnabled && (
             <ImageContainer
               active={isOptionsOpen}
@@ -57,7 +60,7 @@ const Th = ({
               <Icon name="three-dots" />
             </ImageContainer>
           )}
-          {sortingEnabled && (
+          {sortingEnabled && header.column.getCanSort() && (
             <ImageContainer
               sort={header.column.getIsSorted()}
               onClick={header.column.getToggleSortingHandler()}

@@ -55,13 +55,13 @@ const CHART_TITLE_MAP = {
 
 const CHART_DESCRIPTION_MAP = {
   low_pipeline_density:
-    "Each dot is one order. Orders below the benchmark pipeline density in red - scope includes all orders for the client / cost center / recruiter.",
+    "The chart shows how  time to fill varies with pipeline density of the orders.",
   missing_salaries: "Distribution of orders with and without salary specified.",
   stale_orders:
     "Each dot is one order. Stale orders (open beyond threshold) are flagged in red - scope includes all orders for this client/ cost center /recruiter.",
-  low_salaries: "Orders plotted by salary and time to fill. Benchmark salary is highlighted.",
+  low_salaries: "The chart shows how  time to fill varies with the salary of the orders.",
   untouched_orders:
-    "Percentage of orders with zero candidates vs orders with candidates, by days open range.",
+    "Orders with zero candidates in the funnel, segmented by how long the job has been open.",
 };
 
 // ── Recruiter chart titles & descriptions ──
@@ -69,13 +69,13 @@ const RECRUITER_CHART_TITLE_MAP = {
   high_withdrawal: "Withdrawal rate across orders",
   low_salary: "Salary vs. time to fill",
   low_pipeline: "Pipeline density vs. time to fill",
-  untouched_order: "Top candidates vs. time to fill",
+  untouched_order: "Untouched orders by days open",
 };
 
 const RECRUITER_CHART_DESCRIPTION_MAP = {
   high_withdrawal:
     "This chart compares the average withdrawal rate percentage with the current order.",
-  low_salary: "The chart shows how  time to fill varies with the salary of the orders.'",
+  low_salary: "The chart shows how  time to fill varies with the salary of the orders.",
   low_pipeline: "The chart shows how  time to fill varies with pipeline density of the orders.",
   untouched_order:
     "Orders with zero candidates in the funnel, segmented by how long the job has been open.",

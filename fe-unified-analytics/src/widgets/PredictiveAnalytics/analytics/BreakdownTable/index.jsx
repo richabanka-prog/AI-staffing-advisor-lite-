@@ -35,6 +35,7 @@ import {
   parseColumnOrderByColumns,
   parsePinnedColumns,
   buildPayload,
+  SORTABLE_COLUMNS,
 } from "./helpers";
 import Mixpanel from "../../../../services/MixPanel";
 import { useFetchWidgetData } from "../../../../api/common";
@@ -65,6 +66,29 @@ const BreakdownTable = ({
   const [showBackfill, setShowBackfill] = useState(false);
   const [pinnedColumns, setPinnedColumns] = useState([]);
   const [selectedIssues, setSelectedIssues] = useState([]);
+  const [sortBy, setSortBy] = useState("");
+  const [sortOrder, setSortOrder] = useState("DESC");
+
+  const handleSortingChange = useCallback((sortingState) => {
+    if (sortingState.length > 0) {
+      const { id, desc } = sortingState[0];
+      try {
+        const col = JSON.parse(id);
+        const apiSortKey = SORTABLE_COLUMNS[col.name];
+        if (apiSortKey) {
+          setSortBy(apiSortKey);
+          setSortOrder(desc ? "DESC" : "ASC");
+          setPage(1);
+        }
+      } catch {
+        /* ignore parse errors */
+      }
+    } else {
+      setSortBy("");
+      setSortOrder("DESC");
+      setPage(1);
+    }
+  }, []);
 
   const { dashboards } = useGlobalDataStore(
     useShallow((state) => ({
@@ -94,6 +118,8 @@ const BreakdownTable = ({
       issuesFilter: selectedIssues,
       pageNumber: page,
       pageSize,
+      sortBy,
+      sortOrder,
     })
   );
 
@@ -253,6 +279,7 @@ const BreakdownTable = ({
               isLoading={isTableLoading || isTableFetching}
               pinnedColumns={parsePinnedColumns(columnsSelected)}
               onPinnedColumnsChange={setPinnedColumns}
+              onSortingChange={handleSortingChange}
             />
           )}
         </TableContainer>
@@ -306,6 +333,7 @@ const BreakdownTable = ({
             metrics={BREAKDOWN_TABLE_COLUMN_DEFAULTS.metrics}
             selections={columnsSelected}
             onSubmit={handleColumnSelection}
+            maxPinnedColumns={2}
             onClose={() => {
               toggleColumnSelection(false);
             }}

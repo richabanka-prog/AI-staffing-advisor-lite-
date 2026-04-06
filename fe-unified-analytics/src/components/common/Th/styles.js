@@ -4,7 +4,7 @@ export const OptionsContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.1rem;
-  visibility: hidden;
+  visibility: ${(props) => (props.isSortActive ? "visible" : "hidden")};
 
   &.lastColumnOption {
     margin-right: 0.4rem;

@@ -90,10 +90,15 @@ export const RECRUITER_HIRING_FUNNEL_CONFIG = {
   totalValueKey: "Total Values",
 };
 
-export const buildPayload = ({ filters, widgetId }) => {
-  const queryKey = [widgetId, filters];
+export const buildPayload = ({ filters, widgetId, sortBy = "", sortOrder = "DESC" }) => {
+  const filtersWithSort = {
+    ...filters,
+    ...(sortBy && { sortBy }),
+    ...(sortBy && { sortOrder }),
+  };
+  const queryKey = [widgetId, filtersWithSort];
   const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey;
-  const payload = { filters };
+  const payload = { filters: filtersWithSort };
   return {
     queryKey,
     payload,

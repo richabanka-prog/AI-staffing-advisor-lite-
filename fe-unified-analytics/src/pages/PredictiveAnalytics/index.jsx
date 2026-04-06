@@ -626,15 +626,23 @@ const PredictiveAnalytics = () => {
                         }}
                         onOrderClick={(row) => {
                           const insightId = row?.insight_id || row?.insightId || row?.ID;
+                          const params = Object.fromEntries([...searchParams]);
+                          params.view = "recruiter";
+                          params.source = "analytics";
+                          const urlSearchParams = new URLSearchParams(params).toString();
                           if (insightId) {
-                            const params = Object.fromEntries([...searchParams]);
-                            params.view = "recruiter";
-                            params.source = "analytics";
-                            const urlSearchParams = new URLSearchParams(params).toString();
                             navigate({
                               pathname: `${PREDICTIVE_ANALYTICS_INSIGHT_DETAILS_ROUTE_IDENTIFIER}/${insightId}`,
                               search: `?${urlSearchParams}`,
                             });
+                          } else {
+                            navigate(
+                              {
+                                pathname: `${PREDICTIVE_ANALYTICS_INSIGHT_DETAILS_ROUTE_IDENTIFIER}/no-insight`,
+                                search: `?${urlSearchParams}`,
+                              },
+                              { state: { rowData: row } }
+                            );
                           }
                         }}
                       />
@@ -716,17 +724,24 @@ const PredictiveAnalytics = () => {
             selectedPersona={selectedPersona}
             onOrderClick={(row) => {
               const insightId = row?.insight_id || row?.insightId || row?.ID;
+              toggleDetailedInsights(false);
+              setInsightSelected(null);
+              const params = Object.fromEntries([...searchParams]);
+              params.view = "recruiter";
+              const urlSearchParams = new URLSearchParams(params).toString();
               if (insightId) {
-                // Close current drawer and navigate to recruiter insight details route
-                toggleDetailedInsights(false);
-                setInsightSelected(null);
-                const params = Object.fromEntries([...searchParams]);
-                params.view = "recruiter";
-                const urlSearchParams = new URLSearchParams(params).toString();
                 navigate({
                   pathname: `${PREDICTIVE_ANALYTICS_INSIGHT_DETAILS_ROUTE_IDENTIFIER}/${insightId}`,
                   search: `?${urlSearchParams}`,
                 });
+              } else {
+                navigate(
+                  {
+                    pathname: `${PREDICTIVE_ANALYTICS_INSIGHT_DETAILS_ROUTE_IDENTIFIER}/no-insight`,
+                    search: `?${urlSearchParams}`,
+                  },
+                  { state: { rowData: row } }
+                );
               }
             }}
           />

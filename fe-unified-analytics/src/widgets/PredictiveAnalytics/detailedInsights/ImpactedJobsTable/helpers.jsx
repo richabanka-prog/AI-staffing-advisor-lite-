@@ -86,6 +86,16 @@ export const parseIssues = (issuesValue) => {
 
 const MAX_VISIBLE_ISSUES = 3;
 
+// Maps column display name → API sortBy value for server-side sorting
+export const SORTABLE_COLUMNS = {
+  "Days open": "daysOpen",
+  "Time to fill": "timeToFill",
+  "Fill probability": "fillProbability",
+  Spend: "spend",
+  "Total hires": "totalHires",
+  "Risk level": "risk",
+};
+
 export const JOB_FILTERS = [
   { key: "Impacted orders", display: "Impacted orders", downloadKey: "affected^_orders" },
   { key: "All orders", display: "All orders", downloadKey: "all^_orders" },
@@ -274,6 +284,7 @@ export const getColumnsFromSelections = ({
           : col.name,
     accessorFn: (row) => row[col.key],
     id: JSON.stringify(col),
+    enableSorting: !!SORTABLE_COLUMNS[col.name],
     backgroundColor: "#FCFDFE",
     size: col.size || 150,
     cell: (cell) => {
@@ -463,21 +474,9 @@ export const getColumnsFromSelections = ({
       if (!formatted) return "N/A";
       return formatted;
     },
-    sortType: (rowA, rowB, columnId) => {
-      const a = rowA.original[columnId];
-      const b = rowB.original[columnId];
-
-      if (typeof a === "number" && typeof b === "number") {
-        return a - b;
-      }
-
-      if (typeof a === "string" && typeof b === "string") {
-        return a.localeCompare(b);
-      }
-
-      return 0;
-    },
-    sortingFn: "alphanumeric",
+    ...(SORTABLE_COLUMNS[col.name] && {
+      sortingFn: "alphanumeric",
+    }),
   }));
 };
 

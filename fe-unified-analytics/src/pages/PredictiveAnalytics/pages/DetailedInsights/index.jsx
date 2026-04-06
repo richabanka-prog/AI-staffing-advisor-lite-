@@ -155,6 +155,8 @@ const DetailedInsights = ({
   selectedPersona,
   onOrderClick,
   isRedirectedFromTable = false,
+  isNoInsight = false,
+  rowData,
   source,
 }) => {
   const [searchedTableText, setSearchedTableText] = useState("");
@@ -188,22 +190,30 @@ const DetailedInsights = ({
     }),
   });
 
+  const tablePayload = isNoInsight
+    ? {
+        queryKey: ["table-disabled"],
+        payload: null,
+        apiIdentifier: "disabled",
+        enabled: false,
+        productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
+      }
+    : buildPayload({
+        widgetId: getDetailedInsightsTableWidgetId(widgetList),
+        filters: {
+          insightId: data.ID,
+          orderParam: "all^_orders",
+          [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+          [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+          [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
+          [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: globalFilters[GLOBAL_FILTER_KEYS.CURRENCY_RATE],
+        },
+      });
   const {
     data: { data: { data: table = [] } = {} } = {},
-    isPending: isDetailedInsightsTableLoading,
-  } = useFetchWidgetData(
-    buildPayload({
-      widgetId: getDetailedInsightsTableWidgetId(widgetList),
-      filters: {
-        insightId: data.ID,
-        orderParam: "all^_orders",
-        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
-        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
-        [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: globalFilters[GLOBAL_FILTER_KEYS.CURRENCY_RATE],
-      },
-    })
-  );
+    isPending: isDetailedInsightsTablePending,
+  } = useFetchWidgetData(tablePayload);
+  const isDetailedInsightsTableLoading = isNoInsight ? false : isDetailedInsightsTablePending;
 
   // Funnel data API call for recruiter view (OrderFunnelAnalysis)
   const funnelPayloadFilters = useMemo(
@@ -221,16 +231,23 @@ const DetailedInsights = ({
     ]
   );
 
+  const funnelPayload = isNoInsight
+    ? {
+        queryKey: ["funnel-disabled"],
+        payload: null,
+        apiIdentifier: "disabled",
+        enabled: false,
+        productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
+      }
+    : buildPayload({
+        widgetId: getFunnelBottleneckWidgetId(widgetList),
+        filters: funnelPayloadFilters,
+      });
   const {
     data: { data: { data: funnelData = [] } = {} } = {},
     isLoading: isFunnelDataLoading,
     isFetching: isFunnelDataFetching,
-  } = useFetchWidgetData(
-    buildPayload({
-      widgetId: getFunnelBottleneckWidgetId(widgetList),
-      filters: funnelPayloadFilters,
-    })
-  );
+  } = useFetchWidgetData(funnelPayload);
 
   const isFunnelLoading = (isFunnelDataLoading || isFunnelDataFetching) && !funnelData?.length;
   const tag = data.tag;
@@ -268,7 +285,11 @@ const DetailedInsights = ({
       [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
-      recruiterId: selectedPersona?.id,
+      ...(selectedPersona?.id
+        ? { recruiterId: selectedPersona.id }
+        : isNoInsight && rowData?.["Recruiter"]
+          ? { recruiterEmail: rowData["Recruiter"] }
+          : {}),
     };
     const payloadResult = buildRecruiterHiringFunnelPayload({
       filters,
@@ -304,6 +325,7 @@ const DetailedInsights = ({
 
   // ── AssignedTo widget: Performance Overview API ──
   const assignedRecruiterId = selectedPersona?.id || data?.user_id;
+  const assignedRecruiterEmail = isNoInsight ? rowData?.["Recruiter"] : data?.["Recruiter"];
 
   const performanceOverviewApi = useMemo(() => {
     const widgetId = getRecruiterPerformanceOverviewWidgetId(widgetList);
@@ -320,13 +342,18 @@ const DetailedInsights = ({
       [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
-      recruiterId: assignedRecruiterId,
+      ...(assignedRecruiterId
+        ? { recruiterId: assignedRecruiterId }
+        : assignedRecruiterEmail
+          ? { recruiterEmail: assignedRecruiterEmail }
+          : {}),
     };
+    const isEnabled = !!(assignedRecruiterId || assignedRecruiterEmail);
     return {
       queryKey: [widgetId, filters],
       payload: { filters },
       apiIdentifier: widgetId,
-      enabled: !!assignedRecruiterId,
+      enabled: isEnabled,
       productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
     };
   }, [personaType, isRedirectedFromTable, widgetList, globalFilters, assignedRecruiterId]);
@@ -378,16 +405,28 @@ const DetailedInsights = ({
       [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
-      recruiterId: assignedRecruiterId,
+      ...(assignedRecruiterId
+        ? { recruiterId: assignedRecruiterId }
+        : assignedRecruiterEmail
+          ? { recruiterEmail: assignedRecruiterEmail }
+          : {}),
     };
+    const isEnabled = !!(assignedRecruiterId || assignedRecruiterEmail);
     return {
       queryKey: [widgetId, filters],
       payload: { filters },
       apiIdentifier: widgetId,
-      enabled: !!assignedRecruiterId,
+      enabled: isEnabled,
       productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
     };
-  }, [personaType, isRedirectedFromTable, widgetList, globalFilters, assignedRecruiterId]);
+  }, [
+    personaType,
+    isRedirectedFromTable,
+    widgetList,
+    globalFilters,
+    assignedRecruiterId,
+    assignedRecruiterEmail,
+  ]);
 
   const { data: timeProbResponse, isLoading: isTimeProbLoading } =
     useFetchWidgetData(timeProbabilityApi);
@@ -822,7 +861,7 @@ const DetailedInsights = ({
               borderRadius: "12px",
               border: "1px solid",
               borderColor: "#E2E8F0",
-              minHeight: 150,
+              ...(!isNoInsight && { minHeight: 150 }),
               justifyContent: isDetailedInsightsTableLoading ? "center" : "flex-start",
               alignItems: isDetailedInsightsTableLoading ? "center" : "stretch",
             }}
@@ -831,60 +870,87 @@ const DetailedInsights = ({
               <WidgetLoader />
             ) : (
               <>
-                <Box sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                  <Box sx={{ display: "flex", gap: "8px", alignItems: "center" }}>
-                    <Typography variant="subtitle2Medium" color="text.darker">
-                      {orderDetails?.job_name || data.Title}
-                    </Typography>
-                    <Typography variant="body2Regular" color="text.main">
-                      (ID: {firstOrderId ?? orderDetails?.job_id ?? data.ID})
-                    </Typography>
-                    <LightTooltip
-                      title={isOrderIdCopied ? "Copied!" : "Copy order ID"}
-                      placement="bottom"
-                      arrow
-                      sx={{
-                        backgroundColor: "#ffffff",
-                      }}
-                    >
-                      <Box
-                        component="button"
-                        type="button"
-                        // onClick={() => {
-                        //   const idToCopy = String(firstTableRow?.["Order ID"] ?? data.ID ?? "");
-                        //   if (idToCopy && navigator.clipboard?.writeText) {
-                        //     navigator.clipboard
-                        //       .writeText(idToCopy)
-                        //   }
-                        onClick={copyOrderId}
-                        sx={{
-                          padding: 0,
-                          border: "none",
-                          background: "none",
-                          cursor: "pointer",
-                          display: "inline-flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                        }}
-                        aria-label="Copy ID"
-                      >
-                        <Icon name="copy" />
-                      </Box>
-                    </LightTooltip>
-                    <PriorityChip insightPriority={data.Priority} />
-                  </Box>
-                  <Typography variant="body1Regular" color="text.main">
-                    {orderDetails?.job_category || "N/A"} |&nbsp;
-                    {orderDetails?.job_company || "N/A"}
-                  </Typography>
-                </Box>
                 <Box
                   sx={{
                     display: "flex",
                     justifyContent: "space-between",
-                    alignItems: "center",
+                    alignItems: "flex-start",
                   }}
                 >
+                  <Box sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                    <Box sx={{ display: "flex", gap: "8px", alignItems: "center" }}>
+                      <Typography variant="subtitle2Medium" color="text.darker">
+                        {orderDetails?.job_name || data.Title}
+                      </Typography>
+                      <Typography variant="body2Regular" color="text.main">
+                        (ID: {firstOrderId ?? orderDetails?.job_id ?? data.ID})
+                      </Typography>
+                      <LightTooltip
+                        title={isOrderIdCopied ? "Copied!" : "Copy order ID"}
+                        placement="bottom"
+                        arrow
+                        sx={{
+                          backgroundColor: "#ffffff",
+                        }}
+                      >
+                        <Box
+                          component="button"
+                          type="button"
+                          onClick={copyOrderId}
+                          sx={{
+                            padding: 0,
+                            border: "none",
+                            background: "none",
+                            cursor: "pointer",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          }}
+                          aria-label="Copy ID"
+                        >
+                          <Icon name="copy" />
+                        </Box>
+                      </LightTooltip>
+                      {!isNoInsight && <PriorityChip insightPriority={data.Priority} />}
+                    </Box>
+                    <Typography variant="body1Regular" color="text.main">
+                      {orderDetails?.job_category || "N/A"} |&nbsp;
+                      {orderDetails?.job_company || "N/A"}
+                    </Typography>
+                  </Box>
+                  <Button
+                    variant="outlined"
+                    onClick={() => setOrderDetailsExpanded((prev) => !prev)}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                      padding: "8px 16px",
+                      border: "1px solid",
+                      borderColor: "border.main",
+                      borderRadius: "8px",
+                      color: "#303F9F",
+                      fontWeight: 500,
+                      fontSize: "14px",
+                      textTransform: "none",
+                      flexShrink: 0,
+                      "&:hover": {
+                        borderColor: "#303F9F",
+                        backgroundColor: "action.hover",
+                      },
+                    }}
+                  >
+                    View Order Details
+                    <Icon
+                      name="chevron-down"
+                      style={{
+                        transform: orderDetailsExpanded ? "rotate(180deg)" : "none",
+                        transition: "transform 0.2s ease",
+                      }}
+                    />
+                  </Button>
+                </Box>
+                {!isNoInsight && (
                   <Box sx={{ display: "flex", gap: "8px" }}>
                     <TagWithIcon>
                       {TAG_ICON_MAP[data.tag] ?? null}
@@ -902,37 +968,7 @@ const DetailedInsights = ({
                       ))}
                     </FocusAreasList>
                   </Box>
-                  <Button
-                    variant="outlined"
-                    onClick={() => setOrderDetailsExpanded((prev) => !prev)}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      padding: "8px 16px",
-                      border: "1px solid",
-                      borderColor: "border.main",
-                      borderRadius: "8px",
-                      color: "#303F9F",
-                      fontWeight: 500,
-                      fontSize: "14px",
-                      textTransform: "none",
-                      "&:hover": {
-                        borderColor: "#303F9F",
-                        backgroundColor: "action.hover",
-                      },
-                    }}
-                  >
-                    View Order Details
-                    <Icon
-                      name="chevron-down"
-                      style={{
-                        transform: orderDetailsExpanded ? "rotate(180deg)" : "none",
-                        transition: "transform 0.2s ease",
-                      }}
-                    />
-                  </Button>
-                </Box>
+                )}
                 <Collapse in={orderDetailsExpanded} timeout="auto">
                   <Box
                     sx={{
@@ -1047,7 +1083,7 @@ const DetailedInsights = ({
         )}
       </Header>
       <Body>
-        {personaType !== "recruiter" && (
+        {personaType !== "recruiter" && !isNoInsight && (
           <Overview
             insight={data}
             onSearchTableTextChange={handleSearchTableTextChange}
@@ -1390,12 +1426,12 @@ const DetailedInsights = ({
                       <Box sx={{ display: "flex", alignItems: "baseline", gap: "4px" }}>
                         <Typography variant="h6" color="text.darker">
                           {assignedRecruiter.avgTtf != null
-                            ? `${Math.round(assignedRecruiter.avgTtf)}d`
+                            ? `${Math.round(assignedRecruiter.avgTtf)}days`
                             : "—"}
                         </Typography>
                         {assignedRecruiter.benchmarkTtf != null && (
                           <MetricBenchmark>
-                            &bull; Benchmark: {Math.round(assignedRecruiter.benchmarkTtf)}d
+                            &bull; Benchmark: {Math.round(assignedRecruiter.benchmarkTtf)}days
                           </MetricBenchmark>
                         )}
                       </Box>
@@ -1512,7 +1548,7 @@ const DetailedInsights = ({
                         </Box>
                         <Box>
                           <Typography variant="body1Regular" color="text.main">
-                            You need to Balance workload across team
+                            You need to balance workload across team
                           </Typography>
                           <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
                             <Typography variant="body1Regular" color="text.darker">
@@ -1625,12 +1661,12 @@ const DetailedInsights = ({
                     <Box sx={{ display: "flex", alignItems: "baseline", gap: "4px" }}>
                       <Typography variant="h6" color="text.darker">
                         {assignedRecruiter.avgTtf != null
-                          ? `${Math.round(assignedRecruiter.avgTtf)}d`
+                          ? `${Math.round(assignedRecruiter.avgTtf)} days`
                           : "—"}
                       </Typography>
                       {assignedRecruiter.benchmarkTtf != null && (
                         <MetricBenchmark>
-                          &bull; Benchmark: {Math.round(assignedRecruiter.benchmarkTtf)}d
+                          &bull; Benchmark: {Math.round(assignedRecruiter.benchmarkTtf)}&nbsp;days
                         </MetricBenchmark>
                       )}
                     </Box>
@@ -1672,7 +1708,7 @@ const DetailedInsights = ({
           </AssignedToContainer>
         )}
         {/* Recruiter: Order Highlights from funnel dropout data */}
-        {personaType === "recruiter" && orderHighlightsFromFunnel && (
+        {personaType === "recruiter" && isNoInsight && orderHighlightsFromFunnel && (
           <OrderHighlightsWrapper>
             <Typography variant="subtitle2SemiBold" color="text.darker">
               Order highlights
@@ -1709,204 +1745,208 @@ const DetailedInsights = ({
         )}
 
         {/* Why Happened V2 + Analysis & Recommendations (all personas) */}
-        {whyHappenedV2?.length > 0 ? (
-          <WhyHappenedSection
-            whyHappenedV2={whyHappenedV2}
-            recommendations={recommendations}
-            insightId={data.ID}
-            personaType={personaType}
-          />
-        ) : (
-          /* Fallback: old What happened / Why happened / Recommendations layout */
-          <Box
-            sx={{
-              padding: "24px",
-              backgroundColor: "#ffffff",
-              borderRadius: "8px",
-              border: "1px solid",
-              borderColor: "border.light",
-              display: "flex",
-              flexDirection: "row",
-              gap: "24px",
-            }}
-          >
+        {!isNoInsight &&
+          (whyHappenedV2?.length > 0 ? (
+            <WhyHappenedSection
+              whyHappenedV2={whyHappenedV2}
+              recommendations={recommendations}
+              insightId={data.ID}
+              personaType={personaType}
+            />
+          ) : (
+            /* Fallback: old What happened / Why happened / Recommendations layout */
             <Box
               sx={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "24px",
+                padding: "24px",
+                backgroundColor: "#ffffff",
+                borderRadius: "8px",
                 border: "1px solid",
                 borderColor: "border.light",
-                borderRadius: "8px",
-                padding: "20px",
-                height: "400px",
-                minHeight: "400px",
-                overflowY: "auto",
-                flex: 1,
+                display: "flex",
+                flexDirection: "row",
+                gap: "24px",
               }}
             >
               <Box
                 sx={{
                   display: "flex",
                   flexDirection: "column",
-                  gap: "20px",
+                  gap: "24px",
+                  border: "1px solid",
+                  borderColor: "border.light",
+                  borderRadius: "8px",
+                  padding: "20px",
+                  height: "400px",
+                  minHeight: "400px",
+                  overflowY: "auto",
+                  flex: 1,
                 }}
               >
-                <Typography variant="subtitle2SemiBold" color="text.darker">
-                  What happened:
-                </Typography>
-                <Typography variant="body1Regular" color="text.darker">
-                  {whatHappened}
-                </Typography>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "20px",
+                  }}
+                >
+                  <Typography variant="subtitle2SemiBold" color="text.darker">
+                    What happened:
+                  </Typography>
+                  <Typography variant="body1Regular" color="text.darker">
+                    {whatHappened}
+                  </Typography>
+                </Box>
+                <Divider />
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "20px",
+                  }}
+                >
+                  <Typography variant="subtitle2SemiBold" color="text.darker">
+                    Why it happened:
+                  </Typography>
+                  <Box>
+                    <Typography variant="body1Regular" color="text.dark">
+                      Perfect storm of factors:
+                    </Typography>
+                    {whyHappened.map((item, idx) => (
+                      <Typography variant="body1Regular" key={idx} color="text.dark">
+                        {idx + 1}.&nbsp;
+                        {item}
+                      </Typography>
+                    ))}
+                  </Box>
+                </Box>
               </Box>
-              <Divider />
               <Box
                 sx={{
                   display: "flex",
                   flexDirection: "column",
-                  gap: "20px",
+                  gap: "24px",
+                  border: "1px solid",
+                  borderColor: "#1976D2",
+                  borderRadius: "8px",
+                  padding: "20px",
+                  height: "400px",
+                  minHeight: "400px",
+                  overflowY: "auto",
+                  flex: 1,
                 }}
               >
-                <Typography variant="subtitle2SemiBold" color="text.darker">
-                  Why it happened:
+                <Typography variant="subtitle2Medium" color="text.darker">
+                  Recommendations
                 </Typography>
-                <Box>
-                  <Typography variant="body1Regular" color="text.dark">
-                    Perfect storm of factors:
-                  </Typography>
-                  {whyHappened.map((item, idx) => (
-                    <Typography variant="body1Regular" key={idx} color="text.dark">
-                      {idx + 1}.&nbsp;
-                      {item}
-                    </Typography>
-                  ))}
-                </Box>
+                {recommendations.map((rec, idx) => {
+                  const label = rec.heading || rec.actionLabel;
+                  const description = rec.action || rec.actionDescription;
+                  const isTangible =
+                    rec.action_type === "Tangible" || rec.actionType === "Tangible";
+
+                  return (
+                    <React.Fragment key={idx}>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: "8px",
+                          alignItems: "flex-start",
+                        }}
+                      >
+                        <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                          <Icon name="ai" />
+                          <Typography variant="subtitle2SemiBold" color="text.darker">
+                            {label}
+                          </Typography>
+                        </Box>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "row",
+                            gap: "0px",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body1Regular"
+                            color="text.dark"
+                            style={{ width: isTangible ? "70%" : "100%" }}
+                          >
+                            {description}
+                          </Typography>
+                          {isTangible && (
+                            <ImmediateFix>
+                              <Icon name="lightning" />
+                              Immediate fix
+                            </ImmediateFix>
+                          )}
+                        </Box>
+                      </Box>
+                      {idx !== recommendations.length - 1 && <Divider />}
+                    </React.Fragment>
+                  );
+                })}
               </Box>
+            </Box>
+          ))}
+        {!isNoInsight && (
+          <Box
+            sx={{
+              padding: "24px",
+              backgroundColor: "success.lighter",
+              borderRadius: "8px",
+              border: "1px solid",
+              borderColor: "success.light",
+            }}
+          >
+            <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
+              <Box component="span" sx={{ display: "inline-flex", color: "success.main" }}>
+                <PredictedImpactIcon width={14} height={20} />
+              </Box>
+              <Typography variant="subtitle2SemiBold" color="text.darker">
+                Predicted Impact
+              </Typography>
             </Box>
             <Box
               sx={{
                 display: "flex",
-                flexDirection: "column",
-                gap: "24px",
-                border: "1px solid",
-                borderColor: "#1976D2",
-                borderRadius: "8px",
-                padding: "20px",
-                height: "400px",
-                minHeight: "400px",
-                overflowY: "auto",
-                flex: 1,
+                gap: "16px",
+                marginTop: "16px",
               }}
             >
-              <Typography variant="subtitle2Medium" color="text.darker">
-                Recommendations
-              </Typography>
-              {recommendations.map((rec, idx) => {
-                const label = rec.heading || rec.actionLabel;
-                const description = rec.action || rec.actionDescription;
-                const isTangible = rec.action_type === "Tangible" || rec.actionType === "Tangible";
-
+              {expectedOutcome?.map((item, idx) => {
+                // Handle both formats:
+                // New API format: { heading: "Reduce high-risk orders by", quantity: "1 orders" }
+                // Old format: { "Increase Fill probability by": "25%" }
+                const key = item.heading || Object.keys(item)[0];
+                const value = item.quantity || item[Object.keys(item)[0]];
                 return (
-                  <React.Fragment key={idx}>
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "8px",
-                        alignItems: "flex-start",
-                      }}
-                    >
-                      <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                        <Icon name="ai" />
-                        <Typography variant="subtitle2SemiBold" color="text.darker">
-                          {label}
-                        </Typography>
-                      </Box>
-                      <Box
-                        sx={{
-                          display: "flex",
-                          flexDirection: "row",
-                          gap: "0px",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                        }}
-                      >
-                        <Typography
-                          variant="body1Regular"
-                          color="text.dark"
-                          style={{ width: isTangible ? "70%" : "100%" }}
-                        >
-                          {description}
-                        </Typography>
-                        {isTangible && (
-                          <ImmediateFix>
-                            <Icon name="lightning" />
-                            Immediate fix
-                          </ImmediateFix>
-                        )}
-                      </Box>
-                    </Box>
-                    {idx !== recommendations.length - 1 && <Divider />}
-                  </React.Fragment>
+                  <Box
+                    key={idx}
+                    sx={{
+                      flex: 1,
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "4px",
+                      padding: "16px",
+                      backgroundColor: "#fff",
+                      borderRadius: "8px",
+                    }}
+                  >
+                    <Typography variant="body1Regular" color="text.dark">
+                      {key}
+                    </Typography>
+                    <Typography variant="h6" color="text.darker">
+                      {value}
+                    </Typography>
+                  </Box>
                 );
               })}
             </Box>
           </Box>
         )}
-        <Box
-          sx={{
-            padding: "24px",
-            backgroundColor: "success.lighter",
-            borderRadius: "8px",
-            border: "1px solid",
-            borderColor: "success.light",
-          }}
-        >
-          <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
-            <Box component="span" sx={{ display: "inline-flex", color: "success.main" }}>
-              <PredictedImpactIcon width={14} height={20} />
-            </Box>
-            <Typography variant="subtitle2SemiBold" color="text.darker">
-              Predicted Impact
-            </Typography>
-          </Box>
-          <Box
-            sx={{
-              display: "flex",
-              gap: "16px",
-              marginTop: "16px",
-            }}
-          >
-            {expectedOutcome?.map((item, idx) => {
-              // Handle both formats:
-              // New API format: { heading: "Reduce high-risk orders by", quantity: "1 orders" }
-              // Old format: { "Increase Fill probability by": "25%" }
-              const key = item.heading || Object.keys(item)[0];
-              const value = item.quantity || item[Object.keys(item)[0]];
-              return (
-                <Box
-                  key={idx}
-                  sx={{
-                    flex: 1,
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "4px",
-                    padding: "16px",
-                    backgroundColor: "#fff",
-                    borderRadius: "8px",
-                  }}
-                >
-                  <Typography variant="body1Regular" color="text.dark">
-                    {key}
-                  </Typography>
-                  <Typography variant="h6" color="text.darker">
-                    {value}
-                  </Typography>
-                </Box>
-              );
-            })}
-          </Box>
-        </Box>
 
         {/* <Section>
           <RecommendationsTitle>Expected outcome</RecommendationsTitle>
@@ -1920,7 +1960,7 @@ const DetailedInsights = ({
           </div>
         </Section> */}
         {/* For TA Lead and Manager views: show ImpactedJobs table */}
-        {(personaType === "ta_lead" || personaType === "manager") && (
+        {!isNoInsight && (personaType === "ta_lead" || personaType === "manager") && (
           <div style={{ height: "100%" }} ref={tableRef}>
             <ImpactedJobs
               config={{}}

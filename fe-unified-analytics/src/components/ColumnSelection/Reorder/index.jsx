@@ -48,7 +48,15 @@ const reorderBetweenSections = (source, destination, options) => {
   ];
 };
 
-const Reorder = ({ title, valueKey = "name", frozen = [], scrolls = [], order, onChange }) => {
+const Reorder = ({
+  title,
+  valueKey = "name",
+  frozen = [],
+  scrolls = [],
+  order,
+  onChange,
+  maxPinnedColumns = MAX_FREEZE_LENGTH,
+}) => {
   const [options, setOptions] = useState([]);
 
   const onReorder = (result) => {
@@ -61,8 +69,8 @@ const Reorder = ({ title, valueKey = "name", frozen = [], scrolls = [], order, o
     if (source.droppableId === destination.droppableId) {
       newOptions = reorderWithinSection(source, destination, options);
     } else {
-      if (destination.droppableId === COLUMN_ORDER[0].title) {
-        if (options?.[0]?.options?.length === MAX_FREEZE_LENGTH) return;
+      if (destination.droppableId === options?.[0]?.title) {
+        if (options?.[0]?.options?.length >= maxPinnedColumns) return;
       }
       newOptions = reorderBetweenSections(source, destination, options);
     }
