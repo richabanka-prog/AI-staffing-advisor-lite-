@@ -23,6 +23,7 @@ import {
   RightAlign,
   Tag,
   TextContainer,
+  EmailText,
 } from "./styles";
 import Funnel from "./Funnel";
 import {
@@ -94,6 +95,44 @@ export const SORTABLE_COLUMNS = {
   Spend: "spend",
   "Total hires": "totalHires",
   "Risk level": "risk",
+};
+
+// Maps column display name → API report fields
+export const COLUMN_TO_FIELDS_MAP = {
+  "Order title": ["orderId", "orderTitle", "jobCategory"],
+  "Risk level": ["riskGroupLabel"],
+  Issues: ["issues"],
+  "Recruiter assigned": ["recruiterName", "recruiter"],
+  "Days open": ["daysOpen"],
+  "Time to fill": ["timeToFill"],
+  "Fill probability": ["fillProbability", "fillProbabilityLabel"],
+  "Order Company": ["orderCompany"],
+  Funnel: ["funnelStages", "funnelStagesOrder"],
+  "Cost Center": ["costCenter"],
+  Region: ["region"],
+  Branch: ["branch"],
+  "Sub brand": ["subBrand"],
+  Location: ["location"],
+  Spend: ["spend"],
+  Campaign: ["campaign"],
+  Country: ["country"],
+  "Total hires": ["totalHires"],
+};
+
+export const getFieldsFromSelections = (selections) => {
+  if (!selections) return [];
+  const dimensions = selections.dimensions || [];
+  const metrics = selections.metrics || [];
+  const allColumns = [
+    ...dimensions.flatMap((d) => d.options),
+    ...metrics.flatMap((m) => m.options),
+  ];
+  const fields = new Set();
+  allColumns.forEach((col) => {
+    const mapped = COLUMN_TO_FIELDS_MAP[col.name];
+    if (mapped) mapped.forEach((f) => fields.add(f));
+  });
+  return [...fields];
 };
 
 export const JOB_FILTERS = [
@@ -374,7 +413,7 @@ export const getColumnsFromSelections = ({
                 tooltip: {
                   sx: {
                     backgroundColor: "#FFFFFF",
-                    color: "text.main",
+                    color: "text.dark",
                     fontSize: "12px",
                     fontWeight: 400,
                     border: "1px solid #E2E8F0",
@@ -419,7 +458,7 @@ export const getColumnsFromSelections = ({
             {recruiterName && <JobTitleText>{recruiterName}</JobTitleText>}
             {recruiterEmail && (
               <OrderSubRow>
-                <JobTitleSubText>{recruiterEmail}</JobTitleSubText>
+                <EmailText>{recruiterEmail.toLowerCase()}</EmailText>
                 <CopyOrderId orderId={recruiterEmail} tooltipLabel="Copy email" />
               </OrderSubRow>
             )}

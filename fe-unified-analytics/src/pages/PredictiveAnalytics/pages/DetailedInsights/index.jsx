@@ -285,11 +285,7 @@ const DetailedInsights = ({
       [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
-      ...(selectedPersona?.id
-        ? { recruiterId: selectedPersona.id }
-        : isNoInsight && rowData?.["Recruiter"]
-          ? { recruiterEmail: rowData["Recruiter"] }
-          : {}),
+      ...(!isRedirectedFromTable && selectedPersona?.id ? { recruiterId: selectedPersona.id } : {}),
     };
     const payloadResult = buildRecruiterHiringFunnelPayload({
       filters,
@@ -338,17 +334,20 @@ const DetailedInsights = ({
         productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
       };
     }
+    const recruiterFilter = isNoInsight
+      ? assignedRecruiterEmail
+        ? { recruiterEmail: assignedRecruiterEmail }
+        : {}
+      : data?.user_id
+        ? { recruiterId: data.user_id }
+        : {};
+    const isEnabled = isNoInsight ? !!assignedRecruiterEmail : !!data?.user_id;
     const filters = {
       [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
-      ...(assignedRecruiterId
-        ? { recruiterId: assignedRecruiterId }
-        : assignedRecruiterEmail
-          ? { recruiterEmail: assignedRecruiterEmail }
-          : {}),
+      ...recruiterFilter,
     };
-    const isEnabled = !!(assignedRecruiterId || assignedRecruiterEmail);
     return {
       queryKey: [widgetId, filters],
       payload: { filters },
@@ -356,7 +355,15 @@ const DetailedInsights = ({
       enabled: isEnabled,
       productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
     };
-  }, [personaType, isRedirectedFromTable, widgetList, globalFilters, assignedRecruiterId]);
+  }, [
+    personaType,
+    isRedirectedFromTable,
+    widgetList,
+    globalFilters,
+    isNoInsight,
+    assignedRecruiterEmail,
+    data?.user_id,
+  ]);
 
   const { data: perfOverviewResponse, isLoading: isPerfOverviewLoading } =
     useFetchWidgetData(performanceOverviewApi);
@@ -1375,7 +1382,7 @@ const DetailedInsights = ({
                       {assignedRecruiter.email && (
                         <Box sx={{ display: "flex", alignItems: "center", gap: "6px" }}>
                           <Typography variant="body1Regular" color="text.main">
-                            {assignedRecruiter.email}
+                            {assignedRecruiter.email.toLowerCase()}
                           </Typography>
                           <Tooltip
                             title={isEmailCopied ? "Copied!" : "Copy email"}
@@ -1608,7 +1615,7 @@ const DetailedInsights = ({
                     {assignedRecruiter.email && (
                       <Box sx={{ display: "flex", alignItems: "center", gap: "6px" }}>
                         <Typography variant="body1Regular" color="text.main">
-                          {assignedRecruiter.email}
+                          {assignedRecruiter.email.toLowerCase()}
                         </Typography>
                         <Tooltip
                           title={isEmailCopied ? "Copied!" : "Copy email"}
@@ -1708,36 +1715,16 @@ const DetailedInsights = ({
           </AssignedToContainer>
         )}
         {/* Recruiter: Order Highlights from funnel dropout data */}
-        {personaType === "recruiter" && isNoInsight && orderHighlightsFromFunnel && (
+        {personaType === "recruiter" && isNoInsight && rowData?.highlight_text && (
           <OrderHighlightsWrapper>
             <Typography variant="subtitle2SemiBold" color="text.darker">
               Order highlights
             </Typography>
             <OrderHighlightsOuter>
               <OrderHighlightsContainer>
-                {/* <Box
-                  component="span"
-                  sx={{
-                    display: "inline-flex",
-                    color: "#6E78D9",
-                    background: "transparent",
-                    "& svg": { background: "transparent" },
-                  }}
-                >
-                  <Icon name="ai" style={{ fontSize: 16, width: 16, height: 16 }} />
-                </Box> */}
                 <MagicAiIcon width={16} height={24} />
                 <Typography variant="body1Regular" color="text.main">
-                  Candidates on{" "}
-                  {orderHighlightsFromFunnel.stages.map((stage, idx) => (
-                    <React.Fragment key={stage}>
-                      {idx > 0 && " and "}
-                      <Typography component="span" variant="body1Medium" color="text.main">
-                        {stage}
-                      </Typography>
-                    </React.Fragment>
-                  ))}{" "}
-                  stage has highest dropouts, needs immediate attention
+                  {rowData.highlight_text}
                 </Typography>
               </OrderHighlightsContainer>
             </OrderHighlightsOuter>

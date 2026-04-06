@@ -115,6 +115,18 @@ export const JobTitleSubText = styled.div`
   font-weight: 400;
   text-transform: capitalize;
 `;
+export const EmailText = styled.div`
+  font-family:
+    "SF Pro Text",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  color: #718096;
+  font-weight: 400;
+  text-transform: none;
+`;
 export const OrderLink = styled.a`
   font-family:
     "SF Pro Text",

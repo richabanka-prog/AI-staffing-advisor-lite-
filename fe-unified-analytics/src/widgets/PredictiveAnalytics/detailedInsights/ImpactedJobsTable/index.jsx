@@ -31,6 +31,7 @@ import {
   parseColumnOrderByColumns,
   parsePinnedColumns,
   SORTABLE_COLUMNS,
+  getFieldsFromSelections,
 } from "./helpers";
 import DownloadReport from "./DownloadReport";
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
@@ -341,6 +342,7 @@ const ImpactedJobs = ({
             onClose={() => toggleDownloadReport(false)}
             type={selectedFilter}
             widgetId={reportsWidgetId}
+            fields={getFieldsFromSelections(columnSelections)}
           />
         </Modal>
       )}

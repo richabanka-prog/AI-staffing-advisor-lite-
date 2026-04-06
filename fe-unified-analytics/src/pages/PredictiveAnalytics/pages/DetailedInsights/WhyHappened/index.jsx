@@ -125,7 +125,16 @@ const WhyHappenedSection = ({
   };
 
   const toggleAllRecs = () => {
-    setShowAllRecs((prev) => !prev);
+    setShowAllRecs((prev) => {
+      if (!prev) {
+        // Switching to all recommendations → deselect left panel card
+        setSelectedIndex(-1);
+      } else {
+        // Back to analysis → select first card with recommendations
+        setSelectedIndex(defaultSelectedIndex);
+      }
+      return !prev;
+    });
   };
 
   if (!whyHappenedV2?.length) {
@@ -144,7 +153,7 @@ const WhyHappenedSection = ({
               key={idx}
               $isSelected={idx === selectedIndex}
               onClick={() => handleCardClick(idx)}
-              style={!hasContent ? { opacity: 0.6, cursor: "default" } : {}}
+              style={!hasContent ? { cursor: "default" } : {}}
             >
               {idx === selectedIndex && (
                 <SelectedIndicator>

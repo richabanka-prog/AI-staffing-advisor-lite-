@@ -141,3 +141,21 @@ export const INSIGHT_TAG_MAP = {
     iconSvg: "FocusArea",
   },
 };
+
+export const CurrenciesMap = {
+  USD: { display: "USD($)", standardFormat: "USD", currencyLocale: "en-US", symbol: "$" },
+  EURO: { display: "EURO(€)", standardFormat: "EUR", currencyLocale: "en-DE", symbol: "€" },
+  GBP: { display: "GBP(£)", standardFormat: "GBP", currencyLocale: "en-GB", symbol: "£" },
+  CAD: { display: "CAD($)", standardFormat: "CAD", currencyLocale: "en-CA", symbol: "C$" },
+  CHF: { display: "CHF(CHF)", standardFormat: "CHF", currencyLocale: "en-CH", symbol: "CHF" },
+  INR: { display: "INR(₹)", standardFormat: "INR", currencyLocale: "en-IN", symbol: "₹" },
+  AUD: { display: "AUD(A$)", standardFormat: "AUD", currencyLocale: "en-AU", symbol: "A$" },
+  PLN: { display: "PLN(zł)", standardFormat: "PLN", currencyLocale: "en-PL", symbol: "z" },
+  SEK: { display: "SEK(kr)", standardFormat: "SEK", currencyLocale: "en-SE", symbol: "r" },
+  PHP: { display: "PHP(₱)", standardFormat: "PHP", currencyLocale: "en-PH", symbol: "₱" },
+  SGD: { display: "SGD(S$)", standardFormat: "SGD", currencyLocale: "en-SG", symbol: "S$" },
+  MXN: { display: "MXN(Mex$)", standardFormat: "MXN", currencyLocale: "en-MX", symbol: "Mex$" },
+  RMB: { display: "RMB(¥)", standardFormat: "RMB", currencyLocale: "en-CN", symbol: "¥" },
+  CLP: { display: "CLP(CLP$)", standardFormat: "CLP", currencyLocale: "en-CL", symbol: "CLP$" },
+  ARS: { display: "ARS(ARS$)", standardFormat: "ARS", currencyLocale: "es-AR", symbol: "ARS$" },
+};

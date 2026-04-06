@@ -51,7 +51,7 @@ export const ImageContainer = styled.div`
   padding: 0.3rem;
   border-radius: 0.2rem;
   background-color: ${(props) => (props.active ? "#D8DBEF" : "initial")};
-  transform: ${(props) => (props.sort === "desc" ? "rotateX(180deg)" : "initial")};
+  transform: ${(props) => (props.sort === "asc" ? "rotateX(180deg)" : "initial")};
 
   &:hover {
     background-color: #d8dbef;

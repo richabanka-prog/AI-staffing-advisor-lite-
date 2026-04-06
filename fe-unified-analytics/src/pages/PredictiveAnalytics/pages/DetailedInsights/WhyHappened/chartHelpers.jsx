@@ -1,5 +1,13 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../../../components/common/ChartTooltip";
+import { formatCurrency } from "@joveo/react-iris";
+import { CurrenciesMap } from "../../../constants";
+
+const formatSalary = (value, currencyCode) => {
+  const currencyInfo = currencyCode && CurrenciesMap[currencyCode];
+  if (!currencyInfo) return `$${Number(value).toLocaleString()}`;
+  return formatCurrency(value, currencyInfo.standardFormat, currencyInfo.currencyLocale);
+};
 
 // ── Low Pipeline Density: Scatter (pipeline_density vs TTF) ──
 
@@ -169,9 +177,6 @@ export const LOW_PIPELINE_STATS = (data) => {
   const belowBenchmark = data.filter((d) => d["is_affected_order (Yes / No)"] === "Yes");
   const belowCount = belowBenchmark.length;
   const aboveBenchmark = data.filter((d) => d["is_affected_order (Yes / No)"] !== "Yes");
-  const avgTtf = aboveBenchmark.length
-    ? Math.round(aboveBenchmark.reduce((sum, d) => sum + (d.ttf || 0), 0) / aboveBenchmark.length)
-    : 0;
 
   return [
     {
@@ -185,9 +190,9 @@ export const LOW_PIPELINE_STATS = (data) => {
       subtext: `Open with pipeline density ${Number(benchmarkLine).toFixed(2)} benchmark`,
     },
     {
-      label: "Avg ttf (stale)",
-      value: `${avgTtf}d`,
-      subtext: `vs. ${avgTtf}d avg for orders above benchmark`,
+      label: "Avg TTF (affected orders)",
+      value: `${data[0].avg_ttf_affected.toFixed(0)} days`,
+      subtext: `vs. ${data[0].avg_ttf_benchmark.toFixed(0)} days avg for orders above benchmark`,
     },
   ];
 };
@@ -349,9 +354,9 @@ export const STALE_ORDERS_STATS = (data) => {
       subtext: `Open beyond the ${staleThreshold}-day threshold`,
     },
     {
-      label: "Avg ttf (stale)",
-      value: `${staleAvgTtf}d`,
-      subtext: `vs. ${nonStaleAvgTtf}d avg for non-stale orders`,
+      label: "Avg TTF (stale)",
+      value: `${staleAvgTtf} days`,
+      subtext: `vs. ${nonStaleAvgTtf} days avg for other orders`,
     },
   ];
 };
@@ -361,6 +366,7 @@ export const STALE_ORDERS_STATS = (data) => {
 export const constructLowSalaryChart = (data) => {
   if (!data?.length) return null;
   const benchmarkSalary = data[0]?.benchmark_salary;
+  const currencyCode = data[0]?.currency_code;
 
   const series = [
     {
@@ -399,6 +405,12 @@ export const constructLowSalaryChart = (data) => {
         text: "Salary",
         style: { fontSize: "12px", fontWeight: "400", color: "#718096" },
       },
+      labels: {
+        formatter: function () {
+          return formatSalary(this.value, currencyCode);
+        },
+        style: { fontSize: "11px", color: "#718096" },
+      },
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
       tickLength: 0,
@@ -412,7 +424,7 @@ export const constructLowSalaryChart = (data) => {
                 width: 2,
                 zIndex: 3,
                 label: {
-                  text: `Benchmark: $${Number(benchmarkSalary).toLocaleString()}`,
+                  text: `Benchmark: ${formatSalary(benchmarkSalary, currencyCode)}`,
                   align: "left",
                   x: 5,
                   verticalAlign: "top",
@@ -439,7 +451,7 @@ export const constructLowSalaryChart = (data) => {
           <ChartTooltip
             title={`Order: ${this.point.orderId}`}
             multiSeriesList={[
-              { label: "Salary", value: this.x },
+              { label: "Salary", value: formatSalary(this.x, currencyCode) },
               { label: "Time to fill", value: `${Math.round(this.y)} days` },
             ]}
           />
@@ -794,6 +806,7 @@ export const RECRUITER_HIGH_WITHDRAWAL_LEGENDS = [
 export const constructRecruiterLowSalaryChart = (data) => {
   if (!data?.length) return null;
   const benchmarkSalary = data[0]?.benchmark_salary;
+  const currencyCode = data[0]?.currency_code;
 
   const currentOrder = data.filter(
     (d) =>
@@ -841,6 +854,12 @@ export const constructRecruiterLowSalaryChart = (data) => {
         text: "Salary",
         style: { fontSize: "12px", fontWeight: "400", color: "#718096" },
       },
+      labels: {
+        formatter: function () {
+          return formatSalary(this.value, currencyCode);
+        },
+        style: { fontSize: "11px", color: "#718096" },
+      },
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
       tickLength: 0,
@@ -854,7 +873,7 @@ export const constructRecruiterLowSalaryChart = (data) => {
                 width: 2,
                 zIndex: 3,
                 label: {
-                  text: `Benchmark: ${Number(benchmarkSalary).toLocaleString()}`,
+                  text: `Benchmark: ${formatSalary(benchmarkSalary, currencyCode)}`,
                   align: "left",
                   x: 5,
                   verticalAlign: "top",
@@ -881,7 +900,7 @@ export const constructRecruiterLowSalaryChart = (data) => {
           <ChartTooltip
             title={`Order: ${this.point.orderId}`}
             multiSeriesList={[
-              { label: "Salary", value: this.x },
+              { label: "Salary", value: formatSalary(this.x, currencyCode) },
               { label: "Time to fill", value: `${Math.round(this.y)} days` },
             ]}
           />

@@ -36,6 +36,7 @@ import {
   parsePinnedColumns,
   buildPayload,
   SORTABLE_COLUMNS,
+  getFieldsFromSelections,
 } from "./helpers";
 import Mixpanel from "../../../../services/MixPanel";
 import { useFetchWidgetData } from "../../../../api/common";
@@ -318,6 +319,7 @@ const BreakdownTable = ({
             advancedFilters={advancedFilters}
             advancedFiltersOptions={advancedFiltersOptions}
             widgetId={reportsWidgetId}
+            fields={getFieldsFromSelections(columnSelections)}
           />
         </Modal>
       )}
