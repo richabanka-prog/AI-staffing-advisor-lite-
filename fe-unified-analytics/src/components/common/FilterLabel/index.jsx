@@ -47,6 +47,7 @@ const FilterLabel = ({ label, text, disabled, onClick, onRemove }) => {
           whiteSpace: "normal",
           wordBreak: "break-word",
           overflowWrap: "anywhere",
+          textTransform: "none",
         }}
       >
         <Text>{labelText}</Text>

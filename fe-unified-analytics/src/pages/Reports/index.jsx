@@ -378,7 +378,11 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
           selectedTab === EVENT_REPORT_TITLE ? 0 : 3,
           showPublisherFilter
         )
-          .filter((item) => item.field !== "ip_report.expanded_job_ref_number")
+          .filter(
+            (item) =>
+              item.field !== "ip_report.expanded_job_ref_number" &&
+              !["Subaccount ID", "Subaccount name"].includes(item.name)
+          )
           .map((item) => ({
             ...item,
             key: item.name,
