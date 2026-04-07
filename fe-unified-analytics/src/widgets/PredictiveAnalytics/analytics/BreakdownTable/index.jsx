@@ -17,10 +17,10 @@ import {
 import { useShallow } from "zustand/react/shallow";
 import { Box, Typography } from "@mui/material";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
-import DataTable from "../../../../components/common/DataTable";
+import DataTable from "../../../../pages/PredictiveAnalytics/UAComponents/SADataTable";
 import SearchBox from "../../../../components/common/SearchBox";
 import Title from "../../../../components/common/Title";
-import ColumnSelection from "../../../../components/ColumnSelection";
+import ColumnSelection from "../../../../pages/PredictiveAnalytics/UAComponents/SAColumnSelection";
 import Icon from "../../../../components/common/Icon";
 import Modal from "../../../../components/common/Modal";
 import DownloadReport from "./DownloadReport";

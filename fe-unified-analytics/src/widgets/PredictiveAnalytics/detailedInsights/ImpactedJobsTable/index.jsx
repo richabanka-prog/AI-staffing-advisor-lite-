@@ -12,13 +12,13 @@ import {
   Note,
 } from "./styles";
 
-import DataTable from "../../../../components/common/DataTable";
+import DataTable from "../../../../pages/PredictiveAnalytics/UAComponents/SADataTable";
 import Pagination from "../../../../components/common/Pagination";
 import SearchBox from "../../../../components/common/SearchBox";
 import Title from "../../../../components/common/Title";
 import Icon from "../../../../components/common/Icon";
 import Modal from "../../../../components/common/Modal";
-import ColumnSelection from "../../../../components/ColumnSelection";
+import ColumnSelection from "../../../../pages/PredictiveAnalytics/UAComponents/SAColumnSelection";
 import PerformanceFilters from "./PerformanceFilters";
 import IssuesFilter from "./IssuesFilter";
 

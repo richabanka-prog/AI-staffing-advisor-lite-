@@ -21,16 +21,7 @@ import { COLUMN_ORDER, MAX_FREEZE_LENGTH } from "../../pages/Reports/helpers";
 
 const MAX_COLUMNS = 50;
 
-const ColumnSelection = ({
-  dimensions,
-  metrics,
-  selections,
-  onSubmit,
-  onClose,
-  maxPinnedColumns = MAX_FREEZE_LENGTH,
-}) => {
-  const PINNED_TITLE = `Pinned columns (Max ${maxPinnedColumns})`;
-  const SCROLLABLE_TITLE = COLUMN_ORDER[1].title;
+const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose }) => {
   const [selectedDimensions, setSelectedDimensions] = useState([]);
   const [selectedMetrics, setSelectedMetrics] = useState([]);
   const [columnOrder, setColumnOrder] = useState([]);
@@ -56,11 +47,11 @@ const ColumnSelection = ({
     setSelectedMetrics([]);
     let newOrder = [
       {
-        title: PINNED_TITLE,
+        title: COLUMN_ORDER[0].title,
         options: [],
       },
       {
-        title: SCROLLABLE_TITLE,
+        title: COLUMN_ORDER[1].title,
         options: [],
       },
     ];
@@ -105,11 +96,11 @@ const ColumnSelection = ({
       );
       let newOrder = [
         {
-          title: PINNED_TITLE,
+          title: COLUMN_ORDER[0].title,
           options: colOrder[0]?.options || [],
         },
         {
-          title: SCROLLABLE_TITLE,
+          ...colOrder[1],
           options: colOrder[1]?.options || [],
         },
       ];
@@ -127,9 +118,9 @@ const ColumnSelection = ({
       }
       if (!!newEntry) {
         const dimensions = [...(newOrder[0]?.options || []), newEntry];
-        newOrder[0].options = dimensions.slice(0, maxPinnedColumns);
+        newOrder[0].options = dimensions.slice(0, MAX_FREEZE_LENGTH);
         newOrder[1].options = [
-          ...dimensions.slice(maxPinnedColumns),
+          ...dimensions.slice(MAX_FREEZE_LENGTH),
           ...(newOrder[1]?.options || []),
         ];
       }
@@ -156,11 +147,11 @@ const ColumnSelection = ({
         metrics = [...(colOrder?.[1]?.options || []), newEntry];
         return [
           {
-            title: PINNED_TITLE,
+            title: COLUMN_ORDER[0].title,
             options: colOrder?.[0]?.options || [],
           },
           {
-            title: SCROLLABLE_TITLE,
+            title: COLUMN_ORDER[1].title,
             options: metrics,
           },
         ];
@@ -246,7 +237,6 @@ const ColumnSelection = ({
           scrolls={selectedMetrics}
           order={columnOrder}
           onChange={setColumnOrder}
-          maxPinnedColumns={maxPinnedColumns}
         />
       </Body>
       <Footer>

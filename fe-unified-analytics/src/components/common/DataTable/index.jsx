@@ -35,17 +35,8 @@ const DataTable = ({
   tableAdditionalWidth = 0,
   isLoading = false,
   emptyStateWithSVG = false,
-  onSortingChange: onSortingChangeProp,
 }) => {
   const [sorting, setSorting] = useState([]);
-
-  const handleSortingChange = (updater) => {
-    setSorting((prev) => {
-      const next = typeof updater === "function" ? updater(prev) : updater;
-      if (onSortingChangeProp) onSortingChangeProp(next);
-      return next;
-    });
-  };
 
   const columns = useMemo(() => {
     if (!!pinnedColumns?.length) {
@@ -73,7 +64,7 @@ const DataTable = ({
         pageIndex: page - 1,
       },
     },
-    onSortingChange: handleSortingChange,
+    onSortingChange: setSorting,
     sortingFns: {
       dateSortingFn: (rowA, rowB, columnId) => {
         const { key, sortType } = JSON.parse(columnId);
@@ -241,12 +232,6 @@ const DataTable = ({
                     style: {
                       border: "1px solid #EDF2F7",
                       background: columns[index].backgroundColor,
-                      width: isNaN(header.column.getSize())
-                        ? "auto"
-                        : `${header.column.getSize()}px`,
-                      minWidth: isNaN(header.column.getSize())
-                        ? "auto"
-                        : `${header.column.getSize()}px`,
                       // left: getLeftStickyPos(index, headerGroup, "header"),
                       position: columns.find((col) => col.id === header.id).isPinned
                         ? "sticky"
@@ -306,9 +291,6 @@ const DataTable = ({
                     {...{
                       style: {
                         width: isNaN(cell.column.getSize()) ? "auto" : `${cell.column.getSize()}px`,
-                        minWidth: isNaN(cell.column.getSize())
-                          ? "auto"
-                          : `${cell.column.getSize()}px`,
                         position: columns.find((col) => col.id === cell.column.id)?.isPinned
                           ? "sticky"
                           : "static",

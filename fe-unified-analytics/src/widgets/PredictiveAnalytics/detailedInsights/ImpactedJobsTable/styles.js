@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import { SearchBoxContainer } from "../../../../components/common/SearchBox/styles";
-import { ThContainer } from "../../../../components/common/Th/styles";
-import { EmptyContainer } from "../../../../components/common/DataTable/styles";
+import { ThContainer } from "../../../../pages/PredictiveAnalytics/UAComponents/SATh/styles";
+import { EmptyContainer } from "../../../../pages/PredictiveAnalytics/UAComponents/SADataTable/styles";
 
 export const ImpactedJobsContainer = styled.div`
   background: #ffffff;
