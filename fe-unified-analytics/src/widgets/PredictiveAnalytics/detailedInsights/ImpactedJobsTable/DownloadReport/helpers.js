@@ -35,7 +35,7 @@ export const getCurrentFormattedDate = () => {
   return `${day}-${month}-${year}`;
 };
 
-export const buildPayload = ({ filters, insight, type }) => {
+export const buildPayload = ({ filters, insight, type, fields = [] }) => {
   return {
     filters: {
       insightId: insight.ID,
@@ -45,6 +45,7 @@ export const buildPayload = ({ filters, insight, type }) => {
       [GLOBAL_FILTER_KEYS.CLIENT_ID]: filters[GLOBAL_FILTER_KEYS.CLIENT_ID],
       [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: filters[GLOBAL_FILTER_KEYS.CURRENCY_RATE],
     },
+    ...(fields.length > 0 && { fields }),
   };
 };
 
@@ -56,6 +57,7 @@ export const handleDownload = async ({
   filters,
   insight,
   type,
+  fields = [],
 }) => {
   try {
     setIsDownloading(true);
@@ -63,6 +65,7 @@ export const handleDownload = async ({
       filters,
       insight,
       type,
+      fields,
     });
 
     const response = await downloadPredictiveAnalyticsTableReport(

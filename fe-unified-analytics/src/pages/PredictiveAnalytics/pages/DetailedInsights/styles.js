@@ -1,4 +1,4 @@
-import styled, { css } from "styled-components";
+import styled from "styled-components";
 
 export const DetailedInsightsContainer = styled.div`
   display: flex;
@@ -210,4 +210,180 @@ export const EmptyContainer = styled.div`
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
+`;
+
+// ── Order Highlights ──
+export const OrderHighlightsWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+`;
+
+export const OrderHighlightsOuter = styled.div`
+  border-radius: 8px;
+  padding: 1px;
+  background: linear-gradient(301.12deg, #1976d2 -16.61%, #283593 43.06%, #ec407a 166.73%);
+`;
+
+export const OrderHighlightsContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #e8eaf6;
+  // background: linear-gradient(0deg, #e8eaf66e, #e8eaf66e), #ffffff;
+  border-radius: 7px;
+`;
+
+export const OrderHighlightsText = styled.div`
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #3d4759;
+`;
+
+// ── Assigned To & Recommended Reallocation ──
+export const AssignedToContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+`;
+
+export const AssignedToSection = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 24px;
+`;
+
+export const AssignedToSplitContainer = styled.div`
+  display: flex;
+  gap: 24px;
+`;
+
+export const AssignedToLeftPanel = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+export const AssignedToRightPanel = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+`;
+
+export const MetricWithSparkline = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1 1 0;
+`;
+
+export const SparklineWrapper = styled.div`
+  width: 120px;
+  height: 60px;
+  flex-shrink: 0;
+  .highcharts-container {
+    overflow: visible !important;
+  }
+`;
+
+export const ReallocationSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+`;
+
+export const ReallocationTitle = styled.div`
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #303f9f;
+`;
+
+export const ReallocationSubtext = styled.div`
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #718096;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+`;
+
+export const ReallocationChipList = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+`;
+
+export const ReallocationChip = styled.div`
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f7fafc;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #1a202c;
+`;
+
+export const MetricRow = styled.div`
+  display: flex;
+  gap: 24px;
+`;
+
+export const MetricItem = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+`;
+
+export const MetricLabel = styled.div`
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #718096;
+`;
+
+export const MetricValue = styled.div`
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #1a202c;
+`;
+
+export const MetricBenchmark = styled.span`
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #718096;
+`;
+
+export const PredictedImpactBanner = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #ede7f6;
+  border-radius: 8px;
+  border: 1px solid #d1c4e9;
+`;
+
+export const PredictedImpactText = styled.div`
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #3d4759;
 `;

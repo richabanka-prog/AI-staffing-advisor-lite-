@@ -388,7 +388,10 @@ export const getOrderedWidgets = (widgets) => {
   if (!widgets?.length) return [];
   const filteredWidgets = widgets.filter((widget) => {
     const map = Object.keys(WIDGETS_CONFIG_MAP).find((key) => widget.widgetId.startsWith(key));
-    return !!map;
+    if (!map) return false;
+    // Widgets with row/column -1 are not meant to be rendered (e.g. reports widgets)
+    if (widget.widgetPosition?.row === -1 || widget.widgetPosition?.column === -1) return false;
+    return true;
   });
   const orderedWidgets = [...new Set(filteredWidgets.map((widget) => widget.widgetPosition.row))]
     .sort((a, b) => a - b)
@@ -420,12 +423,13 @@ export const buildPayload = ({
 }) => {
   const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey;
   const payload = Object.values(widgets).map((widget) => {
-    if (!enabled) {
+    // Skip BreakdownTable from batch — it manages its own paginated API calls
+    if (!enabled || widget?.widgetId?.startsWith("predictive_analytics_job_performance_table")) {
       return {
         queryKey: null,
         payload: null,
         apiIdentifier: widget?.widgetId,
-        enabled,
+        enabled: false,
         suffix,
       };
     }
@@ -482,6 +486,7 @@ export const buildDateRangePayload = ({ filters }) => {
 };
 
 export const getWidgetConfigBasedOnDate = (config, date, clientDateRange) => {
+  if (!clientDateRange?.length || !date) return config || {};
   const maxDate = parseDateToCurrentTimezone(clientDateRange[0]?.["Max Date"]);
 
   const upToDateParam = isSameDay(maxDate, date[0]) && isSameDay(maxDate, date[1]);

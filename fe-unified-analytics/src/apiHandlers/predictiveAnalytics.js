@@ -61,7 +61,7 @@ export const downloadPredictiveAnalyticsTableReport = (
   productId = "predictive-analytics"
 ) => {
   return unifiedServiceClient.post(
-    `/${productId}/widgets/${widgetId}/reports?format=${format}`,
+    `/${productId}/reports/${widgetId}/downloads?format=${format}`,
     payload,
     {
       headers: {

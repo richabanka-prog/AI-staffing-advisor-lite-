@@ -44,6 +44,7 @@ export const buildPayload = ({
   advancedFilters,
   isFiltersApplied,
   advancedFilterOptions,
+  fields = [],
 }) => {
   let keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
@@ -63,6 +64,7 @@ export const buildPayload = ({
 
   return {
     filters: filterMap,
+    ...(fields.length > 0 && { fields }),
   };
 };
 
@@ -74,6 +76,7 @@ export const handleDownload = async ({
   onClose,
   setIsDownloading,
   widgetId,
+  fields = [],
 }) => {
   try {
     setIsDownloading(true);
@@ -83,6 +86,7 @@ export const handleDownload = async ({
       isFiltersApplied: formData.dataSelection === "appliedFilters",
       advancedFilterOptions:
         formData.dataSelection === "appliedFilters" ? advancedFiltersOptions : [],
+      fields,
     });
 
     const format = formData.fileFormat === "xlsx" ? "xlsx" : "csv";

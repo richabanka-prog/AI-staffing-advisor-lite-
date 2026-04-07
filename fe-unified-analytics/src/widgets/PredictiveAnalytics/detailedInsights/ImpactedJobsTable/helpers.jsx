@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
@@ -9,14 +9,21 @@ import {
   HeaderTitle,
   HeaderTitleSubText,
   HeaderTitleText,
+  IssueTag,
+  IssueTagsContainer,
+  IssueOverflowTag,
   JobTitle,
   JobTitleSubText,
   JobTitleText,
+  OrderLink,
+  OrderSubRow,
+  CopyIconButton,
   Progress,
   ProgressBar,
   RightAlign,
   Tag,
   TextContainer,
+  EmailText,
 } from "./styles";
 import Funnel from "./Funnel";
 import {
@@ -24,8 +31,109 @@ import {
   RISK_LABEL_MAP,
 } from "../../../../pages/PredictiveAnalytics/constants";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
-import { parseColumnOrder } from "../../../../pages/Reports/helpers";
+import { Tooltip, Box } from "@mui/material";
+import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import FunnelHeader from "./FunnelHeader";
+
+const CopyOrderId = ({ orderId, tooltipLabel = "Copy Order ID" }) => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = (e) => {
+    e.stopPropagation();
+    navigator.clipboard.writeText(orderId).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    });
+  };
+
+  return (
+    <Tooltip title={copied ? "Copied!" : tooltipLabel} arrow>
+      <CopyIconButton onClick={handleCopy}>
+        <ContentCopyOutlinedIcon sx={{ fontSize: 14 }} />
+      </CopyIconButton>
+    </Tooltip>
+  );
+};
+
+export const formatIssueLabel = (value) => {
+  if (!value || typeof value !== "string") return "";
+  return value.replace(/_/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
+};
+
+export const getUniqueIssuesFromData = (data) => {
+  if (!Array.isArray(data) || !data.length) return [];
+  const issueSet = new Set();
+  data.forEach((row) => {
+    const issues = parseIssues(row?.issues);
+    issues.forEach((issue) => issueSet.add(issue));
+  });
+  return Array.from(issueSet).map((key) => ({
+    key,
+    label: formatIssueLabel(key),
+  }));
+};
+
+export const parseIssues = (issuesValue) => {
+  if (!issuesValue) return [];
+  if (Array.isArray(issuesValue)) return issuesValue;
+  try {
+    const parsed = JSON.parse(issuesValue);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+const MAX_VISIBLE_ISSUES = 3;
+
+// Maps column display name → API sortBy value for server-side sorting
+export const SORTABLE_COLUMNS = {
+  "Days open": "daysOpen",
+  "Time to fill": "timeToFill",
+  "Fill probability": "fillProbability",
+  Spend: "spend",
+  "Total hires": "totalHires",
+  "Risk level": "risk",
+};
+
+// Maps column display name → API report fields
+export const COLUMN_TO_FIELDS_MAP = {
+  "Order title": ["orderId", "orderTitle", "jobCategory"],
+  "Risk level": ["riskGroupLabel"],
+  Issues: ["issues"],
+  "Recruiter assigned": ["recruiterName", "recruiter"],
+  "Days open": ["daysOpen"],
+  "Time to fill": ["timeToFill"],
+  "Fill probability": ["fillProbability", "fillProbabilityLabel"],
+  "Order Company": ["orderCompany"],
+  Funnel: ["funnelStages", "funnelStagesOrder"],
+  "Cost Center": ["costCenter"],
+  Region: ["region"],
+  Branch: ["branch"],
+  "Sub brand": ["subBrand"],
+  Location: ["location"],
+  Spend: ["spend"],
+  Campaign: ["campaign"],
+  Country: ["country"],
+  "Total hires": ["totalHires"],
+};
+
+export const getFieldsFromSelections = (selections) => {
+  if (!selections) return [];
+  const dimensions = selections.dimensions || [];
+  const metrics = selections.metrics || [];
+  const allColumns = [
+    ...dimensions.flatMap((d) => d.options),
+    ...metrics.flatMap((m) => m.options),
+  ];
+  const fields = new Set();
+  allColumns.forEach((col) => {
+    const mapped = COLUMN_TO_FIELDS_MAP[col.name];
+    if (mapped) mapped.forEach((f) => fields.add(f));
+  });
+  return [...fields];
+};
 
 export const JOB_FILTERS = [
   { key: "Impacted orders", display: "Impacted orders", downloadKey: "affected^_orders" },
@@ -33,27 +141,24 @@ export const JOB_FILTERS = [
 ];
 
 const COLUMNS = [
-  { display: "Risk level", key: "Risk Group Label" },
-  { display: "Order title", key: "Order Title", size: 300 },
-  { name: "Order category", key: "Order Category", size: 200 },
-  { name: "Order status", key: "Order Status", size: 250 },
-  { name: "Order Company", key: "Order Company", size: 100 },
+  { name: "Order title", key: "Order Title", size: 350 },
+  { name: "Risk level", key: "Risk Group Label", size: 100 },
+  { name: "Issues", key: "issues", size: 200 },
+  { name: "Recruiter assigned", key: "Recruiter", size: 200 },
+  { name: "Days open", key: "Days Open", size: 100 },
+  { name: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
+  { name: "Fill probability", key: "Fill Probability", size: 180 },
+  { name: "Order Company", key: "Order Company", size: 200 },
+  { name: "Funnel", key: "Order Type", size: 120 },
   { name: "Cost Center", key: "Cost Center", size: 100 },
   { name: "Region", key: "Region", size: 100 },
   { name: "Branch", key: "Branch", size: 100 },
   { name: "Sub brand", key: "Subbrand", size: 100 },
-  { display: "Location", key: "Order Location", size: 150 },
-  { display: "Days open", key: "Days Open", size: 150 },
-  { display: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
-  { display: "Fill probability (%)", key: "Fill Probability", size: 150 },
-  { display: "Funnel", key: "Order Type", size: 250 },
-  { display: "Withdrawals", key: "Withdrawns" },
-  // { display: "Order type", key: "Job Type" },
-  { display: "Campaign", key: "Campaign Name", size: 250 },
-  { display: "Job group", key: "Job Group", size: 250 },
-  { display: "Spend", key: "Total Spend" },
-  { display: "Recruiter", key: "Recruiter" },
-  { name: "Risk explanation", key: "Risk Explanation", size: 150 },
+  { name: "Location", key: "Order Location", size: 250 },
+  { name: "Spend", key: "Total Spend", size: 100 },
+  { name: "Campaign", key: "Campaign Name", size: 150 },
+  { name: "Country", key: "Order Country", size: 150 },
+  { name: "Total hires", key: "total_hires", size: 120 },
 ];
 
 export const IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS = {
@@ -61,16 +166,9 @@ export const IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS = {
     {
       title: "Order details",
       options: [
-        { name: "Order title", key: "Order Title", size: 300 },
-        { name: "Order category", key: "Order Category", size: 200 },
-        { name: "Order status", key: "Order Status", size: 150 },
-        { name: "Job group", key: "Job Group", size: 150 },
+        { name: "Order title", key: "Order Title", size: 350 },
         { name: "Campaign", key: "Campaign Name", size: 150 },
       ],
-    },
-    {
-      title: "Location details",
-      options: [{ name: "Location", key: "Order Location", size: 250 }],
     },
     {
       title: "Organisational details",
@@ -80,11 +178,16 @@ export const IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS = {
         { name: "Region", key: "Region", size: 100 },
         { name: "Branch", key: "Branch", size: 100 },
         { name: "Sub brand", key: "Subbrand", size: 100 },
+        { name: "Country", key: "Order Country", size: 150 },
       ],
     },
     {
-      title: "Recruiter metric",
-      options: [{ name: "Recruiter", key: "Recruiter", size: 150 }],
+      title: "Location details",
+      options: [{ name: "Location", key: "Order Location", size: 250 }],
+    },
+    {
+      title: "Recruiter details",
+      options: [{ name: "Recruiter assigned", key: "Recruiter", size: 200 }],
     },
   ],
   metrics: [
@@ -92,27 +195,31 @@ export const IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS = {
       title: "Risk",
       options: [
         { name: "Risk level", key: "Risk Group Label", size: 150 },
-        { name: "Risk explanation", key: "Risk Explanation", size: 300 },
+        { name: "Issues", key: "issues", size: 200 },
       ],
     },
     {
       title: "Time metrics",
       options: [
-        { name: "Days open", key: "Days Open", size: 150 },
-        { name: "Time to fill", key: "Average Time to Fill(in days)", size: 100 },
-        { name: "Fill probability (%)", key: "Fill Probability", size: 150 },
+        { name: "Days open", key: "Days Open", size: 100 },
+        {
+          name: "Time to fill",
+          key: "Average Time to Fill(in days)",
+          size: 150,
+        },
+        { name: "Fill probability", key: "Fill Probability", size: 180 },
       ],
     },
     {
       title: "Funnel details",
-      options: [
-        { name: "Funnel", key: "Order Type", size: 250 },
-        { name: "Withdrawals", key: "Withdrawns", size: 100 },
-      ],
+      options: [{ name: "Funnel", key: "Order Type", size: 120 }],
     },
     {
-      title: "Spend metric",
-      options: [{ name: "Spend", key: "Total Spend", size: 120 }],
+      title: "Hire & Spend metrics",
+      options: [
+        { name: "Total hires", key: "total_hires", size: 120 },
+        { name: "Spend", key: "Total Spend", size: 120 },
+      ],
     },
   ],
 };
@@ -121,17 +228,7 @@ export const IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS = {
   dimensions: [
     {
       title: "Order details",
-      options: [
-        { name: "Order title", key: "Order Title", size: 300 },
-        { name: "Order category", key: "Order Category", size: 200 },
-        { name: "Order status", key: "Order Status", size: 150 },
-        { name: "Job group", key: "Job Group", size: 150 },
-        { name: "Campaign", key: "Campaign Name", size: 150 },
-      ],
-    },
-    {
-      title: "Location details",
-      options: [{ name: "Location", key: "Order Location", size: 250 }],
+      options: [{ name: "Order title", key: "Order Title", size: 350 }],
     },
     {
       title: "Organisational details",
@@ -144,8 +241,12 @@ export const IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS = {
       ],
     },
     {
-      title: "Recruiter metric",
-      options: [{ name: "Recruiter", key: "Recruiter", size: 150 }],
+      title: "Location details",
+      options: [{ name: "Location", key: "Order Location", size: 250 }],
+    },
+    {
+      title: "Recruiter details",
+      options: [{ name: "Recruiter assigned", key: "Recruiter", size: 200 }],
     },
   ],
   metrics: [
@@ -153,43 +254,39 @@ export const IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS = {
       title: "Risk",
       options: [
         { name: "Risk level", key: "Risk Group Label", size: 150 },
-        { name: "Risk explanation", key: "Risk Explanation", size: 300 },
+        { name: "Issues", key: "issues", size: 200 },
       ],
     },
     {
       title: "Time metrics",
       options: [
-        { name: "Days open", key: "Days Open", size: 150 },
-        { name: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
-        { name: "Fill probability (%)", key: "Fill Probability", size: 150 },
+        { name: "Days open", key: "Days Open", size: 100 },
+        {
+          name: "Time to fill",
+          key: "Average Time to Fill(in days)",
+          size: 150,
+        },
+        { name: "Fill probability", key: "Fill Probability", size: 180 },
       ],
     },
     {
       title: "Funnel details",
-      options: [
-        { name: "Funnel", key: "Order Type", size: 250 },
-        { name: "Withdrawals", key: "Withdrawns", size: 100 },
-      ],
-    },
-    {
-      title: "Spend metric",
-      options: [{ name: "Spend", key: "Total Spend", size: 120 }],
+      options: [{ name: "Funnel", key: "Order Type", size: 120 }],
     },
   ],
 };
 
-// Helper function to get columns based on selected dimensions and metrics
 export const getColumnsFromSelections = ({
   data,
   source,
   selections,
   showBackfill,
   toggleBackfill,
+  onOrderClick,
 }) => {
   const currencyKey = getCurrencyKey(data);
 
   const dimensions = selections?.dimensions || IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS.dimensions;
-
   const metrics = selections?.metrics || IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS.metrics;
 
   const columnsSelected = {
@@ -198,14 +295,14 @@ export const getColumnsFromSelections = ({
     order: parseColumnOrderByColumns({ dimensions, metrics, order: selections?.order }),
   };
 
-  const selectedColumns = !!columnsSelected?.order?.length
+  const selectedColumns = columnsSelected?.order?.length
     ? columnsSelected.order.flatMap((orderGroup) => orderGroup.options || [])
     : [
         ...(dimensions.flatMap((dim) => dim.options) || []),
         ...(metrics.flatMap((metric) => metric.options) || []),
       ];
 
-  return selectedColumns.map((col, index) => ({
+  return selectedColumns.map((col) => ({
     header:
       col.name === "Funnel"
         ? (headerProps) => (
@@ -219,45 +316,161 @@ export const getColumnsFromSelections = ({
         : col.name === "Order title"
           ? () => (
               <HeaderTitle>
-                <HeaderTitleText>{`${col.name}`}</HeaderTitleText>
-                <HeaderTitleSubText>Order ID</HeaderTitleSubText>
+                <HeaderTitleText>Order</HeaderTitleText>
+                <HeaderTitleSubText>Order category • Order ID</HeaderTitleSubText>
               </HeaderTitle>
             )
           : col.name,
     accessorFn: (row) => row[col.key],
     id: JSON.stringify(col),
-    backgroundColor: "#F9FAFB",
+    enableSorting: !!SORTABLE_COLUMNS[col.name],
+    backgroundColor: "#FCFDFE",
     size: col.size || 150,
     cell: (cell) => {
       let formatted = cell.getValue();
       if (col.name === "Risk level") {
+        const key = Object.entries(RISK_LABEL_MAP).find(
+          ([key, item]) => item.label === formatted
+        )?.[0];
         return (
-          <Tag
-            bgColor={RISK_LABEL_MAP[formatted]?.bgColor}
-            color={RISK_LABEL_MAP[formatted]?.color}
-          >
+          <Tag bgColor={RISK_LABEL_MAP[key]?.bgColor} color={RISK_LABEL_MAP[key]?.color}>
             {RISK_LABEL_MAP[formatted]?.label || formatted}
           </Tag>
         );
       }
+      if (col.name === "Issues") {
+        const issues = parseIssues(cell.getValue());
+        if (!issues?.length) return "-";
+        const visible = issues.slice(0, MAX_VISIBLE_ISSUES);
+        const overflow = issues.slice(MAX_VISIBLE_ISSUES);
+        return (
+          <IssueTagsContainer>
+            {visible.map((issue) => (
+              <IssueTag key={issue}>{formatIssueLabel(issue)}</IssueTag>
+            ))}
+            {overflow.length > 0 && (
+              <Tooltip
+                arrow
+                componentsProps={{
+                  tooltip: {
+                    sx: {
+                      backgroundColor: "#FFFFFF",
+                      color: "#3D4759",
+                      boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.1)",
+                      padding: "8px 12px",
+                      "& .MuiTooltip-arrow": {
+                        color: "#FFFFFF",
+                      },
+                    },
+                  },
+                }}
+                title={
+                  <Box>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "4px",
+                        mb: "6px",
+                        fontFamily: "'SF Pro Text', -apple-system, BlinkMacSystemFont, sans-serif",
+                        fontWeight: 500,
+                        fontSize: "12px",
+                        lineHeight: "18px",
+                        color: "#3D4759",
+                      }}
+                    >
+                      <InfoOutlinedIcon sx={{ fontSize: 14, color: "#718096" }} />
+                      Issues
+                    </Box>
+                    <Box sx={{ display: "flex", flexWrap: "wrap", gap: "4px" }}>
+                      {overflow.map((issue) => (
+                        <IssueTag key={issue}>{formatIssueLabel(issue)}</IssueTag>
+                      ))}
+                    </Box>
+                  </Box>
+                }
+              >
+                <IssueOverflowTag>+{overflow.length}</IssueOverflowTag>
+              </Tooltip>
+            )}
+          </IssueTagsContainer>
+        );
+      }
       if (col.name === "Order title") {
         const row = cell.row.original;
+        const orderId = row["Order ID"];
+        const category = row["Order Category"];
+        const categoryLabel = category
+          ? category.charAt(0).toUpperCase() + category.slice(1).toLowerCase()
+          : "N/A";
         return (
           <JobTitle>
-            <JobTitleText>{`${row["Order Title"]}`}</JobTitleText>
-            <JobTitleSubText>{`${row["Order ID"]}`}</JobTitleSubText>
+            <Tooltip
+              title={row["Order Title"] || ""}
+              arrow
+              placement="top"
+              componentsProps={{
+                tooltip: {
+                  sx: {
+                    backgroundColor: "#FFFFFF",
+                    color: "text.dark",
+                    fontSize: "12px",
+                    fontWeight: 400,
+                    border: "1px solid #E2E8F0",
+                    "& .MuiTooltip-arrow": {
+                      color: "#FFFFFF",
+                      "&::before": { border: "1px solid #E2E8F0" },
+                    },
+                  },
+                },
+              }}
+            >
+              <OrderLink
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (onOrderClick) {
+                    onOrderClick(row);
+                  }
+                }}
+              >
+                {row["Order Title"]}
+              </OrderLink>
+            </Tooltip>
+            <OrderSubRow>
+              <JobTitleSubText>
+                {categoryLabel} &bull; {orderId}
+              </JobTitleSubText>
+              <CopyOrderId orderId={orderId} />
+            </OrderSubRow>
           </JobTitle>
         );
       }
       if (col.name === "Location") {
-        return <JobTitleSubText>{formatted}</JobTitleSubText>;
+        return formatted;
+      }
+      if (col.name === "Recruiter assigned") {
+        const row = cell.row.original;
+        const recruiterName = row["recruiter_name"];
+        const recruiterEmail = row["Recruiter"];
+        if (!recruiterName && !recruiterEmail) return "N/A";
+        return (
+          <JobTitle>
+            {recruiterName && <JobTitleText>{recruiterName}</JobTitleText>}
+            {recruiterEmail && (
+              <OrderSubRow>
+                <EmailText>{recruiterEmail?.toLowerCase() ?? "N/A"}</EmailText>
+                <CopyOrderId orderId={recruiterEmail} tooltipLabel="Copy email" />
+              </OrderSubRow>
+            )}
+          </JobTitle>
+        );
       }
       if (col.name === "Time to fill") {
         return formatPredictiveMetrics({ value: cell.getValue(), column: col.name });
       }
-      if (col.name === "Fill probability (%)") {
+      if (col.name === "Fill probability") {
         const row = cell.row.original;
-        const fillProbability = parseFloat(cell.getValue() * 100);
+        const fillProbability = parseInt(cell.getValue() * 100);
         const probablityLabel = row["Fill Probability Label"];
         const color = (() => {
           const key = Object.entries(FILL_PROBABILITY_LABEL_MAP).find(
@@ -293,22 +506,6 @@ export const getColumnsFromSelections = ({
           2
         );
       }
-      if (col.name === "Risk explanation") {
-        const row = cell.row.original;
-        const explanations = JSON.parse(row["Risk Explanation"]);
-        return (
-          <JobTitle>
-            {explanations.map((explanation, index) => (
-              <JobTitleText key={explanation}>{`${index + 1}. ${explanation}`}</JobTitleText>
-            ))}
-          </JobTitle>
-        );
-      }
-      if (col.name === "Withdrawals") {
-        const row = cell.row.original;
-        const explanations = JSON.parse(row["Funnel Stages"]);
-        return explanations?.["Original Withdrawn"] || "0";
-      }
       if (typeof formatted === "number") {
         formatted = `${formatNumberThousandSeparatedWithoutCurrency(cell.getValue())}`;
         return <RightAlign>{formatted}</RightAlign>;
@@ -316,21 +513,9 @@ export const getColumnsFromSelections = ({
       if (!formatted) return "N/A";
       return formatted;
     },
-    sortType: (rowA, rowB, columnId) => {
-      const a = rowA.original[columnId];
-      const b = rowB.original[columnId];
-
-      if (typeof a === "number" && typeof b === "number") {
-        return a - b;
-      }
-
-      if (typeof a === "string" && typeof b === "string") {
-        return a.localeCompare(b);
-      }
-
-      return 0;
-    },
-    sortingFn: col.name === "Withdrawals" ? "withdrawnSortingFn" : "alphanumeric",
+    ...(SORTABLE_COLUMNS[col.name] && {
+      sortingFn: "alphanumeric",
+    }),
   }));
 };
 
@@ -340,7 +525,7 @@ export const parseColumnOrderByColumns = ({
   order,
   columnsReference = COLUMNS,
 }) => {
-  const MAX_FREEZE_LENGTH = 4;
+  const MAX_FREEZE_LENGTH = 2;
   if (order?.length && order[0].options.length <= MAX_FREEZE_LENGTH) return order;
 
   const allAvailableOptions = [
@@ -362,7 +547,7 @@ export const parseColumnOrderByColumns = ({
 
   return [
     {
-      title: "Pinned columns (Max 4)",
+      title: "Pinned columns (Max 2)",
       options: pinnedOptions,
     },
     {

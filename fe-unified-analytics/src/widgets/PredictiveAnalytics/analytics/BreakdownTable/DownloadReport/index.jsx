@@ -39,6 +39,7 @@ const DownloadReport = ({
   widgetId,
   source,
   onClose,
+  fields = [],
 }) => {
   const [formData, setFormData] = useState({
     fileFormat: "csv",
@@ -170,6 +171,7 @@ const DownloadReport = ({
               onClose,
               setIsDownloading,
               widgetId,
+              fields,
             })
           }
           disabled={isDownloading}

@@ -52,7 +52,7 @@ import Mixpanel from "../../../../services/MixPanel";
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../api/common";
 import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
-const Analytics = ({ advancedFilters, onAdvancedFiltersChange }) => {
+const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
   const { hierarchy, products, dashboards, weekStart } = useGlobalDataStore(
@@ -156,6 +156,14 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange }) => {
     return widgetMap;
   }, [JSON.stringify(widgetList)]);
 
+  const reportsWidgetId = useMemo(() => {
+    return (
+      widgetList?.find((w) =>
+        w?.widgetId?.startsWith("predictive_analytics_job_performance_table_reports")
+      )?.widgetId || ""
+    );
+  }, [widgetList]);
+
   const configs = useMemo(() => {
     if (!widgets?.length) return [];
     const widgetsConfig = widgets
@@ -178,6 +186,10 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange }) => {
     if (!widgets?.length) return {};
     const allWidgets = widgets?.flatMap((row) => row);
     const widgetLoaders = allWidgets.reduce((acc, { widgetId }, index) => {
+      // BreakdownTable manages its own loading — always mount it immediately
+      if (widgetId?.startsWith("predictive_analytics_job_performance_table")) {
+        return { ...acc, [widgetId]: false };
+      }
       const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle;
       return { ...acc, [widgetId]: !!isLoading };
     }, {});
@@ -366,6 +378,7 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange }) => {
                           advancedFilters={advancedFilters}
                           advancedFiltersOptions={advancedFilterOptions}
                           combinedFilters={combinedFilters}
+                          onOrderClick={onOrderClick}
                         />
                       </WidgetSkeleton>
                     )
@@ -417,6 +430,8 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange }) => {
                           advancedFiltersOptions={advancedFilterOptions}
                           combinedFilters={combinedFilters}
                           widgetId={widget.widgetId}
+                          reportsWidgetId={reportsWidgetId}
+                          onOrderClick={onOrderClick}
                         />
                       </WidgetSkeleton>
                     )
