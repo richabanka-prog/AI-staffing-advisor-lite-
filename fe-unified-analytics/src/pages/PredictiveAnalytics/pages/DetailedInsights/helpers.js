@@ -149,7 +149,13 @@ export const resolveWhyKeyWidgetId = ({ whyKey, personaType, widgets }) => {
   return widgets?.find((w) => w?.widgetId?.startsWith(baseIdentifier))?.widgetId || "";
 };
 
-export const buildWhyKeyPlotPayload = ({ whyKey, insightId, globalFilters, personaType, widgets }) => {
+export const buildWhyKeyPlotPayload = ({
+  whyKey,
+  insightId,
+  globalFilters,
+  personaType,
+  widgets,
+}) => {
   const widgetMap = personaType === "recruiter" ? RECRUITER_WHY_KEY_WIDGET_MAP : WHY_KEY_WIDGET_MAP;
   const baseIdentifier = widgetMap[whyKey];
   if (!baseIdentifier) return null;

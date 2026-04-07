@@ -81,7 +81,13 @@ const RECRUITER_CHART_DESCRIPTION_MAP = {
     "Orders with zero candidates in the funnel, segmented by how long the job has been open.",
 };
 
-const WhyHappenedPlot = ({ whyKey, plotData, isLoading, personaType = "ta_lead", widgets = [] }) => {
+const WhyHappenedPlot = ({
+  whyKey,
+  plotData,
+  isLoading,
+  personaType = "ta_lead",
+  widgets = [],
+}) => {
   const isRecruiter = personaType === "recruiter";
   const hasPlot = !!resolveWhyKeyWidgetId({ whyKey, personaType, widgets });
 

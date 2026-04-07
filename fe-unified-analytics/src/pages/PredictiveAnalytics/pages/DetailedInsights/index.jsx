@@ -179,7 +179,13 @@ const DetailedInsights = ({
   );
 
   const {
-    data: { data: { main: mainWidgetList = [], nestedDashboard: widgetList = [], recruiterDashboard = [] } = {} } = {},
+    data: {
+      data: {
+        main: mainWidgetList = [],
+        nestedDashboard: widgetList = [],
+        recruiterDashboard = [],
+      } = {},
+    } = {},
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,

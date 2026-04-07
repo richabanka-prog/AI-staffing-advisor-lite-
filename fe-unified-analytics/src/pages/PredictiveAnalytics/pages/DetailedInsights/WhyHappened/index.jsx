@@ -8,10 +8,7 @@ import { Repeat } from "lucide-react";
 import Icon from "../../../../../components/common/Icon";
 import { useGlobalFiltersStore } from "../../../../../stores/global";
 import { useFetchWidgetData } from "../../../../../api/common";
-import {
-  buildWhyKeyPlotPayload,
-  resolveWhyKeyWidgetId,
-} from "../helpers";
+import { buildWhyKeyPlotPayload, resolveWhyKeyWidgetId } from "../helpers";
 import { ImmediateFix } from "../styles";
 import EmptyStateWithSVG from "../../../components/EmptyStateWithSVG";
 import WhyHappenedPlot from "./WhyHappenedPlot";
@@ -119,7 +116,11 @@ const WhyHappenedSection = ({
 
   const handleCardClick = (index) => {
     const item = whyHappenedV2?.[index];
-    if (!getRecCountForItem(item) && !resolveWhyKeyWidgetId({ whyKey: item?.why_key, personaType, widgets })) return;
+    if (
+      !getRecCountForItem(item) &&
+      !resolveWhyKeyWidgetId({ whyKey: item?.why_key, personaType, widgets })
+    )
+      return;
     setSelectedIndex(index);
     setShowAllRecs(false);
   };
@@ -147,7 +148,9 @@ const WhyHappenedSection = ({
       <LeftPanel>
         <LeftPanelHeader>Why it happened({whyHappenedV2.length})</LeftPanelHeader>
         {whyHappenedV2.map((item, idx) => {
-          const hasContent = getRecCountForItem(item) > 0 || !!resolveWhyKeyWidgetId({ whyKey: item?.why_key, personaType, widgets });
+          const hasContent =
+            getRecCountForItem(item) > 0 ||
+            !!resolveWhyKeyWidgetId({ whyKey: item?.why_key, personaType, widgets });
           return (
             <WhyCard
               key={idx}
