@@ -486,14 +486,13 @@ export const getColumnsFromSelections = ({
         const row = cell.row.original;
         const recruiterName = row["recruiter_name"];
         const recruiterEmail = row["Recruiter"];
-        console.log("nishant", recruiterName, recruiterEmail.toLowerCase());
         if (!recruiterName && !recruiterEmail) return "N/A";
         return (
           <JobTitle>
             {recruiterName && <JobTitleText>{recruiterName}</JobTitleText>}
             {recruiterEmail && (
               <OrderSubRow>
-                <EmailText>{recruiterEmail.toLowerCase()}</EmailText>
+                <EmailText>{recruiterEmail?.toLowerCase() ?? "N/A"}</EmailText>
                 <CopyOrderId orderId={recruiterEmail} tooltipLabel="Copy email" />
               </OrderSubRow>
             )}

@@ -458,7 +458,7 @@ export const getColumnsFromSelections = ({
             {recruiterName && <JobTitleText>{recruiterName}</JobTitleText>}
             {recruiterEmail && (
               <OrderSubRow>
-                <EmailText>{recruiterEmail.toLowerCase()}</EmailText>
+                <EmailText>{recruiterEmail?.toLowerCase() ?? "N/A"}</EmailText>
                 <CopyOrderId orderId={recruiterEmail} tooltipLabel="Copy email" />
               </OrderSubRow>
             )}
