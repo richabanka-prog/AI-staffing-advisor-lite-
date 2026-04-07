@@ -63,7 +63,7 @@ const EmbeddedDashboard = ({
           console.log("Dashboard edit started");
         })
         .on("dashboard:save:complete", () => {
-          console.log("Dashboard save complete");
+          console.log("Dashboard save complete ");
         })
         .on("dashboard:delete:complete", () => {
           console.log("Dashboard delete complete");
