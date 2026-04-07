@@ -67,7 +67,7 @@ export const getSections = (customDashboards, products, filters) => {
   const doesJSExist = products.find((item) => item.productKey === JOB_SITE_IDENTIFIERS.productKey);
   const doesMIExist = products.find(
     (item) =>
-      item.dashboardIdentifierKey === MARKET_INSIGHTS_IDENTIFIERS.productKey ||
+      item.productKey === MARKET_INSIGHTS_IDENTIFIERS.productKey ||
       item.productKey === COMPETITOR_INSIGHTS_IDENTIFIERS.productKey
   );
   const doesSAExist = products.find(
