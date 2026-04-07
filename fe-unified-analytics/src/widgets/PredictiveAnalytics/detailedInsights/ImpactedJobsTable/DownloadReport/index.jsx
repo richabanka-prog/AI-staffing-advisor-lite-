@@ -32,7 +32,7 @@ const getFileName = () => {
   return fileName;
 };
 
-const DownloadReport = ({ onClose, widgetId, filters, insight, type }) => {
+const DownloadReport = ({ onClose, widgetId, filters, insight, type, fields = [] }) => {
   const [formData, setFormData] = useState({
     fileFormat: "csv",
     fileName: getFileName(),
@@ -110,6 +110,7 @@ const DownloadReport = ({ onClose, widgetId, filters, insight, type }) => {
               filters,
               insight,
               type,
+              fields,
             })
           }
           disabled={isDownloading}

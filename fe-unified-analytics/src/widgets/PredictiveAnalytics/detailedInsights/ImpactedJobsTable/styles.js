@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import { SearchBoxContainer } from "../../../../components/common/SearchBox/styles";
-import { ThContainer } from "../../../../components/common/Th/styles";
-import { EmptyContainer } from "../../../../components/common/DataTable/styles";
+import { ThContainer } from "../../../../pages/PredictiveAnalytics/UAComponents/SATh/styles";
+import { EmptyContainer } from "../../../../pages/PredictiveAnalytics/UAComponents/SADataTable/styles";
 
 export const ImpactedJobsContainer = styled.div`
   background: #ffffff;
@@ -9,14 +9,11 @@ export const ImpactedJobsContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   padding: 1.5rem;
-  /* height: 100%; */
-  /* overflow: auto; */
   flex: 1;
 `;
 export const Header = styled.div`
   display: flex;
   align-items: start;
-  /* justify-content: space-between; */
   gap: 20px;
   flex-direction: column;
   position: relative;
@@ -32,18 +29,35 @@ export const TitleContainer = styled.div`
 export const TableContainer = styled.div`
   background: #ffffff;
   border: 1px solid #e8eaee;
-  border-top: none;
+  border-radius: 8px;
+  overflow: hidden;
   flex: 1;
   height: 100%;
-  /* overflow: auto; */
-  border-top: none;
 
   ${ThContainer} {
     white-space: nowrap;
+    padding: 0 !important;
+    min-height: unset !important;
   }
 
   ${EmptyContainer} {
     min-height: 40vh;
+  }
+
+  td {
+    padding: 16px 12px !important;
+  }
+
+  th {
+    padding: 24px 12px !important;
+  }
+
+  th:first-child {
+    padding: 12px !important;
+  }
+
+  tbody tr:hover td {
+    background-color: #f7fafc !important;
   }
 `;
 export const RightAlign = styled.div`
@@ -82,6 +96,7 @@ export const JobTitle = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  max-width: 350px;
 `;
 export const JobTitleText = styled.div`
   font-size: 14px;
@@ -89,9 +104,69 @@ export const JobTitleText = styled.div`
   color: #101828;
 `;
 export const JobTitleSubText = styled.div`
-  font-size: 14px;
-  color: #475467;
+  font-family:
+    "SF Pro Text",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  color: #718096;
   font-weight: 400;
+  text-transform: capitalize;
+`;
+export const EmailText = styled.div`
+  font-family:
+    "SF Pro Text",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  color: #718096;
+  font-weight: 400;
+  text-transform: none;
+`;
+export const OrderLink = styled.a`
+  font-family:
+    "SF Pro Text",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #303f9f;
+  cursor: pointer;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+`;
+export const OrderSubRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+`;
+export const CopyIconButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  color: #303f9f;
+  border-radius: 4px;
+
+  &:hover {
+    color: #303f9f;
+    background: #eff6ff;
+  }
 `;
 export const FillProbability = styled.div`
   display: flex;
@@ -126,9 +201,8 @@ export const SubHeaderContainer = styled.div`
   margin-bottom: 1rem;
   width: 100%;
 
-  /* Ensure SearchBox can have custom width */
   ${SearchBoxContainer} {
-    flex: 0 0 auto; /* Don't grow or shrink, use natural size */
+    flex: 1 1 auto;
   }
 `;
 
@@ -167,4 +241,45 @@ export const InfoText = styled.p`
   font-size: 0.8rem;
   font-weight: 400;
   color: #718096;
+`;
+
+export const IssueTagsContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+`;
+export const IssueTag = styled.span`
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family:
+    "SF Pro Text",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 16px;
+  white-space: nowrap;
+  background: #e2e8f0;
+  color: #1a202c;
+`;
+export const IssueOverflowTag = styled.span`
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family:
+    "SF Pro Text",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 16px;
+  background: #e2e8f0;
+  color: #1a202c;
+  cursor: pointer;
 `;
