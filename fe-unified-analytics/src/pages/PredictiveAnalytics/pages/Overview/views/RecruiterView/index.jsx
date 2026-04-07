@@ -155,7 +155,6 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
   const widgets = useMemo(() => {
     const widgetList = recruiterDashboard || [];
     // Filter out data-only widgets (row < 0) and hiring funnel from row 3
-    console.log("nishantMishra", widgetList);
     const renderableWidgets = widgetList.filter(
       (widget) =>
         widget.widgetPosition?.row >= 0 &&
