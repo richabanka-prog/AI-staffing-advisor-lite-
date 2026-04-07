@@ -179,13 +179,7 @@ const DetailedInsights = ({
   );
 
   const {
-    data: {
-      data: {
-        main: mainWidgetList = [],
-        nestedDashboard: widgetList = [],
-        recruiterDashboard = [],
-      } = {},
-    } = {},
+    data: { data: { nestedDashboard: widgetList = [], recruiterDashboard = [] } = {} } = {},
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
@@ -1745,7 +1739,7 @@ const DetailedInsights = ({
               recommendations={recommendations}
               insightId={data.ID}
               personaType={personaType}
-              widgets={personaType === "recruiter" ? widgetList : mainWidgetList}
+              widgets={widgetList}
             />
           ) : (
             /* Fallback: old What happened / Why happened / Recommendations layout */
