@@ -5,7 +5,7 @@ import Chart from "../../../../../components/common/Chart";
 import WidgetLoader from "../../../../../components/common/WidgetLoader";
 import EmptyStateWithSVG from "../../../components/EmptyStateWithSVG";
 
-import { WHY_KEY_WIDGET_MAP, RECRUITER_WHY_KEY_WIDGET_MAP } from "../helpers";
+import { resolveWhyKeyWidgetId } from "../helpers";
 import {
   constructLowPipelineChart,
   constructStaleOrdersChart,
@@ -81,10 +81,9 @@ const RECRUITER_CHART_DESCRIPTION_MAP = {
     "Orders with zero candidates in the funnel, segmented by how long the job has been open.",
 };
 
-const WhyHappenedPlot = ({ whyKey, plotData, isLoading, personaType = "ta_lead" }) => {
+const WhyHappenedPlot = ({ whyKey, plotData, isLoading, personaType = "ta_lead", widgets = [] }) => {
   const isRecruiter = personaType === "recruiter";
-  const widgetMap = isRecruiter ? RECRUITER_WHY_KEY_WIDGET_MAP : WHY_KEY_WIDGET_MAP;
-  const hasPlot = !!widgetMap[whyKey];
+  const hasPlot = !!resolveWhyKeyWidgetId({ whyKey, personaType, widgets });
 
   const chartOptions = useMemo(() => {
     if (!hasPlot || !plotData?.length) return null;

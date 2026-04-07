@@ -10,8 +10,7 @@ import { useGlobalFiltersStore } from "../../../../../stores/global";
 import { useFetchWidgetData } from "../../../../../api/common";
 import {
   buildWhyKeyPlotPayload,
-  WHY_KEY_WIDGET_MAP,
-  RECRUITER_WHY_KEY_WIDGET_MAP,
+  resolveWhyKeyWidgetId,
 } from "../helpers";
 import { ImmediateFix } from "../styles";
 import EmptyStateWithSVG from "../../../components/EmptyStateWithSVG";
@@ -48,6 +47,7 @@ const WhyHappenedSection = ({
   recommendations,
   insightId,
   personaType = "ta_lead",
+  widgets = [],
 }) => {
   const [showAllRecs, setShowAllRecs] = useState(false);
 
@@ -55,22 +55,21 @@ const WhyHappenedSection = ({
     useShallow((state) => ({ globalFilters: state.globalFilters }))
   );
 
-  const widgetMap = personaType === "recruiter" ? RECRUITER_WHY_KEY_WIDGET_MAP : WHY_KEY_WIDGET_MAP;
-
   const defaultSelectedIndex = useMemo(() => {
     if (!whyHappenedV2?.length || !recommendations?.length) return 0;
     const idx = whyHappenedV2.findIndex(
       (item) =>
-        recommendations.some((rec) => rec.why_key === item.why_key) || !!widgetMap[item.why_key]
+        recommendations.some((rec) => rec.why_key === item.why_key) ||
+        !!resolveWhyKeyWidgetId({ whyKey: item.why_key, personaType, widgets })
     );
     return idx >= 0 ? idx : 0;
-  }, [whyHappenedV2, recommendations, widgetMap]);
+  }, [whyHappenedV2, recommendations, personaType, widgets]);
 
   const [selectedIndex, setSelectedIndex] = useState(defaultSelectedIndex);
 
   const selectedItem = whyHappenedV2?.[selectedIndex] || null;
   const selectedWhyKey = selectedItem?.why_key;
-  const hasPlot = !!widgetMap[selectedWhyKey];
+  const hasPlot = !!resolveWhyKeyWidgetId({ whyKey: selectedWhyKey, personaType, widgets });
 
   // Build payload for the selected why_key's plot API
   const plotPayload = useMemo(() => {
@@ -88,8 +87,9 @@ const WhyHappenedSection = ({
       insightId,
       globalFilters,
       personaType,
+      widgets,
     });
-  }, [selectedWhyKey, insightId, globalFilters, hasPlot, personaType]);
+  }, [selectedWhyKey, insightId, globalFilters, hasPlot, personaType, widgets]);
 
   const {
     data: plotResponse,
@@ -119,7 +119,7 @@ const WhyHappenedSection = ({
 
   const handleCardClick = (index) => {
     const item = whyHappenedV2?.[index];
-    if (!getRecCountForItem(item) && !widgetMap[item?.why_key]) return;
+    if (!getRecCountForItem(item) && !resolveWhyKeyWidgetId({ whyKey: item?.why_key, personaType, widgets })) return;
     setSelectedIndex(index);
     setShowAllRecs(false);
   };
@@ -147,7 +147,7 @@ const WhyHappenedSection = ({
       <LeftPanel>
         <LeftPanelHeader>Why it happened({whyHappenedV2.length})</LeftPanelHeader>
         {whyHappenedV2.map((item, idx) => {
-          const hasContent = getRecCountForItem(item) > 0 || !!widgetMap[item?.why_key];
+          const hasContent = getRecCountForItem(item) > 0 || !!resolveWhyKeyWidgetId({ whyKey: item?.why_key, personaType, widgets });
           return (
             <WhyCard
               key={idx}
@@ -234,6 +234,7 @@ const WhyHappenedSection = ({
                 plotData={plotData}
                 isLoading={isLoading}
                 personaType={personaType}
+                widgets={widgets}
               />
             )}
 
