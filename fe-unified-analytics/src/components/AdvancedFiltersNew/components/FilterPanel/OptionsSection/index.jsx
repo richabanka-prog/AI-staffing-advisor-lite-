@@ -85,7 +85,7 @@ const OptionsSection = ({
           </EmptyOptions>
         )}
         {!isLoading && !hasOptions && (
-          <EmptyOptions>No options available. Enter a value and press Enter.</EmptyOptions>
+          <EmptyOptions>Start typing to add a value, then press Enter to apply.</EmptyOptions>
         )}
         {!isLoading && hasOptions && (
           <>
