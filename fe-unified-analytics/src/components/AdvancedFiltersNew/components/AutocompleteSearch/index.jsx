@@ -27,11 +27,7 @@ import useDebounce from "../../../../utils/useDebounce.jsx";
 
 import { PUBLISHER_FILTERS, STRING_SEPARATOR } from "../../../../constants/AppConstants.js";
 
-import {
-  caseInsensitiveFilterKey,
-  toFilterString,
-  trimSearchQuery,
-} from "../../helpers";
+import { caseInsensitiveFilterKey, toFilterString, trimSearchQuery } from "../../helpers";
 
 const SEARCHABLE_MATCHERS = ["is", "is not"];
 
