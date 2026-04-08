@@ -6,6 +6,12 @@ import {
 } from "../../constants/AppConstants";
 import { DEVICE_TYPES } from "../../constants/ReportsConstants";
 
+export const toFilterString = (value) => String(value ?? "");
+
+export const caseInsensitiveFilterKey = (value) => toFilterString(value).toLowerCase();
+
+export const trimSearchQuery = (value) => String(value ?? "").trim();
+
 export const HIERARCHY_FIELDS = ["Client name", "Campaign name", "Job group name"];
 
 const getSuggestionsFromHierarchy = (

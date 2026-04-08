@@ -290,10 +290,10 @@ export const parseFilterExpressions = ({ key, matcher, value }, filterKeyMap, pa
   const escapedValue = escapeSpecialChars(value);
   switch (matcher) {
     case "is":
-      return { [filterKey]: escapedValue.replaceAll(STRING_SEPARATOR, ",") };
+      return { [filterKey]: split.join(",") };
     case "is not":
       return {
-        [filterKey]: `-${escapedValue.replaceAll(STRING_SEPARATOR, ",")}`,
+        [filterKey]: split.map((segment) => `-${segment}`).join(","),
       };
     case "contains":
       return { [filterKey]: split.map((item) => `%${item}%`).join(",") };
@@ -316,10 +316,11 @@ export const toFilterExpression = (filter, filterKeyMap, parseKey = "filter") =>
   if (!!option) {
     // is not
     if (value.startsWith("-") && !value.includes("%")) {
+      const tokens = value.split(",").map((part) => part.slice(1));
       return {
         key: option.name,
         matcher: "is not",
-        value: value.slice(1).replaceAll(",", `${STRING_SEPARATOR}$$`),
+        value: tokens.join(`${STRING_SEPARATOR}$$`),
       };
     }
     // contains
@@ -381,7 +382,7 @@ export const removeDuplicateAndNullOptions = (array) => {
     const key =
       typeof item === "object" && item !== null ? (item?.value ?? item?.name ?? item) : item;
     if (key == null) return false;
-    const keyStr = String(key).trim().toLowerCase();
+    const keyStr = String(key).toLowerCase();
     if (keyStr === "") return false;
     if (seen.has(keyStr)) return false;
     seen.add(keyStr);

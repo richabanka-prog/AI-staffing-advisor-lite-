@@ -16,6 +16,7 @@ import { getScreenName, removeDuplicateAndNullOptions } from "../../utils/helper
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { STRING_SEPARATOR } from "../../constants/AppConstants";
 import {
+  caseInsensitiveFilterKey,
   getSuggestions,
   buildParams,
   buildJobFilterPayload,
@@ -68,10 +69,7 @@ const AdvancedFiltersNew = ({
   const effectiveFilterValues = useMemo(() => {
     const fromApplied = selectedFilters.reduce((acc, filter) => {
       if (filter.value) {
-        acc[filter.key] = filter.value
-          .split(STRING_SEPARATOR)
-          .map((v) => v.trim())
-          .filter(Boolean);
+        acc[filter.key] = filter.value.split(STRING_SEPARATOR).filter((segment) => segment !== "");
       }
       return acc;
     }, {});
@@ -133,11 +131,8 @@ const AdvancedFiltersNew = ({
 
       const displayValue = String(item.value ?? "")
         .split(STRING_SEPARATOR)
-        .map((item) => {
-          const normalizedItem = String(item).trim();
-          return valueMap[normalizedItem] ?? normalizedItem;
-        })
-        .filter(Boolean)
+        .map((segment) => valueMap[segment] ?? segment)
+        .filter((segment) => segment !== "")
         .join(STRING_SEPARATOR);
 
       return { ...item, displayValue };
@@ -248,17 +243,17 @@ const AdvancedFiltersNew = ({
     } else {
       list = removeDuplicateAndNullOptions(suggestions);
     }
-    if (!list?.length || !clickedLabel?.value?.trim()) return list;
+    if (!list?.length || !String(clickedLabel?.value ?? "").length) return list;
     // Keeping the selected values at top for AutoCompleteSearch
     const selectedValues = clickedLabel.value
       .split(STRING_SEPARATOR)
-      .map((v) => String(v).toLowerCase().trim())
-      .filter(Boolean);
+      .filter((segment) => segment !== "")
+      .map((v) => caseInsensitiveFilterKey(v));
     if (!selectedValues.length) return list;
     const getVal = (opt) => {
       const v =
         typeof opt === "object" && opt != null ? (opt.value ?? opt.name ?? "") : String(opt);
-      return String(v).toLowerCase();
+      return caseInsensitiveFilterKey(v);
     };
     const isSelected = (opt) => selectedValues.includes(getVal(opt));
     const selected = list.filter(isSelected);

@@ -5,23 +5,27 @@ import OptionsSection from "./OptionsSection";
 import { FilterPanelContainer, PanelBody, PanelFooter, FooterButton, ApplyButton } from "./styles";
 import { STRING_SEPARATOR } from "../../../../constants/AppConstants";
 import { removeDuplicateAndNullOptions } from "../../../../utils/helpers";
-import { MULTISELECT_FILTERS } from "../../helpers";
-import { isJobFilter } from "../../helpers";
+import {
+  caseInsensitiveFilterKey,
+  isJobFilter,
+  MULTISELECT_FILTERS,
+  toFilterString,
+  trimSearchQuery,
+} from "../../helpers";
 import useDebounce from "../../../../utils/useDebounce";
 
 const DEFAULT_MATCHER = "is";
 
-const normalizeValue = (value) => String(value ?? "").trim();
-
 const mergeValues = (current = [], next = []) => {
   const result = [...current];
-  const existing = new Set(current.map((item) => normalizeValue(item).toLowerCase()));
+  const existing = new Set(current.map((item) => caseInsensitiveFilterKey(item)));
   next.forEach((item) => {
-    const normalized = normalizeValue(item);
-    if (!normalized) return;
-    if (!existing.has(normalized.toLowerCase())) {
-      existing.add(normalized.toLowerCase());
-      result.push(normalized);
+    const raw = toFilterString(item);
+    if (raw === "") return;
+    const key = caseInsensitiveFilterKey(raw);
+    if (!existing.has(key)) {
+      existing.add(key);
+      result.push(raw);
     }
   });
   return result;
@@ -93,25 +97,25 @@ const FilterPanel = ({
     }
 
     const customForFilter = customOptionsByFilter[activeFilter.name] ?? [];
-    const customSearch = normalizeValue(debouncedOptionsSearchText).toLowerCase();
+    const customSearch = trimSearchQuery(debouncedOptionsSearchText).toLowerCase();
     const filteredCustom = customSearch
       ? customForFilter.filter((item) =>
-          normalizeValue(item?.value ?? item?.name ?? item)
+          toFilterString(item?.value ?? item?.name ?? item)
             .toLowerCase()
             .includes(customSearch)
         )
       : customForFilter;
     const fetchedValues = new Set(
-      fetched.map((item) => normalizeValue(item?.value ?? item?.name ?? item).toLowerCase())
+      fetched.map((item) => caseInsensitiveFilterKey(item?.value ?? item?.name ?? item))
     );
     const uniqueCustom = filteredCustom.filter(
-      (item) => !fetchedValues.has(normalizeValue(item?.value ?? item?.name ?? item).toLowerCase())
+      (item) => !fetchedValues.has(caseInsensitiveFilterKey(item?.value ?? item?.name ?? item))
     );
     const combined = [...uniqueCustom, ...fetched];
     return combined.map((item) =>
       typeof item === "object" && item !== null
         ? item
-        : { value: normalizeValue(item), name: normalizeValue(item) }
+        : { value: toFilterString(item), name: toFilterString(item) }
     );
   }, [
     activeFilter,
@@ -142,29 +146,27 @@ const FilterPanel = ({
 
     setSelectedOptionsByFilter((prev) => {
       const current = prev[activeFilter.name] ?? [];
-      const normalizedValue = normalizeValue(valueToUse);
-      const exists = current.some(
-        (item) => normalizeValue(item).toLowerCase() === normalizedValue.toLowerCase()
-      );
+      const raw = toFilterString(valueToUse);
+      if (raw === "") return prev;
+      const key = caseInsensitiveFilterKey(raw);
+      const exists = current.some((item) => caseInsensitiveFilterKey(item) === key);
       const next = exists
-        ? current.filter(
-            (item) => normalizeValue(item).toLowerCase() !== normalizedValue.toLowerCase()
-          )
-        : [...current, normalizedValue];
+        ? current.filter((item) => caseInsensitiveFilterKey(item) !== key)
+        : [...current, raw];
       return { ...prev, [activeFilter.name]: next };
     });
   };
 
   const handleCommitCustomValues = (rawText = "") => {
     if (!activeFilter) return;
-    const value = normalizeValue(rawText);
-    const valuesToAdd = value ? [value] : [];
+    const value = toFilterString(rawText);
+    const valuesToAdd = value !== "" ? [value] : [];
     if (!valuesToAdd.length) return;
     const matchedOptionValues = new Set(
-      (options || []).map((item) => normalizeValue(item?.value ?? item?.name ?? item).toLowerCase())
+      (options || []).map((item) => caseInsensitiveFilterKey(item?.value ?? item?.name ?? item))
     );
     const unmatchedValues = valuesToAdd.filter(
-      (value) => !matchedOptionValues.has(normalizeValue(value).toLowerCase())
+      (v) => !matchedOptionValues.has(caseInsensitiveFilterKey(v))
     );
 
     setSelectedOptionsByFilter((prev) => {
@@ -194,11 +196,11 @@ const FilterPanel = ({
     );
     setSelectedOptionsByFilter((prev) => {
       const current = prev[activeFilter.name] ?? [];
-      const normalizedCurrent = current.map((item) => normalizeValue(item).toLowerCase());
-      const normalizedAll = allValues.map((item) => normalizeValue(item).toLowerCase());
+      const normalizedCurrent = current.map((item) => caseInsensitiveFilterKey(item));
+      const normalizedAll = allValues.map((item) => caseInsensitiveFilterKey(item));
       const allDisplayedSelected = normalizedAll.every((item) => normalizedCurrent.includes(item));
       const next = allDisplayedSelected
-        ? current.filter((item) => !normalizedAll.includes(normalizeValue(item).toLowerCase()))
+        ? current.filter((item) => !normalizedAll.includes(caseInsensitiveFilterKey(item)))
         : mergeValues(current, allValues);
       return { ...prev, [activeFilter.name]: next };
     });

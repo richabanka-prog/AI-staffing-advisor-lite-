@@ -604,7 +604,6 @@ export const PUBLISHER_TYPES = [
 ];
 
 export const EXPANSIONS_TYPES = [
-  { id: 6, name: "All", value: "" },
   { id: 2, name: "Expanded", value: "Expanded" },
   { id: 7, name: "Not expanded", value: "Not expanded" },
 ];

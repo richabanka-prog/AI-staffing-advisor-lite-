@@ -27,14 +27,18 @@ import useDebounce from "../../../../utils/useDebounce.jsx";
 
 import { PUBLISHER_FILTERS, STRING_SEPARATOR } from "../../../../constants/AppConstants.js";
 
+import {
+  caseInsensitiveFilterKey,
+  toFilterString,
+  trimSearchQuery,
+} from "../../helpers";
+
 const SEARCHABLE_MATCHERS = ["is", "is not"];
 
-const normalize = (value) => String(value ?? "").trim();
 const parseFilterValues = (value = "") =>
   String(value)
     .split(STRING_SEPARATOR)
-    .map((item) => normalize(item))
-    .filter(Boolean);
+    .filter((segment) => segment !== "");
 
 const AutocompleteSearch = ({
   title,
@@ -71,7 +75,7 @@ const AutocompleteSearch = ({
   const getNormalizedSuggestionValueSet = () =>
     new Set(
       (Array.isArray(suggestions) ? suggestions : []).map((option) =>
-        normalize(getOptionValue(option)).toLowerCase()
+        caseInsensitiveFilterKey(getOptionValue(option))
       )
     );
 
@@ -85,31 +89,31 @@ const AutocompleteSearch = ({
 
   const mergeSelections = (incomingValues) => {
     const normalizedExistingSelections = new Set(
-      selections.map((item) => normalize(item).toLowerCase())
+      selections.map((item) => caseInsensitiveFilterKey(item))
     );
     const nextSelections = [...selections];
     incomingValues.forEach((item) => {
-      const normalizedInputValue = normalize(item);
-      if (!normalizedInputValue) return;
-      if (!normalizedExistingSelections.has(normalizedInputValue.toLowerCase())) {
-        normalizedExistingSelections.add(normalizedInputValue.toLowerCase());
-        nextSelections.push(normalizedInputValue);
+      const raw = toFilterString(item);
+      if (raw === "") return;
+      const key = caseInsensitiveFilterKey(raw);
+      if (!normalizedExistingSelections.has(key)) {
+        normalizedExistingSelections.add(key);
+        nextSelections.push(raw);
       }
     });
     setSelections(nextSelections);
   };
 
   const handleCommitCustomValues = (rawText = "") => {
-    const normalizedInputValue = normalize(rawText);
-    if (!normalizedInputValue) return;
+    const raw = toFilterString(rawText);
+    if (raw === "") return;
     setIsMergingCustomValues(true);
-    mergeSelections([normalizedInputValue]);
+    mergeSelections([raw]);
     const normalizedSuggestionValueSet = getNormalizedSuggestionValueSet();
-    if (!normalizedSuggestionValueSet.has(normalizedInputValue.toLowerCase())) {
+    const key = caseInsensitiveFilterKey(raw);
+    if (!normalizedSuggestionValueSet.has(key)) {
       setPersistedCustomValues((prev) =>
-        prev.some((item) => normalize(item).toLowerCase() === normalizedInputValue.toLowerCase())
-          ? prev
-          : [...prev, normalizedInputValue]
+        prev.some((item) => caseInsensitiveFilterKey(item) === key) ? prev : [...prev, raw]
       );
     }
     setSearchText("");
@@ -117,42 +121,36 @@ const AutocompleteSearch = ({
 
   const handleToggleOption = (option) => {
     const optionValue = getOptionValue(option);
-    const normalizedOptionValue = normalize(optionValue).toLowerCase();
-    const isAlreadySelected = selections.some(
-      (item) => normalize(item).toLowerCase() === normalizedOptionValue
-    );
+    const key = caseInsensitiveFilterKey(optionValue);
+    const isAlreadySelected = selections.some((item) => caseInsensitiveFilterKey(item) === key);
     if (!isAlreadySelected) {
-      setSelections((prev) => [...prev, normalize(optionValue)]);
+      setSelections((prev) => [...prev, toFilterString(optionValue)]);
       return;
     }
-    setSelections((prev) =>
-      prev.filter((item) => normalize(item).toLowerCase() !== normalizedOptionValue)
-    );
+    setSelections((prev) => prev.filter((item) => caseInsensitiveFilterKey(item) !== key));
   };
 
   const displayedOptions = useMemo(() => {
     if (!Array.isArray(suggestions)) return [];
-    if (!searchText?.trim()) return suggestions;
+    const q = trimSearchQuery(searchText).toLowerCase();
+    if (!q) return suggestions;
     return suggestions.filter((option) => {
       const display =
         typeof option === "object" && option !== null
           ? (option[displayKey] ?? option[valueKey] ?? "")
           : String(option);
-      return String(display).toLowerCase().includes(searchText.toLowerCase().trim());
+      return String(display).toLowerCase().includes(q);
     });
   }, [suggestions, searchText, displayKey, valueKey]);
 
   const optionsWithCustomValues = useMemo(() => {
     const optionValues = new Set(
-      displayedOptions.map((option) => normalize(getOptionValue(option)).toLowerCase())
+      displayedOptions.map((option) => caseInsensitiveFilterKey(getOptionValue(option)))
     );
+    const q = trimSearchQuery(searchText).toLowerCase();
     const customValues = persistedCustomValues
-      .filter((item) => !optionValues.has(normalize(item).toLowerCase()))
-      .filter((item) =>
-        searchText?.trim()
-          ? normalize(item).toLowerCase().includes(searchText.toLowerCase().trim())
-          : true
-      )
+      .filter((item) => !optionValues.has(caseInsensitiveFilterKey(item)))
+      .filter((item) => (q ? toFilterString(item).toLowerCase().includes(q) : true))
       .map((item) => ({ value: item, name: item }));
     return [...customValues, ...displayedOptions];
   }, [displayedOptions, persistedCustomValues, searchText]);
@@ -165,7 +163,7 @@ const AutocompleteSearch = ({
       setSelections(selectedValues);
       setPersistedCustomValues(
         selectedValues.filter(
-          (item) => !normalizedSuggestionValueSet.has(normalize(item).toLowerCase())
+          (item) => !normalizedSuggestionValueSet.has(caseInsensitiveFilterKey(item))
         )
       );
     } else if (!!filters?.length) {
@@ -214,7 +212,7 @@ const AutocompleteSearch = ({
                 setSelections(selectedValues);
                 setPersistedCustomValues(
                   selectedValues.filter(
-                    (item) => !normalizedSuggestionValueSet.has(normalize(item).toLowerCase())
+                    (item) => !normalizedSuggestionValueSet.has(caseInsensitiveFilterKey(item))
                   )
                 );
               }
@@ -248,14 +246,13 @@ const AutocompleteSearch = ({
           )}
           {!isLoading &&
             !isMergingCustomValues &&
-            optionsWithCustomValues.map((option) => {
+            optionsWithCustomValues.map((option, index) => {
               const optionValue = getOptionValue(option);
-              const isSelected = selections.some(
-                (item) => normalize(item).toLowerCase() === normalize(optionValue).toLowerCase()
-              );
+              const key = caseInsensitiveFilterKey(optionValue);
+              const isSelected = selections.some((item) => caseInsensitiveFilterKey(item) === key);
               return (
                 <OptionRow
-                  key={optionValue ?? getOptionDisplay(option)}
+                  key={`${key}_${index}`}
                   selected={isSelected}
                   onClick={() => handleToggleOption(option)}
                 >

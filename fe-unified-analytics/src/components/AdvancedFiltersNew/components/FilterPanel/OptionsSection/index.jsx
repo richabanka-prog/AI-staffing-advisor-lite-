@@ -15,6 +15,7 @@ import {
   OptionLabel,
 } from "./styles";
 import { PUBLISHER_FILTERS } from "../../../../../constants/AppConstants";
+import { caseInsensitiveFilterKey } from "../../../helpers";
 
 const MATCHER_OPTIONS = [
   { value: "is", label: "Is" },
@@ -91,15 +92,8 @@ const OptionsSection = ({
             {!!optionsSearchText?.trim() &&
               (() => {
                 const allDisplayedSelected = options.every((opt) => {
-                  const v = String(opt?.value ?? opt?.name ?? opt ?? "")
-                    .trim()
-                    .toLowerCase();
-                  return selectedValues.some(
-                    (sv) =>
-                      String(sv ?? "")
-                        .trim()
-                        .toLowerCase() === v
-                  );
+                  const v = caseInsensitiveFilterKey(opt?.value ?? opt?.name ?? opt ?? "");
+                  return selectedValues.some((sv) => caseInsensitiveFilterKey(sv) === v);
                 });
                 return (
                   <OptionCheckboxRow
@@ -122,16 +116,13 @@ const OptionsSection = ({
               })()}
             {options.map((option, index) => {
               const optValue = option?.value ?? option?.name ?? option;
-              const normalizedOptValue = String(optValue ?? "").trim();
+              const optKey = caseInsensitiveFilterKey(optValue);
               const isSelected = selectedValues.some(
-                (sv) =>
-                  String(sv ?? "")
-                    .trim()
-                    .toLowerCase() === normalizedOptValue.toLowerCase()
+                (sv) => caseInsensitiveFilterKey(sv) === optKey
               );
               return (
                 <OptionCheckboxRow
-                  key={`${optValue}_${index}`}
+                  key={`${optKey}_${index}`}
                   selected={isSelected}
                   onClick={() => onToggleOption(index, option, option?.value, option?.name)}
                 >
