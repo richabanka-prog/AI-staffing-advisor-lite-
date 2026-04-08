@@ -76,13 +76,13 @@ export const CONFIG = {
       icon: "CRM__totalSize",
     },
     {
-      title: "Active",
+      title: "Engaged",
       key: "Engaged candidates",
       icon: "CRM__active",
       diffKey: "Engaged Diff (%)",
     },
     {
-      title: "Relevant",
+      title: "Applicants",
       key: "Applicants",
       icon: "CRM__relevant",
       diffKey: "Applicants Diff (%)",

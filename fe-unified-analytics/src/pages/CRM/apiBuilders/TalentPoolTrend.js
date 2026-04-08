@@ -107,11 +107,11 @@ export const CONFIG = {
         },
         {
           key: "engaged^_candidates",
-          display: "Active candidates",
+          display: "Engaged candidates",
         },
         {
           key: "applicants",
-          display: "Relevant candidates",
+          display: "Applicants",
         },
         {
           key: "outreached^_candidates",
