@@ -112,9 +112,9 @@ const PerformanceMetrics = ({
       filters,
       level,
       onFilterChange: onGlobalFilterChange,
-      selections: columnSelections,
+      columnsSelected,
     });
-  }, [config, filters, level, onGlobalFilterChange, columnSelections]);
+  }, [config, filters, level, onGlobalFilterChange, columnsSelected]);
 
   const visibleColumnDefaults = useMemo(
     () => getVisibleColumnDefaults(config, filters, level),

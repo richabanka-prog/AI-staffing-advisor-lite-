@@ -7,6 +7,7 @@ import { ProjectedSpend, Pacing, BudgetUtilization, SpendValue } from "./styles"
 import Icon from "../../../components/common/Icon";
 import { DATE_OPTIONS } from "../../../constants/AppConstants";
 import { calculateColumnSize } from "../../../utils/helpers";
+import { MAX_FREEZE_LENGTH } from "../../../pages/Reports/helpers";
 
 const BUDGET_PROGRESS_FILL_COLOR = "#303F9F";
 const BUDGET_PROGRESS_OVERFILL_COLOR = "#D32F2F";
@@ -50,7 +51,6 @@ export const PERF_METRICS_COLUMN_DEFAULTS = {
       title: "Spend",
       options: [
         { name: "Spend", key: "spend" },
-        { name: "Media spend", key: "mediaSpend" },
         { name: "Budget", key: "budget" },
         { name: "Projected spend", key: "projectedSpend" },
       ],
@@ -72,23 +72,13 @@ export const PERF_METRICS_COLUMN_DEFAULTS = {
     },
     {
       title: "Conversion",
-      options: [
-        { name: "CTA %", key: "cta" },
-        { name: "CTAS %", key: "ctas" },
-      ],
+      options: [{ name: "CTA %", key: "cta" }],
     },
     {
       title: "Hires",
       options: [
         { name: "Hires", key: "hires" },
         { name: "CPH", key: "cph" },
-      ],
-    },
-    {
-      title: "Other",
-      options: [
-        { name: "Apply starts", key: "applyStarts" },
-        { name: "CPAS", key: "cpas" },
       ],
     },
   ],
@@ -187,7 +177,7 @@ export function parseColumnOrderByColumns({
   columnsReference = PERF_METRICS_COLUMNS,
 }) {
   const INITIAL_PIN_LENGTH = 2;
-  if (order?.length && order[0].options?.length <= INITIAL_PIN_LENGTH) {
+  if (order?.length && order[0]?.options?.length <= MAX_FREEZE_LENGTH) {
     return order;
   }
 
@@ -472,24 +462,12 @@ function buildSingleColumn(
   return column;
 }
 
-export function getDataTableColumns({ config, filters, level, selections, onFilterChange }) {
+export function getDataTableColumns({ config, filters, level, columnsSelected, onFilterChange }) {
   if (!level?.display) return { columns: [], columnVisibility: {} };
   const showBudgetMargin = !filters?.date || isThisMonth(filters);
   const visibleKeys = getVisibleColumnKeys(config, filters, level);
   const visibleSet = new Set(visibleKeys);
   const entityLabel = level?.display ?? "Entity";
-
-  const columnsSelected = selections
-    ? {
-        dimensions: selections.dimensions ?? PERF_METRICS_DEFAULT_SELECTIONS.dimensions,
-        metrics: selections.metrics ?? PERF_METRICS_DEFAULT_SELECTIONS.metrics,
-        order: parseColumnOrderByColumns({
-          dimensions: selections.dimensions,
-          metrics: selections.metrics,
-          order: selections.order,
-        }),
-      }
-    : null;
 
   const orderedOptions = columnsSelected?.order?.length
     ? columnsSelected.order.flatMap((g) => g.options || [])
