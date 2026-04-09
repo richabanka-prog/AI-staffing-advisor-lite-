@@ -60,7 +60,7 @@ export const TableContainer = styled.div`
   ${EmptyContainer} {
     width: 100%;
     min-height: ${(props) => (props?.tableHeight ? props?.tableHeight : "65vh")};
-    max-height: ${(props) => props?.tableHeight ? props?.tableHeight : "65vh"};
+    max-height: ${(props) => (props?.tableHeight ? props?.tableHeight : "65vh")};
     height: ${(props) => props?.tableHeight || "65vh"};
   }
 `;
