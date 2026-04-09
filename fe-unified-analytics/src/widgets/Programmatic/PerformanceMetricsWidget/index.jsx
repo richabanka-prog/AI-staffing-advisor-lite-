@@ -46,6 +46,7 @@ const PerformanceMetrics = ({
   const [isColumnSelectionOpen, toggleColumnSelection] = useState(false);
   const [columnSelections, setColumnSelections] = useState(PERF_METRICS_DEFAULT_SELECTIONS);
   const [pinnedColumns, setPinnedColumns] = useState([]);
+  const [filteredRowCount , setFilteredRowCount] = useState(null);
 
   const currencyKey = getCurrencyKey(data);
 
@@ -183,14 +184,15 @@ const PerformanceMetrics = ({
             showTotalRow={true}
             onPinnedColumnsChange={setPinnedColumns}
             columnVisibility={columnVisibility}
+            onFilteredRowCountChange = {setFilteredRowCount}
           />
         </TableContainer>
-        {!!tableData?.length && (
+        {!!filteredRowCount && (
           <PaginationContainer>
             {!!level && (
               <Note>
                 <strong>Note : </strong>
-                {`Showing only ${level?.display?.toLocaleLowerCase()} with activity. ${tableData.length - 1} ${tableData.length - 1 === 1 ? "row" : "rows"} shown`}
+                {`Showing only ${level?.display?.toLocaleLowerCase()} with activity. ${filteredRowCount} ${filteredRowCount === 1 ? "row" : "rows"} shown`}
               </Note>
             )}
           </PaginationContainer>

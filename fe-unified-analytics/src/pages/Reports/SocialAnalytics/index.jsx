@@ -49,10 +49,6 @@ const SocialAnalyticsReport = ({
     })
   );
 
-  useEffect(() => {
-    onTotalRecordsChange?.(data?.length ?? 0);
-  }, [data, onTotalRecordsChange]);
-
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return [];
 
@@ -132,6 +128,7 @@ const SocialAnalyticsReport = ({
           pinnedColumns={parsePinnedColumns(columnSelections)}
           enableResizing={true}
           searchText={tableSearchText}
+          onFilteredRowCountChange={onTotalRecordsChange}
         />
       )}
     </SocialAnalyticsReportContainer>

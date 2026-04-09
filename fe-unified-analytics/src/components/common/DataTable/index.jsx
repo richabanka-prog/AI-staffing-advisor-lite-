@@ -38,6 +38,7 @@ const DataTable = ({
   initialRowsToShow = 25,
   rowsToLoadOnScroll = 10,
   showTotalRow = false,
+  onFilteredRowCountChange,
   columnVisibility,
 }) => {
   const [sorting, setSorting] = useState([]);
@@ -115,6 +116,10 @@ const DataTable = ({
 
   const rows = enableInfiniteScroll ? visibleRows : allRows;
 
+  const filteredRowCount = enableInfiniteScroll
+    ? table.getFilteredRowModel().rows.length
+    : table.getPrePaginationRowModel().rows.length;
+
   useEffect(() => {
     if (!enableInfiniteScroll && page != null) {
       table.setPageIndex(page - 1);
@@ -129,6 +134,10 @@ const DataTable = ({
       onPageCountChangeRef.current?.(count);
     }
   }, [table.getPageCount(), enableInfiniteScroll]);
+
+  useEffect(() => {
+    onFilteredRowCountChange?.(filteredRowCount);
+  }, [filteredRowCount, onFilteredRowCountChange]);
 
   const getPinningStyles = (column, isHeader = false) => {
     const isPinned = column.getIsPinned();
@@ -191,7 +200,7 @@ const DataTable = ({
               ))}
             </tr>
           ))}
-          {showTotalRow && totalRow && (
+          {showTotalRow && totalRow && !searchText && rows.length && !isLoading && (
             <TotalRowTr>
               {table.getLeafHeaders().map((header, index, leafHeaders) => {
                 const column = header.column;

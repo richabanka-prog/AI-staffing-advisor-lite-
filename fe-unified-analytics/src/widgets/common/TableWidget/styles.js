@@ -52,11 +52,16 @@ export const TableContainer = styled.div`
   border: 1px solid #e8eaee;
   border-top: none;
   flex: 1;
-  height: 100%;
+  min-height: 0;
+  height: ${(props) => (props.tableHeight ? "auto" : "100%")};
+  max-height: ${(props) => props?.tableHeight};
   overflow: ${(props) => (props.showAllEntries ? "visible" : "auto")};
 
   ${EmptyContainer} {
     width: 100%;
+    min-height: ${(props) => (props?.tableHeight ? props?.tableHeight : "65vh")};
+    max-height: ${(props) => props?.tableHeight ? props?.tableHeight : "65vh"};
+    height: ${(props) => props?.tableHeight || "65vh"};
   }
 `;
 export const RightAlign = styled.div`

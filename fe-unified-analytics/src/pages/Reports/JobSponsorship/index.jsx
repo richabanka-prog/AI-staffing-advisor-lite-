@@ -45,10 +45,6 @@ const JobSponsorshipReport = ({
     })
   );
 
-  useEffect(() => {
-    onTotalRecordsChange?.(data?.length ?? 0);
-  }, [data, onTotalRecordsChange]);
-
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return [];
 
@@ -144,6 +140,7 @@ const JobSponsorshipReport = ({
           enableResizing={true}
           searchText={tableSearchText}
           showTotalRow={true}
+          onFilteredRowCountChange={onTotalRecordsChange}
         />
       )}
     </JobSponsorshipContainer>

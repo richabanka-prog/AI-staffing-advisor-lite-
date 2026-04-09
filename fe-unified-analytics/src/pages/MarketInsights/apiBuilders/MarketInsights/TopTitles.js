@@ -75,6 +75,7 @@ export const CONFIG = {
     {
       title: "Title",
       key: "Title",
+      size: 200,
     },
     {
       title: "# of job postings",

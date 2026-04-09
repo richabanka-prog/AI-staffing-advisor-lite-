@@ -32,6 +32,7 @@ const TableWidget = ({ config, data, filters, onFilterChange, onDownload }) => {
   const [page, setPage] = useState(1);
   const [pageCount, setPageCount] = useState(0);
   const [searchText, setSearchText] = useState("");
+  const [filteredRowCount, setFilteredRowCount] = useState(null);
 
   const options = useMemo(() => {
     if (!config?.filters?.length) return [];
@@ -100,25 +101,20 @@ const TableWidget = ({ config, data, filters, onFilterChange, onDownload }) => {
     if (!config?.enableInfiniteScroll) setPage(1);
   }, [data, config?.enableInfiniteScroll]);
 
-  useEffect(() => {
-    if (!!config && !!filters) {
-      const entityFilter = config?.filters?.find((f) => f?.name === "entity");
-      const entityFilterOptions = options
-        ? options
-        : !!entityFilter?.getOptionsFromFilters
-          ? filters?.[entityFilter?.optionsKey]
-          : entityFilter?.options;
-      const selected = entityFilterOptions?.find((o) => o?.key === filters[entityFilter?.name]);
-      if (!selected) return;
-      setSelectedFilter({
-        [entityFilter?.name]: selected,
-      });
-    }
-  }, [filters, config, options]);
-
-  const totalRows = data?.[0]?.["Row Count"] || data?.length || 0;
-
   const useInfiniteScrollMode = !!config?.enableInfiniteScroll;
+
+  useEffect(() => {
+    if (!useInfiniteScrollMode && config?.searchEnabled) setPage(1);
+  }, [searchText, useInfiniteScrollMode, config?.searchEnabled]);
+
+  const dataTotalRows = config?.showTotalRow
+    ? data?.[0]?.["Row Count"] - 1 || data?.length - 1 || 0
+    : data?.[0]?.["Row Count"] || data?.length || 0;
+
+  const totalRows =
+    config?.searchEnabled && searchText.trim() && filteredRowCount != null
+      ? filteredRowCount
+      : dataTotalRows;
 
   return (
     <TableWidgetContainer useInfiniteScrollMode={useInfiniteScrollMode}>
@@ -183,6 +179,7 @@ const TableWidget = ({ config, data, filters, onFilterChange, onDownload }) => {
               initialRowsToShow={config?.initialRowsToShow ?? 25}
               rowsToLoadOnScroll={config?.rowsToLoadOnScroll ?? 25}
               showTotalRow={!!config?.showTotalRow}
+              onFilteredRowCountChange={config?.searchEnabled ? setFilteredRowCount : undefined}
             />
           </TableContainer>
         )}

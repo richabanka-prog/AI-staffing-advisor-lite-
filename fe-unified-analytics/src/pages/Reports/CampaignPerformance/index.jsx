@@ -47,10 +47,6 @@ const CampaignPerformanceReport = ({
     })
   );
 
-  useEffect(() => {
-    onTotalRecordsChange?.(data?.length ?? 0);
-  }, [data, onTotalRecordsChange]);
-
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return [];
 
@@ -159,6 +155,7 @@ const CampaignPerformanceReport = ({
           enableResizing={true}
           searchText={tableSearchText}
           showTotalRow={true}
+          onFilteredRowCountChange={onTotalRecordsChange}
         />
       )}
     </CampaignPerformanceContainer>

@@ -45,10 +45,6 @@ const TotalStatsReport = ({
     })
   );
 
-  useEffect(() => {
-    onTotalRecordsChange?.(data?.length ?? 0);
-  }, [data, onTotalRecordsChange]);
-
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return [];
 
@@ -132,6 +128,7 @@ const TotalStatsReport = ({
           pinnedColumns={parsePinnedColumns(columnSelections)}
           enableResizing={true}
           searchText={tableSearchText}
+          onFilteredRowCountChange={onTotalRecordsChange}
         />
       )}
     </TotalStatsContainer>
