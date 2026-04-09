@@ -878,13 +878,24 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
   ]);
 
   useEffect(() => {
-    if (!!location?.state) {
-      const opt = advancedFilterOptions.find((item) => item.name === location?.state?.key);
-      if (!!opt) {
-        // console.log("seting advanced filters", opt)
-        setAdvancedFilters((af) => [...af, ...[location.state]]);
-      }
-    }
+    const filterFromNavigation = location?.state;
+    if (!filterFromNavigation?.key) return;
+
+    const matchingOption = advancedFilterOptions.find(
+      (item) => item.name === filterFromNavigation.key
+    );
+    if (!matchingOption) return;
+
+    setAdvancedFilters((currentFilters) => {
+      const isSameFilterAlreadyPresent = currentFilters.some(
+        (existing) =>
+          existing?.key === filterFromNavigation.key &&
+          existing?.matcher === filterFromNavigation.matcher &&
+          String(existing?.value ?? "") === String(filterFromNavigation?.value ?? "")
+      );
+      if (isSameFilterAlreadyPresent) return currentFilters;
+      return [...currentFilters, filterFromNavigation];
+    });
   }, [location.state, JSON.stringify(advancedFilterOptions), locationState]);
 
   useEffect(() => {

@@ -33,8 +33,21 @@ import { calculateColumnSize } from "../../../utils/helpers";
 import { getStatusIcon, getStatusText } from "../helpers";
 
 const JOB_REQ_ID_KEY = "Job req ID";
+const CLIENT_ID_ROW_KEY = "Client ID";
 const EXPANSIONS_COLUMN = "No of expansions";
 const EXPANSIONS_JOB_REQ_ID_FILTER_TITLE = "Original req ID";
+
+const buildExpansionsNavigationSearchParams = ({ searchParams, filters, row }) => {
+  const params = new URLSearchParams(Object.fromEntries([...searchParams]));
+  const globalClientId = filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID];
+  if (!globalClientId) {
+    const clientIdFromRow = row?.[CLIENT_ID_ROW_KEY];
+    if (clientIdFromRow != null && String(clientIdFromRow).trim() !== "") {
+      params.set(GLOBAL_FILTER_KEYS.CLIENT_ID, String(clientIdFromRow));
+    }
+  }
+  return params.toString();
+};
 
 const JobPerformanceReport = ({
   filters,
@@ -167,7 +180,11 @@ const JobPerformanceReport = ({
                 <Link
                   to={{
                     pathname: `/reports/${EXPANSIONS_REPORT_ROUTE}`,
-                    search: new URLSearchParams(Object.fromEntries([...searchParams])).toString(),
+                    search: buildExpansionsNavigationSearchParams({
+                      searchParams,
+                      filters,
+                      row: cell.row.original,
+                    }),
                   }}
                   state={{
                     key: EXPANSIONS_JOB_REQ_ID_FILTER_TITLE,
@@ -201,7 +218,7 @@ const JobPerformanceReport = ({
         sortingFn: "alphanumeric",
       })),
     ];
-  }, [data, columnSelections, searchParams]);
+  }, [data, columnSelections, searchParams, filters]);
 
   useEffect(() => {
     window.dataLayer.push({
