@@ -1,12 +1,15 @@
 import React from "react";
-import { getValueFromCurrencyValue } from "../../../utils/helpers";
+import {
+  calculateColumnSize,
+  formatNumberThousandSeparatedWithoutCurrency,
+  getValueFromCurrencyValue,
+} from "../../../utils/helpers";
 import ProgressBar from "../../../components/common/ProgressBar";
 import Dimension from "./Dimension";
 import MultiDimensionTableHeader from "../../../components/common/MultiDimensionTableHeader";
 import { ProjectedSpend, Pacing, BudgetUtilization, SpendValue } from "./styles";
 import Icon from "../../../components/common/Icon";
 import { DATE_OPTIONS } from "../../../constants/AppConstants";
-import { calculateColumnSize } from "../../../utils/helpers";
 import { MAX_FREEZE_LENGTH } from "../../../pages/Reports/helpers";
 
 const BUDGET_PROGRESS_FILL_COLOR = "#303F9F";
@@ -253,7 +256,7 @@ function getProjectedSpendCell(data, isTotalRow = false) {
   if (!data.projectedSpend || data.projectedSpend === "N/A")
     return <div className="Table__right-align Table__text">-</div>;
   const { projectedSpend, pacing } = data;
-  const pacingNum = Number(pacing?.split("%")[0]) || 0;
+  const pacingNum = pacing ? (pacing*100)?.toFixed(2) : 0;
   let color = (() => {
     if (pacingNum < -5) return "#EC9135";
     else if (pacingNum > 5) return "#E06553";
@@ -268,7 +271,7 @@ function getProjectedSpendCell(data, isTotalRow = false) {
     <div className="Table__right-align Table__text">
       <ProjectedSpend style={{ fontWeight: isTotalRow ? 600 : undefined }}>
         {projectedSpend}&nbsp;
-        {!!pacing && !isTotalRow && (
+        {!!pacing && (
           <span>
             <Pacing color={color}>{`${getPacingText(pacingNum)} ${Math.abs(pacingNum)}%`}</Pacing>
           </span>
@@ -384,6 +387,19 @@ function renderDefaultCell(value, align, isTotalRow = false) {
   );
 }
 
+function getPercentageValueCell(value, align, isTotalRow = false) {
+  if (value == null || value === "" || value === "N/A") return renderDefaultCell("-", align, isTotalRow);
+  const numericCTA = getValueFromCurrencyValue(value);
+  if (!Number.isFinite(numericCTA)) return renderDefaultCell("-", align, isTotalRow);
+  const ctaPercentage = `${formatNumberThousandSeparatedWithoutCurrency(
+    numericCTA * 100,
+    "standard",
+    0,
+    2
+  )}%`;
+  return renderDefaultCell(ctaPercentage, align, isTotalRow);
+}
+
 function buildTotalCellRenderer(key, align, showBudgetMargin) {
   const isTotalRow = true;
   return ({ value, table }) => {
@@ -399,6 +415,7 @@ function buildTotalCellRenderer(key, align, showBudgetMargin) {
     if (key === "status") return renderStatusCell(totalRow, isTotalRow);
     if (key === "spend") return getBudgetSpendCell(totalRow, showBudgetMargin, isTotalRow);
     if (key === "projectedSpend") return getProjectedSpendCell(totalRow, isTotalRow);
+    if (key === "cta") return getPercentageValueCell(totalRow[key], align, isTotalRow);
     return renderDefaultCell(totalRow[key], align, isTotalRow);
   };
 }
@@ -505,6 +522,7 @@ export function getDataTableColumns({ config, filters, level, columnsSelected, o
       }
       if (key === "spend") return getBudgetSpendCell(row, showBudgetMargin);
       if (key === "projectedSpend") return getProjectedSpendCell(row);
+      if (key === "cta") return getPercentageValueCell  (row[key], align);
       return renderDefaultCell(row[key], align);
     };
     const totalCellRenderer = buildTotalCellRenderer(key, align, showBudgetMargin);
