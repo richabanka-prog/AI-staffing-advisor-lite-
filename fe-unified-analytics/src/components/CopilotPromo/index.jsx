@@ -63,7 +63,7 @@ const CopilotPromo = ({ onAskCopilot, onClose }) => {
       </ContentSection>
 
       <PreviewSection>
-        <Icon name="copilot_promo_2" type="gif" width="100%" height="100%" />
+        <Icon name="copilot_promo_3" type="gif" width="100%" height="100%" />
       </PreviewSection>
     </PromoContainer>
   );
