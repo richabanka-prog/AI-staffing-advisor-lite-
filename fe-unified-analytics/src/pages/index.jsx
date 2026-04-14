@@ -420,8 +420,8 @@ const Pages = () => {
   };
 
   const conversationChatbotAPIVersion = (() => {
-    if (!demoAccounts?.length || !globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return "v1";
-    return demoAccounts.includes(globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) ? "v6" : "v6";
+    if (demoAccounts?.includes(globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID])) return "v4";
+    return "v6";
   })();
 
   const isError = isUserDetailsError || isProductsError || isUserMetadataError || isDashboardsError;
