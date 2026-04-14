@@ -420,8 +420,8 @@ const Pages = () => {
   };
 
   const conversationChatbotAPIVersion = (() => {
-    if (!demoAccounts?.length || !globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return "v1";
-    return demoAccounts.includes(globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) ? "v4" : "v1";
+    if (demoAccounts?.includes(globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID])) return "v4";
+    return "v6";
   })();
 
   const isError = isUserDetailsError || isProductsError || isUserMetadataError || isDashboardsError;
@@ -482,6 +482,7 @@ const Pages = () => {
             ACCOUNT: globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
             SUB_ACCOUNT: globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
             CLIENT: globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID] || "",
+            AGENCY: globalFilters?.[GLOBAL_FILTER_KEYS.AGENCY_ID] || "",
             CAMPAIGN: globalFilters?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] || "",
             JOBGROUP: globalFilters?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] || "",
             CURRENCY: globalFilters?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] || "",
