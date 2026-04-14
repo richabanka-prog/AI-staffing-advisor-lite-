@@ -256,7 +256,7 @@ function getProjectedSpendCell(data, isTotalRow = false) {
   if (!data.projectedSpend || data.projectedSpend === "N/A")
     return <div className="Table__right-align Table__text">-</div>;
   const { projectedSpend, pacing } = data;
-  const pacingNum = pacing ? (pacing*100)?.toFixed(2) : 0;
+  const pacingNum = pacing ? (pacing * 100)?.toFixed(2) : 0;
   let color = (() => {
     if (pacingNum < -5) return "#EC9135";
     else if (pacingNum > 5) return "#E06553";
@@ -388,7 +388,8 @@ function renderDefaultCell(value, align, isTotalRow = false) {
 }
 
 function getPercentageValueCell(value, align, isTotalRow = false) {
-  if (value == null || value === "" || value === "N/A") return renderDefaultCell("-", align, isTotalRow);
+  if (value == null || value === "" || value === "N/A")
+    return renderDefaultCell("-", align, isTotalRow);
   const numericCTA = getValueFromCurrencyValue(value);
   if (!Number.isFinite(numericCTA)) return renderDefaultCell("-", align, isTotalRow);
   const ctaPercentage = `${formatNumberThousandSeparatedWithoutCurrency(
@@ -522,7 +523,7 @@ export function getDataTableColumns({ config, filters, level, columnsSelected, o
       }
       if (key === "spend") return getBudgetSpendCell(row, showBudgetMargin);
       if (key === "projectedSpend") return getProjectedSpendCell(row);
-      if (key === "cta") return getPercentageValueCell  (row[key], align);
+      if (key === "cta") return getPercentageValueCell(row[key], align);
       return renderDefaultCell(row[key], align);
     };
     const totalCellRenderer = buildTotalCellRenderer(key, align, showBudgetMargin);
