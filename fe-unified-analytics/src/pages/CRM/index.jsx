@@ -53,7 +53,7 @@ const CRM = () => {
 
   const {
     data: { data: { main: widgetList = [] } = {} } = {},
-    isPending: isWidgetsForDashboardLoading,
+    isLoading: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: CRM_IDENTIFIERS.productKey,
     dashboardId: getDashboardIdForProduct({
