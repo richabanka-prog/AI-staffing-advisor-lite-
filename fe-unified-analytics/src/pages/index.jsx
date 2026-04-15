@@ -297,6 +297,7 @@ const Pages = () => {
         [GLOBAL_FILTER_KEYS.AGENCY_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.agencyId || "",
       };
       paramsToSet = accountDetails;
+      shouldSetParams = true;
     }
     if (shouldSetParams) {
       setSearchParams(paramsToSet);
