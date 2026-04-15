@@ -92,7 +92,7 @@ const CareerAndJobSite = () => {
 
   const {
     data: { data: { main: widgetList = [] } = {} } = {},
-    isPending: isWidgetsForDashboardLoading,
+    isLoading: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId,
     dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId }),
