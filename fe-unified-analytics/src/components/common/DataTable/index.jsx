@@ -204,6 +204,7 @@ const DataTable = ({
             <TotalRowTr>
               {table.getLeafHeaders().map((header, index, leafHeaders) => {
                 const column = header.column;
+                const totalCellPinningStyles = getPinningStyles(column, false);
                 const { accessorFn, accessorKey } = column.columnDef;
                 const value =
                   typeof accessorFn === "function"
@@ -226,8 +227,9 @@ const DataTable = ({
                       border: "1px solid #EDF2F7",
                       borderLeft: "none",
                       borderRight: index === leafHeaders.length - 1 ? "none" : "1px solid #EDF2F7",
-                      overflow: "hidden",
-                      ...getPinningStyles(column, false),
+                      ...totalCellPinningStyles,
+                      overflow: column.columnDef.cellOverflow || "hidden",
+                      zIndex: column.columnDef.cellZIndex ?? totalCellPinningStyles.zIndex,
                     }}
                     isPinned={!!column.getIsPinned()}
                     isLast={index === leafHeaders.length - 1}
@@ -266,21 +268,25 @@ const DataTable = ({
           )}
           {rows.map((row, rowIndex) => (
             <tr key={row.id}>
-              {row.getVisibleCells().map((cell, index, self) => (
-                <Td
-                  key={cell.id}
-                  style={{
-                    width: cell.column.getSize(),
-                    borderRight: index === self.length - 1 ? "none" : "1px solid #EDF2F7",
-                    overflow: "hidden",
-                    ...getPinningStyles(cell.column, false),
-                  }}
-                  isPinned={!!cell.column.getIsPinned()}
-                  isLast={index === self.length - 1}
-                >
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </Td>
-              ))}
+              {row.getVisibleCells().map((cell, index, self) => {
+                const cellPinningStyles = getPinningStyles(cell.column, false);
+                return (
+                  <Td
+                    key={cell.id}
+                    style={{
+                      width: cell.column.getSize(),
+                      borderRight: index === self.length - 1 ? "none" : "1px solid #EDF2F7",
+                      ...cellPinningStyles,
+                      overflow: cell.column.columnDef.cellOverflow || "hidden",
+                      zIndex: cell.column.columnDef.cellZIndex ?? cellPinningStyles.zIndex,
+                    }}
+                    isPinned={!!cell.column.getIsPinned()}
+                    isLast={index === self.length - 1}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </Td>
+                );
+              })}
             </tr>
           ))}
         </tbody>

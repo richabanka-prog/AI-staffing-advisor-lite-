@@ -8,7 +8,7 @@ import {
 import { RightAlign } from "./styles";
 import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../constants/AppConstants";
 
-const NUMBER_TYPES = ["number", "percentage", "currency"];
+const NUMBER_TYPES = ["number", "percentage", "currency", "ratio"];
 const RIGHT_ALIGN_TYPES = [...NUMBER_TYPES, "time"];
 
 const getColumnAlign = (col) => {
@@ -82,6 +82,10 @@ export const getColumns = ({ data, config, filter }) => {
           const parsedValue = parseSeconds(cell.getValue(), col);
           return col.alignRight ? <RightAlign>{parsedValue}</RightAlign> : parsedValue;
         }
+        if (col.type === "ratio") {
+          const percantageValue = `${formatNumberThousandSeparatedWithoutCurrency(cell.getValue() * 100, "standard", 0, 2)}%`;
+          return col.alignRight ? <RightAlign>{percantageValue}</RightAlign> : percantageValue;
+        }
         if (!NUMBER_TYPES.includes(col?.type)) {
           return col.alignRight ? <RightAlign>{cell.getValue()}</RightAlign> : cell.getValue();
         }
@@ -131,6 +135,15 @@ export const getColumns = ({ data, config, filter }) => {
             <RightAlign style={{ fontWeight: 600 }}>{value}</RightAlign>
           ) : (
             <div style={{ fontWeight: 600 }}>{value}</div>
+          );
+        }
+
+        if (col.type === "ratio") {
+          const percantageValue = `${formatNumberThousandSeparatedWithoutCurrency(value * 100, "standard", 0, 2)}%`;
+          return col.alignRight ? (
+            <RightAlign style={{ fontWeight: 600 }}>{percantageValue}</RightAlign>
+          ) : (
+            <div style={{ fontWeight: 600 }}>{percantageValue}</div>
           );
         }
 

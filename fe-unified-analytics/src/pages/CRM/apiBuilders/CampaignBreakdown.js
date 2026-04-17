@@ -74,6 +74,7 @@ export const CONFIG = {
   sortFilterKey: "campaignBreakdownSort",
   tableHeight: "50vh",
   enableInfiniteScroll: true,
+  showTotalRow: true,
   enableResizing: true,
   searchEnabled: true,
   searchPlaceholder: "Search across all columns...",
@@ -82,6 +83,7 @@ export const CONFIG = {
       title: "Campaign",
       key: "Campaign",
       size: 250,
+      isTotalLabelMetric: true,
     },
     {
       title: "Campaign type",

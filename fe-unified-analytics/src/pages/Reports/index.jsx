@@ -585,6 +585,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     toggleInitialColumnsSet(false);
     setAdvancedFilters([]);
     setColumnSelections(null);
+    setTableSearchText("");
     const params = Object.fromEntries([...searchParams]);
     if (!!params[GLOBAL_FILTER_KEYS.FILTER_ID]) {
       delete params[GLOBAL_FILTER_KEYS.FILTER_ID];
@@ -612,7 +613,6 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
         return;
       }
       setIsDownloadingReport(true);
-      toggleReportDownloadForm(false);
       if (
         (!["success", "idle"].includes(conversionMetricsStatus) && !!isConversionMetricsEnabled) ||
         !columnsSelected
@@ -1256,6 +1256,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
                       isDownloading={isDownloadingReport}
                       onLoad={toggleLoading}
                       onDownload={() => toggleReportDownloadForm(true)}
+                      tableSearchText={tableSearchText}
                       onTotalRecordsChange={setReportTotalRecords}
                     />
                   }
@@ -1306,8 +1307,16 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
           {!isLoading && reportTotalRecords !== null && (
             <PaginationTextContainer>
               <p style={{ color: "#718096" }}>
-                <b>Note : </b>Total {reportTotalRecords}{" "}
-                {reportTotalRecords === 1 ? "record" : "records"}.
+                {reportTotalRecords === 0 ? (
+                  <>
+                    <b>Note : </b>No records found.
+                  </>
+                ) : (
+                  <>
+                    <b>Note : </b>Showing {reportTotalRecords}{" "}
+                    {reportTotalRecords === 1 ? "record" : "records"}.
+                  </>
+                )}
               </p>
             </PaginationTextContainer>
           )}

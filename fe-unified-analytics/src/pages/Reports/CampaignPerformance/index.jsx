@@ -17,6 +17,8 @@ import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
 import { useGlobalDataStore } from "../../../stores/global";
 import { calculateColumnSize } from "../../../utils/helpers";
 import Icon from "../../../components/common/Icon";
+import { getStatusIcon, getStatusText } from "../helpers";
+import Tooltip from "../../../components/common/Tooltip";
 
 const CampaignPerformanceReport = ({
   filters,
@@ -77,6 +79,7 @@ const CampaignPerformanceReport = ({
         accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
         backgroundColor: "#F7FAFC",
+        cellOverflow: item.label === "Status" ? "visible" : "hidden",
         size: item?.size ? item?.size : calculateColumnSize(item.label),
         minSize: calculateColumnSize(item.label),
         cell: (cell) => {
@@ -89,7 +92,19 @@ const CampaignPerformanceReport = ({
             if (status == null) return null;
             return (
               <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <Icon name={status === "A" ? "statusActive" : "statusPaused"} />
+                <Tooltip
+                  text={getStatusText(status)}
+                  position={cell.row.index === 0 ? "bottom" : "top"}
+                  tooltipStyle={{
+                    backgroundColor: "#fff",
+                    color: "#718096",
+                    fontSize: "12px",
+                    fontWeight: "400",
+                    arrowColor: "#fff",
+                  }}
+                >
+                  <Icon name={getStatusIcon(status)} />
+                </Tooltip>
               </div>
             );
           }

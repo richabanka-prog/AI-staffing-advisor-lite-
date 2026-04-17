@@ -87,6 +87,7 @@ export const CONFIG = {
     {
       title: "Bounce rate",
       key: "Bounce Rate",
+      type: "ratio",
       alignRight: true,
     },
     {
@@ -113,6 +114,7 @@ export const CONFIG = {
     {
       title: "Scroll depth",
       key: "Average Scroll Depth",
+      type: "ratio",
       alignRight: true,
     },
   ],

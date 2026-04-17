@@ -544,7 +544,7 @@ export const CAREER_SITE_DIMENSION_GROUPS = [
   {
     title: "Channel",
     options: [
-      { name: "Source", key: "Source", size: 120 },
+      { name: "Source", key: "Source", size: 200 },
       { name: "DSP", key: "DSP" },
       { name: "Referrer", key: "Referrer" },
     ],
@@ -1163,7 +1163,7 @@ export const CAREER_SITE_COLUMN_DEFAULTS = {
   dimensions: [
     {
       title: "Channel",
-      options: [{ name: "Source", key: "Source" }],
+      options: [{ name: "Source", key: "Source", size: 200 }],
     },
   ],
   metrics: [

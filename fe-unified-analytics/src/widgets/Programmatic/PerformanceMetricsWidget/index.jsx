@@ -50,22 +50,8 @@ const PerformanceMetrics = ({
 
   const currencyKey = getCurrencyKey(data);
 
-  const onSortFilterChange = (option) => {
-    if (onFilterChange) {
-      onFilterChange({
-        field: config?.sortFilterKey,
-        value: option?.key,
-      });
-      Mixpanel.trackEvent("Performance Breakdown Widget Action", {
-        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
-        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option,
-        [MIXPANEL_ATTRIBUTES_KEY.LEVEL_SELECTED]: level?.display,
-      });
-    }
-  };
-
   const handleLevelChange = (option) => {
+    setSearchText("");
     if (onFilterChange) {
       onFilterChange({
         field: config?.levelFilterKey,
@@ -113,8 +99,9 @@ const PerformanceMetrics = ({
       level,
       onFilterChange: onGlobalFilterChange,
       columnsSelected,
+      currencyKey,
     });
-  }, [config, filters, level, onGlobalFilterChange, columnsSelected]);
+  }, [config, filters, level, onGlobalFilterChange, columnsSelected, currencyKey]);
 
   const visibleColumnDefaults = useMemo(
     () => getVisibleColumnDefaults(config, filters, level),
@@ -124,6 +111,7 @@ const PerformanceMetrics = ({
   useEffect(() => {
     if (!!filters?.level && !!config?.levelOptions)
       setLevel(config.levelOptions.find((item) => item.key === filters.level));
+    setSearchText("");
   }, [filters, config?.levelOptions]);
 
   return (

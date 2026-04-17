@@ -106,10 +106,16 @@ export const formatNumberThousandSeparatedWithoutCurrency = (
   return formattedNumber;
 };
 
-export const getValueFromCurrencyValue = (value) => {
+export const getValueFromCurrencyValue = (value, currencyKey) => {
   if (value == null || value === "") return NaN;
   if (typeof value === "number") return Number.isFinite(value) ? value : NaN;
-  const str = String(value).replace(/,/g, "").replace(/\$/g, "").trim();
+  let str = String(value).trim();
+  const currencySign = currencyKey ? CURRENCY_KEY_TO_SIGN_MAP[currencyKey] : "";
+  if (currencySign) {
+    str = str.split(currencySign).join("");
+  }
+  str = str.replace(/,/g, "");
+  str = str.replace(/[^\d.-]/g, "");
   const num = parseFloat(str);
   return Number.isFinite(num) ? num : NaN;
 };

@@ -29,6 +29,8 @@ import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
 import { useGlobalDataStore } from "../../../stores/global";
 import { calculateColumnSize } from "../../../utils/helpers";
 import Icon from "../../../components/common/Icon";
+import Tooltip from "../../../components/common/Tooltip";
+import { getStatusIcon, getStatusText } from "../helpers";
 
 const JOB_REQ_ID_KEY = "Job req ID";
 const EXPANSIONS_COLUMN = "No of expansions";
@@ -97,6 +99,7 @@ const JobPerformanceReport = ({
         accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
         align: "left",
+        cellOverflow: item.label === "Status" ? "visible" : "hidden",
         size: item?.size ? item?.size : calculateColumnSize(item.label),
         minSize: calculateColumnSize(item.label),
         backgroundColor: "#F7FAFC",
@@ -109,8 +112,19 @@ const JobPerformanceReport = ({
             const status = cell.getValue();
             if (status == null) return null;
             return (
-              <div style={{ display: "flex", alignItems: "center", paddingLeft: "0.75rem" }}>
-                <Icon name={status === "A" ? "statusActive" : "statusPaused"} />
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Tooltip
+                  text={getStatusText(status)}
+                  tooltipStyle={{
+                    backgroundColor: "#fff",
+                    color: "#718096",
+                    fontSize: "12px",
+                    fontWeight: "400",
+                    arrowColor: "#fff",
+                  }}
+                >
+                  <Icon name={getStatusIcon(status)} />
+                </Tooltip>
               </div>
             );
           }

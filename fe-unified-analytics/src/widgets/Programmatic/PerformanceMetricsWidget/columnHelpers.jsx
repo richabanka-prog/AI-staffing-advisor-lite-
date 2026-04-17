@@ -11,6 +11,7 @@ import { ProjectedSpend, Pacing, BudgetUtilization, SpendValue } from "./styles"
 import Icon from "../../../components/common/Icon";
 import { DATE_OPTIONS } from "../../../constants/AppConstants";
 import { MAX_FREEZE_LENGTH } from "../../../pages/Reports/helpers";
+import Tooltip from "../../../components/common/Tooltip";
 
 const BUDGET_PROGRESS_FILL_COLOR = "#303F9F";
 const BUDGET_PROGRESS_OVERFILL_COLOR = "#D32F2F";
@@ -20,7 +21,7 @@ export const PERF_METRICS_COLUMNS = [
   { key: "status", size: 80 },
   { key: "name", size: 300 },
   { key: "spend", size: 180 },
-  { key: "budget", size: 100 },
+  { key: "budget", size: 180 },
   { key: "mediaSpend", size: 100 },
   { key: "projectedSpend", size: 180 },
   { key: "clicks", size: 90 },
@@ -91,6 +92,32 @@ export const PERF_METRICS_DEFAULT_SELECTIONS = {
   dimensions: PERF_METRICS_COLUMN_DEFAULTS.dimensions,
   metrics: PERF_METRICS_COLUMN_DEFAULTS.metrics,
 };
+
+const getStatusIcon = (status) => {
+  switch (status) {
+    case "A":
+      return "statusActive";
+    case "P":
+      return "statusPaused";
+    case "D":
+      return "info"
+    default:
+      return null;
+  }
+};
+
+const getStatusText = (status) => {
+  switch(status){
+    case "A":
+      return "Active";
+    case "P":
+      return "Paused"
+    case "D":
+      return "Deleted"
+    default:
+      return ""
+  }
+}
 
 const NUMERIC_COLUMN_KEYS = new Set([
   "spend",
@@ -281,7 +308,7 @@ function getProjectedSpendCell(data, isTotalRow = false) {
   );
 }
 
-function getBudgetSpendCell(entity, showBudgetMargin = true, isTotalRow = false) {
+function getBudgetSpendCell(entity, showBudgetMargin = true, isTotalRow = false, currencyKey) {
   const { spend, budget } = entity;
   if (!showBudgetMargin) {
     return (
@@ -293,8 +320,8 @@ function getBudgetSpendCell(entity, showBudgetMargin = true, isTotalRow = false)
       </div>
     );
   }
-  const spendValue = getValueFromCurrencyValue(spend);
-  const budgetValue = getValueFromCurrencyValue(budget);
+  const spendValue = getValueFromCurrencyValue(spend, currencyKey);
+  const budgetValue = getValueFromCurrencyValue(budget, currencyKey);
   const budgetUtilization =
     Number.isFinite(budgetValue) && budgetValue > 0 ? (spendValue / budgetValue) * 100 : 0;
   if (entity.spend === "N/A") return "-";
@@ -358,6 +385,7 @@ function getBaseColumnProps(key, headerLabel, colDef, align) {
     id: `col-${key}`,
     accessorKey: key,
     backgroundColor: "#F7FAFC",
+    cellOverflow: key === "status" ? "visible" : "hidden",
     size,
     minSize: calculateColumnSize(headerLabel),
     align,
@@ -371,7 +399,18 @@ function renderStatusCell(row, isTotalRow = false) {
       className="Table__left-align Table__text"
       style={{ display: "flex", alignItems: "center", justifyContent: "center" }}
     >
-      <Icon name={row.status === "A" ? "statusActive" : "statusPaused"} />
+      <Tooltip
+        text={getStatusText(row.status)}
+        tooltipStyle={{
+          backgroundColor: "#fff",
+          color: "#718096",
+          fontSize: "12px",
+          fontWeight: "400",
+          arrowColor: "#fff",
+        }}
+      >
+        <Icon name={getStatusIcon(row.status)} />
+      </Tooltip>
     </div>
   );
 }
@@ -403,7 +442,7 @@ function getPercentageValueCell(value, align, isTotalRow = false) {
 
 function buildTotalCellRenderer(key, align, showBudgetMargin) {
   const isTotalRow = true;
-  return ({ value, table }) => {
+  return ({ value, table, row }) => {
     const totalRow = table?.options?.meta?.totalRow;
     if (key === "name") {
       return (
@@ -480,7 +519,14 @@ function buildSingleColumn(
   return column;
 }
 
-export function getDataTableColumns({ config, filters, level, columnsSelected, onFilterChange }) {
+export function getDataTableColumns({
+  config,
+  filters,
+  level,
+  columnsSelected,
+  onFilterChange,
+  currencyKey,
+}) {
   if (!level?.display) return { columns: [], columnVisibility: {} };
   const showBudgetMargin = !filters?.date || isThisMonth(filters);
   const visibleKeys = getVisibleColumnKeys(config, filters, level);
@@ -521,7 +567,7 @@ export function getDataTableColumns({ config, filters, level, columnsSelected, o
           </div>
         );
       }
-      if (key === "spend") return getBudgetSpendCell(row, showBudgetMargin);
+      if (key === "spend") return getBudgetSpendCell(row, showBudgetMargin, currencyKey);
       if (key === "projectedSpend") return getProjectedSpendCell(row);
       if (key === "cta") return getPercentageValueCell(row[key], align);
       return renderDefaultCell(row[key], align);
