@@ -76,7 +76,9 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
   const [dateRange, setDateRange] = useState(null);
 
   const {
-    data: { data: { main: widgetList = [], managerDashboard = [], recruiterDashboard = [] } = {} } = {},
+    data: {
+      data: { main: widgetList = [], managerDashboard = [], recruiterDashboard = [] } = {},
+    } = {},
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
@@ -89,7 +91,9 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
 
   const filterCatalogWidgetId = useMemo(() => {
     const allWidgets = [...widgetList, ...managerDashboard, ...recruiterDashboard];
-    return allWidgets?.find((w) => w.widgetId?.startsWith("predictive_analytics_filter_value_catalog"))?.widgetId;
+    return allWidgets?.find((w) =>
+      w.widgetId?.startsWith("predictive_analytics_filter_value_catalog")
+    )?.widgetId;
   }, [widgetList, managerDashboard, recruiterDashboard]);
 
   const filterCatalogPayload = useMemo(() => {

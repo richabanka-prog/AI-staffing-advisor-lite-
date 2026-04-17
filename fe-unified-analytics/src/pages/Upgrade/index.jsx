@@ -85,7 +85,16 @@ const Upgrade = ({
             </ButtonsContainer>
           </TextContainer>
           <ImageContainer slide={!!!productTitle && !bannerStatic}>
-            <img src={bannerSrc?.startsWith("/") || bannerSrc?.startsWith("http") || bannerSrc?.startsWith("data:") ? bannerSrc : getImageUrl(bannerSrc)} alt="banner" />
+            <img
+              src={
+                bannerSrc?.startsWith("/") ||
+                bannerSrc?.startsWith("http") ||
+                bannerSrc?.startsWith("data:")
+                  ? bannerSrc
+                  : getImageUrl(bannerSrc)
+              }
+              alt="banner"
+            />
           </ImageContainer>
         </HeroContainer>
         {!!productTitle && !!productText && (
@@ -96,12 +105,11 @@ const Upgrade = ({
             </ContentTextContainer>
             <VideoContainer className="scroller">
               <div className="scroller__inner">
-                {widgetImages?.length > 0
-                  ? widgetImages.map((src, idx) => (
-                      <img key={idx} src={src} alt={`widget-${idx}`} />
-                    ))
-                  : <img src={getImageUrl(widgetsSrc)} alt={widgetsSrc} />
-                }
+                {widgetImages?.length > 0 ? (
+                  widgetImages.map((src, idx) => <img key={idx} src={src} alt={`widget-${idx}`} />)
+                ) : (
+                  <img src={getImageUrl(widgetsSrc)} alt={widgetsSrc} />
+                )}
               </div>
             </VideoContainer>
           </ContentContainer>

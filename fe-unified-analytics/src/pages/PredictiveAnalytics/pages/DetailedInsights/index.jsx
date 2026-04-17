@@ -180,7 +180,14 @@ const DetailedInsights = ({
   );
 
   const {
-    data: { data: { main: mainWidgets = [], nestedDashboard: widgetList = [], managerDashboard = [], recruiterDashboard = [] } = {} } = {},
+    data: {
+      data: {
+        main: mainWidgets = [],
+        nestedDashboard: widgetList = [],
+        managerDashboard = [],
+        recruiterDashboard = [],
+      } = {},
+    } = {},
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
@@ -193,7 +200,9 @@ const DetailedInsights = ({
 
   const filterCatalogWidgetId = useMemo(() => {
     const allWidgets = [...mainWidgets, ...managerDashboard, ...recruiterDashboard];
-    return allWidgets?.find((w) => w.widgetId?.startsWith("predictive_analytics_filter_value_catalog"))?.widgetId;
+    return allWidgets?.find((w) =>
+      w.widgetId?.startsWith("predictive_analytics_filter_value_catalog")
+    )?.widgetId;
   }, [mainWidgets, managerDashboard, recruiterDashboard]);
 
   const filterCatalogPayload = useMemo(() => {
