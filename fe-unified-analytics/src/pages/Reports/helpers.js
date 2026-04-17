@@ -64,24 +64,24 @@ export const getStatusIcon = (status) => {
     case "P":
       return "statusPaused";
     case "D":
-      return "info"
+      return "info";
     default:
       return null;
   }
 };
 
 export const getStatusText = (status) => {
-  switch(status){
+  switch (status) {
     case "A":
       return "Active";
     case "P":
-      return "Paused"
+      return "Paused";
     case "D":
-      return "Deleted"
+      return "Deleted";
     default:
-      return ""
+      return "";
   }
-}
+};
 
 export const parseMetrics = ({ metrics, type }) => {
   const METRIC_GROUP = REPORTS_CONFIG_MAP[type].METRICS;

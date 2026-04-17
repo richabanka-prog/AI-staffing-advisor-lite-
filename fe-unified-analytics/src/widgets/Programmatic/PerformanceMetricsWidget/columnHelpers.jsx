@@ -100,24 +100,24 @@ const getStatusIcon = (status) => {
     case "P":
       return "statusPaused";
     case "D":
-      return "info"
+      return "info";
     default:
       return null;
   }
 };
 
 const getStatusText = (status) => {
-  switch(status){
+  switch (status) {
     case "A":
       return "Active";
     case "P":
-      return "Paused"
+      return "Paused";
     case "D":
-      return "Deleted"
+      return "Deleted";
     default:
-      return ""
+      return "";
   }
-}
+};
 
 const NUMERIC_COLUMN_KEYS = new Set([
   "spend",
