@@ -49,7 +49,7 @@ const EmbeddedDashboard = ({
           console.log("Dashboard loaded ");
         })
         .on("dashboard:run:start", () => {
-          console.log("Dashboard run started ");
+          console.log("Dashboard run started");
           onDbLoad(true);
           toggleInInit(false);
         })
