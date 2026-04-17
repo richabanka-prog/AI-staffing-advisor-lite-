@@ -122,7 +122,9 @@ const NavBar = ({
   const isProgrammaticRoute = location.pathname === PROGRAMMATIC_ROUTE;
   const showInsightsFeature = !!permissions?.includes(PERMISSIONS.INSIGHTS_FEATURE);
   const isInsightsFeatureEnabled =
-    (isProgrammaticRoute || isConvAIFeedbackRoute) && showInsightsFeature;
+    (isProgrammaticRoute || isConvAIFeedbackRoute) &&
+    showInsightsFeature &&
+    email?.endsWith("@joveo.com");
 
   const handleRoadmapIframeBackClick = () => {
     setRoadmapIframeDetails(null);
