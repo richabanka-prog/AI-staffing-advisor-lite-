@@ -18,7 +18,7 @@ export const NavbarFilterDropdownContainer = styled.div`
         : "max(51vw, 800px)"};
   padding: 1.2rem;
   gap: 2rem;
-  z-index: 4;
+  z-index: 9999;
   position: absolute;
   left: 0;
   top: 3.5rem;
