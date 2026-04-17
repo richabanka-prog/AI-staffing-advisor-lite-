@@ -33,6 +33,9 @@ export const IssuesDropdown = styled.div`
   top: calc(100% + 4px);
   left: 0;
   min-width: 220px;
+  max-height: 400px;
+  display: flex;
+  flex-direction: column;
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
@@ -40,11 +43,17 @@ export const IssuesDropdown = styled.div`
   z-index: 10;
   padding: 8px 0;
 `;
+export const IssuesListContainer = styled.div`
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+`;
 export const IssuesDropdownTitle = styled.div`
-  padding: 8px 16px;
+  padding: 8px 16px 12px;
   font-size: 13px;
   font-weight: 500;
   color: #374151;
+  border-bottom: 1px solid #e2e8f0;
 `;
 export const IssueCheckboxItem = styled.label`
   display: flex;

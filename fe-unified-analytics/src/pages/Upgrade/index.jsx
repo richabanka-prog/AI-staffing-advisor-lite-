@@ -27,12 +27,15 @@ const DEV_EMAILS = "akash@joveo.com, rohan@joveo.com, bharat@joveo.com";
 
 const Upgrade = ({
   entity = "",
+  unlockLabel = "Unlock analytics",
   unlockTitle = "",
   unlockText = "",
   bannerSrc = "",
   widgetsSrc = "",
   productTitle = "",
   productText = "",
+  bannerStatic = false,
+  widgetImages = [],
 }) => {
   const handleRequestDemo = () => {
     const emails =
@@ -70,7 +73,7 @@ const Upgrade = ({
           <TextContainer>
             <Title>
               <Icon height="24" width="24" name="premium" alt="premium" />
-              <span>Unlock analytics</span>
+              <span>{unlockLabel}</span>
             </Title>
             <EntityText>
               for <strong>{entity}</strong> with our
@@ -81,8 +84,8 @@ const Upgrade = ({
               <Button type="submit" text={"Request demo"} onClick={handleRequestDemo} />
             </ButtonsContainer>
           </TextContainer>
-          <ImageContainer slide={!!!productTitle}>
-            <img src={getImageUrl(bannerSrc)} alt={bannerSrc} />
+          <ImageContainer slide={!!!productTitle && !bannerStatic}>
+            <img src={bannerSrc?.startsWith("/") || bannerSrc?.startsWith("http") || bannerSrc?.startsWith("data:") ? bannerSrc : getImageUrl(bannerSrc)} alt="banner" />
           </ImageContainer>
         </HeroContainer>
         {!!productTitle && !!productText && (
@@ -93,7 +96,12 @@ const Upgrade = ({
             </ContentTextContainer>
             <VideoContainer className="scroller">
               <div className="scroller__inner">
-                <img src={getImageUrl(widgetsSrc)} alt={widgetsSrc} />
+                {widgetImages?.length > 0
+                  ? widgetImages.map((src, idx) => (
+                      <img key={idx} src={src} alt={`widget-${idx}`} />
+                    ))
+                  : <img src={getImageUrl(widgetsSrc)} alt={widgetsSrc} />
+                }
               </div>
             </VideoContainer>
           </ContentContainer>

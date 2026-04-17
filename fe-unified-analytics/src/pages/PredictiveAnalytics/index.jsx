@@ -15,7 +15,6 @@ import {
   TabsContainer,
   Tab,
   Body,
-  EmptyContainer,
   TabsWrapper,
   SettingPersonaWrapper,
 } from "./styles";
@@ -69,32 +68,34 @@ import {
   useFetchWidgetsForDashboard,
 } from "../../api/common";
 
-const ADECCO_ACCOUNT_ID = "8c1874f4-6ea3-4142-aba6-9f88da695ce0";
-const ADECCO_SUBACCOUNT_ID = "0f432f4e-59ae-4ca8-a109-a984396a3150";
-const ADECCO_CLIENT_ID = [
-  "5362df53-ad63-4c7a-9be1-f2b33fc83e74",
-  "78a64614-9ca3-4b42-824c-4aac37237984",
-];
-const AMS_ACCOUNT_ID = "50630b15-4356-465d-a8ef-ea345c24ab35";
-const AMS_SUBACCOUNT_ID = "bde0e863-955b-4b17-bf6e-d2912d089eb3";
-const AMS_CLIENT_ID = ["a33582ae-024d-4ead-a666-3e78628758d3"];
-const KELLY_CLIENT_ID = ["d1a405ec-3c37-4615-9c27-c3e1e44b73dc"];
 import Mixpanel from "../../services/MixPanel";
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import { appTheme } from "../../styles/theme";
 import { getDashboardIdForProduct } from "../../utils/helpers";
 import { PERMISSIONS } from "../../constants/Permissions";
+import Upgrade from "../Upgrade";
+import { searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
+import AiStaffingUpsellBanner from "./Images/AI_STAFFFING_UPSELL.svg";
+import Crousel1 from "./Images/Crousel1.svg";
+import Crousel2 from "./Images/Crousel2.svg";
+import Crousel3 from "./Images/Crousel3.svg";
+import Crousel4 from "./Images/Crousel4.svg";
+import Crousel5 from "./Images/Crousel5.svg";
+import Crousel6 from "./Images/Crousel6.svg";
+
+const PA_WIDGET_IMAGES = [Crousel1, Crousel2, Crousel3, Crousel4, Crousel5, Crousel6];
 
 const PredictiveAnalytics = () => {
   let [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const { username, dashboards, permissions, predictiveAnalyticsPermissions } = useGlobalDataStore(
+  const { username, dashboards, permissions, predictiveAnalyticsPermissions, hierarchy } = useGlobalDataStore(
     useShallow((state) => ({
       username: state.username,
       dashboards: state.dashboards,
       permissions: state.permissions,
       predictiveAnalyticsPermissions: state.canUpdatePredictiveAnalyticsSettings,
+      hierarchy: state.hierarchy,
     }))
   );
 
@@ -265,58 +266,25 @@ const PredictiveAnalytics = () => {
     }
   }, [window.location.pathname]);
 
-  const isAdecco = useMemo(() => {
-    return (
-      globalFilters?.accountId === ADECCO_ACCOUNT_ID &&
-      globalFilters?.subAccountId === ADECCO_SUBACCOUNT_ID &&
-      ADECCO_CLIENT_ID.includes(globalFilters?.clientId)
-    );
-  }, [globalFilters]);
-
-  const isAMS = useMemo(() => {
-    return (
-      globalFilters?.accountId === AMS_ACCOUNT_ID &&
-      globalFilters?.subAccountId === AMS_SUBACCOUNT_ID &&
-      AMS_CLIENT_ID.includes(globalFilters?.clientId)
-    );
-  }, [globalFilters]);
-
   const isSettings = useMemo(() => {
     return (
       window.location.pathname.split("/").pop() === PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER
     );
   }, [window.location.pathname]);
 
-  const isKelly = useMemo(() => {
-    return KELLY_CLIENT_ID.includes(globalFilters?.clientId);
-  }, [globalFilters]);
+  const hasPredictiveAnalyticsEnabled = useMemo(() => {
+    const paHierarchy = hierarchy?.["PREDICTIVE_ANALYTICS"];
+    if (!paHierarchy?.length) return false;
 
-  const isDemo = useMemo(() => {
-    return ["83939934-7213-456c-9afb-6275252bc907"].includes(
-      globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]
+    const clientId = globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID];
+    if (!clientId) return false;
+
+    return paHierarchy.some((account) =>
+      account.subAccounts?.some((subAccount) =>
+        subAccount.clients?.some((client) => client.id === clientId)
+      )
     );
-  }, [globalFilters]);
-
-  const isInnerGroup = useMemo(() => {
-    return [
-      "255610aa-b5b5-4847-811a-06f0561ef177",
-      "132552b8-070f-486a-9abb-c55a51a8d23b",
-      "8ee2d026-5a01-4b28-b9c4-bdcedf306918",
-    ].includes(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]);
-  }, [globalFilters]);
-
-  const isVitaliaHealth = useMemo(() => {
-    return [
-      "132552b8-070f-486a-9abb-c55a51a8d23b",
-      "8ee2d026-5a01-4b28-b9c4-bdcedf306918",
-    ].includes(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]);
-  }, [globalFilters]);
-
-  const isAvionteDummyClient = useMemo(() => {
-    return ["10df07ef-6dff-4219-98ce-5064f8d6ebb3"].includes(
-      globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]
-    );
-  }, [globalFilters]);
+  }, [hierarchy, globalFilters]);
 
   const handlePersonaSelect = (personaType, persona) => {
     setSelectedPersonaType(personaType);
@@ -415,6 +383,7 @@ const PredictiveAnalytics = () => {
       <PredictiveAnalyticsContainer>
         {!isDetailedInsightsOpen && !isSettings && (
           <>
+            {hasPredictiveAnalyticsEnabled && (
             <div
               style={{
                 display: "flex",
@@ -471,6 +440,8 @@ const PredictiveAnalytics = () => {
                   </div>
                 )}
             </div>
+            )}
+            {hasPredictiveAnalyticsEnabled && (
             <TabsContainer>
               <TabsWrapper>
                 {TABS.map((tab, index) => (
@@ -498,8 +469,7 @@ const PredictiveAnalytics = () => {
               </TabsWrapper>
               <SettingPersonaWrapper>
                 {
-                  // activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER && isInnerGroup && showPersonaSelectionDropdown && (
-                  isInnerGroup && showPersonaSelectionDropdown && (
+                  hasPredictiveAnalyticsEnabled && showPersonaSelectionDropdown && (
                     // <div style={{ marginLeft: "auto", marginRight: "1rem" }}>
                     <PersonaSelectionDropdown
                       recruiters={recruiters}
@@ -542,14 +512,9 @@ const PredictiveAnalytics = () => {
                 )}
               </SettingPersonaWrapper>
             </TabsContainer>
+            )}
             <Body>
-              {(isAdecco ||
-                isAMS ||
-                isKelly ||
-                isDemo ||
-                isInnerGroup ||
-                isVitaliaHealth ||
-                isAvionteDummyClient) && (
+              {hasPredictiveAnalyticsEnabled && (
                 <Routes>
                   <Route
                     path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER}
@@ -699,17 +664,15 @@ const PredictiveAnalytics = () => {
                   <Route path="*" element={<Navigate to="/404" />} />
                 </Routes>
               )}
-              {!isAdecco &&
-                !isAMS &&
-                !isKelly &&
-                !isDemo &&
-                !isInnerGroup &&
-                !isVitaliaHealth &&
-                !isAvionteDummyClient && (
-                  <EmptyContainer>
-                    <h1>Predictive analytics is not available for this account/client</h1>
-                  </EmptyContainer>
-                )}
+              {!hasPredictiveAnalyticsEnabled && hierarchy !== null && (() => {
+                  const results = searchHierarchyAcrossProducts(hierarchy, globalFilters);
+                  const entity =
+                    results?.name?.[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
+                    results?.name?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+                    results?.name?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
+                    "";
+                  return <Upgrade entity={entity} {...PREDICTIVE_ANALYTICS_IDENTIFIERS.unlockDetails} bannerSrc={AiStaffingUpsellBanner} bannerStatic widgetImages={PA_WIDGET_IMAGES} />;
+                })()}
             </Body>
           </>
         )}
