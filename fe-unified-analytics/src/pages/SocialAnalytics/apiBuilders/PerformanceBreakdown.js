@@ -77,7 +77,7 @@ export const CONFIG = {
   enableResizing: true,
   searchEnabled: true,
   showTotalRow: true,
-  searchPlaceholder: "Search across all columns...",
+  searchPlaceholder: "Search across columns...",
   columns: [
     {
       title: "$$1",

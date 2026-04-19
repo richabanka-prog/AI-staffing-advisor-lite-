@@ -1109,7 +1109,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
               {!isLoading && (
                 <>
                   <SearchBox
-                    placeholder={"Search across all columns..."}
+                    placeholder={"Search across columns..."}
                     value={tableSearchText}
                     autoFocus={false}
                     clearIcon={true}

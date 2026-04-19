@@ -83,7 +83,10 @@ export const getColumns = ({ data, config, filter }) => {
           return col.alignRight ? <RightAlign>{parsedValue}</RightAlign> : parsedValue;
         }
         if (col.type === "ratio") {
-          const percantageValue = `${formatNumberThousandSeparatedWithoutCurrency(cell.getValue() * 100, "standard", 0, 2)}%`;
+          const ratioValue = Number(cell.getValue());
+          const percantageValue = Number.isFinite(ratioValue)
+            ? `${formatNumberThousandSeparatedWithoutCurrency(ratioValue * 100, "standard", 0, 2)}%`
+            : "-";
           return col.alignRight ? <RightAlign>{percantageValue}</RightAlign> : percantageValue;
         }
         if (!NUMBER_TYPES.includes(col?.type)) {
@@ -139,11 +142,14 @@ export const getColumns = ({ data, config, filter }) => {
         }
 
         if (col.type === "ratio") {
-          const percantageValue = `${formatNumberThousandSeparatedWithoutCurrency(value * 100, "standard", 0, 2)}%`;
+          const ratioValue = Number(value);
+          const formattedString = Number.isFinite(ratioValue)
+            ? `${formatNumberThousandSeparatedWithoutCurrency(ratioValue * 100, "standard", 0, 2)}%`
+            : "-";
           return col.alignRight ? (
-            <RightAlign style={{ fontWeight: 600 }}>{percantageValue}</RightAlign>
+            <RightAlign style={{ fontWeight: 600 }}>{formattedString}</RightAlign>
           ) : (
-            <div style={{ fontWeight: 600 }}>{percantageValue}</div>
+            <div style={{ fontWeight: 600 }}>{formattedString}</div>
           );
         }
 
