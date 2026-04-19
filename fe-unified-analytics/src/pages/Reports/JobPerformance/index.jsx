@@ -8,6 +8,8 @@ import { EmptyContainer } from "../styles";
 import DataTable from "../../../components/common/DataTable";
 import ReportsLoader from "../../../components/common/ReportsLoader";
 import EmptyText from "../../../components/common/EmptyText";
+import TableTooltip from "../../../components/common/TableTooltip";
+import Icon from "../../../components/common/Icon";
 
 import {
   EXPANSIONS_REPORT_ROUTE,
@@ -28,8 +30,6 @@ import {
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
 import { useGlobalDataStore } from "../../../stores/global";
 import { calculateColumnSize } from "../../../utils/helpers";
-import Icon from "../../../components/common/Icon";
-import Tooltip from "../../../components/common/Tooltip";
 import { getStatusIcon, getStatusText } from "../helpers";
 
 const JOB_REQ_ID_KEY = "Job req ID";
@@ -113,7 +113,7 @@ const JobPerformanceReport = ({
             if (status == null) return null;
             return (
               <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <Tooltip
+                <TableTooltip
                   text={getStatusText(status)}
                   tooltipStyle={{
                     backgroundColor: "#fff",
@@ -124,7 +124,7 @@ const JobPerformanceReport = ({
                   }}
                 >
                   <Icon name={getStatusIcon(status)} />
-                </Tooltip>
+                </TableTooltip>
               </div>
             );
           }
@@ -132,7 +132,18 @@ const JobPerformanceReport = ({
         },
         totalCell: ({ value }) => {
           if (item.dataTargetKey === totalLabelDimensionKey) {
-            return <div style={{ textAlign: "left", fontWeight: 600 }}>Total</div>;
+            return (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontWeight: 600,
+                }}
+              >
+                Total
+              </div>
+            );
           }
           const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`;
           return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>;

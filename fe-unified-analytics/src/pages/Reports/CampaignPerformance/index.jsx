@@ -7,6 +7,8 @@ import { EmptyContainer } from "../styles";
 import DataTable from "../../../components/common/DataTable";
 import ReportsLoader from "../../../components/common/ReportsLoader";
 import EmptyText from "../../../components/common/EmptyText";
+import Icon from "../../../components/common/Icon";
+import TableTooltip from "../../../components/common/TableTooltip";
 
 import { CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
 import { useFetchReportData } from "../../../api/reports";
@@ -16,9 +18,7 @@ import { CAMPAIGN_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/Re
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
 import { useGlobalDataStore } from "../../../stores/global";
 import { calculateColumnSize } from "../../../utils/helpers";
-import Icon from "../../../components/common/Icon";
 import { getStatusIcon, getStatusText } from "../helpers";
-import Tooltip from "../../../components/common/Tooltip";
 
 const CampaignPerformanceReport = ({
   filters,
@@ -92,9 +92,8 @@ const CampaignPerformanceReport = ({
             if (status == null) return null;
             return (
               <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <Tooltip
+                <TableTooltip
                   text={getStatusText(status)}
-                  position={cell.row.index === 0 ? "bottom" : "top"}
                   tooltipStyle={{
                     backgroundColor: "#fff",
                     color: "#718096",
@@ -104,7 +103,7 @@ const CampaignPerformanceReport = ({
                   }}
                 >
                   <Icon name={getStatusIcon(status)} />
-                </Tooltip>
+                </TableTooltip>
               </div>
             );
           }
@@ -112,7 +111,18 @@ const CampaignPerformanceReport = ({
         },
         totalCell: ({ value }) => {
           if (item.dataTargetKey === totalLabelDimensionKey) {
-            return <div style={{ textAlign: "left", fontWeight: 600 }}>Total</div>;
+            return (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontWeight: 600,
+                }}
+              >
+                Total
+              </div>
+            );
           }
           const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`;
           return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>;

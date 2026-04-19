@@ -92,14 +92,17 @@ export const CONFIG = {
     {
       title: "Delivery rate",
       key: "Delivery Rate",
+      type: "ratio",
     },
     {
       title: "Open rate",
       key: "Open Rate",
+      type: "ratio",
     },
     {
       title: "Click rate",
       key: "Click Rate",
+      type: "ratio",
     },
     {
       title: "Audience",
@@ -112,8 +115,8 @@ export const CONFIG = {
       type: "number",
     },
     {
-      title: "Unique opens",
-      key: "Unique Opens",
+      title: "Opens",
+      key: "Opens",
       type: "number",
     },
   ],

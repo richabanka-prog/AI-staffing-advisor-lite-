@@ -13,14 +13,36 @@ const OPTIONS = [
   { id: 2, title: "View job group insights", icon: "link" },
 ];
 
-const Dimension = ({ data, filters, onFilterChange }) => {
+const Dimension = ({ data, filters, onFilterChange, onGlobalFilterChange, config }) => {
   const [isDropdownOpen, toggleDropdown] = useState(false);
   const [dropdownPosition, setDropdownPosition] = useState({ top: 0, left: 0 });
   const optionsRef = useRef(null);
   const campaignRef = useRef(null);
+  const currentLevel = filters?.level?.toLocaleLowerCase() || "";
+
+  const getNextLevelOption = () => {
+    const levelOptions = config?.levelOptions || [];
+    if (!levelOptions.length) return null;
+
+    if (currentLevel.includes("client")) {
+      return (
+        levelOptions.find((item) => item?.key?.toLocaleLowerCase().includes("campaign")) || null
+      );
+    }
+
+    if (currentLevel.includes("campaign")) {
+      return (
+        levelOptions.find((item) =>
+          item?.key?.toLocaleLowerCase().replace(/\s/g, "").includes("jobgroup")
+        ) || null
+      );
+    }
+
+    return null;
+  };
 
   const handleSelect = (option) => {
-    onFilterChange({
+    onGlobalFilterChange({
       [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: data.entityId,
       type: option.title,
     });
@@ -39,20 +61,32 @@ const Dimension = ({ data, filters, onFilterChange }) => {
   };
 
   const onDimensionClick = () => {
-    if (!!filters?.level?.toLocaleLowerCase().includes("jobgroup")) {
+    if (currentLevel.includes("jobgroup")) {
       if (isDropdownOpen) toggleDropdown(false);
       else openDropdown();
       return;
     }
-    if (onFilterChange) {
-      if (!!filters?.level?.toLocaleLowerCase().includes("client")) {
+    if (!onFilterChange) return;
+
+    const payload = {};
+    if (currentLevel.includes("client")) {
+      payload[GLOBAL_FILTER_KEYS.CLIENT_ID] = data.entityId;
+    }
+    if (currentLevel.includes("campaign")) {
+      payload[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] = data.entityId;
+    }
+
+    const nextLevelOption = getNextLevelOption();
+    if (nextLevelOption?.key && config?.levelFilterKey) {
+      payload[config.levelFilterKey] = nextLevelOption.key;
+    }
+
+    if (Object.keys(payload).length) {
+      onGlobalFilterChange(payload);
+      if (nextLevelOption?.key && config?.levelFilterKey) {
         onFilterChange({
-          [GLOBAL_FILTER_KEYS.CLIENT_ID]: data.entityId,
-        });
-      }
-      if (!!filters?.level?.toLocaleLowerCase().includes("campaign")) {
-        onFilterChange({
-          [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: data.entityId,
+          field: config.levelFilterKey,
+          value: nextLevelOption.key,
         });
       }
     }

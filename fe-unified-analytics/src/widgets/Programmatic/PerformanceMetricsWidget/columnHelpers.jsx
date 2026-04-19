@@ -11,7 +11,7 @@ import { ProjectedSpend, Pacing, BudgetUtilization, SpendValue } from "./styles"
 import Icon from "../../../components/common/Icon";
 import { DATE_OPTIONS } from "../../../constants/AppConstants";
 import { MAX_FREEZE_LENGTH } from "../../../pages/Reports/helpers";
-import Tooltip from "../../../components/common/Tooltip";
+import TableTooltip from "../../../components/common/TableTooltip";
 
 const BUDGET_PROGRESS_FILL_COLOR = "#303F9F";
 const BUDGET_PROGRESS_OVERFILL_COLOR = "#D32F2F";
@@ -399,7 +399,7 @@ function renderStatusCell(row, isTotalRow = false) {
       className="Table__left-align Table__text"
       style={{ display: "flex", alignItems: "center", justifyContent: "center" }}
     >
-      <Tooltip
+      <TableTooltip
         text={getStatusText(row.status)}
         tooltipStyle={{
           backgroundColor: "#fff",
@@ -410,7 +410,7 @@ function renderStatusCell(row, isTotalRow = false) {
         }}
       >
         <Icon name={getStatusIcon(row.status)} />
-      </Tooltip>
+      </TableTooltip>
     </div>
   );
 }
@@ -525,6 +525,7 @@ export function getDataTableColumns({
   level,
   columnsSelected,
   onFilterChange,
+  onGlobalFilterChange,
   currencyKey,
 }) {
   if (!level?.display) return { columns: [], columnVisibility: {} };
@@ -563,7 +564,14 @@ export function getDataTableColumns({
       if (key === "name") {
         return (
           <div className="Table__left-align Table__text">
-            <Dimension data={row} filters={filters} index={index} onFilterChange={onFilterChange} />
+            <Dimension
+              data={row}
+              filters={filters}
+              index={index}
+              onFilterChange={onFilterChange}
+              onGlobalFilterChange={onGlobalFilterChange}
+              config={config}
+            />
           </div>
         );
       }
