@@ -3,6 +3,7 @@ import {
   PUBLISHER_TYPES,
   EXCHANGE_VISIBILITY_VALUES,
   GLOBAL_FILTER_KEYS,
+  STATUS_TYPES,
 } from "../../constants/AppConstants";
 import { DEVICE_TYPES } from "../../constants/ReportsConstants";
 
@@ -176,6 +177,11 @@ export const buildJobFilterPayload = (globalFilters, currentFilter, search) => {
 };
 
 export const MULTISELECT_FILTERS = [
+  {
+    name: "Status",
+    placeholder: "Search status",
+    options: STATUS_TYPES,
+  },
   {
     name: "Publisher type",
     placeholder: "Search publishers",

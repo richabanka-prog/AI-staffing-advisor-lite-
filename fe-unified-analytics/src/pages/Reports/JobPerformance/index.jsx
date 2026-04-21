@@ -31,6 +31,7 @@ import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
 import { useGlobalDataStore } from "../../../stores/global";
 import { calculateColumnSize } from "../../../utils/helpers";
 import { getStatusIcon, getStatusText } from "../helpers";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const JOB_REQ_ID_KEY = "Job req ID";
 const CLIENT_ID_ROW_KEY = "Client ID";

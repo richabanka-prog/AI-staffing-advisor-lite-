@@ -591,6 +591,12 @@ export const CURRENCY_SIGN_TO_KEY_MAP = {
   [CURRENCY_SIGNS.ARGENTINE_PESO]: CURRENCY_KEYS.ARGENTINE_PESO,
 };
 
+export const STATUS_TYPES = [
+  { id: 1, name: "Active", value: "A" },
+  { id: 2, name: "Paused", value: "P" },
+  { id: 3, name: "Deleted", value: "D" },
+];
+
 export const PUBLISHER_TYPES = [
   { id: 6, name: "Organic", value: "Organic" },
   { id: 2, name: "CPC", value: "CPC" },

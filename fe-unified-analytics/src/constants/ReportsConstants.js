@@ -147,6 +147,7 @@ export const CAMPAIGN_PERFORMANCE_ADVANCED_FILTERS = [
   { name: "Client name", field: "clientName" },
   { name: "Campaign name", field: "campaignName" },
   { name: "Job group name", field: "jobgroupName" },
+  { name: "Status", field: "status" },
   { name: "Publisher name", field: "publisherName" },
   { name: "Publisher type", field: "publisherBidType" },
 ];
@@ -155,6 +156,7 @@ export const JOB_PERFORMANCE_ADVANCED_FILTERS = [
   { name: "Client name", field: "clientName" },
   { name: "Campaign name", field: "campaignName" },
   { name: "Job group name", field: "jobgroupName" },
+  { name: "Status", field: "status" },
   { name: "Publisher name", field: "publisherName" },
   { name: "Publisher type", field: "publisherBidType" },
   { name: "Expansion status", field: "isJobExpanded" },
