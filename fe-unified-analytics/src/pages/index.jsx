@@ -123,6 +123,7 @@ const Pages = () => {
   const [isSidebarExpanded, toggleSidebarExpanded] = useState(false);
   const [isChatbotOpen, toggleChatbot] = useState(false);
   const [isChatbotOpenInitially, setIsChatbotOpenInitially] = useState(true);
+  const [copilotQuery, setCopilotQuery] = useState("");
   const prevFilters = useRef(null);
 
   const {
@@ -458,6 +459,13 @@ const Pages = () => {
             setRoadmapIframeDetails={setRoadmapIframeDetails}
             setSeenRoadmapFeatures={setSeenRoadmapFeatures}
             onCopilotOpen={() => toggleChatbot(true)}
+            onCopilotQuery={(query) => {
+              setCopilotQuery(query);
+              toggleChatbot(true);
+              setTimeout(() => {
+                setCopilotQuery("");
+              }, 5000);
+            }}
           />
         )}
         {isLoading && !isMediaPlannerRoute && (
@@ -490,6 +498,7 @@ const Pages = () => {
             DATE: globalFilters?.[GLOBAL_FILTER_KEYS.DATE] || "",
             EXCHANGE_VISIBILITY: globalFilters?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] || "",
           }}
+          newQuery={copilotQuery}
           isOpen={
             isConvAIFeedbackRoute &&
             !!convAiRedirectParams?.conversationId &&
