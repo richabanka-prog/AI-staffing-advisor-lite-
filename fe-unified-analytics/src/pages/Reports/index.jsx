@@ -1311,10 +1311,17 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
                   <>
                     <b>Note : </b>No records found.
                   </>
+                ) : reportTotalRecords === 1 ? (
+                  <>
+                    <b>Note : </b>Showing 1 record.
+                  </>
+                ) : reportTotalRecords === 5000 ? (
+                  <>
+                    <b>Note : </b>Showing first 5,000 records.
+                  </>
                 ) : (
                   <>
-                    <b>Note : </b>Showing {reportTotalRecords}{" "}
-                    {reportTotalRecords === 1 ? "record" : "records"}.
+                    <b>Note : </b>Showing all {reportTotalRecords} records.
                   </>
                 )}
               </p>

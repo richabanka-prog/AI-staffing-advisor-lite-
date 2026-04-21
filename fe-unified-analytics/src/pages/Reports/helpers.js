@@ -64,7 +64,7 @@ export const getStatusIcon = (status) => {
     case "P":
       return "statusPaused";
     case "D":
-      return "info";
+      return "CRM__errorInfo";
     default:
       return null;
   }
