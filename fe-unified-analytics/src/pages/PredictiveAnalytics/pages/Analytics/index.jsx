@@ -41,6 +41,7 @@ import {
 import {
   useFetchPredictiveAnalyticsDateRange,
   useFetchPredictiveAnalyticsSuggestions,
+  useFetchPredictiveAnalyticsSuggestionsV2,
 } from "../../../../api/predictiveAnalytics";
 import {
   GLOBAL_FILTER_KEYS,
@@ -75,7 +76,9 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
   const [dateRange, setDateRange] = useState(null);
 
   const {
-    data: { data: { main: widgetList = [] } = {} } = {},
+    data: {
+      data: { main: widgetList = [], managerDashboard = [], recruiterDashboard = [] } = {},
+    } = {},
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
@@ -85,6 +88,41 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
       productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
     }),
   });
+
+  const filterCatalogWidgetId = useMemo(() => {
+    const allWidgets = [...widgetList, ...managerDashboard, ...recruiterDashboard];
+    return allWidgets?.find((w) =>
+      w.widgetId?.startsWith("predictive_analytics_filter_value_catalog")
+    )?.widgetId;
+  }, [widgetList, managerDashboard, recruiterDashboard]);
+
+  const filterCatalogPayload = useMemo(() => {
+    if (!filterCatalogWidgetId || !globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return null;
+    return {
+      filters: {
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
+      },
+    };
+  }, [filterCatalogWidgetId, globalFilters]);
+
+  const { data: { data: filterCatalog = {} } = {} } = useFetchPredictiveAnalyticsSuggestionsV2(
+    filterCatalogPayload,
+    { widgetId: filterCatalogWidgetId }
+  );
+
+  const analyticsIssueOptions = useMemo(() => {
+    const raw = filterCatalog?.data?.[0]?.analytics_table_issues;
+    if (!raw) return [];
+    try {
+      const issues = typeof raw === "string" ? JSON.parse(raw) : raw;
+      if (!Array.isArray(issues)) return [];
+      return issues.map((str) => ({ key: str, label: str }));
+    } catch {
+      return [];
+    }
+  }, [filterCatalog]);
 
   const { data: { data: suggestions = {} } = {} } = useFetchPredictiveAnalyticsSuggestions(
     buildSuggestionsPayload({ filters: globalFilters, advancedFilters })
@@ -379,6 +417,7 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
                           advancedFiltersOptions={advancedFilterOptions}
                           combinedFilters={combinedFilters}
                           onOrderClick={onOrderClick}
+                          issueOptions={analyticsIssueOptions}
                         />
                       </WidgetSkeleton>
                     )
@@ -432,6 +471,7 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
                           widgetId={widget.widgetId}
                           reportsWidgetId={reportsWidgetId}
                           onOrderClick={onOrderClick}
+                          issueOptions={analyticsIssueOptions}
                         />
                       </WidgetSkeleton>
                     )

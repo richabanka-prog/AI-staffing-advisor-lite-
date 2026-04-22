@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect } from "react";
-import { ISSUE_TYPES } from "../helpers";
 import {
   IssuesFilterWrapper,
   IssuesFilterButton,
   IssuesDropdown,
   IssuesDropdownTitle,
+  IssuesListContainer,
   IssueCheckboxItem,
   IssuesDropdownDone,
   SelectedIssueTag,
@@ -22,8 +22,8 @@ const ChevronDown = () => (
   </svg>
 );
 
-const IssuesFilter = ({ selectedIssues, onApply, issueOptions }) => {
-  const issues = issueOptions?.length ? issueOptions : ISSUE_TYPES;
+const IssuesFilter = ({ selectedIssues, onApply, issueOptions = [] }) => {
+  const issues = issueOptions;
   const [isOpen, setIsOpen] = useState(false);
   const [localSelection, setLocalSelection] = useState(selectedIssues);
   const dropdownRef = useRef(null);
@@ -65,19 +65,21 @@ const IssuesFilter = ({ selectedIssues, onApply, issueOptions }) => {
       {isOpen && (
         <IssuesDropdown>
           <IssuesDropdownTitle>Issues</IssuesDropdownTitle>
-          {issues.map((issue) => {
-            const isSelected = localSelection.includes(issue.key);
-            return (
-              <IssueCheckboxItem key={issue.key} $isSelected={isSelected}>
-                <input
-                  type="checkbox"
-                  checked={isSelected}
-                  onChange={() => handleToggle(issue.key)}
-                />
-                {issue.label}
-              </IssueCheckboxItem>
-            );
-          })}
+          <IssuesListContainer>
+            {issues.map((issue) => {
+              const isSelected = localSelection.includes(issue.key);
+              return (
+                <IssueCheckboxItem key={issue.key} $isSelected={isSelected}>
+                  <input
+                    type="checkbox"
+                    checked={isSelected}
+                    onChange={() => handleToggle(issue.key)}
+                  />
+                  {issue.label}
+                </IssueCheckboxItem>
+              );
+            })}
+          </IssuesListContainer>
           <IssuesDropdownDone onClick={handleDone}>Done</IssuesDropdownDone>
         </IssuesDropdown>
       )}

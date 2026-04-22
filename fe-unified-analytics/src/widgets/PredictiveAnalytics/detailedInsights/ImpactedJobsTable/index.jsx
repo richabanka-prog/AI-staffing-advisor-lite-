@@ -24,7 +24,6 @@ import IssuesFilter from "./IssuesFilter";
 
 import {
   getColumnsFromSelections,
-  getUniqueIssuesFromData,
   IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS,
   IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS,
   JOB_FILTERS,
@@ -53,6 +52,7 @@ const ImpactedJobs = ({
   widgetId,
   reportsWidgetId,
   onOrderClick,
+  issueOptions: issueOptionsProp,
 }) => {
   const [impactedPage, setImpactedPage] = useState(1);
   const [allOrdersPage, setAllOrdersPage] = useState(1);
@@ -153,10 +153,7 @@ const ImpactedJobs = ({
   const isTableLoading = isImpactedSelected ? isImpactedPending : isAllPending;
   const isTableFetching = isImpactedSelected ? isImpactedFetching : isAllFetching;
 
-  const issueOptions = useMemo(() => {
-    const combined = [...(impactedData || []), ...(allOrdersData || [])];
-    return getUniqueIssuesFromData(combined);
-  }, [impactedData, allOrdersData]);
+  const issueOptions = issueOptionsProp || [];
 
   const impactedCountRef = useRef(0);
   const allOrdersCountRef = useRef(0);

@@ -118,6 +118,15 @@ const OVERVIEW_UNLOCK_TITLE =
 const OVERVIEW_UNLOCK_TEXT =
   "Effortlessly integrate internal and third-party data into a unified platform. Say goodbye to fragmented information from career sites, CRMs, job boards, and more. Our solution empowers you to make informed decisions that elevate your sourcing strategy.";
 
+const PREDICTIVE_ANALYTICS_UNLOCK_TITLE =
+  "Staffing Superintelligence Platform That Helps You Fill More Reqs Faster";
+const PREDICTIVE_ANALYTICS_UNLOCK_TEXT =
+  "Go beyond backward-looking reports with an AI dashboard that predicts what's coming, prioritizes what matters, and prescribes what to do. Forecast fill rates, balance recruiter workloads, drive more efficiency, surface opportunities, and accelerate revenue realization.";
+const PREDICTIVE_ANALYTICS_PRODUCT_TITLE =
+  "All the AI staffing advisor insights you need, right at your fingertips.";
+const PREDICTIVE_ANALYTICS_PRODUCT_TEXT =
+  "Put an end to the chaos with a predictive analytics and recommendations platform built for staffing. It does more than visualize data \u2013 it advises you on what needs to be done, and where to invest your time, resources, and energy. The platform predicts fill risk early, flags revenue threats before clients notice, and shows your team where to focus to stay ahead.";
+
 export const PROGRAMMATIC_IDENTIFIERS = {
   productKey: "PROGRAMMATIC",
   apiIdentifierKey: "programmatic",
@@ -348,6 +357,14 @@ export const PREDICTIVE_ANALYTICS_IDENTIFIERS = {
     GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.CLIENT_ID,
   ],
+  unlockDetails: {
+    bannerSrc: "Predictive_Analytics_banner.png",
+    unlockTitle: PREDICTIVE_ANALYTICS_UNLOCK_TITLE,
+    unlockText: PREDICTIVE_ANALYTICS_UNLOCK_TEXT,
+    unlockLabel: "Unlock AI Staffing Advisor",
+    productTitle: PREDICTIVE_ANALYTICS_PRODUCT_TITLE,
+    productText: PREDICTIVE_ANALYTICS_PRODUCT_TEXT,
+  },
   isLocked: false,
   isActive: (location) => location.pathname.includes(PREDICTIVE_ANALYTICS_ROUTE),
 };

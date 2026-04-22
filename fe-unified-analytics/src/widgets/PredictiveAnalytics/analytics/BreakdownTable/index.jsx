@@ -31,7 +31,6 @@ import {
   BREAKDOWN_TABLE_COLUMN_DEFAULTS,
   BREAKDOWN_TABLE_DEFAULT_SELECTIONS,
   getColumnsFromSelections,
-  getUniqueIssuesFromData,
   parseColumnOrderByColumns,
   parsePinnedColumns,
   buildPayload,
@@ -56,6 +55,7 @@ const BreakdownTable = ({
   widgetId,
   reportsWidgetId,
   onOrderClick,
+  issueOptions: issueOptionsProp,
 }) => {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
@@ -131,11 +131,7 @@ const BreakdownTable = ({
 
   const displayData = tableData;
 
-  // Derive issue filter options from table data + parent data
-  const issueOptions = useMemo(() => {
-    const combined = [...(tableData || []), ...(data || [])];
-    return getUniqueIssuesFromData(combined);
-  }, [tableData, data]);
+  const issueOptions = issueOptionsProp || [];
 
   const columns = useMemo(() => {
     if (!config) return [];
