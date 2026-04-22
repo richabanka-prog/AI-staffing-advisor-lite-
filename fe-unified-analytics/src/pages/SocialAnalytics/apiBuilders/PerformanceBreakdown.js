@@ -104,6 +104,7 @@ export const CONFIG = {
       title: "CTR",
       key: "CTR (%)",
       alignRight: true,
+      type: "ratio",
     },
     {
       title: "Conversions",
