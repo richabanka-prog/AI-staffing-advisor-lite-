@@ -126,6 +126,8 @@ const PREDICTIVE_ANALYTICS_PRODUCT_TITLE =
   "All the AI staffing advisor insights you need, right at your fingertips.";
 const PREDICTIVE_ANALYTICS_PRODUCT_TEXT =
   "Put an end to the chaos with a predictive analytics and recommendations platform built for staffing. It does more than visualize data \u2013 it advises you on what needs to be done, and where to invest your time, resources, and energy. The platform predicts fill risk early, flags revenue threats before clients notice, and shows your team where to focus to stay ahead.";
+export const TOTAL_CELL_TOOLTIP_TEXT =
+  "Totals for ratio metrics are based on overall performance (total spend and total outcomes), ensuring an accurate representation rather than averaging individual rows.";
 
 export const PROGRAMMATIC_IDENTIFIERS = {
   productKey: "PROGRAMMATIC",

@@ -31,7 +31,7 @@ import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
 import { useGlobalDataStore } from "../../../stores/global";
 import { calculateColumnSize } from "../../../utils/helpers";
 import { getStatusIcon, getStatusText } from "../helpers";
-import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, TOTAL_CELL_TOOLTIP_TEXT } from "../../../constants/AppConstants";
 
 const JOB_REQ_ID_KEY = "Job req ID";
 const CLIENT_ID_ROW_KEY = "Client ID";
@@ -153,9 +153,22 @@ const JobPerformanceReport = ({
                   alignItems: "center",
                   justifyContent: "center",
                   fontWeight: 600,
+                  gap: "0.4rem",
                 }}
               >
                 Total
+                <TableTooltip
+                  text={TOTAL_CELL_TOOLTIP_TEXT}
+                  tooltipStyle={{
+                    backgroundColor: "#fff",
+                    color: "#718096",
+                    fontSize: "12px",
+                    fontWeight: "400",
+                    arrowColor: "#fff",
+                  }}
+                >
+                  <Icon name="info" />
+                </TableTooltip>
               </div>
             );
           }

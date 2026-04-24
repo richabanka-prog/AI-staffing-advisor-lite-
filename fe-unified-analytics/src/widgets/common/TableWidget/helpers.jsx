@@ -6,7 +6,12 @@ import {
   getCurrencyKey,
 } from "../../../utils/helpers";
 import { RightAlign } from "./styles";
-import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../constants/AppConstants";
+import {
+  SIMPLE_TABLE_WIDGET_COLUMN_SIZE,
+  TOTAL_CELL_TOOLTIP_TEXT,
+} from "../../../constants/AppConstants";
+import TableTooltip from "../../../components/common/TableTooltip";
+import Icon from "../../../components/common/Icon";
 
 const NUMBER_TYPES = ["number", "percentage", "currency", "ratio"];
 const RIGHT_ALIGN_TYPES = [...NUMBER_TYPES, "time"];
@@ -112,9 +117,55 @@ export const getColumns = ({ data, config, filter }) => {
         const isTotalLabelMetric = !!col?.isTotalLabelMetric;
         if (isTotalLabelMetric) {
           if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
-            return <RightAlign style={{ fontWeight: 600 }}>Total</RightAlign>;
+            return (
+              <RightAlign
+                style={{
+                  fontWeight: 600,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.4rem",
+                }}
+              >
+                Total
+                <TableTooltip
+                  text={TOTAL_CELL_TOOLTIP_TEXT}
+                  tooltipStyle={{
+                    backgroundColor: "#fff",
+                    color: "#718096",
+                    fontSize: "12px",
+                    fontWeight: "400",
+                    arrowColor: "#fff",
+                  }}
+                >
+                  <Icon name="info" />
+                </TableTooltip>
+              </RightAlign>
+            );
           }
-          return <div style={{ fontWeight: 600 }}>Total</div>;
+          return (
+            <div
+              style={{
+                fontWeight: 600,
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.4rem",
+              }}
+            >
+              Total
+              <TableTooltip
+                text={TOTAL_CELL_TOOLTIP_TEXT}
+                tooltipStyle={{
+                  backgroundColor: "#fff",
+                  color: "#718096",
+                  fontSize: "12px",
+                  fontWeight: "400",
+                  arrowColor: "#fff",
+                }}
+              >
+                <Icon name="info" />
+              </TableTooltip>
+            </div>
+          );
         }
 
         if (!value && value !== 0) {

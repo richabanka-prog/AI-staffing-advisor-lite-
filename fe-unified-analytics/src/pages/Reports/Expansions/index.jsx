@@ -21,6 +21,9 @@ import { EXPANSIONS_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
 import { useGlobalDataStore } from "../../../stores/global";
 import { calculateColumnSize } from "../../../utils/helpers";
+import TableTooltip from "../../../components/common/TableTooltip";
+import { TOTAL_CELL_TOOLTIP_TEXT } from "../../../constants/AppConstants";
+import Icon from "../../../components/common/Icon";
 
 const ExpansionsReport = ({
   filters,
@@ -98,7 +101,31 @@ const ExpansionsReport = ({
         },
         totalCell: ({ value }) => {
           if (item.dataTargetKey === totalLabelDimensionKey) {
-            return <div style={{ textAlign: "left", fontWeight: 600 }}>Total</div>;
+            return (
+              <div
+                style={{
+                  textAlign: "left",
+                  fontWeight: 600,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.4rem",
+                }}
+              >
+                Total
+                <TableTooltip
+                  text={TOTAL_CELL_TOOLTIP_TEXT}
+                  tooltipStyle={{
+                    backgroundColor: "#fff",
+                    color: "#718096",
+                    fontSize: "12px",
+                    fontWeight: "400",
+                    arrowColor: "#fff",
+                  }}
+                >
+                  <Icon name="info" />
+                </TableTooltip>
+              </div>
+            );
           }
           const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`;
           return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>;

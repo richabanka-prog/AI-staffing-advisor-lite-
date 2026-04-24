@@ -9,7 +9,7 @@ import Dimension from "./Dimension";
 import MultiDimensionTableHeader from "../../../components/common/MultiDimensionTableHeader";
 import { ProjectedSpend, Pacing, BudgetUtilization, SpendValue } from "./styles";
 import Icon from "../../../components/common/Icon";
-import { DATE_OPTIONS } from "../../../constants/AppConstants";
+import { DATE_OPTIONS, TOTAL_CELL_TOOLTIP_TEXT } from "../../../constants/AppConstants";
 import { MAX_FREEZE_LENGTH } from "../../../pages/Reports/helpers";
 import TableTooltip from "../../../components/common/TableTooltip";
 
@@ -314,7 +314,7 @@ function getBudgetSpendCell(entity, showBudgetMargin = true, isTotalRow = false,
     return (
       <div
         className="Table__right-align Table__text"
-        style={{ fontWeight: isTotalRow ? 600 : undefined }}
+        style={{ fontWeight: isTotalRow ? 600 : 400 }}
       >
         {spend != null && spend !== "" && spend !== "N/A" ? spend : "-"}
       </div>
@@ -446,8 +446,23 @@ function buildTotalCellRenderer(key, align, showBudgetMargin) {
     const totalRow = table?.options?.meta?.totalRow;
     if (key === "name") {
       return (
-        <div className="Table__left-align Table__text" style={{ fontWeight: 600 }}>
+        <div
+          className="Table__left-align Table__text"
+          style={{ fontWeight: 600, display: "flex", alignItems: "center", gap: "0.25rem" }}
+        >
           Total
+          <TableTooltip
+            text={TOTAL_CELL_TOOLTIP_TEXT}
+            tooltipStyle={{
+              backgroundColor: "#fff",
+              color: "#718096",
+              fontSize: "12px",
+              fontWeight: "400",
+              arrowColor: "#fff",
+            }}
+          >
+            <Icon name="info" />
+          </TableTooltip>
         </div>
       );
     }
@@ -575,7 +590,7 @@ export function getDataTableColumns({
           </div>
         );
       }
-      if (key === "spend") return getBudgetSpendCell(row, showBudgetMargin, currencyKey);
+      if (key === "spend") return getBudgetSpendCell(row, showBudgetMargin, false, currencyKey);
       if (key === "projectedSpend") return getProjectedSpendCell(row);
       if (key === "cta") return getPercentageValueCell(row[key], align);
       return renderDefaultCell(row[key], align);
