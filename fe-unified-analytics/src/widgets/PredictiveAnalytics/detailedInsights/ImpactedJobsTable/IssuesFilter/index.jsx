@@ -4,6 +4,7 @@ import {
   IssuesFilterButton,
   IssuesDropdown,
   IssuesDropdownTitle,
+  IssuesListContainer,
   IssueCheckboxItem,
   IssuesDropdownDone,
 } from "./styles";
@@ -62,19 +63,21 @@ const IssuesFilter = ({ selectedIssues, onApply, issueOptions = [] }) => {
       {isOpen && (
         <IssuesDropdown>
           <IssuesDropdownTitle>Issues</IssuesDropdownTitle>
-          {issueOptions.map((issue) => {
-            const isSelected = localSelection.includes(issue.key);
-            return (
-              <IssueCheckboxItem key={issue.key} $isSelected={isSelected}>
-                <input
-                  type="checkbox"
-                  checked={isSelected}
-                  onChange={() => handleToggle(issue.key)}
-                />
-                {issue.label}
-              </IssueCheckboxItem>
-            );
-          })}
+          <IssuesListContainer>
+            {issueOptions.map((issue) => {
+              const isSelected = localSelection.includes(issue.key);
+              return (
+                <IssueCheckboxItem key={issue.key} $isSelected={isSelected}>
+                  <input
+                    type="checkbox"
+                    checked={isSelected}
+                    onChange={() => handleToggle(issue.key)}
+                  />
+                  {issue.label}
+                </IssueCheckboxItem>
+              );
+            })}
+          </IssuesListContainer>
           <IssuesDropdownDone onClick={handleDone}>Done</IssuesDropdownDone>
         </IssuesDropdown>
       )}

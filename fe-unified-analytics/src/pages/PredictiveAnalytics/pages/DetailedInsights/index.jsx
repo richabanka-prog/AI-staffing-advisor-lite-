@@ -71,6 +71,7 @@ import EmptyStateWithSVG from "../../components/EmptyStateWithSVG";
 import PredictedImpactIcon from "../../components/PredictedImpactIcon";
 import LightTooltip from "../../components/LightTooltip";
 import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../api/common";
+import { useFetchPredictiveAnalyticsSuggestionsV2 } from "../../../../api/predictiveAnalytics";
 import { getDashboardIdForProduct } from "../../../../utils/helpers";
 import WhyHappenedSection from "./WhyHappened";
 import Chart from "../../../../components/common/Chart";
@@ -179,7 +180,14 @@ const DetailedInsights = ({
   );
 
   const {
-    data: { data: { nestedDashboard: widgetList = [], recruiterDashboard = [] } = {} } = {},
+    data: {
+      data: {
+        main: mainWidgets = [],
+        nestedDashboard: widgetList = [],
+        managerDashboard = [],
+        recruiterDashboard = [],
+      } = {},
+    } = {},
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
@@ -189,6 +197,41 @@ const DetailedInsights = ({
       productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
     }),
   });
+
+  const filterCatalogWidgetId = useMemo(() => {
+    const allWidgets = [...mainWidgets, ...managerDashboard, ...recruiterDashboard];
+    return allWidgets?.find((w) =>
+      w.widgetId?.startsWith("predictive_analytics_filter_value_catalog")
+    )?.widgetId;
+  }, [mainWidgets, managerDashboard, recruiterDashboard]);
+
+  const filterCatalogPayload = useMemo(() => {
+    if (!filterCatalogWidgetId || !globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return null;
+    return {
+      filters: {
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
+      },
+    };
+  }, [filterCatalogWidgetId, globalFilters]);
+
+  const { data: { data: filterCatalog = {} } = {} } = useFetchPredictiveAnalyticsSuggestionsV2(
+    filterCatalogPayload,
+    { widgetId: filterCatalogWidgetId }
+  );
+
+  const insightsIssueOptions = useMemo(() => {
+    const raw = filterCatalog?.data?.[0]?.insights_table_issues;
+    if (!raw) return [];
+    try {
+      const issues = typeof raw === "string" ? JSON.parse(raw) : raw;
+      if (!Array.isArray(issues)) return [];
+      return issues.map((str) => ({ key: str, label: str }));
+    } catch {
+      return [];
+    }
+  }, [filterCatalog]);
 
   const tablePayload = isNoInsight
     ? {
@@ -1958,6 +2001,7 @@ const DetailedInsights = ({
               widgetId={getDetailedInsightsTableWidgetId(widgetList)}
               reportsWidgetId={getDetailedInsightsTableReportsWidgetId(widgetList)}
               onOrderClick={onOrderClick}
+              issueOptions={insightsIssueOptions}
             />
           </div>
         )}
