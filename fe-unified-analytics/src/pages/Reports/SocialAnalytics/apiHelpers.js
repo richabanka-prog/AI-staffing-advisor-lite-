@@ -58,7 +58,26 @@ const buildPayload = ({ filters, advancedFilterOptions, columns }) => {
       .flatMap((item) => item.options)
       .some((item) => item.key === "State" || item.key === "Country");
 
-  filterMap["isGeo"] = doesHaveGeography ? "yes" : "no";
+  const doesHaveAdgroup = [...columns.dimensions, ...columns.metrics]
+    .flatMap((item) => item.options)
+    .some((item) => item.key === "Ad group name");
+  const doesHaveKeywords = [...columns.dimensions, ...columns.metrics]
+    .flatMap((item) => item.options)
+    .some((item) => item.key === "Keywords");
+
+  if (doesHaveGeography) {
+    filterMap["reportType"] = "geo";
+  }
+
+  if (doesHaveAdgroup) {
+    filterMap["reportType"] = "adgroup";
+  }
+  if (doesHaveKeywords) {
+    filterMap["reportType"] = "keyword";
+  }
+  if (doesHaveAdgroup && doesHaveKeywords) {
+    filterMap["reportType"] = "keyword";
+  }
 
   const fields = parseColumnsForFields(
     columns,

@@ -37,7 +37,14 @@ function normalizeOrder(order) {
   ];
 }
 
-const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose }) => {
+const ColumnSelection = ({
+  dimensions,
+  metrics,
+  selections,
+  onSubmit,
+  onClose,
+  onChange,
+}) => {
   const [selectedDimensions, setSelectedDimensions] = useState([]);
   const [selectedMetrics, setSelectedMetrics] = useState([]);
   const [columnOrder, setColumnOrder] = useState([]);
@@ -90,10 +97,8 @@ const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose })
 
     const currentDate = dimens?.find((item) => item.title === "Date");
     let newDimensions = dimens;
-    if (!currentDate) {
-      setSelectedDimensions(dimens);
-    } else if (currentDate.options.length === 1) {
-      setSelectedDimensions(dimens);
+    if (!currentDate || currentDate.options.length === 1) {
+      newDimensions = dimens;
     } else {
       const prevDate = selectedDimensions.find((item) => item.title === "Date");
       const options = currentDate.options.filter(
@@ -104,9 +109,11 @@ const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose })
           ...dimens.filter((item) => item.title !== "Date"),
           { ...prevDate, options },
         ];
-        setSelectedDimensions(newDimensions);
       }
     }
+
+    setSelectedDimensions(newDimensions);
+    onChange?.(newDimensions);
     setColumnOrder((colOrder) => {
       const selected = [
         ...newDimensions.flatMap((item) => item.options),
@@ -208,7 +215,7 @@ const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose })
     } else {
       setColumnOrder([]);
     }
-  }, [selections]);
+  }, [JSON.stringify(selections)]);
 
   const disabled =
     selectedDimensions.length === 0 || selectedMetrics.length === 0 || !metrics?.length;

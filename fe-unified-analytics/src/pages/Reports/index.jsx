@@ -190,6 +190,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
   const [locationState, setLocationState] = useState(null);
   const [tableSearchText, setTableSearchText] = useState("");
   const [reportTotalRecords, setReportTotalRecords] = useState(null);
+  const [intermediateColumns, setIntermediateColumns] = useState([]);
 
   const prevFilters = useRef(null);
 
@@ -498,7 +499,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     if (!selectedTab) return null;
 
     if (selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE) {
-      const options = getSocialAnalyticsDimensions({ campaigns });
+      const options = getSocialAnalyticsDimensions({ campaigns, intermediateColumns });
       return options;
     }
 
@@ -544,7 +545,14 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     return dimensions.filter(
       (dimensionOption) => dimensionOption.title.toLowerCase() !== "publisher"
     );
-  }, [selectedTab, showPublisherFilter, cifFields, UTMTags, JSON.stringify(campaigns)]);
+  }, [
+    selectedTab,
+    showPublisherFilter,
+    cifFields,
+    UTMTags,
+    JSON.stringify(campaigns),
+    JSON.stringify(intermediateColumns),
+  ]);
 
   const columnsSelected = useMemo(() => {
     if (isConversionMetricsEnabled && conversionMetricsStatus !== "success") return null;
@@ -592,6 +600,8 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     setAdvancedFilters([]);
     setColumnSelections(null);
     setTableSearchText("");
+    setIntermediateColumns([]);
+    setPage(1);
     const params = Object.fromEntries([...searchParams]);
     if (!!params[GLOBAL_FILTER_KEYS.FILTER_ID]) {
       delete params[GLOBAL_FILTER_KEYS.FILTER_ID];
@@ -611,6 +621,10 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
       pathname: tab.redirect,
       search: urlSearchParams,
     });
+  };
+
+  const handleColumnSelectionChange = (columns) => {
+    setIntermediateColumns(columns);
   };
 
   const handleReportDownload = async (format, isDownloadInQueue = false) => {
@@ -694,6 +708,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     setSelectedTab(toSet);
     setLocationState(null);
     setColumnSelections(null);
+    setIntermediateColumns([]);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -993,6 +1008,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     setSelectedTab(tab.display);
     toggleInitialColumnsSet(false);
     setColumnSelections(null);
+    setIntermediateColumns([]);
     toggleSelectMore(false);
     const params = Object.fromEntries([...searchParams]);
     if (!!params[GLOBAL_FILTER_KEYS.FILTER_ID]) {
@@ -1352,6 +1368,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
             dimensions={dimensions}
             metrics={conversionMetrics}
             selections={columnsSelected}
+            onChange={handleColumnSelectionChange}
             onSubmit={handleColumnSelection}
             onClose={() => {
               toggleColumnSelection(false);

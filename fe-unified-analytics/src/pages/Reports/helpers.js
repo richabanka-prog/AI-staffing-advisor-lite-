@@ -173,10 +173,25 @@ export const getSocialAnalyticsAdvancedFilterOptions = (campaigns) => {
   return campaignOptions;
 };
 
-export const getSocialAnalyticsDimensions = ({ campaigns }) => {
-  const base = REPORTS_CONFIG_MAP[SOCIAL_ANALYTICS_REPORT_TITLE].DIMENSIONS.filter(
+export const getSocialAnalyticsDimensions = ({ campaigns, intermediateColumns }) => {
+  let base = REPORTS_CONFIG_MAP[SOCIAL_ANALYTICS_REPORT_TITLE].DIMENSIONS.filter(
     (item) => item.title !== "Segments"
   );
+  if (intermediateColumns?.length) {
+  // Check if intermediateColumns has Geography, Adgroups, or Keywords entities. If not, set base as it is
+  const entityTitles = ["Geography", "Adgroup", "Keywords"];
+  const hasEntities = intermediateColumns.some(
+    (col) => entityTitles.includes(col.title)
+  );
+    if (hasEntities) {
+      if (intermediateColumns.find((col) => col.title === "Geography")) {
+        base = base.filter((item) => !["Adgroup", "Keywords"].includes(item.title));
+      }
+      if (intermediateColumns.find((col) => ["Adgroup", "Keywords"].includes(col.title))) {
+        base = base.filter((item) => !["Geography"].includes(item.title));
+      }
+    }
+  }
   if (!campaigns?.length) return base;
   const segments = campaigns.map((item) => ({
     name: item.value,

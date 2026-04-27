@@ -637,6 +637,19 @@ export const SOCIAL_ANALYTICS_DIMENSION_GROUPS = [
     title: "Segments",
     options: [],
   },
+  {
+    title: "Adgroup",
+    options: [
+      { name: "Ad group name", key: "Ad group name" },
+    ],
+  },
+  {
+    title: "Keywords",
+    options: [
+      { name: "Keywords", key: "Keywords" },
+      { name: "Match type", key: "Match type" },
+    ],
+  },
 ];
 
 export const JOB_DIMENSION_OPTIONS_HOME = [
