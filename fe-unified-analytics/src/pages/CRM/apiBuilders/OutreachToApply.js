@@ -46,6 +46,9 @@ export const buildPayload = ({ filters, advancedFilterOptions = [] }) => {
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
       filterMap[item.localKey] = filters[item.globalKey];
+      if (item.globalKey === "outreachToApplyCampaign") {
+        filterMap[item.localKey] = filterMap[item.localKey]?.replaceAll(",", "^,");
+      }
     }
   });
 
