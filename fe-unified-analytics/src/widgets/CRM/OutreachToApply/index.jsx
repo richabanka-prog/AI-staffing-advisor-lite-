@@ -18,6 +18,7 @@ import {
   DiffFromLastMonthText,
   DiffProgressBarContainer,
   TitleContainer,
+  LabelInfoContainer,
 } from "./styles";
 
 import ProgressBar from "../../../components/common/ProgressBar";
@@ -26,6 +27,7 @@ import Icon from "../../../components/common/Icon";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import MultiSelectDropdown from "../../../components/common/MultiSelectDropdown";
 import WidgetDownload from "../../../components/common/WidgetDownload";
+import InfoPopup from "../../../components/common/InfoPopup";
 
 import { parseCampaigns, parseData } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -147,10 +149,13 @@ const OutreachToApplyWidget = ({ data, config, filters, onFilterChange, onDownlo
             </LabelWithValueContainer>
             <StatsGroupContainer>
               {!!parsedData &&
-                parsedData.map((item) => (
+                parsedData.map((item, index) => (
                   <StatsContainer key={item.label}>
                     <LabelWithValueContainer vertical>
-                      <LabelText>{item.label}</LabelText>
+                      <LabelInfoContainer isLast={index === parsedData.length - 1}>
+                        <LabelText>{item.label}</LabelText>
+                        {!!item.infoText && <InfoPopup text={item.infoText} />}
+                      </LabelInfoContainer>
                       <ValueText>{item.value}</ValueText>
                     </LabelWithValueContainer>
                     <DiffProgressBarContainer>

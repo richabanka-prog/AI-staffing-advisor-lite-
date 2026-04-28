@@ -78,6 +78,7 @@ export const CONFIG = {
   enableResizing: true,
   searchEnabled: true,
   searchPlaceholder: "Search across columns...",
+  infoText: "This widget is not affected by the date filter. It shows campaign performance across the entire journey, regardless of the selected time range.",
   columns: [
     {
       title: "Campaign",
@@ -90,34 +91,56 @@ export const CONFIG = {
       key: "Campaign type",
     },
     {
-      title: "Delivery rate",
-      key: "Delivery Rate",
-      type: "ratio",
-    },
-    {
-      title: "Open rate",
-      key: "Open Rate",
-      type: "ratio",
-    },
-    {
-      title: "Click rate",
-      key: "Click Rate",
-      type: "ratio",
-    },
-    {
       title: "Audience",
       key: "Audience",
       type: "number",
+      infoText: "Total number of unique participants targeted in this campaign. Each participant is counted once regardless of how many touch points they were part of."
     },
     {
-      title: "Delivery",
+      title: "Total audience",
+      key: "Total Audience",
+      type: "number",
+    },
+    {
+      title: "Deliveries",
       key: "Delivered",
       type: "number",
+      infoText: "Total number of outreach messages successfully delivered. Monitor for drops that may signal list quality or technical issues."
+    },
+    {
+      title: "Delivery rate",
+      key: "Delivery Rate",
+      infoText: "Delivered Messages ÷ Total Audience. Share of total outreach attempts that were successfully delivered. A low rate signals list or channel issues."
     },
     {
       title: "Opens",
       key: "Opens",
       type: "number",
+    },
+    {
+      title: "Open rate",
+      key: "Open Rate",
+      infoText: "Unique Opens ÷ Delivered Messages. Share of delivered messages that were opened. Reflects subject line and preview effectiveness."
+    },
+    {
+      title: "Clicks",
+      key: "Clicks",
+      type: "number",
+    },
+    {
+      title: "Click rate",
+      key: "Click Rate",
+      infoText: "Unique Clicks ÷ Delivered Messages. Share of delivered messages where a participant clicked a link. A low click rate despite high opens signals a content or CTA mismatch."
+    },
+    {
+      title: "Replies",
+      key: "Replied",
+      type: "number",
+    },
+    {
+      title: "Reply rate",
+      key: "Reply Rate",
+      infoText: "Unique Clicks ÷ Delivered Messages. Share of delivered messages where a participant clicked a link. A low click rate despite high opens signals a content or CTA mismatch."
     },
   ],
   filterTargets: [

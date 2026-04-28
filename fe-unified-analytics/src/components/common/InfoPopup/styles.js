@@ -4,7 +4,7 @@ export const InfoPopupContainer = styled.div`
   position: relative;
   overflow: visible;
   display: flex;
-  z-index: 999;
+  /* z-index: 999; */
 `;
 
 export const PopupContainer = styled.div`
@@ -27,8 +27,9 @@ export const TextContainer = styled.div`
   min-width: 12rem;
   max-width: 15rem;
   padding: 1rem 1.2rem;
-  z-index: 2;
+  z-index: 1000;
   background-color: #ffffff;
+  white-space: normal;
 `;
 export const Arrow = styled.div`
   position: absolute;

@@ -78,12 +78,14 @@ export const CONFIG = {
       icon: "CRM__outreachToApply",
       key: "Outreach To Apply",
       diffKey: "Outreach to apply diff from last month",
+      infoText: "Applications ÷ Delivered Messages. Measures how effectively your campaign turns outreach into applications."
     },
     {
       title: "Apply to hire",
       key: "Apply To Hire",
       icon: "CRM__applyToHire",
       diffKey: "Apply to hire diff from last month",
+      infoText: "Hires ÷ Applications. Measures how well your pipeline converts applicants into hires."
     },
     {
       title: "Applies",
