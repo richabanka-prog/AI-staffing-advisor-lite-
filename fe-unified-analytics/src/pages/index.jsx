@@ -481,7 +481,7 @@ const Pages = () => {
           redirect={
             isConvAIFeedbackRoute
               ? {
-                  conversationId: convAiRedirectParams?.conversationId || " ",
+                  conversationId: convAiRedirectParams?.conversationId || "",
                   messageId: convAiRedirectParams?.messageId || "",
                 }
               : null
