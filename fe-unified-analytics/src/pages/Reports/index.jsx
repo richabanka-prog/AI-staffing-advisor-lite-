@@ -260,6 +260,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
   };
 
   const handleColumnSelection = (columns) => {
+    console.log({columns})
     if (selectedTab === CAREER_SITE_REPORT_TITLE) {
       let selectedDimensions = columns.dimensions;
       let selectedOrder = columns.order;
@@ -558,6 +559,19 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     if (isConversionMetricsEnabled && conversionMetricsStatus !== "success") return null;
     if (!dimensions?.length || !columnSelections) return null;
 
+    if (selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE) {
+      const selectedDimensions = parseColumnSelected(intermediateColumns?.length ? intermediateColumns : dimensions, columnSelections, "dimensions");
+      return {
+        dimensions: selectedDimensions,
+        metrics: parseColumnSelected(conversionMetrics, columnSelections, "metrics"),
+        order: parseColumnOrder({
+          dimensions: selectedDimensions,
+          metrics: parseColumnSelected(conversionMetrics, columnSelections, "metrics"),
+          order: columnSelections?.order,
+        }),
+      };
+    }
+
     const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions");
     const selectedMetrics = parseColumnSelected(conversionMetrics, columnSelections, "metrics");
     const order = parseColumnOrder({
@@ -578,6 +592,8 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     conversionMetricsStatus,
     isConversionMetricsEnabled,
     showPublisherFilter,
+    selectedTab,
+    JSON.stringify(intermediateColumns),
   ]);
 
   const handleFilterSearchTextChange = ({ filter, searchText }) => {
@@ -601,7 +617,6 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     setColumnSelections(null);
     setTableSearchText("");
     setIntermediateColumns([]);
-    setPage(1);
     const params = Object.fromEntries([...searchParams]);
     if (!!params[GLOBAL_FILTER_KEYS.FILTER_ID]) {
       delete params[GLOBAL_FILTER_KEYS.FILTER_ID];
@@ -623,8 +638,12 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     });
   };
 
+  console.log({intermediateColumns})
+
   const handleColumnSelectionChange = (columns) => {
+    if (selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE) {
     setIntermediateColumns(columns);
+    }
   };
 
   const handleReportDownload = async (format, isDownloadInQueue = false) => {
