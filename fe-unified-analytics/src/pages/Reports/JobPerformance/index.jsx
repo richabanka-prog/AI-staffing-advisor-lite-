@@ -8,6 +8,8 @@ import { EmptyContainer } from "../styles";
 import DataTable from "../../../components/common/DataTable";
 import ReportsLoader from "../../../components/common/ReportsLoader";
 import EmptyText from "../../../components/common/EmptyText";
+import TableTooltip from "../../../components/common/TableTooltip";
+import Icon from "../../../components/common/Icon";
 
 import {
   EXPANSIONS_REPORT_ROUTE,
@@ -27,20 +29,36 @@ import {
 } from "../../../constants/ReportsConstants";
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
 import { useGlobalDataStore } from "../../../stores/global";
+import { calculateColumnSize } from "../../../utils/helpers";
+import { getStatusIcon, getStatusText } from "../helpers";
+import { GLOBAL_FILTER_KEYS, TOTAL_CELL_TOOLTIP_TEXT } from "../../../constants/AppConstants";
 
 const JOB_REQ_ID_KEY = "Job req ID";
+const CLIENT_ID_ROW_KEY = "Client ID";
 const EXPANSIONS_COLUMN = "No of expansions";
 const EXPANSIONS_JOB_REQ_ID_FILTER_TITLE = "Original req ID";
+
+const buildExpansionsNavigationSearchParams = ({ searchParams, filters, row }) => {
+  const params = new URLSearchParams(Object.fromEntries([...searchParams]));
+  const globalClientId = filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID];
+  if (!globalClientId) {
+    const clientIdFromRow = row?.[CLIENT_ID_ROW_KEY];
+    if (clientIdFromRow != null && String(clientIdFromRow).trim() !== "") {
+      params.set(GLOBAL_FILTER_KEYS.CLIENT_ID, String(clientIdFromRow));
+    }
+  }
+  return params.toString();
+};
 
 const JobPerformanceReport = ({
   filters,
   advancedFilterOptions,
   columnSelections,
-  page,
-  onPageCountChange,
   isDownloading,
   onLoad,
   onDownload,
+  tableSearchText,
+  onTotalRecordsChange,
 }) => {
   let [searchParams] = useSearchParams();
 
@@ -77,33 +95,96 @@ const JobPerformanceReport = ({
     });
 
     if (!dimensions?.length && !metrics?.length) return [];
+    const selectedDimensionOptions = (columnSelections?.dimensions || []).flatMap(
+      (group) => group.options || []
+    );
+    const selectedDimensionKeys = new Set(
+      selectedDimensionOptions.map((option) => (option.columnFilterKey ? option.name : option.key))
+    );
+    const firstSelectedDimension = dimensions.find((dimension) =>
+      selectedDimensionKeys.has(dimension.dataTargetKey)
+    );
+    const totalLabelDimensionKey =
+      firstSelectedDimension?.dataTargetKey || dimensions?.[0]?.dataTargetKey;
 
     return [
       ...dimensions.map((item, index) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
-        backgroundColor:
-          "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
+        align: "left",
+        cellOverflow: item.label === "Status" ? "visible" : "hidden",
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
+        backgroundColor: "#F7FAFC",
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`;
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>;
           }
-          return index === 0 || index === 1 ? (
-            <div style={{ minWidth: "16rem", wordBreak: "break-word" }}>{formatted}</div>
-          ) : (
-            formatted
-          );
+          if (item.label === "Status") {
+            const status = cell.getValue();
+            if (status == null) return null;
+            return (
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <TableTooltip
+                  text={getStatusText(status)}
+                  tooltipStyle={{
+                    backgroundColor: "#fff",
+                    color: "#718096",
+                    fontSize: "12px",
+                    fontWeight: "400",
+                    arrowColor: "#fff",
+                  }}
+                >
+                  <Icon name={getStatusIcon(status)} />
+                </TableTooltip>
+              </div>
+            );
+          }
+          return index === 0 || index === 1 ? <div>{formatted}</div> : formatted;
+        },
+        totalCell: ({ value }) => {
+          if (item.dataTargetKey === totalLabelDimensionKey) {
+            return (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontWeight: 600,
+                  gap: "0.4rem",
+                }}
+              >
+                Total
+                <TableTooltip
+                  text={TOTAL_CELL_TOOLTIP_TEXT}
+                  tooltipStyle={{
+                    backgroundColor: "#fff",
+                    color: "#718096",
+                    fontSize: "12px",
+                    fontWeight: "400",
+                    arrowColor: "#fff",
+                  }}
+                >
+                  <Icon name="info" />
+                </TableTooltip>
+              </div>
+            );
+          }
+          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`;
+          return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>;
         },
         sortingFn: item.sortingFn || "alphanumeric",
       })),
       ...metrics.map((item) => ({
-        header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
+        header: item.label,
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
-        backgroundColor:
-          "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
+        align: "right",
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
+        backgroundColor: "#F7FAFC",
         cell: (cell) => {
           if (item.label === EXPANSIONS_COLUMN) {
             let link = null;
@@ -113,7 +194,11 @@ const JobPerformanceReport = ({
                 <Link
                   to={{
                     pathname: `/reports/${EXPANSIONS_REPORT_ROUTE}`,
-                    search: new URLSearchParams(Object.fromEntries([...searchParams])).toString(),
+                    search: buildExpansionsNavigationSearchParams({
+                      searchParams,
+                      filters,
+                      row: cell.row.original,
+                    }),
                   }}
                   state={{
                     key: EXPANSIONS_JOB_REQ_ID_FILTER_TITLE,
@@ -140,10 +225,14 @@ const JobPerformanceReport = ({
           }
           return <div style={{ textAlign: "right" }}>{formatted}</div>;
         },
+        totalCell: ({ value }) => {
+          const formatted = `${formatUAData({ value, currency, column: item.label, placeholder: "-", type: "standard" })}`;
+          return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>;
+        },
         sortingFn: "alphanumeric",
       })),
     ];
-  }, [data, columnSelections, searchParams]);
+  }, [data, columnSelections, searchParams, filters]);
 
   useEffect(() => {
     window.dataLayer.push({
@@ -170,10 +259,12 @@ const JobPerformanceReport = ({
         <DataTable
           data={data}
           columns={columns}
+          enableInfiniteScroll={true}
           pinnedColumns={parsePinnedColumns(columnSelections)}
-          page={page}
-          pageSize={25}
-          onPageCountChange={onPageCountChange}
+          enableResizing={true}
+          searchText={tableSearchText}
+          showTotalRow={true}
+          onFilteredRowCountChange={onTotalRecordsChange}
         />
       )}
     </JobPerformanceContainer>

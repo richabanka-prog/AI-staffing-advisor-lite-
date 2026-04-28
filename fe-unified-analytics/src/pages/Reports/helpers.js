@@ -57,6 +57,32 @@ export const getReportAllowedFilters = (productKey) => {
   }
 };
 
+export const getStatusIcon = (status) => {
+  switch (status) {
+    case "A":
+      return "statusActive";
+    case "P":
+      return "statusPaused";
+    case "D":
+      return "CRM__errorInfo";
+    default:
+      return null;
+  }
+};
+
+export const getStatusText = (status) => {
+  switch (status) {
+    case "A":
+      return "Active";
+    case "P":
+      return "Paused";
+    case "D":
+      return "Deleted";
+    default:
+      return "";
+  }
+};
+
 export const parseMetrics = ({ metrics, type }) => {
   const METRIC_GROUP = REPORTS_CONFIG_MAP[type].METRICS;
   const init = [...METRIC_GROUP];

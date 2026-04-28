@@ -1,90 +1,50 @@
-import React, { useRef, useState } from "react";
+import React from "react";
 
 import { ThContainer, OptionsContainer, ImageContainer, HeaderContainer } from "./styles";
 
-import OptionsList from "../OptionsList";
 import Icon from "../Icon";
-import InfoPopup from "../InfoPopup";
-
-import useOnClickOutside from "../../../utils/useOnClickOutside";
-
-const OPTIONS = [
-  { id: 1, title: "Freeze" },
-  { id: 2, title: "Autosize column" },
-];
 
 const Th = ({
   header,
-  infoText,
+  align = "left",
   render,
   isPinned,
   onSort,
-  onOptionSelect,
   isLastHeaderColumn,
-  optionsEnabled = true,
   sortingEnabled = true,
   ...props
 }) => {
-  const [isOptionsOpen, toggleOptions] = useState(false);
-  const optionsRef = useRef(null);
+  const headerContent = header.isPlaceholder
+    ? null
+    : render(header.column.columnDef.header, header.getContext());
 
-  const handleOptionSelect = (opt) => {
-    onOptionSelect(opt);
-    toggleOptions(false);
-  };
-
-  useOnClickOutside(optionsRef, () => {
-    toggleOptions(false);
-  });
+  const hasMultiSortDimensions = header.column.columnDef.meta?.multiSortDimensions;
+  const sortingIcon = sortingEnabled && !hasMultiSortDimensions && (
+    <OptionsContainer
+      className={isLastHeaderColumn && "lastColumnOption"}
+      isActive={header.column.getIsSorted()}
+    >
+      <ImageContainer
+        sort={header.column.getIsSorted()}
+        onClick={header.column.getToggleSortingHandler()}
+      >
+        <Icon name="arrow-down" alt="sort" height={8} width={8} />
+      </ImageContainer>
+    </OptionsContainer>
+  );
 
   return (
-    <ThContainer isPinned={isPinned} {...props}>
-      {header.isPlaceholder ? null : (
-        <HeaderContainer>
-          {render(header.column.columnDef.header, header.getContext())}
-          {!!infoText && <InfoPopup text={infoText} />}
-        </HeaderContainer>
-      )}
-      {(optionsEnabled || sortingEnabled) && (
-        <OptionsContainer className={isLastHeaderColumn && "lastColumnOption"}>
-          {optionsEnabled && (
-            <ImageContainer
-              active={isOptionsOpen}
-              onClick={() => {
-                toggleOptions(!isOptionsOpen);
-              }}
-            >
-              <Icon name="three-dots" />
-            </ImageContainer>
-          )}
-          {sortingEnabled && (
-            <ImageContainer
-              sort={header.column.getIsSorted()}
-              onClick={header.column.getToggleSortingHandler()}
-            >
-              <Icon name="arrow-down-solid" alt="sort" height="6" width="10" />
-            </ImageContainer>
-          )}
-        </OptionsContainer>
-      )}
-      {optionsEnabled && (
-        <div
-          {...{
-            onMouseDown: header.getResizeHandler(),
-            onTouchStart: header.getResizeHandler(),
-            className: `resizer ${header.column.getIsResizing() ? "isResizing" : ""}`,
-          }}
-        />
-      )}
-      {isOptionsOpen && (
-        <OptionsList
-          ref={optionsRef}
-          className={`OptionsPosition ${isLastHeaderColumn && "lastHeaderColumn"}`}
-          options={OPTIONS.map((item) =>
-            item.title === "Freeze" && isPinned ? { ...item, title: "Unfreeze" } : item
-          )}
-          onSelect={handleOptionSelect}
-        />
+    <ThContainer isPinned={isPinned} align={align} {...props}>
+      {align === "right" ? (
+        <>
+          {sortingIcon}
+          {headerContent}
+        </>
+      ) : (
+        <>
+          {headerContent}
+          {sortingIcon}
+        </>
       )}
     </ThContainer>
   );

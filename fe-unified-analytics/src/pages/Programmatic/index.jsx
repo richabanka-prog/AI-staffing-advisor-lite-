@@ -7,7 +7,7 @@ import { ProgrammaticContainer, ContentContainer, EmptyContainer } from "./style
 
 import Subheader from "../../components/common/Subheader";
 import EntityCountSummaryData from "../../components/EntityCountSummaryData";
-import AdvancedFilters from "../../components/AdvancedFilters";
+import AdvancedFiltersNew from "../../components/AdvancedFiltersNew";
 import Modal from "../../components/common/Modal";
 import Dialog from "../../components/common/Dialog";
 import Loader from "../../components/common/Loader";
@@ -374,7 +374,7 @@ export const Programmatic = ({ onCopilotOpen }) => {
           />
         )}
         {canShowHeaderContent && (
-          <AdvancedFilters
+          <AdvancedFiltersNew
             filters={advancedFilterOptions}
             onChange={handleFilterSelection}
             value={advancedFilters}

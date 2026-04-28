@@ -32,6 +32,7 @@ const TableWidget = ({ config, data, filters, onFilterChange, onDownload }) => {
   const [page, setPage] = useState(1);
   const [pageCount, setPageCount] = useState(0);
   const [searchText, setSearchText] = useState("");
+  const [filteredRowCount, setFilteredRowCount] = useState(null);
 
   const options = useMemo(() => {
     if (!config?.filters?.length) return [];
@@ -96,10 +97,27 @@ const TableWidget = ({ config, data, filters, onFilterChange, onDownload }) => {
       setSortSelection(config.sortOptions.find((item) => item.key === filters.sort));
   }, [filters, config?.sortOptions]);
 
-  const totalRows = data?.[0]?.["Row Count"] || data?.length || 0;
+  useEffect(() => {
+    if (!config?.enableInfiniteScroll) setPage(1);
+  }, [data, config?.enableInfiniteScroll]);
+
+  const useInfiniteScrollMode = !!config?.enableInfiniteScroll;
+
+  useEffect(() => {
+    if (!useInfiniteScrollMode && config?.searchEnabled) setPage(1);
+  }, [searchText, useInfiniteScrollMode, config?.searchEnabled]);
+
+  const dataTotalRows = config?.showTotalRow
+    ? data?.[0]?.["Row Count"] - 1 || data?.length - 1 || 0
+    : data?.[0]?.["Row Count"] || data?.length || 0;
+
+  const totalRows =
+    config?.searchEnabled && searchText.trim() && filteredRowCount != null
+      ? filteredRowCount
+      : dataTotalRows;
 
   return (
-    <TableWidgetContainer showAllEntries={!!config?.showAllEntries}>
+    <TableWidgetContainer useInfiniteScrollMode={useInfiniteScrollMode}>
       <Header>
         <TitleSubtitleContainer>
           <TitleContainer>
@@ -132,52 +150,68 @@ const TableWidget = ({ config, data, filters, onFilterChange, onDownload }) => {
           {!!onDownload && <WidgetDownload onDownload={onDownload} />}
         </FiltersContainer>
       </Header>
-      <Body showAllEntries={!!config?.showAllEntries}>
-        {config?.searchEnabled && (
-          <SearchBox
-            placeholder={config?.searchPlaceholder}
-            value={searchText}
-            autoFocus={false}
-            clearIcon={true}
-            onChange={setSearchText}
-            searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "50%" }}
-          />
-        )}
+      {config?.searchEnabled && (
+        <SearchBox
+          placeholder={config?.searchPlaceholder}
+          value={searchText}
+          autoFocus={false}
+          clearIcon={true}
+          onChange={setSearchText}
+          searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "50%" }}
+        />
+      )}
+      <Body useInfiniteScrollMode={useInfiniteScrollMode}>
         {!!columns?.length && (
-          <TableContainer showAllEntries={!!config?.showAllEntries}>
+          <TableContainer
+            useInfiniteScrollMode={useInfiniteScrollMode}
+            tableHeight={config?.tableHeight}
+          >
             <DataTable
               data={data}
               columns={columns}
               headerOptionsEnabled={false}
-              page={page}
               searchText={searchText}
-              onPageCountChange={(count) => {
-                setPageCount(count);
-                setPage(1);
-              }}
+              enableInfiniteScroll={!!config?.enableInfiniteScroll}
+              enableResizing={!!config?.enableResizing}
+              page={useInfiniteScrollMode ? undefined : page}
+              pageSize={config?.pageSize ?? 10}
+              onPageCountChange={useInfiniteScrollMode ? undefined : setPageCount}
+              initialRowsToShow={config?.initialRowsToShow ?? 25}
+              rowsToLoadOnScroll={config?.rowsToLoadOnScroll ?? 25}
+              showTotalRow={!!config?.showTotalRow}
+              onFilteredRowCountChange={config?.searchEnabled ? setFilteredRowCount : undefined}
             />
           </TableContainer>
         )}
-        {pageCount > 1 && !!data?.length && (
+        {/* For infinite scroll */}
+        {!!data?.length && useInfiniteScrollMode && (
+          <PaginationContainer>
+            <Note>
+              <strong>Note : </strong>
+              {`Showing ${totalRows} rows`}
+            </Note>
+          </PaginationContainer>
+        )}
+        {/*  For pagination */}
+        {!!data?.length && !useInfiniteScrollMode && pageCount > 1 && (
           <PaginationContainer>
             <Note>
               <strong>Note : </strong>
               {(() => {
-                const pageSize = 10;
-                const displayedTotal = totalRows > 500 ? 500 : totalRows;
+                const pageSize = config?.pageSize ?? 10;
                 const startRecord = (page - 1) * pageSize + 1;
-                const endRecord = Math.min(page * pageSize, displayedTotal);
-
-                if (totalRows > 500) {
-                  return `Showing ${startRecord}-${endRecord} of first 500 records (${totalRows} total).`;
-                }
+                const endRecord = Math.min(page * pageSize, totalRows);
                 return `Showing ${startRecord}-${endRecord} of ${totalRows} records.`;
               })()}
             </Note>
-            <Pagination pageCount={pageCount} currentPage={page} onPageChange={setPage} />
+            <Pagination currentPage={page} pageCount={pageCount} onPageChange={setPage} />
           </PaginationContainer>
         )}
-        {!data?.length && !columns?.length && <WidgetEmptyState />}
+        {/* {
+          (!data?.length && !columns?.length) && (
+            <WidgetEmptyState />
+          )
+        } */}
       </Body>
     </TableWidgetContainer>
   );

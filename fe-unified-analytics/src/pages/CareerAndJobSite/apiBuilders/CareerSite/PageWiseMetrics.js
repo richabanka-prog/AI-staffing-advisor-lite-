@@ -72,15 +72,22 @@ export const CONFIG = {
   title: "Page wise metrics",
   sortSelection: true,
   sortFilterKey: "pageWiseMetricsSort",
-  showAllEntries: true,
+  tableHeight: "50vh",
+  enableInfiniteScroll: true,
+  enableResizing: true,
+  searchEnabled: true,
+  showTotalRow: true,
+  searchPlaceholder: "Search across columns...",
   columns: [
     {
       title: "Page",
       key: "Page Name",
+      isTotalLabelMetric: true,
     },
     {
       title: "Bounce rate",
       key: "Bounce Rate",
+      type: "ratio",
       alignRight: true,
     },
     {
@@ -107,29 +114,8 @@ export const CONFIG = {
     {
       title: "Scroll depth",
       key: "Average Scroll Depth",
+      type: "ratio",
       alignRight: true,
-    },
-  ],
-  sortOptions: [
-    {
-      key: "All",
-      display: "All",
-    },
-    {
-      key: "High bounce rate",
-      display: "High bounce rate",
-    },
-    {
-      key: "Low bounce rate",
-      display: "Low bounce rate",
-    },
-    {
-      key: "High visitors",
-      display: "High visitors",
-    },
-    {
-      key: "Low visitors",
-      display: "Low visitors",
     },
   ],
   filterTargets: [

@@ -2,6 +2,7 @@ import styled from "styled-components";
 
 export const FilterLabelContainer = styled.div`
   position: relative;
+  z-index: 0;
   background-color: #ffffff;
   padding: 0.5rem 1rem;
   display: flex;
@@ -10,6 +11,10 @@ export const FilterLabelContainer = styled.div`
   cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
   /* border: 1px solid #CED4DA; */
   border-radius: 0.4rem;
+
+  &:hover {
+    z-index: 1;
+  }
 `;
 export const Text = styled.span`
   font-size: 0.9rem;

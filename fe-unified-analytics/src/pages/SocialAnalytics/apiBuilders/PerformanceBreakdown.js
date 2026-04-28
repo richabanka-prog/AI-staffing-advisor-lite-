@@ -72,11 +72,18 @@ export const CONFIG = {
   showTitle: true,
   title: "Performance breakdown by",
   optionSelection: true,
+  tableHeight: "50vh",
+  enableInfiniteScroll: true,
+  enableResizing: true,
+  searchEnabled: true,
+  showTotalRow: true,
+  searchPlaceholder: "Search across columns...",
   columns: [
     {
       title: "$$1",
       key: "$$1",
       size: 500,
+      isTotalLabelMetric: true,
     },
     {
       title: "Impressions",
@@ -97,6 +104,7 @@ export const CONFIG = {
       title: "CTR",
       key: "CTR (%)",
       alignRight: true,
+      type: "percentage",
     },
     {
       title: "Conversions",

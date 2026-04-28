@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { isAfter, isSameDay, startOfMonth, subMonths } from "date-fns";
 
@@ -17,7 +17,7 @@ import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 import Loader from "../../components/common/Loader";
 import Modal from "../../components/common/Modal";
 import ReportDownloadForm from "../../components/common/ReportDownloadForm";
-import AdvancedFilters from "../../components/AdvancedFilters";
+import AdvancedFiltersNew from "../../components/AdvancedFiltersNew";
 import Locked from "../../components/common/Locked";
 
 import Mixpanel from "../../services/MixPanel";
@@ -261,12 +261,17 @@ const SocialAnalytics = () => {
     }
   };
 
-  const handleFilterSearchTextChange = ({ filter, searchText }) => {
-    if (!filter?.key || !segments?.[filter?.key]) return;
-    setSuggestions(
-      segments[filter.key]?.filter((item) => item.toLowerCase().includes(searchText.toLowerCase()))
-    );
-  };
+  const handleFilterSearchTextChange = useCallback(
+    ({ filter, searchText }) => {
+      if (!filter?.key || !segments?.[filter?.key]) return;
+      setSuggestions(
+        segments[filter.key]?.filter((item) =>
+          item.toLowerCase().includes(searchText.toLowerCase())
+        )
+      );
+    },
+    [segments]
+  );
 
   useEffect(() => {
     Mixpanel.trackEvent("Social Analytics Opened", {});
@@ -314,7 +319,7 @@ const SocialAnalytics = () => {
         />
       </HeaderContainer>
       <FiltersContainer>
-        <AdvancedFilters
+        <AdvancedFiltersNew
           filters={advancedFilterOptions}
           onChange={setAdvancedFilters}
           value={advancedFilters}

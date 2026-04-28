@@ -72,10 +72,18 @@ export const CONFIG = {
   title: "Campaign breakdown",
   sortSelection: true,
   sortFilterKey: "campaignBreakdownSort",
+  tableHeight: "50vh",
+  enableInfiniteScroll: true,
+  showTotalRow: true,
+  enableResizing: true,
+  searchEnabled: true,
+  searchPlaceholder: "Search across columns...",
   columns: [
     {
       title: "Campaign",
       key: "Campaign",
+      size: 250,
+      isTotalLabelMetric: true,
     },
     {
       title: "Campaign type",
@@ -84,14 +92,17 @@ export const CONFIG = {
     {
       title: "Delivery rate",
       key: "Delivery Rate",
+      type: "ratio",
     },
     {
       title: "Open rate",
       key: "Open Rate",
+      type: "ratio",
     },
     {
       title: "Click rate",
       key: "Click Rate",
+      type: "ratio",
     },
     {
       title: "Audience",
@@ -104,31 +115,9 @@ export const CONFIG = {
       type: "number",
     },
     {
-      title: "Unique opens",
-      key: "Unique Opens",
+      title: "Opens",
+      key: "Opens",
       type: "number",
-    },
-  ],
-  sortOptions: [
-    {
-      key: "All",
-      display: "All",
-    },
-    {
-      key: "Low Open rate",
-      display: "Low Open rate",
-    },
-    {
-      key: "High Open rate",
-      display: "High Open rate",
-    },
-    {
-      key: "Low Click rate",
-      display: "Low Click rate",
-    },
-    {
-      key: "High Click rate",
-      display: "High Click rate",
     },
   ],
   filterTargets: [

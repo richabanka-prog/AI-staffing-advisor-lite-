@@ -42,7 +42,6 @@ export const FiltersContainer = styled.div`
   gap: 1rem;
 `;
 export const Body = styled.div`
-  height: 100%;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -53,16 +52,20 @@ export const TableContainer = styled.div`
   border: 1px solid #e8eaee;
   border-top: none;
   flex: 1;
-  height: 100%;
+  min-height: 0;
+  height: ${(props) => (props.tableHeight ? "auto" : "100%")};
+  max-height: ${(props) => props?.tableHeight};
   overflow: ${(props) => (props.showAllEntries ? "visible" : "auto")};
 
   ${EmptyContainer} {
     width: 100%;
+    min-height: ${(props) => (props?.tableHeight ? props?.tableHeight : "65vh")};
+    max-height: ${(props) => (props?.tableHeight ? props?.tableHeight : "65vh")};
+    height: ${(props) => props?.tableHeight || "65vh"};
   }
 `;
 export const RightAlign = styled.div`
   text-align: right;
-  flex: 1;
 `;
 export const PaginationContainer = styled.div`
   display: flex;

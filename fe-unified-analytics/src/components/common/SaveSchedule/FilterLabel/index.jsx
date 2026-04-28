@@ -8,7 +8,15 @@ const FilterLabel = ({ label, text }) => {
   return (
     <FilterLabelContainer>
       <Text bold>{label}</Text>
-      <Tooltip text={text}>
+      <Tooltip
+        text={text}
+        tooltipStyle={{
+          maxWidth: "18rem",
+          whiteSpace: "normal",
+          wordBreak: "break-word",
+          overflowWrap: "anywhere",
+        }}
+      >
         <Text overflow>{text}</Text>
       </Tooltip>
     </FilterLabelContainer>

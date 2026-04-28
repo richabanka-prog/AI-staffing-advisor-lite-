@@ -7,6 +7,8 @@ import { EmptyContainer } from "../styles";
 import DataTable from "../../../components/common/DataTable";
 import ReportsLoader from "../../../components/common/ReportsLoader";
 import EmptyText from "../../../components/common/EmptyText";
+import Icon from "../../../components/common/Icon";
+import TableTooltip from "../../../components/common/TableTooltip";
 
 import { CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
 import { useFetchReportData } from "../../../api/reports";
@@ -15,16 +17,19 @@ import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
 import { CAMPAIGN_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants";
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
 import { useGlobalDataStore } from "../../../stores/global";
+import { calculateColumnSize } from "../../../utils/helpers";
+import { getStatusIcon, getStatusText } from "../helpers";
+import { TOTAL_CELL_TOOLTIP_TEXT } from "../../../constants/AppConstants";
 
 const CampaignPerformanceReport = ({
   filters,
   advancedFilterOptions,
   columnSelections,
-  page,
-  onPageCountChange,
   isDownloading,
   onLoad,
   onDownload,
+  tableSearchText,
+  onTotalRecordsChange,
 }) => {
   const { reports } = useGlobalDataStore(
     useShallow((state) => ({
@@ -56,32 +61,103 @@ const CampaignPerformanceReport = ({
     });
 
     if (!dimensions?.length && !metrics?.length) return [];
+    const selectedDimensionOptions = (columnSelections?.dimensions || []).flatMap(
+      (group) => group.options || []
+    );
+    const selectedDimensionKeys = new Set(
+      selectedDimensionOptions.map((option) => (option.columnFilterKey ? option.name : option.key))
+    );
+    const firstSelectedDimension = dimensions.find((dimension) =>
+      selectedDimensionKeys.has(dimension.dataTargetKey)
+    );
+    const totalLabelDimensionKey =
+      firstSelectedDimension?.dataTargetKey || dimensions?.[0]?.dataTargetKey;
 
     return [
       ...dimensions.map((item) => ({
         header: item.label,
+        align: "left",
         accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
-        backgroundColor:
-          "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
+        backgroundColor: "#F7FAFC",
+        cellOverflow: item.label === "Status" ? "visible" : "hidden",
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`;
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>;
           }
+          if (item.label === "Status") {
+            const status = cell.getValue();
+            if (status == null) return null;
+            return (
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <TableTooltip
+                  text={getStatusText(status)}
+                  tooltipStyle={{
+                    backgroundColor: "#fff",
+                    color: "#718096",
+                    fontSize: "12px",
+                    fontWeight: "400",
+                    arrowColor: "#fff",
+                  }}
+                >
+                  <Icon name={getStatusIcon(status)} />
+                </TableTooltip>
+              </div>
+            );
+          }
           return formatted;
+        },
+        totalCell: ({ value }) => {
+          if (item.dataTargetKey === totalLabelDimensionKey) {
+            return (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontWeight: 600,
+                  gap: "0.4rem",
+                }}
+              >
+                Total
+                <TableTooltip
+                  text={TOTAL_CELL_TOOLTIP_TEXT}
+                  tooltipStyle={{
+                    backgroundColor: "#fff",
+                    color: "#718096",
+                    fontSize: "12px",
+                    fontWeight: "400",
+                    arrowColor: "#fff",
+                  }}
+                >
+                  <Icon name="info" />
+                </TableTooltip>
+              </div>
+            );
+          }
+          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`;
+          return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>;
         },
         sortingFn: item.sortingFn || "alphanumeric",
       })),
       ...metrics.map((item, index) => ({
-        header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
+        header: item.label,
+        align: "right",
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
-        backgroundColor:
-          "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
+        backgroundColor: "#F7FAFC",
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: metrics[index].label, placeholder: "-", type: "standard" })}`;
           return <div style={{ textAlign: "right" }}>{formatted}</div>;
+        },
+        totalCell: ({ value }) => {
+          const formatted = `${formatUAData({ value, currency, column: item.label, placeholder: "-", type: "standard" })}`;
+          return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>;
         },
         sortingFn: "alphanumeric",
       })),
@@ -113,10 +189,12 @@ const CampaignPerformanceReport = ({
         <DataTable
           data={data}
           columns={columns}
+          enableInfiniteScroll={true}
           pinnedColumns={parsePinnedColumns(columnSelections)}
-          page={page}
-          pageSize={25}
-          onPageCountChange={onPageCountChange}
+          enableResizing={true}
+          searchText={tableSearchText}
+          showTotalRow={true}
+          onFilteredRowCountChange={onTotalRecordsChange}
         />
       )}
     </CampaignPerformanceContainer>

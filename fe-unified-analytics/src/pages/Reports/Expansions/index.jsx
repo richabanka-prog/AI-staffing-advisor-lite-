@@ -20,16 +20,20 @@ import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
 import { EXPANSIONS_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants";
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
 import { useGlobalDataStore } from "../../../stores/global";
+import { calculateColumnSize } from "../../../utils/helpers";
+import TableTooltip from "../../../components/common/TableTooltip";
+import { TOTAL_CELL_TOOLTIP_TEXT } from "../../../constants/AppConstants";
+import Icon from "../../../components/common/Icon";
 
 const ExpansionsReport = ({
   filters,
   advancedFilterOptions,
   columnSelections,
-  page,
-  onPageCountChange,
   isDownloading,
   onLoad,
   onDownload,
+  tableSearchText,
+  onTotalRecordsChange,
 }) => {
   const { reports } = useGlobalDataStore(
     useShallow((state) => ({
@@ -62,16 +66,28 @@ const ExpansionsReport = ({
       dimensions: [columnSelections?.order[0]],
       metrics: [columnSelections?.order[1]],
     });
-
     if (!dimensions?.length && !metrics?.length) return [];
+    const selectedDimensionOptions = (columnSelections?.dimensions || []).flatMap(
+      (group) => group.options || []
+    );
+    const selectedDimensionKeys = new Set(
+      selectedDimensionOptions.map((option) => (option.columnFilterKey ? option.name : option.key))
+    );
+    const firstSelectedDimension = dimensions.find((dimension) =>
+      selectedDimensionKeys.has(dimension.dataTargetKey)
+    );
+    const totalLabelDimensionKey =
+      firstSelectedDimension?.dataTargetKey || dimensions?.[0]?.dataTargetKey;
 
     return [
       ...dimensions.map((item, index) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
-        backgroundColor:
-          "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
+        align: "left",
+        backgroundColor: "#F7FAFC",
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`;
           if (typeof cell.getValue() === "number") {
@@ -83,14 +99,47 @@ const ExpansionsReport = ({
             formatted
           );
         },
+        totalCell: ({ value }) => {
+          if (item.dataTargetKey === totalLabelDimensionKey) {
+            return (
+              <div
+                style={{
+                  textAlign: "left",
+                  fontWeight: 600,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.4rem",
+                }}
+              >
+                Total
+                <TableTooltip
+                  text={TOTAL_CELL_TOOLTIP_TEXT}
+                  tooltipStyle={{
+                    backgroundColor: "#fff",
+                    color: "#718096",
+                    fontSize: "12px",
+                    fontWeight: "400",
+                    arrowColor: "#fff",
+                  }}
+                >
+                  <Icon name="info" />
+                </TableTooltip>
+              </div>
+            );
+          }
+          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`;
+          return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>;
+        },
         sortingFn: item.sortingFn || "alphanumeric",
       })),
       ...metrics.map((item) => ({
-        header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
+        header: item.label,
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
-        backgroundColor:
-          "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
+        align: "right",
+        backgroundColor: "#F7FAFC",
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           let formatted = "";
           if (item.label.toLocaleLowerCase() === "spend") {
@@ -104,13 +153,16 @@ const ExpansionsReport = ({
           }
           return <div style={{ textAlign: "right" }}>{formatted}</div>;
         },
+        totalCell: ({ value }) => {
+          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`;
+          return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>;
+        },
         sortingFn: "alphanumeric",
       })),
     ];
   }, [data, columnSelections]);
 
   useEffect(() => {
-    // Push a page view event to the data layer
     window.dataLayer.push({
       event: "pageview",
       page: `reports/${EXPANSIONS_REPORT_ROUTE_IDENTIFIER}`,
@@ -135,10 +187,12 @@ const ExpansionsReport = ({
         <DataTable
           data={data}
           columns={columns}
+          enableInfiniteScroll={true}
           pinnedColumns={parsePinnedColumns(columnSelections)}
-          page={page}
-          pageSize={25}
-          onPageCountChange={onPageCountChange}
+          enableResizing={true}
+          searchText={tableSearchText}
+          showTotalRow={true}
+          onFilteredRowCountChange={onTotalRecordsChange}
         />
       )}
     </ExpansionsReportContainer>

@@ -9,7 +9,12 @@ import AutocompleteSearch from "../common/AutocompleteSearch";
 import MultiSelect from "../common/Multiselect";
 import Icon from "../common/Icon";
 
-import { EXPANSIONS_TYPES, PUBLISHER_TYPES, STRING_SEPARATOR } from "../../constants/AppConstants";
+import {
+  EXPANSIONS_TYPES,
+  PUBLISHER_TYPES,
+  STATUS_TYPES,
+  STRING_SEPARATOR,
+} from "../../constants/AppConstants";
 import { getSuggestions, buildParams, isJobFilter, buildJobFilterPayload } from "./helpers";
 import { useFetchPublishers } from "../../api/publishers";
 import { useFetchJobsSuggestions } from "../../api/jobs";
@@ -27,6 +32,11 @@ const EXTENDED_FILTERS = [
 ];
 
 export const MULTISELECT_FILTERS = [
+  {
+    name: "Status",
+    placeholder: "Search status",
+    options: STATUS_TYPES,
+  },
   {
     name: "Publisher type",
     placeholder: "Search publishers",

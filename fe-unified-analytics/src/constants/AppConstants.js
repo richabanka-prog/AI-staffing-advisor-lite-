@@ -126,7 +126,8 @@ const PREDICTIVE_ANALYTICS_PRODUCT_TITLE =
   "All the AI staffing advisor insights you need, right at your fingertips.";
 const PREDICTIVE_ANALYTICS_PRODUCT_TEXT =
   "Put an end to the chaos with a predictive analytics and recommendations platform built for staffing. It does more than visualize data \u2013 it advises you on what needs to be done, and where to invest your time, resources, and energy. The platform predicts fill risk early, flags revenue threats before clients notice, and shows your team where to focus to stay ahead.";
-
+export const TOTAL_CELL_TOOLTIP_TEXT =
+  "Totals for ratio metrics use overall totals (not row averages), giving a more accurate view of performance.";
 export const PROGRAMMATIC_IDENTIFIERS = {
   productKey: "PROGRAMMATIC",
   apiIdentifierKey: "programmatic",
@@ -591,6 +592,12 @@ export const CURRENCY_SIGN_TO_KEY_MAP = {
   [CURRENCY_SIGNS.ARGENTINE_PESO]: CURRENCY_KEYS.ARGENTINE_PESO,
 };
 
+export const STATUS_TYPES = [
+  { id: 1, name: "Active", value: "A" },
+  { id: 2, name: "Paused", value: "P" },
+  { id: 3, name: "Deleted", value: "D" },
+];
+
 export const PUBLISHER_TYPES = [
   { id: 6, name: "Organic", value: "Organic" },
   { id: 2, name: "CPC", value: "CPC" },
@@ -604,7 +611,6 @@ export const PUBLISHER_TYPES = [
 ];
 
 export const EXPANSIONS_TYPES = [
-  { id: 6, name: "All", value: "" },
   { id: 2, name: "Expanded", value: "Expanded" },
   { id: 7, name: "Not expanded", value: "Not expanded" },
 ];

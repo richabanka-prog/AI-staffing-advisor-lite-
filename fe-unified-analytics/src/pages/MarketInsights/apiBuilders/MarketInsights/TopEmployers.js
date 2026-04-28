@@ -75,16 +75,19 @@ export const CONFIG = {
     {
       title: "Company",
       key: "Company",
+      size: 110,
     },
     {
       title: "# of job postings",
       key: "# of job postings",
       type: "number",
+      size: 150,
     },
     {
       title: "Market share",
       key: "Employer Share",
       alignRight: true,
+      size: 130,
     },
   ],
 };

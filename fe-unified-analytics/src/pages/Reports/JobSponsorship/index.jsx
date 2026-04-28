@@ -14,16 +14,17 @@ import { formatUAData } from "../../../utils/helpers";
 import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
 import { useGlobalDataStore } from "../../../stores/global";
+import { calculateColumnSize } from "../../../utils/helpers";
 
 const JobSponsorshipReport = ({
   filters,
   advancedFilterOptions,
   columnSelections,
-  page,
-  onPageCountChange,
   isDownloading,
   onLoad,
   onDownload,
+  tableSearchText,
+  onTotalRecordsChange,
 }) => {
   const { reports } = useGlobalDataStore(
     useShallow((state) => ({
@@ -59,8 +60,10 @@ const JobSponsorshipReport = ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
-        backgroundColor:
-          "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
+        backgroundColor: "#F7FAFC",
+        align: "left",
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({
             value: cell.getValue(),
@@ -73,14 +76,22 @@ const JobSponsorshipReport = ({
           }
           return formatted;
         },
+        totalCell: () => {
+          if (item.label === "Event date") {
+            return <div style={{ textAlign: "left", fontWeight: 600 }}>Total</div>;
+          }
+          return <div style={{ textAlign: "left", fontWeight: 600 }}>-</div>;
+        },
         sortingFn: item.sortingFn || "alphanumeric",
       })),
       ...metrics.map((item) => ({
-        header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
+        header: item.label,
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
-        backgroundColor:
-          "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
+        backgroundColor: "#F7FAFC",
+        align: "right",
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({
             value: cell.getValue(),
@@ -89,6 +100,10 @@ const JobSponsorshipReport = ({
             type: "standard",
           })}`;
           return <div style={{ textAlign: "right" }}>{formatted}</div>;
+        },
+        totalCell: ({ value }) => {
+          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`;
+          return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>;
         },
         sortingFn: "alphanumeric",
       })),
@@ -120,10 +135,12 @@ const JobSponsorshipReport = ({
         <DataTable
           data={data}
           columns={columns}
+          enableInfiniteScroll={true}
           pinnedColumns={parsePinnedColumns(columnSelections)}
-          page={page}
-          pageSize={25}
-          onPageCountChange={onPageCountChange}
+          enableResizing={true}
+          searchText={tableSearchText}
+          showTotalRow={true}
+          onFilteredRowCountChange={onTotalRecordsChange}
         />
       )}
     </JobSponsorshipContainer>

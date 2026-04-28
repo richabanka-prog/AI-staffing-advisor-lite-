@@ -144,21 +144,26 @@ export const REPORTS_TABS = [
 ];
 
 export const CAMPAIGN_PERFORMANCE_ADVANCED_FILTERS = [
+  { name: "Client name", field: "clientName" },
   { name: "Campaign name", field: "campaignName" },
   { name: "Job group name", field: "jobgroupName" },
+  { name: "Status", field: "status" },
   { name: "Publisher name", field: "publisherName" },
   { name: "Publisher type", field: "publisherBidType" },
 ];
 
 export const JOB_PERFORMANCE_ADVANCED_FILTERS = [
+  { name: "Client name", field: "clientName" },
   { name: "Campaign name", field: "campaignName" },
   { name: "Job group name", field: "jobgroupName" },
+  { name: "Status", field: "status" },
   { name: "Publisher name", field: "publisherName" },
   { name: "Publisher type", field: "publisherBidType" },
   { name: "Expansion status", field: "isJobExpanded" },
 ];
 
 export const JOB_SPONSORSHIP_ADVANCED_FILTERS = [
+  { name: "Client name", field: "clientName" },
   { name: "Campaign name", field: "campaignName" },
   { name: "Job group name", field: "jobgroupName" },
 ];
@@ -192,27 +197,28 @@ export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Client",
     options: [
-      { name: "Client name", key: "Client name" },
-      { name: "Client ID", key: "Client ID" },
+      { name: "Client name", key: "Client name", size: 150 },
+      { name: "Client ID", key: "Client ID", size: 180 },
     ],
   },
   {
     title: "Campaign",
     options: [
-      { name: "Campaign name", key: "Campaign name" },
-      { name: "Campaign ID", key: "Campaign ID" },
+      { name: "Status", key: "Status", size: 80, isFrozen: true },
+      { name: "Campaign name", key: "Campaign name", size: 180, isFrozen: true },
+      { name: "Campaign ID", key: "Campaign ID", size: 150 },
     ],
   },
   {
     title: "Job group",
     options: [
-      { name: "Job group name", key: "Job group name" },
-      { name: "Job group ID", key: "Job group ID" },
+      { name: "Job group name", key: "Job group name", size: 200 },
+      { name: "Job group ID", key: "Job group ID", size: 150 },
     ],
   },
   {
     title: "Publisher",
-    options: [{ name: "Publisher name", key: "Publisher name" }],
+    options: [{ name: "Publisher name", key: "Publisher name", size: 180 }],
   },
   {
     title: "Date",
@@ -222,24 +228,27 @@ export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
         key: "Day wise",
         sortingFn: "dateSortingFn",
         sortType: DATE_SORT_TYPES.DAY,
+        size: 120,
       },
       {
         name: "Week wise",
         key: "Week wise",
         sortingFn: "dateSortingFn",
         sortType: DATE_SORT_TYPES.WEEK,
+        size: 180,
       },
       {
         name: "Month wise",
         key: "Month wise",
         sortingFn: "dateSortingFn",
         sortType: DATE_SORT_TYPES.MONTH,
+        size: 100,
       },
     ],
   },
   {
     title: "Week",
-    options: [{ name: "Week number", key: "Week number" }],
+    options: [{ name: "Week number", key: "Week number", size: 120 }],
   },
 ];
 
@@ -254,8 +263,9 @@ export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Job",
     options: [
-      { name: "Job title", key: "Job title", mojoKey: "title" },
-      { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber" },
+      { name: "Status", key: "Status", size: 80, isFrozen: true },
+      { name: "Job title", key: "Job title", mojoKey: "title", size: 250, isFrozen: true },
+      { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber", size: 300 },
       { name: "Job company", key: "Job company", mojoKey: "company" },
     ],
   },
@@ -406,10 +416,6 @@ export const EXPANSIONS_DIMENSION_GROUPS = [
 
 export const EVENT_DIMENSION_GROUPS = [
   {
-    title: "Client",
-    options: [{ name: "Client name", key: "Client name" }],
-  },
-  {
     title: "Job",
     options: [
       { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber" },
@@ -435,14 +441,14 @@ export const EVENT_DIMENSION_GROUPS = [
   {
     title: "Event",
     options: [
-      { name: "Event city", key: "Event city", mojoKey: "city" },
-      { name: "Event timestamp", key: "Event timestamp", mojoKey: "title" },
-      { name: "Event IP", key: "Event IP", mojoKey: "title" },
-      { name: "Click ID", key: "Click ID", mojoKey: "title" },
-      { name: "Device type", key: "Device type", mojoKey: "title" },
-      { name: "Event operating system", key: "Event operating system", mojoKey: "refNumber" },
-      { name: "Event type", key: "Event type", mojoKey: "refNumber" },
-      { name: "Event count", key: "Event count", mojoKey: "title" },
+      { name: "Event city", key: "Event city" },
+      { name: "Event timestamp", key: "Event timestamp" },
+      { name: "Event IP", key: "Event IP" },
+      { name: "Click ID", key: "Click ID" },
+      { name: "Device type", key: "Device type" },
+      { name: "Event operating system", key: "Event operating system" },
+      { name: "Event type", key: "Event type" },
+      { name: "Event count", key: "Event count" },
     ],
   },
 ];
@@ -539,7 +545,7 @@ export const CAREER_SITE_DIMENSION_GROUPS = [
   {
     title: "Channel",
     options: [
-      { name: "Source", key: "Source" },
+      { name: "Source", key: "Source", size: 200 },
       { name: "DSP", key: "DSP" },
       { name: "Referrer", key: "Referrer" },
     ],
@@ -563,7 +569,7 @@ export const CAREER_SITE_DIMENSION_GROUPS = [
     options: [
       { name: "Page name", key: "Page Name" },
       { name: "Website ID", key: "Website ID" },
-      { name: "Page URL", type: "url", key: "Page URL" },
+      { name: "Page URL", type: "url", key: "Page URL", size: 450 },
     ],
   },
   {
@@ -588,9 +594,9 @@ export const CRM_DIMENSION_GROUPS = [
   {
     title: "Candidate",
     options: [
-      { name: "Source", key: "Source" },
-      { name: "Country", key: "Country" },
-      { name: "State", key: "State" },
+      { name: "Source", key: "Source", size: 200 },
+      { name: "Country", key: "Country", size: 160 },
+      { name: "State", key: "State", size: 160 },
     ],
   },
   {
@@ -623,8 +629,8 @@ export const SOCIAL_ANALYTICS_DIMENSION_GROUPS = [
   {
     title: "Geography",
     options: [
-      { name: "State", key: "State" },
-      { name: "Country", key: "Country" },
+      { name: "State", key: "State", size: 160 },
+      { name: "Country", key: "Country", size: 160 },
     ],
   },
   {
@@ -663,49 +669,49 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
   {
     title: "Clicks",
     options: [
-      { name: "Clicks", key: "Clicks" },
-      { name: "CPC", key: "CPC" },
-      { name: "Latent clicks", key: "Latent clicks" },
-      { name: "Foreign clicks", key: "Foreign clicks" },
-      { name: "Bot clicks", key: "Bot clicks" },
-      { name: "Duplicate clicks", key: "Duplicate clicks" },
+      { name: "Clicks", key: "Clicks", size: 100 },
+      { name: "CPC", key: "CPC", size: 120 },
+      { name: "Latent clicks", key: "Latent clicks", size: 120 },
+      { name: "Foreign clicks", key: "Foreign clicks", size: 120 },
+      { name: "Bot clicks", key: "Bot clicks", size: 120 },
+      { name: "Duplicate clicks", key: "Duplicate clicks", size: 120 },
     ],
   },
   {
     title: "Applies",
     options: [
-      { name: "Applies", key: "Applies" },
-      { name: "CPA", key: "CPA" },
-      { name: "Target CPA", key: "Target CPA" },
-      { name: "CPAS", key: "CPAS" },
-      { name: "CTA (%)", key: "CTA (%)" },
-      { name: "Apply starts", key: "Apply starts" },
-      { name: "Average apply time (minute)", key: "Average apply time (minute)" },
-      { name: "CTAS (%)", key: "CTAS (%)" },
+      { name: "Applies", key: "Applies", size: 120 },
+      { name: "CPA", key: "CPA", size: 120 },
+      { name: "Target CPA", key: "Target CPA", size: 120 },
+      { name: "CPAS", key: "CPAS", size: 120 },
+      { name: "CTA (%)", key: "CTA (%)", size: 120 },
+      { name: "Apply starts", key: "Apply starts", size: 120 },
+      { name: "Average apply time (minute)", key: "Average apply time (minute)", size: 120 },
+      { name: "CTAS (%)", key: "CTAS (%)", size: 120 },
     ],
   },
   {
     title: "Spend",
     options: [
-      { name: "Spend", key: "Spend" },
-      { name: "Media spend", key: "Media spend" },
+      { name: "Spend", key: "Spend", size: 120 },
+      { name: "Media spend", key: "Media spend", size: 120 },
     ],
   },
   {
     title: "Hires",
     options: [
-      { name: "Hires", key: "Hires" },
-      { name: "CPH", key: "CPH" },
-      { name: "ATH (%)", key: "ATH (%)" },
-      { name: "Average time to hire (days)", key: "Average time to hire (days)" },
+      { name: "Hires", key: "Hires", size: 120 },
+      { name: "CPH", key: "CPH", size: 120 },
+      { name: "ATH (%)", key: "ATH (%)", size: 120 },
+      { name: "Average time to hire (days)", key: "Average time to hire (days)", size: 120 },
     ],
   },
   {
     title: "Goals",
     options: [
-      { name: "Spend goal", key: "Spend goal" },
-      { name: "CPA goal", key: "CPA goal" },
-      { name: "COE goal", key: "Apply goal" },
+      { name: "Spend goal", key: "Spend goal", size: 120 },
+      { name: "CPA goal", key: "CPA goal", size: 120 },
+      { name: "COE goal", key: "Apply goal", size: 120 },
     ],
   },
 ];
@@ -928,16 +934,19 @@ export const SOCIAL_ANALYTICS_METRIC_GROUPS = [
 export const CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS = {
   dimensions: [
     {
-      title: "Client",
-      options: [{ name: "Client name", key: "Client name" }],
+      title: "Campaign",
+      options: [
+        { name: "Status", key: "Status", size: 80, isFrozen: true },
+        { name: "Campaign name", key: "Campaign name", size: 180, isFrozen: true },
+      ],
     },
     {
-      title: "Campaign",
-      options: [{ name: "Campaign name", key: "Campaign name" }],
+      title: "Client",
+      options: [{ name: "Client name", key: "Client name", size: 150 }],
     },
     {
       title: "Job group",
-      options: [{ name: "Job group name", key: "Job group name" }],
+      options: [{ name: "Job group name", key: "Job group name", size: 150 }],
     },
   ],
   metrics: [
@@ -975,7 +984,8 @@ export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
     {
       title: "Job",
       options: [
-        { name: "Job title", key: "Job title", mojoKey: "title" },
+        { name: "Status", key: "Status", size: 80, isFrozen: true },
+        { name: "Job title", key: "Job title", mojoKey: "title", isFrozen: true },
         { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber" },
       ],
     },
@@ -1103,13 +1113,13 @@ export const EVENT_COLUMN_DEFAULTS = {
     {
       title: "Event",
       options: [
-        { name: "Event timestamp", key: "Event timestamp", mojoKey: "title" },
-        { name: "Event IP", key: "Event IP", mojoKey: "title" },
-        { name: "Click ID", key: "Click ID", mojoKey: "title" },
-        { name: "Device type", key: "Device type", mojoKey: "title" },
-        { name: "Event operating system", key: "Event operating system", mojoKey: "refNumber" },
-        { name: "Event type", key: "Event type", mojoKey: "refNumber" },
-        { name: "Event count", key: "Event count", mojoKey: "title" },
+        { name: "Event timestamp", key: "Event timestamp" },
+        { name: "Event IP", key: "Event IP" },
+        { name: "Click ID", key: "Click ID" },
+        { name: "Device type", key: "Device type" },
+        { name: "Event operating system", key: "Event operating system" },
+        { name: "Event type", key: "Event type" },
+        { name: "Event count", key: "Event count" },
       ],
     },
   ],
@@ -1154,7 +1164,7 @@ export const CAREER_SITE_COLUMN_DEFAULTS = {
   dimensions: [
     {
       title: "Channel",
-      options: [{ name: "Source", key: "Source" }],
+      options: [{ name: "Source", key: "Source", size: 200 }],
     },
   ],
   metrics: [
@@ -1252,7 +1262,7 @@ export const REPORTS_CONFIG_MAP = {
     METRICS: JOB_PERFORMANCE_METRIC_GROUPS,
     PREFIX: "cif",
     JOB_NODES_LOCATION: 3,
-    ADDITIONAL_FIELDS_IN_API: ["Currency"],
+    ADDITIONAL_FIELDS_IN_API: ["Currency", "Client ID"],
     ADDITIONAL_ADVANCED_FILTERS: true,
     JOB_ADDITIONAL_NODE_INDEX: 3,
     CURRENCY_KEY: "Currency",

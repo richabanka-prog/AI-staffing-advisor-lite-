@@ -196,6 +196,7 @@ const getJobFields = () => [
 ];
 
 const getAdvancedFilterOptions = (showPublisherFilter) => [
+  { id: 0, name: "Client name", enabled: true, field: "clientName" },
   { id: 1, name: "Campaign name", enabled: true, field: "campaignName" },
   { id: 2, name: "Job group name", enabled: true, field: "jobgroupName" },
   {

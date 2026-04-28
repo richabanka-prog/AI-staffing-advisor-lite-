@@ -5,7 +5,6 @@ import { FilterLabelContainer, Text, RemoveContainer } from "./styles";
 import Tooltip from "../Tooltip";
 import Icon from "../Icon";
 import { STRING_SEPARATOR } from "../../../constants/AppConstants";
-
 const FilterLabel = ({ label, text, disabled, onClick, onRemove }) => {
   const [isHovering, toggleHovering] = useState(false);
 
@@ -40,7 +39,17 @@ const FilterLabel = ({ label, text, disabled, onClick, onRemove }) => {
       onMouseLeave={() => toggleHovering(false)}
     >
       <Text bold>{label}</Text>
-      <Tooltip text={text?.replaceAll(STRING_SEPARATOR, ", ")} position="bottom">
+      <Tooltip
+        text={text?.replaceAll(STRING_SEPARATOR, ", ")}
+        position="bottom"
+        tooltipStyle={{
+          maxWidth: "18rem",
+          whiteSpace: "normal",
+          wordBreak: "break-word",
+          overflowWrap: "anywhere",
+          textTransform: "none",
+        }}
+      >
         <Text>{labelText}</Text>
       </Tooltip>
       <RemoveContainer

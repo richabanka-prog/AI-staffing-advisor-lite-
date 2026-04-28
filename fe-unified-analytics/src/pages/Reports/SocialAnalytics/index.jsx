@@ -18,16 +18,20 @@ import {
 import { useGlobalDataStore } from "../../../stores/global";
 import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
+import { calculateColumnSize } from "../../../utils/helpers";
+import TableTooltip from "../../../components/common/TableTooltip";
+import { TOTAL_CELL_TOOLTIP_TEXT } from "../../../constants/AppConstants";
+import Icon from "../../../components/common/Icon";
 
 const SocialAnalyticsReport = ({
   filters,
   advancedFilterOptions,
   columnSelections,
-  page,
-  onPageCountChange,
   isDownloading,
   onLoad,
   onDownload,
+  tableSearchText,
+  onTotalRecordsChange,
 }) => {
   const { reports } = useGlobalDataStore(
     useShallow((state) => ({
@@ -62,14 +66,27 @@ const SocialAnalyticsReport = ({
     });
 
     if (!dimensions?.length && !metrics?.length) return [];
+    const selectedDimensionOptions = (columnSelections?.dimensions || []).flatMap(
+      (group) => group.options || []
+    );
+    const selectedDimensionKeys = new Set(
+      selectedDimensionOptions.map((option) => (option.columnFilterKey ? option.name : option.key))
+    );
+    const firstSelectedDimension = dimensions.find((dimension) =>
+      selectedDimensionKeys.has(dimension.dataTargetKey)
+    );
+    const totalLabelDimensionKey =
+      firstSelectedDimension?.dataTargetKey || dimensions?.[0]?.dataTargetKey;
 
     return [
       ...dimensions.map((item) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
-        backgroundColor:
-          "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
+        align: "left",
+        backgroundColor: "#F7FAFC",
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`;
           if (typeof cell.getValue() === "number") {
@@ -77,18 +94,54 @@ const SocialAnalyticsReport = ({
           }
           return formatted;
         },
+        totalCell: ({ value }) => {
+          if (item.dataTargetKey === totalLabelDimensionKey) {
+            return (
+              <div
+                style={{
+                  textAlign: "left",
+                  fontWeight: 600,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.4rem",
+                }}
+              >
+                Total
+                <TableTooltip
+                  text={TOTAL_CELL_TOOLTIP_TEXT}
+                  tooltipStyle={{
+                    backgroundColor: "#fff",
+                    color: "#718096",
+                    fontSize: "12px",
+                    fontWeight: "400",
+                    arrowColor: "#fff",
+                  }}
+                >
+                  <Icon name="info" />
+                </TableTooltip>
+              </div>
+            );
+          }
+          const formatted = `${formatUAData({ value, column: item.label, placeholder: "-", type: "standard" })}`;
+          return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>;
+        },
         sortingFn: item.sortingFn || "alphanumeric",
-        size: item.size || null,
       })),
       ...metrics.map((item, index) => ({
-        header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
+        header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
         id: `${JSON.stringify(item)}`,
-        backgroundColor:
-          "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
+        align: "right",
+        backgroundColor: "#F7FAFC",
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: metrics[index].label, placeholder: "-", type: "standard" })}`;
           return <div style={{ textAlign: "right" }}>{formatted}</div>;
+        },
+        totalCell: ({ value }) => {
+          const formatted = `${formatUAData({ value, currency, column: item.label, placeholder: "-", type: "standard" })}`;
+          return <div style={{ textAlign: "right", fontWeight: 600 }}>{formatted}</div>;
         },
         sortingFn: "alphanumeric",
       })),
@@ -120,10 +173,12 @@ const SocialAnalyticsReport = ({
         <DataTable
           data={data}
           columns={columns}
+          enableInfiniteScroll={true}
           pinnedColumns={parsePinnedColumns(columnSelections)}
-          page={page}
-          pageSize={25}
-          onPageCountChange={onPageCountChange}
+          enableResizing={true}
+          showTotalRow={true}
+          searchText={tableSearchText}
+          onFilteredRowCountChange={onTotalRecordsChange}
         />
       )}
     </SocialAnalyticsReportContainer>

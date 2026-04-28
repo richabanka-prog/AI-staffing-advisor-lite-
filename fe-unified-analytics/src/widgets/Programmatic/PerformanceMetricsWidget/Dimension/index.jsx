@@ -1,8 +1,8 @@
 import React, { useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { DimensionContainer, Campaign } from "./styles";
 
-import Bullet from "../../../../components/common/Bullet";
 import OptionsList from "../../../../components/common/OptionsList";
 
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
@@ -13,32 +13,80 @@ const OPTIONS = [
   { id: 2, title: "View job group insights", icon: "link" },
 ];
 
-const Dimension = ({ data, filters, index, onFilterChange }) => {
+const Dimension = ({ data, filters, onFilterChange, onGlobalFilterChange, config }) => {
   const [isDropdownOpen, toggleDropdown] = useState(false);
+  const [dropdownPosition, setDropdownPosition] = useState({ top: 0, left: 0 });
   const optionsRef = useRef(null);
+  const campaignRef = useRef(null);
+  const currentLevel = filters?.level?.toLocaleLowerCase() || "";
+
+  const getNextLevelOption = () => {
+    const levelOptions = config?.levelOptions || [];
+    if (!levelOptions.length) return null;
+
+    if (currentLevel.includes("client")) {
+      return (
+        levelOptions.find((item) => item?.key?.toLocaleLowerCase().includes("campaign")) || null
+      );
+    }
+
+    if (currentLevel.includes("campaign")) {
+      return (
+        levelOptions.find((item) =>
+          item?.key?.toLocaleLowerCase().replace(/\s/g, "").includes("jobgroup")
+        ) || null
+      );
+    }
+
+    return null;
+  };
 
   const handleSelect = (option) => {
-    onFilterChange({
+    onGlobalFilterChange({
       [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: data.entityId,
       type: option.title,
     });
     toggleDropdown(false);
   };
 
+  const openDropdown = () => {
+    if (!campaignRef.current) return;
+    const rect = campaignRef.current.getBoundingClientRect();
+    const openUp = rect.bottom + 100 > window.innerHeight;
+    setDropdownPosition({
+      top: openUp ? Math.max(8, rect.top - 100 - 8) : rect.bottom + 8,
+      left: rect.left,
+    });
+    toggleDropdown(true);
+  };
+
   const onDimensionClick = () => {
-    if (!!filters?.level?.toLocaleLowerCase().includes("jobgroup")) {
-      toggleDropdown(!isDropdownOpen);
+    if (currentLevel.includes("jobgroup")) {
+      if (isDropdownOpen) toggleDropdown(false);
+      else openDropdown();
       return;
     }
-    if (onFilterChange) {
-      if (!!filters?.level?.toLocaleLowerCase().includes("client")) {
+    if (!onFilterChange) return;
+
+    const payload = {};
+    if (currentLevel.includes("client")) {
+      payload[GLOBAL_FILTER_KEYS.CLIENT_ID] = data.entityId;
+    }
+    if (currentLevel.includes("campaign")) {
+      payload[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] = data.entityId;
+    }
+
+    const nextLevelOption = getNextLevelOption();
+    if (nextLevelOption?.key && config?.levelFilterKey) {
+      payload[config.levelFilterKey] = nextLevelOption.key;
+    }
+
+    if (Object.keys(payload).length) {
+      onGlobalFilterChange(payload);
+      if (nextLevelOption?.key && config?.levelFilterKey) {
         onFilterChange({
-          [GLOBAL_FILTER_KEYS.CLIENT_ID]: data.entityId,
-        });
-      }
-      if (!!filters?.level?.toLocaleLowerCase().includes("campaign")) {
-        onFilterChange({
-          [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: data.entityId,
+          field: config.levelFilterKey,
+          value: nextLevelOption.key,
         });
       }
     }
@@ -71,18 +119,23 @@ const Dimension = ({ data, filters, index, onFilterChange }) => {
 
   return (
     <DimensionContainer>
-      <Campaign active={isActive} onClick={onDimensionClick}>
-        <Bullet type={data.status === "A" ? "success" : "info"} />
+      <Campaign ref={campaignRef} active={isActive} onClick={onDimensionClick}>
         {data.name}
       </Campaign>
-      {isDropdownOpen && (
-        <OptionsList
-          options={OPTIONS}
-          ref={optionsRef}
-          className={`Options__position ${index >= 7 ? " Options__position_end" : ""}`}
-          onSelect={handleSelect}
-        />
-      )}
+      {isDropdownOpen &&
+        createPortal(
+          <div
+            style={{
+              position: "fixed",
+              top: dropdownPosition.top,
+              left: dropdownPosition.left,
+              zIndex: 10000,
+            }}
+          >
+            <OptionsList options={OPTIONS} ref={optionsRef} onSelect={handleSelect} />
+          </div>,
+          document.body
+        )}
     </DimensionContainer>
   );
 };

@@ -1,33 +1,37 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
   PerformanceMetricsContainer,
   Header,
   TitleContainer,
-  DownloadContainer,
+  SubHeaderContainer,
   PaginationContainer,
   Body,
-  ProjectedSpend,
-  Pacing,
+  TableContainer,
   Note,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
-import Table from "../../../components/common/Table";
-import Pagination from "../../../components/common/Pagination";
+import DataTable from "../../../components/common/DataTable";
+import SearchBox from "../../../components/common/SearchBox";
 import Dropdown from "../../../components/common/Dropdown";
-import Dimension from "./Dimension";
 import PerformanceFilters from "./PerformanceFilters";
-import WidgetDownload from "../../../components/common/WidgetDownload";
+import Modal from "../../../components/common/Modal";
+import Icon from "../../../components/common/Icon";
+import ColumnSelection from "../../../components/ColumnSelection";
 
-import { COMMON_COLUMNS, parseMetricsData } from "./helpers";
+import { parseMetricsData } from "./helpers";
 import {
-  DATE_OPTIONS,
-  DEVICE_SIZES_PX,
-  MIXPANEL_ATTRIBUTES_KEY,
-} from "../../../constants/AppConstants";
+  getDataTableColumns,
+  getVisibleColumnDefaults,
+  PERF_METRICS_DEFAULT_SELECTIONS,
+  parseColumnOrderByColumns,
+  parsePinnedColumns,
+} from "./columnHelpers";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getCurrencyKey } from "../../../utils/helpers";
 import Mixpanel from "../../../services/MixPanel";
+import Button from "../../../components/common/Button";
 
 const PerformanceMetrics = ({
   data,
@@ -38,26 +42,16 @@ const PerformanceMetrics = ({
   onDownload,
 }) => {
   const [level, setLevel] = useState(null);
-  const [page, setPage] = useState(1);
+  const [searchText, setSearchText] = useState("");
+  const [isColumnSelectionOpen, toggleColumnSelection] = useState(false);
+  const [columnSelections, setColumnSelections] = useState(PERF_METRICS_DEFAULT_SELECTIONS);
+  const [pinnedColumns, setPinnedColumns] = useState([]);
+  const [filteredRowCount, setFilteredRowCount] = useState(null);
 
   const currencyKey = getCurrencyKey(data);
 
-  const onSortFilterChange = (option) => {
-    if (onFilterChange) {
-      onFilterChange({
-        field: config?.sortFilterKey,
-        value: option?.key,
-      });
-      Mixpanel.trackEvent("Performance Breakdown Widget Action", {
-        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
-        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option,
-        [MIXPANEL_ATTRIBUTES_KEY.LEVEL_SELECTED]: level?.display,
-      });
-    }
-  };
-
   const handleLevelChange = (option) => {
+    setSearchText("");
     if (onFilterChange) {
       onFilterChange({
         field: config?.levelFilterKey,
@@ -72,282 +66,143 @@ const PerformanceMetrics = ({
     }
   };
 
-  const getEntityElement = (data, index, filters) => {
-    return (
-      <Dimension
-        data={data}
-        filters={filters}
-        onFilterChange={onGlobalFilterChange}
-        index={index}
-      />
-    );
+  const handleColumnSelection = (selections) => {
+    setColumnSelections(selections);
+    toggleColumnSelection(false);
   };
 
-  const getProjectedSpend = useCallback(
-    (data) => {
-      if (data.projectedSpend === "N/A") return "-";
-      if (!data.pacing) return "-";
-      const { projectedSpend, pacing } = data;
-      const pacingNum = Number(pacing?.split("%")[0]) || 0;
-      let color = (() => {
-        if (pacingNum < 70 || pacingNum > 105) return "#E06553";
-        if ((pacingNum > 70 && pacingNum <= 85) || (pacingNum > 100 && pacingNum <= 105))
-          return "#EC9135";
-        if (pacingNum > 85 && pacingNum <= 100) return "#5D9D52";
-      })();
-      return (
-        <ProjectedSpend>
-          {projectedSpend}&nbsp;
-          {!!pacing && (
-            <span>
-              (<Pacing color={color}>{pacing}</Pacing>)
-            </span>
-          )}
-        </ProjectedSpend>
-      );
-    },
-    [data]
-  );
-
-  const filteredData = useMemo(() => {
-    if (data?.length) {
-      return data.slice((page - 1) * 10, (page - 1) * 10 + 10);
-    }
-    return [];
-  }, [page, data]);
+  const filteredData = useMemo(() => data ?? [], [data]);
 
   const tableData = useMemo(() => {
-    if (!!filteredData?.length && !!config && !!filters?.date && !!level) {
-      let tData = [];
-      const parsedData = parseMetricsData(filteredData, config, currencyKey);
-      parsedData.forEach((entity, index) => {
-        tData.push({
-          id: JSON.stringify(entity),
-          elements: [
-            {
-              id: 1,
-              element: getEntityElement(entity, index, filters),
-            },
-            {
-              id: 2,
-              element: <div className="Table__right-align Table__text">{entity.spend}</div>,
-            },
-            {
-              id: 3,
-              element: <div className="Table__right-align Table__text">{entity.budget}</div>,
-            },
-            {
-              id: 4,
-              element: (
-                <div className="Table__right-align Table__text">{getProjectedSpend(entity)}</div>
-              ),
-            },
-            ...(!!config?.showMediaSpend
-              ? [
-                  {
-                    id: 12,
-                    element: (
-                      <div className="Table__right-align Table__text">{entity.mediaSpend}</div>
-                    ),
-                  },
-                ]
-              : []),
-            ...(!!config?.showFiscalWeek
-              ? [
-                  {
-                    id: 15,
-                    element: (
-                      <div className="Table__right-align Table__text">{entity.fiscalWeek}</div>
-                    ),
-                  },
-                ]
-              : []),
-            {
-              id: 5,
-              element: <div className="Table__right-align Table__text">{entity.clicks}</div>,
-            },
-            ...(!config?.isAmazonDSP
-              ? [
-                  {
-                    id: 6,
-                    element: <div className="Table__right-align Table__text">{entity.cpc}</div>,
-                  },
-                ]
-              : []),
-            ...(!!config?.isAmazonDSP
-              ? [
-                  {
-                    id: 7,
-                    element: (
-                      <div className="Table__right-align Table__text">{entity.applyStarts}</div>
-                    ),
-                  },
-                ]
-              : [
-                  {
-                    id: 7,
-                    element: <div className="Table__right-align Table__text">{entity.applies}</div>,
-                  },
-                ]),
-            ...(!!config?.isAmazonDSP
-              ? [
-                  {
-                    id: 8,
-                    element: <div className="Table__right-align Table__text">{entity.cpas}</div>,
-                  },
-                ]
-              : [
-                  {
-                    id: 8,
-                    element: <div className="Table__right-align Table__text">{entity.cpa}</div>,
-                  },
-                ]),
-            ...(!config?.isAmazonDSP
-              ? [
-                  {
-                    id: 13,
-                    element: (
-                      <div className="Table__right-align Table__text">{entity.targetCpa}</div>
-                    ),
-                  },
-                ]
-              : []),
-            ...(!config?.isAmazonDSP
-              ? [
-                  {
-                    id: 9,
-                    element: (
-                      <div className="Table__right-align Table__text">{entity.cta || "-"}</div>
-                    ),
-                  },
-                ]
-              : []),
-            ...(!!config?.isAmazonDSP
-              ? [
-                  {
-                    id: 15,
-                    element: <div className="Table__right-align Table__text">{entity.ctas}</div>,
-                  },
-                ]
-              : []),
-            ...(!config?.isAmazonDSP
-              ? [
-                  {
-                    id: 10,
-                    element: <div className="Table__right-align Table__text">{entity.hires}</div>,
-                  },
-                ]
-              : []),
-            ...(!config?.isAmazonDSP
-              ? [
-                  {
-                    id: 11,
-                    element: <div className="Table__right-align Table__text">{entity.cph}</div>,
-                  },
-                ]
-              : []),
-          ],
-        });
-      });
+    if (!filteredData?.length || !config || !filters?.date || !level) return [];
+    return parseMetricsData(filteredData, config, currencyKey);
+  }, [filteredData, config, filters?.date, level, currencyKey]);
 
-      if (
-        filters?.date?.includes("this month") ||
-        DATE_OPTIONS.find((item) => item.key === "this month").getDateFilterString() ===
-          filters?.date
-      ) {
-        return tData;
-      }
-      return tData.map((item) => ({
-        id: item.id,
-        elements: item.elements.filter((_, index) => index !== 2 && index !== 3),
-      }));
-    }
-    return null;
-  }, [filteredData, filters?.date, config, level]);
+  const columnsSelected = useMemo(() => {
+    const dimensions = columnSelections?.dimensions ?? PERF_METRICS_DEFAULT_SELECTIONS.dimensions;
+    const metrics = columnSelections?.metrics ?? PERF_METRICS_DEFAULT_SELECTIONS.metrics;
+    return {
+      dimensions,
+      metrics,
+      order: parseColumnOrderByColumns({
+        dimensions,
+        metrics,
+        order: columnSelections?.order,
+      }),
+    };
+  }, [columnSelections]);
 
-  const pageCount = useMemo(() => {
-    if (data?.length) {
-      return Math.ceil(data.length / 10) || 1;
-    }
-    return 0;
-  }, [data]);
+  const { columns, columnVisibility } = useMemo(() => {
+    return getDataTableColumns({
+      config,
+      filters,
+      level,
+      onFilterChange,
+      onGlobalFilterChange,
+      columnsSelected,
+      currencyKey,
+    });
+  }, [config, filters, level, onGlobalFilterChange, onFilterChange, columnsSelected, currencyKey]);
 
-  const columns = useMemo(() => {
-    if (!level?.display) return [];
-    let cols = [level?.display, ...COMMON_COLUMNS]
-      .filter((item) => (item === "media spend" ? !!config?.showMediaSpend : true))
-      .filter((item) =>
-        ["CPC", "Target CPA", "CPH", "hires", "CTA %"].includes(item) ? !config?.isAmazonDSP : true
-      )
-      .filter((item) => (item === "CTAS %" ? !!config?.isAmazonDSP : true))
-      .map((item) => (item === "hires" ? (!!config?.showMediaSpend ? "D1S" : item) : item))
-      .map((item) => (item === "applies" ? (!!config?.showMediaSpend ? "COE" : item) : item))
-      .map((item) => (item === "CPA" ? (!!config?.isAmazonDSP ? "CPAS" : item) : item))
-      .map((item) => (item === "applies" ? (!!config?.isAmazonDSP ? "Apply starts" : item) : item));
-    if (
-      filters?.date?.includes("this month") ||
-      DATE_OPTIONS.find((item) => item.key === "this month").getDateFilterString() === filters?.date
-    ) {
-      return cols.map((item, index) =>
-        index !== 0 ? <div className="Table__right-align Table__title">{item}</div> : item
-      );
-    }
-    return cols
-      .filter((_, index) => index !== 2 && index !== 3)
-      .map((item, index) =>
-        index !== 0 ? <div className="Table__right-align Table__title">{item}</div> : item
-      );
-  }, [level, filters, level, config]);
-
-  useEffect(() => {
-    setPage(1);
-  }, [data]);
+  const visibleColumnDefaults = useMemo(
+    () => getVisibleColumnDefaults(config, filters, level),
+    [config, filters, level]
+  );
 
   useEffect(() => {
     if (!!filters?.level && !!config?.levelOptions)
       setLevel(config.levelOptions.find((item) => item.key === filters.level));
+    setSearchText("");
   }, [filters, config?.levelOptions]);
 
   return (
     <PerformanceMetricsContainer>
       <Header>
         <TitleContainer>
-          <Title text="Performance breakdown" />
-          <Dropdown
-            options={config?.levelOptions}
-            idKey="key"
-            valueKey="display"
-            selected={level}
-            className="Table-dropdown"
-            onChange={handleLevelChange}
-            customOptionsContainerStyle={{ minWidth: "100%" }}
-          />
+          <div style={{ display: "flex", alignItems: "center", gap: "0.8rem" }}>
+            <Title text="Performance breakdown" />
+            <Dropdown
+              options={config?.levelOptions}
+              idKey="key"
+              valueKey="display"
+              selected={level}
+              className="Table-dropdown"
+              onChange={handleLevelChange}
+              customOptionsContainerStyle={{ minWidth: "100%" }}
+            />
+          </div>
         </TitleContainer>
-        <DownloadContainer>
-          <PerformanceFilters
-            options={config?.sortOptions}
-            selected={filters?.sort}
-            onChange={onSortFilterChange}
+        <SubHeaderContainer>
+          <SearchBox
+            placeholder={`Search by ${level?.display?.toLowerCase() ?? "entity"}`}
+            value={searchText}
+            autoFocus={false}
+            clearIcon={true}
+            onChange={setSearchText}
+            searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "30%" }}
           />
-          {!!onDownload && <WidgetDownload onDownload={onDownload} />}
-        </DownloadContainer>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <Icon
+              name="columns"
+              onClick={() => toggleColumnSelection(true)}
+              style={{ cursor: "pointer" }}
+              height="24"
+              width="24"
+            />
+            <Icon
+              name="download-dark"
+              onClick={onDownload}
+              height="18"
+              width="18"
+              style={{ cursor: "pointer" }}
+            />
+          </div>
+        </SubHeaderContainer>
       </Header>
       <Body>
-        <Table columns={columns} data={tableData} />
-        {pageCount > 0 && (
+        <TableContainer>
+          <DataTable
+            data={tableData ?? []}
+            columns={columns}
+            searchText={searchText}
+            enableInfiniteScroll={true}
+            enableResizing={true}
+            sortingEnabled={true}
+            tableAdditionalWidth={0}
+            pinnedColumns={parsePinnedColumns(columnsSelected)}
+            showTotalRow={true}
+            onPinnedColumnsChange={setPinnedColumns}
+            columnVisibility={columnVisibility}
+            onFilteredRowCountChange={setFilteredRowCount}
+          />
+        </TableContainer>
+        {!!filteredRowCount && (
           <PaginationContainer>
             {!!level && (
               <Note>
                 <strong>Note : </strong>
-                {`Showing only ${level?.display?.toLocaleLowerCase()} with activity.`}
+                {`Showing only ${level?.display?.toLocaleLowerCase()} with activity. ${filteredRowCount} ${filteredRowCount === 1 ? "row" : "rows"} shown`}
               </Note>
-            )}
-            {pageCount > 1 && (
-              <Pagination pageCount={pageCount} currentPage={page} onPageChange={setPage} />
             )}
           </PaginationContainer>
         )}
       </Body>
+      {isColumnSelectionOpen && (
+        <Modal
+          position="center"
+          className="ColumnSelectionModal"
+          onClose={() => toggleColumnSelection(false)}
+          modalDialogStyle={{ height: "100vh" }}
+        >
+          <ColumnSelection
+            dimensions={visibleColumnDefaults.dimensions}
+            metrics={visibleColumnDefaults.metrics}
+            selections={columnsSelected}
+            onSubmit={handleColumnSelection}
+            onClose={() => toggleColumnSelection(false)}
+          />
+        </Modal>
+      )}
     </PerformanceMetricsContainer>
   );
 };

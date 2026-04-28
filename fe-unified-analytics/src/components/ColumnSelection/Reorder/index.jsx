@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 
 import {
@@ -70,6 +70,10 @@ const Reorder = ({ title, valueKey = "name", frozen = [], scrolls = [], order, o
     onChange(newOptions);
   };
 
+  const totalScrolls = useMemo(() => {
+    return order?.reduce((acc, item) => acc + item.options.length, 0);
+  }, [order]);
+
   useEffect(() => {
     if (!order?.length) {
       setOptions([
@@ -84,7 +88,9 @@ const Reorder = ({ title, valueKey = "name", frozen = [], scrolls = [], order, o
   return (
     <ReorderContainer>
       <Header>
-        <span>{title}</span>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+          {title} <span style={{ fontWeight: "400", fontSize: "0.9rem" }}>({totalScrolls})</span>
+        </div>
       </Header>
       <DragDropContext onDragEnd={onReorder}>
         <SectionContainer>
@@ -101,15 +107,24 @@ const Reorder = ({ title, valueKey = "name", frozen = [], scrolls = [], order, o
                             key={item?.[valueKey]}
                             draggableId={item?.[valueKey]}
                             index={index}
+                            isDragDisabled={item.isFrozen}
                           >
                             {(provided, snapshot) => (
                               <Option
                                 ref={provided.innerRef}
                                 {...provided.draggableProps}
                                 {...provided.dragHandleProps}
-                                // isDragging={snapshot.isDragging}
+                                style={{
+                                  ...provided.draggableProps.style,
+                                  ...(provided.dragHandleProps?.style ?? {}),
+                                  cursor: item.isFrozen
+                                    ? "not-allowed"
+                                    : snapshot.isDragging
+                                      ? "grabbing"
+                                      : "grab",
+                                }}
                               >
-                                <Icon name="activeDragAndDrop" />
+                                <Icon name={item.isFrozen ? "pin" : "activeDragAndDrop"} />
                                 {item?.[valueKey] || ""}
                               </Option>
                             )}

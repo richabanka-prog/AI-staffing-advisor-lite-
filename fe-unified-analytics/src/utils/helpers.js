@@ -106,6 +106,20 @@ export const formatNumberThousandSeparatedWithoutCurrency = (
   return formattedNumber;
 };
 
+export const getValueFromCurrencyValue = (value, currencyKey) => {
+  if (value == null || value === "") return NaN;
+  if (typeof value === "number") return Number.isFinite(value) ? value : NaN;
+  let str = String(value).trim();
+  const currencySign = currencyKey ? CURRENCY_KEY_TO_SIGN_MAP[currencyKey] : "";
+  if (currencySign) {
+    str = str.split(currencySign).join("");
+  }
+  str = str.replace(/,/g, "");
+  str = str.replace(/[^\d.-]/g, "");
+  const num = parseFloat(str);
+  return Number.isFinite(num) ? num : NaN;
+};
+
 export const getFormattedDate = (date) => {
   const formattedDay = new Date(date).toLocaleDateString(undefined, {
     day: "numeric",
@@ -276,10 +290,10 @@ export const parseFilterExpressions = ({ key, matcher, value }, filterKeyMap, pa
   const escapedValue = escapeSpecialChars(value);
   switch (matcher) {
     case "is":
-      return { [filterKey]: escapedValue.replaceAll(STRING_SEPARATOR, ",") };
+      return { [filterKey]: split.join(",") };
     case "is not":
       return {
-        [filterKey]: `-${escapedValue.replaceAll(STRING_SEPARATOR, ",")}`,
+        [filterKey]: split.map((segment) => `-${segment}`).join(","),
       };
     case "contains":
       return { [filterKey]: split.map((item) => `%${item}%`).join(",") };
@@ -302,10 +316,11 @@ export const toFilterExpression = (filter, filterKeyMap, parseKey = "filter") =>
   if (!!option) {
     // is not
     if (value.startsWith("-") && !value.includes("%")) {
+      const tokens = value.split(",").map((part) => part.slice(1));
       return {
         key: option.name,
         matcher: "is not",
-        value: value.slice(1).replaceAll(",", `${STRING_SEPARATOR}$$`),
+        value: tokens.join(`${STRING_SEPARATOR}$$`),
       };
     }
     // contains
@@ -358,6 +373,21 @@ export const chunkArray = (array, size) => {
     chunkedArray.push(array.slice(i, i + size));
   }
   return chunkedArray;
+};
+
+export const removeDuplicateAndNullOptions = (array) => {
+  if (!Array.isArray(array)) return [];
+  const seen = new Set();
+  return array.filter((item) => {
+    const key =
+      typeof item === "object" && item !== null ? (item?.value ?? item?.name ?? item) : item;
+    if (key == null) return false;
+    const keyStr = String(key).toLowerCase();
+    if (keyStr === "") return false;
+    if (seen.has(keyStr)) return false;
+    seen.add(keyStr);
+    return true;
+  });
 };
 
 export const getUserAndOtherAttributes = () => {
@@ -480,4 +510,14 @@ export const getYAxisLabel = (displayKey, currency) => {
     return `${formatted.charAt(0).toUpperCase() + formatted.slice(1)} (%))`;
   }
   return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+};
+
+const COLUMN_CHAR_WIDTH = 8;
+const COLUMN_PADDING_BUFFER = 48;
+
+export const calculateColumnSize = (label) => {
+  if (!label || typeof label !== "string") return 120;
+  if (label.length < 5) return 120;
+  const contentWidth = label.length * COLUMN_CHAR_WIDTH;
+  return Math.round(contentWidth + COLUMN_PADDING_BUFFER);
 };

@@ -6,7 +6,7 @@ export const MultiselectContainer = styled.div`
   background-color: #fafafa;
 `;
 export const Header = styled.div`
-  background-color: ${(props) => (props.type === "dimension" ? "#D7DAEB" : "#B8E8E5")};
+  background-color: #e8eaf6;
   padding: 0.5rem 1rem;
   font-size: 0.9rem;
   font-weight: 600;
@@ -14,7 +14,7 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border: 1px solid #d7daeb;
+  border-bottom: 1px solid #d7daeb;
 `;
 export const SectionContainer = styled.div`
   overflow-y: scroll;
@@ -22,7 +22,6 @@ export const SectionContainer = styled.div`
   background-color: #fafafa;
 `;
 export const Section = styled.div`
-  border-top: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import {
   useReactTable,
   getCoreRowModel,
@@ -7,16 +7,14 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
 } from "@tanstack/react-table";
-import { compareAsc, parse } from "date-fns";
 
-import { EmptyContainer, TableContainer, Thead } from "./styles";
-
+import { EmptyContainer, TableContainer, Thead, TotalRowTr } from "./styles";
 import Th from "../Th";
 import Td from "../Td";
 import EmptyText from "../EmptyText";
 import Loader from "../Loader";
-
-import { DATE_SORT_TYPES } from "../../../constants/ReportsConstants";
+import useInfiniteScroll from "./useInfiniteScroll";
+import { DATA_TABLE_SORTING_FNS } from "../../../utils/sortingHelpers";
 import EmptyStateWithSVG from "../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 const DataTable = ({
@@ -27,7 +25,6 @@ const DataTable = ({
   pageSize = 10,
   pinnedColumns = [],
   className,
-  headerOptionsEnabled = false,
   sortingEnabled = true,
   onPageCountChange,
   onPinnedColumnsChange,
@@ -35,241 +32,226 @@ const DataTable = ({
   tableAdditionalWidth = 0,
   isLoading = false,
   emptyStateWithSVG = false,
+  enableResizing = false,
+  enableInfiniteScroll = false,
+  infiniteScrollThreshold = 100,
+  initialRowsToShow = 25,
+  rowsToLoadOnScroll = 10,
+  showTotalRow = false,
+  onFilteredRowCountChange,
+  columnVisibility,
 }) => {
   const [sorting, setSorting] = useState([]);
+  const [columnPinning, setColumnPinning] = useState({ left: pinnedColumns, right: [] });
+  const tableContainerRef = useRef(null);
+  const pageCountRef = useRef(null);
+  const onPageCountChangeRef = useRef(onPageCountChange);
+  onPageCountChangeRef.current = onPageCountChange;
 
-  const columns = useMemo(() => {
-    if (!!pinnedColumns?.length) {
-      const newCols = cols.map((col) => ({ ...col, isPinned: pinnedColumns.includes(col.id) }));
-      newCols.sort((a, b) => Number(b.isPinned) - Number(a.isPinned));
-      return [...newCols];
-    } else {
-      return cols;
+  useEffect(() => {
+    if (!!pinnedColumns?.length) setColumnPinning({ left: pinnedColumns, right: [] });
+  }, [pinnedColumns]);
+
+  const handleColumnPinningChange = useCallback(
+    (updater) => {
+      setColumnPinning((currentPinning) => {
+        const newPinning = updater instanceof Function ? updater(currentPinning) : updater;
+        onPinnedColumnsChange?.(newPinning.left);
+        return newPinning;
+      });
+    },
+    [onPinnedColumnsChange]
+  );
+
+  const { dataRows, totalRow } = useMemo(() => {
+    if (showTotalRow && data?.length > 1) {
+      return {
+        dataRows: data.slice(0, -1),
+        totalRow: data[data.length - 1],
+      };
     }
-  }, [cols, pinnedColumns]);
+    return { dataRows: data, totalRow: null };
+  }, [data, showTotalRow]);
 
   const table = useReactTable({
-    data,
-    columns,
+    data: dataRows,
+    columns: cols,
+    enableColumnResizing: enableResizing,
     columnResizeMode: "onChange",
+    columnResizeDirection: "ltr",
+    enableMultiSort: true,
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
-    ...(!!onPageCountChange && { getPaginationRowModel: getPaginationRowModel() }),
+    ...(!enableInfiniteScroll && { getPaginationRowModel: getPaginationRowModel() }),
     getSortedRowModel: getSortedRowModel(),
+    sortDescFirst: true,
     state: {
       globalFilter: searchText,
       sorting,
-      pagination: {
-        pageSize: pageSize,
-        pageIndex: page - 1,
-      },
+      columnPinning,
+      ...(columnVisibility != null && { columnVisibility }),
+      ...(!enableInfiniteScroll && {
+        pagination: {
+          pageSize,
+          pageIndex: (page ?? 1) - 1,
+        },
+      }),
     },
     onSortingChange: setSorting,
-    sortingFns: {
-      dateSortingFn: (rowA, rowB, columnId) => {
-        const { key, sortType } = JSON.parse(columnId);
-        if (!sortType) return 0;
-        try {
-          switch (sortType) {
-            case DATE_SORT_TYPES.DAY: {
-              const valueA = parse(rowA.original[key], "MM/dd/yyyy", new Date());
-              const valueB = parse(rowB.original[key], "MM/dd/yyyy", new Date());
-              return compareAsc(valueA, valueB);
-            }
-            case DATE_SORT_TYPES.WEEK: {
-              const valueA = parse(rowA.original[key].split(" - ")[0], "MM/dd/yyyy", new Date());
-              const valueB = parse(rowB.original[key].split(" - ")[0], "MM/dd/yyyy", new Date());
-              return compareAsc(valueA, valueB);
-            }
-            case DATE_SORT_TYPES.MONTH: {
-              const valueA = parse(rowA.original[key], "MMM", new Date());
-              const valueB = parse(rowB.original[key], "MMM", new Date());
-              return compareAsc(valueA, valueB);
-            }
-            default: {
-              return 0;
-            }
-          }
-        } catch (error) {
-          console.error("Error parsing date:", error);
-          return 0;
-        }
-      },
-      withdrawnSortingFn: (rowA, rowB, columnId) => {
-        const rowAStages = JSON.parse(rowA.original["Funnel Stages"]);
-        const rowBStages = JSON.parse(rowB.original["Funnel Stages"]);
-        const exp1 = rowAStages?.["Original Withdrawn"] || 0;
-        const exp2 = rowBStages?.["Original Withdrawn"] || 0;
-        return exp1 - exp2;
-      },
-    },
+    onColumnPinningChange: handleColumnPinningChange,
+    sortingFns: DATA_TABLE_SORTING_FNS,
+    meta: showTotalRow ? { totalRow } : undefined,
   });
 
-  const handleOptionSelect = (id, opt) => {
-    switch (opt.title) {
-      case "Freeze":
-        onPinColumn(id);
-        break;
-      case "Unfreeze":
-        onPinColumn(id, false);
-        break;
-      case "Autosize column":
-        table.resetColumnSizing();
-        break;
-    }
-  };
+  const allRows = table.getRowModel().rows;
 
-  const onPinColumn = (id, isPinned = true) => {
-    const newCols = columns.map((col) => ({
-      ...col,
-      isPinned: col.id === id ? isPinned : !!col.isPinned,
-    }));
-    newCols.sort((a, b) => Number(b.isPinned) - Number(a.isPinned));
-  };
+  const { visibleData: visibleRows } = useInfiniteScroll({
+    data: allRows,
+    enabled: enableInfiniteScroll,
+    containerRef: tableContainerRef,
+    initialRows: initialRowsToShow,
+    rowsPerLoad: rowsToLoadOnScroll,
+    threshold: infiniteScrollThreshold,
+  });
 
-  const getLeftStickyPos = (index, header, type) => {
-    if (index === 0 || !index) return 0;
-    if (type === "cell") {
-      let left = 0;
-      const cells = header.getVisibleCells();
-      for (let i = 0; i < index; i++) {
-        const isPinned = columns[index].isPinned;
-        const size = cells[i].column.getSize();
-        if (isPinned) {
-          left += size - size * 0.11;
-        } else {
-          left += size;
-        }
-      }
-      const ths = [...document.querySelectorAll("th")];
-      let left2 = ths.slice(0, index).reduce((acc, item) => (acc += item.clientWidth), 0);
-      return left2;
-    } else if (type === "header") {
-      let left = 0;
-      const cells = header.headers;
-      for (let i = 0; i < index; i++) {
-        const isPinned = columns[index].isPinned;
-        const size = cells.find((item) => item.index === index).column.getSize();
-        // if (index === 4) {
-        //   console.log({ column: cells[i].column, isPinned, size, columns, index, i, cells })
-        // }
-        left += size;
-        // if (isPinned) {
-        //   left += (size - (size * 0.11))
-        // } else {
-        //   left += size
-        // }
-      }
-      const ths = [...document.querySelectorAll("th")];
-      let left2 = ths.slice(0, index).reduce((acc, item) => (acc += item.clientWidth), 0);
-      if (index < 4) {
-      }
-      return left2;
-    }
-    return 0;
-  };
+  const rows = enableInfiniteScroll ? visibleRows : allRows;
+
+  const filteredRowCount = enableInfiniteScroll
+    ? table.getFilteredRowModel().rows.length
+    : table.getPrePaginationRowModel().rows.length;
 
   useEffect(() => {
-    if (!!page) {
+    if (!enableInfiniteScroll && page != null) {
       table.setPageIndex(page - 1);
     }
-  }, [page]);
+  }, [page, enableInfiniteScroll]);
 
   useEffect(() => {
-    const pageCount = table.getPageCount();
-    if (onPageCountChange) {
-      onPageCountChange(pageCount);
+    if (enableInfiniteScroll || !onPageCountChangeRef.current) return;
+    const count = table.getPageCount();
+    if (count !== pageCountRef.current) {
+      pageCountRef.current = count;
+      onPageCountChangeRef.current?.(count);
     }
-  }, [table.getPageCount()]);
+  }, [table.getPageCount(), enableInfiniteScroll]);
 
   useEffect(() => {
-    const ths = [...document.querySelectorAll("th")];
-    ths.forEach((item, index) => {
-      if (index === 0) {
-        item.style.left = "0px";
-      } else {
-        let left = 0;
-        for (let i = 0; i < index; i++) {
-          left += ths[i].clientWidth;
-        }
-        item.style.left = `${left}px`;
-      }
-    });
-    const trs = [...document.querySelectorAll("tr")];
-    trs.forEach((tr, index) => {
-      const tds = [...tr.querySelectorAll("td")];
-      tds.forEach((item, index) => {
-        if (index === 0) {
-          item.style.left = "0px";
-        } else {
-          let left = 0;
-          for (let i = 0; i < index; i++) {
-            left += tds[i].clientWidth;
-          }
-          item.style.left = `${left}px`;
-        }
-      });
-    });
-  }, [columns, sorting]);
+    onFilteredRowCountChange?.(filteredRowCount);
+  }, [filteredRowCount, onFilteredRowCountChange]);
+
+  const getPinningStyles = (column, isHeader = false) => {
+    const isPinned = column.getIsPinned();
+    if (!isPinned) {
+      return { position: "relative", zIndex: isHeader ? "initial" : 1 };
+    }
+    return {
+      position: "sticky",
+      left: `${column.getStart("left")}px`,
+      zIndex: isHeader ? 4 : 2,
+      boxShadow: column.getIsLastColumn("left") ? "4px 0 8px -2px rgba(0, 0, 0, 0.08)" : undefined,
+    };
+  };
 
   return (
-    <TableContainer className={className || ""} style={tableContainerStyle}>
-      <table
-        {...{
-          style: {
-            border: "none",
-          },
-        }}
-      >
+    <TableContainer ref={tableContainerRef} className={className || ""} style={tableContainerStyle}>
+      <table style={{ width: table.getCenterTotalSize() + tableAdditionalWidth, border: "none" }}>
         <Thead>
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>
               {headerGroup.headers.map((header, index, headers) => (
                 <th
                   key={header.id}
-                  {...{
-                    colSpan: header.colSpan,
-                    style: {
-                      border: "1px solid #EDF2F7",
-                      background: columns[index].backgroundColor,
-                      // left: getLeftStickyPos(index, headerGroup, "header"),
-                      position: columns.find((col) => col.id === header.id).isPinned
-                        ? "sticky"
-                        : "static",
-                      zIndex: columns.find((col) => col.id === header.id).isPinned
-                        ? "4"
-                        : "initial",
-                    },
+                  colSpan={header.colSpan}
+                  style={{
+                    width: header.getSize(),
+                    border: "1px solid #EDF2F7",
+                    borderLeft: "none",
+                    borderRight: index === headers.length - 1 ? "none" : "1px solid #EDF2F7",
+                    background: header.column.columnDef.backgroundColor,
+                    overflow: "visible",
+                    ...getPinningStyles(header.column, true),
                   }}
                 >
                   <Th
                     header={header}
-                    infoText={columns[index].infoText}
+                    infoText={cols[index]?.infoText}
                     isLastHeaderColumn={index === headers.length - 1}
                     render={flexRender}
-                    optionsEnabled={headerOptionsEnabled}
                     sortingEnabled={sortingEnabled}
-                    onOptionSelect={(opt) => handleOptionSelect(header.id, opt)}
-                    isPinned={columns.find((col) => col.id === header.id).isPinned}
+                    isPinned={!!header.column.getIsPinned()}
+                    align={header.column.columnDef.align}
                   />
+                  {enableResizing && (
+                    <div
+                      onDoubleClick={() => header.column.resetSize()}
+                      onMouseDown={header.getResizeHandler()}
+                      onTouchStart={header.getResizeHandler()}
+                      className={`resizer ${table.options.columnResizeDirection || "ltr"} ${header.column.getIsResizing() ? "isResizing" : ""}`}
+                      style={{
+                        transform:
+                          table.options.columnResizeMode === "onEnd" &&
+                          header.column.getIsResizing()
+                            ? `translateX(${(table.options.columnResizeDirection === "rtl" ? -1 : 1) * (table.getState().columnSizingInfo.deltaOffset ?? 0)}px)`
+                            : "",
+                      }}
+                    />
+                  )}
                 </th>
               ))}
             </tr>
           ))}
+          {showTotalRow && totalRow && !searchText && rows.length && !isLoading && (
+            <TotalRowTr>
+              {table.getLeafHeaders().map((header, index, leafHeaders) => {
+                const column = header.column;
+                const { accessorFn, accessorKey } = column.columnDef;
+                const value =
+                  typeof accessorFn === "function"
+                    ? accessorFn(totalRow)
+                    : accessorKey != null
+                      ? totalRow[accessorKey]
+                      : totalRow[column.id];
+                const totalCell = column.columnDef.totalCell;
+                const cellContent = totalCell
+                  ? totalCell({ value, column, table })
+                  : value == null || value === ""
+                    ? "-"
+                    : String(value);
+
+                return (
+                  <Td
+                    key={header.id}
+                    style={{
+                      width: column.getSize(),
+                      border: "1px solid #EDF2F7",
+                      borderLeft: "none",
+                      borderRight: index === leafHeaders.length - 1 ? "none" : "1px solid #EDF2F7",
+                      overflow: "hidden",
+                      ...getPinningStyles(column, false),
+                    }}
+                    isPinned={!!column.getIsPinned()}
+                    isLast={index === leafHeaders.length - 1}
+                  >
+                    {cellContent}
+                  </Td>
+                );
+              })}
+            </TotalRowTr>
+          )}
         </Thead>
         <tbody>
-          {!!isLoading && !table.getRowModel().rows.length && (
+          {isLoading && !rows.length && (
             <tr>
-              <td colSpan={columns.length}>
+              <td colSpan={cols.length}>
                 <EmptyContainer>
                   <Loader size="small" />
                 </EmptyContainer>
               </td>
             </tr>
           )}
-          {!table.getRowModel().rows.length && !isLoading && (
+          {!rows.length && !isLoading && (
             <tr>
-              <td colSpan={columns.length}>
+              <td colSpan={cols.length}>
                 {emptyStateWithSVG ? (
                   <EmptyContainer>
                     <EmptyStateWithSVG />
@@ -282,32 +264,25 @@ const DataTable = ({
               </td>
             </tr>
           )}
-          {!!table.getRowModel().rows.length &&
-            table.getRowModel().rows.map((row) => (
-              <tr key={row.id}>
-                {row.getVisibleCells().map((cell, index, self) => (
-                  <Td
-                    key={cell.id}
-                    {...{
-                      style: {
-                        width: isNaN(cell.column.getSize()) ? "auto" : `${cell.column.getSize()}px`,
-                        position: columns.find((col) => col.id === cell.column.id)?.isPinned
-                          ? "sticky"
-                          : "static",
-                        zIndex: columns.find((col) => col.id === cell.column.id)?.isPinned
-                          ? "2"
-                          : "1",
-                      },
-                      isPinned: columns.find((col) => col.id === cell.column.id)?.isPinned,
-                      isLast: index === self.length - 1,
-                    }}
-                    column={cell.column}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </Td>
-                ))}
-              </tr>
-            ))}
+          {rows.map((row, rowIndex) => (
+            <tr key={row.id}>
+              {row.getVisibleCells().map((cell, index, self) => (
+                <Td
+                  key={cell.id}
+                  style={{
+                    width: cell.column.getSize(),
+                    borderRight: index === self.length - 1 ? "none" : "1px solid #EDF2F7",
+                    overflow: "hidden",
+                    ...getPinningStyles(cell.column, false),
+                  }}
+                  isPinned={!!cell.column.getIsPinned()}
+                  isLast={index === self.length - 1}
+                >
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </Td>
+              ))}
+            </tr>
+          ))}
         </tbody>
       </table>
     </TableContainer>
