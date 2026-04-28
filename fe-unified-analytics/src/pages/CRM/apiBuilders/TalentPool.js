@@ -72,13 +72,13 @@ export const CONFIG = {
   titleAtTop: true,
   metrics: [
     {
-      title: "Total size",
+      title: "Total candidates",
       key: "Total candidates",
       icon: "CRM__totalSize",
       infoText: "Total unique candidate records in your CRM pool. Not affected by the date filter.",
     },
     {
-      title: "Engaged",
+      title: "Engaged candidates",
       key: "Engaged candidates",
       icon: "CRM__active",
       diffKey: "Engaged Diff (%)",
@@ -94,7 +94,7 @@ export const CONFIG = {
         "Unique candidates who submitted an application in the selected period. Measures how well your outreach converts to action.",
     },
     {
-      title: "Outreach",
+      title: "Outreached candidates",
       key: "Outreach candidates",
       icon: "CRM__outreach",
       diffKey: "Outreach Diff (%)",

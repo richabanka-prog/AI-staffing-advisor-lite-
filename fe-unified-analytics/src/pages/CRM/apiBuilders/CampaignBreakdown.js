@@ -2,7 +2,7 @@ import TableWidget from "../../../widgets/common/TableWidget";
 import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "campaignBreakdownSort", localKey: "sortBy" },
+  // { globalKey: "campaignBreakdownSort", localKey: "sortBy" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
 ];
 
@@ -36,8 +36,13 @@ export const buildPayload = ({ filters, advancedFilterOptions = [] }) => {
     ...advancedFilterOptions?.map((item) => item.filter),
   ];
 
+  const excluded = [
+    GLOBAL_FILTER_KEYS.DATE,
+    GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND
+  ]
+
   const filterMap = keys.reduce((acc, key) => {
-    if (filters[key]) {
+    if (filters[key] && !excluded.includes(key)) {
       acc[key] = filters[key];
     }
     return acc;
@@ -88,8 +93,12 @@ export const CONFIG = {
       isTotalLabelMetric: true,
     },
     {
-      title: "Campaign type",
-      key: "Campaign type",
+      title: "Channel",
+      key: "Channel",
+    },
+    {
+      title: "Goal",
+      key: "Goal",
     },
     {
       title: "Audience",
@@ -102,6 +111,7 @@ export const CONFIG = {
       title: "Total audience",
       key: "Total Audience",
       type: "number",
+      infoText: "Total number of participants across all touch points in this campaign. A participant is counted once for every touch point they are included in."
     },
     {
       title: "Deliveries",
@@ -113,6 +123,7 @@ export const CONFIG = {
     {
       title: "Delivery rate",
       key: "Delivery Rate",
+      type: "ratio",
       infoText:
         "Delivered Messages ÷ Total Audience. Share of total outreach attempts that were successfully delivered. A low rate signals list or channel issues.",
     },
@@ -120,21 +131,25 @@ export const CONFIG = {
       title: "Opens",
       key: "Opens",
       type: "number",
+      infoText: "Total number of unique opens. Each recipient is counted once regardless of multiple opens. Indicates message visibility."
     },
     {
       title: "Open rate",
       key: "Open Rate",
+      type: "ratio",
       infoText:
         "Unique Opens ÷ Delivered Messages. Share of delivered messages that were opened. Reflects subject line and preview effectiveness.",
     },
     {
       title: "Clicks",
-      key: "Clicks",
+      key: "Clicked",
       type: "number",
+      infoText: "Total number of unique clicks. Each recipient is counted once regardless of multiple clicks. Indicates engagement with content."
     },
     {
       title: "Click rate",
       key: "Click Rate",
+      type: "ratio",
       infoText:
         "Unique Clicks ÷ Delivered Messages. Share of delivered messages where a participant clicked a link. A low click rate despite high opens signals a content or CTA mismatch.",
     },
@@ -142,10 +157,12 @@ export const CONFIG = {
       title: "Replies",
       key: "Replied",
       type: "number",
+      infoText: "Total number of unique replies. Each recipient is counted once regardless of multiple responses. Indicates direct engagement."
     },
     {
       title: "Reply rate",
       key: "Reply Rate",
+      type: "ratio",
       infoText:
         "Unique Clicks ÷ Delivered Messages. Share of delivered messages where a participant clicked a link. A low click rate despite high opens signals a content or CTA mismatch.",
     },

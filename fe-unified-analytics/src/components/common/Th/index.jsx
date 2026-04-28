@@ -3,10 +3,12 @@ import React from "react";
 import { ThContainer, OptionsContainer, ImageContainer, HeaderContainer } from "./styles";
 
 import Icon from "../Icon";
+import InfoPopup from "../InfoPopup";
 
 const Th = ({
   header,
   align = "left",
+  infoText,
   render,
   isPinned,
   onSort,
@@ -46,6 +48,11 @@ const Th = ({
           {sortingIcon}
         </>
       )}
+      {
+        !!infoText && (
+          <InfoPopup text={infoText} />
+        )
+      }
     </ThContainer>
   );
 };
