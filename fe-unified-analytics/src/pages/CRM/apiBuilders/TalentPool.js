@@ -77,21 +77,21 @@ export const CONFIG = {
     },
     {
       title: "Active",
-      key: "Active candidates",
+      key: "Engaged candidates",
       icon: "CRM__active",
-      diffKey: "Active Diff",
+      diffKey: "Engaged Diff (%)",
     },
     {
       title: "Relevant",
-      key: "Relevant candidates",
+      key: "Applicants",
       icon: "CRM__relevant",
-      diffKey: "Relevant Diff",
+      diffKey: "Applicants Diff (%)",
     },
     {
       title: "Outreach",
       key: "Outreach candidates",
       icon: "CRM__outreach",
-      diffKey: "Outreach Diff",
+      diffKey: "Outreach Diff (%)",
     },
   ],
 };

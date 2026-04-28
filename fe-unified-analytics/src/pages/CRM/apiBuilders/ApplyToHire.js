@@ -70,7 +70,7 @@ export const CONFIG = {
   viewMore: false,
   dataConfig: {
     titleKey: "Application Stage",
-    statKey: "Count",
+    statKey: "Funnel Value",
     dropKey: "Drop from previous stage",
   },
   chartHeight: 240,
