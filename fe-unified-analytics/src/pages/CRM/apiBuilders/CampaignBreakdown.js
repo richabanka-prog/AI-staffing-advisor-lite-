@@ -36,10 +36,7 @@ export const buildPayload = ({ filters, advancedFilterOptions = [] }) => {
     ...advancedFilterOptions?.map((item) => item.filter),
   ];
 
-  const excluded = [
-    GLOBAL_FILTER_KEYS.DATE,
-    GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND
-  ]
+  const excluded = [GLOBAL_FILTER_KEYS.DATE, GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND];
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key] && !excluded.includes(key)) {
@@ -111,7 +108,8 @@ export const CONFIG = {
       title: "Total audience",
       key: "Total Audience",
       type: "number",
-      infoText: "Total number of participants across all touch points in this campaign. A participant is counted once for every touch point they are included in."
+      infoText:
+        "Total number of participants across all touch points in this campaign. A participant is counted once for every touch point they are included in.",
     },
     {
       title: "Deliveries",
@@ -131,7 +129,8 @@ export const CONFIG = {
       title: "Opens",
       key: "Opens",
       type: "number",
-      infoText: "Total number of unique opens. Each recipient is counted once regardless of multiple opens. Indicates message visibility."
+      infoText:
+        "Total number of unique opens. Each recipient is counted once regardless of multiple opens. Indicates message visibility.",
     },
     {
       title: "Open rate",
@@ -144,7 +143,8 @@ export const CONFIG = {
       title: "Clicks",
       key: "Clicked",
       type: "number",
-      infoText: "Total number of unique clicks. Each recipient is counted once regardless of multiple clicks. Indicates engagement with content."
+      infoText:
+        "Total number of unique clicks. Each recipient is counted once regardless of multiple clicks. Indicates engagement with content.",
     },
     {
       title: "Click rate",
@@ -157,7 +157,8 @@ export const CONFIG = {
       title: "Replies",
       key: "Replied",
       type: "number",
-      infoText: "Total number of unique replies. Each recipient is counted once regardless of multiple responses. Indicates direct engagement."
+      infoText:
+        "Total number of unique replies. Each recipient is counted once regardless of multiple responses. Indicates direct engagement.",
     },
     {
       title: "Reply rate",

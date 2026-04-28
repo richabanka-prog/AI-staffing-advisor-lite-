@@ -48,11 +48,7 @@ const Th = ({
           {sortingIcon}
         </>
       )}
-      {
-        !!infoText && (
-          <InfoPopup text={infoText} />
-        )
-      }
+      {!!infoText && <InfoPopup text={infoText} />}
     </ThContainer>
   );
 };
