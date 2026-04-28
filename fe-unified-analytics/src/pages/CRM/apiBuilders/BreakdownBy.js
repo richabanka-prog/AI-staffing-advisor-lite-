@@ -69,7 +69,7 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   showTitle: true,
-  title: "Breakdown by",
+  title: "Breakdown by source",
   labelKey: "Source",
   valueKey: "Candidates",
   filters: [
