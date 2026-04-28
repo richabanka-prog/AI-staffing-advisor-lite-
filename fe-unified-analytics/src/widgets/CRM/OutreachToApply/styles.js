@@ -41,7 +41,9 @@ export const LabelInfoContainer = styled.div`
   gap: 0.2rem;
 
   ${TextContainer} {
-    ${props => props.isLast && `
+    ${(props) =>
+      props.isLast &&
+      `
       left: -7.5rem;
     `}
   }

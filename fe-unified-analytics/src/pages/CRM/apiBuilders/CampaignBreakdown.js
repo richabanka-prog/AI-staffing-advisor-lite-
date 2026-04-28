@@ -78,7 +78,8 @@ export const CONFIG = {
   enableResizing: true,
   searchEnabled: true,
   searchPlaceholder: "Search across columns...",
-  infoText: "This widget is not affected by the date filter. It shows campaign performance across the entire journey, regardless of the selected time range.",
+  infoText:
+    "This widget is not affected by the date filter. It shows campaign performance across the entire journey, regardless of the selected time range.",
   columns: [
     {
       title: "Campaign",
@@ -94,7 +95,8 @@ export const CONFIG = {
       title: "Audience",
       key: "Audience",
       type: "number",
-      infoText: "Total number of unique participants targeted in this campaign. Each participant is counted once regardless of how many touch points they were part of."
+      infoText:
+        "Total number of unique participants targeted in this campaign. Each participant is counted once regardless of how many touch points they were part of.",
     },
     {
       title: "Total audience",
@@ -105,12 +107,14 @@ export const CONFIG = {
       title: "Deliveries",
       key: "Delivered",
       type: "number",
-      infoText: "Total number of outreach messages successfully delivered. Monitor for drops that may signal list quality or technical issues."
+      infoText:
+        "Total number of outreach messages successfully delivered. Monitor for drops that may signal list quality or technical issues.",
     },
     {
       title: "Delivery rate",
       key: "Delivery Rate",
-      infoText: "Delivered Messages ÷ Total Audience. Share of total outreach attempts that were successfully delivered. A low rate signals list or channel issues."
+      infoText:
+        "Delivered Messages ÷ Total Audience. Share of total outreach attempts that were successfully delivered. A low rate signals list or channel issues.",
     },
     {
       title: "Opens",
@@ -120,7 +124,8 @@ export const CONFIG = {
     {
       title: "Open rate",
       key: "Open Rate",
-      infoText: "Unique Opens ÷ Delivered Messages. Share of delivered messages that were opened. Reflects subject line and preview effectiveness."
+      infoText:
+        "Unique Opens ÷ Delivered Messages. Share of delivered messages that were opened. Reflects subject line and preview effectiveness.",
     },
     {
       title: "Clicks",
@@ -130,7 +135,8 @@ export const CONFIG = {
     {
       title: "Click rate",
       key: "Click Rate",
-      infoText: "Unique Clicks ÷ Delivered Messages. Share of delivered messages where a participant clicked a link. A low click rate despite high opens signals a content or CTA mismatch."
+      infoText:
+        "Unique Clicks ÷ Delivered Messages. Share of delivered messages where a participant clicked a link. A low click rate despite high opens signals a content or CTA mismatch.",
     },
     {
       title: "Replies",
@@ -140,7 +146,8 @@ export const CONFIG = {
     {
       title: "Reply rate",
       key: "Reply Rate",
-      infoText: "Unique Clicks ÷ Delivered Messages. Share of delivered messages where a participant clicked a link. A low click rate despite high opens signals a content or CTA mismatch."
+      infoText:
+        "Unique Clicks ÷ Delivered Messages. Share of delivered messages where a participant clicked a link. A low click rate despite high opens signals a content or CTA mismatch.",
     },
   ],
   filterTargets: [

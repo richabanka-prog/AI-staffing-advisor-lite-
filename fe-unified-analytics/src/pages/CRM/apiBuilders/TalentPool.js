@@ -75,28 +75,31 @@ export const CONFIG = {
       title: "Total size",
       key: "Total candidates",
       icon: "CRM__totalSize",
-      infoText: "Total unique candidate records in your CRM pool. Not affected by the date filter."
+      infoText: "Total unique candidate records in your CRM pool. Not affected by the date filter.",
     },
     {
       title: "Engaged",
       key: "Engaged candidates",
       icon: "CRM__active",
       diffKey: "Engaged Diff (%)",
-      infoText: "Unique candidates who opened or clicked an outreach message in the selected period. Signals warm, interested talent."
+      infoText:
+        "Unique candidates who opened or clicked an outreach message in the selected period. Signals warm, interested talent.",
     },
     {
       title: "Applicants",
       key: "Applicants",
       icon: "CRM__relevant",
       diffKey: "Applicants Diff (%)",
-      infoText: "Unique candidates who submitted an application in the selected period. Measures how well your outreach converts to action."
+      infoText:
+        "Unique candidates who submitted an application in the selected period. Measures how well your outreach converts to action.",
     },
     {
       title: "Outreach",
       key: "Outreach candidates",
       icon: "CRM__outreach",
       diffKey: "Outreach Diff (%)",
-      infoText: "Unique candidates who received at least one delivered outreach message. Measures your campaign's active reach."
+      infoText:
+        "Unique candidates who received at least one delivered outreach message. Measures your campaign's active reach.",
     },
   ],
 };
