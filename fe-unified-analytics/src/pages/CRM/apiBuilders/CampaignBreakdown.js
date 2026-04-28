@@ -165,7 +165,7 @@ export const CONFIG = {
       key: "Reply Rate",
       type: "ratio",
       infoText:
-        "Unique Clicks ÷ Delivered Messages. Share of delivered messages where a participant clicked a link. A low click rate despite high opens signals a content or CTA mismatch.",
+        "Unique Replies ÷ Delivered Messages. Share of delivered messages that received a direct reply. A high reply rate indicates strong participant intent.",
     },
   ],
   filterTargets: [
