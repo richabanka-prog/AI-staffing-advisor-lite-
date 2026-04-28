@@ -567,7 +567,7 @@ export const CAREER_SITE_DIMENSION_GROUPS = [
   {
     title: "Content",
     options: [
-      { name: "Page name", key: "Page Name" },
+      { name: "Page name", key: "Page name" },
       { name: "Website ID", key: "Website ID" },
       { name: "Page URL", type: "url", key: "Page URL", size: 450 },
     ],

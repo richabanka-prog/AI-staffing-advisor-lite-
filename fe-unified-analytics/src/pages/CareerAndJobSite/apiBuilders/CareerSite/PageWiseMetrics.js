@@ -81,7 +81,7 @@ export const CONFIG = {
   columns: [
     {
       title: "Page",
-      key: "Page Name",
+      key: "Page name",
       isTotalLabelMetric: true,
     },
     {
