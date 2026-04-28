@@ -8,7 +8,7 @@ export const CopilotPromptsContainer = styled.div`
 
 export const List = styled.div`
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   overflow-x: auto;

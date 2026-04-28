@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef, useMemo, useCallback } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useSearchParams, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { ChatBot } from "@joveo/fe-analytics-chatbot";
+import { ChatBot } from "fe-analytics-chatbot";
 
 import { PagesContainer, EmptyContainer, Body } from "./styles";
 
