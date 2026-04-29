@@ -462,8 +462,17 @@ const Pages = () => {
             onCopilotQuery={(query) => {
               setCopilotQuery(query);
               toggleChatbot(true);
-              setTimeout(() => {
-                setCopilotQuery("");
+              const interval = setInterval(() => {
+                const consentedEmails = JSON.parse(
+                  getItemFromLocalStorage(LOCAL_STORAGE_KEYS.CONSENTED_EMAILS) || "[]"
+                );
+                const isConsented = consentedEmails?.includes(
+                  getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL)
+                );
+                if (isConsented) {
+                  clearInterval(interval);
+                  setCopilotQuery("");
+                }
               }, 5000);
             }}
           />
