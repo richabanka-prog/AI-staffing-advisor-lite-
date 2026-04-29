@@ -272,7 +272,9 @@ const PredictiveAnalytics = () => {
   }, [JSON.stringify(suggestions), JSON.stringify(analyticsAdvancedFilters)]);
 
   useEffect(() => {
-    const tab = TABS.find((tab) => tab.route === window.location.pathname.split("/").pop());
+    const currentRoute = window.location.pathname.split("/").pop();
+    const tab =
+      TABS.find((t) => t.route === currentRoute) || DEMO_TABS.find((t) => t.route === currentRoute);
     if (tab) {
       setActiveTab(tab);
     }
