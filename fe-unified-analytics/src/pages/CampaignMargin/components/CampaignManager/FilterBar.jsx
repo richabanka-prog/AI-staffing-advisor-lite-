@@ -27,7 +27,7 @@ export function FilterBar({ campaigns, filters, onFiltersChange }) {
   }, [campaigns]);
 
   return (
-    <div className="z-5 space-y-4 border-b border-filter-border bg-filter-bg p-6">
+    <div className="space-y-4 border-b border-filter-border bg-filter-bg p-6">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-6">
         {/* Segment Filters */}
         {[1, 2, 3, 4, 5].map((segmentNum) => (

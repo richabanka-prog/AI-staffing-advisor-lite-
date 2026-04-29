@@ -5,7 +5,7 @@ export function BulkActionBar({ selectedCount, onSetMargin }) {
   if (selectedCount === 0) return null;
 
   return (
-    <div className="fixed bottom-6 left-1/2 z-20 -translate-x-1/2 transform">
+    <div className="fixed bottom-6 left-1/2 z-10 -translate-x-1/2">
       <div className="flex items-center space-x-4 rounded-lg border border-border bg-card px-6 py-3 shadow-lg">
         <span className="text-sm font-medium text-foreground">
           {selectedCount} campaign{selectedCount !== 1 ? "s" : ""} selected
