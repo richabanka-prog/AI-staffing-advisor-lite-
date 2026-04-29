@@ -72,6 +72,8 @@
     "highcharts": "^11.3.0",
     "highcharts-react-official": "^3.2.0",
     "input-otp": "^1.2.4",
+    "jspdf": "^3.0.4",
+    "jspdf-autotable": "^5.0.7",
     "lottie-react": "^2.4.1",
     "lucide-react": "0.563.0",
     "mixpanel-browser": "^2.49.0",
