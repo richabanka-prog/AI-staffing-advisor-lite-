@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Calendar } from "lucide-react";
+/* eslint-disable react/prop-types -- campaign add modal; props from parent */
+import { useState, useEffect, useRef } from "react";
 import {
   Dialog,
   DialogContent,
@@ -10,77 +10,97 @@ import {
 import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
 import { Label } from "../../components/ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/popover";
-import { Calendar as CalendarComponent } from "../../components/ui/calendar";
 import { format } from "date-fns";
+import { validateCampaignNameClientSegment } from "../../campaignNameValidators";
+import { MarginRowsEditor } from "./MarginRowsEditor";
+import { createEmptyDraftRow, draftRowsToApiMargins } from "./marginRowsDraftUtils";
+import { validateMarginsTimeline } from "./marginTimelineValidation";
 
-export function AddCampaignModal({ open, onOpenChange, onSave, clientId }) {
+function initialMarginRows() {
+  return [
+    createEmptyDraftRow({
+      value: "",
+      startDate: format(new Date(), "yyyy-MM-dd"),
+      endDate: "",
+    }),
+  ];
+}
+
+export function AddCampaignModal({ open, onOpenChange, onSave, clientId, expectedClientName }) {
   const [campaignName, setCampaignName] = useState("");
-  const [marginPct, setMarginPct] = useState("");
-  const [effectiveDate, setEffectiveDate] = useState(new Date());
+  const [marginRows, setMarginRows] = useState(initialMarginRows);
   const [errors, setErrors] = useState({});
+  const [timelineMessages, setTimelineMessages] = useState([]);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (open && !wasOpenRef.current) {
+      setCampaignName("");
+      setMarginRows(initialMarginRows());
+      setErrors({});
+      setTimelineMessages([]);
+    }
+    wasOpenRef.current = open;
+  }, [open]);
 
   const validateForm = () => {
     const newErrors = {};
-
-    // Validate campaign name
-    if (!campaignName.trim()) {
+    const trimmedName = campaignName.trim();
+    if (!trimmedName) {
       newErrors.name = "Please enter a campaign name";
+    } else {
+      const segmentErr = validateCampaignNameClientSegment(trimmedName, expectedClientName);
+      if (segmentErr) {
+        newErrors.name = segmentErr;
+      }
     }
-
-    // Validate margin percentage
-    const margin = parseFloat(marginPct);
-    if (!marginPct || isNaN(margin) || margin < 0 || margin > 100) {
-      newErrors.margin = "Please enter a valid margin between 0 and 100";
-    }
-
-    // Validate effective date
-    if (!effectiveDate) {
-      newErrors.date = "Please select an effective date";
-    }
-
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const handleSave = () => {
+    setTimelineMessages([]);
     if (!validateForm()) return;
 
-    const margin = parseFloat(marginPct);
-    const dateStr = format(effectiveDate, "yyyy-MM-dd");
+    const { ok, messages } = validateMarginsTimeline(marginRows);
+    if (!ok) {
+      setTimelineMessages(messages);
+      return;
+    }
 
     onSave({
-      campaign: campaignName.trim(),
-      margin: margin,
-      effective_date: dateStr,
-      clientId: clientId,
+      clientId,
+      campaigns: [
+        {
+          campaign: campaignName.trim(),
+          margins: draftRowsToApiMargins(marginRows),
+        },
+      ],
     });
 
-    // Reset form
     setCampaignName("");
-    setMarginPct("");
-    setEffectiveDate(new Date());
+    setMarginRows(initialMarginRows());
     setErrors({});
+    setTimelineMessages([]);
     onOpenChange(false);
   };
 
   const handleCancel = () => {
     setCampaignName("");
-    setMarginPct("");
-    setEffectiveDate(new Date());
+    setMarginRows(initialMarginRows());
     setErrors({});
+    setTimelineMessages([]);
     onOpenChange(false);
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg border border-border bg-card">
+      <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto border border-border bg-card">
         <DialogHeader>
           <DialogTitle className="text-foreground">Add New Campaign</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4">
-          {/* Campaign Name */}
           <div className="space-y-2">
             <Label htmlFor="campaign-name" className="text-sm font-medium text-foreground">
               Campaign Name <span className="text-destructive">*</span>
@@ -94,55 +114,42 @@ export function AddCampaignModal({ open, onOpenChange, onSave, clientId }) {
               className={`bg-background ${errors.name ? "border-destructive" : ""}`}
             />
             {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
+            {expectedClientName ? (
+              <p className="text-xs text-muted-foreground">
+                The 3rd <code className="rounded bg-muted px-1">|</code>-separated block must be:{" "}
+                <span className="font-medium text-foreground">{expectedClientName}</span>
+              </p>
+            ) : (
+              <p className="text-xs text-muted-foreground">
+                Use at least three segments separated by{" "}
+                <code className="rounded bg-muted px-1">|</code>; the 3rd must match the selected
+                client name.
+              </p>
+            )}
           </div>
 
-          {/* Form Inputs */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="margin" className="text-sm font-medium text-foreground">
-                Margin % <span className="text-destructive">*</span>
-              </Label>
-              <Input
-                id="margin"
-                type="number"
-                step="0.1"
-                min="0"
-                max="100"
-                placeholder="e.g. 15.5"
-                value={marginPct}
-                onChange={(e) => setMarginPct(e.target.value)}
-                className={`bg-background ${errors.margin ? "border-destructive" : ""}`}
-              />
-              {errors.margin && <p className="text-sm text-destructive">{errors.margin}</p>}
-            </div>
-
-            <div className="space-y-2">
-              <Label className="text-sm font-medium text-foreground">
-                Effective Date <span className="text-destructive">*</span>
-              </Label>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className={`w-full justify-start bg-background ${errors.date ? "border-destructive" : ""}`}
-                  >
-                    <Calendar className="mr-2 h-4 w-4" />
-                    {effectiveDate ? format(effectiveDate, "PPP") : "Pick a date"}
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                  <CalendarComponent
-                    mode="single"
-                    selected={effectiveDate}
-                    onSelect={(date) => date && setEffectiveDate(date)}
-                    initialFocus
-                    className="pointer-events-auto rounded-md border"
-                  />
-                </PopoverContent>
-              </Popover>
-              {errors.date && <p className="text-sm text-destructive">{errors.date}</p>}
-            </div>
+          <div className="space-y-2">
+            <Label className="text-sm font-medium text-foreground">Margins</Label>
+            <p className="text-xs text-muted-foreground">
+              Add one or more margin periods. Same rules as bulk update: exclusive end date, gaps
+              allowed (default margin), at most one open-ended row (latest start).
+            </p>
+            <MarginRowsEditor margins={marginRows} onChange={setMarginRows} />
           </div>
+
+          {timelineMessages.length > 0 && (
+            <div
+              className="rounded-md border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+              role="alert"
+            >
+              <p className="font-medium text-foreground">Fix margins and try again:</p>
+              <ul className="mt-1 list-inside list-disc">
+                {timelineMessages.map((m, i) => (
+                  <li key={i}>{m}</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         <DialogFooter className="space-x-2">

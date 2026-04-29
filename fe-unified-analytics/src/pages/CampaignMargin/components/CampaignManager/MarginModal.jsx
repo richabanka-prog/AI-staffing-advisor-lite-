@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { AlertTriangle, Calendar } from "lucide-react";
+/* eslint-disable react/prop-types -- campaign margin modal; props shaped by parent */
+import { useState, useEffect, useCallback, useRef } from "react";
 import {
   Dialog,
   DialogContent,
@@ -8,184 +8,274 @@ import {
   DialogFooter,
 } from "../../components/ui/dialog";
 import { Button } from "../../components/ui/button";
-import { Input } from "../../components/ui/input";
 import { Label } from "../../components/ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/popover";
-import { Calendar as CalendarComponent } from "../../components/ui/calendar";
 import { format } from "date-fns";
+import { MarginRowsEditor } from "./MarginRowsEditor";
+import {
+  marginsToDraftRows,
+  createEmptyDraftRow,
+  draftRowsToApiMargins,
+  cloneDraftRows,
+  appendChainedMarginSegments,
+} from "./marginRowsDraftUtils";
+import { validateMarginsTimeline } from "./marginTimelineValidation";
+
+function buildInitialDrafts(selectedCampaigns) {
+  /** @type {Record<string, { margins: ReturnType<typeof marginsToDraftRows> }>} */
+  const out = {};
+  for (const c of selectedCampaigns) {
+    let margins = marginsToDraftRows(c.margins);
+    if (margins.length === 0) {
+      margins = [
+        createEmptyDraftRow({
+          value:
+            c.currentMargin != null && c.currentMargin !== undefined ? String(c.currentMargin) : "",
+          startDate: format(new Date(), "yyyy-MM-dd"),
+          endDate: "",
+        }),
+      ];
+    }
+    out[c.campaign] = { margins };
+  }
+  return out;
+}
+
+function makeTemplateSeed() {
+  return [
+    createEmptyDraftRow({
+      startDate: format(new Date(), "yyyy-MM-dd"),
+      endDate: "",
+      value: "",
+    }),
+  ];
+}
 
 export function MarginModal({ open, onOpenChange, selectedCampaigns, onSave }) {
-  const [marginPct, setMarginPct] = useState("");
-  const [effectiveDate, setEffectiveDate] = useState(new Date());
-  const [errors, setErrors] = useState({});
+  const [drafts, setDrafts] = useState({});
+  const [templateRows, setTemplateRows] = useState(() => makeTemplateSeed());
+  const [bulkApplyError, setBulkApplyError] = useState("");
+  /** @type {[Array<{ campaign: string, messages: string[] }>, Function]} */
+  const [validationErrors, setValidationErrors] = useState([]);
+  const wasOpenRef = useRef(false);
+  const draftsRef = useRef(drafts);
 
-  const validateForm = () => {
-    const newErrors = {};
+  draftsRef.current = drafts;
 
-    // Validate margin percentage
-    const margin = parseFloat(marginPct);
-    if (!marginPct || isNaN(margin) || margin < 0 || margin > 100) {
-      newErrors.margin = "Please enter a valid margin between 0 and 100";
+  useEffect(() => {
+    if (open && !wasOpenRef.current) {
+      setDrafts(buildInitialDrafts(selectedCampaigns));
+      setTemplateRows(makeTemplateSeed());
+      setValidationErrors([]);
+      setBulkApplyError("");
     }
+    wasOpenRef.current = open;
+  }, [open, selectedCampaigns]);
 
-    // Validate effective date
-    if (!effectiveDate) {
-      newErrors.date = "Please select an effective date";
+  const setCampaignMargins = useCallback((campaignKey, margins) => {
+    setDrafts((prev) => ({
+      ...prev,
+      [campaignKey]: { margins },
+    }));
+  }, []);
+
+  const handleReplaceAllFromTemplate = useCallback(() => {
+    const { ok, messages } = validateMarginsTimeline(templateRows);
+    if (!ok) {
+      setBulkApplyError(messages.join(" "));
+      return;
     }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const getConflictWarnings = () => {
-    const effectiveDateStr = format(effectiveDate, "yyyy-MM-dd");
-
-    return selectedCampaigns.filter((campaign) => {
-      if (!campaign?.margins) return false;
-      return campaign?.margins.some((margin) => {
-        const startDate = new Date(margin.startDate);
-        const startDateStr = format(startDate, "yyyy-MM-dd");
-        return startDateStr >= effectiveDateStr;
-      });
+    setDrafts((prev) => {
+      const next = { ...prev };
+      for (const c of selectedCampaigns) {
+        next[c.campaign] = { margins: cloneDraftRows(templateRows) };
+      }
+      return next;
     });
-  };
+    setBulkApplyError("");
+    setValidationErrors([]);
+  }, [selectedCampaigns, templateRows]);
+
+  const handleAppendTemplateToAll = useCallback(() => {
+    const t = validateMarginsTimeline(templateRows);
+    if (!t.ok) {
+      setBulkApplyError(t.messages.join(" "));
+      return;
+    }
+
+    const prev = draftsRef.current;
+    const failures = [];
+    const next = { ...prev };
+
+    for (const c of selectedCampaigns) {
+      const existing = prev[c.campaign]?.margins ?? [];
+      const merged = appendChainedMarginSegments(existing, templateRows);
+      const v = validateMarginsTimeline(merged);
+      if (!v.ok) {
+        failures.push({ campaign: c.campaign, messages: v.messages });
+      } else {
+        next[c.campaign] = { margins: merged };
+      }
+    }
+
+    if (failures.length > 0) {
+      setValidationErrors(failures);
+      setBulkApplyError(
+        `Could not append for ${failures.length} campaign(s). Adjust template dates or fix per-campaign timelines.`
+      );
+      return;
+    }
+
+    setDrafts(next);
+    setValidationErrors([]);
+    setBulkApplyError("");
+  }, [selectedCampaigns, templateRows]);
 
   const handleSave = () => {
-    if (!validateForm()) return;
+    const campaignsPayload = [];
+    const errorsByCampaign = [];
 
-    const margin = parseFloat(marginPct);
-    const dateStr = format(effectiveDate, "yyyy-MM-dd");
-    const campaigns = selectedCampaigns.map((campaign) => campaign.campaign);
+    for (const c of selectedCampaigns) {
+      const entry = drafts[c.campaign];
+      const rows = entry?.margins ?? [];
+      const { ok, messages } = validateMarginsTimeline(rows);
+      if (!ok) {
+        errorsByCampaign.push({ campaign: c.campaign, messages });
+        continue;
+      }
+      campaignsPayload.push({
+        campaign: c.campaign,
+        margins: draftRowsToApiMargins(rows),
+      });
+    }
 
-    onSave({
-      campaigns,
-      margin,
-      effective_date: dateStr,
-    });
+    if (errorsByCampaign.length > 0) {
+      setValidationErrors(errorsByCampaign);
+      return;
+    }
 
-    // Reset form
-    setMarginPct("");
-    setEffectiveDate(new Date());
-    setErrors({});
+    setValidationErrors([]);
+    onSave({ campaigns: campaignsPayload });
     onOpenChange(false);
   };
 
   const handleCancel = () => {
-    setMarginPct("");
-    setEffectiveDate(new Date());
-    setErrors({});
+    setValidationErrors([]);
+    setBulkApplyError("");
     onOpenChange(false);
   };
 
-  const conflictCampaigns = getConflictWarnings();
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl border border-border bg-card">
+      <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto border border-border bg-card">
         <DialogHeader>
-          <DialogTitle className="text-foreground">Set / Update Margin</DialogTitle>
+          <DialogTitle className="text-foreground">Set / Update Margins</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-6">
-          {/* Form Inputs */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="margin" className="text-sm font-medium text-foreground">
-                Margin % <span className="text-destructive">*</span>
-              </Label>
-              <Input
-                id="margin"
-                type="number"
-                step="0.1"
-                min="0"
-                max="100"
-                placeholder="e.g. 15.5"
-                value={marginPct}
-                onChange={(e) => setMarginPct(e.target.value)}
-                className={`bg-background ${errors.margin ? "border-destructive" : ""}`}
-              />
-              {errors.margin && <p className="text-sm text-destructive">{errors.margin}</p>}
-            </div>
+          <p className="text-sm text-muted-foreground">
+            Edit margin history per campaign. Save sends the full margin list for each selected
+            campaign.
+          </p>
 
-            <div className="space-y-2">
+          <div className="space-y-3 rounded-md border border-border bg-muted/30 p-3">
+            <div className="space-y-1">
               <Label className="text-sm font-medium text-foreground">
-                Effective Date <span className="text-destructive">*</span>
+                Template (all selected campaigns)
               </Label>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className={`w-full justify-start bg-background ${errors.date ? "border-destructive" : ""}`}
-                  >
-                    <Calendar className="mr-2 h-4 w-4" />
-                    {effectiveDate ? format(effectiveDate, "PPP") : "Pick a date"}
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                  <CalendarComponent
-                    mode="single"
-                    selected={effectiveDate}
-                    onSelect={(date) => date && setEffectiveDate(date)}
-                    initialFocus
-                    className="pointer-events-auto rounded-md border"
-                  />
-                </PopoverContent>
-              </Popover>
-              {errors.date && <p className="text-sm text-destructive">{errors.date}</p>}
+              <p className="text-xs text-muted-foreground">
+                <span className="font-medium text-foreground">Replace all</span> overwrites each
+                campaign&apos;s rows with this template.{" "}
+                <span className="font-medium text-foreground">Append to all</span> uses the{" "}
+                <span className="font-medium text-foreground">
+                  first template row&apos;s start date
+                </span>{" "}
+                as the bridge: existing rows starting on or after that date are removed, the last
+                kept row&apos;s end date is set to that start, then all template rows are appended
+                (half-open <code className="rounded bg-muted px-0.5">[start, end)</code>).
+              </p>
             </div>
+            <MarginRowsEditor margins={templateRows} onChange={setTemplateRows} />
+            <div className="flex flex-wrap gap-2">
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={handleReplaceAllFromTemplate}
+              >
+                Replace all with template
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={handleAppendTemplateToAll}
+              >
+                Append template to all
+              </Button>
+            </div>
+            {bulkApplyError ? (
+              <p className="text-sm text-destructive" role="alert">
+                {bulkApplyError}
+              </p>
+            ) : null}
           </div>
 
-          {/* Campaign Preview */}
+          {validationErrors.length > 0 && (
+            <div
+              className="rounded-md border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm"
+              role="alert"
+            >
+              <p className="font-medium text-foreground">Fix the following and try again:</p>
+              <div className="mt-2 space-y-2">
+                {validationErrors.map(({ campaign, messages }) => (
+                  <div key={campaign}>
+                    <p className="break-words font-medium text-foreground">{campaign}</p>
+                    <ul className="mt-1 list-inside list-disc text-destructive">
+                      {messages.map((m, i) => (
+                        <li key={i}>{m}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="space-y-3">
             <Label className="text-sm font-medium text-foreground">
-              Selected Campaigns ({selectedCampaigns.length})
+              Selected campaigns ({selectedCampaigns.length})
             </Label>
-            <div className="max-h-64 space-y-2 overflow-y-auto rounded-md border border-border bg-muted/30 p-3">
+            <div className="max-h-[min(42vh,22rem)] space-y-4 overflow-y-auto rounded-md border border-border bg-muted/30 p-3">
               {selectedCampaigns.map((campaign) => {
-                const currentMargin = campaign?.currentMargin;
-                const hasConflict = conflictCampaigns.includes(campaign);
+                const currentMargin = campaign?.currentMargin ?? null;
+                const block = drafts[campaign.campaign];
+                const rows = block?.margins ?? [];
 
                 return (
                   <div
                     key={campaign.campaign}
-                    className={`flex items-center justify-between gap-2 rounded border p-2 ${
-                      hasConflict ? "border-warning bg-warning/10" : "border-border bg-background"
-                    }`}
+                    className="space-y-2 rounded border border-border bg-background p-3"
                   >
-                    <div className="flex-1">
-                      <div className="flex items-center space-x-2">
-                        {hasConflict && <AlertTriangle className="h-4 w-4 text-warning" />}
-                        <span className="text-sm font-medium text-foreground">
-                          {campaign.campaign}
-                        </span>
+                    <div className="space-y-1">
+                      <span className="break-words text-sm font-medium text-foreground">
+                        {campaign.campaign}
+                      </span>
+                      <div className="text-xs text-muted-foreground">
+                        Current (from API):{" "}
+                        {currentMargin !== null && currentMargin !== undefined
+                          ? `${currentMargin}%`
+                          : "—"}
                       </div>
                     </div>
-                    <div className="text-sm text-muted-foreground">
-                      Current: {currentMargin ? `${currentMargin}%` : "—"}
-                    </div>
+                    <MarginRowsEditor
+                      margins={rows}
+                      onChange={(next) => setCampaignMargins(campaign.campaign, next)}
+                    />
                   </div>
                 );
               })}
             </div>
           </div>
-
-          {/* Conflict Warning */}
-          {conflictCampaigns.length > 0 && (
-            <div className="rounded-md border border-warning bg-warning/10 p-4">
-              <div className="flex items-start space-x-2">
-                <AlertTriangle className="mt-0.5 h-5 w-5 text-warning" />
-                <div className="space-y-1">
-                  <p className="text-sm font-medium text-foreground/80">Margin Override Warning</p>
-                  <p className="text-sm text-muted-foreground">
-                    {conflictCampaigns.length} campaign{conflictCampaigns.length !== 1 ? "s" : ""}{" "}
-                    already have margin{conflictCampaigns.length !== 1 ? "s" : ""} set on or after
-                    the chosen effective date. Saving will create a new margin version and supersede
-                    later calculations.
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
 
         <DialogFooter className="space-x-2">
@@ -196,7 +286,7 @@ export function MarginModal({ open, onOpenChange, selectedCampaigns, onSave }) {
             onClick={handleSave}
             className="bg-primary text-primary-foreground hover:bg-primary-hover"
           >
-            Save Margin
+            Save margins
           </Button>
         </DialogFooter>
       </DialogContent>
