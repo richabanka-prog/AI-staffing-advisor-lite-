@@ -321,9 +321,7 @@ export const Programmatic = ({ onCopilotOpen, onCopilotQuery }) => {
         JSON.parse(getItemFromLocalStorage(LOCAL_STORAGE_KEYS.SEEN_COPILOT_PROMO) || "{}") || {};
       return !Object.keys(seenCopilotPromo)?.length || !seenCopilotPromo.seen;
     })();
-    const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
-    const showInsights =
-      !!permissions?.includes(PERMISSIONS.INSIGHTS_FEATURE) && email?.endsWith("@joveo.com");
+    const showInsights = !!permissions?.includes(PERMISSIONS.INSIGHTS_FEATURE);
     if (canShowCopilotPromo && !!showInsights) {
       toggleCopilotPromo(true);
     }
