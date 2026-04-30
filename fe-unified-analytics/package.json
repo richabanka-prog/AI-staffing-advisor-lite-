@@ -24,7 +24,7 @@
     "@hello-pangea/dnd": "^18.0.1",
     "@hookform/resolvers": "^3.9.0",
     "@joveo/react-iris": "0.6.92",
-    "@joveo/fe-analytics-chatbot": "1.0.12",
+    "@joveo/fe-analytics-chatbot": "1.0.13",
     "@looker/embed-sdk": "^1.8.0",
     "@mui/icons-material": "^5.14.16",
     "@mui/material": "^5.14.16",
