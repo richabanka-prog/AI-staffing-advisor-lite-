@@ -10,28 +10,24 @@ import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const PROMPTS = {
   [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: [
-    "How did my performance change this week across clients?",
-    "Which clients are performing best this period?",
-    // "How is spend tracking across my clients this period?",
-    "Which clients have seen the biggest drop in applications?",
+    "How did my clients perform this week?",
+    "Which clients are driving the most applications?",
+    "Which clients have the lowest click to apply conversion?",
   ],
   [GLOBAL_FILTER_KEYS.CLIENT_ID]: [
-    "How did my performance change this week?",
-    "What's working best in my current campaigns?",
-    // "How is my spend tracking against my budget?",
-    "Where is my spend not converting to applications?",
+    "How did my hiring funnel perform this week?",
+    "Which campaigns are driving the most applications?",
+    "Where am I seeing the biggest drop in conversions?",
   ],
   [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: [
     "How did this campaign perform this week?",
-    "Which job groups are driving the most applications in this campaign?",
-    // "Is this campaign pacing within budget?",
-    "Which job groups in this campaign need attention?",
+    "Which job groups have the best conversion in this campaign?",
+    "Which job groups are underperforming this week?",
   ],
   [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: [
-    "How is this job group performing this week?",
-    "Which jobs are giving the best ROI?",
-    // "How much of my budget is this job group consuming?",
-    "Why are applications dropping for this job group?",
+    "How did this job group perform this week?",
+    "Which jobs are getting the most applications?",
+    "Which jobs have the highest cost per application?",
   ],
 };
 
