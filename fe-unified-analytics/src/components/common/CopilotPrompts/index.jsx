@@ -40,7 +40,7 @@ const CopilotPrompts = ({ onPromptClick }) => {
 
   const prompts = useMemo(() => {
     if (!!globalFilters[GLOBAL_FILTER_KEYS.JOB_GROUP_ID]) {
-      return PROMPTS[GLOBAL_FILTER_KEYS.JOB_GROUP_ID];
+      return [];
     } else if (!!globalFilters[GLOBAL_FILTER_KEYS.CAMPAIGN_ID]) {
       return PROMPTS[GLOBAL_FILTER_KEYS.CAMPAIGN_ID];
     } else if (!!globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID]) {
@@ -49,6 +49,8 @@ const CopilotPrompts = ({ onPromptClick }) => {
       return PROMPTS[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID];
     }
   }, [globalFilters]);
+
+  if (!prompts.length) return null;
 
   return (
     <CopilotPromptsContainer>
