@@ -105,9 +105,10 @@ const OutreachToApplyWidget = ({ data, config, filters, onFilterChange, onDownlo
 
   useEffect(() => {
     if (!!campaignList?.length) {
-      setSelectedCampaign((sel) => sel || campaignList?.[0]?.key);
+      const selected = campaignList?.find((item) => item?.key === filters?.campaign);
+      setSelectedCampaign(selected?.key || campaignList?.[0]?.key);
     }
-  }, [campaignList]);
+  }, [campaignList, filters]);
 
   useEffect(() => {
     setCampaignList(parseCampaigns(filters?.campaigns));
