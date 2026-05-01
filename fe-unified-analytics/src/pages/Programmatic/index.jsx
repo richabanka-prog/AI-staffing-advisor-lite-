@@ -321,8 +321,7 @@ export const Programmatic = ({ onCopilotOpen, onCopilotQuery }) => {
         JSON.parse(getItemFromLocalStorage(LOCAL_STORAGE_KEYS.SEEN_COPILOT_PROMO) || "{}") || {};
       return !Object.keys(seenCopilotPromo)?.length || !seenCopilotPromo.seen;
     })();
-    const showInsights = !!permissions?.includes(PERMISSIONS.INSIGHTS_FEATURE);
-    if (canShowCopilotPromo && !!showInsights) {
+    if (canShowCopilotPromo) {
       toggleCopilotPromo(true);
     }
   }, [JSON.stringify(permissions)]);

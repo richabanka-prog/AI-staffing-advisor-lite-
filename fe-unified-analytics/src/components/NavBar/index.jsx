@@ -119,9 +119,7 @@ const NavBar = ({
 
   const isConvAIFeedbackRoute = location.pathname === CONVERSATIONAL_AI_FEEDBACK_ROUTE;
   const isProgrammaticRoute = location.pathname === PROGRAMMATIC_ROUTE;
-  const showInsightsFeature = !!permissions?.includes(PERMISSIONS.INSIGHTS_FEATURE);
-  const isInsightsFeatureEnabled =
-    (isProgrammaticRoute || isConvAIFeedbackRoute) && showInsightsFeature;
+  const isInsightsFeatureEnabled = !!(isProgrammaticRoute || isConvAIFeedbackRoute);
 
   const handleRoadmapIframeBackClick = () => {
     setRoadmapIframeDetails(null);
