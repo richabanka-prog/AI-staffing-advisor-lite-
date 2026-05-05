@@ -76,7 +76,6 @@ const ProfileLogo = () => {
       [GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY]: jaxValue,
     });
     setItemInLocalStorage(LOCAL_STORAGE_KEYS.EXCHANGE_VISIBILITY, jaxValue);
-    setIsOpen(false);
   };
 
   useEffect(() => {
