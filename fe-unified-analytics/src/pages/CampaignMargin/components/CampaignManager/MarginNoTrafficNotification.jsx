@@ -124,7 +124,7 @@ export function MarginNoTrafficNotification({
           onClick={() => setOpen(true)}
         >
           <Bell className="h-4 w-4 shrink-0" aria-hidden />
-          <span className="text-xs font-medium">Margin lists</span>
+          <span className="text-xs font-medium">Needs Attention</span>
         </Button>
         {count > 0 ? (
           <Badge
