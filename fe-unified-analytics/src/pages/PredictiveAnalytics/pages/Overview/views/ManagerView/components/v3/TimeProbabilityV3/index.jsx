@@ -1,0 +1,183 @@
+import React, { useMemo } from "react";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+
+import {
+  CardContainerBar,
+  CardHeaderBar,
+  CardTitle,
+  ChevronButton,
+  CardBody,
+  SectionDivider,
+  EmptyState,
+  MetricValue,
+  ChangeRow,
+  ChangeIcon,
+} from "../shared/styles";
+import InfoTooltip from "../shared/InfoTooltip";
+import Chart from "../../../../../../../../../components/common/Chart";
+import { parseTrendStatList } from "../../../../../../../../../widgets/PredictiveAnalytics/StatListWidgetPredAnalysis/TimeProbabilityWidget/trendHelpers";
+import {
+  MetricsRow,
+  MetricColumn,
+  MetricHeading,
+  LabelText,
+  TopRow,
+  ChartWrapper,
+  ValueBlock,
+} from "./styles";
+
+const ArrowDown = ({ color }) => (
+  <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+    <path d="M5 8.5L1 3h8L5 8.5z" fill={color} />
+  </svg>
+);
+
+const ArrowUp = ({ color }) => (
+  <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+    <path d="M5 1.5L9 7H1L5 1.5z" fill={color} />
+  </svg>
+);
+
+const TIME_PROB_CONFIG = {
+  useTrendData: true,
+  parseFromPrevCurrent: true,
+  prevCurrentKey: "Prev Current",
+  dateKey: "Event Date",
+  metrics: [
+    {
+      title: "Avg time to Fill",
+      icon: "calendar-filled",
+      key: "Average Time to Fill(in days)",
+      type: "days",
+      diffType: "reverse",
+    },
+    {
+      title: "Fill probability",
+      icon: "target",
+      key: "Fill Probability",
+      type: "percentage",
+      diffType: "normal",
+    },
+  ],
+};
+
+const METRIC_TOOLTIPS = {
+  "Avg time to Fill": {
+    title: "Avg time to Fill",
+    body: "Avg of the predicted number of days to get the next hire for the orders",
+    footer: "Sum of (Filled Date – Open Date) / Number of Filled Jobs",
+  },
+  "Fill probability": {
+    title: "Fill probability",
+    body: "The predicted probability of getting the next hire for the orders within the next 30 days",
+    footer: "Order model output based on historical trends, job attributes, and market data",
+  },
+};
+
+const handleRedirectToAnalytics = () => {
+  console.log("redirect to analytics page", { source: "time-probability" });
+};
+
+const renderChange = (change) => {
+  if (!change) return null;
+  if (change.value === "N/A") return null;
+
+  const isUpIcon = change.icon === "greenUp" || change.icon === "redUp";
+  const isGood = change.icon === "greenUp" || change.icon === "greenDown";
+  const color = isGood ? "#16a34a" : "#dc2626";
+  const direction = isGood ? "good" : "bad";
+
+  return (
+    <ChangeRow $direction={direction}>
+      <ChangeIcon>{isUpIcon ? <ArrowUp color={color} /> : <ArrowDown color={color} />}</ChangeIcon>
+      <span>{change.value} from last month</span>
+    </ChangeRow>
+  );
+};
+
+const TimeProbabilityV3 = ({ data }) => {
+  const metrics = useMemo(() => {
+    if (!data?.length) return [];
+    const parsed = parseTrendStatList({ data, config: TIME_PROB_CONFIG });
+    // Strip the bottom axis line on the v3 sparkline (don't touch the shared helper since TA Lead uses it)
+    return parsed.map((m) =>
+      m.chartOptions
+        ? {
+            ...m,
+            chartOptions: {
+              ...m.chartOptions,
+              xAxis: {
+                ...m.chartOptions.xAxis,
+                lineWidth: 0,
+                tickLength: 0,
+                visible: false,
+              },
+            },
+          }
+        : m
+    );
+  }, [data]);
+
+  if (!metrics.length) {
+    return (
+      <CardContainerBar>
+        <CardHeaderBar>
+          <CardTitle>Time & probability</CardTitle>
+          <ChevronButton onClick={handleRedirectToAnalytics}>
+            <ChevronRightIcon />
+          </ChevronButton>
+        </CardHeaderBar>
+        <CardBody>
+          <EmptyState>No data available</EmptyState>
+        </CardBody>
+      </CardContainerBar>
+    );
+  }
+
+  return (
+    <CardContainerBar>
+      <CardHeaderBar>
+        <CardTitle>Time & probability</CardTitle>
+        <ChevronButton onClick={handleRedirectToAnalytics}>
+          <ChevronRightIcon />
+        </ChevronButton>
+      </CardHeaderBar>
+      <CardBody>
+        <MetricsRow>
+          {metrics.map((m, idx) => {
+            const tooltip = METRIC_TOOLTIPS[m.title];
+            return (
+              <React.Fragment key={idx}>
+                {idx > 0 && <SectionDivider />}
+                <MetricColumn>
+                  <TopRow>
+                    <MetricHeading>
+                      <InfoTooltip
+                        title={tooltip?.title}
+                        body={tooltip?.body}
+                        footer={tooltip?.footer}
+                      >
+                        <LabelText>{m.title}</LabelText>
+                      </InfoTooltip>
+                    </MetricHeading>
+                    {m.chartOptions && (
+                      <ChartWrapper>
+                        <Chart options={m.chartOptions} />
+                      </ChartWrapper>
+                    )}
+                  </TopRow>
+                  <ValueBlock>
+                    <MetricValue>{m.value}</MetricValue>
+                    {renderChange(m.change)}
+                  </ValueBlock>
+                </MetricColumn>
+              </React.Fragment>
+            );
+          })}
+        </MetricsRow>
+      </CardBody>
+    </CardContainerBar>
+  );
+};
+
+export default TimeProbabilityV3;

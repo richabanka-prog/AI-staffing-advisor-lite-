@@ -1,4 +1,6 @@
 import React, { useState, useMemo, useEffect } from "react";
+import { ArrowRight, ExternalLink } from "lucide-react";
+
 import {
   RecruiterCapacityContainer,
   HeaderSection,
@@ -6,7 +8,6 @@ import {
   HeaderLeft,
   HeaderTitle,
   HeaderRight,
-  SortByLabel,
   TableContainer,
   Table,
   TableHeader,
@@ -21,20 +22,34 @@ import {
   TableCellRight,
   UtilizationColumn,
   UtilizationCell,
-  ProgressBarWrapper,
-  ProgressBarFill,
   UtilizationPercentage,
   OrdersColumn,
   RecruitersColumn,
   BandwidthColumn,
   Badge,
   BadgeText,
+  AnalyticsLink,
+  ActionsColumn,
+  ActionsCell,
+  ActionsHeader,
+  ExternalLinkButton,
 } from "./styles";
 
 import Dropdown from "../../../../components/common/Dropdown";
 import Icon from "../../../../components/common/Icon";
-import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
+
+const handleRecruiterAnalyticsClick = () => {
+  console.log("redirect to analytics page", { source: "recruiter-capacity" });
+};
+
+const handleRowExternalLinkClick = (row) => {
+  console.log("redirect to analytics page", {
+    source: "recruiter-capacity-row",
+    groupBy: row.groupByValue,
+    row,
+  });
+};
 
 // Helper function to parse API data
 const parseApiData = (apiData, groupByKey) => {
@@ -294,6 +309,11 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
               }}
             />
           </HeaderLeft>
+          <HeaderRight>
+            <AnalyticsLink onClick={handleRecruiterAnalyticsClick}>
+              Recruiter analytics <ArrowRight size={14} strokeWidth={2} />
+            </AnalyticsLink>
+          </HeaderRight>
         </HeaderRow>
         <div
           style={{
@@ -416,6 +436,19 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
               </TableRow>
             ))}
           </BandwidthColumn>
+          <ActionsColumn>
+            <ActionsHeader />
+            {tableData.map((row, index) => (
+              <ActionsCell key={`actions-${row.groupByValue}-${index}`}>
+                <ExternalLinkButton
+                  onClick={() => handleRowExternalLinkClick(row)}
+                  aria-label="Open analytics"
+                >
+                  <ExternalLink size={16} strokeWidth={1.75} color="#303F9F" />
+                </ExternalLinkButton>
+              </ActionsCell>
+            ))}
+          </ActionsColumn>
         </TableContainer>
       ) : (
         <div

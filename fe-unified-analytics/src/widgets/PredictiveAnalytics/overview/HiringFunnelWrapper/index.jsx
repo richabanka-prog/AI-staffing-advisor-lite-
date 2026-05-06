@@ -1,15 +1,43 @@
 import React, { useMemo, useState, useEffect, useRef } from "react";
+import { ArrowRight } from "lucide-react";
+
 import Dropdown from "../../../../components/common/Dropdown";
 import DropdownWithSearch from "../../../../components/common/DropdownWithSearch";
-import HiringFunnelWidget from "../../analytics/HiringFunnel";
+import Checkbox from "../../../../components/common/Checkbox";
+import Chart from "../../../../components/common/Chart";
+import Icon from "../../../../components/common/Icon";
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
+import {
+  constructStats,
+  constructChart,
+} from "../../detailedInsights/OrderFunnelAnalysis/helpers";
+
 import {
   WrapperContainer,
   HeaderSection,
   HeaderLeft,
   HeaderTitle,
+  HeaderRight,
+  WorkforcePlannerLink,
+  Subtitle,
+  Body,
+  StatsContainer,
+  Stats,
+  StatTitle,
+  ValueContainer,
+  Value,
+  DropContainer,
+  Drop,
+  ChartContainer,
+  LegendRow,
+  LegendItem,
+  LegendSwatch,
   CUSTOM_OPTIONS_CONTAINER_STYLE,
 } from "./styles";
-import Checkbox from "../../../../components/common/Checkbox";
+
+const handleWorkforcePlannerClick = () => {
+  console.log("redirect to workforce planner", { source: "hiring-funnel" });
+};
 
 // Base options for recruiter view
 const RECRUITER_GROUP_BY_OPTIONS = [
@@ -352,6 +380,52 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
     }
   };
 
+  // ==== Adapt config + transformed data for the horizontal areaspline funnel ==========
+  // Manager/Recruiter funnel APIs use different keys than detailedInsights' OrderFunnelAnalysis,
+  // so we map them here so the horizontal chart helpers can consume our data shape.
+  const horizontalFunnelConfig = useMemo(
+    () => ({
+      labelKey: config?.titleKey || "Funnel Stage",
+      valueKey: config?.statKey || "Original Values",
+      dropKey: config?.dropKey || "Original Drop From Prev State",
+      // Only enable the second series ("Total Values") when "Show missed events" is on.
+      totalValueKey: showBackfill ? config?.backfillStatKey || "Total Values" : null,
+    }),
+    [config, showBackfill]
+  );
+
+  const sortedFunnelData = useMemo(() => {
+    if (!transformedData?.length) return [];
+    return [...transformedData]
+      .filter((row) => row["Funnel Stage"] !== "Withdrawn")
+      .sort((a, b) => (a["Sort By"] ?? 0) - (b["Sort By"] ?? 0));
+  }, [transformedData]);
+
+  const stats = useMemo(
+    () =>
+      sortedFunnelData?.length && horizontalFunnelConfig
+        ? constructStats({ data: sortedFunnelData, config: horizontalFunnelConfig })
+        : [],
+    [sortedFunnelData, horizontalFunnelConfig]
+  );
+
+  const [chartWidth, setChartWidth] = useState(0);
+  const chartOptions = useMemo(
+    () =>
+      sortedFunnelData?.length && horizontalFunnelConfig
+        ? constructChart({
+            data: sortedFunnelData,
+            config: horizontalFunnelConfig,
+            onLoad: setChartWidth,
+            showMissedEvents: showBackfill,
+          })
+        : null,
+    [sortedFunnelData, horizontalFunnelConfig, showBackfill]
+  );
+
+  const statWidth = stats?.length ? chartWidth / stats.length : 0;
+  const isFunnelEmpty = !sortedFunnelData?.length || !chartOptions;
+
   return (
     <WrapperContainer>
       <HeaderSection>
@@ -422,7 +496,7 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
             }}
           />
         </HeaderLeft>
-        <div>
+        <HeaderRight>
           <Checkbox
             id="showBackfill"
             label="Show missed events"
@@ -430,17 +504,60 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
             name="showBackfill"
             onChange={(e) => setShowBackfill(e.target.checked)}
           />
-        </div>
+          <WorkforcePlannerLink onClick={handleWorkforcePlannerClick}>
+            Workforce planner <ArrowRight size={14} strokeWidth={2} />
+          </WorkforcePlannerLink>
+        </HeaderRight>
       </HeaderSection>
-      <HiringFunnelWidget
-        data={transformedData}
-        config={config}
-        filters={filters}
-        onFilterChange={onFilterChange}
-        hideDrops={true}
-        hideHeader={true}
-        showBackfill={showBackfill}
-      />
+
+      <Subtitle>
+        The funnel shows the cumulative performance at each stage for the full lifecycle of your
+        orders.
+      </Subtitle>
+
+      <Body>
+        {stats?.length > 0 && (
+          <StatsContainer style={{ width: chartWidth ? `${chartWidth}px` : "100%" }}>
+            {stats.map((stat) => (
+              <Stats key={stat.title} style={{ width: statWidth ? `${statWidth}px` : undefined }}>
+                <StatTitle title={stat.title}>{stat.title}</StatTitle>
+                <ValueContainer>
+                  <Value>{stat.value}</Value>
+                  {stat.drop != null && (
+                    <DropContainer>
+                      <Icon name="redDown" />
+                      <Drop>{stat.drop}</Drop>
+                    </DropContainer>
+                  )}
+                </ValueContainer>
+              </Stats>
+            ))}
+          </StatsContainer>
+        )}
+
+        {chartOptions && (
+          <ChartContainer>
+            <Chart options={chartOptions} />
+          </ChartContainer>
+        )}
+
+        {isFunnelEmpty && <EmptyStateWithSVG />}
+      </Body>
+
+      {!isFunnelEmpty && (
+        <LegendRow>
+          <LegendItem>
+            <LegendSwatch $color="#525DC2" />
+            Original
+          </LegendItem>
+          {showBackfill && (
+            <LegendItem>
+              <LegendSwatch $color="#D9D9D9" />
+              Missed events
+            </LegendItem>
+          )}
+        </LegendRow>
+      )}
     </WrapperContainer>
   );
 };

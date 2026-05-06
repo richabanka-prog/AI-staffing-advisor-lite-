@@ -1,9 +1,12 @@
 import { useState, useMemo, useEffect } from "react";
+import { ArrowRight } from "lucide-react";
 
 import {
   JobHealthDistributionContainer,
   Header,
   TitleContainer,
+  HeaderRight,
+  AnalyticsLink,
   Body,
   ChartContainer,
   Footer,
@@ -13,7 +16,6 @@ import {
 import Chart from "../../../../components/common/Chart";
 import Dropdown from "../../../../components/common/Dropdown";
 import Title from "../../../../components/common/Title";
-import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 
 import { constructChart } from "./helpers";
 import SearchBox from "../../../../components/common/SearchBox";
@@ -59,6 +61,10 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
   right: "auto",
   maxHeight: "30vh",
+};
+
+const handleOrderAnalyticsClick = () => {
+  console.log("redirect to analytics page", { source: "order-health-distribution" });
 };
 
 const JobHealthDistribution = ({ data, config, filters, onFilterChange, onGlobalFilterChange }) => {
@@ -144,6 +150,11 @@ const JobHealthDistribution = ({ data, config, filters, onFilterChange, onGlobal
           autoFocus={false}
           onChange={setSearchText}
         />
+        <HeaderRight>
+          <AnalyticsLink onClick={handleOrderAnalyticsClick}>
+            Order analytics <ArrowRight size={14} strokeWidth={2} />
+          </AnalyticsLink>
+        </HeaderRight>
       </Header>
       <Body>
         {!!chartOptions && (

@@ -1,5 +1,35 @@
 import styled from "styled-components";
 
+export const AnalyticsWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+`;
+
+export const SubTabsContainer = styled.div`
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+
+  /* Strip the shared Tab component's opaque backgrounds so the bar is transparent */
+  & > div {
+    background-color: transparent;
+  }
+  & > div > div {
+    background-color: transparent;
+  }
+  & > div > div:hover {
+    background-color: transparent;
+  }
+`;
+
+export const SubTabLabel = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+
 export const AnalyticsContainer = styled.div`
   display: flex;
   flex-direction: column;

@@ -28,6 +28,7 @@ import {
   CAREER_SITE_IDENTIFIERS,
 } from "../../../constants/AppConstants";
 import SideSMPOption from "../../../modules/mediaplanner/components/SideSMPOption";
+import SidePAOption from "../../../pages/PredictiveAnalytics/components/SidePAOption";
 
 const Sidebar = ({ expanded = false, onSidebarResize }) => {
   let [searchParams] = useSearchParams();
@@ -122,6 +123,7 @@ const Sidebar = ({ expanded = false, onSidebarResize }) => {
     return doesHaveAccess;
   })();
   const isSalesMediaPlannerRoute = location.pathname.includes("/media-planner");
+  const isPredictiveAnalyticsRoute = location.pathname.includes("/predictive-analytics");
   const checkJoveoUserfromEmail = () => {
     const email = localStorage.getItem("email");
     if (email?.toLocaleLowerCase().endsWith("joveo.com")) {
@@ -145,7 +147,7 @@ const Sidebar = ({ expanded = false, onSidebarResize }) => {
     >
       {!!products?.length && (
         <ContentContainer>
-          {!isSalesMediaPlannerRoute && shouldShowOverview && (
+          {!isSalesMediaPlannerRoute && !isPredictiveAnalyticsRoute && shouldShowOverview && (
             <OverviewContainer>
               <Option
                 icon={OVERVIEW_IDENTIFIERS.icon}
@@ -160,6 +162,7 @@ const Sidebar = ({ expanded = false, onSidebarResize }) => {
             </OverviewContainer>
           )}
           {!isSalesMediaPlannerRoute &&
+            !isPredictiveAnalyticsRoute &&
             sections?.map((section) => (
               <Section
                 key={section.title}
@@ -172,7 +175,8 @@ const Sidebar = ({ expanded = false, onSidebarResize }) => {
               />
             ))}
           {isSalesMediaPlannerRoute && <SideSMPOption isExpanded={shouldSidebarExpand} />}
-          {!isSalesMediaPlannerRoute && isSMPViewUser ? (
+          {isPredictiveAnalyticsRoute && <SidePAOption isExpanded={shouldSidebarExpand} />}
+          {!isSalesMediaPlannerRoute && !isPredictiveAnalyticsRoute && isSMPViewUser ? (
             <MediaPlannerLOGOContainer>
               <Option
                 icon={"fast-forward-blue"}

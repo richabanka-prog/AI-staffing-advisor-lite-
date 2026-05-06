@@ -233,7 +233,7 @@ const PersonaSelectionDropdown = ({
   const [isOpen, setIsOpen] = useState(false);
   const [expandedPersonaType, setExpandedPersonaType] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [submenuPosition, setSubmenuPosition] = useState({ top: 0, right: 0 });
+  const [submenuPosition, setSubmenuPosition] = useState({ top: 0, left: 0 });
   const wrapperRef = useRef(null);
   const managerOptionRef = useRef(null);
   const recruiterOptionRef = useRef(null);
@@ -309,7 +309,7 @@ const PersonaSelectionDropdown = ({
           const rect = ref.current.getBoundingClientRect();
           setSubmenuPosition({
             top: rect.top,
-            right: window.innerWidth - rect.left + 4, // 4px gap
+            left: rect.right + 4, // 4px gap, opens to the right
           });
         }
       }
@@ -397,7 +397,7 @@ const PersonaSelectionDropdown = ({
               $isVisible={expandedPersonaType === "manager"}
               style={{
                 top: `${submenuPosition.top}px`,
-                right: `${submenuPosition.right}px`,
+                left: `${submenuPosition.left}px`,
               }}
             >
               {filteredManagers.length > 0 ? (
@@ -441,7 +441,7 @@ const PersonaSelectionDropdown = ({
               $isVisible={expandedPersonaType === "recruiter"}
               style={{
                 top: `${submenuPosition.top}px`,
-                right: `${submenuPosition.right}px`,
+                left: `${submenuPosition.left}px`,
               }}
             >
               {filteredRecruiters.length > 0 ? (

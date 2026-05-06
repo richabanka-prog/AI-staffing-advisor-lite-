@@ -13,9 +13,37 @@ import {
   RightColumn,
 } from "../../styles";
 import WidgetLoader from "../../../../../../components/common/WidgetLoader";
+import TALeadV3FirstRow from "./components/V3FirstRow";
 
 const QUICK_INSIGHTS_IDENTIFIER = "predictive_analytics_quick_insights";
 const TIME_PROBABILITY_IDENTIFIER = "predictive_analytics_time_n_probability_trend";
+const ORDER_HEALTH_IDENTIFIER = "predictive_analytics_job_health_distribution_by";
+const REGION_HEALTH_IDENTIFIER = "predictive_analytics_region_health_distribution_by";
+
+// Widget IDs rendered by the V3 first-row carousel — exclude them from the rest of the grid.
+const V3_FIRST_ROW_IDS = [
+  "predictive_analytics_orders_overview",
+  "predictive_analytics_overview", // TA Lead Performance Overview
+  TIME_PROBABILITY_IDENTIFIER,
+];
+
+// Match by exact base ID, or by base + "_" prefix (so suffixes like _pre_prod still match).
+// Reject when a longer base ID is also a prefix — that means this widgetId belongs to the more
+// specific identifier (e.g. `predictive_analytics_orders_overview` is NOT
+// `predictive_analytics_overview` even though both share a common stem).
+const PRIORITIZED_V3_IDS = [...V3_FIRST_ROW_IDS].sort((a, b) => b.length - a.length);
+const isV3FirstRowWidget = (widgetId) => {
+  if (!widgetId) return false;
+  return V3_FIRST_ROW_IDS.some((baseId) => {
+    if (widgetId === baseId) return true;
+    if (!widgetId.startsWith(baseId + "_")) return false;
+    // Reject if a longer base ID also matches.
+    const longer = PRIORITIZED_V3_IDS.find(
+      (other) => other !== baseId && other.length > baseId.length && widgetId.startsWith(other)
+    );
+    return !longer;
+  });
+};
 
 const HEALTH_TABS = [
   { key: "order", title: "Order Health Distribution" },
@@ -40,26 +68,21 @@ const TALeadView = ({
     </LoadingContainer>
   );
 
-  const orderHealthWidget = widgets?.[0]?.[1];
-  const regionHealthWidget = widgets?.[0]?.[0];
-
-  const quickInsightsWidget = useMemo(() => {
+  // ID-based widget lookups — positional indexing (widgets[0][0/1]) is fragile because the
+  // BE response now ships predictive_analytics_orders_overview at row 0 col 0 alongside
+  // predictive_analytics_region_health_distribution_by, shifting indices.
+  const findWidgetById = (id) => {
     if (!widgets?.length) return null;
     for (const row of widgets) {
-      const found = row?.find((w) => w.widgetId?.includes(QUICK_INSIGHTS_IDENTIFIER));
+      const found = row?.find((w) => w.widgetId?.includes(id));
       if (found) return found;
     }
     return null;
-  }, [widgets]);
+  };
 
-  const timeProbabilityWidget = useMemo(() => {
-    if (!widgets?.length) return null;
-    for (const row of widgets) {
-      const found = row?.find((w) => w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER));
-      if (found) return found;
-    }
-    return null;
-  }, [widgets]);
+  const orderHealthWidget = useMemo(() => findWidgetById(ORDER_HEALTH_IDENTIFIER), [widgets]);
+  const regionHealthWidget = useMemo(() => findWidgetById(REGION_HEALTH_IDENTIFIER), [widgets]);
+  const quickInsightsWidget = useMemo(() => findWidgetById(QUICK_INSIGHTS_IDENTIFIER), [widgets]);
 
   const renderHealthWidget = (widget) => {
     if (!widget) return null;
@@ -92,37 +115,7 @@ const TALeadView = ({
 
   return (
     <TALeadViewContainer>
-      <Row>
-        {widgets?.[0]
-          ?.slice(2, 3)
-          ?.filter((w) => w.Component)
-          ?.map((widget) =>
-            loaders[widget.widgetId] ? (
-              Load(3, widget.widgetId, { minHeight: "200px" })
-            ) : (
-              <SkeletonContainer style={{ flex: 3, minHeight: "200px" }} key={widget.widgetId}>
-                <widget.Component
-                  data={widgetDataMap[widget.widgetId]}
-                  config={configs[widget.widgetId]}
-                />
-              </SkeletonContainer>
-            )
-          )}
-        {timeProbabilityWidget &&
-          (loaders[timeProbabilityWidget.widgetId] ? (
-            Load(2, timeProbabilityWidget.widgetId, { minHeight: "200px" })
-          ) : (
-            <SkeletonContainer
-              style={{ flex: 2, minHeight: "200px" }}
-              key={timeProbabilityWidget.widgetId}
-            >
-              <timeProbabilityWidget.Component
-                data={widgetDataMap[timeProbabilityWidget.widgetId]}
-                config={configs[timeProbabilityWidget.widgetId]}
-              />
-            </SkeletonContainer>
-          ))}
-      </Row>
+      <TALeadV3FirstRow widgetDataMap={widgetDataMap} loaders={loaders} />
       {quickInsightsWidget && (
         <Row>
           {loaders[quickInsightsWidget.widgetId] ? (
@@ -218,8 +211,17 @@ const TALeadView = ({
         </LeftColumn>
         <RightColumn>
           {widgets?.[0]
-            ?.slice(3)
-            ?.filter((w) => w.Component && !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER))
+            // RightColumn renders any row-0 widget that isn't the V3 first-row trio (rendered above
+            // by TALeadV3FirstRow), the health tabs widgets (rendered in HealthTabsCard), or
+            // QuickInsights (rendered in its own row).
+            ?.filter(
+              (w) =>
+                w.Component &&
+                !isV3FirstRowWidget(w.widgetId) &&
+                !w.widgetId?.includes(ORDER_HEALTH_IDENTIFIER) &&
+                !w.widgetId?.includes(REGION_HEALTH_IDENTIFIER) &&
+                !w.widgetId?.includes(QUICK_INSIGHTS_IDENTIFIER)
+            )
             ?.map((widget) =>
               loaders[widget.widgetId] ? (
                 Load(1, widget.widgetId, { height: "100%" })

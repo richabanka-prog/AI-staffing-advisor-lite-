@@ -1,5 +1,5 @@
 import { GLOBAL_FILTER_KEYS } from "../../../../../../constants/AppConstants";
-import RecruiterOverviewWidget from "../../views/RecruiterView/components/RecruiterOverviewWidget";
+import RecruiterOverviewCardV3 from "../../views/RecruiterView/components/v3/RecruiterOverviewCardV3";
 
 const WIDGET_IDENTIFIER = "predictive_analytics_recruiter_overview";
 
@@ -72,7 +72,7 @@ export const RECRUITER_OVERVIEW_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: RecruiterOverviewWidget,
+  Component: RecruiterOverviewCardV3,
   downloadedFileName: "RecruiterOverview",
   config: CONFIG,
 };
