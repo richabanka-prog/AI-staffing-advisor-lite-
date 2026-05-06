@@ -17,12 +17,17 @@ import {
   Body,
   TabsWrapper,
   SettingPersonaWrapper,
+  ModelAccuracyBadge,
 } from "./styles";
 
 import Analytics from "./pages/Analytics";
 import InsightsRecommendations from "./pages/InsightsRecommendations";
 import DetailedInsights from "./pages/DetailedInsights";
 import InsightDetailsWrapper from "./pages/InsightDetailsWrapper";
+import ProgrammaticIntelligence from "./pages/ProgrammaticIntelligence";
+import DemandForecasting from "./pages/DemandForecasting";
+import ScenarioPlanner from "./pages/ScenarioPlanner";
+import ModelTrust from "./pages/ModelTrust";
 import Settings from "./pages/Settings";
 import Subheader from "../../components/common/Subheader";
 import Overview from "./pages/Overview";
@@ -37,8 +42,11 @@ import {
   PREDICTIVE_ANALYTICS_INSIGHTS_RECOMMENDATIONS_ROUTE_IDENTIFIER,
   PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
   PREDICTIVE_ANALYTICS_INSIGHT_DETAILS_ROUTE_IDENTIFIER,
+  PREDICTIVE_ANALYTICS_PROGRAMMATIC_INTELLIGENCE_ROUTE_IDENTIFIER,
+  PREDICTIVE_ANALYTICS_DEMAND_FORECASTING_ROUTE_IDENTIFIER,
+  PREDICTIVE_ANALYTICS_SCENARIO_PLANNER_ROUTE_IDENTIFIER,
 } from "../../constants/AppRoutes";
-import { TABS } from "./helpers";
+import { TABS, DEMO_TABS } from "./helpers";
 import { useGlobalFiltersStore, useGlobalDataStore } from "../../stores/global";
 import {
   GLOBAL_FILTER_KEYS,
@@ -85,6 +93,8 @@ import Crousel6 from "./Images/Crousel6.svg";
 
 const PA_WIDGET_IMAGES = [Crousel1, Crousel2, Crousel3, Crousel4, Crousel5, Crousel6];
 
+const DEMO_CLIENT_ID = "8ee2d026-5a01-4b28-b9c4-bdcedf306918";
+
 const PredictiveAnalytics = () => {
   let [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -118,6 +128,7 @@ const PredictiveAnalytics = () => {
   const [selectedPersona, setSelectedPersona] = useState(null);
   const [showPersonaSelectionDropdown, setShowPersonaSelectionDropdown] = useState(true);
   const [PersonalLabel, setPersonaLabel] = useState("Leadership View");
+  const [showModelTrustPopup, setShowModelTrustPopup] = useState(false);
   const hasInitializedPersonaRef = useRef(false);
 
   const {
@@ -261,7 +272,9 @@ const PredictiveAnalytics = () => {
   }, [JSON.stringify(suggestions), JSON.stringify(analyticsAdvancedFilters)]);
 
   useEffect(() => {
-    const tab = TABS.find((tab) => tab.route === window.location.pathname.split("/").pop());
+    const currentRoute = window.location.pathname.split("/").pop();
+    const tab =
+      TABS.find((t) => t.route === currentRoute) || DEMO_TABS.find((t) => t.route === currentRoute);
     if (tab) {
       setActiveTab(tab);
     }
@@ -286,6 +299,16 @@ const PredictiveAnalytics = () => {
       )
     );
   }, [hierarchy, globalFilters]);
+
+  const isDemoClient = useMemo(
+    () => globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID] === DEMO_CLIENT_ID,
+    [globalFilters]
+  );
+
+  const visibleTabs = useMemo(
+    () => (isDemoClient ? [...TABS, ...DEMO_TABS] : TABS),
+    [isDemoClient]
+  );
 
   const handlePersonaSelect = (personaType, persona) => {
     setSelectedPersonaType(personaType);
@@ -440,12 +463,17 @@ const PredictiveAnalytics = () => {
                       </span>
                     </div>
                   )}
+                {isDemoClient && (
+                  <ModelAccuracyBadge onClick={() => setShowModelTrustPopup(true)}>
+                    🎯 Trust Score: 84.1%
+                  </ModelAccuracyBadge>
+                )}
               </div>
             )}
             {hasPredictiveAnalyticsEnabled && (
               <TabsContainer>
                 <TabsWrapper>
-                  {TABS.map((tab, index) => (
+                  {visibleTabs.map((tab, index) => (
                     <Tab
                       key={tab.title}
                       isActive={activeTab?.title === tab.title}
@@ -646,6 +674,24 @@ const PredictiveAnalytics = () => {
                       />
                     }
                   />
+                  {isDemoClient && (
+                    <Route
+                      path={PREDICTIVE_ANALYTICS_PROGRAMMATIC_INTELLIGENCE_ROUTE_IDENTIFIER}
+                      element={<ProgrammaticIntelligence />}
+                    />
+                  )}
+                  {isDemoClient && (
+                    <Route
+                      path={PREDICTIVE_ANALYTICS_DEMAND_FORECASTING_ROUTE_IDENTIFIER}
+                      element={<DemandForecasting />}
+                    />
+                  )}
+                  {isDemoClient && (
+                    <Route
+                      path={PREDICTIVE_ANALYTICS_SCENARIO_PLANNER_ROUTE_IDENTIFIER}
+                      element={<ScenarioPlanner />}
+                    />
+                  )}
                   <Route
                     path={PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER}
                     element={<Settings />}
@@ -735,6 +781,9 @@ const PredictiveAnalytics = () => {
             }
           />
         </Routes>
+        {isDemoClient && (
+          <ModelTrust isOpen={showModelTrustPopup} onClose={() => setShowModelTrustPopup(false)} />
+        )}
       </PredictiveAnalyticsContainer>
     </ThemeProvider>
   );
