@@ -5,10 +5,7 @@ const OrdersView = () => {
   return (
     <AnalyticsContainer>
       <ContentContainer>
-        <EmptyStateWithSVG
-          text="Orders"
-          subtext="This view is coming soon."
-        />
+        <EmptyStateWithSVG text="Orders" subtext="This view is coming soon." />
       </ContentContainer>
     </AnalyticsContainer>
   );

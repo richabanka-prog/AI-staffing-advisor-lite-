@@ -5,10 +5,7 @@ const WorkforcePlanningView = () => {
   return (
     <AnalyticsContainer>
       <ContentContainer>
-        <EmptyStateWithSVG
-          text="Workforce Planning"
-          subtext="This view is coming soon."
-        />
+        <EmptyStateWithSVG text="Workforce Planning" subtext="This view is coming soon." />
       </ContentContainer>
     </AnalyticsContainer>
   );

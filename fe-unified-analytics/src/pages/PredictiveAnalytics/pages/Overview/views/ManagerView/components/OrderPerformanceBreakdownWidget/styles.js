@@ -96,7 +96,14 @@ export const Footer = styled.div`
 `;
 
 export const GradientLegend = styled.div`
-  background: linear-gradient(90deg, #e8eaf6 0%, #c5cae9 25%, #9fa8da 50%, #7986cb 75%, #5c6bc0 100%);
+  background: linear-gradient(
+    90deg,
+    #e8eaf6 0%,
+    #c5cae9 25%,
+    #9fa8da 50%,
+    #7986cb 75%,
+    #5c6bc0 100%
+  );
   color: #1a202c;
   font-size: 12px;
   font-weight: 500;

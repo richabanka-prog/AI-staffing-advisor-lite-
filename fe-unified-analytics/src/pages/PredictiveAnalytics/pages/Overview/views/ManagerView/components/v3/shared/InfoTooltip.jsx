@@ -50,7 +50,10 @@ const TitleBlock = ({ title, body, footer }) => (
 
 const InfoTooltip = ({ title, body, footer, children, placement = "bottom-start" }) => {
   return (
-    <StyledTooltip placement={placement} title={<TitleBlock title={title} body={body} footer={footer} />}>
+    <StyledTooltip
+      placement={placement}
+      title={<TitleBlock title={title} body={body} footer={footer} />}
+    >
       <span>{children}</span>
     </StyledTooltip>
   );

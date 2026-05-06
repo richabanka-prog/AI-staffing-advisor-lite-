@@ -46,10 +46,9 @@ const matchesId = (widgetId, baseId) => {
 
 // Disambiguate when multiple base IDs share a stem (e.g. `_recruiter_overview` is a prefix of
 // `_recruiter_orders_overview`). Match the longest base ID first.
-const PRIORITIZED_BASE_IDS = [
-  ...V3_OWNED_IDS,
-  ...REPLACED_LEGACY_WIDGET_IDS,
-].sort((a, b) => b.length - a.length);
+const PRIORITIZED_BASE_IDS = [...V3_OWNED_IDS, ...REPLACED_LEGACY_WIDGET_IDS].sort(
+  (a, b) => b.length - a.length
+);
 
 const widgetIdToBase = (widgetId) =>
   PRIORITIZED_BASE_IDS.find((baseId) => matchesId(widgetId, baseId));

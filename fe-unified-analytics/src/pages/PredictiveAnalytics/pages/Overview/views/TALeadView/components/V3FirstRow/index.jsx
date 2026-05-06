@@ -67,7 +67,9 @@ const findKeyForBaseId = (keys, baseId) => {
   return keys.find((k) => {
     if (!k.startsWith(baseId + "_")) return false;
     // Reject if this key matches a longer base ID (more specific).
-    const longerMatch = PRIORITIZED_BASE_IDS.find((other) => other !== baseId && other.length > baseId.length && matchesId(k, other));
+    const longerMatch = PRIORITIZED_BASE_IDS.find(
+      (other) => other !== baseId && other.length > baseId.length && matchesId(k, other)
+    );
     return !longerMatch;
   });
 };

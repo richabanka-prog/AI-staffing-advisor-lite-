@@ -93,7 +93,10 @@ const buildBuckets = (row) => {
   return {
     "Very low risk": Math.round(remaining * 0.4),
     "Low risk": Math.round(remaining * 0.3),
-    "Medium risk": Math.max(0, remaining - Math.round(remaining * 0.4) - Math.round(remaining * 0.3)),
+    "Medium risk": Math.max(
+      0,
+      remaining - Math.round(remaining * 0.4) - Math.round(remaining * 0.3)
+    ),
     "High risk": Math.round(highCount * 0.4),
     "Very high risk": highCount - Math.round(highCount * 0.4),
   };

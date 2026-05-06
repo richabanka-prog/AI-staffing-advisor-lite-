@@ -8,12 +8,7 @@ import { Typography } from "@mui/material";
 import Tab from "../../../../components/common/Tab";
 import Datepicker from "../../../../components/common/Datepicker";
 import AdvancedFilters from "../../components/AdvancedFilters";
-import {
-  AnalyticsWrapper,
-  FiltersContainer,
-  SubTabsContainer,
-  SubTabLabel,
-} from "./styles";
+import { AnalyticsWrapper, FiltersContainer, SubTabsContainer, SubTabLabel } from "./styles";
 
 import RecruitersView from "./views/RecruitersView";
 import OrdersView from "./views/OrdersView";
