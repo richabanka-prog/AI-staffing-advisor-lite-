@@ -13,17 +13,8 @@ import {
 } from "../shared/styles";
 import InfoTooltip from "../shared/InfoTooltip";
 import ChangeIndicator from "../shared/ChangeIndicator";
-import {
-  WorkOutlineIcon,
-  FileUserIcon,
-} from "../../../../../../../../../components/common/icons";
-import {
-  MetricsRow,
-  MetricColumn,
-  MetricHeading,
-  MetricIcon,
-  LabelText,
-} from "./styles";
+import { WorkOutlineIcon, FileUserIcon } from "../../../../../../../../../components/common/icons";
+import { MetricsRow, MetricColumn, MetricHeading, MetricIcon, LabelText } from "./styles";
 
 // Wrapper that recolors the SVG paths inside a TA Lead icon via CSS override.
 // Original icons ship with hardcoded `fill` attrs; styled-component below overrides them.

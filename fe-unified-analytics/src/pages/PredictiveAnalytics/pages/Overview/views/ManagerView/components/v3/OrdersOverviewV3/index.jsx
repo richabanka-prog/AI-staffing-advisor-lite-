@@ -3,13 +3,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { Tooltip, tooltipClasses } from "@mui/material";
 import { styled as muiStyled } from "@mui/material/styles";
 
-import {
-  CardContainer,
-  CardHeader,
-  CardTitle,
-  ChevronButton,
-  EmptyState,
-} from "../shared/styles";
+import { CardContainer, CardHeader, CardTitle, ChevronButton, EmptyState } from "../shared/styles";
 import InfoTooltip from "../shared/InfoTooltip";
 import { Typography } from "@mui/material";
 
@@ -73,7 +67,8 @@ const SegmentTooltip = muiStyled(({ className, ...props }) => (
 
 const SegmentTooltipBody = ({ group }) => {
   const pct = ((group.risk_group_pct || 0) * 100).toFixed(0);
-  const hasFillProb = group.avg_fill_probability !== null && group.avg_fill_probability !== undefined;
+  const hasFillProb =
+    group.avg_fill_probability !== null && group.avg_fill_probability !== undefined;
   const hasTtf = group.avg_time_to_fill !== null && group.avg_time_to_fill !== undefined;
   const hasDaysOpen = group.avg_job_age !== null && group.avg_job_age !== undefined;
 
@@ -135,11 +130,12 @@ const OrdersOverviewV3 = ({ data, title = "Orders overview", showStatus = false 
     // total_active_orders is repeated on every row — pick the max to be safe
     const total = sorted.reduce((acc, g) => Math.max(acc, Number(g.total_active_orders) || 0), 0);
     // risk_score is also same across rows — pick first non-null
-    const score = sorted.find((g) => g.risk_score !== null && g.risk_score !== undefined)?.risk_score ?? null;
+    const score =
+      sorted.find((g) => g.risk_score !== null && g.risk_score !== undefined)?.risk_score ?? null;
     // bandwidth_status is also repeated across rows — pick first non-null (Recruiter view only)
-    const status = sorted.find(
-      (g) => g.bandwidth_status !== null && g.bandwidth_status !== undefined
-    )?.bandwidth_status ?? null;
+    const status =
+      sorted.find((g) => g.bandwidth_status !== null && g.bandwidth_status !== undefined)
+        ?.bandwidth_status ?? null;
 
     const sumPct = sorted.reduce((acc, g) => acc + (g.risk_group_pct || 0), 0);
     const groupsNorm = sorted.map((g) => ({

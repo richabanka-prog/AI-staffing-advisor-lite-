@@ -1,7 +1,6 @@
 import styled from "styled-components";
 
-const GRADIENT =
-  "linear-gradient(115.64deg, #1976D2 -35.94%, #283593 30.57%, #EC407A 168.42%)";
+const GRADIENT = "linear-gradient(115.64deg, #1976D2 -35.94%, #283593 30.57%, #EC407A 168.42%)";
 
 export const WidgetContainer = styled.div`
   background: #ffffff;

@@ -248,10 +248,7 @@ const RecruiterBandwidthV3 = ({ data, filters, onFilterChange }) => {
       <PaginationBar>
         <PaginationLeft>
           <span>Items per page:</span>
-          <PageSizeSelect
-            value={pageSize}
-            onChange={(e) => setPageSize(Number(e.target.value))}
-          >
+          <PageSizeSelect value={pageSize} onChange={(e) => setPageSize(Number(e.target.value))}>
             {PAGE_SIZE_OPTIONS.map((n) => (
               <option key={n} value={n}>
                 {n}

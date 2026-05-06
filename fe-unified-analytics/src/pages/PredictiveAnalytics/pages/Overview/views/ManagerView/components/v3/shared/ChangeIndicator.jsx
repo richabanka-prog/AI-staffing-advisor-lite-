@@ -25,8 +25,7 @@ const ChangeIndicator = ({ latest, last, diffType = "normal", suffix = "from las
 
   const diff = ((latest - last) / Math.abs(last)) * 100;
   const isUp = diff > 0;
-  const direction =
-    diffType === "reverse" ? (isUp ? "bad" : "good") : isUp ? "good" : "bad";
+  const direction = diffType === "reverse" ? (isUp ? "bad" : "good") : isUp ? "good" : "bad";
   const color = direction === "good" ? "#16a34a" : "#dc2626";
   const formattedDiff =
     Math.abs(diff) < 1 ? Math.abs(diff).toFixed(1) : Math.abs(Math.round(diff)).toString();

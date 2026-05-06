@@ -7,10 +7,7 @@ import Checkbox from "../../../../components/common/Checkbox";
 import Chart from "../../../../components/common/Chart";
 import Icon from "../../../../components/common/Icon";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
-import {
-  constructStats,
-  constructChart,
-} from "../../detailedInsights/OrderFunnelAnalysis/helpers";
+import { constructStats, constructChart } from "../../detailedInsights/OrderFunnelAnalysis/helpers";
 
 import {
   WrapperContainer,

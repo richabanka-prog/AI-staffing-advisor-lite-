@@ -2,23 +2,14 @@ import { isAfter, isSameDay, startOfMonth, subMonths } from "date-fns";
 import { useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import {
-  AnalyticsContainer,
-  ContentContainer,
-  EmptyContainer,
-  Row,
-} from "../../styles";
+import { AnalyticsContainer, ContentContainer, EmptyContainer, Row } from "../../styles";
 
 import Loader from "../../../../../../components/common/Loader";
 import WidgetLoader from "../../../../../../components/common/WidgetLoader";
 import WidgetSkeleton from "../../../../../../components/common/WidgetSkeleton";
 import SourceAndFunnelWidget from "../../../../../../widgets/PredictiveAnalytics/analytics/SourceAndFunnel";
 
-import {
-  buildPayload,
-  getOrderedWidgets,
-  getWidgetConfigBasedOnDate,
-} from "../../helpers";
+import { buildPayload, getOrderedWidgets, getWidgetConfigBasedOnDate } from "../../helpers";
 
 import { useFetchPredictiveAnalyticsSuggestionsV2 } from "../../../../../../api/predictiveAnalytics";
 import {

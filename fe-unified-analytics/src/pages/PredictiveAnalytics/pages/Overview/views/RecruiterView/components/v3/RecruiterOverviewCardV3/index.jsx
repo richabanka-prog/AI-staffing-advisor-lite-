@@ -15,13 +15,7 @@ import InfoTooltip from "../../../../ManagerView/components/v3/shared/InfoToolti
 import { ColoredIconWrapper } from "../../../../ManagerView/components/v3/PerformanceOverviewV3/styles";
 import { WorkOutlineIcon } from "../../../../../../../../../components/common/icons";
 
-import {
-  MetricsRow,
-  MetricColumn,
-  MetricHeading,
-  LabelText,
-  Benchmark,
-} from "./styles";
+import { MetricsRow, MetricColumn, MetricHeading, LabelText, Benchmark } from "./styles";
 
 const ICON_COLOR = "#388E3C";
 
