@@ -80,6 +80,7 @@ const RoutesPage = ({
   setRoadmapIframeDetails,
   setSeenRoadmapFeatures,
   onCopilotOpen,
+  onCopilotQuery,
 }) => {
   let [searchParams] = useSearchParams();
 
@@ -280,7 +281,7 @@ const RoutesPage = ({
         path={`${PROGRAMMATIC_ROUTE}/*`}
         element={
           <SuspendedRoute>
-            <Programmatic onCopilotOpen={onCopilotOpen} />
+            <Programmatic onCopilotOpen={onCopilotOpen} onCopilotQuery={onCopilotQuery} />
           </SuspendedRoute>
         }
       />

@@ -20,6 +20,7 @@ import CustomDashboards from "../CustomDashboards";
 import CopilotPromo from "../../components/CopilotPromo";
 import HiringAnalytics from "../HiringAnalytics";
 import PublisherAnalytics from "../PublisherAnalytics";
+import CopilotPrompts from "../../components/common/CopilotPrompts";
 
 import {
   GLOBAL_FILTER_KEYS,
@@ -62,7 +63,7 @@ import {
 } from "../../constants/AppRoutes";
 import { PERMISSIONS } from "../../constants/Permissions";
 
-export const Programmatic = ({ onCopilotOpen }) => {
+export const Programmatic = ({ onCopilotOpen, onCopilotQuery }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
@@ -320,10 +321,7 @@ export const Programmatic = ({ onCopilotOpen }) => {
         JSON.parse(getItemFromLocalStorage(LOCAL_STORAGE_KEYS.SEEN_COPILOT_PROMO) || "{}") || {};
       return !Object.keys(seenCopilotPromo)?.length || !seenCopilotPromo.seen;
     })();
-    const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
-    const showInsights =
-      !!permissions?.includes(PERMISSIONS.INSIGHTS_FEATURE) && email?.endsWith("@joveo.com");
-    if (canShowCopilotPromo && !!showInsights) {
+    if (canShowCopilotPromo) {
       toggleCopilotPromo(true);
     }
   }, [JSON.stringify(permissions)]);
@@ -373,6 +371,7 @@ export const Programmatic = ({ onCopilotOpen }) => {
             showAdvancedFiltersInForm={true}
           />
         )}
+        {!!hierarchy && <CopilotPrompts onPromptClick={onCopilotQuery} />}
         {canShowHeaderContent && (
           <AdvancedFiltersNew
             filters={advancedFilterOptions}

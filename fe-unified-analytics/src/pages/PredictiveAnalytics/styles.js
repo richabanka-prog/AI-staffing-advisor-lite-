@@ -59,9 +59,25 @@ export const WidgetLabelText = styled.p`
   font-family: "San Francisco";
 `;
 
-export const EmptyContainer = styled.div`
+export const ModelAccuracyBadge = styled.button`
   display: flex;
-  justify-content: center;
   align-items: center;
-  height: 100%;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: #166534;
+  margin-left: auto;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: linear-gradient(135deg, #dcfce7 0%, #d1fae5 100%);
+    border-color: #86efac;
+    box-shadow: 0 2px 8px rgba(22, 101, 52, 0.15);
+  }
 `;

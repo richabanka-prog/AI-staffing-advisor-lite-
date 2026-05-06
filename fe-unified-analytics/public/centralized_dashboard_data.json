@@ -1,0 +1,1908 @@
+{
+  "overview1_data": {
+    "business_leader": {
+      "business_metrics": {
+        "totalActiveOrders": {
+          "value": 7051,
+          "change": 40,
+          "trend": "up"
+        },
+        "riskyOrders": {
+          "value": 3142,
+          "change": 53,
+          "trend": "up"
+        },
+        "activeRecruiters": {
+          "value": 377,
+          "change": -0.26,
+          "trend": "down"
+        },
+        "averageTimeToFill": {
+          "value": 42,
+          "change": 2,
+          "trend": "up"
+        },
+        "fillProbability": {
+          "value": 11,
+          "change": 5,
+          "trend": "up"
+        }
+      },
+      "top_clients": [
+        {
+          "name": "TechCorp Industries",
+          "revenue": 2800000,
+          "margin": 28.5,
+          "risk": "low",
+          "growth": 15,
+          "orders": 24
+        },
+        {
+          "name": "Manufacturing Plus",
+          "revenue": 1950000,
+          "margin": 22.1,
+          "risk": "medium",
+          "growth": -3,
+          "orders": 18
+        },
+        {
+          "name": "Healthcare Solutions",
+          "revenue": 1650000,
+          "margin": 31.2,
+          "risk": "low",
+          "growth": 22,
+          "orders": 15
+        },
+        {
+          "name": "Retail Dynamics",
+          "revenue": 1200000,
+          "margin": 19.8,
+          "risk": "high",
+          "growth": -8,
+          "orders": 12
+        },
+        {
+          "name": "Financial Services Co",
+          "revenue": 980000,
+          "margin": 26.7,
+          "risk": "low",
+          "growth": 12,
+          "orders": 9
+        }
+      ],
+      "market_signals": [
+        {
+          "signal": "Manufacturing demand surge",
+          "impact": "high",
+          "trend": "up",
+          "region": "Midwest",
+          "change": "+35%"
+        },
+        {
+          "signal": "Tech hiring slowdown",
+          "impact": "medium",
+          "trend": "down",
+          "region": "West Coast",
+          "change": "-12%"
+        },
+        {
+          "signal": "Healthcare expansion",
+          "impact": "high",
+          "trend": "up",
+          "region": "Southeast",
+          "change": "+28%"
+        },
+        {
+          "signal": "Retail seasonal prep",
+          "impact": "medium",
+          "trend": "up",
+          "region": "National",
+          "change": "+18%"
+        },
+        {
+          "signal": "Financial services uptick",
+          "impact": "medium",
+          "trend": "up",
+          "region": "Northeast",
+          "change": "+22%"
+        },
+        {
+          "signal": "Energy sector expansion",
+          "impact": "high",
+          "trend": "up",
+          "region": "Southwest",
+          "change": "+31%"
+        },
+        {
+          "signal": "Remote work stabilization",
+          "impact": "low",
+          "trend": "up",
+          "region": "National",
+          "change": "+8%"
+        },
+        {
+          "signal": "Construction boom",
+          "impact": "high",
+          "trend": "up",
+          "region": "Southeast",
+          "change": "+42%"
+        },
+        {
+          "signal": "Logistics capacity strain",
+          "impact": "medium",
+          "trend": "down",
+          "region": "West Coast",
+          "change": "-15%"
+        },
+        {
+          "signal": "Pharmaceutical growth",
+          "impact": "medium",
+          "trend": "up",
+          "region": "Northeast",
+          "change": "+19%"
+        }
+      ],
+      "strategic_actions": [
+        {
+          "priority": "high",
+          "action": "Expand healthcare vertical in Southeast region",
+          "impact": "$1.2M potential",
+          "timeline": "Q1 2024"
+        },
+        {
+          "priority": "high",
+          "action": "Diversify tech client portfolio to reduce risk",
+          "impact": "Risk reduction",
+          "timeline": "Q2 2024"
+        },
+        {
+          "priority": "medium",
+          "action": "Optimize manufacturing recruitment capacity",
+          "impact": "$800K efficiency",
+          "timeline": "Q1 2024"
+        },
+        {
+          "priority": "medium",
+          "action": "Implement client success program for at-risk accounts",
+          "impact": "Retention +5%",
+          "timeline": "Q1 2024"
+        }
+      ],
+      "time_to_fill_trends": [
+        {
+          "category": "Healthcare",
+          "currentTTF": 14.2,
+          "targetTTF": 12.0,
+          "trend": "improving",
+          "change": -1.8,
+          "timeToStart": 16.5
+        },
+        {
+          "category": "Manufacturing",
+          "currentTTF": 8.7,
+          "targetTTF": 10.0,
+          "trend": "excellent",
+          "change": -2.3,
+          "timeToStart": 10.2
+        },
+        {
+          "category": "Technology",
+          "currentTTF": 22.1,
+          "targetTTF": 18.0,
+          "trend": "concerning",
+          "change": 3.4,
+          "timeToStart": 25.8
+        },
+        {
+          "category": "Finance",
+          "currentTTF": 16.8,
+          "targetTTF": 15.0,
+          "trend": "stable",
+          "change": 0.2,
+          "timeToStart": 19.1
+        },
+        {
+          "category": "Retail",
+          "currentTTF": 6.3,
+          "targetTTF": 7.0,
+          "trend": "excellent",
+          "change": -1.2,
+          "timeToStart": 8.1
+        },
+        {
+          "category": "Energy",
+          "currentTTF": 19.5,
+          "targetTTF": 16.0,
+          "trend": "concerning",
+          "change": 2.8,
+          "timeToStart": 22.3
+        },
+        {
+          "category": "Construction",
+          "currentTTF": 11.4,
+          "targetTTF": 12.0,
+          "trend": "excellent",
+          "change": -1.6,
+          "timeToStart": 13.8
+        },
+        {
+          "category": "Logistics",
+          "currentTTF": 9.2,
+          "targetTTF": 10.0,
+          "trend": "excellent",
+          "change": -0.8,
+          "timeToStart": 11.5
+        },
+        {
+          "category": "Pharmaceutical",
+          "currentTTF": 18.9,
+          "targetTTF": 17.0,
+          "trend": "stable",
+          "change": 0.5,
+          "timeToStart": 21.2
+        },
+        {
+          "category": "Education",
+          "currentTTF": 13.7,
+          "targetTTF": 14.0,
+          "trend": "improving",
+          "change": -0.9,
+          "timeToStart": 15.4
+        }
+      ],
+      "resource_capacity": [
+        {
+          "region": "Northeast",
+          "utilization": 87,
+          "capacity": "optimal",
+          "recruiters": 12,
+          "openOrders": 45,
+          "trend": "stable"
+        },
+        {
+          "region": "Southeast",
+          "utilization": 94,
+          "capacity": "near-max",
+          "recruiters": 15,
+          "openOrders": 68,
+          "trend": "increasing"
+        },
+        {
+          "region": "Midwest",
+          "utilization": 76,
+          "capacity": "under-utilized",
+          "recruiters": 10,
+          "openOrders": 32,
+          "trend": "stable"
+        },
+        {
+          "region": "West Coast",
+          "utilization": 98,
+          "capacity": "over-capacity",
+          "recruiters": 18,
+          "openOrders": 89,
+          "trend": "critical"
+        },
+        {
+          "region": "Southwest",
+          "utilization": 82,
+          "capacity": "optimal",
+          "recruiters": 8,
+          "openOrders": 28,
+          "trend": "stable"
+        },
+        {
+          "region": "Mountain West",
+          "utilization": 71,
+          "capacity": "under-utilized",
+          "recruiters": 6,
+          "openOrders": 22,
+          "trend": "stable"
+        },
+        {
+          "region": "Pacific Northwest",
+          "utilization": 89,
+          "capacity": "optimal",
+          "recruiters": 11,
+          "openOrders": 42,
+          "trend": "increasing"
+        },
+        {
+          "region": "Great Lakes",
+          "utilization": 85,
+          "capacity": "optimal",
+          "recruiters": 9,
+          "openOrders": 38,
+          "trend": "stable"
+        },
+        {
+          "region": "Mid-Atlantic",
+          "utilization": 92,
+          "capacity": "near-max",
+          "recruiters": 14,
+          "openOrders": 56,
+          "trend": "increasing"
+        },
+        {
+          "region": "South Central",
+          "utilization": 79,
+          "capacity": "optimal",
+          "recruiters": 7,
+          "openOrders": 31,
+          "trend": "stable"
+        }
+      ],
+      "client_specific_forecasts": [
+        {
+          "client": "TechCorp Industries",
+          "currentOrders": 24,
+          "forecastedOrders": 32,
+          "fillVelocity": 14.2,
+          "orderHealth": 85,
+          "submittalToFill": 3.2,
+          "revenueProjection": 2800000,
+          "trend": "growing"
+        },
+        {
+          "client": "Manufacturing Plus",
+          "currentOrders": 18,
+          "forecastedOrders": 15,
+          "fillVelocity": 9.8,
+          "orderHealth": 72,
+          "submittalToFill": 4.1,
+          "revenueProjection": 1950000,
+          "trend": "declining"
+        },
+        {
+          "client": "Healthcare Solutions",
+          "currentOrders": 15,
+          "forecastedOrders": 22,
+          "fillVelocity": 16.5,
+          "orderHealth": 91,
+          "submittalToFill": 2.8,
+          "revenueProjection": 1650000,
+          "trend": "expanding"
+        },
+        {
+          "client": "Financial Services Co",
+          "currentOrders": 9,
+          "forecastedOrders": 12,
+          "fillVelocity": 18.1,
+          "orderHealth": 78,
+          "submittalToFill": 3.5,
+          "revenueProjection": 980000,
+          "trend": "stable"
+        }
+      ],
+      "gtm_triggers": [
+        {
+          "trigger": "Healthcare Expansion Alert",
+          "reason": "Demand surge detected in Southeast region",
+          "recommendedBudget": 45000,
+          "expectedROI": "3.2x",
+          "urgency": "high",
+          "category": "Healthcare"
+        },
+        {
+          "trigger": "Tech Talent Shortage",
+          "reason": "Fill probability dropped below 60% for tech roles",
+          "recommendedBudget": 32000,
+          "expectedROI": "2.8x",
+          "urgency": "medium",
+          "category": "Technology"
+        },
+        {
+          "trigger": "Manufacturing Capacity Gap",
+          "reason": "Order volume exceeds recruiter bandwidth",
+          "recommendedBudget": 28000,
+          "expectedROI": "4.1x",
+          "urgency": "high",
+          "category": "Manufacturing"
+        },
+        {
+          "trigger": "Seasonal Retail Prep",
+          "reason": "Historical pattern indicates 40% demand increase",
+          "recommendedBudget": 22000,
+          "expectedROI": "2.5x",
+          "urgency": "medium",
+          "category": "Retail"
+        },
+        {
+          "trigger": "Financial Services Boost",
+          "reason": "New regulations creating hiring demand",
+          "recommendedBudget": 38000,
+          "expectedROI": "3.1x",
+          "urgency": "high",
+          "category": "Finance"
+        },
+        {
+          "trigger": "Energy Sector Expansion",
+          "reason": "Green energy initiatives driving recruitment",
+          "recommendedBudget": 42000,
+          "expectedROI": "3.8x",
+          "urgency": "high",
+          "category": "Energy"
+        },
+        {
+          "trigger": "Construction Boom Alert",
+          "reason": "Infrastructure projects increasing demand",
+          "recommendedBudget": 35000,
+          "expectedROI": "3.5x",
+          "urgency": "medium",
+          "category": "Construction"
+        },
+        {
+          "trigger": "Logistics Optimization",
+          "reason": "E-commerce growth requiring specialized roles",
+          "recommendedBudget": 29000,
+          "expectedROI": "2.9x",
+          "urgency": "medium",
+          "category": "Logistics"
+        },
+        {
+          "trigger": "Pharmaceutical Growth",
+          "reason": "R&D expansion creating niche opportunities",
+          "recommendedBudget": 41000,
+          "expectedROI": "3.6x",
+          "urgency": "low",
+          "category": "Pharmaceutical"
+        },
+        {
+          "trigger": "Remote Work Transition",
+          "reason": "Companies adapting to hybrid models",
+          "recommendedBudget": 18000,
+          "expectedROI": "2.2x",
+          "urgency": "low",
+          "category": "Technology"
+        }
+      ],
+      "recruiter_performance": [
+        {
+          "name": "Sarah Chen",
+          "activeOrders": 12,
+          "fillRate": 85,
+          "avgTTF": 11.2,
+          "bandwidthUtilization": 92,
+          "revenuePipeline": 180000,
+          "status": "optimal"
+        },
+        {
+          "name": "Mike Rodriguez",
+          "activeOrders": 8,
+          "fillRate": 91,
+          "avgTTF": 9.8,
+          "bandwidthUtilization": 98,
+          "revenuePipeline": 220000,
+          "status": "excellent"
+        },
+        {
+          "name": "Jennifer Kim",
+          "activeOrders": 6,
+          "fillRate": 76,
+          "avgTTF": 16.4,
+          "bandwidthUtilization": 65,
+          "revenuePipeline": 125000,
+          "status": "under-utilized"
+        },
+        {
+          "name": "David Thompson",
+          "activeOrders": 10,
+          "fillRate": 88,
+          "avgTTF": 12.1,
+          "bandwidthUtilization": 105,
+          "revenuePipeline": 285000,
+          "status": "over-capacity"
+        },
+        {
+          "name": "Lisa Wang",
+          "activeOrders": 10,
+          "fillRate": 82,
+          "avgTTF": 13.7,
+          "bandwidthUtilization": 78,
+          "revenuePipeline": 165000,
+          "status": "optimal"
+        },
+        {
+          "name": "Robert Johnson",
+          "activeOrders": 11,
+          "fillRate": 79,
+          "avgTTF": 15.2,
+          "bandwidthUtilization": 89,
+          "revenuePipeline": 195000,
+          "status": "optimal"
+        },
+        {
+          "name": "Amanda Foster",
+          "activeOrders": 14,
+          "fillRate": 93,
+          "avgTTF": 8.9,
+          "bandwidthUtilization": 110,
+          "revenuePipeline": 310000,
+          "status": "excellent"
+        },
+        {
+          "name": "Carlos Martinez",
+          "activeOrders": 7,
+          "fillRate": 74,
+          "avgTTF": 18.3,
+          "bandwidthUtilization": 58,
+          "revenuePipeline": 98000,
+          "status": "under-utilized"
+        },
+        {
+          "name": "Emily Davis",
+          "activeOrders": 9,
+          "fillRate": 87,
+          "avgTTF": 10.5,
+          "bandwidthUtilization": 95,
+          "revenuePipeline": 205000,
+          "status": "optimal"
+        },
+        {
+          "name": "Kevin Park",
+          "activeOrders": 13,
+          "fillRate": 81,
+          "avgTTF": 14.8,
+          "bandwidthUtilization": 102,
+          "revenuePipeline": 245000,
+          "status": "near-capacity"
+        },
+        {
+          "name": "Rachel Green",
+          "activeOrders": 5,
+          "fillRate": 95,
+          "avgTTF": 7.2,
+          "bandwidthUtilization": 45,
+          "revenuePipeline": 135000,
+          "status": "under-utilized"
+        },
+        {
+          "name": "Thomas Wilson",
+          "activeOrders": 15,
+          "fillRate": 89,
+          "avgTTF": 11.9,
+          "bandwidthUtilization": 115,
+          "revenuePipeline": 340000,
+          "status": "over-capacity"
+        },
+        {
+          "name": "Jessica Brown",
+          "activeOrders": 8,
+          "fillRate": 84,
+          "avgTTF": 13.1,
+          "bandwidthUtilization": 72,
+          "revenuePipeline": 175000,
+          "status": "optimal"
+        },
+        {
+          "name": "Michael Chang",
+          "activeOrders": 11,
+          "fillRate": 77,
+          "avgTTF": 16.7,
+          "bandwidthUtilization": 88,
+          "revenuePipeline": 190000,
+          "status": "optimal"
+        },
+        {
+          "name": "Nicole Taylor",
+          "activeOrders": 6,
+          "fillRate": 92,
+          "avgTTF": 9.1,
+          "bandwidthUtilization": 55,
+          "revenuePipeline": 145000,
+          "status": "under-utilized"
+        },
+        {
+          "name": "Brandon Lee",
+          "activeOrders": 12,
+          "fillRate": 86,
+          "avgTTF": 12.8,
+          "bandwidthUtilization": 97,
+          "revenuePipeline": 225000,
+          "status": "optimal"
+        },
+        {
+          "name": "Samantha White",
+          "activeOrders": 9,
+          "fillRate": 90,
+          "avgTTF": 10.3,
+          "bandwidthUtilization": 85,
+          "revenuePipeline": 210000,
+          "status": "optimal"
+        },
+        {
+          "name": "James Miller",
+          "activeOrders": 16,
+          "fillRate": 83,
+          "avgTTF": 13.9,
+          "bandwidthUtilization": 118,
+          "revenuePipeline": 365000,
+          "status": "over-capacity"
+        },
+        {
+          "name": "Ashley Garcia",
+          "activeOrders": 7,
+          "fillRate": 94,
+          "avgTTF": 8.1,
+          "bandwidthUtilization": 62,
+          "revenuePipeline": 155000,
+          "status": "under-utilized"
+        },
+        {
+          "name": "Daniel Anderson",
+          "activeOrders": 13,
+          "fillRate": 80,
+          "avgTTF": 14.2,
+          "bandwidthUtilization": 99,
+          "revenuePipeline": 255000,
+          "status": "optimal"
+        },
+        {
+          "name": "Michelle Lopez",
+          "activeOrders": 11,
+          "fillRate": 87,
+          "avgTTF": 11.8,
+          "bandwidthUtilization": 91,
+          "revenuePipeline": 215000,
+          "status": "optimal"
+        },
+        {
+          "name": "Ryan Thompson",
+          "activeOrders": 5,
+          "fillRate": 96,
+          "avgTTF": 6.9,
+          "bandwidthUtilization": 48,
+          "revenuePipeline": 125000,
+          "status": "under-utilized"
+        },
+        {
+          "name": "Lauren Scott",
+          "activeOrders": 14,
+          "fillRate": 85,
+          "avgTTF": 12.5,
+          "bandwidthUtilization": 108,
+          "revenuePipeline": 295000,
+          "status": "near-capacity"
+        },
+        {
+          "name": "Christopher Hall",
+          "activeOrders": 8,
+          "fillRate": 89,
+          "avgTTF": 10.7,
+          "bandwidthUtilization": 75,
+          "revenuePipeline": 185000,
+          "status": "optimal"
+        },
+        {
+          "name": "Stephanie Young",
+          "activeOrders": 12,
+          "fillRate": 78,
+          "avgTTF": 15.8,
+          "bandwidthUtilization": 93,
+          "revenuePipeline": 205000,
+          "status": "optimal"
+        },
+        {
+          "name": "Matthew King",
+          "activeOrders": 6,
+          "fillRate": 91,
+          "avgTTF": 9.4,
+          "bandwidthUtilization": 58,
+          "revenuePipeline": 140000,
+          "status": "under-utilized"
+        },
+        {
+          "name": "Kimberly Wright",
+          "activeOrders": 15,
+          "fillRate": 86,
+          "avgTTF": 13.3,
+          "bandwidthUtilization": 112,
+          "revenuePipeline": 325000,
+          "status": "over-capacity"
+        },
+        {
+          "name": "Andrew Adams",
+          "activeOrders": 10,
+          "fillRate": 84,
+          "avgTTF": 12.9,
+          "bandwidthUtilization": 82,
+          "revenuePipeline": 195000,
+          "status": "optimal"
+        },
+        {
+          "name": "Megan Clark",
+          "activeOrders": 9,
+          "fillRate": 88,
+          "avgTTF": 11.1,
+          "bandwidthUtilization": 87,
+          "revenuePipeline": 200000,
+          "status": "optimal"
+        },
+        {
+          "name": "Joshua Lewis",
+          "activeOrders": 7,
+          "fillRate": 93,
+          "avgTTF": 8.6,
+          "bandwidthUtilization": 68,
+          "revenuePipeline": 165000,
+          "status": "under-utilized"
+        }
+      ],
+      "redeployment_radar": [
+        {
+          "candidate": "John Smith",
+          "currentClient": "TechCorp",
+          "endDate": "2024-01-15",
+          "skills": ["Java", "React"],
+          "matchScore": 92,
+          "openOrder": "Senior Developer - HealthTech"
+        },
+        {
+          "candidate": "Maria Garcia",
+          "currentClient": "ManufacturingPlus",
+          "endDate": "2024-01-18",
+          "skills": ["Project Mgmt", "Lean"],
+          "matchScore": 88,
+          "openOrder": "Operations Manager - RetailCorp"
+        },
+        {
+          "candidate": "Alex Chen",
+          "currentClient": "FinanceServices",
+          "endDate": "2024-01-22",
+          "skills": ["SQL", "Analytics"],
+          "matchScore": 85,
+          "openOrder": "Data Analyst - TechStart"
+        },
+        {
+          "candidate": "Sarah Johnson",
+          "currentClient": "Healthcare Solutions",
+          "endDate": "2024-01-25",
+          "skills": ["Nursing", "ICU"],
+          "matchScore": 95,
+          "openOrder": "ICU Nurse - Regional Medical"
+        },
+        {
+          "candidate": "Tom Wilson",
+          "currentClient": "Retail Dynamics",
+          "endDate": "2024-01-28",
+          "skills": ["Sales", "Management"],
+          "matchScore": 79,
+          "openOrder": "Sales Manager - Fashion Co"
+        },
+        {
+          "candidate": "Lisa Rodriguez",
+          "currentClient": "Energy Corp",
+          "endDate": "2024-02-02",
+          "skills": ["Engineering", "Safety"],
+          "matchScore": 91,
+          "openOrder": "Safety Engineer - Construction Co"
+        },
+        {
+          "candidate": "David Kim",
+          "currentClient": "Pharma Solutions",
+          "endDate": "2024-02-05",
+          "skills": ["Research", "Analytics"],
+          "matchScore": 87,
+          "openOrder": "Research Analyst - BioTech"
+        }
+      ],
+      "funnel_leakage": [
+        {
+          "stage": "Initial Contact",
+          "attempts": 1250,
+          "falloff": 285,
+          "falloffRate": 23,
+          "benchmark": 20
+        },
+        {
+          "stage": "Phone Screen",
+          "attempts": 965,
+          "falloff": 178,
+          "falloffRate": 18,
+          "benchmark": 15
+        },
+        {
+          "stage": "Client Interview",
+          "attempts": 787,
+          "falloff": 142,
+          "falloffRate": 18,
+          "benchmark": 22
+        },
+        {
+          "stage": "Final Round",
+          "attempts": 645,
+          "falloff": 89,
+          "falloffRate": 14,
+          "benchmark": 12
+        },
+        {
+          "stage": "Offer Stage",
+          "attempts": 556,
+          "falloff": 67,
+          "falloffRate": 12,
+          "benchmark": 8
+        }
+      ],
+      "early_warnings": [
+        {
+          "type": "Stagnation Alert",
+          "recruiter": "Jennifer Kim",
+          "order": "Senior Analyst - FinTech",
+          "days": 28,
+          "issue": "No candidate submissions in 14 days",
+          "severity": "high"
+        },
+        {
+          "type": "Capacity Warning",
+          "recruiter": "David Thompson",
+          "issue": "105% bandwidth utilization",
+          "impact": "Quality risk",
+          "severity": "medium"
+        },
+        {
+          "type": "Fill Rate Drop",
+          "recruiter": "Mike Rodriguez",
+          "metric": "Fill rate dropped 8% this week",
+          "trend": "declining",
+          "severity": "medium"
+        },
+        {
+          "type": "Client Feedback",
+          "order": "Marketing Manager - RetailCorp",
+          "issue": "3 consecutive candidate rejections",
+          "pattern": "skill mismatch",
+          "severity": "high"
+        },
+        {
+          "type": "Time-to-Fill Alert",
+          "recruiter": "Ashley Garcia",
+          "order": "Software Engineer - StartupTech",
+          "days": 35,
+          "issue": "Exceeding target TTF by 15 days",
+          "severity": "high"
+        },
+        {
+          "type": "Revenue Risk",
+          "recruiter": "Carlos Martinez",
+          "issue": "Pipeline down 25% this month",
+          "impact": "Revenue target at risk",
+          "severity": "medium"
+        }
+      ],
+      "assignment_end_dates": [
+        {
+          "candidate": "John Martinez",
+          "client": "TechCorp Industries",
+          "position": "Senior Software Engineer",
+          "endDate": "2024-01-20",
+          "contractValue": 125000,
+          "extensionProbability": 75,
+          "daysRemaining": 3,
+          "recruiter": "Sarah Chen",
+          "matchScore": 88,
+          "status": "confirmed",
+          "nextOpportunities": [
+            {
+              "client": "HealthTech Solutions",
+              "position": "Lead Developer",
+              "matchScore": 88,
+              "startDate": "2024-01-25"
+            },
+            {
+              "client": "FinanceApp Co",
+              "position": "Full Stack Engineer",
+              "matchScore": 82,
+              "startDate": "2024-02-01"
+            }
+          ]
+        },
+        {
+          "candidate": "Sarah Williams",
+          "client": "Manufacturing Plus",
+          "position": "Operations Manager",
+          "endDate": "2024-01-25",
+          "contractValue": 98000,
+          "extensionProbability": 45,
+          "daysRemaining": 8,
+          "recruiter": "Mike Rodriguez",
+          "matchScore": 91,
+          "status": "pending",
+          "nextOpportunities": [
+            {
+              "client": "Logistics Corp",
+              "position": "Supply Chain Manager",
+              "matchScore": 91,
+              "startDate": "2024-01-30"
+            }
+          ]
+        },
+        {
+          "candidate": "Michael Chen",
+          "client": "Healthcare Solutions",
+          "position": "Data Analyst",
+          "endDate": "2024-02-01",
+          "contractValue": 85000,
+          "extensionProbability": 65,
+          "daysRemaining": 15,
+          "recruiter": "Jennifer Kim",
+          "matchScore": 89,
+          "status": "at-risk",
+          "nextOpportunities": [
+            {
+              "client": "Research Institute",
+              "position": "Senior Analyst",
+              "matchScore": 89,
+              "startDate": "2024-02-05"
+            }
+          ]
+        }
+      ],
+      "sourcing_challenges": [
+        {
+          "jobType": "Software Engineers",
+          "region": "West Coast",
+          "difficulty": "high",
+          "avgTimeToSource": 28,
+          "successRate": 45,
+          "topSkills": ["React", "Node.js", "Python"],
+          "marketTrends": "High demand, limited supply",
+          "recommendations": "Expand remote options, increase compensation"
+        },
+        {
+          "jobType": "Healthcare Professionals",
+          "region": "Southeast",
+          "difficulty": "medium",
+          "avgTimeToSource": 18,
+          "successRate": 72,
+          "topSkills": ["Nursing", "Patient Care", "EMR"],
+          "marketTrends": "Steady demand, good supply",
+          "recommendations": "Focus on specialized certifications"
+        },
+        {
+          "jobType": "Manufacturing Specialists",
+          "region": "Midwest",
+          "difficulty": "low",
+          "avgTimeToSource": 12,
+          "successRate": 85,
+          "topSkills": ["Lean Manufacturing", "Quality Control", "Safety"],
+          "marketTrends": "Growing demand, adequate supply",
+          "recommendations": "Leverage existing network"
+        },
+        {
+          "jobType": "Financial Analysts",
+          "region": "Northeast",
+          "difficulty": "medium",
+          "avgTimeToSource": 22,
+          "successRate": 68,
+          "topSkills": ["Excel", "Financial Modeling", "Risk Analysis"],
+          "marketTrends": "Competitive market",
+          "recommendations": "Highlight growth opportunities"
+        }
+      ],
+      "insights_recommendations": [
+        {
+          "Title": "Revenue Expansion Opportunity",
+          "Description": "TechCorp Industries shows 28% margin growth potential with increased order volume",
+          "Priority": "high",
+          "Recommendations": "[{\"action\": \"Propose expanded service package to capture additional $450K annual revenue\"}, {\"action\": \"Schedule quarterly business review to discuss growth opportunities\"}]",
+          "Client_Order_Map": {
+            "clients": 3
+          },
+          "Cost_Center_Order_Map": {
+            "cost_centers": 2
+          },
+          "Tags": "[\"Expansions Potential\"]"
+        },
+        {
+          "Title": "Client Retention Risk",
+          "Description": "Retail Dynamics showing declining performance metrics and reduced order frequency",
+          "Priority": "high",
+          "Recommendations": "[{\"action\": \"Schedule strategic review meeting and implement retention program\"}, {\"action\": \"Analyze root causes of performance decline\"}]",
+          "Client_Order_Map": {
+            "clients": 1
+          },
+          "Cost_Center_Order_Map": {
+            "cost_centers": 4
+          },
+          "Tags": "[\"Risk\"]"
+        },
+        {
+          "Title": "Regional Performance Gap",
+          "Description": "Southeast region underperforming by 15% compared to company average",
+          "Priority": "medium",
+          "Recommendations": "[{\"action\": \"Deploy best practices from Northeast region to improve performance\"}, {\"action\": \"Provide additional training and support to Southeast team\"}]",
+          "Client_Order_Map": {
+            "clients": 8
+          },
+          "Cost_Center_Order_Map": {
+            "cost_centers": 5
+          },
+          "Tags": "[\"Process Issues\"]"
+        },
+        {
+          "Title": "High-Probability Fill Opportunity",
+          "Description": "Senior Java Developer role has 85% fill probability with strong candidate pipeline - close this week",
+          "Priority": 1,
+          "Recommendations": "[{\"action\": \"Schedule final interviews this week to close before competitor offers\"}, {\"action\": \"Prepare competitive salary package - candidate is evaluating 2 other offers\"}, {\"action\": \"Fast-track background check process to reduce time-to-start\"}]",
+          "Client_Order_Map": {
+            "TechCorp Industries": 1
+          },
+          "Cost_Center_Order_Map": {
+            "10403": 1
+          },
+          "Tags": "[\"Quick Win\", \"High Priority\", \"Ready to Close\"]"
+        },
+        {
+          "Title": "Redeployment Match Available",
+          "Description": "Alex Johnson ending assignment Jan 20 - perfect match for React Frontend Engineer role (94% match)",
+          "Priority": 1,
+          "Recommendations": "[{\"action\": \"Contact Alex Johnson immediately to discuss new opportunity\"}, {\"action\": \"Schedule client introduction call for this week\"}, {\"action\": \"Prepare transition timeline to minimize gap between assignments\"}]",
+          "Client_Order_Map": {
+            "StartupXYZ": 1
+          },
+          "Cost_Center_Order_Map": {
+            "20730": 1
+          },
+          "Tags": "[\"Quick Win\", \"Redeployment\", \"Internal Candidate\"]"
+        },
+        {
+          "Title": "Hot Candidate Pipeline",
+          "Description": "DevOps Engineer role has 3 candidates in final stages - coordinate to avoid conflicts",
+          "Priority": 2,
+          "Recommendations": "[{\"action\": \"Stagger final interview schedules to avoid candidate overlap\"}, {\"action\": \"Prepare backup offers for 2nd and 3rd choice candidates\"}, {\"action\": \"Coordinate with client on decision timeline\"}]",
+          "Client_Order_Map": {
+            "FinanceServices": 1
+          },
+          "Cost_Center_Order_Map": {
+            "25214": 1
+          },
+          "Tags": "[\"Quick Win\", \"Multiple Candidates\", \"Coordination Required\"]"
+        },
+        {
+          "Title": "Client Satisfaction Opportunity",
+          "Description": "TechCorp Industries requesting weekly updates - opportunity to strengthen relationship",
+          "Priority": 2,
+          "Recommendations": "[{\"action\": \"Set up weekly status call every Friday at 2 PM\"}, {\"action\": \"Create detailed progress report template\"}, {\"action\": \"Proactively share market insights and candidate trends\"}]",
+          "Client_Order_Map": {
+            "TechCorp Industries": 2
+          },
+          "Cost_Center_Order_Map": {
+            "10403": 2
+          },
+          "Tags": "[\"Quick Win\", \"Client Relationship\", \"Communication\"]"
+        },
+        {
+          "Title": "Product Manager Role At Risk",
+          "Description": "22 days open with only 45% fill probability - needs immediate intervention",
+          "Priority": 4,
+          "Recommendations": "[{\"action\": \"Expand search criteria to include adjacent skill sets (Project Manager, Business Analyst)\"}, {\"action\": \"Schedule client discussion about role requirements flexibility\"}, {\"action\": \"Consider increasing salary range by 10-15% to attract better candidates\"}, {\"action\": \"Activate programmatic advertising with $1,500 budget\"}]",
+          "Client_Order_Map": {
+            "HealthTech Solutions": 1
+          },
+          "Cost_Center_Order_Map": {
+            "27239": 1
+          },
+          "Tags": "[\"Risk\", \"Urgent Action Required\", \"Low Fill Probability\"]"
+        },
+        {
+          "Title": "Candidate Withdrawal Pattern",
+          "Description": "3 candidates withdrawn from React Frontend role in past week - investigate root cause",
+          "Priority": 4,
+          "Recommendations": "[{\"action\": \"Review interview feedback to identify potential issues\"}, {\"action\": \"Check if salary expectations are misaligned with offer range\"}, {\"action\": \"Investigate client interview process for potential red flags\"}, {\"action\": \"Source 5 new candidates to rebuild pipeline\"}]",
+          "Client_Order_Map": {
+            "StartupXYZ": 1
+          },
+          "Cost_Center_Order_Map": {
+            "20730": 1
+          },
+          "Tags": "[\"Risk\", \"Candidate Experience\", \"Process Issues\"]"
+        },
+        {
+          "Title": "Overdue Follow-ups",
+          "Description": "5 candidates pending follow-up for more than 3 days - risk losing to competitors",
+          "Priority": 3,
+          "Recommendations": "[{\"action\": \"Prioritize follow-ups with John Martinez and Lisa Thompson today\"}, {\"action\": \"Send status update emails to all pending candidates\"}, {\"action\": \"Set up automated reminder system for future follow-ups\"}]",
+          "Client_Order_Map": {
+            "Multiple": 3
+          },
+          "Cost_Center_Order_Map": {
+            "Multiple": 3
+          },
+          "Tags": "[\"Risk\", \"Follow-up Required\", \"Candidate Engagement\"]"
+        },
+        {
+          "Title": "Skill Gap Analysis Alert",
+          "Description": "Java candidates lacking microservices experience - adjust sourcing strategy",
+          "Priority": 3,
+          "Recommendations": "[{\"action\": \"Partner with training team to identify upskilling candidates\"}, {\"action\": \"Expand search to include candidates with Spring Boot experience\"}, {\"action\": \"Discuss with client about providing microservices training\"}]",
+          "Client_Order_Map": {
+            "TechCorp Industries": 1
+          },
+          "Cost_Center_Order_Map": {
+            "10403": 1
+          },
+          "Tags": "[\"Risk\", \"Skill Gap\", \"Training Opportunity\"]"
+        }
+      ],
+      "top_health_data": [
+        {
+          "client_name": "TechCorp Industries",
+          "cost_center_name": "TechCorp Industries",
+          "health_status": "healthy",
+          "health_explanation": "Strong performance with consistent order volume and high fill rates",
+          "total_jobs": 24,
+          "risky_jobs": 2,
+          "avg_time_to_fill": 14.2,
+          "fill_probability": 85
+        },
+        {
+          "client_name": "Manufacturing Plus",
+          "cost_center_name": "Manufacturing Plus",
+          "health_status": "at_risk",
+          "health_explanation": "Declining order volume and increased time-to-fill metrics",
+          "total_jobs": 18,
+          "risky_jobs": 8,
+          "avg_time_to_fill": 22.1,
+          "fill_probability": 72
+        },
+        {
+          "client_name": "Healthcare Solutions",
+          "cost_center_name": "Healthcare Solutions",
+          "health_status": "healthy",
+          "health_explanation": "Expanding operations with strong recruitment metrics",
+          "total_jobs": 15,
+          "risky_jobs": 1,
+          "avg_time_to_fill": 16.5,
+          "fill_probability": 91
+        },
+        {
+          "client_name": "Retail Dynamics",
+          "cost_center_name": "Retail Dynamics",
+          "health_status": "critical",
+          "health_explanation": "High risk client with poor performance metrics and declining orders",
+          "total_jobs": 12,
+          "risky_jobs": 9,
+          "avg_time_to_fill": 35.8,
+          "fill_probability": 45
+        },
+        {
+          "client_name": "Financial Services Co",
+          "cost_center_name": "Financial Services Co",
+          "health_status": "healthy",
+          "health_explanation": "Stable client with consistent performance and moderate growth",
+          "total_jobs": 9,
+          "risky_jobs": 2,
+          "avg_time_to_fill": 18.1,
+          "fill_probability": 78
+        }
+      ]
+    },
+    "recruiter": {
+      "personal_metrics": {
+        "activeOrders": { "value": 12, "new": 3, "urgent": 2 },
+        "fillRate": { "value": 85, "teamAvg": 78, "change": 5 },
+        "activeCandidates": { "value": 47, "inInterview": 23, "pending": 8 },
+        "avgTimeToFill": { "value": 11.2, "target": 13.5, "improvement": 2.3 },
+        "bandwidth": { "value": 92, "optimal": 85, "status": "optimal" },
+        "revenueContribution": { "value": 180000, "target": 165000, "achievement": 109 }
+      },
+      "my_orders": [
+        {
+          "id": "2435938",
+          "title": "Medical Technician",
+          "client": "HealthNet Insurance",
+          "priority": "high",
+          "daysOpen": 12,
+          "fillProbability": 85,
+          "candidatesSubmitted": 6,
+          "status": "hot",
+          "deadline": "2025-10-05",
+          "tags": ["Quick Win", "High Fill Rate"],
+          "irPriority": 1.5,
+          "riskFactors": [],
+          "opportunities": ["Strong candidate pipeline - 6 candidates submitted", "Above average 85% fill probability for Medical roles"]
+        },
+        {
+          "id": "2377951",
+          "title": "Customer Service Rep",
+          "client": "NextGen Consulting",
+          "priority": "high",
+          "daysOpen": 28,
+          "fillProbability": 35,
+          "candidatesSubmitted": 2,
+          "status": "at-risk",
+          "deadline": "2025-09-28",
+          "tags": ["Risk", "Low Pipeline", "Salary Issues"],
+          "irPriority": 4.5,
+          "riskFactors": ["Only 2 candidates submitted in 28 days", "35% fill probability below 60% target"],
+          "opportunities": ["Increase salary by 20% to attract more candidates", "Expand search to adjacent markets"]
+        },
+        {
+          "id": "2393480",
+          "title": "Assembly Specialist",
+          "client": "Midwest Auto Design",
+          "priority": "medium",
+          "daysOpen": 18,
+          "fillProbability": 62,
+          "candidatesSubmitted": 4,
+          "status": "active",
+          "deadline": "2025-10-12",
+          "tags": ["Moderate Risk", "Skills Gap"],
+          "irPriority": 3.5,
+          "riskFactors": ["Specialized assembly skills requirement", "62% fill probability needs improvement"],
+          "opportunities": ["Partner with technical schools for candidates", "Consider contract-to-hire options"]
+        },
+        {
+          "id": "2394777",
+          "title": "Warehouse Associate",
+          "client": "WestStar Electric",
+          "priority": "high",
+          "daysOpen": 35,
+          "fillProbability": 25,
+          "candidatesSubmitted": 1,
+          "status": "at-risk",
+          "deadline": "2025-09-30",
+          "tags": ["High Risk", "Candidate Withdrawal", "Urgent"],
+          "irPriority": 5.0,
+          "riskFactors": ["Only 1 candidate in 35 days - critical pipeline issue", "25% fill probability indicates systemic problems"],
+          "opportunities": ["Review job requirements with client", "Improve candidate screening process to reduce withdrawals"]
+        }
+      ],
+      "daily_actions": [
+        {
+          "type": "urgent",
+          "action": "Schedule final interviews for Medical Technician candidates",
+          "order": "Medical Technician (ID: 2435938)",
+          "deadline": "Today 1:00 PM",
+          "priority": "high",
+          "irRecommendation": "Quick win: 85% fill probability with 6 candidates ready - close within 7 days",
+          "irTags": ["Quick Win", "Ready to Close"]
+        },
+        {
+          "type": "client",
+          "action": "Emergency salary review for Customer Service role",
+          "order": "Customer Service Rep (ID: 2377951)",
+          "deadline": "Today 2:00 PM",
+          "priority": "high",
+          "irRecommendation": "Critical: Only 35% fill probability, 2 candidates in 28 days - salary increase needed",
+          "irTags": ["High Risk", "Salary Issues", "Low Pipeline"]
+        },
+        {
+          "type": "sourcing",
+          "action": "Source 10+ new candidates for Warehouse Associate role",
+          "order": "Warehouse Associate (ID: 2394777)",
+          "deadline": "Today 4:00 PM",
+          "priority": "high",
+          "irRecommendation": "Critical: 25% fill probability, 1 candidate in 35 days - pipeline failure",
+          "irTags": ["Critical Risk", "Pipeline Failure"]
+        },
+        {
+          "type": "strategic",
+          "action": "Partner with technical schools for Assembly Specialist candidates",
+          "order": "Assembly Specialist (ID: 2393480)",
+          "deadline": "Tomorrow",
+          "priority": "medium",
+          "irRecommendation": "Moderate risk: 62% fill probability, skills gap identified",
+          "irTags": ["Skills Gap", "Pipeline Building"]
+        },
+        {
+          "type": "process",
+          "action": "Review job requirements with WestStar Electric client",
+          "order": "Warehouse Associate (ID: 2394777)",
+          "deadline": "Tomorrow 10:00 AM",
+          "priority": "high",
+          "irRecommendation": "Emergency: Candidate withdrawal issues, requirements may be unrealistic",
+          "irTags": ["Candidate Withdrawal", "Client Relationship"]
+        }
+      ],
+      "quick_wins": [
+        {
+          "Title": "Medical Technician Quick Fill Opportunity (ID: 2435938)",
+          "Description": "HealthNet Insurance Medical Technician role shows 85% fill probability with 6 candidates already submitted. Strong pipeline indicates high likelihood of quick placement within 12-15 days.",
+          "Priority": 1.5,
+          "Recommendations": "[{\"action\":\"Schedule final interviews this week - 3 candidates ready for client presentation\",\"action_type\":\"Tangible\"},{\"action\":\"Prepare competitive offer package - candidate market is active\",\"action_type\":\"Strategic\"},{\"action\":\"Fast-track background checks to close within 7 days\",\"action_type\":\"Tangible\"}]",
+          "Tags": "[\"Quick Win\",\"High Fill Rate\",\"Ready to Close\"]",
+          "expected_outcome": "Fill order within 7 days and achieve $32K revenue recognition"
+        },
+        {
+          "Title": "Assembly Specialist Moderate Opportunity (ID: 2393480)",
+          "Description": "Midwest Auto Design Assembly role has 62% fill probability with 4 candidates submitted. Specialized skills requirement but manageable timeline with focused effort.",
+          "Priority": 3.5,
+          "Recommendations": "[{\"action\":\"Partner with local technical schools for additional candidates\",\"action_type\":\"Strategic\"},{\"action\":\"Consider contract-to-hire to expand candidate pool\",\"action_type\":\"Strategic\"},{\"action\":\"Schedule skills assessments for current 4 candidates\",\"action_type\":\"Tangible\"}]",
+          "Tags": "[\"Moderate Risk\",\"Skills Gap\",\"Pipeline Building\"]",
+          "expected_outcome": "Improve fill probability to 75% within 2 weeks"
+        }
+      ],
+      "risky_jobs": [
+        {
+          "Title": "Customer Service Rep Critical Risk (ID: 2377951)",
+          "Description": "NextGen Consulting Customer Service role at critical risk with only 35% fill probability after 28 days. Only 2 candidates submitted indicates severe pipeline issues.",
+          "Priority": 4.5,
+          "Recommendations": "[{\"action\":\"Immediate salary review - increase by 20% to market rate\",\"action_type\":\"Tangible\"},{\"action\":\"Expand search radius to include remote candidates\",\"action_type\":\"Strategic\"},{\"action\":\"Deploy AI-powered sourcing tools for Customer Service roles\",\"action_type\":\"Strategic\"}]",
+          "Tags": "[\"High Risk\",\"Low Pipeline\",\"Salary Issues\",\"Urgent Action\"]",
+          "expected_outcome": "Increase pipeline to 8+ candidates and improve fill probability to 60% within 2 weeks"
+        },
+        {
+          "Title": "Warehouse Associate Critical Pipeline Failure (ID: 2394777)",
+          "Description": "WestStar Electric Warehouse role showing critical failure with only 25% fill probability after 35 days. Single candidate in over a month indicates systemic issues.",
+          "Priority": 5.0,
+          "Recommendations": "[{\"action\":\"Emergency client meeting to review job requirements and expectations\",\"action_type\":\"Tangible\"},{\"action\":\"Implement improved candidate screening to reduce withdrawal rate\",\"action_type\":\"Strategic\"},{\"action\":\"Source 10+ new candidates immediately using multiple channels\",\"action_type\":\"Tangible\"}]",
+          "Tags": "[\"Critical Risk\",\"Pipeline Failure\",\"Candidate Withdrawal\",\"Emergency Action\"]",
+          "expected_outcome": "Rebuild pipeline with 10+ candidates and achieve 50% fill probability within 3 weeks"
+        }
+      ]
+    }
+  },
+  "programmatic_intelligence_data": {
+    "metrics": {
+      "activeTriggers": {
+        "value": 7,
+        "automated": 5,
+        "manual": 2
+      },
+      "budgetUtilization": {
+        "value": 67,
+        "change": 8,
+        "trend": "up"
+      },
+      "avgCostPerHire": {
+        "value": 2850,
+        "change": -12,
+        "trend": "down"
+      },
+      "campaignROI": {
+        "value": 340,
+        "change": 15,
+        "trend": "up"
+      },
+      "fillRate": {
+        "value": 78,
+        "change": 5,
+        "trend": "up"
+      },
+      "responseRate": {
+        "value": 12.5,
+        "change": 2.1,
+        "trend": "up"
+      },
+      "intelligenceAccuracy": {
+        "value": 89,
+        "change": 3,
+        "trend": "up"
+      },
+      "insightsGenerated": {
+        "value": 24,
+        "change": 6,
+        "trend": "up"
+      },
+      "automationRate": {
+        "value": 71,
+        "change": 5,
+        "trend": "up"
+      }
+    },
+    "intelligence_insights": [
+      {
+        "id": "insight-001",
+        "type": "high_risk_job",
+        "title": "High-Risk Job Identified",
+        "description": "Senior Software Engineer in Dallas: 23% fill probability, 45 days avg time-to-fill",
+        "confidence": 94,
+        "impact": "critical",
+        "triggerGenerated": "trigger-001",
+        "fillProbability": 23,
+        "timeToFill": 45,
+        "currentApplications": 3,
+        "requiredApplications": 15,
+        "recommendation": "Sponsor in programmatic: $1,200 budget, expect $85 CPA, 3 hires in 21 days",
+        "timeframe": "Immediate action required",
+        "potentialROI": "340%",
+        "budgetRecommendation": 1200,
+        "expectedCPA": 85,
+        "expectedCPH": 400,
+        "expectedHires": 3,
+        "expectedTimeToFill": 21
+      },
+      {
+        "id": "insight-002",
+        "type": "supply_crisis",
+        "title": "Candidate Supply Crisis",
+        "description": "Registered Nurse in Phoenix: 18% fill probability, 67 days avg time-to-fill",
+        "confidence": 91,
+        "impact": "critical",
+        "triggerGenerated": "trigger-002",
+        "fillProbability": 18,
+        "timeToFill": 67,
+        "currentApplications": 1,
+        "requiredApplications": 20,
+        "recommendation": "Urgent programmatic sponsorship: $1,800 budget, expect $95 CPA, 4 hires in 28 days",
+        "timeframe": "Immediate action required",
+        "potentialROI": "280%",
+        "budgetRecommendation": 1800,
+        "expectedCPA": 95,
+        "expectedCPH": 450,
+        "expectedHires": 4,
+        "expectedTimeToFill": 28
+      },
+      {
+        "id": "insight-003",
+        "type": "market_competition",
+        "title": "Market Competition Risk",
+        "description": "Warehouse Associate in Atlanta: 31% fill probability, 38 days avg time-to-fill",
+        "confidence": 87,
+        "impact": "high",
+        "triggerGenerated": "trigger-003",
+        "fillProbability": 31,
+        "timeToFill": 38,
+        "currentApplications": 5,
+        "requiredApplications": 12,
+        "recommendation": "Competitive programmatic spend: $1,500 budget, expect $75 CPA, 4 hires in 25 days",
+        "timeframe": "Next 3 days",
+        "potentialROI": "190%",
+        "budgetRecommendation": 1500,
+        "expectedCPA": 75,
+        "expectedCPH": 375,
+        "expectedHires": 4,
+        "expectedTimeToFill": 25
+      },
+      {
+        "id": "insight-004",
+        "type": "seasonal_risk",
+        "title": "Seasonal Hiring Risk",
+        "description": "Retail Sales Associate: 28% fill probability, 52 days avg time-to-fill (Q4 surge expected)",
+        "confidence": 93,
+        "impact": "high",
+        "triggerGenerated": "trigger-004",
+        "fillProbability": 28,
+        "timeToFill": 52,
+        "currentApplications": 8,
+        "requiredApplications": 25,
+        "recommendation": "Proactive programmatic budget: $2,000 budget, expect $80 CPA, 8 hires in 30 days",
+        "timeframe": "Next 30 days",
+        "potentialROI": "420%",
+        "budgetRecommendation": 2000,
+        "expectedCPA": 80,
+        "expectedCPH": 250,
+        "expectedHires": 8,
+        "expectedTimeToFill": 30
+      }
+    ],
+    "predictive_triggers": [
+      {
+        "id": "trigger-001",
+        "jobTitle": "Senior Software Engineer",
+        "location": "Dallas, TX",
+        "priority": "critical",
+        "status": "active",
+        "type": "automated",
+        "confidence": 94,
+        "reason": "High-risk job: 23% fill probability, 45 days time-to-fill",
+        "recommendedBudget": 1200,
+        "estimatedFills": 3,
+        "daysToActivate": 1,
+        "client": "TechCorp Industries",
+        "automationSource": "Fill Probability Analysis",
+        "intelligenceSource": "insight-001",
+        "fillProbability": 23,
+        "timeToFill": 45,
+        "expectedCPA": 85,
+        "expectedCPH": 400,
+        "currentApplications": 3,
+        "requiredApplications": 15
+      },
+      {
+        "id": "trigger-002",
+        "jobTitle": "Registered Nurse",
+        "location": "Phoenix, AZ",
+        "priority": "critical",
+        "status": "active",
+        "type": "automated",
+        "confidence": 91,
+        "reason": "Supply crisis: 18% fill probability, 67 days time-to-fill",
+        "recommendedBudget": 1800,
+        "estimatedFills": 4,
+        "daysToActivate": 1,
+        "client": "Phoenix Medical Center",
+        "automationSource": "Supply Crisis Detection",
+        "intelligenceSource": "insight-002",
+        "fillProbability": 18,
+        "timeToFill": 67,
+        "expectedCPA": 95,
+        "expectedCPH": 450,
+        "currentApplications": 1,
+        "requiredApplications": 20
+      },
+      {
+        "id": "trigger-003",
+        "jobTitle": "Warehouse Associate",
+        "location": "Atlanta, GA",
+        "priority": "high",
+        "status": "active",
+        "type": "automated",
+        "confidence": 87,
+        "reason": "Market competition: 31% fill probability, 38 days time-to-fill",
+        "recommendedBudget": 1500,
+        "estimatedFills": 4,
+        "daysToActivate": 1,
+        "client": "Logistics Solutions",
+        "automationSource": "Market Competition Analysis",
+        "intelligenceSource": "insight-003",
+        "fillProbability": 31,
+        "timeToFill": 38,
+        "expectedCPA": 75,
+        "expectedCPH": 375,
+        "currentApplications": 5,
+        "requiredApplications": 12
+      },
+      {
+        "id": "trigger-004",
+        "jobTitle": "Retail Sales Associate",
+        "location": "Multiple Locations",
+        "priority": "high",
+        "status": "pending",
+        "type": "automated",
+        "confidence": 93,
+        "reason": "Seasonal risk: 28% fill probability, 52 days time-to-fill (Q4 surge)",
+        "recommendedBudget": 2000,
+        "estimatedFills": 8,
+        "daysToActivate": 7,
+        "client": "Retail Chain Corp",
+        "automationSource": "Seasonal Risk Analysis",
+        "intelligenceSource": "insight-004",
+        "fillProbability": 28,
+        "timeToFill": 52,
+        "expectedCPA": 80,
+        "expectedCPH": 250,
+        "currentApplications": 8,
+        "requiredApplications": 25
+      },
+      {
+        "id": "trigger-005",
+        "jobTitle": "Project Manager",
+        "location": "Seattle, WA",
+        "priority": "medium",
+        "status": "pending",
+        "type": "manual",
+        "confidence": 75,
+        "reason": "Manual override: Client requested immediate advertising support despite 45% fill probability",
+        "recommendedBudget": 900,
+        "estimatedFills": 2,
+        "daysToActivate": 3,
+        "client": "Tech Innovations Inc",
+        "createdBy": "Michael Chen (Recruiting Manager)",
+        "fillProbability": 45,
+        "timeToFill": 35,
+        "expectedCPA": 95,
+        "expectedCPH": 450,
+        "currentApplications": 7,
+        "requiredApplications": 10,
+        "manualReason": "Client urgency override - business relationship priority"
+      },
+      {
+        "id": "trigger-006",
+        "jobTitle": "Warehouse Associate",
+        "location": "Phoenix, AZ",
+        "priority": "high",
+        "status": "active",
+        "type": "automated",
+        "confidence": 91,
+        "reason": "Peak season demand + Low candidate response rate",
+        "recommendedBudget": 700,
+        "estimatedFills": 5,
+        "daysToActivate": 1,
+        "client": "Logistics Corp",
+        "automationSource": "Demand Forecasting Engine",
+        "intelligenceSource": "insight-006",
+        "fillProbability": 29,
+        "timeToFill": 35,
+        "expectedCPA": 70,
+        "expectedCPH": 350,
+        "currentApplications": 4,
+        "requiredApplications": 18
+      },
+      {
+        "id": "trigger-007",
+        "jobTitle": "Customer Service Rep",
+        "location": "Remote",
+        "priority": "low",
+        "status": "pending",
+        "type": "manual",
+        "confidence": 60,
+        "reason": "Manual addition: New client onboarding - no historical data available",
+        "recommendedBudget": 500,
+        "estimatedFills": 3,
+        "daysToActivate": 5,
+        "client": "New Client Corp",
+        "createdBy": "Sarah Johnson (Account Manager)",
+        "fillProbability": 65,
+        "timeToFill": 25,
+        "expectedCPA": 65,
+        "expectedCPH": 325,
+        "currentApplications": 12,
+        "requiredApplications": 15,
+        "manualReason": "New client onboarding - establishing baseline metrics"
+      },
+      {
+        "id": "trigger-008",
+        "jobTitle": "Data Analyst",
+        "location": "Chicago, IL",
+        "priority": "high",
+        "status": "active",
+        "type": "automated",
+        "confidence": 88,
+        "reason": "Competitive market: 35% fill probability, 42 days time-to-fill",
+        "recommendedBudget": 1300,
+        "estimatedFills": 3,
+        "daysToActivate": 2,
+        "client": "Analytics Solutions Inc",
+        "automationSource": "Market Competition Analysis",
+        "intelligenceSource": "insight-005",
+        "fillProbability": 35,
+        "timeToFill": 42,
+        "expectedCPA": 90,
+        "expectedCPH": 433,
+        "currentApplications": 6,
+        "requiredApplications": 14
+      },
+      {
+        "id": "trigger-009",
+        "jobTitle": "Marketing Specialist",
+        "location": "Austin, TX",
+        "priority": "medium",
+        "status": "pending",
+        "type": "manual",
+        "confidence": 72,
+        "reason": "Manual override: Strategic client expansion initiative",
+        "recommendedBudget": 800,
+        "estimatedFills": 2,
+        "daysToActivate": 4,
+        "client": "Growth Marketing Co",
+        "createdBy": "Jennifer Martinez (Senior Recruiter)",
+        "fillProbability": 52,
+        "timeToFill": 30,
+        "expectedCPA": 75,
+        "expectedCPH": 400,
+        "currentApplications": 9,
+        "requiredApplications": 12,
+        "manualReason": "Strategic client expansion - priority placement"
+      }
+    ],
+    "active_campaigns": [
+      {
+        "id": "campaign-001",
+        "jobTitle": "Senior Software Engineer",
+        "location": "Chicago, IL",
+        "status": "active",
+        "budget": 1200,
+        "spent": 340,
+        "applications": 45,
+        "qualified": 12,
+        "interviews": 8,
+        "hires": 2,
+        "costPerHire": 170,
+        "daysRunning": 12,
+        "performance": "excellent",
+        "triggerSource": "AI Pipeline Analysis",
+        "triggeredDate": "2024-01-15"
+      },
+      {
+        "id": "campaign-002",
+        "jobTitle": "Registered Nurse",
+        "location": "Atlanta, GA",
+        "status": "active",
+        "budget": 1500,
+        "spent": 890,
+        "applications": 78,
+        "qualified": 23,
+        "interviews": 15,
+        "hires": 3,
+        "costPerHire": 297,
+        "daysRunning": 18,
+        "performance": "good",
+        "triggerSource": "Manual (Sarah Johnson)",
+        "triggeredDate": "2024-01-08"
+      },
+      {
+        "id": "campaign-003",
+        "jobTitle": "Manufacturing Supervisor",
+        "location": "Dallas, TX",
+        "status": "paused",
+        "budget": 800,
+        "spent": 245,
+        "applications": 23,
+        "qualified": 6,
+        "interviews": 4,
+        "hires": 1,
+        "costPerHire": 245,
+        "daysRunning": 8,
+        "performance": "needs_attention",
+        "triggerSource": "Manual (Michael Chen)",
+        "triggeredDate": "2024-01-20"
+      }
+    ],
+    "priority_orders": [
+      {
+        "id": "ORD-2024-001",
+        "jobTitle": "Senior Java Developer",
+        "company": "TechCorp Industries",
+        "location": "San Francisco, CA",
+        "status": "high",
+        "priority": "high",
+        "fillProbability": 78,
+        "daysOpen": 8,
+        "submitted": 5,
+        "deadline": "2024-01-20",
+        "salary": "$125K",
+        "tags": ["active", "urgent"]
+      },
+      {
+        "id": "ORD-2024-002",
+        "jobTitle": "React Frontend Engineer",
+        "company": "StartupXYZ",
+        "location": "Austin, TX",
+        "status": "medium",
+        "priority": "medium",
+        "fillProbability": 65,
+        "daysOpen": 15,
+        "submitted": 3,
+        "deadline": "2024-01-25",
+        "salary": "$95K",
+        "tags": ["medium", "sourcing"]
+      },
+      {
+        "id": "ORD-2024-003",
+        "jobTitle": "DevOps Engineer",
+        "company": "FinanceServices",
+        "location": "New York, NY",
+        "status": "high",
+        "priority": "high",
+        "fillProbability": 85,
+        "daysOpen": 5,
+        "submitted": 7,
+        "deadline": "2024-01-18",
+        "salary": "$135K",
+        "tags": ["hot", "at_risk"]
+      },
+      {
+        "id": "ORD-2024-004",
+        "jobTitle": "Product Manager",
+        "company": "HealthTech Solutions",
+        "location": "Seattle, WA",
+        "status": "at_risk",
+        "priority": "medium",
+        "fillProbability": 45,
+        "daysOpen": 22,
+        "submitted": 2,
+        "deadline": "2024-01-30",
+        "salary": "$110K",
+        "tags": ["medium", "at_risk"]
+      },
+      {
+        "id": "ORD-2024-005",
+        "jobTitle": "Data Scientist",
+        "company": "Analytics Corp",
+        "location": "Boston, MA",
+        "status": "high",
+        "priority": "high",
+        "fillProbability": 72,
+        "daysOpen": 12,
+        "submitted": 4,
+        "deadline": "2024-01-22",
+        "salary": "$140K",
+        "tags": ["active", "sourcing"]
+      },
+      {
+        "id": "ORD-2024-006",
+        "jobTitle": "UX Designer",
+        "company": "Design Studio",
+        "location": "Los Angeles, CA",
+        "status": "medium",
+        "priority": "low",
+        "fillProbability": 58,
+        "daysOpen": 18,
+        "submitted": 3,
+        "deadline": "2024-02-05",
+        "salary": "$85K",
+        "tags": ["medium", "sourcing"]
+      },
+      {
+        "id": "ORD-2024-007",
+        "jobTitle": "Cloud Architect",
+        "company": "Enterprise Solutions",
+        "location": "Denver, CO",
+        "status": "high",
+        "priority": "high",
+        "fillProbability": 88,
+        "daysOpen": 6,
+        "submitted": 8,
+        "deadline": "2024-01-19",
+        "salary": "$160K",
+        "tags": ["hot", "active"]
+      },
+      {
+        "id": "ORD-2024-008",
+        "jobTitle": "Marketing Manager",
+        "company": "Consumer Brands",
+        "location": "Chicago, IL",
+        "status": "medium",
+        "priority": "medium",
+        "fillProbability": 62,
+        "daysOpen": 14,
+        "submitted": 5,
+        "deadline": "2024-01-28",
+        "salary": "$90K",
+        "tags": ["medium", "active"]
+      },
+      {
+        "id": "ORD-2024-009",
+        "jobTitle": "Cybersecurity Analyst",
+        "company": "Security First",
+        "location": "Washington, DC",
+        "status": "high",
+        "priority": "high",
+        "fillProbability": 75,
+        "daysOpen": 9,
+        "submitted": 6,
+        "deadline": "2024-01-21",
+        "salary": "$120K",
+        "tags": ["active", "urgent"]
+      },
+      {
+        "id": "ORD-2024-010",
+        "jobTitle": "Machine Learning Engineer",
+        "company": "AI Innovations",
+        "location": "Palo Alto, CA",
+        "status": "high",
+        "priority": "high",
+        "fillProbability": 80,
+        "daysOpen": 7,
+        "submitted": 9,
+        "deadline": "2024-01-17",
+        "salary": "$155K",
+        "tags": ["hot", "urgent"]
+      }
+    ],
+    "order_heatmap": [
+      {
+        "category": "Healthcare",
+        "orders": 45,
+        "fillProbability": 82,
+        "avgTTF": 16.5,
+        "atRisk": 8,
+        "priority": "high"
+      },
+      {
+        "category": "Manufacturing",
+        "orders": 38,
+        "fillProbability": 91,
+        "avgTTF": 12.8,
+        "atRisk": 3,
+        "priority": "medium"
+      },
+      {
+        "category": "Technology",
+        "orders": 52,
+        "fillProbability": 75,
+        "avgTTF": 18.2,
+        "atRisk": 12,
+        "priority": "high"
+      },
+      {
+        "category": "Finance",
+        "orders": 29,
+        "fillProbability": 88,
+        "avgTTF": 14.1,
+        "atRisk": 4,
+        "priority": "medium"
+      },
+      {
+        "category": "Retail",
+        "orders": 22,
+        "fillProbability": 69,
+        "avgTTF": 21.3,
+        "atRisk": 7,
+        "priority": "low"
+      }
+    ]
+  }
+}

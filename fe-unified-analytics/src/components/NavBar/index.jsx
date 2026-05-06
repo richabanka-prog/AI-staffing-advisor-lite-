@@ -117,14 +117,9 @@ const NavBar = ({
   const isRoadmapIframeNavbar = isRoadmapRoute && !!roadmapIframeDetails;
   const showRoadmapIframe = !!roadmapIframeDetails?.navigateUrl;
 
-  const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
   const isConvAIFeedbackRoute = location.pathname === CONVERSATIONAL_AI_FEEDBACK_ROUTE;
   const isProgrammaticRoute = location.pathname === PROGRAMMATIC_ROUTE;
-  const showInsightsFeature = !!permissions?.includes(PERMISSIONS.INSIGHTS_FEATURE);
-  const isInsightsFeatureEnabled =
-    (isProgrammaticRoute || isConvAIFeedbackRoute) &&
-    showInsightsFeature &&
-    email?.endsWith("@joveo.com");
+  const isInsightsFeatureEnabled = !!(isProgrammaticRoute || isConvAIFeedbackRoute);
 
   const handleRoadmapIframeBackClick = () => {
     setRoadmapIframeDetails(null);
