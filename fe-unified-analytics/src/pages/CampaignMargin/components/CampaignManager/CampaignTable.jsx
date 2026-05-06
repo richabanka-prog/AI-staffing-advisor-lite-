@@ -148,13 +148,15 @@ export function CampaignTable({ campaigns, selectedCampaigns, onSelectionChange,
             ) : (
               sortedCampaigns.map((campaign) => {
                 const currentMargin = campaign?.currentMargin ?? null;
+                const displayCurrentMargin =
+                  currentMargin !== null && currentMargin !== undefined ? currentMargin : 30;
                 const isSelected = selectedCampaigns.some(
                   (item) => item.campaign === campaign.campaign
                 );
                 const rowKey = campaign.campaign;
                 const isExpanded = expandedCampaigns.has(rowKey);
                 const margins = Array.isArray(campaign.margins) ? campaign.margins : [];
-                const hasHistory = marginsHasHistory(margins);
+                const hasHistory = marginsHasHistory(margins) || currentMargin === null;
 
                 return (
                   <Fragment key={rowKey}>
@@ -198,8 +200,8 @@ export function CampaignTable({ campaigns, selectedCampaigns, onSelectionChange,
                       </td>
                       <td className="px-4 py-4">
                         <div className="text-sm text-foreground">
-                          {currentMargin !== null && currentMargin !== undefined
-                            ? `${currentMargin}%`
+                          {displayCurrentMargin !== null && displayCurrentMargin !== undefined
+                            ? `${displayCurrentMargin}%`
                             : "—"}
                         </div>
                       </td>

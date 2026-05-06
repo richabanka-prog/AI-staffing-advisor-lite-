@@ -1,6 +1,7 @@
 /* eslint-disable react/prop-types -- CampaignMargin internal component props */
 import { useMemo } from "react";
 import { format } from "date-fns";
+import { expandMarginsWithDefault } from "./marginHistoryUtils";
 
 function formatMarginDate(value) {
   if (value == null) return "—";
@@ -28,7 +29,8 @@ function sortMarginsByStartDateDesc(margins) {
 export function MarginHistoryTable({ margins, rowKeyPrefix = "margin", className = "" }) {
   const sortedMargins = useMemo(() => {
     const raw = Array.isArray(margins) ? margins : [];
-    return sortMarginsByStartDateDesc(raw);
+    const expanded = expandMarginsWithDefault(raw, 30);
+    return sortMarginsByStartDateDesc(expanded);
   }, [margins]);
 
   if (sortedMargins.length === 0) return null;
@@ -47,6 +49,7 @@ export function MarginHistoryTable({ margins, rowKeyPrefix = "margin", className
               <th className="px-3 py-2 font-medium">Margin %</th>
               <th className="px-3 py-2 font-medium">Start</th>
               <th className="px-3 py-2 font-medium">End</th>
+              <th className="px-3 py-2 font-medium">Source</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-table-border">
@@ -62,6 +65,9 @@ export function MarginHistoryTable({ margins, rowKeyPrefix = "margin", className
                   {entry.endDate != null && entry.endDate !== ""
                     ? formatMarginDate(entry.endDate)
                     : "—"}
+                </td>
+                <td className="px-3 py-2 text-muted-foreground">
+                  {String(entry.source ?? "USER").toUpperCase() === "SYSTEM" ? "SYSTEM" : "USER"}
                 </td>
               </tr>
             ))}
