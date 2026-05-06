@@ -12,10 +12,8 @@ import { startOfDay, endOfDay } from "date-fns";
 
 import {
   PredictiveAnalyticsContainer,
-  TabsContainer,
   Tab,
   Body,
-  TabsWrapper,
   SettingPersonaWrapper,
   ModelAccuracyBadge,
 } from "./styles";
@@ -305,11 +303,6 @@ const PredictiveAnalytics = () => {
     [globalFilters]
   );
 
-  const visibleTabs = useMemo(
-    () => (isDemoClient ? [...TABS, ...DEMO_TABS] : TABS),
-    [isDemoClient]
-  );
-
   const handlePersonaSelect = (personaType, persona) => {
     setSelectedPersonaType(personaType);
     setSelectedPersona(persona);
@@ -471,74 +464,43 @@ const PredictiveAnalytics = () => {
               </div>
             )}
             {hasPredictiveAnalyticsEnabled && (
-              <TabsContainer>
-                <TabsWrapper>
-                  {visibleTabs.map((tab, index) => (
-                    <Tab
-                      key={tab.title}
-                      isActive={activeTab?.title === tab.title}
-                      onClick={() => {
-                        setLocalFilters(null);
-                        const params = Object.fromEntries([...searchParams]);
-                        // Insights-only params: clear when switching to Overview or Analytics
-                        if (tab.title !== "Insights and recommendations") {
-                          delete params.focus_area;
-                          delete params.tag;
-                        }
-                        const urlSearchParams = "?" + new URLSearchParams(params).toString();
-                        navigate({
-                          pathname: tab.route,
-                          search: urlSearchParams,
-                        });
+              <SettingPersonaWrapper>
+                {showPersonaSelectionDropdown && (
+                  <PersonaSelectionDropdown
+                    recruiters={recruiters}
+                    managers={managers}
+                    onSelect={handlePersonaSelect}
+                    selectedPersonaType={selectedPersonaType}
+                    selectedPersona={selectedPersona}
+                  />
+                )}
+                {!!permissions.includes(PERMISSIONS.PREDICTIVE_ANALYTICS_SETTINGS) && (
+                  <Tab
+                    isActive={isSettings}
+                    onClick={() => {
+                      const params = Object.fromEntries([...searchParams]);
+                      delete params.focus_area;
+                      delete params.tag;
+                      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                      navigate({
+                        pathname: PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
+                        search: urlSearchParams,
+                      });
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.5rem",
                       }}
                     >
-                      {tab?.title}
-                    </Tab>
-                  ))}
-                </TabsWrapper>
-                <SettingPersonaWrapper>
-                  {hasPredictiveAnalyticsEnabled && showPersonaSelectionDropdown && (
-                    // <div style={{ marginLeft: "auto", marginRight: "1rem" }}>
-                    <PersonaSelectionDropdown
-                      recruiters={recruiters}
-                      managers={managers}
-                      onSelect={handlePersonaSelect}
-                      selectedPersonaType={selectedPersonaType}
-                      selectedPersona={selectedPersona}
-                    />
-                    // </div>
-                  )}
-                  {!!permissions.includes(PERMISSIONS.PREDICTIVE_ANALYTICS_SETTINGS) && (
-                    <Tab
-                      // style={{
-                      //   marginLeft: activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER ? "0" : "auto",
-                      // }}
-                      isActive={isSettings}
-                      onClick={() => {
-                        const params = Object.fromEntries([...searchParams]);
-                        delete params.focus_area;
-                        delete params.tag;
-                        const urlSearchParams = "?" + new URLSearchParams(params).toString();
-                        navigate({
-                          pathname: PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
-                          search: urlSearchParams,
-                        });
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "0.5rem",
-                        }}
-                      >
-                        <Icon name="settings-filled" height={16} width={16} />
-                        Settings
-                      </div>
-                    </Tab>
-                  )}
-                </SettingPersonaWrapper>
-              </TabsContainer>
+                      <Icon name="settings-filled" height={16} width={16} />
+                      Settings
+                    </div>
+                  </Tab>
+                )}
+              </SettingPersonaWrapper>
             )}
             <Body>
               {hasPredictiveAnalyticsEnabled && (
@@ -603,7 +565,7 @@ const PredictiveAnalytics = () => {
                     }
                   />
                   <Route
-                    path={PREDICTIVE_ANALYTICS_ANALYTICS_ROUTE_IDENTIFIER}
+                    path={`${PREDICTIVE_ANALYTICS_ANALYTICS_ROUTE_IDENTIFIER}/*`}
                     element={
                       <Analytics
                         // filters={localFilters}

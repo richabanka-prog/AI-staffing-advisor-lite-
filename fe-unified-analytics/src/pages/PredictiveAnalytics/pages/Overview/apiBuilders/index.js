@@ -9,6 +9,7 @@ export { DATE_RANGE_CONFIG_MAP } from "./DateRange";
 
 export { MANAGER_OVERVIEW_CONFIG_MAP } from "./ManagerBuilders/ManagerOverview";
 export { MANAGER_ORDERS_OVERVIEW_CONFIG_MAP } from "./ManagerBuilders/ManagerOrdersOverview";
+export { MANAGER_ORDERS_OVERVIEW_V3_CONFIG_MAP } from "./ManagerBuilders/ManagerOrdersOverviewV3";
 export { MANAGER_PERFORMANCE_OVERVIEW_CONFIG_MAP } from "./ManagerBuilders/ManagerPerformanceOverview";
 export { MANAGER_RECRUITERS_PERFORMANCE_CONFIG_MAP } from "./ManagerBuilders/ManagerRecruitersPerformance";
 export { MANAGER_ORDER_BREAKDOWNS_CONFIG_MAP } from "./ManagerBuilders/ManagerOrdersBreakdown";

@@ -118,7 +118,19 @@ const Overview = ({ onDetailedInsights, onFilterChange, selectedPersonaType, sel
     //   widgetList.push(recruiterCapacityWidget)
     // }
 
-    const widgetMap = getOrderedWidgets(widgetList);
+    // Defensive filter — `predictive_analytics_manager_overview` is a Manager-only widget;
+    // even if BE accidentally ships it in `overview[]`, it shouldn't render in TA Lead.
+    // Note: `predictive_analytics_orders_overview` is now rendered by TA Lead too (in the
+    // V3 first-row carousel), so we no longer exclude it.
+    const TA_LEAD_EXCLUDED_PREFIXES = ["predictive_analytics_manager_overview"];
+    const filteredWidgetList = widgetList.filter(
+      (w) =>
+        !TA_LEAD_EXCLUDED_PREFIXES.some(
+          (id) => w.widgetId === id || w.widgetId?.startsWith(id + "_")
+        )
+    );
+
+    const widgetMap = getOrderedWidgets(filteredWidgetList);
     return widgetMap;
   }, [JSON.stringify(widgetList), selectedPersonaType]);
 

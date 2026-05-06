@@ -1,9 +1,12 @@
 import { useState, useMemo, useEffect } from "react";
+import { ArrowRight } from "lucide-react";
 
 import {
   RegionHealthDistributionContainer,
   Body,
   Header,
+  HeaderRight,
+  AnalyticsLink,
   ChartContainer,
   Footer,
   Legend,
@@ -12,7 +15,6 @@ import {
 import Chart from "../../../../components/common/Chart";
 import Dropdown from "../../../../components/common/Dropdown";
 import Title from "../../../../components/common/Title";
-import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 
 import { constructChart } from "./helpers";
 import {
@@ -62,6 +64,10 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
   right: "auto",
   maxHeight: "30vh",
+};
+
+const handleRegionAnalyticsClick = () => {
+  console.log("redirect to analytics page", { source: "region-health-distribution" });
 };
 
 const RegionHealthDistribution = ({
@@ -148,6 +154,11 @@ const RegionHealthDistribution = ({
             style={{ zIndex: 3 }}
           />
         )}
+        <HeaderRight>
+          <AnalyticsLink onClick={handleRegionAnalyticsClick}>
+            Region analytics <ArrowRight size={14} strokeWidth={2} />
+          </AnalyticsLink>
+        </HeaderRight>
       </Header>
       <Body>
         {!!chartOptions && (
