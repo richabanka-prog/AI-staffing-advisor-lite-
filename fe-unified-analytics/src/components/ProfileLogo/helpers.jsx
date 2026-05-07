@@ -39,7 +39,7 @@ const DATE_FORMATS = [
     label: "MM/DD/YYYY",
   },
   {
-    value: "DD-MM-YYYY.",
+    value: "DD-MM-YYYY",
     label: "DD-MM-YYYY",
   },
 ];
