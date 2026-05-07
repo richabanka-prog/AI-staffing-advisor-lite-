@@ -28,7 +28,7 @@ import {
   REPORTS_CONFIG_MAP,
 } from "../../../constants/ReportsConstants";
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
-import { useGlobalDataStore } from "../../../stores/global";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 import { calculateColumnSize } from "../../../utils/helpers";
 import { getStatusIcon, getStatusText } from "../helpers";
 import { GLOBAL_FILTER_KEYS, TOTAL_CELL_TOOLTIP_TEXT } from "../../../constants/AppConstants";
@@ -68,6 +68,12 @@ const JobPerformanceReport = ({
     }))
   );
 
+  const { dateFormat } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      dateFormat: state.dateFormat,
+    }))
+  );
+
   const {
     data: { data: { data: data = [] } = {} } = {},
     isPending: isLoading,
@@ -78,6 +84,7 @@ const JobPerformanceReport = ({
       columns: columnSelections,
       advancedFilterOptions,
       reportId: reports?.find((report) => report.startsWith(REPORT_API_IDENTIFIER)),
+      dateFormat,
     })
   );
 

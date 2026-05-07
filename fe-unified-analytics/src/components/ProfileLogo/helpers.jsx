@@ -29,6 +29,21 @@ const CURRENCY_ICON_MAP = {
   [CURRENCY_KEYS.ARGENTINE_PESO]: "dollar",
 };
 
+const DATE_FORMATS = [
+  {
+    value: "YYYY-MM-DD",
+    label: "YYYY-MM-DD",
+  },
+  {
+    value: "MM/DD/YYYY",
+    label: "MM/DD/YYYY",
+  },
+  {
+    value: "DD-MM-YYYY.",
+    label: "DD-MM-YYYY.",
+  },
+];
+
 const getExchangeVisibility = (value, handleChange) => {
   return (
     <JAXItemContainer>
@@ -149,6 +164,8 @@ export const getMenuItems = ({
   navigate,
   setIsOpen,
   currentProduct,
+  dateFormat,
+  handleUpdateDateFormat,
 }) => [
   {
     text: "English",
@@ -203,6 +220,24 @@ export const getMenuItems = ({
         supportedCurrencies,
         handleUpdateCurrency
       ).length <= 1,
+  },
+  {
+    text: `Date format`,
+    prefixIconRequired: true,
+    prefixIconSrc: "calendar",
+    prefixIconAltText: "date format",
+    isSeparatorRequired: true,
+    endIconSrc: "left",
+    submenu: DATE_FORMATS.map((df) => ({
+      text: df.label,
+      isSelected: df.value === dateFormat,
+      onClick: () => {
+        handleUpdateDateFormat(df.value);
+      },
+    })),
+    onClick: (event) => {
+      event.stopPropagation();
+    },
   },
   ...((currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey ||
     currentProduct?.productKey === MARKET_INSIGHTS_IDENTIFIERS.productKey ||

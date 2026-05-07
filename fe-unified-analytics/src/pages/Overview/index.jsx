@@ -34,9 +34,10 @@ const Overview = () => {
     }))
   );
 
-  const { globalFilters } = useGlobalFiltersStore(
+  const { globalFilters, dateFormat } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
+      dateFormat: state.dateFormat,
     }))
   );
 
@@ -166,6 +167,7 @@ const Overview = () => {
           ?.flatMap((row) => row)
           .find((widget) => widget.widgetId === widgetToDownload);
         const payload = widget.buildPayload({ filters: combinedFilters });
+        payload.filters.dateFormat = dateFormat;
         const params = { format: opt };
         const response = await downloadWidget({
           payload,

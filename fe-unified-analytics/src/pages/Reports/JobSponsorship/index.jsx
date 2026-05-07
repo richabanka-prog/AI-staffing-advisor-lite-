@@ -13,7 +13,7 @@ import { useFetchReportData } from "../../../api/reports";
 import { formatUAData } from "../../../utils/helpers";
 import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
-import { useGlobalDataStore } from "../../../stores/global";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 import { calculateColumnSize } from "../../../utils/helpers";
 
 const JobSponsorshipReport = ({
@@ -32,6 +32,12 @@ const JobSponsorshipReport = ({
     }))
   );
 
+  const { dateFormat } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      dateFormat: state.dateFormat,
+    }))
+  );
+
   const {
     data: { data: { data: data = [] } = {} } = {},
     isPending: isLoading,
@@ -42,6 +48,7 @@ const JobSponsorshipReport = ({
       columns: columnSelections,
       advancedFilterOptions,
       reportId: reports?.find((report) => report.startsWith(REPORT_API_IDENTIFIER)),
+      dateFormat,
     })
   );
 

@@ -59,9 +59,10 @@ const SocialAnalytics = () => {
     }))
   );
 
-  const { globalFilters } = useGlobalFiltersStore(
+  const { globalFilters, dateFormat } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
+      dateFormat: state.dateFormat,
     }))
   );
 
@@ -243,6 +244,7 @@ const SocialAnalytics = () => {
           ?.flatMap((row) => row)
           .find((widget) => widget.widgetId === widgetToDownload);
         const payload = widget.buildPayload({ filters: combinedFilters, advancedFilterOptions });
+        payload.filters.dateFormat = dateFormat;
         const params = { format: opt };
         const response = await downloadWidget({
           payload,

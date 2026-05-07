@@ -16,7 +16,7 @@ import { formatUAData, getCurrencySign } from "../../../utils/helpers";
 import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
 import { CAMPAIGN_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants";
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
-import { useGlobalDataStore } from "../../../stores/global";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 import { calculateColumnSize } from "../../../utils/helpers";
 import { getStatusIcon, getStatusText } from "../helpers";
 import { TOTAL_CELL_TOOLTIP_TEXT } from "../../../constants/AppConstants";
@@ -37,6 +37,14 @@ const CampaignPerformanceReport = ({
     }))
   );
 
+  const { dateFormat } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      dateFormat: state.dateFormat,
+    }))
+  );
+
+  console.log({ dateFormat });
+
   const {
     data: { data: { data: data = [] } = {} } = {},
     isPending: isLoading,
@@ -47,6 +55,7 @@ const CampaignPerformanceReport = ({
       columns: columnSelections,
       advancedFilterOptions,
       reportId: reports?.find((report) => report.startsWith(REPORT_API_IDENTIFIER)),
+      dateFormat,
     })
   );
 

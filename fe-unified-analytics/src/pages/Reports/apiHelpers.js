@@ -112,9 +112,10 @@ export const buildPayloadForDownload = ({
   columns,
   advancedFilterOptions,
   type = CAMPAIGN_REPORT_TITLE,
+  dateFormat,
 }) => {
   const apiConfig = REPORTS_API_CONFIG_MAP[type];
-  const payload = apiConfig?.buildPayload({ filters, advancedFilterOptions, columns });
+  const payload = apiConfig?.buildPayload({ filters, advancedFilterOptions, columns, dateFormat });
   return payload;
 };
 
