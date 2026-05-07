@@ -332,6 +332,12 @@ export const Programmatic = ({ onCopilotOpen, onCopilotQuery }) => {
     return config?.title || "";
   })();
 
+  const canShowCopilotPromopts= (() => {
+    if (!hierarchy) return false;
+    if (location?.pathname === PROGRAMMATIC_ROUTE) return true;
+    return false;
+  })();
+
   const isLoading =
     !products?.length || !hierarchy || !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID];
 
@@ -371,7 +377,7 @@ export const Programmatic = ({ onCopilotOpen, onCopilotQuery }) => {
             showAdvancedFiltersInForm={true}
           />
         )}
-        {!!hierarchy && <CopilotPrompts onPromptClick={onCopilotQuery} />}
+        {!!canShowCopilotPromopts && <CopilotPrompts onPromptClick={onCopilotQuery} />}
         {canShowHeaderContent && (
           <AdvancedFiltersNew
             filters={advancedFilterOptions}
