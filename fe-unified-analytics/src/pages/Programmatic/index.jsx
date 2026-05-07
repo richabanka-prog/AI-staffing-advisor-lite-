@@ -332,7 +332,7 @@ export const Programmatic = ({ onCopilotOpen, onCopilotQuery }) => {
     return config?.title || "";
   })();
 
-  const canShowCopilotPromopts= (() => {
+  const canShowCopilotPromopts = (() => {
     if (!hierarchy) return false;
     if (location?.pathname === PROGRAMMATIC_ROUTE) return true;
     return false;
