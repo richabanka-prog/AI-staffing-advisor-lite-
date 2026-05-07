@@ -113,7 +113,13 @@ export const getOrderedWidgets = (widgets) => {
   return orderedWidgets;
 };
 
-export const buildPayload = ({ filters, advancedFilterOptions, widgets = [], enabled }) => {
+export const buildPayload = ({
+  filters,
+  advancedFilterOptions,
+  widgets = [],
+  enabled,
+  dateFormat,
+}) => {
   if (!filters) return [];
   const productId = PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey;
   const { dashboardId, filterId, ...filtersWithoutDb } = filters;
@@ -123,11 +129,13 @@ export const buildPayload = ({ filters, advancedFilterOptions, widgets = [], ena
       advancedFilterOptions,
       type: widget.widgetId.includes("table") ? "table" : "graph",
     });
+    payload.filters.dateFormat = dateFormat;
     const queryKey = widget?.buildQueryKey({
       filters: filtersWithoutDb,
       advancedFilterOptions,
       type: widget.widgetId.includes("table") ? "table" : "graph",
     });
+    queryKey.push(dateFormat);
 
     return {
       queryKey,

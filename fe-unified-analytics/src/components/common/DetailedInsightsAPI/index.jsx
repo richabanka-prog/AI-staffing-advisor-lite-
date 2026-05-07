@@ -10,7 +10,7 @@ import WidgetLoader from "../WidgetLoader";
 import { alert } from "../Toast";
 import WidgetSkeleton from "../WidgetSkeleton";
 
-import { useGlobalDataStore } from "../../../stores/global";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 import {
   buildFilterPayload,
   buildPayload,
@@ -39,6 +39,12 @@ const DetailedInsightsAPI = ({ filters, dashboardId, advancedFilterOptions }) =>
   const { dashboards } = useGlobalDataStore(
     useShallow((state) => ({
       dashboards: state.dashboards,
+    }))
+  );
+
+  const { dateFormat } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      dateFormat: state.dateFormat,
     }))
   );
 
@@ -115,6 +121,7 @@ const DetailedInsightsAPI = ({ filters, dashboardId, advancedFilterOptions }) =>
 
   const apiResponse = useFetchWidgetsData(
     buildPayload({
+      dateFormat,
       filters: combinedFilters,
       advancedFilterOptions,
       widgets: widgets?.flatMap((row) => row),
@@ -180,6 +187,7 @@ const DetailedInsightsAPI = ({ filters, dashboardId, advancedFilterOptions }) =>
           ?.flatMap((row) => row)
           .find((widget) => widget.widgetId === widgetToDownload);
         const payload = widget.buildPayload({ filters: combinedFilters, advancedFilterOptions });
+        payload.filters.dateFormat = dateFormat;
         const params = { format };
         const response = await downloadWidget({
           payload,

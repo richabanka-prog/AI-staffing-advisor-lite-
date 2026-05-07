@@ -12,7 +12,7 @@ import { CAREER_SITE_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoute
 import { useFetchReportData } from "../../../api/reports";
 import { formatUAData, getCurrencySign } from "../../../utils/helpers";
 import { CAREER_SITE_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants";
-import { useGlobalDataStore } from "../../../stores/global";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 import { parsePinnedColumns, parseColumnsForTable } from "../apiHelpers";
 import { formatDataToType } from "./helpers";
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
@@ -37,6 +37,12 @@ const CareerSiteReport = ({
     }))
   );
 
+  const { dateFormat } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      dateFormat: state.dateFormat,
+    }))
+  );
+
   const {
     data: { data: { data: data = [] } = {} } = {},
     isPending: isLoading,
@@ -47,6 +53,7 @@ const CareerSiteReport = ({
       columns: columnSelections,
       advancedFilterOptions,
       reportId: reports?.find((report) => report.startsWith(REPORT_API_IDENTIFIER)),
+      dateFormat,
     })
   );
 

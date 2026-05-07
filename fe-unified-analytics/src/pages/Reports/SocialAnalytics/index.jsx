@@ -15,7 +15,7 @@ import {
   SOCIAL_ANALYTICS_REPORT_TITLE,
   REPORTS_CONFIG_MAP,
 } from "../../../constants/ReportsConstants";
-import { useGlobalDataStore } from "../../../stores/global";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
 import { calculateColumnSize } from "../../../utils/helpers";
@@ -39,6 +39,12 @@ const SocialAnalyticsReport = ({
     }))
   );
 
+  const { dateFormat } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      dateFormat: state.dateFormat,
+    }))
+  );
+
   const {
     data: { data: { data: data = [] } = {} } = {},
     isPending: isLoading,
@@ -49,6 +55,7 @@ const SocialAnalyticsReport = ({
       columns: columnSelections,
       advancedFilterOptions,
       reportId: reports?.find((report) => report.startsWith(REPORT_API_IDENTIFIER)),
+      dateFormat,
     })
   );
 

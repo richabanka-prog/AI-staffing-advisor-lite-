@@ -106,16 +106,23 @@ const Pages = () => {
     }))
   );
 
-  const { globalFilters, currentProduct, setGlobalFilters, setCurrentProduct, setViewMode } =
-    useGlobalFiltersStore(
-      useShallow((state) => ({
-        globalFilters: state.globalFilters,
-        currentProduct: state.currentProduct,
-        setGlobalFilters: state.setGlobalFilters,
-        setCurrentProduct: state.setCurrentProduct,
-        setViewMode: state.setViewMode,
-      }))
-    );
+  const {
+    globalFilters,
+    currentProduct,
+    setGlobalFilters,
+    setCurrentProduct,
+    setViewMode,
+    setDateFormat,
+  } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+      currentProduct: state.currentProduct,
+      setGlobalFilters: state.setGlobalFilters,
+      setCurrentProduct: state.setCurrentProduct,
+      setViewMode: state.setViewMode,
+      setDateFormat: state.setDateFormat,
+    }))
+  );
 
   const [roadmapIframeDetails, setRoadmapIframeDetails] = useState(null);
   const [seenRoadmapFeatures, setSeenRoadmapFeatures] = useState([]);
@@ -201,6 +208,12 @@ const Pages = () => {
   useEffect(() => {
     if (!!Object.keys(userDetailsRes)?.length) {
       setUserDetails(userDetailsRes);
+      const dateFormat = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.DATE_FORMAT);
+      if (!!dateFormat) {
+        setDateFormat(dateFormat);
+      } else {
+        setDateFormat(userDetailsRes?.dateFormat || "YYYY-MM-DD");
+      }
     }
   }, [JSON.stringify(userDetailsRes)]);
 

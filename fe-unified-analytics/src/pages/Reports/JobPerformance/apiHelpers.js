@@ -9,7 +9,7 @@ export const REPORT_API_IDENTIFIER = "job_performance";
 
 const ADDITIONAL_FILTERS = [{ globalKey: "useOldNewTable", localKey: "useOldNewTable" }];
 
-const buildQueryKey = ({ advancedFilterOptions, filters, columns }) => {
+const buildQueryKey = ({ advancedFilterOptions, filters, columns, dateFormat }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
@@ -30,10 +30,10 @@ const buildQueryKey = ({ advancedFilterOptions, filters, columns }) => {
 
   const cols = columns.order.flatMap((item) => item.options.map((opt) => opt.key)).sort();
 
-  return [REPORT_API_IDENTIFIER, filterMap, cols];
+  return [REPORT_API_IDENTIFIER, filterMap, cols, dateFormat];
 };
 
-const buildPayload = ({ filters, advancedFilterOptions, columns }) => {
+const buildPayload = ({ filters, advancedFilterOptions, columns, dateFormat }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
@@ -59,12 +59,12 @@ const buildPayload = ({ filters, advancedFilterOptions, columns }) => {
   const columnFilters = parseColumnsForFilters(columns);
 
   return {
-    filters: { ...filterMap, ...columnFilters },
+    filters: { ...filterMap, ...columnFilters, dateFormat },
     fields,
   };
 };
 
-export const buildApi = ({ filters, columns, advancedFilterOptions, reportId }) => {
+export const buildApi = ({ filters, columns, advancedFilterOptions, reportId, dateFormat }) => {
   const doesFiltersExist = Object.entries(filters || {})?.length;
   const doesColumnsExist = columns?.dimensions?.length && columns?.metrics?.length;
   if (!doesFiltersExist || !doesColumnsExist) {
@@ -75,8 +75,18 @@ export const buildApi = ({ filters, columns, advancedFilterOptions, reportId }) 
   }
   const { dashboardId, filterId, ...filtersWithoutDb } = filters;
 
-  const payload = buildPayload({ filters: filtersWithoutDb, advancedFilterOptions, columns });
-  const queryKey = buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions, columns });
+  const payload = buildPayload({
+    filters: filtersWithoutDb,
+    advancedFilterOptions,
+    columns,
+    dateFormat,
+  });
+  const queryKey = buildQueryKey({
+    filters: filtersWithoutDb,
+    advancedFilterOptions,
+    columns,
+    dateFormat,
+  });
 
   return {
     queryKey,

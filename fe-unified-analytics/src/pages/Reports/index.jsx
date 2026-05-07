@@ -160,11 +160,12 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     }))
   );
 
-  const { globalFilters, viewMode, setViewMode } = useGlobalFiltersStore(
+  const { globalFilters, viewMode, setViewMode, dateFormat } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
       viewMode: state.viewMode,
       setViewMode: state.setViewMode,
+      dateFormat: state.dateFormat,
     }))
   );
 
@@ -684,6 +685,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
         advancedFilterOptions,
         type: selectedTab,
         reportId,
+        dateFormat,
       });
       const response = await downloadReport({ payload, apiIdentifier: reportId, params });
       openFile(response, selectedTab, format);
