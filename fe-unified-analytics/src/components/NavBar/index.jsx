@@ -25,7 +25,7 @@ import { useDeleteFilter, useEditFilter } from "../../api/filters";
 import { filterApiUtil } from "./helpers";
 import Mixpanel from "../../services/MixPanel";
 import { getScreenName } from "../../utils/helpers";
-import { useGlobalDataStore } from "../../stores/global";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getAccountAppUrl } from "../../helpers/authHelpers";
 import {
   CONVERSATIONAL_AI_FEEDBACK_ROUTE,
@@ -38,7 +38,7 @@ import RoadmapNavBar from "../Roadmap/RoadmapNavBar";
 import Tooltip from "../common/Tooltip";
 import CustomerSelect from "../../modules/mediaplanner/components/CustomerSelect";
 import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
-import { LOCAL_STORAGE_KEYS } from "../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, LOCAL_STORAGE_KEYS } from "../../constants/AppConstants";
 import { PERMISSIONS } from "../../constants/Permissions";
 
 const NavBar = ({
@@ -59,6 +59,12 @@ const NavBar = ({
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       permissions: state.permissions,
+    }))
+  );
+
+  const { globalFilters } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
     }))
   );
 
@@ -119,7 +125,14 @@ const NavBar = ({
 
   const isConvAIFeedbackRoute = location.pathname === CONVERSATIONAL_AI_FEEDBACK_ROUTE;
   const isProgrammaticRoute = location.pathname === PROGRAMMATIC_ROUTE;
-  const isInsightsFeatureEnabled = !!(isProgrammaticRoute || isConvAIFeedbackRoute);
+  const isInsightsFeatureEnabled = (() => {
+    if (!!(isProgrammaticRoute || isConvAIFeedbackRoute)) return true;
+    return false;
+  })();
+  const isCopilotDisabled = (() => {
+    if (!!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return false;
+    return true;
+  })();
 
   const handleRoadmapIframeBackClick = () => {
     setRoadmapIframeDetails(null);
@@ -162,20 +175,29 @@ const NavBar = ({
           <>
             {isInsightsFeatureEnabled && !!hierarchy && (
               <div style={{ position: "relative", overflow: "visible" }}>
-                <InsightIconContainer
-                  onClick={onCopilotSelect}
-                  animate={animateCopilot}
-                  onMouseEnter={() => toggleAnimateCopilot(true)}
-                  onMouseLeave={() => toggleAnimateCopilot(false)}
+                <Tooltip
+                  text={isCopilotDisabled ? "Please select a client" : "Ask Joveo"}
+                  position="bottom"
                 >
-                  <Icon
-                    name={animateCopilot ? "insightsIcon-white" : "insightsIcon"}
-                    height="20"
-                    width="20"
-                    style={{ filter: "brightness(2)" }}
-                  />
-                  <InsightText animate={animateCopilot}>Ask Joveo</InsightText>
-                </InsightIconContainer>
+                  <InsightIconContainer
+                    disabled={isCopilotDisabled}
+                    onClick={() => {
+                      if (isCopilotDisabled) return;
+                      onCopilotSelect();
+                    }}
+                    animate={animateCopilot}
+                    onMouseEnter={() => toggleAnimateCopilot(true)}
+                    onMouseLeave={() => toggleAnimateCopilot(false)}
+                  >
+                    <Icon
+                      name={animateCopilot ? "insightsIcon-white" : "insightsIcon"}
+                      height="20"
+                      width="20"
+                      style={{ filter: "brightness(2)" }}
+                    />
+                    <InsightText animate={animateCopilot}>Ask Joveo</InsightText>
+                  </InsightIconContainer>
+                </Tooltip>
               </div>
             )}
             {isRoadmapFeatureEnabled && (
