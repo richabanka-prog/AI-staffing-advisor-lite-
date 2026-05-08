@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { Box } from "../common/Tooltip/styles";
 
 export const NavBarContainer = styled.div`
   height: 3.5rem;
@@ -116,7 +117,11 @@ export const InsightIconContainer = styled.div`
   gap: 0.5rem;
   margin-right: 20px;
   overflow: hidden;
-  cursor: pointer;
+  cursor: ${({ disabled }) => (disabled ? "not-allowed" : "pointer")};
+
+  ${Box} {
+    text-transform: none !important;
+  }
 
   &:hover {
     scale: 1.05;
