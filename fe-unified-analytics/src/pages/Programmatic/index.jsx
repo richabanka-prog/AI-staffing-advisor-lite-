@@ -334,7 +334,11 @@ export const Programmatic = ({ onCopilotOpen, onCopilotQuery }) => {
 
   const canShowCopilotPromopts = (() => {
     if (!hierarchy) return false;
-    if (location?.pathname === PROGRAMMATIC_ROUTE) return true;
+    if (
+      location?.pathname === PROGRAMMATIC_ROUTE &&
+      !!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]
+    )
+      return true;
     return false;
   })();
 
