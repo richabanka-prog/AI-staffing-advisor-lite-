@@ -194,16 +194,11 @@ export const getSocialAnalyticsAdvancedFilterOptions = (campaigns) => {
   return campaignOptions;
 };
 
-export const getSocialAnalyticsDimensions = ({
-  campaigns,
-  draftDimensions,
-  appliedDimensions,
-}) => {
+export const getSocialAnalyticsDimensions = ({ campaigns, draftDimensions, appliedDimensions }) => {
   let base = REPORTS_CONFIG_MAP[SOCIAL_ANALYTICS_REPORT_TITLE].DIMENSIONS.filter(
     (item) => item.title !== "Segments"
   );
-  const exclusionSource =
-    draftDimensions?.length > 0 ? draftDimensions : appliedDimensions ?? [];
+  const exclusionSource = draftDimensions?.length > 0 ? draftDimensions : (appliedDimensions ?? []);
   if (exclusionSource?.length) {
     const entityTitles = ["Geography", "Adgroup", "Keywords"];
     const hasEntities = exclusionSource.some((col) => entityTitles.includes(col.title));
@@ -213,10 +208,10 @@ export const getSocialAnalyticsDimensions = ({
           if (["Adgroup", "Keywords"].includes(item.title)) {
             return {
               ...item,
-              options: item.options.map((opt) => ({ 
+              options: item.options.map((opt) => ({
                 ...opt,
-                disabled: true, 
-                disabledText: "Cannot select Adgroup or Keywords due to Geography selection" 
+                disabled: true,
+                disabledText: "Cannot select Adgroup or Keywords due to Geography selection",
               })),
             };
           }
@@ -228,10 +223,10 @@ export const getSocialAnalyticsDimensions = ({
           if (item.title === "Geography") {
             return {
               ...item,
-              options: item.options.map((opt) => ({ 
-                ...opt, 
-                disabled: true, 
-                disabledText: "Cannot select Geography due to Adgroup or Keywords selection" 
+              options: item.options.map((opt) => ({
+                ...opt,
+                disabled: true,
+                disabledText: "Cannot select Geography due to Adgroup or Keywords selection",
               })),
             };
           }
@@ -356,9 +351,7 @@ export const getColumnsFromFilters = ({ filterId, views, dimensions, metrics }) 
 export const parseColumnOrder = ({ dimensions = [], metrics = [], order }) => {
   const flatDimensionOpts = dimensions.flatMap((g) => g.options || []);
   const flatMetricOpts = metrics.flatMap((g) => g.options || []);
-  const allowedKeys = new Set(
-    [...flatDimensionOpts, ...flatMetricOpts].map((o) => o.key)
-  );
+  const allowedKeys = new Set([...flatDimensionOpts, ...flatMetricOpts].map((o) => o.key));
 
   const filterSection = (opts) => (opts || []).filter((opt) => allowedKeys.has(opt.key));
 
@@ -374,8 +367,7 @@ export const parseColumnOrder = ({ dimensions = [], metrics = [], order }) => {
       },
     ];
 
-    const totalRemaining =
-      filteredOrder[0].options.length + filteredOrder[1].options.length;
+    const totalRemaining = filteredOrder[0].options.length + filteredOrder[1].options.length;
     const totalExpected = flatDimensionOpts.length + flatMetricOpts.length;
 
     if (totalRemaining === 0 && totalExpected > 0) {

@@ -124,14 +124,14 @@ const MultiselectList = ({
                       const wouldExceedLimit = isAtLimit && !checked;
                       const checkbox = (
                         <Tooltip text={item?.disabledText || ""} position="top">
-                        <Checkbox
-                          key={JSON.stringify(item)}
-                          id={JSON.stringify(item)}
-                          label={item[valueKey]}
-                          checked={checked}
-                          disabled={wouldExceedLimit || item.isFrozen || item.disabled}
-                          onChange={() => handleSelect(item, option.title)}
-                        />
+                          <Checkbox
+                            key={JSON.stringify(item)}
+                            id={JSON.stringify(item)}
+                            label={item[valueKey]}
+                            checked={checked}
+                            disabled={wouldExceedLimit || item.isFrozen || item.disabled}
+                            onChange={() => handleSelect(item, option.title)}
+                          />
                         </Tooltip>
                       );
                       return wouldExceedLimit ? (
