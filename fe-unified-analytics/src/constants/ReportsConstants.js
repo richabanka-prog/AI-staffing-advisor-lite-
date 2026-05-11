@@ -639,9 +639,7 @@ export const SOCIAL_ANALYTICS_DIMENSION_GROUPS = [
   },
   {
     title: "Adgroup",
-    options: [
-      { name: "Ad group name", key: "Ad group name" },
-    ],
+    options: [{ name: "Ad group name", key: "Ad group name" }],
   },
   {
     title: "Keywords",

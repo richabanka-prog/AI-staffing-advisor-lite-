@@ -37,14 +37,7 @@ function normalizeOrder(order) {
   ];
 }
 
-const ColumnSelection = ({
-  dimensions,
-  metrics,
-  selections,
-  onSubmit,
-  onClose,
-  onChange,
-}) => {
+const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose, onChange }) => {
   const [selectedDimensions, setSelectedDimensions] = useState([]);
   const [selectedMetrics, setSelectedMetrics] = useState([]);
   const [columnOrder, setColumnOrder] = useState([]);

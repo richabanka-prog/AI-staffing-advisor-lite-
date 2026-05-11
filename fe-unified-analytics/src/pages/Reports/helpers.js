@@ -178,11 +178,9 @@ export const getSocialAnalyticsDimensions = ({ campaigns, intermediateColumns })
     (item) => item.title !== "Segments"
   );
   if (intermediateColumns?.length) {
-  // Check if intermediateColumns has Geography, Adgroups, or Keywords entities. If not, set base as it is
-  const entityTitles = ["Geography", "Adgroup", "Keywords"];
-  const hasEntities = intermediateColumns.some(
-    (col) => entityTitles.includes(col.title)
-  );
+    // Check if intermediateColumns has Geography, Adgroups, or Keywords entities. If not, set base as it is
+    const entityTitles = ["Geography", "Adgroup", "Keywords"];
+    const hasEntities = intermediateColumns.some((col) => entityTitles.includes(col.title));
     if (hasEntities) {
       if (intermediateColumns.find((col) => col.title === "Geography")) {
         base = base.filter((item) => !["Adgroup", "Keywords"].includes(item.title));

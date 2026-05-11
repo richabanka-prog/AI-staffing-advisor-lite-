@@ -260,7 +260,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
   };
 
   const handleColumnSelection = (columns) => {
-    console.log({columns})
+    console.log({ columns });
     if (selectedTab === CAREER_SITE_REPORT_TITLE) {
       let selectedDimensions = columns.dimensions;
       let selectedOrder = columns.order;
@@ -560,7 +560,11 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     if (!dimensions?.length || !columnSelections) return null;
 
     if (selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE) {
-      const selectedDimensions = parseColumnSelected(intermediateColumns?.length ? intermediateColumns : dimensions, columnSelections, "dimensions");
+      const selectedDimensions = parseColumnSelected(
+        intermediateColumns?.length ? intermediateColumns : dimensions,
+        columnSelections,
+        "dimensions"
+      );
       return {
         dimensions: selectedDimensions,
         metrics: parseColumnSelected(conversionMetrics, columnSelections, "metrics"),
@@ -638,11 +642,11 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     });
   };
 
-  console.log({intermediateColumns})
+  console.log({ intermediateColumns });
 
   const handleColumnSelectionChange = (columns) => {
     if (selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE) {
-    setIntermediateColumns(columns);
+      setIntermediateColumns(columns);
     }
   };
 
