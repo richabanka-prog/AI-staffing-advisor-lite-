@@ -183,10 +183,26 @@ export const getSocialAnalyticsDimensions = ({ campaigns, intermediateColumns })
     const hasEntities = intermediateColumns.some((col) => entityTitles.includes(col.title));
     if (hasEntities) {
       if (intermediateColumns.find((col) => col.title === "Geography")) {
-        base = base.filter((item) => !["Adgroup", "Keywords"].includes(item.title));
+        base = base.map((item) => {
+          if (["Adgroup", "Keywords"].includes(item.title)) {
+            return {
+              ...item,
+              options: item.options.map(item => ({...item, disabled: true})),
+            };
+          }
+          return item;
+        });
       }
       if (intermediateColumns.find((col) => ["Adgroup", "Keywords"].includes(col.title))) {
-        base = base.filter((item) => !["Geography"].includes(item.title));
+        base = base.map((item) => {
+          if (item.title === "Geography") {
+            return {
+              ...item,
+              options: item.options.map(item => ({...item, disabled: true})),
+            };
+          }
+          return item;
+        });
       }
     }
   }

@@ -85,6 +85,8 @@ const MultiselectList = ({
     }
   }, [value]);
 
+  console.log({options,type})
+
   return (
     <MultiselectContainer>
       <Header type={type}>
@@ -128,7 +130,7 @@ const MultiselectList = ({
                           id={JSON.stringify(item)}
                           label={item[valueKey]}
                           checked={checked}
-                          disabled={wouldExceedLimit || item.isFrozen}
+                          disabled={wouldExceedLimit || item.isFrozen || item.disabled}
                           onChange={() => handleSelect(item, option.title)}
                         />
                       );
