@@ -13,7 +13,7 @@ import { formatUAData, getCurrencySign } from "../../../utils/helpers";
 import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
 import { REPORTS_CONFIG_MAP, TOTAL_STATS_REPORT_TITLE } from "../../../constants/ReportsConstants";
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
-import { useGlobalDataStore } from "../../../stores/global";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 import { calculateColumnSize } from "../../../utils/helpers";
 
 const TotalStatsReport = ({
@@ -32,6 +32,12 @@ const TotalStatsReport = ({
     }))
   );
 
+  const { dateFormat } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      dateFormat: state.dateFormat,
+    }))
+  );
+
   const {
     data: { data: { data: data = [] } = {} } = {},
     isPending: isLoading,
@@ -42,6 +48,7 @@ const TotalStatsReport = ({
       columns: columnSelections,
       advancedFilterOptions,
       reportId: reports?.find((report) => report.startsWith(REPORT_API_IDENTIFIER)),
+      dateFormat,
     })
   );
 
