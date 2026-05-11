@@ -216,17 +216,17 @@ const AdvancedFiltersNew = ({
     JSON.stringify(hierarchy),
     JSON.stringify(globalFilters),
     JSON.stringify(effectiveFilterValues),
-    currentFilter,
-    currentProduct,
+    JSON.stringify(currentFilter),
+    JSON.stringify(currentProduct),
     fetchSuggestionsFromParent,
-    onExternalSearchChange,
+    JSON.stringify(onExternalSearchChange),
   ]);
 
   useEffect(() => {
     if (!!fetchSuggestionsFromParent) {
       setSuggestions(Array.isArray(suggestionsFromParent) ? suggestionsFromParent : []);
     }
-  }, [fetchSuggestionsFromParent, suggestionsFromParent]);
+  }, [fetchSuggestionsFromParent, JSON.stringify(suggestionsFromParent)]);
 
   const shouldShowCreateFilterPanel = panelMode === "create";
   const shouldShowEditAutoCompleteSearch = panelMode === "edit" && !!clickedLabel;
