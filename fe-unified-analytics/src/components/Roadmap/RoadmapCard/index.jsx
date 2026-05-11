@@ -24,8 +24,9 @@ const RoadmapCard = ({
   setRoadmapIframeDetails,
   setSeenRoadmapFeatures,
 }) => {
-  const { title, description, status, id, detailUrls, imageUrls, updatedAt } = data;
-  const imageUrl = imageUrls?.[0];
+  const { title, description, status, id, detailUrls, images, updatedAt } = data;
+  const imageUrl = images?.[0]?.url;
+  const imageWidth = images?.[0]?.width;
 
   const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
   const likedByAccountIds = data?.likedByAccountIds;
@@ -122,7 +123,7 @@ const RoadmapCard = ({
             <Icon name="arrow-full-right" alt="arrow-full-right" className="arrow-full-right" />
           </LearnMoreContainer>
         </ContentInfoContainer>
-        {imageUrl && <ContentImage src={imageUrl} alt="roadmap" />}
+        {imageUrl && <ContentImage src={imageUrl} alt="roadmap" maxWidth={imageWidth}/>}
       </ContentContainer>
     </RoadmapCardContainer>
   );

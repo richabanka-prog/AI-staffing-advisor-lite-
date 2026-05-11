@@ -69,7 +69,7 @@ export const RoadmapContentText = styled.div`
 `;
 
 export const ContentImage = styled.img`
-  max-width: 540px;
+  max-width: ${(props) => (props.maxWidth ? props.maxWidth : "540px")};
   border-radius: 4px;
 `;
 
