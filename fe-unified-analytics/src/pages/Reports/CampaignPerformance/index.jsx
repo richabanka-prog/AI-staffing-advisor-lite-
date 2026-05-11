@@ -43,8 +43,6 @@ const CampaignPerformanceReport = ({
     }))
   );
 
-  console.log({ dateFormat });
-
   const {
     data: { data: { data: data = [] } = {} } = {},
     isPending: isLoading,
