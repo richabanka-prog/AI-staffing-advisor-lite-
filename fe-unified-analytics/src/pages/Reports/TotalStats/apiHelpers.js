@@ -72,8 +72,18 @@ export const buildApi = ({ filters, columns, advancedFilterOptions, reportId, da
   }
   const { dashboardId, filterId, ...filtersWithoutDb } = filters;
 
-  const payload = buildPayload({ filters: filtersWithoutDb, advancedFilterOptions, columns, dateFormat });
-  const queryKey = buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions, columns, dateFormat });
+  const payload = buildPayload({
+    filters: filtersWithoutDb,
+    advancedFilterOptions,
+    columns,
+    dateFormat,
+  });
+  const queryKey = buildQueryKey({
+    filters: filtersWithoutDb,
+    advancedFilterOptions,
+    columns,
+    dateFormat,
+  });
 
   return {
     queryKey,
