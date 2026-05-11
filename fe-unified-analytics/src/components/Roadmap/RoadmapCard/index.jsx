@@ -123,7 +123,7 @@ const RoadmapCard = ({
             <Icon name="arrow-full-right" alt="arrow-full-right" className="arrow-full-right" />
           </LearnMoreContainer>
         </ContentInfoContainer>
-        {imageUrl && <ContentImage src={imageUrl} alt="roadmap" maxWidth={imageWidth}/>}
+        {imageUrl && <ContentImage src={imageUrl} alt="roadmap" maxWidth={imageWidth} />}
       </ContentContainer>
     </RoadmapCardContainer>
   );
