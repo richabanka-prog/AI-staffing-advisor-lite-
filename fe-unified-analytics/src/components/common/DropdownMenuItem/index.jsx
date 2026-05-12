@@ -32,7 +32,7 @@ const DropdownMenuItem = ({ menuItem, onClick }) => {
       <DropdownMenuItemElem onClick={onClick}>
         {menuItem.prefixIconRequired ? (
           <Icon
-            className="dropdown-menu-item-icon"
+            className={`dropdown-menu-item-icon ${menuItem?.className || ""}`}
             height="18"
             width="18"
             name={menuItem.prefixIconSrc}

@@ -224,7 +224,8 @@ export const getMenuItems = ({
   {
     text: `Date format`,
     prefixIconRequired: true,
-    prefixIconSrc: "calendar",
+    prefixIconSrc: "calendar-filled",
+    className: "date-format-menu-item",
     prefixIconAltText: "date format",
     isSeparatorRequired: true,
     endIconSrc: "left",
