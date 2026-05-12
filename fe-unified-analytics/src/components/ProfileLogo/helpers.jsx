@@ -11,6 +11,7 @@ import {
   GLOBAL_FILTER_KEYS,
   MARKET_INSIGHTS_IDENTIFIERS,
   PROGRAMMATIC_IDENTIFIERS,
+  REPORTS_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { SCHEDULES_ROUTE } from "../../constants/AppRoutes";
 import CURRENCY_LIST_OBJ from "../../constants/Currencies";
@@ -203,9 +204,10 @@ export const getMenuItems = ({
         handleUpdateCurrency
       ).length <= 1,
   },
-  ...(currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey &&
-  currentProduct?.apiIdentifierKey !== MARKET_INSIGHTS_IDENTIFIERS.apiIdentifierKey &&
-  currentProduct?.apiIdentifierKey !== COMPETITOR_INSIGHTS_IDENTIFIERS.apiIdentifierKey &&
+  ...((currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey ||
+    currentProduct?.productKey === MARKET_INSIGHTS_IDENTIFIERS.productKey ||
+    currentProduct?.productKey === COMPETITOR_INSIGHTS_IDENTIFIERS.productKey ||
+    currentProduct?.productKey === REPORTS_IDENTIFIERS.productKey) &&
   exchangeVisibility === EXCHANGE_VISIBILITY.OPEN
     ? [
         {
