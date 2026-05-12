@@ -198,7 +198,9 @@ export const getSocialAnalyticsDimensions = ({ campaigns, draftDimensions, appli
   let base = REPORTS_CONFIG_MAP[SOCIAL_ANALYTICS_REPORT_TITLE].DIMENSIONS.filter(
     (item) => item.title !== "Segments"
   );
-  const exclusionSource = draftDimensions?.length > 0 ? draftDimensions : (appliedDimensions ?? []);
+  const exclusionSource = Array.isArray(draftDimensions)
+    ? draftDimensions
+    : (appliedDimensions ?? []);
   if (exclusionSource?.length) {
     const entityTitles = ["Geography", "Adgroup", "Keywords"];
     const hasEntities = exclusionSource.some((col) => entityTitles.includes(col.title));
@@ -210,8 +212,16 @@ export const getSocialAnalyticsDimensions = ({ campaigns, draftDimensions, appli
               ...item,
               options: item.options.map((opt) => ({
                 ...opt,
-                disabled: true,
-                disabledText: "Cannot select Adgroup or Keywords due to Geography selection",
+                disabled: !!exclusionSource.find(
+                  (col) =>
+                    ["Geography"].includes(col.title) && col.options && col.options.length > 0
+                ),
+                disabledText: !!exclusionSource.find(
+                  (col) =>
+                    ["Geography"].includes(col.title) && col.options && col.options.length > 0
+                )
+                  ? "Cannot select Adgroup or Keywords due to Geography selection"
+                  : undefined,
               })),
             };
           }
@@ -225,8 +235,20 @@ export const getSocialAnalyticsDimensions = ({ campaigns, draftDimensions, appli
               ...item,
               options: item.options.map((opt) => ({
                 ...opt,
-                disabled: true,
-                disabledText: "Cannot select Geography due to Adgroup or Keywords selection",
+                disabled: !!exclusionSource.find(
+                  (col) =>
+                    ["Adgroup", "Keywords"].includes(col.title) &&
+                    col.options &&
+                    col.options.length > 0
+                ),
+                disabledText: !!exclusionSource.find(
+                  (col) =>
+                    ["Adgroup", "Keywords"].includes(col.title) &&
+                    col.options &&
+                    col.options.length > 0
+                )
+                  ? "Cannot select Geography due to Adgroup or Keywords selection"
+                  : undefined,
               })),
             };
           }
