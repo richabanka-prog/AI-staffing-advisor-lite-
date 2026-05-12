@@ -94,6 +94,10 @@ export const DropdownMenuItemList = styled.ul`
   padding: 0;
   margin: 0;
 
+  .date-format-menu-item {
+    filter: brightness(1.2);
+  }
+
   span:last-child div {
     border-bottom-left-radius: 0.5rem;
     border-bottom-right-radius: 0.5rem;
