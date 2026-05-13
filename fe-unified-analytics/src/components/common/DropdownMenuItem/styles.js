@@ -66,7 +66,7 @@ export const DropdownMenuItemList = styled.ul`
 export const DropdownSubMenuItemListContainer = styled.div`
   position: absolute;
   top: 0;
-  right: 14rem;
+  right: 16rem;
   width: 10rem;
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
