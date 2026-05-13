@@ -229,6 +229,8 @@ export const getMenuItems = ({
     prefixIconAltText: "date format",
     isSeparatorRequired: true,
     endIconSrc: "left",
+    infoText:
+      "Spreadsheet applications like Excel may automatically change date formats based on your local settings when opening downloaded reports",
     submenu: DATE_FORMATS.map((df) => ({
       text: df.label,
       isSelected: df.value === dateFormat,
