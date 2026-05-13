@@ -111,7 +111,7 @@ export const DropdownMenuItemListContainer = styled.div`
   position: absolute;
   top: 2.8rem;
   right: 0;
-  width: 14rem;
+  width: 16rem;
   box-shadow: 0 1px 0.5rem rgba(0, 0, 0, 0.3);
   opacity: 0;
   visibility: hidden;
@@ -183,6 +183,7 @@ export const JAXItemContainer = styled.div`
 
   .jax {
     margin-left: -0.2rem;
+    margin-right: 0.6rem;
   }
 `;
 export const JAXItemText = styled.span`

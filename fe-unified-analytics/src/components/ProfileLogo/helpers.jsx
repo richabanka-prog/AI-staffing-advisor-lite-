@@ -58,7 +58,7 @@ const getExchangeVisibility = (value, handleChange) => {
       <Switch
         value={value}
         onChange={handleChange}
-        style={{ marginTop: "0.2rem", marginLeft: "0.7rem" }}
+        style={{ marginTop: "0.2rem", marginLeft: "1rem" }}
       />
     </JAXItemContainer>
   );
