@@ -8,6 +8,7 @@ import {
 } from "./styles";
 
 import Icon from "../Icon";
+import InfoPopup from "../InfoPopup";
 
 const DropdownMenuItem = ({ menuItem, onClick }) => {
   const [isSubMenuOpen, setIsSubMenuOpen] = useState(false);
@@ -43,6 +44,7 @@ const DropdownMenuItem = ({ menuItem, onClick }) => {
           <span className="time-zone">{menuItem.prefixText}</span>
         ) : null}
         <span>{menuItem.text}</span>
+        {menuItem.infoText ? <InfoPopup text={menuItem.infoText} /> : null}
         {menuItem.submenu && menuItem.submenu.length > 1 ? (
           <Icon
             className="dropdown-menu-item-end-icon"
