@@ -70,6 +70,8 @@ export const CONFIG = {
   iconHeight: 24,
   iconWidth: 24,
   titleAtTop: true,
+  infoText:
+    "This widget shows unique candidates across the selected date range. Each candidate is counted only once regardless of activity on multiple days.",
   metrics: [
     {
       title: "Total candidates",

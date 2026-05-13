@@ -7,6 +7,7 @@ import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../components/common/WidgetDownload";
+import InfoPopup from "../../../components/common/InfoPopup";
 
 import { constructChart, getOptionsFromFilters } from "./helpers";
 
@@ -79,6 +80,7 @@ const LineChartWidget = ({ data, config, filters, onFilterChange, onDownload }) 
       <Header>
         <TitleContainer>
           {config?.showTitle && <Title text={config?.title || ""} />}
+          {!!config?.infoText && <InfoPopup text={config?.infoText} />}
           {!!config?.filters?.length &&
             config.filters.map((filter) => (
               <Dropdown

@@ -71,6 +71,8 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   showTitle: true,
   title: "Talent pool trend",
+  infoText:
+    "This widget shows unique candidates per day. A candidate may be counted on multiple days if they engaged multiple times during the selected period, so these numbers may not match with the Talent Pool widget.",
   xAxisKey: "Date",
   yAxisKey: "Candidates",
   color: "#525DC2",
