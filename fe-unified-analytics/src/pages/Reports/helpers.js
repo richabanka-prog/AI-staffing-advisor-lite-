@@ -170,13 +170,93 @@ export const getSocialAnalyticsAdvancedFilterOptions = (campaigns) => {
     field: "country",
     filter: "country",
   });
+  campaignOptions.push({
+    name: "Ad group name",
+    key: "Ad group name",
+    enabled: true,
+    field: "Ad group name",
+    filter: "Ad group name",
+  });
+  campaignOptions.push({
+    name: "Keywords",
+    key: "Keywords",
+    enabled: true,
+    field: "Keywords",
+    filter: "Keywords",
+  });
+  campaignOptions.push({
+    name: "Match type",
+    key: "Match type",
+    enabled: true,
+    field: "Match type",
+    filter: "Match type",
+  });
   return campaignOptions;
 };
 
-export const getSocialAnalyticsDimensions = ({ campaigns }) => {
-  const base = REPORTS_CONFIG_MAP[SOCIAL_ANALYTICS_REPORT_TITLE].DIMENSIONS.filter(
+export const getSocialAnalyticsDimensions = ({ campaigns, draftDimensions, appliedDimensions }) => {
+  let base = REPORTS_CONFIG_MAP[SOCIAL_ANALYTICS_REPORT_TITLE].DIMENSIONS.filter(
     (item) => item.title !== "Segments"
   );
+  const exclusionSource = Array.isArray(draftDimensions)
+    ? draftDimensions
+    : (appliedDimensions ?? []);
+  if (exclusionSource?.length) {
+    const entityTitles = ["Geography", "Adgroup", "Keywords"];
+    const hasEntities = exclusionSource.some((col) => entityTitles.includes(col.title));
+    if (hasEntities) {
+      if (exclusionSource.find((col) => col.title === "Geography")) {
+        base = base.map((item) => {
+          if (["Adgroup", "Keywords"].includes(item.title)) {
+            return {
+              ...item,
+              options: item.options.map((opt) => ({
+                ...opt,
+                disabled: !!exclusionSource.find(
+                  (col) =>
+                    ["Geography"].includes(col.title) && col.options && col.options.length > 0
+                ),
+                disabledText: !!exclusionSource.find(
+                  (col) =>
+                    ["Geography"].includes(col.title) && col.options && col.options.length > 0
+                )
+                  ? "Cannot select Adgroup or Keywords due to Geography selection"
+                  : undefined,
+              })),
+            };
+          }
+          return item;
+        });
+      }
+      if (exclusionSource.find((col) => ["Adgroup", "Keywords"].includes(col.title))) {
+        base = base.map((item) => {
+          if (item.title === "Geography") {
+            return {
+              ...item,
+              options: item.options.map((opt) => ({
+                ...opt,
+                disabled: !!exclusionSource.find(
+                  (col) =>
+                    ["Adgroup", "Keywords"].includes(col.title) &&
+                    col.options &&
+                    col.options.length > 0
+                ),
+                disabledText: !!exclusionSource.find(
+                  (col) =>
+                    ["Adgroup", "Keywords"].includes(col.title) &&
+                    col.options &&
+                    col.options.length > 0
+                )
+                  ? "Cannot select Geography due to Adgroup or Keywords selection"
+                  : undefined,
+              })),
+            };
+          }
+          return item;
+        });
+      }
+    }
+  }
   if (!campaigns?.length) return base;
   const segments = campaigns.map((item) => ({
     name: item.value,
@@ -290,23 +370,51 @@ export const getColumnsFromFilters = ({ filterId, views, dimensions, metrics }) 
   return [];
 };
 
-export const parseColumnOrder = ({ dimensions, metrics, order }) => {
+export const parseColumnOrder = ({ dimensions = [], metrics = [], order }) => {
+  const flatDimensionOpts = dimensions.flatMap((g) => g.options || []);
+  const flatMetricOpts = metrics.flatMap((g) => g.options || []);
+  const allowedKeys = new Set([...flatDimensionOpts, ...flatMetricOpts].map((o) => o.key));
+
+  const filterSection = (opts) => (opts || []).filter((opt) => allowedKeys.has(opt.key));
+
   if (!!order?.length) {
-    if (order[0].options.length <= MAX_FREEZE_LENGTH) return order;
-    return [
+    const filteredOrder = [
       {
         ...order[0],
-        options: order[0].options.slice(0, MAX_FREEZE_LENGTH),
+        options: filterSection(order[0]?.options),
       },
       {
         ...order[1],
-        options: [...order[0].options.slice(MAX_FREEZE_LENGTH), ...order[1].options],
+        options: filterSection(order[1]?.options),
+      },
+    ];
+
+    const totalRemaining = filteredOrder[0].options.length + filteredOrder[1].options.length;
+    const totalExpected = flatDimensionOpts.length + flatMetricOpts.length;
+
+    if (totalRemaining === 0 && totalExpected > 0) {
+      return parseColumnOrder({ dimensions, metrics, order: null });
+    }
+
+    if (filteredOrder[0].options.length <= MAX_FREEZE_LENGTH) return filteredOrder;
+    return [
+      {
+        ...filteredOrder[0],
+        options: filteredOrder[0].options.slice(0, MAX_FREEZE_LENGTH),
+      },
+      {
+        ...filteredOrder[1],
+        options: [
+          ...filteredOrder[0].options.slice(MAX_FREEZE_LENGTH),
+          ...filteredOrder[1].options,
+        ],
       },
     ];
   }
+
   const newOrder = COLUMN_ORDER.map((item, index) => ({
     ...item,
-    options: (index === 0 ? dimensions : metrics).flatMap((item) => item.options),
+    options: (index === 0 ? dimensions : metrics).flatMap((item) => item.options || []),
   }));
   if (newOrder[0].options.length <= MAX_FREEZE_LENGTH) return newOrder;
   return [

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import {
   ColumnSelectionContainer,
@@ -37,10 +37,18 @@ function normalizeOrder(order) {
   ];
 }
 
-const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose }) => {
+const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose, onChange }) => {
   const [selectedDimensions, setSelectedDimensions] = useState([]);
   const [selectedMetrics, setSelectedMetrics] = useState([]);
   const [columnOrder, setColumnOrder] = useState([]);
+  /** Avoid sync loop: parent echoes draft via `onChange` → skip re-applying identical `selections`. */
+  const lastEmittedSelectionsSigRef = useRef(null);
+
+  const emitDraftToParent = (draft) => {
+    if (!onChange) return;
+    lastEmittedSelectionsSigRef.current = JSON.stringify(draft);
+    onChange(draft);
+  };
 
   const handleSubmit = () => {
     onSubmit({
@@ -69,9 +77,7 @@ const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose })
   const handleReset = () => {
     const frozenDimensionGroups = groupsWithFrozenOptionsOnly(selectedDimensions);
     const frozenMetricGroups = groupsWithFrozenOptionsOnly(selectedMetrics);
-    setSelectedDimensions(frozenDimensionGroups);
-    setSelectedMetrics(frozenMetricGroups);
-    setColumnOrder([
+    const nextOrder = [
       {
         title: COLUMN_ORDER[0].title,
         options: frozenDimensionGroups.flatMap((item) => item.options),
@@ -80,7 +86,15 @@ const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose })
         title: COLUMN_ORDER[1].title,
         options: frozenMetricGroups.flatMap((item) => item.options),
       },
-    ]);
+    ];
+    setSelectedDimensions(frozenDimensionGroups);
+    setSelectedMetrics(frozenMetricGroups);
+    setColumnOrder(nextOrder);
+    emitDraftToParent({
+      dimensions: frozenDimensionGroups,
+      metrics: frozenMetricGroups,
+      order: nextOrder,
+    });
   };
 
   const handleDimensionSelection = (dimens) => {
@@ -90,10 +104,8 @@ const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose })
 
     const currentDate = dimens?.find((item) => item.title === "Date");
     let newDimensions = dimens;
-    if (!currentDate) {
-      setSelectedDimensions(dimens);
-    } else if (currentDate.options.length === 1) {
-      setSelectedDimensions(dimens);
+    if (!currentDate || currentDate.options.length === 1) {
+      newDimensions = dimens;
     } else {
       const prevDate = selectedDimensions.find((item) => item.title === "Date");
       const options = currentDate.options.filter(
@@ -104,44 +116,38 @@ const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose })
           ...dimens.filter((item) => item.title !== "Date"),
           { ...prevDate, options },
         ];
-        setSelectedDimensions(newDimensions);
       }
     }
+
+    setSelectedDimensions(newDimensions);
     setColumnOrder((colOrder) => {
       const selected = [
         ...newDimensions.flatMap((item) => item.options),
         ...selectedMetrics.flatMap((item) => item.options),
       ];
-      const newEntry = newDimensions
-        .flatMap((item) => item.options)
-        .filter((item) => !colOrder[1]?.options?.find((opt) => opt.key === item.key))
-        .find((item) => !colOrder[0]?.options?.find((opt) => opt.key === item.key));
-      const removed = [...(colOrder[0]?.options || []), ...(colOrder[1]?.options || [])].find(
-        (item) => !selected.find((opt) => opt.key === item.key)
-      );
+      const isStillSelected = (opt) =>
+        selected.some((s) => s.key === opt.key && s.name === opt.name);
+
       let newOrder = [
         {
           title: COLUMN_ORDER[0].title,
-          options: colOrder[0]?.options || [],
+          options: (colOrder[0]?.options || []).filter(isStillSelected),
         },
         {
           ...colOrder[1],
-          options: colOrder[1]?.options || [],
+          title: COLUMN_ORDER[1].title,
+          options: (colOrder[1]?.options || []).filter(isStillSelected),
         },
       ];
-      if (!!removed) {
-        const dimensions = [
-          ...newOrder.map((item) => {
-            const filtered = [...item.options.filter((opt) => opt.key !== removed.key)];
-            return {
-              ...item,
-              options: filtered,
-            };
-          }),
-        ];
-        newOrder = [...dimensions];
-      }
-      if (!!newEntry) {
+
+      const orderedKeys = new Set(
+        [...newOrder[0].options, ...newOrder[1].options].map((o) => `${o.key}\0${o.name}`)
+      );
+      const dimensionOptsToAdd = newDimensions
+        .flatMap((item) => item.options)
+        .filter((opt) => !orderedKeys.has(`${opt.key}\0${opt.name}`));
+
+      for (const newEntry of dimensionOptsToAdd) {
         const dimensions = [...(newOrder[0]?.options || []), newEntry];
         newOrder[0].options = dimensions.slice(0, MAX_FREEZE_LENGTH);
         newOrder[1].options = [
@@ -149,6 +155,12 @@ const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose })
           ...(newOrder[1]?.options || []),
         ];
       }
+
+      emitDraftToParent({
+        dimensions: newDimensions,
+        metrics: selectedMetrics,
+        order: newOrder,
+      });
       return newOrder;
     });
   };
@@ -163,36 +175,64 @@ const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose })
         ...selection.flatMap((item) => item.options),
         ...selectedDimensions.flatMap((item) => item.options),
       ];
-      const newEntry = selection
+      const isStillSelected = (opt) =>
+        selected.some((s) => s.key === opt.key && s.name === opt.name);
+
+      let newOrder = [
+        {
+          title: COLUMN_ORDER[0].title,
+          options: (colOrder?.[0]?.options || []).filter(isStillSelected),
+        },
+        {
+          title: COLUMN_ORDER[1].title,
+          options: (colOrder?.[1]?.options || []).filter(isStillSelected),
+        },
+      ];
+
+      const orderedKeys = new Set(
+        [...newOrder[0].options, ...newOrder[1].options].map((o) => `${o.key}\0${o.name}`)
+      );
+      const metricOptsToAdd = selection
         .flatMap((item) => item.options)
-        .filter((item) => !colOrder?.[0]?.options?.find((opt) => opt.key === item.key))
-        .find((item) => !colOrder?.[1]?.options?.find((opt) => opt.key === item.key));
-      let metrics;
-      if (!!newEntry) {
-        metrics = [...(colOrder?.[1]?.options || []), newEntry];
-        return [
-          {
-            title: COLUMN_ORDER[0].title,
-            options: colOrder?.[0]?.options || [],
-          },
-          {
-            title: COLUMN_ORDER[1].title,
-            options: metrics,
-          },
-        ];
-      } else {
-        const combined = [...colOrder[0].options, ...colOrder[1].options];
-        const removed = combined.find((item) => !selected.find((opt) => opt.key === item.key));
-        metrics = colOrder.map((item) => ({
-          ...item,
-          options: item.options.filter((opt) => opt.key !== removed.key),
-        }));
-        return metrics;
+        .filter((opt) => !orderedKeys.has(`${opt.key}\0${opt.name}`));
+
+      if (!metricOptsToAdd.length) {
+        emitDraftToParent({
+          dimensions: selectedDimensions,
+          metrics: selection,
+          order: newOrder,
+        });
+        return newOrder;
       }
+
+      let metrics = [...(newOrder[1]?.options || []), ...metricOptsToAdd];
+      const nextOrder = [
+        {
+          title: COLUMN_ORDER[0].title,
+          options: newOrder[0]?.options || [],
+        },
+        {
+          title: COLUMN_ORDER[1].title,
+          options: metrics,
+        },
+      ];
+      emitDraftToParent({
+        dimensions: selectedDimensions,
+        metrics: selection,
+        order: nextOrder,
+      });
+      return nextOrder;
     });
   };
 
+  const selectionsSerialized = JSON.stringify(selections ?? null);
+
   useEffect(() => {
+    if (selectionsSerialized === lastEmittedSelectionsSigRef.current) {
+      lastEmittedSelectionsSigRef.current = null;
+      return;
+    }
+
     if (!!selections?.dimensions?.length) {
       setSelectedDimensions(selections.dimensions);
     } else {
@@ -208,7 +248,7 @@ const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose })
     } else {
       setColumnOrder([]);
     }
-  }, [selections]);
+  }, [selectionsSerialized]);
 
   const disabled =
     selectedDimensions.length === 0 || selectedMetrics.length === 0 || !metrics?.length;
@@ -261,7 +301,15 @@ const ColumnSelection = ({ dimensions, metrics, selections, onSubmit, onClose })
           frozen={selectedDimensions}
           scrolls={selectedMetrics}
           order={columnOrder}
-          onChange={(newOrder) => setColumnOrder(normalizeOrder(newOrder))}
+          onChange={(newOrder) => {
+            const normalized = normalizeOrder(newOrder);
+            setColumnOrder(normalized);
+            emitDraftToParent({
+              dimensions: selectedDimensions,
+              metrics: selectedMetrics,
+              order: normalized,
+            });
+          }}
         />
       </Body>
       <Footer>

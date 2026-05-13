@@ -46,7 +46,7 @@ const EmbeddedDashboard = ({
         .appendTo(document.getElementById(id))
         .withClassName("embeddedDashboard")
         .on("dashboard:loaded", () => {
-          console.log("Dashboard loaded ");
+          console.log("Dashboard loaded");
         })
         .on("dashboard:run:start", () => {
           console.log("Dashboard run started");

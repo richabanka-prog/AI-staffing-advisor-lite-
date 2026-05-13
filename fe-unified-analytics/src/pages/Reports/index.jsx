@@ -190,6 +190,8 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
   const [locationState, setLocationState] = useState(null);
   const [tableSearchText, setTableSearchText] = useState("");
   const [reportTotalRecords, setReportTotalRecords] = useState(null);
+  /** Social Analytics only: in-modal draft `{ dimensions, metrics, order }`; API/table use `columnSelections` until Apply. */
+  const [intermediateColumns, setIntermediateColumns] = useState(null);
 
   const prevFilters = useRef(null);
 
@@ -294,6 +296,9 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
       });
     } else {
       setColumnSelections(columns);
+    }
+    if (selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE) {
+      setIntermediateColumns(null);
     }
     toggleColumnSelection(false);
     if (globalFilters?.[GLOBAL_FILTER_KEYS.FILTER_ID]) {
@@ -498,8 +503,11 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     if (!selectedTab) return null;
 
     if (selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE) {
-      const options = getSocialAnalyticsDimensions({ campaigns });
-      return options;
+      return getSocialAnalyticsDimensions({
+        campaigns,
+        draftDimensions: intermediateColumns?.dimensions,
+        appliedDimensions: columnSelections?.dimensions,
+      });
     }
 
     const config = REPORTS_CONFIG_MAP[selectedTab];
@@ -544,11 +552,33 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     return dimensions.filter(
       (dimensionOption) => dimensionOption.title.toLowerCase() !== "publisher"
     );
-  }, [selectedTab, showPublisherFilter, cifFields, UTMTags, JSON.stringify(campaigns)]);
+  }, [
+    selectedTab,
+    showPublisherFilter,
+    cifFields,
+    UTMTags,
+    JSON.stringify(campaigns),
+    JSON.stringify(intermediateColumns),
+    JSON.stringify(columnSelections?.dimensions),
+  ]);
 
   const columnsSelected = useMemo(() => {
     if (isConversionMetricsEnabled && conversionMetricsStatus !== "success") return null;
     if (!dimensions?.length || !columnSelections) return null;
+
+    if (selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE) {
+      const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions");
+      const selectedMetrics = parseColumnSelected(conversionMetrics, columnSelections, "metrics");
+      return {
+        dimensions: selectedDimensions,
+        metrics: selectedMetrics,
+        order: parseColumnOrder({
+          dimensions: selectedDimensions,
+          metrics: selectedMetrics,
+          order: columnSelections?.order,
+        }),
+      };
+    }
 
     const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions");
     const selectedMetrics = parseColumnSelected(conversionMetrics, columnSelections, "metrics");
@@ -570,15 +600,24 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     conversionMetricsStatus,
     isConversionMetricsEnabled,
     showPublisherFilter,
+    selectedTab,
   ]);
+
+  const columnModalSelections = useMemo(() => {
+    if (selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE && intermediateColumns) {
+      return intermediateColumns;
+    }
+    return columnsSelected;
+  }, [selectedTab, intermediateColumns, columnsSelected]);
 
   const handleFilterSearchTextChange = ({ filter, searchText }) => {
     if (
       !filter?.key ||
       !segmentSuggestions?.[filter?.key] ||
       !selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE
-    )
-      return;
+    ) {
+      setSuggestions([]);
+    }
     setSuggestions(
       segmentSuggestions[filter.key]?.filter((item) =>
         item.toLowerCase().includes(searchText.toLowerCase())
@@ -592,6 +631,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     setAdvancedFilters([]);
     setColumnSelections(null);
     setTableSearchText("");
+    setIntermediateColumns(null);
     const params = Object.fromEntries([...searchParams]);
     if (!!params[GLOBAL_FILTER_KEYS.FILTER_ID]) {
       delete params[GLOBAL_FILTER_KEYS.FILTER_ID];
@@ -611,6 +651,12 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
       pathname: tab.redirect,
       search: urlSearchParams,
     });
+  };
+
+  const handleColumnSelectionChange = (draft) => {
+    if (selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE) {
+      setIntermediateColumns(draft);
+    }
   };
 
   const handleReportDownload = async (format, isDownloadInQueue = false) => {
@@ -694,6 +740,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     setSelectedTab(toSet);
     setLocationState(null);
     setColumnSelections(null);
+    setIntermediateColumns(null);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -993,6 +1040,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     setSelectedTab(tab.display);
     toggleInitialColumnsSet(false);
     setColumnSelections(null);
+    setIntermediateColumns(null);
     toggleSelectMore(false);
     const params = Object.fromEntries([...searchParams]);
     if (!!params[GLOBAL_FILTER_KEYS.FILTER_ID]) {
@@ -1347,14 +1395,23 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
         </Content>
       )}
       {isColumnSelectionOpen && (
-        <Modal position="center" className="ColumnSelectionModal" onClose={toggleColumnSelection}>
+        <Modal
+          position="center"
+          className="ColumnSelectionModal"
+          onClose={() => {
+            toggleColumnSelection(false);
+            setIntermediateColumns(null);
+          }}
+        >
           <ColumnSelection
             dimensions={dimensions}
             metrics={conversionMetrics}
-            selections={columnsSelected}
+            selections={columnModalSelections}
+            onChange={handleColumnSelectionChange}
             onSubmit={handleColumnSelection}
             onClose={() => {
               toggleColumnSelection(false);
+              setIntermediateColumns(null);
             }}
           />
         </Modal>

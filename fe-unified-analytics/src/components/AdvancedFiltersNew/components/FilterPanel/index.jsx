@@ -118,12 +118,12 @@ const FilterPanel = ({
         : { value: toFilterString(item), name: toFilterString(item) }
     );
   }, [
-    activeFilter,
+    JSON.stringify(activeFilter),
     debouncedOptionsSearchText,
-    jobSuggestions,
-    suggestions,
+    JSON.stringify(jobSuggestions),
+    JSON.stringify(suggestions),
     isMultiSelectFilter,
-    customOptionsByFilter,
+    JSON.stringify(customOptionsByFilter),
     fetchSuggestionsFromParent,
   ]);
 
