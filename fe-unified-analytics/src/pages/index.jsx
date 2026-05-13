@@ -109,6 +109,7 @@ const Pages = () => {
   const {
     globalFilters,
     currentProduct,
+    dateFormat,
     setGlobalFilters,
     setCurrentProduct,
     setViewMode,
@@ -117,6 +118,7 @@ const Pages = () => {
     useShallow((state) => ({
       globalFilters: state.globalFilters,
       currentProduct: state.currentProduct,
+      dateFormat: state.dateFormat,
       setGlobalFilters: state.setGlobalFilters,
       setCurrentProduct: state.setCurrentProduct,
       setViewMode: state.setViewMode,
@@ -519,6 +521,7 @@ const Pages = () => {
             CURRENCY: globalFilters?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] || "",
             DATE: globalFilters?.[GLOBAL_FILTER_KEYS.DATE] || "",
             EXCHANGE_VISIBILITY: globalFilters?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] || "",
+            DATE_FORMAT: dateFormat || "",
           }}
           newQuery={copilotQuery}
           isOpen={
