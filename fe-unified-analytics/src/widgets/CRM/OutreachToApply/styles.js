@@ -1,5 +1,7 @@
 import styled from "styled-components";
 
+import { TextContainer } from "../../../components/common/InfoPopup/styles";
+
 export const OutreachToApplyWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
@@ -32,6 +34,19 @@ export const LabelWithValueContainer = styled.div`
   flex-direction: ${(props) => (props.vertical ? "column" : "row")};
   align-items: ${(props) => (props.vertical ? "flex-start" : "center")};
   gap: 0.2rem;
+`;
+export const LabelInfoContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+
+  ${TextContainer} {
+    ${(props) =>
+      props.isLast &&
+      `
+      left: -7.5rem;
+    `}
+  }
 `;
 export const LabelText = styled.p`
   font-size: 0.9rem;

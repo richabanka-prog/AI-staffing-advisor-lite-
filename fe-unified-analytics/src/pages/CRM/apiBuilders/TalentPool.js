@@ -69,29 +69,39 @@ export const CONFIG = {
   title: "Talent pool",
   iconHeight: 24,
   iconWidth: 24,
+  titleAtTop: true,
+  infoText:
+    "This widget shows unique candidates across the selected date range. Each candidate is counted only once regardless of activity on multiple days.",
   metrics: [
     {
-      title: "Total size",
+      title: "Total candidates",
       key: "Total candidates",
       icon: "CRM__totalSize",
+      infoText: "Total unique candidate records in your CRM pool. Not affected by the date filter.",
     },
     {
-      title: "Active",
+      title: "Engaged candidates",
       key: "Engaged candidates",
       icon: "CRM__active",
       diffKey: "Engaged Diff (%)",
+      infoText:
+        "Unique candidates who opened or clicked an outreach message in the selected period. Signals warm, interested talent.",
     },
     {
-      title: "Relevant",
+      title: "Applicants",
       key: "Applicants",
       icon: "CRM__relevant",
       diffKey: "Applicants Diff (%)",
+      infoText:
+        "Unique candidates who submitted an application in the selected period. Measures how well your outreach converts to action.",
     },
     {
-      title: "Outreach",
+      title: "Outreached candidates",
       key: "Outreach candidates",
       icon: "CRM__outreach",
       diffKey: "Outreach Diff (%)",
+      infoText:
+        "Unique candidates who received at least one delivered outreach message. Measures your campaign's active reach.",
     },
   ],
 };

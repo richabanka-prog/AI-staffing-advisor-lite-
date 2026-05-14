@@ -46,6 +46,9 @@ export const buildPayload = ({ filters, advancedFilterOptions = [] }) => {
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
       filterMap[item.localKey] = filters[item.globalKey];
+      if (item.globalKey === "outreachToApplyCampaign") {
+        filterMap[item.localKey] = filterMap[item.localKey]?.replaceAll(",", "^,");
+      }
     }
   });
 
@@ -99,6 +102,8 @@ export const CONFIG = {
       smsPercentageKey: "Delivered By Sms Percentage",
       progressBarColor: "#00AA77",
       progressBarKey: "Delivery Rate",
+      infoText:
+        "Delivered Messages ÷ Total Audience. Share of total outreach attempts that were successfully delivered. A low rate signals list or channel issues.",
     },
     {
       name: "Open rate",
@@ -108,6 +113,8 @@ export const CONFIG = {
       emailPercentageKey: "Opened By Email Percentage",
       progressBarColor: "#0044AA",
       progressBarKey: "Open Rate",
+      infoText:
+        "Unique Opens ÷ Delivered Messages. Share of delivered messages that were opened. Reflects subject line and preview effectiveness.",
     },
     {
       name: "Click rate",
@@ -117,6 +124,8 @@ export const CONFIG = {
       emailPercentageKey: "Clicked By Email Percentage",
       progressBarColor: "#6F4ECC",
       progressBarKey: "Click Rate",
+      infoText:
+        "Unique Clicks ÷ Delivered Messages. Share of delivered messages where a participant clicked a link. A low click rate despite high opens signals a content or CTA mismatch.",
     },
     {
       name: "Unsubscribe rate",
@@ -129,6 +138,8 @@ export const CONFIG = {
       progressBarColor: "#E74B4B",
       progressBarKey: "Unsubscribe Rate",
       showReverseTrendIcon: true,
+      infoText:
+        "Unique Unsubscribes ÷ Delivered Messages. Share of delivered messages that resulted in an opt-out. A rising rate signals message fatigue or poor targeting.",
     },
   ],
 };

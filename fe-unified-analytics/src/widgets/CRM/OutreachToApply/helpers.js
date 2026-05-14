@@ -36,6 +36,7 @@ export const parseData = (data, config) => {
       smsValue: dataToParse?.[item.smsCountKey] || 0,
       color: item?.progressBarColor,
       progress: Number(dataToParse?.[item.progressBarKey]?.split("%")?.[0]) || 0,
+      infoText: item?.infoText || "",
     };
   });
 };

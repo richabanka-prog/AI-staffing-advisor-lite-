@@ -49,7 +49,7 @@ const MultiSelectDropdown = ({
   displayFormatterHtml,
   style = {},
 }) => {
-  const initialSelectedOptionIdList = selected.split(",");
+  const initialSelectedOptionIdList = isMultiple ? selected.split(",") : [selected];
 
   const [isDropdownActive, toggleDropdown] = useState(false);
   const [selectedOptions, setSelectedOptions] = useState(initialSelectedOptionIdList);
@@ -83,14 +83,16 @@ const MultiSelectDropdown = ({
   }, [isSomeOptionsSelected, isDropdownActive]);
 
   useEffect(() => {
-    const allSelected = selected.split(",").some((selectedOption) => selectedOption === "");
-    if (allSelected) {
-      const allOptionsIdList = options?.map((option) => option[idKey]);
-      setSelectedOptions(allOptionsIdList);
-    } else {
-      setSelectedOptions(selected.split(","));
+    if (isMultiple) {
+      const allSelected = selected.split(",").some((selectedOption) => selectedOption === "");
+      if (allSelected) {
+        const allOptionsIdList = options?.map((option) => option[idKey]);
+        setSelectedOptions(allOptionsIdList);
+      } else {
+        setSelectedOptions(selected.split(","));
+      }
     }
-  }, [options, selected, idKey, isDropdownActive]);
+  }, [options, selected, idKey, isDropdownActive, isMultiple]);
 
   const handleOptionClick = (option) => {
     if (!isMultiple) {
@@ -175,7 +177,7 @@ const MultiSelectDropdown = ({
   };
 
   const getDropdownControlText = () => {
-    const selectedIdList = selected.split(",");
+    const selectedIdList = isMultiple ? selected.split(",") : [selected];
     const firstSelectedDropdownItem =
       options?.length && options.find((option) => option[idKey] === selectedIdList[0]);
     if (!!displayFormatterHtml) {

@@ -104,6 +104,7 @@ export const buildPayloadForDashboard = ({ filters }) => {
   const payload = keys
     .filter((item) => !!filters?.[item])
     .reduce((acc, item) => ({ ...acc, [item]: filters[item] }), {});
+  payload["isCurrent"] = "Current";
   return { filters: payload };
 };
 

@@ -2,7 +2,7 @@ import TableWidget from "../../../widgets/common/TableWidget";
 import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "campaignBreakdownSort", localKey: "sortBy" },
+  // { globalKey: "campaignBreakdownSort", localKey: "sortBy" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
 ];
 
@@ -36,8 +36,10 @@ export const buildPayload = ({ filters, advancedFilterOptions = [] }) => {
     ...advancedFilterOptions?.map((item) => item.filter),
   ];
 
+  const excluded = [GLOBAL_FILTER_KEYS.DATE, GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND];
+
   const filterMap = keys.reduce((acc, key) => {
-    if (filters[key]) {
+    if (filters[key] && !excluded.includes(key)) {
       acc[key] = filters[key];
     }
     return acc;
@@ -78,6 +80,8 @@ export const CONFIG = {
   enableResizing: true,
   searchEnabled: true,
   searchPlaceholder: "Search across columns...",
+  infoText:
+    "This widget is not affected by the date filter. It shows campaign performance across the entire journey, regardless of the selected time range.",
   columns: [
     {
       title: "Campaign",
@@ -86,38 +90,82 @@ export const CONFIG = {
       isTotalLabelMetric: true,
     },
     {
-      title: "Campaign type",
-      key: "Campaign type",
+      title: "Channel",
+      key: "Channel",
     },
     {
-      title: "Delivery rate",
-      key: "Delivery Rate",
-      type: "ratio",
-    },
-    {
-      title: "Open rate",
-      key: "Open Rate",
-      type: "ratio",
-    },
-    {
-      title: "Click rate",
-      key: "Click Rate",
-      type: "ratio",
+      title: "Goal",
+      key: "Goal",
     },
     {
       title: "Audience",
       key: "Audience",
       type: "number",
+      infoText:
+        "Total number of unique participants targeted in this campaign. Each participant is counted once regardless of how many touch points they were part of.",
     },
     {
-      title: "Delivery",
+      title: "Total audience",
+      key: "Total Audience",
+      type: "number",
+      infoText:
+        "Total number of participants across all touch points in this campaign. A participant is counted once for every touch point they are included in.",
+    },
+    {
+      title: "Deliveries",
       key: "Delivered",
       type: "number",
+      infoText:
+        "Total number of outreach messages successfully delivered. Monitor for drops that may signal list quality or technical issues.",
+    },
+    {
+      title: "Delivery rate",
+      key: "Delivery Rate",
+      type: "ratio",
+      infoText:
+        "Delivered Messages ÷ Total Audience. Share of total outreach attempts that were successfully delivered. A low rate signals list or channel issues.",
     },
     {
       title: "Opens",
       key: "Opens",
       type: "number",
+      infoText:
+        "Total number of unique opens. Each recipient is counted once regardless of multiple opens. Indicates message visibility.",
+    },
+    {
+      title: "Open rate",
+      key: "Open Rate",
+      type: "ratio",
+      infoText:
+        "Unique Opens ÷ Delivered Messages. Share of delivered messages that were opened. Reflects subject line and preview effectiveness.",
+    },
+    {
+      title: "Clicks",
+      key: "Clicked",
+      type: "number",
+      infoText:
+        "Total number of unique clicks. Each recipient is counted once regardless of multiple clicks. Indicates engagement with content.",
+    },
+    {
+      title: "Click rate",
+      key: "Click Rate",
+      type: "ratio",
+      infoText:
+        "Unique Clicks ÷ Delivered Messages. Share of delivered messages where a participant clicked a link. A low click rate despite high opens signals a content or CTA mismatch.",
+    },
+    {
+      title: "Replies",
+      key: "Replied",
+      type: "number",
+      infoText:
+        "Total number of unique replies. Each recipient is counted once regardless of multiple responses. Indicates direct engagement.",
+    },
+    {
+      title: "Reply rate",
+      key: "Reply Rate",
+      type: "ratio",
+      infoText:
+        "Unique Replies ÷ Delivered Messages. Share of delivered messages that received a direct reply. A high reply rate indicates strong participant intent.",
     },
   ],
   filterTargets: [

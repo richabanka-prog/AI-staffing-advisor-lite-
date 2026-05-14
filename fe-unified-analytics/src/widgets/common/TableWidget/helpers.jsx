@@ -77,6 +77,7 @@ export const getColumns = ({ data, config, filter }) => {
       backgroundColor: "#F7FAFC",
       align,
       cell: (cell) => {
+        const rightAlign = col.alignRight || NUMBER_TYPES.includes(col?.type);
         if (!cell.getValue() && cell.getValue() !== 0) {
           if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
             return <RightAlign>-</RightAlign>;
@@ -85,14 +86,14 @@ export const getColumns = ({ data, config, filter }) => {
         }
         if (col.type === "time") {
           const parsedValue = parseSeconds(cell.getValue(), col);
-          return col.alignRight ? <RightAlign>{parsedValue}</RightAlign> : parsedValue;
+          return rightAlign ? <RightAlign>{parsedValue}</RightAlign> : parsedValue;
         }
         if (col.type === "ratio") {
           const ratioValue = Number(cell.getValue());
           const percantageValue = Number.isFinite(ratioValue)
             ? `${formatNumberThousandSeparatedWithoutCurrency(ratioValue * 100, "standard", 0, 2)}%`
             : "-";
-          return col.alignRight ? <RightAlign>{percantageValue}</RightAlign> : percantageValue;
+          return rightAlign ? <RightAlign>{percantageValue}</RightAlign> : percantageValue;
         }
         if (!NUMBER_TYPES.includes(col?.type)) {
           return col.alignRight ? <RightAlign>{cell.getValue()}</RightAlign> : cell.getValue();
@@ -115,8 +116,9 @@ export const getColumns = ({ data, config, filter }) => {
       },
       totalCell: ({ value }) => {
         const isTotalLabelMetric = !!col?.isTotalLabelMetric;
+        const rightAlign = col.alignRight || NUMBER_TYPES.includes(col?.type);
         if (isTotalLabelMetric) {
-          if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
+          if (rightAlign) {
             return (
               <RightAlign
                 style={{
@@ -169,7 +171,7 @@ export const getColumns = ({ data, config, filter }) => {
         }
 
         if (!value && value !== 0) {
-          if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
+          if (rightAlign) {
             return <RightAlign style={{ fontWeight: 600 }}>-</RightAlign>;
           }
           return <div style={{ fontWeight: 600 }}>-</div>;
@@ -177,7 +179,7 @@ export const getColumns = ({ data, config, filter }) => {
 
         if (col.type === "time") {
           const parsedValue = parseSeconds(value, col);
-          return col.alignRight ? (
+          return rightAlign ? (
             <RightAlign style={{ fontWeight: 600 }}>{parsedValue}</RightAlign>
           ) : (
             <div style={{ fontWeight: 600 }}>{parsedValue}</div>
@@ -185,7 +187,7 @@ export const getColumns = ({ data, config, filter }) => {
         }
 
         if (!NUMBER_TYPES.includes(col?.type)) {
-          return col.alignRight ? (
+          return rightAlign ? (
             <RightAlign style={{ fontWeight: 600 }}>{value}</RightAlign>
           ) : (
             <div style={{ fontWeight: 600 }}>{value}</div>
@@ -197,7 +199,7 @@ export const getColumns = ({ data, config, filter }) => {
           const formattedString = Number.isFinite(ratioValue)
             ? `${formatNumberThousandSeparatedWithoutCurrency(ratioValue * 100, "standard", 0, 2)}%`
             : "-";
-          return col.alignRight ? (
+          return rightAlign ? (
             <RightAlign style={{ fontWeight: 600 }}>{formattedString}</RightAlign>
           ) : (
             <div style={{ fontWeight: 600 }}>{formattedString}</div>

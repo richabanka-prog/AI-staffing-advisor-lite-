@@ -19,6 +19,12 @@ export const Header = styled.div`
   gap: 1rem;
 `;
 
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+
 export const Body = styled.div`
   display: flex;
   flex-direction: ${(props) => (props.orientation === "horizontal" ? "row" : "column")};

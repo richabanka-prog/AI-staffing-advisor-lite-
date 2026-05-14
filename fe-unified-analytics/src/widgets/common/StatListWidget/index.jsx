@@ -1,11 +1,12 @@
 import React, { useMemo } from "react";
 
-import { StatListWidgetContainer, Header, Body, Insight } from "./styles";
+import { StatListWidgetContainer, Header, Body, Insight, TitleContainer } from "./styles";
 
 import Title from "../../../components/common/Title";
 import StatsCard from "../../../components/common/StatsCard";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../components/common/WidgetDownload";
+import InfoPopup from "../../../components/common/InfoPopup";
 
 import { parseStatList } from "./helpers";
 
@@ -20,7 +21,10 @@ const StatListWidget = ({ data, config, onDownload }) => {
   return (
     <StatListWidgetContainer isEmpty={!metrics?.length}>
       <Header>
-        <Title text={config?.title || ""} />
+        <TitleContainer>
+          <Title text={config?.title || ""} />
+          {!!config?.infoText && <InfoPopup text={config?.infoText} />}
+        </TitleContainer>
         {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Body orientation={orientation}>
