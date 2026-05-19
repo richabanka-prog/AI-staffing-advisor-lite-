@@ -49,7 +49,14 @@ const SUB_TABS = [
   },
 ];
 
-const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) => {
+const Analytics = ({
+  advancedFilters,
+  onAdvancedFiltersChange,
+  onOrderClick,
+  selectedPersonaType,
+  selectedPersona,
+  managers = [],
+}) => {
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -170,21 +177,45 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
   const activeSubTab =
     SUB_TABS.find((t) => location.pathname.endsWith(`/${t.value}`))?.value || SUB_TABS[0].value;
 
-  const tabOptions = SUB_TABS.map((tab) => ({
-    ...tab,
-    renderTitleText: () => (
-      <SubTabLabel>
-        {tab.Icon ? (
-          <tab.Icon size={16} strokeWidth={2} />
-        ) : (
-          <img src={tab.iconSrc} width={16} height={16} alt={tab.title} />
-        )}
-        <Typography variant="subtitle2SemiBold" component="span">
-          {tab.title}
-        </Typography>
-      </SubTabLabel>
-    ),
-  }));
+  const tabOptions = SUB_TABS.map((tab) => {
+    let title = tab.title;
+    if (tab.value === "recruiters" && selectedPersonaType === "recruiter") {
+      title = "Benchmark";
+    } else if (
+      tab.value === "workforce-planning" &&
+      (selectedPersonaType === "ta_lead" || selectedPersonaType === "recruiter")
+    ) {
+      title = "Scenario Planning";
+    }
+    return {
+      ...tab,
+      title,
+      renderTitleText: () => (
+        <SubTabLabel>
+          {tab.Icon ? (
+            <tab.Icon size={16} strokeWidth={2} />
+          ) : (
+            <img src={tab.iconSrc} width={16} height={16} alt={title} />
+          )}
+          <Typography variant="subtitle2SemiBold" component="span">
+            {title}
+          </Typography>
+        </SubTabLabel>
+      ),
+    };
+  });
+
+  const ordersViewProps = {
+    advancedFilters,
+    advancedFilterOptions,
+    onOrderClick,
+    localFilters,
+    selectedDate,
+    clientDateRange,
+    handleFilterChange,
+    selectedPersonaType,
+    selectedPersona,
+  };
 
   const recruitersViewProps = {
     advancedFilters,
@@ -194,6 +225,9 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
     selectedDate,
     clientDateRange,
     handleFilterChange,
+    selectedPersonaType,
+    selectedPersona,
+    managers,
   };
 
   return (
@@ -237,8 +271,11 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
       <Routes>
         <Route index element={<RecruitersView {...recruitersViewProps} />} />
         <Route path="recruiters" element={<RecruitersView {...recruitersViewProps} />} />
-        <Route path="orders" element={<OrdersView />} />
-        <Route path="workforce-planning" element={<WorkforcePlanningView />} />
+        <Route path="orders" element={<OrdersView {...ordersViewProps} />} />
+        <Route
+          path="workforce-planning"
+          element={<WorkforcePlanningView selectedPersonaType={selectedPersonaType} />}
+        />
       </Routes>
     </AnalyticsWrapper>
   );

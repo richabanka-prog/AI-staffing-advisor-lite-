@@ -84,6 +84,7 @@ const SourceAndFunnelWidget = ({
   configFunnel,
   filters,
   onFilterChange,
+  funnelTitleOverride,
 }) => {
   const [selectedMetric, setSelectedMetric] = useState(null);
   const [selectedFilters, setSelectedFilters] = useState(null);
@@ -240,7 +241,7 @@ const SourceAndFunnelWidget = ({
             <div
               style={{ display: "flex", alignItems: "center", gap: "0.5rem", position: "relative" }}
             >
-              <Title text={configFunnel?.title || ""} />
+              <Title text={funnelTitleOverride || configFunnel?.title || ""} />
               <Icon
                 name="info"
                 width={20}

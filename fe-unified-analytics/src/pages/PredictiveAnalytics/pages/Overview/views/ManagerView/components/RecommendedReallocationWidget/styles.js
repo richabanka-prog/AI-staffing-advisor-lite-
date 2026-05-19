@@ -192,102 +192,14 @@ export const ImpactPredictedNumber = styled.span`
   color: #303f9f;
 `;
 
-export const AffectedOrdersToggle = styled.button`
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  color: #303f9f;
+export const AffectedOrdersSummary = styled.div`
   font-size: 13px;
   font-weight: 500;
-  font-family: inherit;
+  color: #303f9f;
   align-self: flex-start;
 
   & strong {
     font-weight: 700;
-  }
-
-  &:hover {
-    text-decoration: underline;
-  }
-`;
-
-export const AffectedOrdersTable = styled.div`
-  display: flex;
-  flex-direction: column;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  overflow: hidden;
-`;
-
-export const OrdersHeaderRow = styled.div`
-  display: grid;
-  grid-template-columns: 1fr auto;
-  padding: 10px 14px;
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
-`;
-
-export const OrdersHeaderCell = styled.div`
-  font-size: 12px;
-  font-weight: 500;
-  color: #64748b;
-  text-align: ${({ $align }) => $align || "left"};
-`;
-
-export const OrdersDataRow = styled.div`
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  padding: 10px 14px;
-  border-bottom: 1px solid #f1f5f9;
-  gap: 12px;
-
-  &:last-child {
-    border-bottom: none;
-  }
-`;
-
-export const OrdersDataCell = styled.div`
-  font-size: 13px;
-  color: #1a202c;
-  text-align: ${({ $align }) => $align || "left"};
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-export const RiskBadge = styled.span`
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 500;
-  background: ${({ $bg }) => $bg};
-  color: ${({ $color }) => $color};
-`;
-
-export const MoreOrdersLink = styled.button`
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 10px 14px;
-  background: transparent;
-  border: none;
-  border-top: 1px solid #f1f5f9;
-  cursor: pointer;
-  color: #303f9f;
-  font-size: 13px;
-  font-weight: 500;
-  font-family: inherit;
-  text-align: left;
-  justify-content: flex-start;
-
-  &:hover {
-    background: #f8fafc;
   }
 `;
 

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -22,35 +22,29 @@ import {
   TitleRow,
 } from "./styles";
 
-// Indigo/lavender palette per Figma — light to dark.
-const RISK_COLORS = {
-  "Very low risk": "#E8EAF6",
-  "Low risk": "#C5CAE9",
-  "Medium risk": "#9FA8DA",
-  "High risk": "#7986CB",
-  "Very high risk": "#5C6BC0",
-};
+// Two-segment indigo palette: not-high-risk vs high-risk.
+const RISK_HIGH = "#5C6BC0";
+const RISK_OTHER = "#C5CAE9";
 
-const RISK_ORDER = ["Very low risk", "Low risk", "Medium risk", "High risk", "Very high risk"];
+const SEGMENT_HIGH = "High risk";
+const SEGMENT_OTHER = "Other";
 
-// Dimensions matching the original Manager order-breakdown widget.
+// Dimension values are sent back to the API as `breakdownBy` so backend
+// returns the array for the chosen breakdown.
 const DIMENSION_OPTIONS = [
   {
-    key: "by_job_category",
-    display: "Job Category",
-    rowField: "job_category",
-    placeholder: "Search job categories",
-  },
-  {
-    key: "by_client",
+    key: "client",
     display: "Client",
-    rowField: "client",
     placeholder: "Search clients",
   },
   {
-    key: "by_cost_center",
+    key: "category",
+    display: "Job Category",
+    placeholder: "Search job categories",
+  },
+  {
+    key: "costCenter",
     display: "Cost Center",
-    rowField: "cost_center",
     placeholder: "Search cost centers",
   },
 ];
@@ -77,84 +71,73 @@ const handleSegmentClick = ({ category, riskLabel, dimensionKey }) => {
   });
 };
 
-/**
- * Build mock per-risk bucket counts from each row's `high_risk_pct`.
- * Distributes the remaining job_count across the 5 risk buckets in a deterministic way:
- *   - high_risk_pct → split into Very High (60%) and High (40%) of the high count
- *   - remainder    → spread across Very Low / Low / Medium proportionally
- * Drops in immediately when BE provides per-bucket counts — just swap the bucket fill in.
- */
-const buildBuckets = (row) => {
-  const total = row.job_count || 0;
-  if (!total) return RISK_ORDER.reduce((acc, k) => ({ ...acc, [k]: 0 }), {});
-  const highPct = Math.max(0, Math.min(1, row.high_risk_pct || 0));
-  const highCount = Math.round(total * highPct);
-  const remaining = Math.max(0, total - highCount);
-  return {
-    "Very low risk": Math.round(remaining * 0.4),
-    "Low risk": Math.round(remaining * 0.3),
-    "Medium risk": Math.max(
-      0,
-      remaining - Math.round(remaining * 0.4) - Math.round(remaining * 0.3)
-    ),
-    "High risk": Math.round(highCount * 0.4),
-    "Very high risk": highCount - Math.round(highCount * 0.4),
-  };
-};
-
-const OrderPerformanceBreakdownWidget = ({ data }) => {
+const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
   const [selectedDimension, setSelectedDimension] = useState(DIMENSION_OPTIONS[0]);
   const [selectedMetric, setSelectedMetric] = useState(METRIC_OPTIONS[0]);
   const [searchText, setSearchText] = useState("");
 
-  // Parse the API response. Same shape as the legacy widget — JSON-stringified `Order Breakdowns` map.
-  const parsedBreakdowns = useMemo(() => {
-    try {
-      if (!data || !data.length) return null;
-      const rawData = data[0]?.["Order Breakdowns"];
-      if (!rawData) return null;
-      return JSON.parse(rawData);
-    } catch (error) {
-      console.error("Error parsing breakdown data:", error);
-      return null;
+  // Seed the global filter with the default dimension on first render so the
+  // initial API request includes `breakdownBy` (matching what a user-driven
+  // change would send).
+  useEffect(() => {
+    if (!onFilterChange) return;
+    if (filters?.orderBreakdownDimension) return;
+    onFilterChange({ field: "orderBreakdownDimension", value: selectedDimension.key });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Backend returns a flat array; the dimension is selected via payload.
+  const rows = useMemo(() => (Array.isArray(data) ? data : []), [data]);
+
+  const handleDimensionChange = (option) => {
+    setSelectedDimension(option);
+    if (onFilterChange) {
+      onFilterChange({ field: "orderBreakdownDimension", value: option.key });
     }
-  }, [data]);
+  };
 
-  const rows = useMemo(() => {
-    if (!parsedBreakdowns) return [];
-    return parsedBreakdowns[selectedDimension.key] || [];
-  }, [parsedBreakdowns, selectedDimension]);
-
-  // Build chart options with mocked per-risk-bucket counts derived from each row.
   const chartOptions = useMemo(() => {
     if (!rows.length) return null;
 
     const filtered = rows.filter((r) =>
-      String(r[selectedDimension.rowField] || "")
+      String(r.breakdown_value || "")
         .toLowerCase()
         .includes(searchText.toLowerCase())
     );
     if (!filtered.length) return null;
 
-    // Sort by overall high-risk weight descending so the worst categories appear at the bottom
-    // (Highcharts horizontal bars render bottom-up; reversing matches the Figma top-to-bottom order).
-    const enriched = filtered
-      .map((r) => ({ row: r, buckets: buildBuckets(r) }))
-      .sort((a, b) => (a.row.high_risk_pct || 0) - (b.row.high_risk_pct || 0));
+    // Sort by high-risk percentage ascending. Highcharts horizontal bars render
+    // bottom-up, so the worst categories appear at the bottom of the chart, but
+    // that flips visually to the top of the rendered list — matching Figma.
+    const sorted = [...filtered].sort((a, b) => (a.high_risk_pct || 0) - (b.high_risk_pct || 0));
 
-    const categories = enriched.map((e) => e.row[selectedDimension.rowField] || "—");
+    const categories = sorted.map((r) => r.breakdown_value || "—");
 
-    const series = RISK_ORDER.map((label) => ({
-      name: label,
-      data: enriched.map(({ buckets }) => {
-        const total = RISK_ORDER.reduce((sum, k) => sum + (buckets[k] || 0), 0);
-        if (!total) return 0;
-        return ((buckets[label] || 0) / total) * 100;
-      }),
-      color: RISK_COLORS[label],
-      // Carry raw counts through to the tooltip
-      _counts: enriched.map(({ buckets }) => buckets[label] || 0),
-    }));
+    const highCounts = sorted.map((r) => Number(r.high_risk_count) || 0);
+    const otherCounts = sorted.map((r) =>
+      Math.max(0, (Number(r.job_count) || 0) - (Number(r.high_risk_count) || 0))
+    );
+
+    const series = [
+      {
+        name: SEGMENT_OTHER,
+        data: otherCounts.map((c, i) => {
+          const total = Number(sorted[i].job_count) || 0 || 1;
+          return (c / total) * 100;
+        }),
+        color: RISK_OTHER,
+        _counts: otherCounts,
+      },
+      {
+        name: SEGMENT_HIGH,
+        data: highCounts.map((c, i) => {
+          const total = Number(sorted[i].job_count) || 0 || 1;
+          return (c / total) * 100;
+        }),
+        color: RISK_HIGH,
+        _counts: highCounts,
+      },
+    ];
 
     return {
       chart: {
@@ -176,10 +159,10 @@ const OrderPerformanceBreakdownWidget = ({ data }) => {
         shadow: false,
         style: { color: "#1a202c" },
         formatter: function () {
-          const seriesIndex = this.series.index;
           const pointIndex = this.point.index;
           const count = this.series.userOptions._counts?.[pointIndex] ?? 0;
           const pct = Math.round(this.y);
+          const color = this.series.name === SEGMENT_HIGH ? RISK_HIGH : RISK_OTHER;
           return renderToStaticMarkup(
             <div
               style={{
@@ -196,7 +179,7 @@ const OrderPerformanceBreakdownWidget = ({ data }) => {
                   style={{
                     width: 10,
                     height: 10,
-                    background: RISK_COLORS[this.series.name],
+                    background: color,
                     borderRadius: 2,
                     display: "inline-block",
                     flexShrink: 0,
@@ -291,7 +274,7 @@ const OrderPerformanceBreakdownWidget = ({ data }) => {
               valueKey="display"
               options={DIMENSION_OPTIONS}
               selected={selectedDimension}
-              onChange={(option) => setSelectedDimension(option)}
+              onChange={handleDimensionChange}
               customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
             />
             <Dropdown

@@ -40,10 +40,12 @@ const PrimaryOrdersOverviewV3 = ({ data }) => {
 
   const primaryClient = row["Primary Client"];
   const primaryCategory = row["Primary Job Category"];
-  // Order counts are not in the current API response — render only when present.
-  const primaryClientOrders = row["Primary Client Orders"] ?? row["Primary Client Order Count"];
+  const primaryClientOrders =
+    row.primary_client_orders ?? row["Primary Client Orders"] ?? row["Primary Client Order Count"];
   const primaryCategoryOrders =
-    row["Primary Job Category Orders"] ?? row["Primary Job Category Order Count"];
+    row.primary_job_category_orders ??
+    row["Primary Job Category Orders"] ??
+    row["Primary Job Category Order Count"];
 
   return (
     <BarContainer>

@@ -14,7 +14,6 @@ import {
   BREAKDOWN_BY_CONFIG_MAP,
   BREAKDOWN_TABLE_CONFIG_MAP,
   HIRING_FUNNEL_CONFIG_MAP,
-  ACTIVE_RECRUITERS_CONFIG_MAP,
 } from "./apiBuilders";
 import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 
@@ -36,7 +35,6 @@ export const WIDGETS_CONFIG_MAP = {
   [BREAKDOWN_BY_CONFIG_MAP.identifierKey]: BREAKDOWN_BY_CONFIG_MAP,
   [BREAKDOWN_TABLE_CONFIG_MAP.identifierKey]: BREAKDOWN_TABLE_CONFIG_MAP,
   [HIRING_FUNNEL_CONFIG_MAP.identifierKey]: HIRING_FUNNEL_CONFIG_MAP,
-  [ACTIVE_RECRUITERS_CONFIG_MAP.identifierKey]: ACTIVE_RECRUITERS_CONFIG_MAP,
 };
 
 const getOptions = ({ field, parseField, suggestions, allSuggestions, advancedFilters }) => {

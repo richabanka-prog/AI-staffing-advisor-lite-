@@ -51,7 +51,7 @@ export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  padding-bottom: 2rem;
+  padding-bottom: 108px;
   height: 100%;
   flex: 1;
   overflow-y: auto;
@@ -71,17 +71,7 @@ export const Row = styled.div`
 
   & > * {
     width: 100%;
-    min-height: 350px;
-    height: 100%;
-  }
-
-  &:first-child {
-    max-height: 250px;
-    min-height: 250px;
-
-    & > * {
-      max-height: 250px;
-      min-height: 250px;
-    }
+    min-height: ${(props) => (props.$compact ? "0" : "350px")};
+    height: ${(props) => (props.$compact ? "auto" : "100%")};
   }
 `;

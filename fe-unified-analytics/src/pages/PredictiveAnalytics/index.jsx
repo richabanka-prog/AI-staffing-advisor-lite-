@@ -10,13 +10,7 @@ import {
 } from "react-router-dom";
 import { startOfDay, endOfDay } from "date-fns";
 
-import {
-  PredictiveAnalyticsContainer,
-  Tab,
-  Body,
-  SettingPersonaWrapper,
-  ModelAccuracyBadge,
-} from "./styles";
+import { PredictiveAnalyticsContainer, Body, SettingsButton, ModelAccuracyBadge } from "./styles";
 
 import Analytics from "./pages/Analytics";
 import InsightsRecommendations from "./pages/InsightsRecommendations";
@@ -30,7 +24,6 @@ import Settings from "./pages/Settings";
 import Subheader from "../../components/common/Subheader";
 import Overview from "./pages/Overview";
 import Nav from "../Reports/Nav";
-import Icon from "../../components/common/Icon";
 import PersonaSelectionDropdown from "./pages/Overview/components/PersonaSelectionDropdown";
 import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined";
 import {
@@ -75,7 +68,8 @@ import {
 } from "../../api/common";
 
 import Mixpanel from "../../services/MixPanel";
-import { CssBaseline, ThemeProvider } from "@mui/material";
+import { Settings as SettingsIcon } from "lucide-react";
+import { CssBaseline, ThemeProvider, Typography } from "@mui/material";
 import { appTheme } from "../../styles/theme";
 import { getDashboardIdForProduct } from "../../utils/helpers";
 import { PERMISSIONS } from "../../constants/Permissions";
@@ -435,18 +429,18 @@ const PredictiveAnalytics = () => {
                     {PersonalLabel}
                   </span>
                 </div>
+                <div style={{ marginLeft: "auto" }} />
                 {activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER &&
                   clientDateRange?.[0]?.["Max Date"] && (
                     <div
                       style={{
-                        marginLeft: "auto",
                         fontSize: "14px",
                         display: "flex",
                         alignItems: "center",
                         gap: "4px",
                       }}
                     >
-                      <span style={{ fontWeight: 400 }}>Last updated on: </span>
+                      <span style={{ fontWeight: 400 }}>Upto latest data: </span>
                       <span style={{ fontWeight: 500 }}>
                         {new Date(clientDateRange[0]["Max Date"]).toLocaleDateString(undefined, {
                           year: "numeric",
@@ -461,22 +455,8 @@ const PredictiveAnalytics = () => {
                     🎯 Trust Score: 84.1%
                   </ModelAccuracyBadge>
                 )}
-              </div>
-            )}
-            {hasPredictiveAnalyticsEnabled && (
-              <SettingPersonaWrapper>
-                {showPersonaSelectionDropdown && (
-                  <PersonaSelectionDropdown
-                    recruiters={recruiters}
-                    managers={managers}
-                    onSelect={handlePersonaSelect}
-                    selectedPersonaType={selectedPersonaType}
-                    selectedPersona={selectedPersona}
-                  />
-                )}
                 {!!permissions.includes(PERMISSIONS.PREDICTIVE_ANALYTICS_SETTINGS) && (
-                  <Tab
-                    isActive={isSettings}
+                  <SettingsButton
                     onClick={() => {
                       const params = Object.fromEntries([...searchParams]);
                       delete params.focus_area;
@@ -488,19 +468,22 @@ const PredictiveAnalytics = () => {
                       });
                     }}
                   >
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "0.5rem",
-                      }}
-                    >
-                      <Icon name="settings-filled" height={16} width={16} />
-                      Settings
-                    </div>
-                  </Tab>
+                    <SettingsIcon size={16} color="#303F9F" />
+                    <Typography variant="body1Medium" color="#303F9F">
+                      Go to settings
+                    </Typography>
+                  </SettingsButton>
                 )}
-              </SettingPersonaWrapper>
+                {showPersonaSelectionDropdown && (
+                  <PersonaSelectionDropdown
+                    recruiters={recruiters}
+                    managers={managers}
+                    onSelect={handlePersonaSelect}
+                    selectedPersonaType={selectedPersonaType}
+                    selectedPersona={selectedPersona}
+                  />
+                )}
+              </div>
             )}
             <Body>
               {hasPredictiveAnalyticsEnabled && (
@@ -570,6 +553,9 @@ const PredictiveAnalytics = () => {
                       <Analytics
                         // filters={localFilters}
                         advancedFilters={analyticsAdvancedFilters}
+                        selectedPersonaType={selectedPersonaType}
+                        selectedPersona={selectedPersona}
+                        managers={managers}
                         onAdvancedFiltersChange={(filters) => {
                           setAnalyticsAdvancedFilters(filters);
                           Mixpanel?.trackEvent?.("PA Filters Applied", {

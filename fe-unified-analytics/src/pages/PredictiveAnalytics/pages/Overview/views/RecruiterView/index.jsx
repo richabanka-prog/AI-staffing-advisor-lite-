@@ -435,10 +435,8 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
               }
 
               // Render widget component dynamically
-              // Set fixed height of 700px for hiring funnel widget
-              const isHiringFunnel = widget.widgetId?.includes("hiring_funnel");
               const isQuickInsights = widget.widgetId?.includes("quick_insights");
-              const fixedHeight = isHiringFunnel ? 700 : null;
+              const fixedHeight = null;
 
               const isAllOrdersWidget = widget.widgetId?.startsWith(
                 "predictive_analytics_recruiter_order_details"
