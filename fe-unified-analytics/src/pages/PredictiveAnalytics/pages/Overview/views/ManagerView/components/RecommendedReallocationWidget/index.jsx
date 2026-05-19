@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from "react";
-import { ArrowRight, ArrowLeftRight, ChevronDown, ChevronUp } from "lucide-react";
+import React, { useMemo } from "react";
+import { ArrowRight, ArrowLeftRight } from "lucide-react";
 import { Typography } from "@mui/material";
 
 import Icon from "../../../../../../../../components/common/Icon";
@@ -29,34 +29,11 @@ import {
   ImpactPredictedLine,
   ImpactPredictedLabel,
   ImpactPredictedNumber,
-  AffectedOrdersToggle,
-  AffectedOrdersTable,
-  OrdersHeaderRow,
-  OrdersHeaderCell,
-  OrdersDataRow,
-  OrdersDataCell,
-  RiskBadge,
-  MoreOrdersLink,
+  AffectedOrdersSummary,
   EmptyState,
 } from "./styles";
 
 const MAX_VISIBLE_RECIPIENTS = 4;
-const MAX_VISIBLE_ORDERS_IN_ACCORDION = 3;
-
-// Mock data per spec — accordion order list shown until BE provides per-order details.
-const MOCK_ORDERS = [
-  { name: "Summit_Cruiser_45_2026_productiotion", risk: "Very high risk" },
-  { name: "Summit Voyager 45_45_2026_productiotion_26_jan_20...", risk: "low risk" },
-  { name: "Summit Voyager 45_45_2026_productiotion", risk: "High risk" },
-];
-
-const RISK_COLORS = {
-  "very high risk": { bg: "#FFEBEE", color: "#D32F2F" },
-  "high risk": { bg: "#FFEBEE", color: "#D32F2F" },
-  "medium risk": { bg: "#FFF3E0", color: "#F57C00" },
-  "low risk": { bg: "#D1FAE5", color: "#388E3C" },
-  "very low risk": { bg: "#D1FAE5", color: "#388E3C" },
-};
 
 const formatNameFromEmail = (email) => {
   if (!email) return "Unknown";
@@ -91,14 +68,6 @@ const findNumberAndTextFromString = (string) => {
 
 const handleWorkforcePlannerClick = () => {
   console.log("redirect to workforce planner", { source: "recommended-reallocations" });
-};
-
-const handleViewMoreOrders = (recommendation) => {
-  console.log("redirect to reallocation table with filter", {
-    from_recruiter: recommendation.from_recruiter,
-    type: recommendation.type,
-    order_ids: recommendation.order_ids,
-  });
 };
 
 const RecommendedReallocationWidget = ({ data }) => {
@@ -137,10 +106,6 @@ const RecommendedReallocationWidget = ({ data }) => {
     }
   }, [data]);
 
-  // Track expansion state per card index — all collapsed by default.
-  const [expanded, setExpanded] = useState({});
-  const toggleExpand = (idx) => setExpanded((m) => ({ ...m, [idx]: !m[idx] }));
-
   return (
     <WidgetContainer>
       <Header>
@@ -174,10 +139,7 @@ const RecommendedReallocationWidget = ({ data }) => {
             const { number: improvementNumber, text: improvementText } =
               findNumberAndTextFromString(rec.expected_improvement);
 
-            const isExpanded = !!expanded[idx];
             const totalOrders = rec.num_orders || 0;
-            const visibleOrders = MOCK_ORDERS.slice(0, MAX_VISIBLE_ORDERS_IN_ACCORDION);
-            const hiddenOrdersCount = Math.max(0, totalOrders - visibleOrders.length);
 
             return (
               <RecommendationCard key={idx}>
@@ -223,40 +185,9 @@ const RecommendedReallocationWidget = ({ data }) => {
                   </PredictedImpactInner>
                 </PredictedImpactBox>
 
-                <AffectedOrdersToggle onClick={() => toggleExpand(idx)} $expanded={isExpanded}>
-                  <span>
-                    <strong>{totalOrders}</strong> affected Orders to Reallocate
-                  </span>
-                  {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                </AffectedOrdersToggle>
-
-                {isExpanded && (
-                  <AffectedOrdersTable>
-                    <OrdersHeaderRow>
-                      <OrdersHeaderCell>Order</OrdersHeaderCell>
-                      <OrdersHeaderCell $align="right">Risk level</OrdersHeaderCell>
-                    </OrdersHeaderRow>
-                    {visibleOrders.map((o, i) => {
-                      const key = (o.risk || "").toLowerCase();
-                      const colors = RISK_COLORS[key] || { bg: "#F3F4F6", color: "#4B5563" };
-                      return (
-                        <OrdersDataRow key={`${o.name}-${i}`}>
-                          <OrdersDataCell>{o.name}</OrdersDataCell>
-                          <OrdersDataCell $align="right">
-                            <RiskBadge $bg={colors.bg} $color={colors.color}>
-                              {o.risk}
-                            </RiskBadge>
-                          </OrdersDataCell>
-                        </OrdersDataRow>
-                      );
-                    })}
-                    {hiddenOrdersCount > 0 && (
-                      <MoreOrdersLink onClick={() => handleViewMoreOrders(rec)}>
-                        +{hiddenOrdersCount} more orders <ArrowRight size={14} strokeWidth={2} />
-                      </MoreOrdersLink>
-                    )}
-                  </AffectedOrdersTable>
-                )}
+                <AffectedOrdersSummary>
+                  <strong>{totalOrders}</strong> affected Orders to Reallocate
+                </AffectedOrdersSummary>
               </RecommendationCard>
             );
           })

@@ -31,6 +31,31 @@ const REPLACED_LEGACY_WIDGET_IDS = [
   "predictive_analytics_manager_performance_overview",
 ];
 
+// Widgets the backend includes in the manager dashboard payload that
+// belong to other tabs (Analytics / Recruiters-Benchmark) and must NOT
+// render in the Manager Overview grid. Without this filter they collide
+// into the same row as `manager_order_breakdowns` and break the layout.
+const NON_MANAGER_OVERVIEW_WIDGET_IDS = [
+  "predictive_analytics_hiring_funnel",
+  "predictive_analytics_breakdown_by",
+  "predictive_analytics_source_performance",
+  "predictive_analytics_performance_analysis_by",
+  "predictive_analytics_total_active_jobs",
+  "predictive_analytics_risky_positions",
+  "predictive_analytics_avg_time_to_fill",
+  "predictive_analytics_fill_probability",
+  "predictive_analytics_job_performance_table",
+  "predictive_analytics_reallocation_table",
+  "predictive_analytics_redeployment_table",
+  "predictive_analytics_active_recruiter",
+  "predictive_analytics_average_orders_trend",
+  "predictive_analytics_overloaded_recruiters_trend",
+  "predictive_analytics_overloaded_recruiter_by",
+  "predictive_analytics_recruiters_comparison",
+  "predictive_analytics_recruiter_bandwidth_distribution",
+  "predictive_analytics_all_recruiters_in_the_team",
+];
+
 // Match a backend widgetId to a base id by prefix only — no suffix manipulation.
 // Backend widgetIds always start with the base id (e.g. "predictive_analytics_orders_overview" or
 // "predictive_analytics_orders_overview_pre_prod"), so an exact-or-startsWith check is sufficient.
@@ -42,6 +67,10 @@ const matchesId = (widgetId, baseId) => {
 const isV3Widget = (widgetId) => V3_WIDGET_IDS.some((id) => matchesId(widgetId, id));
 const isReplacedLegacyWidget = (widgetId) =>
   REPLACED_LEGACY_WIDGET_IDS.some((id) => matchesId(widgetId, id));
+// Exact-match check so e.g. `predictive_analytics_hiring_funnel_pre_prod` is
+// excluded but `predictive_analytics_manager_hiring_funnel_pre_prod` is kept.
+const isNonManagerOverviewWidget = (widgetId) =>
+  NON_MANAGER_OVERVIEW_WIDGET_IDS.some((id) => matchesId(widgetId, id));
 
 const ManagerViewContainer = styled.div`
   display: flex;
@@ -207,6 +236,7 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
       (widget) =>
         !isV3Widget(widget.widgetId) &&
         !isReplacedLegacyWidget(widget.widgetId) &&
+        !isNonManagerOverviewWidget(widget.widgetId) &&
         (widget.widgetPosition?.row >= 0 || widget.widgetId?.includes("assignment_end_tracker"))
     );
 
@@ -240,7 +270,7 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
     );
 
     const hiringFunnelWidget = repositionedWidgets.find((w) =>
-      w.widgetId?.includes("hiring_funnel")
+      w.widgetId?.includes("manager_hiring_funnel")
     );
     const redeploymentRadarWidget = repositionedWidgets.find((w) =>
       w.widgetId?.includes("redeployment_radar")

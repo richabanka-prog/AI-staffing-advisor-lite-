@@ -6,6 +6,7 @@ const WIDGET_IDENTIFIER = "predictive_analytics_manager_order_breakdowns";
 const ADDITIONAL_FILTERS = [
   { globalKey: "managerId", localKey: "managerId" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+  { globalKey: "orderBreakdownDimension", localKey: "breakdownBy" },
 ];
 
 export const buildQueryKey = ({ filters }) => {

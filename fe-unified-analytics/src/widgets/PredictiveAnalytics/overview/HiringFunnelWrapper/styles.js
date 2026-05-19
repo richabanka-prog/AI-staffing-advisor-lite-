@@ -79,7 +79,6 @@ export const Body = styled.div`
   flex-direction: column;
   flex: 1;
   padding: 16px 24px 0;
-  gap: 12px;
 `;
 
 export const StatsContainer = styled.div`
@@ -98,9 +97,6 @@ export const Stats = styled.div`
   text-align: left;
   min-width: 0;
 
-  &:first-child {
-    padding-left: 0;
-  }
   &:last-child {
     border-right: none;
   }
