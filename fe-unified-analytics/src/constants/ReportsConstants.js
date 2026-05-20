@@ -602,9 +602,9 @@ export const CRM_DIMENSION_GROUPS = [
   {
     title: "Campaign",
     options: [
-      { name: "Campaign type", key: "Campaign type" },
+      { name: "Channel", key: "Channel" },
       { name: "Campaign name", key: "Campaign name" },
-      { name: "Campaign activated", key: "Campaign activated" },
+      { name: "Campaign status", key: "Campaign status" },
     ],
   },
   {
