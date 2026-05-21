@@ -52,10 +52,34 @@ const LOCATION_SECTION = {
   id: "location",
   label: "Location",
   items: [
-    { id: "branch", label: "Branch", field: "branch", optionsSource: "suggestions:branch", hasSearch: true },
-    { id: "state", label: "State", field: "state", optionsSource: "suggestions:state", hasSearch: true },
-    { id: "region", label: "Region", field: "region", optionsSource: "suggestions:region", hasSearch: true },
-    { id: "city", label: "City", field: "city", optionsSource: "suggestions:city", hasSearch: true },
+    {
+      id: "branch",
+      label: "Branch",
+      field: "branch",
+      optionsSource: "suggestions:branch",
+      hasSearch: true,
+    },
+    {
+      id: "state",
+      label: "State",
+      field: "state",
+      optionsSource: "suggestions:state",
+      hasSearch: true,
+    },
+    {
+      id: "region",
+      label: "Region",
+      field: "region",
+      optionsSource: "suggestions:region",
+      hasSearch: true,
+    },
+    {
+      id: "city",
+      label: "City",
+      field: "city",
+      optionsSource: "suggestions:city",
+      hasSearch: true,
+    },
     { id: "zip", label: "Zip", field: "zip", optionsSource: "suggestions:zip", hasSearch: true },
   ],
 };
