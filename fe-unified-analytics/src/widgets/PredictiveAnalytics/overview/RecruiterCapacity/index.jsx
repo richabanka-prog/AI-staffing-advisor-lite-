@@ -139,9 +139,7 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
 
   const handleRowExternalLinkClick = (row, currentGroupById) => {
     const filterKey = GROUP_BY_FILTER_KEY[currentGroupById];
-    const filterArgs = filterKey
-      ? { [filterKey]: row?.groupByValue }
-      : {};
+    const filterArgs = filterKey ? { [filterKey]: row?.groupByValue } : {};
     navigate(
       buildRecruitersTabUrl({
         baseSearchParams: searchParams,

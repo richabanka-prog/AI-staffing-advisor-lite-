@@ -180,8 +180,7 @@ const Analytics = ({
     }
     const incomingJobCategory = searchParams.get("localJobCategory");
 
-    const hasAny =
-      Object.keys(incomingLocal).length > 0 || !!incomingJobCategory;
+    const hasAny = Object.keys(incomingLocal).length > 0 || !!incomingJobCategory;
     if (!hasAny) {
       seedAppliedRef.current = true;
       return;

@@ -88,13 +88,10 @@ const useBandwidthNavigation = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   return {
-    handleRecruiterAnalytics: () =>
-      navigate(buildOrdersTabUrl({ baseSearchParams: searchParams })),
+    handleRecruiterAnalytics: () => navigate(buildOrdersTabUrl({ baseSearchParams: searchParams })),
     handleAction: (action, recruiterId) => {
       if (action === "insights") {
-        navigate(
-          buildInsightsTabUrl({ baseSearchParams: searchParams, recruiterId })
-        );
+        navigate(buildInsightsTabUrl({ baseSearchParams: searchParams, recruiterId }));
       } else if (action === "external-link") {
         navigate(
           buildOrdersTabUrl({

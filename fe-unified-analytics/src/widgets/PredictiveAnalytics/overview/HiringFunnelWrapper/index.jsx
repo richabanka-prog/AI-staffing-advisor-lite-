@@ -34,7 +34,6 @@ import {
   CUSTOM_OPTIONS_CONTAINER_STYLE,
 } from "./styles";
 
-
 // Base options for recruiter view
 const RECRUITER_GROUP_BY_OPTIONS = [
   { id: "client", value: "Client" },

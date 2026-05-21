@@ -219,9 +219,7 @@ const RecruiterView = ({ selectedPersona, selectedPersonaType }) => {
         </HighlightTarget>
         <HighlightTarget
           ref={registerTarget(SCROLL_TARGETS.YOUR_ORDERS_BY)}
-          data-highlighted={
-            highlightedId === SCROLL_TARGETS.YOUR_ORDERS_BY ? "true" : undefined
-          }
+          data-highlighted={highlightedId === SCROLL_TARGETS.YOUR_ORDERS_BY ? "true" : undefined}
         >
           <YourOrdersByBar
             data={byId[WIDGET_IDS.RECRUITER_ORDERS_BY]}

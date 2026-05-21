@@ -581,9 +581,7 @@ const OrdersView = ({
                     key={`hl-${row[0]?.widgetId}`}
                     ref={registerTarget(SCROLL_TARGETS.ORDERS_BREAKDOWN_TABLE)}
                     data-highlighted={
-                      highlightedId === SCROLL_TARGETS.ORDERS_BREAKDOWN_TABLE
-                        ? "true"
-                        : undefined
+                      highlightedId === SCROLL_TARGETS.ORDERS_BREAKDOWN_TABLE ? "true" : undefined
                     }
                   >
                     {rowContent}

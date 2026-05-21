@@ -5,10 +5,7 @@ import { ArrowRight } from "lucide-react";
 import InfoTooltip from "../../../../ManagerView/components/v3/shared/InfoTooltip";
 import { WorkOutlineIcon } from "../../../../../../../../../components/common/icons";
 import { ColoredIconWrapper } from "../../../../ManagerView/components/v3/PerformanceOverviewV3/styles";
-import {
-  buildOrdersTabUrl,
-  buildRecruitersTabUrl,
-} from "../../../../../redirectHelpers";
+import { buildOrdersTabUrl, buildRecruitersTabUrl } from "../../../../../redirectHelpers";
 import { SCROLL_TARGETS } from "../../../../../../Analytics/scrollTargets";
 
 import {

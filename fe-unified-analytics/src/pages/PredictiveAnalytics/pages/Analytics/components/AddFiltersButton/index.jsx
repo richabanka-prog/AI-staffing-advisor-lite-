@@ -214,9 +214,7 @@ const AddFiltersButton = ({
                   const options = isApplied
                     ? resolveOptionsForItem(item, { suggestions, managers, recruiters })
                     : null;
-                  const currentLabel = isApplied
-                    ? findLabelForValue(options, currentValue)
-                    : null;
+                  const currentLabel = isApplied ? findLabelForValue(options, currentValue) : null;
                   return (
                     <Item key={item.id} type="button" onClick={() => handleItemClick(item)}>
                       <span>
@@ -228,11 +226,7 @@ const AddFiltersButton = ({
                         ) : null}
                       </span>
                       {isApplied ? (
-                        <X
-                          size={14}
-                          color="#94A3B8"
-                          onClick={(e) => handleClearItem(item, e)}
-                        />
+                        <X size={14} color="#94A3B8" onClick={(e) => handleClearItem(item, e)} />
                       ) : (
                         <ChevronRight size={14} color="#94A3B8" />
                       )}
