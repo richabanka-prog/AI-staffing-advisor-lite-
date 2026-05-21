@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 
 import {
@@ -15,6 +16,9 @@ import InfoTooltip from "../shared/InfoTooltip";
 import ChangeIndicator from "../shared/ChangeIndicator";
 import { WorkOutlineIcon, FileUserIcon } from "../../../../../../../../../components/common/icons";
 import { MetricsRow, MetricColumn, MetricHeading, MetricIcon, LabelText } from "./styles";
+
+import { buildRecruitersTabUrl } from "../../../../../redirectHelpers";
+import { SCROLL_TARGETS } from "../../../../../../Analytics/scrollTargets";
 
 // Wrapper that recolors the SVG paths inside a TA Lead icon via CSS override.
 // Original icons ship with hardcoded `fill` attrs; styled-component below overrides them.
@@ -38,11 +42,17 @@ const OverloadedIcon = () => (
   </ColoredIconWrapper>
 );
 
-const handleRedirectToAnalytics = () => {
-  console.log("redirect to analytics page", { source: "performance-overview" });
-};
-
 const PerformanceOverviewV3 = ({ data }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const handleRedirectToAnalytics = () => {
+    navigate(
+      buildRecruitersTabUrl({
+        baseSearchParams: searchParams,
+        highlight: SCROLL_TARGETS.OVERLOADED_RECRUITER_BY,
+      })
+    );
+  };
   const row = data?.[0];
 
   if (!row) {

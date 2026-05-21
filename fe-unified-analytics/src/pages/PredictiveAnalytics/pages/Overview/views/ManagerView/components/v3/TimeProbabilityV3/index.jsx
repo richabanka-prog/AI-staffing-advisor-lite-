@@ -1,4 +1,5 @@
 import React, { useMemo } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 
 import {
@@ -25,6 +26,9 @@ import {
   ChartWrapper,
   ValueBlock,
 } from "./styles";
+
+import { buildOrdersTabUrl } from "../../../../../redirectHelpers";
+import { SCROLL_TARGETS } from "../../../../../../Analytics/scrollTargets";
 
 const ArrowDown = ({ color }) => (
   <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
@@ -74,8 +78,17 @@ const METRIC_TOOLTIPS = {
   },
 };
 
-const handleRedirectToAnalytics = () => {
-  console.log("redirect to analytics page", { source: "time-probability" });
+const useTimeProbabilityRedirect = () => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  return () => {
+    navigate(
+      buildOrdersTabUrl({
+        baseSearchParams: searchParams,
+        highlight: SCROLL_TARGETS.BREAKDOWN_BY,
+      })
+    );
+  };
 };
 
 const renderChange = (change) => {
@@ -96,6 +109,7 @@ const renderChange = (change) => {
 };
 
 const TimeProbabilityV3 = ({ data }) => {
+  const handleRedirectToAnalytics = useTimeProbabilityRedirect();
   const metrics = useMemo(() => {
     if (!data?.length) return [];
     const parsed = parseTrendStatList({ data, config: TIME_PROB_CONFIG });

@@ -1,15 +1,21 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 import { FileUser, Briefcase } from "lucide-react";
 
 import { useFetchWidgetsData } from "../../../../../../../../api/common";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../../../../../stores/global";
+import { useScrollHighlight } from "../../../../../../../../utils/useScrollHighlight";
 
 import KpiTrendCard from "../../../../components/KpiTrendCard";
 import OverloadedRecruiterBy from "../../components/OverloadedRecruiterBy";
 import RecruitersComparisonScatter from "../../components/RecruitersComparisonScatter";
 import RecruiterBandwidthDistribution from "../../components/RecruiterBandwidthDistribution";
 import AllRecruitersInTeamTable from "../../components/AllRecruitersInTeamTable";
+
+import { HighlightTarget } from "../../../../styles";
+import { SCROLL_TARGETS } from "../../../../scrollTargets";
+import { LOCAL_FILTER_PARAMS } from "../../../../../Overview/redirectHelpers";
 
 import { ViewWrapper, RowFlex } from "../../styles";
 import {
@@ -21,13 +27,20 @@ import {
 import AddFiltersButton from "../../../../components/AddFiltersButton";
 import { getFilterSections } from "../../../../components/AddFiltersButton/configs";
 
-const TALeadView = ({ selectedPersona, selectedPersonaType, managers = [] }) => {
+const TALeadView = ({
+  selectedPersona,
+  selectedPersonaType,
+  managers = [],
+  recruiters = [],
+  suggestions = {},
+}) => {
   const { weekStart } = useGlobalDataStore(useShallow((state) => ({ weekStart: state.weekStart })));
 
   const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({ globalFilters: state.globalFilters }))
   );
 
+  const [searchParams, setSearchParams] = useSearchParams();
   const [localFilters, setLocalFilters] = useState({});
 
   const handleFilterChange = useCallback(({ field, value }) => {
@@ -41,6 +54,25 @@ const TALeadView = ({ selectedPersona, selectedPersonaType, managers = [] }) => 
       if (prev[field] === value) return prev;
       return { ...prev, [field]: value };
     });
+  }, []);
+
+  // Seed localFilters from URL params written by Overview-tab CTAs.
+  const seedAppliedRef = useRef(false);
+  useEffect(() => {
+    if (seedAppliedRef.current) return;
+    const incoming = {};
+    Object.entries(LOCAL_FILTER_PARAMS).forEach(([stateKey, paramKey]) => {
+      const v = searchParams.get(paramKey);
+      if (v) incoming[stateKey] = v;
+    });
+    if (Object.keys(incoming).length) {
+      setLocalFilters((prev) => ({ ...prev, ...incoming }));
+      const cleaned = new URLSearchParams(searchParams);
+      Object.values(LOCAL_FILTER_PARAMS).forEach((k) => cleaned.delete(k));
+      setSearchParams(cleaned, { replace: true });
+    }
+    seedAppliedRef.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const filters = useMemo(
@@ -117,11 +149,21 @@ const TALeadView = ({ selectedPersona, selectedPersonaType, managers = [] }) => 
     []
   );
 
+  const isAnyLoading = Object.values(loaders).some(Boolean);
+  const { registerTarget, highlightedId } = useScrollHighlight({ ready: !isAnyLoading });
+
   return (
     <ViewWrapper>
       {filterSections?.length ? (
         <div style={{ display: "flex", alignItems: "center" }}>
-          <AddFiltersButton sections={filterSections} />
+          <AddFiltersButton
+            sections={filterSections}
+            value={localFilters}
+            suggestions={suggestions}
+            managers={managers}
+            recruiters={recruiters}
+            onFilterChange={handleFilterChange}
+          />
         </div>
       ) : null}
       <RowFlex>
@@ -165,42 +207,63 @@ const TALeadView = ({ selectedPersona, selectedPersonaType, managers = [] }) => 
         />
       </RowFlex>
 
-      <RowFlex>
-        <OverloadedRecruiterBy
-          data={byId[WIDGET_IDS.OVERLOADED_BY]}
-          isLoading={loaders[WIDGET_IDS.OVERLOADED_BY]}
-          onFilterChange={handleFilterChange}
-        />
-      </RowFlex>
+      <HighlightTarget
+        ref={registerTarget(SCROLL_TARGETS.OVERLOADED_RECRUITER_BY)}
+        data-highlighted={
+          highlightedId === SCROLL_TARGETS.OVERLOADED_RECRUITER_BY ? "true" : undefined
+        }
+      >
+        <RowFlex>
+          <OverloadedRecruiterBy
+            data={byId[WIDGET_IDS.OVERLOADED_BY]}
+            isLoading={loaders[WIDGET_IDS.OVERLOADED_BY]}
+            onFilterChange={handleFilterChange}
+          />
+        </RowFlex>
+      </HighlightTarget>
 
-      <RowFlex>
-        <RecruitersComparisonScatter
-          data={byId[WIDGET_IDS.RECRUITERS_COMPARISON]}
-          isLoading={loaders[WIDGET_IDS.RECRUITERS_COMPARISON]}
-          presets={["fp_vs_ttf"]}
-          showManagersDropdown
-          managers={managers}
-          selectedManagerId={selectedManagerId}
-          onSelectManager={(id) => handleFilterChange({ field: "managerId", value: id })}
-          singleSeries
-        />
-        <RecruiterBandwidthDistribution
-          data={byId[WIDGET_IDS.RECRUITER_BANDWIDTH_DISTRIBUTION]}
-          isLoading={loaders[WIDGET_IDS.RECRUITER_BANDWIDTH_DISTRIBUTION]}
-          showManagersDropdown
-          managers={managers}
-          selectedManagerId={selectedManagerId}
-          onSelectManager={(id) => handleFilterChange({ field: "managerId", value: id })}
-        />
-      </RowFlex>
+      <HighlightTarget
+        ref={registerTarget(SCROLL_TARGETS.ACTIVE_RECRUITERS_COMPARISON)}
+        data-highlighted={
+          highlightedId === SCROLL_TARGETS.ACTIVE_RECRUITERS_COMPARISON ? "true" : undefined
+        }
+      >
+        <RowFlex>
+          <RecruitersComparisonScatter
+            data={byId[WIDGET_IDS.RECRUITERS_COMPARISON]}
+            isLoading={loaders[WIDGET_IDS.RECRUITERS_COMPARISON]}
+            presets={["fp_vs_ttf"]}
+            showManagersDropdown
+            managers={managers}
+            selectedManagerId={selectedManagerId}
+            onSelectManager={(id) => handleFilterChange({ field: "managerId", value: id })}
+            singleSeries
+          />
+          <RecruiterBandwidthDistribution
+            data={byId[WIDGET_IDS.RECRUITER_BANDWIDTH_DISTRIBUTION]}
+            isLoading={loaders[WIDGET_IDS.RECRUITER_BANDWIDTH_DISTRIBUTION]}
+            showManagersDropdown
+            managers={managers}
+            selectedManagerId={selectedManagerId}
+            onSelectManager={(id) => handleFilterChange({ field: "managerId", value: id })}
+          />
+        </RowFlex>
+      </HighlightTarget>
 
-      <RowFlex>
-        <AllRecruitersInTeamTable
-          widgetId={idMap[WIDGET_IDS.ALL_RECRUITERS_TABLE]}
-          filters={filters}
-          selectedPersonaType={selectedPersonaType}
-        />
-      </RowFlex>
+      <HighlightTarget
+        ref={registerTarget(SCROLL_TARGETS.ALL_RECRUITERS_TABLE)}
+        data-highlighted={
+          highlightedId === SCROLL_TARGETS.ALL_RECRUITERS_TABLE ? "true" : undefined
+        }
+      >
+        <RowFlex>
+          <AllRecruitersInTeamTable
+            widgetId={idMap[WIDGET_IDS.ALL_RECRUITERS_TABLE]}
+            filters={filters}
+            selectedPersonaType={selectedPersonaType}
+          />
+        </RowFlex>
+      </HighlightTarget>
     </ViewWrapper>
   );
 };

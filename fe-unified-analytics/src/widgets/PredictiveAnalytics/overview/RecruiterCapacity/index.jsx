@@ -1,5 +1,8 @@
 import React, { useState, useMemo, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowRight, ExternalLink } from "lucide-react";
+import { buildRecruitersTabUrl } from "../../../../pages/PredictiveAnalytics/pages/Overview/redirectHelpers";
+import { SCROLL_TARGETS } from "../../../../pages/PredictiveAnalytics/pages/Analytics/scrollTargets";
 
 import {
   RecruiterCapacityContainer,
@@ -39,16 +42,13 @@ import Dropdown from "../../../../components/common/Dropdown";
 import Icon from "../../../../components/common/Icon";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
-const handleRecruiterAnalyticsClick = () => {
-  console.log("redirect to analytics page", { source: "recruiter-capacity" });
-};
-
-const handleRowExternalLinkClick = (row) => {
-  console.log("redirect to analytics page", {
-    source: "recruiter-capacity-row",
-    groupBy: row.groupByValue,
-    row,
-  });
+// Map RecruiterCapacity groupBy ids → keys on buildRecruitersTabUrl args.
+// Only client/costCenter/region map to filters per spec; others fall through
+// to a plain redirect (no filter applied).
+const GROUP_BY_FILTER_KEY = {
+  client: "client",
+  costCenter: "costCenter",
+  region: "region",
 };
 
 // Helper function to parse API data
@@ -130,6 +130,27 @@ const getUtilizationColor = (utilization) => {
 };
 
 const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  const handleRecruiterAnalyticsClick = () => {
+    navigate(buildRecruitersTabUrl({ baseSearchParams: searchParams }));
+  };
+
+  const handleRowExternalLinkClick = (row, currentGroupById) => {
+    const filterKey = GROUP_BY_FILTER_KEY[currentGroupById];
+    const filterArgs = filterKey
+      ? { [filterKey]: row?.groupByValue }
+      : {};
+    navigate(
+      buildRecruitersTabUrl({
+        baseSearchParams: searchParams,
+        ...filterArgs,
+        highlight: SCROLL_TARGETS.ALL_RECRUITERS_TABLE,
+      })
+    );
+  };
+
   // Initialize groupBy from filters or default to "client"
   const getInitialGroupBy = () => {
     if (filters?.recruiterCapacityParam) {
@@ -441,7 +462,7 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
             {tableData.map((row, index) => (
               <ActionsCell key={`actions-${row.groupByValue}-${index}`}>
                 <ExternalLinkButton
-                  onClick={() => handleRowExternalLinkClick(row)}
+                  onClick={() => handleRowExternalLinkClick(row, groupBy?.id)}
                   aria-label="Open analytics"
                 >
                   <ExternalLink size={16} strokeWidth={1.75} color="#303F9F" />

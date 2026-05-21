@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   ExternalLink,
   Repeat,
@@ -11,6 +12,11 @@ import { Tooltip, tooltipClasses, Typography } from "@mui/material";
 import { styled as muiStyled } from "@mui/material/styles";
 
 import MagicAiIcon from "../../../../../../../components/MagicAiIcon";
+import {
+  buildOrdersTabUrl,
+  buildWorkforcePlanningUrl,
+  buildInsightsTabUrl,
+} from "../../../../../redirectHelpers";
 import {
   Card,
   Header,
@@ -78,12 +84,29 @@ const InsightsTooltip = muiStyled(({ className, ...props }) => (
   },
 }));
 
-const handleAction = (action, recruiterId) => {
-  console.log(`recruiter action: ${action}`, { recruiter_id: recruiterId });
-};
-
-const handleRecruiterAnalytics = () => {
-  console.log("redirect to analytics page", { source: "recruiter-bandwidth" });
+const useBandwidthNavigation = () => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  return {
+    handleRecruiterAnalytics: () =>
+      navigate(buildOrdersTabUrl({ baseSearchParams: searchParams })),
+    handleAction: (action, recruiterId) => {
+      if (action === "insights") {
+        navigate(
+          buildInsightsTabUrl({ baseSearchParams: searchParams, recruiterId })
+        );
+      } else if (action === "external-link") {
+        navigate(
+          buildOrdersTabUrl({
+            baseSearchParams: searchParams,
+            recruiterIdFilter: recruiterId,
+          })
+        );
+      } else if (action === "reallocation") {
+        navigate(buildWorkforcePlanningUrl({ baseSearchParams: searchParams }));
+      }
+    },
+  };
 };
 
 // Backend ships bandwidth_status in lowercase ("overloaded"); chip color map is keyed by
@@ -103,6 +126,7 @@ const formatName = (recruiter) => {
 };
 
 const RecruiterBandwidthV3 = ({ data, filters, onFilterChange }) => {
+  const { handleRecruiterAnalytics, handleAction } = useBandwidthNavigation();
   const pageNumber = filters?.pageNumber || 1;
   const pageSize = filters?.pageSize || 10;
   const [sortKey, setSortKey] = useState(null);

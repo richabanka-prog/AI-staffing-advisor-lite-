@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -6,6 +7,10 @@ import Chart from "../../../../../../../../components/common/Chart";
 import Dropdown from "../../../../../../../../components/common/Dropdown";
 import SearchBox from "../../../../../../../../components/common/SearchBox";
 import EmptyStateWithSVG from "../../../../../../components/EmptyStateWithSVG";
+import {
+  buildOrdersTabUrl,
+  buildOrdersTabUrlFromBreakdownSegment,
+} from "../../../../redirectHelpers";
 
 import {
   WidgetContainer,
@@ -58,20 +63,23 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
-const handleOrderAnalyticsClick = () => {
-  console.log("redirect to analytics page", { source: "order-performance-breakdown" });
-};
-
-const handleSegmentClick = ({ category, riskLabel, dimensionKey }) => {
-  console.log("redirect to analytics page with filter", {
-    source: "order-performance-breakdown",
-    dimension: dimensionKey,
-    category,
-    riskLabel,
-  });
-};
-
 const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const handleOrderAnalyticsClick = () => {
+    navigate(buildOrdersTabUrl({ baseSearchParams: searchParams }));
+  };
+  const handleSegmentClick = ({ category, riskLabel, dimensionKey }) => {
+    navigate(
+      buildOrdersTabUrlFromBreakdownSegment({
+        baseSearchParams: searchParams,
+        dimensionKey,
+        category,
+        riskLabel,
+      })
+    );
+  };
+
   const [selectedDimension, setSelectedDimension] = useState(DIMENSION_OPTIONS[0]);
   const [selectedMetric, setSelectedMetric] = useState(METRIC_OPTIONS[0]);
   const [searchText, setSearchText] = useState("");

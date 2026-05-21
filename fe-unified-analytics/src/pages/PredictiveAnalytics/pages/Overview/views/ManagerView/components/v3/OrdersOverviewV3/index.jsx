@@ -1,4 +1,5 @@
 import React, { useMemo } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { Tooltip, tooltipClasses } from "@mui/material";
 import { styled as muiStyled } from "@mui/material/styles";
@@ -6,6 +7,9 @@ import { styled as muiStyled } from "@mui/material/styles";
 import { CardContainer, CardHeader, CardTitle, ChevronButton, EmptyState } from "../shared/styles";
 import InfoTooltip from "../shared/InfoTooltip";
 import { Typography } from "@mui/material";
+
+import { buildOrdersTabUrl } from "../../../../../redirectHelpers";
+import { SCROLL_TARGETS } from "../../../../../../Analytics/scrollTargets";
 
 import {
   Subtitle,
@@ -40,6 +44,18 @@ const RISK_LABELS = {
   MEDIUM_RISK: "Medium risk",
   HIGH_RISK: "High risk",
   VERY_HIGH_RISK: "Very high risk",
+};
+
+// BE may ship `risk_group_label` either as an enum ("VERY_LOW_RISK") or in
+// display form ("Very low risk") depending on the widget. Normalize to enum
+// form so RISK_COLORS / RISK_LABELS / RISK_ORDER lookups work.
+const normalizeRiskKey = (raw) => {
+  if (!raw) return null;
+  if (RISK_COLORS[raw]) return raw; // already enum form
+  const matched = Object.entries(RISK_LABELS).find(
+    ([, label]) => label.toLowerCase() === String(raw).toLowerCase()
+  );
+  return matched ? matched[0] : null;
 };
 
 const SegmentTooltip = muiStyled(({ className, ...props }) => (
@@ -108,10 +124,6 @@ const SegmentTooltipBody = ({ group }) => {
   );
 };
 
-const handleRedirectToAnalytics = (riskFilter) => {
-  console.log("redirect to analytics page", { riskFilter });
-};
-
 // Backend ships bandwidth_status in lowercase ("overloaded"); chip color map is keyed by
 // canonical capitalized form ("Overloaded") to mirror BandwidthChip from InsightsRecommendations.
 const capitalizeBandwidth = (status) => {
@@ -120,11 +132,29 @@ const capitalizeBandwidth = (status) => {
 };
 
 const OrdersOverviewV3 = ({ data, title = "Orders overview", showStatus = false }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  const handleRedirectToAnalytics = (riskEnum) => {
+    navigate(
+      buildOrdersTabUrl({
+        baseSearchParams: searchParams,
+        riskEnum,
+        highlight: SCROLL_TARGETS.ORDERS_BREAKDOWN_TABLE,
+      })
+    );
+  };
   const { groups, totalOrders, riskScore, bandwidthStatus } = useMemo(() => {
     if (!data?.length)
       return { groups: [], totalOrders: 0, riskScore: null, bandwidthStatus: null };
 
-    const sorted = [...data].sort(
+    // Normalize the risk label to enum form regardless of BE shape.
+    const normalized = data.map((g) => ({
+      ...g,
+      risk_group_label: normalizeRiskKey(g.risk_group_label),
+    }));
+
+    const sorted = [...normalized].sort(
       (a, b) => RISK_ORDER.indexOf(a.risk_group_label) - RISK_ORDER.indexOf(b.risk_group_label)
     );
     // total_active_orders is repeated on every row — pick the max to be safe

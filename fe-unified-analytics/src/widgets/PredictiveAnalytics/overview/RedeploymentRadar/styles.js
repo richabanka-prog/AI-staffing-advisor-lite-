@@ -24,6 +24,33 @@ export const HeaderSection = styled.div`
   gap: 4px;
 `;
 
+export const HeaderTopRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+`;
+
+export const WorkforcePlannerLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #303f9f;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+`;
+
 export const Title = styled.span`
   color: #1a202c;
   font-size: 16px;
