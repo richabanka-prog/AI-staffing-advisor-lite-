@@ -3,7 +3,15 @@ import { useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { Briefcase, TriangleAlert, Calendar, Target } from "lucide-react";
 
-import { AnalyticsContainer, ContentContainer, EmptyContainer, Row } from "../../styles";
+import {
+  AnalyticsContainer,
+  ContentContainer,
+  EmptyContainer,
+  HighlightTarget,
+  Row,
+} from "../../styles";
+import { SCROLL_TARGETS } from "../../scrollTargets";
+import { useScrollHighlight } from "../../../../../../utils/useScrollHighlight";
 
 import Loader from "../../../../../../components/common/Loader";
 import WidgetLoader from "../../../../../../components/common/WidgetLoader";
@@ -104,6 +112,9 @@ const OrdersView = ({
   handleFilterChange,
   selectedPersonaType,
   selectedPersona,
+  suggestions = {},
+  managers = [],
+  recruiters = [],
 }) => {
   const { hierarchy, products, dashboards, weekStart } = useGlobalDataStore(
     useShallow((state) => ({
@@ -343,6 +354,10 @@ const OrdersView = ({
     [selectedPersonaType]
   );
 
+  const { registerTarget, highlightedId } = useScrollHighlight({
+    ready: !isLoading && !!widgets?.length,
+  });
+
   // Render a single Row 0 widget. KPI tiles use the new KpiTrendCard;
   // everything else falls back to the dispatched widget.Component.
   const renderRow0Widget = (widget) => {
@@ -400,7 +415,14 @@ const OrdersView = ({
       <ContentContainer>
         {filterSections?.length ? (
           <div style={{ display: "flex", alignItems: "center" }}>
-            <AddFiltersButton sections={filterSections} />
+            <AddFiltersButton
+              sections={filterSections}
+              value={localFilters || {}}
+              suggestions={suggestions}
+              managers={managers}
+              recruiters={recruiters}
+              onFilterChange={handleFilterChange}
+            />
           </div>
         ) : null}
         {!isLoading && !!widgets?.length && (
@@ -429,50 +451,69 @@ const OrdersView = ({
               </Row>
             )}
 
-            {/* Rows 1-2 (legacy positions 1 and 2 — typically empty or Breakdown By / Performance Analysis) */}
-            {[...widgets.slice(1, 3)].map((row, index) => (
-              <Row key={row[0]?.widgetId} index={index + 1}>
-                {row.map((widget) =>
-                  loaders[widget.widgetId] ? (
-                    <WidgetLoader
-                      style={{ flex: widget.widgetPosition.width }}
-                      key={widget.widgetId}
-                    />
-                  ) : (
-                    <WidgetSkeleton
-                      style={{ flex: widget.widgetPosition.width }}
-                      key={widget.widgetId}
-                    >
-                      <widget.Component
-                        data={widgetDataMap[widget.widgetId]}
-                        config={getWidgetConfigBasedOnDate(
-                          configs[widget.widgetId],
-                          selectedDate,
-                          clientDateRange
-                        )}
-                        filters={
-                          !!widget?.buildFilterProps
-                            ? widget?.buildFilterProps({
-                                filters: combinedFilters,
-                                config: configs[widget.widgetId],
-                              })
-                            : null
-                        }
-                        onFilterChange={handleFilterChange}
-                        advancedFilters={advancedFilters}
-                        advancedFiltersOptions={advancedFilterOptions}
-                        combinedFilters={combinedFilters}
-                        onOrderClick={onOrderClick}
-                        issueOptions={analyticsIssueOptions}
-                        hideSearch={widget.widgetId?.startsWith(
-                          "predictive_analytics_breakdown_by"
-                        )}
+            {/* Rows 1-2 (legacy positions 1 and 2 — typically Breakdown By / Performance Analysis) */}
+            {[...widgets.slice(1, 3)].map((row, index) => {
+              const isBreakdownBy = row.some((w) =>
+                w.widgetId?.startsWith("predictive_analytics_breakdown_by")
+              );
+              const rowContent = (
+                <Row key={row[0]?.widgetId} index={index + 1}>
+                  {row.map((widget) =>
+                    loaders[widget.widgetId] ? (
+                      <WidgetLoader
+                        style={{ flex: widget.widgetPosition.width }}
+                        key={widget.widgetId}
                       />
-                    </WidgetSkeleton>
-                  )
-                )}
-              </Row>
-            ))}
+                    ) : (
+                      <WidgetSkeleton
+                        style={{ flex: widget.widgetPosition.width }}
+                        key={widget.widgetId}
+                      >
+                        <widget.Component
+                          data={widgetDataMap[widget.widgetId]}
+                          config={getWidgetConfigBasedOnDate(
+                            configs[widget.widgetId],
+                            selectedDate,
+                            clientDateRange
+                          )}
+                          filters={
+                            !!widget?.buildFilterProps
+                              ? widget?.buildFilterProps({
+                                  filters: combinedFilters,
+                                  config: configs[widget.widgetId],
+                                })
+                              : null
+                          }
+                          onFilterChange={handleFilterChange}
+                          advancedFilters={advancedFilters}
+                          advancedFiltersOptions={advancedFilterOptions}
+                          combinedFilters={combinedFilters}
+                          onOrderClick={onOrderClick}
+                          issueOptions={analyticsIssueOptions}
+                          hideSearch={widget.widgetId?.startsWith(
+                            "predictive_analytics_breakdown_by"
+                          )}
+                        />
+                      </WidgetSkeleton>
+                    )
+                  )}
+                </Row>
+              );
+              if (isBreakdownBy) {
+                return (
+                  <HighlightTarget
+                    key={`hl-${row[0]?.widgetId}`}
+                    ref={registerTarget(SCROLL_TARGETS.BREAKDOWN_BY)}
+                    data-highlighted={
+                      highlightedId === SCROLL_TARGETS.BREAKDOWN_BY ? "true" : undefined
+                    }
+                  >
+                    {rowContent}
+                  </HighlightTarget>
+                );
+              }
+              return rowContent;
+            })}
 
             {/* Row 3 — combined Source Performance + Hiring Funnel */}
             {!!widgets[3]?.length && (
@@ -488,48 +529,69 @@ const OrdersView = ({
             )}
 
             {/* Rows 4+ — Orders Breakdown table and anything below */}
-            {[...widgets.slice(4)]?.map((row, index) => (
-              <Row key={row[0]?.widgetId} index={index}>
-                {row.map((widget) =>
-                  loaders[widget.widgetId] ? (
-                    <WidgetLoader
-                      style={{ flex: widget.widgetPosition.width }}
-                      key={widget.widgetId}
-                    />
-                  ) : (
-                    <WidgetSkeleton
-                      style={{ flex: widget.widgetPosition.width }}
-                      key={widget.widgetId}
-                    >
-                      <widget.Component
-                        data={widgetDataMap[widget.widgetId]}
-                        config={getWidgetConfigBasedOnDate(
-                          configs[widget.widgetId],
-                          selectedDate,
-                          clientDateRange
-                        )}
-                        filters={
-                          !!widget?.buildFilterProps
-                            ? widget?.buildFilterProps({
-                                filters: combinedFilters,
-                                config: configs[widget.widgetId],
-                              })
-                            : null
-                        }
-                        onFilterChange={handleFilterChange}
-                        advancedFilters={advancedFilters}
-                        advancedFiltersOptions={advancedFilterOptions}
-                        combinedFilters={combinedFilters}
-                        widgetId={widget.widgetId}
-                        reportsWidgetId={reportsWidgetId}
-                        onOrderClick={onOrderClick}
-                        issueOptions={analyticsIssueOptions}
+            {[...widgets.slice(4)]?.map((row, index) => {
+              const isOrdersBreakdownTable = row.some((w) =>
+                w.widgetId?.startsWith("predictive_analytics_job_performance_table")
+              );
+              const rowContent = (
+                <Row key={row[0]?.widgetId} index={index}>
+                  {row.map((widget) =>
+                    loaders[widget.widgetId] ? (
+                      <WidgetLoader
+                        style={{ flex: widget.widgetPosition.width }}
+                        key={widget.widgetId}
                       />
-                    </WidgetSkeleton>
-                  )
-                )}
-              </Row>
-            ))}
+                    ) : (
+                      <WidgetSkeleton
+                        style={{ flex: widget.widgetPosition.width }}
+                        key={widget.widgetId}
+                      >
+                        <widget.Component
+                          data={widgetDataMap[widget.widgetId]}
+                          config={getWidgetConfigBasedOnDate(
+                            configs[widget.widgetId],
+                            selectedDate,
+                            clientDateRange
+                          )}
+                          filters={
+                            !!widget?.buildFilterProps
+                              ? widget?.buildFilterProps({
+                                  filters: combinedFilters,
+                                  config: configs[widget.widgetId],
+                                })
+                              : null
+                          }
+                          onFilterChange={handleFilterChange}
+                          advancedFilters={advancedFilters}
+                          advancedFiltersOptions={advancedFilterOptions}
+                          combinedFilters={combinedFilters}
+                          widgetId={widget.widgetId}
+                          reportsWidgetId={reportsWidgetId}
+                          onOrderClick={onOrderClick}
+                          issueOptions={analyticsIssueOptions}
+                        />
+                      </WidgetSkeleton>
+                    )
+                  )}
+                </Row>
+              );
+              if (isOrdersBreakdownTable) {
+                return (
+                  <HighlightTarget
+                    key={`hl-${row[0]?.widgetId}`}
+                    ref={registerTarget(SCROLL_TARGETS.ORDERS_BREAKDOWN_TABLE)}
+                    data-highlighted={
+                      highlightedId === SCROLL_TARGETS.ORDERS_BREAKDOWN_TABLE
+                        ? "true"
+                        : undefined
+                    }
+                  >
+                    {rowContent}
+                  </HighlightTarget>
+                );
+              }
+              return rowContent;
+            })}
           </>
         )}
         {isLoading && (

@@ -1,5 +1,7 @@
 import React, { useMemo, useState, useEffect, useRef } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { buildWorkforcePlanningUrl } from "../../../../pages/PredictiveAnalytics/pages/Overview/redirectHelpers";
 
 import Dropdown from "../../../../components/common/Dropdown";
 import DropdownWithSearch from "../../../../components/common/DropdownWithSearch";
@@ -32,9 +34,6 @@ import {
   CUSTOM_OPTIONS_CONTAINER_STYLE,
 } from "./styles";
 
-const handleWorkforcePlannerClick = () => {
-  console.log("redirect to workforce planner", { source: "hiring-funnel" });
-};
 
 // Base options for recruiter view
 const RECRUITER_GROUP_BY_OPTIONS = [
@@ -60,6 +59,11 @@ const MANAGER_GROUP_BY_OPTIONS = [
 // The chart will show labels on left, bars in middle, and stats on right
 
 const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, suggestions }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const handleWorkforcePlannerClick = () => {
+    navigate(buildWorkforcePlanningUrl({ baseSearchParams: searchParams }));
+  };
   // State for Show Backfill checkbox
   const [showBackfill, setShowBackfill] = useState(true);
 

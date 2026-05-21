@@ -1,5 +1,8 @@
 import React from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import { buildRecruitersTabUrl } from "../../../../../redirectHelpers";
+import { SCROLL_TARGETS } from "../../../../../../Analytics/scrollTargets";
 
 import {
   CardContainerBar,
@@ -22,11 +25,17 @@ const ICON_COLOR = "#388E3C";
 const TooltipBody =
   "The total number of job openings that are currently open and active for the recruiter during the selected time period";
 
-const handleRedirectToAnalytics = () => {
-  console.log("redirect to analytics page", { source: "recruiter-overview" });
-};
-
 const RecruiterOverviewCardV3 = ({ data }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const handleRedirectToAnalytics = () => {
+    navigate(
+      buildRecruitersTabUrl({
+        baseSearchParams: searchParams,
+        highlight: SCROLL_TARGETS.ACTIVE_RECRUITERS_COMPARISON,
+      })
+    );
+  };
   const row = data?.[0];
 
   if (!row) {

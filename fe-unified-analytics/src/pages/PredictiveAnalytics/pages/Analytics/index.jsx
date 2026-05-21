@@ -1,5 +1,5 @@
 import { endOfMonth, endOfWeek, parse, startOfMonth, startOfWeek } from "date-fns";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Route, Routes, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 import { User, UserRoundCog } from "lucide-react";
@@ -8,11 +8,15 @@ import { Typography } from "@mui/material";
 import Tab from "../../../../components/common/Tab";
 import Datepicker from "../../../../components/common/Datepicker";
 import AdvancedFilters from "../../components/AdvancedFilters";
+import AddFiltersButton from "./components/AddFiltersButton";
+import { getFilterSections } from "./components/AddFiltersButton/configs";
 import { AnalyticsWrapper, FiltersContainer, SubTabsContainer, SubTabLabel } from "./styles";
 
 import RecruitersView from "./views/RecruitersView";
 import OrdersView from "./views/OrdersView";
 import WorkforcePlanningView from "./views/WorkforcePlanningView";
+
+import { LOCAL_FILTER_PARAMS } from "../Overview/redirectHelpers";
 
 import {
   buildDateRangePayload,
@@ -56,6 +60,7 @@ const Analytics = ({
   selectedPersonaType,
   selectedPersona,
   managers = [],
+  recruiters = [],
 }) => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -143,6 +148,71 @@ const Analytics = ({
     setLocalFilters((lf) => (!lf ? getLocalFilters() : lf));
   }, []);
 
+  // Seed localFilters + advancedFilters from URL params written by Overview-tab
+  // CTAs (LOCAL_FILTER_PARAMS.*). Runs once per param-present; the params are
+  // consumed (cleared from URL) so a refresh doesn't re-apply.
+  const seedAppliedRef = useRef(false);
+  useEffect(() => {
+    if (seedAppliedRef.current) return;
+    if (!Object.keys(suggestions || {}).length && !advancedFilters?.length) {
+      // Wait for suggestions to load so we can translate field labels into
+      // advancedFilters option objects with the right `label` shape.
+    }
+
+    const incomingLocal = {};
+    if (searchParams.get(LOCAL_FILTER_PARAMS.riskGroupLabel)) {
+      incomingLocal.riskGroupLabel = searchParams.get(LOCAL_FILTER_PARAMS.riskGroupLabel);
+    }
+    if (searchParams.get(LOCAL_FILTER_PARAMS.recruiterIdFilter)) {
+      incomingLocal.recruiterIdFilter = searchParams.get(LOCAL_FILTER_PARAMS.recruiterIdFilter);
+    }
+    if (searchParams.get(LOCAL_FILTER_PARAMS.managerIdFilter)) {
+      incomingLocal.managerIdFilter = searchParams.get(LOCAL_FILTER_PARAMS.managerIdFilter);
+    }
+    if (searchParams.get(LOCAL_FILTER_PARAMS.client)) {
+      incomingLocal.client = searchParams.get(LOCAL_FILTER_PARAMS.client);
+    }
+    if (searchParams.get(LOCAL_FILTER_PARAMS.costCenter)) {
+      incomingLocal.costCenter = searchParams.get(LOCAL_FILTER_PARAMS.costCenter);
+    }
+    if (searchParams.get(LOCAL_FILTER_PARAMS.region)) {
+      incomingLocal.region = searchParams.get(LOCAL_FILTER_PARAMS.region);
+    }
+    const incomingJobCategory = searchParams.get("localJobCategory");
+
+    const hasAny =
+      Object.keys(incomingLocal).length > 0 || !!incomingJobCategory;
+    if (!hasAny) {
+      seedAppliedRef.current = true;
+      return;
+    }
+
+    if (Object.keys(incomingLocal).length) {
+      setLocalFilters((lf) => ({ ...(lf || {}), ...incomingLocal }));
+    }
+
+    if (incomingJobCategory) {
+      const next = (advancedFilters || []).filter((f) => f.field !== "jobCategory");
+      next.push({
+        key: "Order category",
+        matcher: "is",
+        value: incomingJobCategory,
+        field: "jobCategory",
+        label: incomingJobCategory.toLowerCase(),
+      });
+      onAdvancedFiltersChange?.(next);
+    }
+
+    // Strip the consumed params so a refresh doesn't re-seed.
+    const cleaned = new URLSearchParams(searchParams);
+    Object.values(LOCAL_FILTER_PARAMS).forEach((k) => cleaned.delete(k));
+    cleaned.delete("localJobCategory");
+    setSearchParams(cleaned, { replace: true });
+
+    seedAppliedRef.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     if (!!globalFilters) {
       const { [GLOBAL_FILTER_KEYS.DATE]: date } = globalFilters;
@@ -215,6 +285,9 @@ const Analytics = ({
     handleFilterChange,
     selectedPersonaType,
     selectedPersona,
+    suggestions: allSuggestions,
+    managers,
+    recruiters,
   };
 
   const recruitersViewProps = {
@@ -227,7 +300,9 @@ const Analytics = ({
     handleFilterChange,
     selectedPersonaType,
     selectedPersona,
+    suggestions: allSuggestions,
     managers,
+    recruiters,
   };
 
   return (
@@ -261,6 +336,7 @@ const Analytics = ({
             navigate({ pathname: item.value, search: params });
           }}
           tabOptionStyle={(props) => `
+            padding: 12px;
             border-bottom: ${props.active ? "2px solid #283593" : "2px solid transparent"};
             &:hover {
               border-bottom: ${props.active ? "2px solid #283593" : "2px solid transparent"};

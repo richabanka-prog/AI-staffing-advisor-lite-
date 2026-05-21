@@ -75,3 +75,15 @@ export const Row = styled.div`
     height: ${(props) => (props.$compact ? "auto" : "100%")};
   }
 `;
+
+export const HighlightTarget = styled.div`
+  width: 100%;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  transition: border-color 0.4s ease;
+  scroll-margin-top: 1rem;
+
+  &[data-highlighted="true"] {
+    border-color: #303f9f;
+  }
+`;

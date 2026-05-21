@@ -556,6 +556,7 @@ const PredictiveAnalytics = () => {
                         selectedPersonaType={selectedPersonaType}
                         selectedPersona={selectedPersona}
                         managers={managers}
+                        recruiters={recruiters}
                         onAdvancedFiltersChange={(filters) => {
                           setAnalyticsAdvancedFilters(filters);
                           Mixpanel?.trackEvent?.("PA Filters Applied", {

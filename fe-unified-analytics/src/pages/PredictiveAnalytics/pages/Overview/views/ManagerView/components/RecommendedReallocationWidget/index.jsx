@@ -1,9 +1,11 @@
 import React, { useMemo } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowRight, ArrowLeftRight } from "lucide-react";
 import { Typography } from "@mui/material";
 
 import Icon from "../../../../../../../../components/common/Icon";
 import MagicAiIcon from "../../../../../../components/MagicAiIcon";
+import { buildWorkforcePlanningUrl } from "../../../../redirectHelpers";
 
 import {
   WidgetContainer,
@@ -66,11 +68,13 @@ const findNumberAndTextFromString = (string) => {
   return { number, text };
 };
 
-const handleWorkforcePlannerClick = () => {
-  console.log("redirect to workforce planner", { source: "recommended-reallocations" });
-};
-
 const RecommendedReallocationWidget = ({ data }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const handleWorkforcePlannerClick = () => {
+    navigate(buildWorkforcePlanningUrl({ baseSearchParams: searchParams }));
+  };
+
   const recommendations = useMemo(() => {
     try {
       if (!data || !data.length) return [];

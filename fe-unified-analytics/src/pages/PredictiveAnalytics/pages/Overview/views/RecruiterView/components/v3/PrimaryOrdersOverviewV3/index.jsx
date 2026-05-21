@@ -1,9 +1,15 @@
 import React from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 import InfoTooltip from "../../../../ManagerView/components/v3/shared/InfoTooltip";
 import { WorkOutlineIcon } from "../../../../../../../../../components/common/icons";
 import { ColoredIconWrapper } from "../../../../ManagerView/components/v3/PerformanceOverviewV3/styles";
+import {
+  buildOrdersTabUrl,
+  buildRecruitersTabUrl,
+} from "../../../../../redirectHelpers";
+import { SCROLL_TARGETS } from "../../../../../../Analytics/scrollTargets";
 
 import {
   BarContainer,
@@ -21,19 +27,25 @@ const PRIMARY_CLIENT_TOOLTIP =
 const PRIMARY_CATEGORY_TOOLTIP =
   "The total number of job openings that are currently open and active for the recruiter during the selected time period";
 
-const handleClientClick = (client) => {
-  console.log("redirect to analytics page", { filter: { client } });
-};
-
-const handleCategoryClick = (category) => {
-  console.log("redirect to analytics page", { filter: { jobCategory: category } });
-};
-
-const handleBenchmarkAnalyticsClick = () => {
-  console.log("redirect to analytics page", { source: "primary-overview-benchmark" });
-};
-
 const PrimaryOrdersOverviewV3 = ({ data }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  const handleClientClick = (client) => {
+    navigate(buildOrdersTabUrl({ baseSearchParams: searchParams, client }));
+  };
+  const handleCategoryClick = (category) => {
+    navigate(buildOrdersTabUrl({ baseSearchParams: searchParams, jobCategory: category }));
+  };
+  const handleBenchmarkAnalyticsClick = () => {
+    navigate(
+      buildRecruitersTabUrl({
+        baseSearchParams: searchParams,
+        highlight: SCROLL_TARGETS.YOUR_ORDERS_BY,
+      })
+    );
+  };
+
   const row = data?.[0];
 
   if (!row) return null;
