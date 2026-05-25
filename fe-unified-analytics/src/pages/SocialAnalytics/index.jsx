@@ -316,8 +316,8 @@ const SocialAnalytics = () => {
           entityType={
             getSelectedEntityName(hierarchy, globalFilters, SOCIAL_ANALYTICS_IDENTIFIERS).type
           }
+          filters={combinedFilters}
           filtersDisabled={Object.values(loaders).some(Boolean)}
-          showSaveSchedule={false}
         />
       </HeaderContainer>
       <FiltersContainer>
