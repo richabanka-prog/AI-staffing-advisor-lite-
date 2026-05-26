@@ -64,8 +64,61 @@ const buildOptions = ({ rows, preset, singleSeries, teamLabel, otherLabel }) => 
     return this.value;
   };
 
+  // Draw the two shaded quadrants (green top-left = "Top performer", pink
+  // bottom-right = "Needs improvement") as SVG rects clipped to the plot area.
+  // Highcharts plotBands span a full axis, so a true quadrant needs custom rects.
+  const drawQuadrants = function () {
+    const chart = this;
+    if (chart.__quadrants) chart.__quadrants.forEach((el) => el.destroy?.());
+    const xAxis = chart.xAxis[0];
+    const yAxis = chart.yAxis[0];
+    const plotLeft = chart.plotLeft;
+    const plotTop = chart.plotTop;
+    const plotRight = plotLeft + chart.plotWidth;
+    const plotBottom = plotTop + chart.plotHeight;
+    const xMidPx = xAxis.toPixels(xMid);
+    const yMidPx = yAxis.toPixels(yMid);
+    const r = chart.renderer;
+    const els = [];
+    // Top-left quadrant — green.
+    els.push(
+      r
+        .rect(plotLeft, plotTop, Math.max(0, xMidPx - plotLeft), Math.max(0, yMidPx - plotTop))
+        .attr({ fill: "rgba(34, 197, 94, 0.06)", zIndex: 0 })
+        .add()
+    );
+    // Bottom-right quadrant — pink.
+    els.push(
+      r
+        .rect(xMidPx, yMidPx, Math.max(0, plotRight - xMidPx), Math.max(0, plotBottom - yMidPx))
+        .attr({ fill: "rgba(248, 113, 113, 0.06)", zIndex: 0 })
+        .add()
+    );
+    // Corner labels.
+    els.push(
+      r
+        .text("Top performer", plotLeft + 10, plotTop + 18)
+        .css({ color: "#16A34A", fontSize: "11px", fontWeight: "500" })
+        .attr({ zIndex: 1 })
+        .add()
+    );
+    const niText = r
+      .text("Needs improvement", 0, plotBottom - 10)
+      .css({ color: "#DC2626", fontSize: "11px", fontWeight: "500" })
+      .attr({ zIndex: 1 })
+      .add();
+    niText.attr({ x: plotRight - (niText.getBBox().width || 0) - 10 });
+    els.push(niText);
+    chart.__quadrants = els;
+  };
+
   return {
-    chart: { type: "scatter", height: 360, zoomType: "xy" },
+    chart: {
+      type: "scatter",
+      height: 360,
+      zoomType: "xy",
+      events: { render: drawQuadrants },
+    },
     credits: { enabled: false },
     title: { text: "" },
     legend: { enabled: false },
@@ -76,34 +129,6 @@ const buildOptions = ({ rows, preset, singleSeries, teamLabel, otherLabel }) => 
       lineColor: "#E2E8F0",
       labels: { style: { color: "#64748B", fontSize: "11px" } },
       plotLines: [{ color: "#CBD5E0", width: 1, value: xMid, dashStyle: "Dash", zIndex: 2 }],
-      plotBands: [
-        {
-          from: 0,
-          to: xMid,
-          color: "rgba(34, 197, 94, 0.05)",
-          label: {
-            text: "Top performer",
-            align: "left",
-            verticalAlign: "top",
-            x: 10,
-            y: 20,
-            style: { color: "#16A34A", fontSize: "11px", fontWeight: "500" },
-          },
-        },
-        {
-          from: xMid,
-          to: Math.max(...xs, 1) * 1.05,
-          color: "rgba(248, 113, 113, 0.05)",
-          label: {
-            text: "Needs improvement",
-            align: "right",
-            verticalAlign: "bottom",
-            x: -10,
-            y: -10,
-            style: { color: "#DC2626", fontSize: "11px", fontWeight: "500" },
-          },
-        },
-      ],
     },
     yAxis: {
       title: { text: preset.yLabel, style: { color: "#64748B", fontSize: "11px" } },
@@ -113,10 +138,32 @@ const buildOptions = ({ rows, preset, singleSeries, teamLabel, otherLabel }) => 
     },
     tooltip: {
       useHTML: true,
+      backgroundColor: "#ffffff",
+      borderColor: "#E2E8F0",
+      borderRadius: 8,
+      borderWidth: 1,
+      shadow: false,
+      padding: 0,
       formatter: function () {
         const yDisplay =
-          preset.yFormat === "percent" ? `${(this.y * 100).toFixed(1)}%` : this.y.toFixed(1);
-        return `<div style="font-family:SF Pro Text;font-size:12px;"><b>${this.point.name}</b><br/>${preset.xLabel}: ${this.x.toFixed(0)}<br/>${preset.yLabel}: ${yDisplay}</div>`;
+          preset.yFormat === "percent" ? `${Math.round(this.y * 100)}%` : this.y.toFixed(1);
+        const xDisplay = this.x.toFixed(0);
+        const color = this.series.color;
+        const isSelf = this.point.isSelf || this.series.name === "You";
+        const name = `${this.point.name || "—"}${isSelf ? "(You)" : ""}`;
+        return `
+          <div style="font-family:'SF Pro Text',sans-serif;font-size:12px;color:#1A202C;padding:10px 12px;min-width:160px;">
+            <div style="display:flex;align-items:center;gap:6px;font-weight:600;margin-bottom:8px;">
+              <span style="width:10px;height:10px;border-radius:2px;background:${color};display:inline-block;"></span>
+              <span>${name}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:16px;color:#475569;margin-bottom:2px;">
+              <span>${preset.yLabel}</span><span style="color:#1A202C;font-weight:600;">${yDisplay}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:16px;color:#475569;">
+              <span>${preset.xLabel}</span><span style="color:#1A202C;font-weight:600;">${xDisplay}</span>
+            </div>
+          </div>`;
       },
     },
     plotOptions: {
@@ -145,8 +192,8 @@ const RecruitersComparisonScatter = ({
   selectedManagerId,
   onSelectManager,
   singleSeries = false,
-  teamLegendLabel = "My team",
-  otherLegendLabel = "Other recruiters",
+  teamLegendLabel = "You",
+  otherLegendLabel = "Recruiters",
 }) => {
   const [presetKey, setPresetKey] = useState(presets[0]);
   const preset = AXIS_PRESETS[presetKey] || AXIS_PRESETS.fp_vs_ttf;

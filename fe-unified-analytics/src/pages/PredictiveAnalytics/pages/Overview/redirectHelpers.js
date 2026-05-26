@@ -32,12 +32,27 @@ export const LOCAL_FILTER_PARAMS = {
   client: "localClient",
   costCenter: "localCostCenter",
   region: "localRegion",
+  // Recruiter Capacity By groupBy dimensions (Recruiters sub-tab redirect).
+  team: "localTeam",
+  jobCategory: "localJobCategory",
+  jobType: "localJobType",
+  branch: "localBranch",
+  // Orders "Breakdown by" metric preset (e.g. "fill_probability"), seeded from the
+  // Overview Time & Probability chevron redirect.
+  breakdownValue: "localBreakdownValue",
 };
 
 export const SUB_TABS = {
   ORDERS: "orders",
   RECRUITERS: "recruiters",
   WORKFORCE_PLANNING: "workforce-planning",
+};
+
+// Workforce Planning recruiter-orders table tab preselect (reallocation | redeployment).
+export const WFP_TABLE_TAB_PARAM = "wfpTableTab";
+export const WFP_TABLE_TABS = {
+  REALLOCATION: "reallocation",
+  REDEPLOYMENT: "redeployment",
 };
 
 // Map dimensions used in Overview-tab segment widgets to Analytics-tab filter keys.
@@ -93,7 +108,9 @@ export const buildOrdersTabUrl = ({
   client,
   jobCategory,
   costCenter,
+  region,
   recruiterIdFilter,
+  breakdownValue,
   highlight,
 } = {}) => {
   const resolvedRiskLabel = riskLabel || (riskEnum ? RISK_ENUM_TO_LABEL[riskEnum] : null);
@@ -105,6 +122,8 @@ export const buildOrdersTabUrl = ({
       [LOCAL_FILTER_PARAMS.recruiterIdFilter]: recruiterIdFilter,
       [LOCAL_FILTER_PARAMS.client]: client,
       [LOCAL_FILTER_PARAMS.costCenter]: costCenter,
+      [LOCAL_FILTER_PARAMS.region]: region,
+      [LOCAL_FILTER_PARAMS.breakdownValue]: breakdownValue,
       // jobCategory uses its own param so the Orders view's seeder can route it
       // through the existing advancedFilters reducer (analytics tab consumes it).
       localJobCategory: jobCategory,
@@ -146,6 +165,10 @@ export const buildRecruitersTabUrl = ({
   client,
   costCenter,
   region,
+  team,
+  jobCategory,
+  jobType,
+  branch,
   highlight,
 } = {}) => {
   return buildAnalyticsUrl({
@@ -157,13 +180,38 @@ export const buildRecruitersTabUrl = ({
       [LOCAL_FILTER_PARAMS.client]: client,
       [LOCAL_FILTER_PARAMS.costCenter]: costCenter,
       [LOCAL_FILTER_PARAMS.region]: region,
+      [LOCAL_FILTER_PARAMS.team]: team,
+      [LOCAL_FILTER_PARAMS.jobCategory]: jobCategory,
+      [LOCAL_FILTER_PARAMS.jobType]: jobType,
+      [LOCAL_FILTER_PARAMS.branch]: branch,
       [HIGHLIGHT_PARAM]: highlight,
     },
   });
 };
 
-export const buildWorkforcePlanningUrl = ({ baseSearchParams } = {}) =>
-  buildAnalyticsUrl({ subTab: SUB_TABS.WORKFORCE_PLANNING, baseSearchParams });
+/**
+ * Build a navigate() target for the Workforce Planning (or "Scenario Planning" for
+ * recruiter persona) sub-tab.
+ *
+ *  - recruiterIdFilter: scopes the recruiter-orders table by recruiter id
+ *  - tableTab: preselect the recruiter-orders table tab (reallocation | redeployment)
+ *  - highlight: SCROLL_TARGETS.* value to scroll+pulse a section
+ */
+export const buildWorkforcePlanningUrl = ({
+  baseSearchParams,
+  recruiterIdFilter,
+  tableTab,
+  highlight,
+} = {}) =>
+  buildAnalyticsUrl({
+    subTab: SUB_TABS.WORKFORCE_PLANNING,
+    baseSearchParams,
+    paramsToSet: {
+      [LOCAL_FILTER_PARAMS.recruiterIdFilter]: recruiterIdFilter,
+      [WFP_TABLE_TAB_PARAM]: tableTab,
+      [HIGHLIGHT_PARAM]: highlight,
+    },
+  });
 
 /**
  * Build a navigate() target for the Insights & Recommendations tab,

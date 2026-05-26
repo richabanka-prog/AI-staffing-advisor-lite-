@@ -89,13 +89,17 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
   const [selectedMetric, setSelectedMetric] = useState(METRIC_OPTIONS[0]);
   const [searchText, setSearchText] = useState("");
 
-  // Seed the global filter with the default dimension on first render so the
-  // initial API request includes `breakdownBy` (matching what a user-driven
-  // change would send).
+  // Seed the global filters with the default dimension AND metric on first render so the
+  // initial API request includes both `breakdownBy` and `breakdownValueParam` (the BE
+  // requires both; sending dimension alone returned a 400).
   useEffect(() => {
     if (!onFilterChange) return;
-    if (filters?.orderBreakdownDimension) return;
-    onFilterChange({ field: "orderBreakdownDimension", value: selectedDimension.key });
+    if (!filters?.orderBreakdownDimension) {
+      onFilterChange({ field: "orderBreakdownDimension", value: selectedDimension.key });
+    }
+    if (!filters?.orderBreakdownValue) {
+      onFilterChange({ field: "orderBreakdownValue", value: selectedMetric.key });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -106,6 +110,13 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
     setSelectedDimension(option);
     if (onFilterChange) {
       onFilterChange({ field: "orderBreakdownDimension", value: option.key });
+    }
+  };
+
+  const handleMetricChange = (option) => {
+    setSelectedMetric(option);
+    if (onFilterChange) {
+      onFilterChange({ field: "orderBreakdownValue", value: option.key });
     }
   };
 
@@ -294,7 +305,7 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
               valueKey="display"
               options={METRIC_OPTIONS}
               selected={selectedMetric}
-              onChange={(option) => setSelectedMetric(option)}
+              onChange={handleMetricChange}
               customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
             />
           </Controls>

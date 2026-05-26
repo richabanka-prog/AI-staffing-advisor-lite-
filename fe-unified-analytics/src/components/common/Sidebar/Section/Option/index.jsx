@@ -17,6 +17,8 @@ import Tooltip from "../../../Tooltip";
 const Option = ({
   icon,
   hoverIcon,
+  iconSrc,
+  activeIconSrc,
   text,
   active = false,
   expandable = false,
@@ -27,6 +29,10 @@ const Option = ({
   onClick,
 }) => {
   const [isHovering, toggleHovering] = useState(false);
+
+  // When an imported-asset src is supplied (e.g. the PA product entry's bundled
+  // SVGs) render it directly; otherwise fall back to the CDN icon-name resolver.
+  const resolvedSrc = active ? activeIconSrc || iconSrc : iconSrc;
 
   return (
     <OptionContainer
@@ -41,7 +47,11 @@ const Option = ({
       }}
     >
       <Tooltip text={!isExpanded ? text : ""} position="right">
-        <Icon name={active ? hoverIcon : icon} alt={icon} height="18" width="18" />
+        {resolvedSrc ? (
+          <img src={resolvedSrc} alt={text} height="18" width="18" />
+        ) : (
+          <Icon name={active ? hoverIcon : icon} alt={icon} height="18" width="18" />
+        )}
         {isExpanded && (
           <TextContainer>
             <Text active={active}>{text}</Text>

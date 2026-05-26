@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, Repeat, Search, Sparkles } from "lucide-react";
 import { useShallow } from "zustand/react/shallow";
+
+import { WFP_TABLE_TAB_PARAM, WFP_TABLE_TABS } from "../../../Overview/redirectHelpers";
+import { SCROLL_TARGETS } from "../../scrollTargets";
+import { useScrollHighlight } from "../../../../../../utils/useScrollHighlight";
+import { HighlightTarget } from "../../styles";
 
 import Chart from "../../../../../../components/common/Chart";
 import AddFiltersButton from "../../components/AddFiltersButton";
@@ -248,7 +254,30 @@ const WorkforcePlanningView = ({
 
   // --- Manager Recruiter-orders table -----------------------------------------------
   const showRecruiterTable = selectedPersonaType === "manager";
-  const [activeTab, setActiveTab] = useState("reallocation");
+
+  // Preselect the table tab from the ?wfpTableTab= param written by the Overview
+  // Reallocation / Redeployment "Workforce planner →" CTAs (consumed once on mount).
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialTableTab =
+    searchParams.get(WFP_TABLE_TAB_PARAM) === WFP_TABLE_TABS.REDEPLOYMENT
+      ? WFP_TABLE_TABS.REDEPLOYMENT
+      : WFP_TABLE_TABS.REALLOCATION;
+  const [activeTab, setActiveTab] = useState(initialTableTab);
+  const wfpTabSeededRef = useRef(false);
+  useEffect(() => {
+    if (wfpTabSeededRef.current) return;
+    if (searchParams.get(WFP_TABLE_TAB_PARAM)) {
+      const cleaned = new URLSearchParams(searchParams);
+      cleaned.delete(WFP_TABLE_TAB_PARAM);
+      setSearchParams(cleaned, { replace: true });
+    }
+    wfpTabSeededRef.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Scroll + pulse the recruiter-orders table when redirected with the matching highlight.
+  const { registerTarget, highlightedId } = useScrollHighlight({ ready: showRecruiterTable });
+
   const [recruiterType, setRecruiterType] = useState(RECRUITER_TYPE_OPTIONS[0].value);
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
@@ -281,8 +310,11 @@ const WorkforcePlanningView = ({
       pageNumber: page,
       pageSize,
       managerId: personaPayload.manager_id,
+      // Recruiter scope from a "Reallocation"/"open recruiter" redirect (seeded via
+      // localFilters.recruiterIdFilter → personaPayload.recruiter_id).
+      recruiterId: personaPayload.recruiter_id,
     }),
-    [globalFilters, search, page, pageSize, personaPayload.manager_id]
+    [globalFilters, search, page, pageSize, personaPayload.manager_id, personaPayload.recruiter_id]
   );
 
   const tableQuery = useFetchWidgetData({
@@ -440,196 +472,203 @@ const WorkforcePlanningView = ({
 
       {/* Recruiter orders table (manager persona only) */}
       {showRecruiterTable && (
-        <Card>
-          <TableHeaderRow>
-            <TableTitle>Recruiter orders</TableTitle>
-            <Pills>
-              <Pill
-                $active={activeTab === "reallocation"}
-                onClick={() => setActiveTab("reallocation")}
-              >
-                Reallocation
-                {activeTab === "reallocation" && totalCount ? `(${totalCount})` : ""}
-              </Pill>
-              <Pill
-                $active={activeTab === "redeployment"}
-                onClick={() => setActiveTab("redeployment")}
-              >
-                Redeployment
-                {activeTab === "redeployment" && totalCount ? `(${totalCount})` : ""}
-              </Pill>
-            </Pills>
-          </TableHeaderRow>
+        <HighlightTarget
+          ref={registerTarget(SCROLL_TARGETS.WORKFORCE_RECRUITER_TABLE)}
+          data-highlighted={
+            highlightedId === SCROLL_TARGETS.WORKFORCE_RECRUITER_TABLE ? "true" : undefined
+          }
+        >
+          <Card>
+            <TableHeaderRow>
+              <TableTitle>Recruiter orders</TableTitle>
+              <Pills>
+                <Pill
+                  $active={activeTab === "reallocation"}
+                  onClick={() => setActiveTab("reallocation")}
+                >
+                  Reallocation
+                  {activeTab === "reallocation" && totalCount ? `(${totalCount})` : ""}
+                </Pill>
+                <Pill
+                  $active={activeTab === "redeployment"}
+                  onClick={() => setActiveTab("redeployment")}
+                >
+                  Redeployment
+                  {activeTab === "redeployment" && totalCount ? `(${totalCount})` : ""}
+                </Pill>
+              </Pills>
+            </TableHeaderRow>
 
-          <TableHeaderRow>
-            <Dropdown value={recruiterType} onChange={(e) => setRecruiterType(e.target.value)}>
-              {RECRUITER_TYPE_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
-                </option>
-              ))}
-            </Dropdown>
-            <SearchBox>
-              <Search size={14} color="#94A3B8" />
-              <SearchInput
-                placeholder="Search by recruiter name, order, order ID..."
-                value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
-              />
-            </SearchBox>
-          </TableHeaderRow>
+            <TableHeaderRow>
+              <Dropdown value={recruiterType} onChange={(e) => setRecruiterType(e.target.value)}>
+                {RECRUITER_TYPE_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </Dropdown>
+              <SearchBox>
+                <Search size={14} color="#94A3B8" />
+                <SearchInput
+                  placeholder="Search by recruiter name, order, order ID..."
+                  value={searchInput}
+                  onChange={(e) => setSearchInput(e.target.value)}
+                />
+              </SearchBox>
+            </TableHeaderRow>
 
-          <TableScroll>
-            {activeTab === "reallocation" ? (
-              <Table>
-                <thead>
-                  <tr>
-                    <Th>Assigned recruiter</Th>
-                    <Th>Reallocation suggestion</Th>
-                    <Th>Order</Th>
-                    <Th>Client</Th>
-                    <Th>Days Open</Th>
-                    <Th>Bandwidth change</Th>
-                    <Th>Reason</Th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {tableLoading ? (
+            <TableScroll>
+              {activeTab === "reallocation" ? (
+                <Table>
+                  <thead>
                     <tr>
-                      <Td colSpan={7}>Loading…</Td>
+                      <Th>Assigned recruiter</Th>
+                      <Th>Reallocation suggestion</Th>
+                      <Th>Order</Th>
+                      <Th>Client</Th>
+                      <Th>Days Open</Th>
+                      <Th>Bandwidth change</Th>
+                      <Th>Reason</Th>
                     </tr>
-                  ) : tableRows.length ? (
-                    tableRows.map((r, idx) => (
-                      <tr key={`${r.order_id}-${idx}`}>
-                        <Td>
-                          <RecruiterCell>
-                            <Avatar>{initialsFromName(r.assigned_recruiter_name)}</Avatar>
-                            {formatName(r.assigned_recruiter_name)}
-                          </RecruiterCell>
-                        </Td>
-                        <Td>
-                          <SuggestionCell>
-                            <Repeat size={14} strokeWidth={1.75} />
-                            <Avatar>{initialsFromName(r.suggested_recruiter_name)}</Avatar>
-                            {formatName(r.suggested_recruiter_name)}
-                          </SuggestionCell>
-                        </Td>
-                        <Td>
-                          <div style={{ fontWeight: 500, color: "#303F9F" }}>
-                            {r.order_category}
-                          </div>
-                          <div style={{ fontSize: 11, color: "#94A3B8" }}>{r.order_id}</div>
-                        </Td>
-                        <Td>{r.client}</Td>
-                        <Td>{r.days_open}d</Td>
-                        <Td>
-                          <BandwidthChangeCell>
-                            <BandwidthChip $status={r.current_bandwidth_status}>
-                              {r.current_bandwidth_status}
-                            </BandwidthChip>
-                            <ArrowRight size={12} color="#94A3B8" />
-                            <BandwidthChip $status={r.projected_bandwidth_status}>
-                              {r.projected_bandwidth_status}
-                            </BandwidthChip>
-                          </BandwidthChangeCell>
-                        </Td>
-                        <Td>{r.reason}</Td>
+                  </thead>
+                  <tbody>
+                    {tableLoading ? (
+                      <tr>
+                        <Td colSpan={7}>Loading…</Td>
                       </tr>
-                    ))
-                  ) : (
-                    <tr>
-                      <Td colSpan={7}>No reallocation recommendations</Td>
-                    </tr>
-                  )}
-                </tbody>
-              </Table>
-            ) : (
-              <Table>
-                <thead>
-                  <tr>
-                    <Th>Assigned recruiter</Th>
-                    <Th>Redeployment suggestion</Th>
-                    <Th>Candidate</Th>
-                    <Th>Remaining days</Th>
-                    <Th>Current order</Th>
-                    <Th>Suggested order</Th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {tableLoading ? (
-                    <tr>
-                      <Td colSpan={6}>Loading…</Td>
-                    </tr>
-                  ) : tableRows.length ? (
-                    tableRows.map((r, idx) => (
-                      <tr key={`${r.candidate_name}-${idx}`}>
-                        <Td>
-                          <RecruiterCell>
-                            <Avatar>{initialsFromName(r.assigned_recruiter_name)}</Avatar>
-                            {formatName(r.assigned_recruiter_name)}
-                          </RecruiterCell>
-                        </Td>
-                        <Td>
-                          <SuggestionCell>
-                            <Repeat size={14} strokeWidth={1.75} />
-                            <Avatar>{initialsFromName(r.suggested_recruiter_name)}</Avatar>
-                            {formatName(r.suggested_recruiter_name)}
-                          </SuggestionCell>
-                        </Td>
-                        <Td>{formatName(r.candidate_name)}</Td>
-                        <Td>{r.remaining_days}d</Td>
-                        <Td>
-                          <div style={{ fontWeight: 500 }}>{r.current_order_category}</div>
-                          <div style={{ fontSize: 11, color: "#94A3B8" }}>
-                            {r.current_client_name}
-                          </div>
-                        </Td>
-                        <Td>
-                          <div style={{ fontWeight: 500, color: "#303F9F" }}>
-                            {r.suggested_order_category}
-                          </div>
-                          <div style={{ fontSize: 11, color: "#94A3B8" }}>
-                            {r.suggested_client_name}
-                          </div>
-                        </Td>
+                    ) : tableRows.length ? (
+                      tableRows.map((r, idx) => (
+                        <tr key={`${r.order_id}-${idx}`}>
+                          <Td>
+                            <RecruiterCell>
+                              <Avatar>{initialsFromName(r.assigned_recruiter_name)}</Avatar>
+                              {formatName(r.assigned_recruiter_name)}
+                            </RecruiterCell>
+                          </Td>
+                          <Td>
+                            <SuggestionCell>
+                              <Repeat size={14} strokeWidth={1.75} />
+                              <Avatar>{initialsFromName(r.suggested_recruiter_name)}</Avatar>
+                              {formatName(r.suggested_recruiter_name)}
+                            </SuggestionCell>
+                          </Td>
+                          <Td>
+                            <div style={{ fontWeight: 500, color: "#303F9F" }}>
+                              {r.order_category}
+                            </div>
+                            <div style={{ fontSize: 11, color: "#94A3B8" }}>{r.order_id}</div>
+                          </Td>
+                          <Td>{r.client}</Td>
+                          <Td>{r.days_open}d</Td>
+                          <Td>
+                            <BandwidthChangeCell>
+                              <BandwidthChip $status={r.current_bandwidth_status}>
+                                {r.current_bandwidth_status}
+                              </BandwidthChip>
+                              <ArrowRight size={12} color="#94A3B8" />
+                              <BandwidthChip $status={r.projected_bandwidth_status}>
+                                {r.projected_bandwidth_status}
+                              </BandwidthChip>
+                            </BandwidthChangeCell>
+                          </Td>
+                          <Td>{r.reason}</Td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <Td colSpan={7}>No reallocation recommendations</Td>
                       </tr>
-                    ))
-                  ) : (
+                    )}
+                  </tbody>
+                </Table>
+              ) : (
+                <Table>
+                  <thead>
                     <tr>
-                      <Td colSpan={6}>No redeployment recommendations</Td>
+                      <Th>Assigned recruiter</Th>
+                      <Th>Redeployment suggestion</Th>
+                      <Th>Candidate</Th>
+                      <Th>Remaining days</Th>
+                      <Th>Current order</Th>
+                      <Th>Suggested order</Th>
                     </tr>
-                  )}
-                </tbody>
-              </Table>
-            )}
-          </TableScroll>
+                  </thead>
+                  <tbody>
+                    {tableLoading ? (
+                      <tr>
+                        <Td colSpan={6}>Loading…</Td>
+                      </tr>
+                    ) : tableRows.length ? (
+                      tableRows.map((r, idx) => (
+                        <tr key={`${r.candidate_name}-${idx}`}>
+                          <Td>
+                            <RecruiterCell>
+                              <Avatar>{initialsFromName(r.assigned_recruiter_name)}</Avatar>
+                              {formatName(r.assigned_recruiter_name)}
+                            </RecruiterCell>
+                          </Td>
+                          <Td>
+                            <SuggestionCell>
+                              <Repeat size={14} strokeWidth={1.75} />
+                              <Avatar>{initialsFromName(r.suggested_recruiter_name)}</Avatar>
+                              {formatName(r.suggested_recruiter_name)}
+                            </SuggestionCell>
+                          </Td>
+                          <Td>{formatName(r.candidate_name)}</Td>
+                          <Td>{r.remaining_days}d</Td>
+                          <Td>
+                            <div style={{ fontWeight: 500 }}>{r.current_order_category}</div>
+                            <div style={{ fontSize: 11, color: "#94A3B8" }}>
+                              {r.current_client_name}
+                            </div>
+                          </Td>
+                          <Td>
+                            <div style={{ fontWeight: 500, color: "#303F9F" }}>
+                              {r.suggested_order_category}
+                            </div>
+                            <div style={{ fontSize: 11, color: "#94A3B8" }}>
+                              {r.suggested_client_name}
+                            </div>
+                          </Td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <Td colSpan={6}>No redeployment recommendations</Td>
+                      </tr>
+                    )}
+                  </tbody>
+                </Table>
+              )}
+            </TableScroll>
 
-          <Footer>
-            <span>Items per page:</span>
-            <Dropdown
-              value={pageSize}
-              onChange={(e) => {
-                setPageSize(Number(e.target.value));
-                setPage(1);
-              }}
-            >
-              {PAGE_SIZE_OPTIONS.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </Dropdown>
-            <span>
-              {rangeStart}-{rangeEnd} of {totalCount}
-            </span>
-            <PageBtn disabled={page === 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>
-              <ChevronLeft size={14} />
-            </PageBtn>
-            <PageBtn disabled={!canNext} onClick={() => setPage((p) => p + 1)}>
-              <ChevronRight size={14} />
-            </PageBtn>
-          </Footer>
-        </Card>
+            <Footer>
+              <span>Items per page:</span>
+              <Dropdown
+                value={pageSize}
+                onChange={(e) => {
+                  setPageSize(Number(e.target.value));
+                  setPage(1);
+                }}
+              >
+                {PAGE_SIZE_OPTIONS.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </Dropdown>
+              <span>
+                {rangeStart}-{rangeEnd} of {totalCount}
+              </span>
+              <PageBtn disabled={page === 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>
+                <ChevronLeft size={14} />
+              </PageBtn>
+              <PageBtn disabled={!canNext} onClick={() => setPage((p) => p + 1)}>
+                <ChevronRight size={14} />
+              </PageBtn>
+            </Footer>
+          </Card>
+        </HighlightTarget>
       )}
     </ViewWrapper>
   );

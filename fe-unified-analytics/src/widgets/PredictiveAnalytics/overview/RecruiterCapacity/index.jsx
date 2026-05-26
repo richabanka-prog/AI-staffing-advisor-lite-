@@ -43,12 +43,16 @@ import Icon from "../../../../components/common/Icon";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 // Map RecruiterCapacity groupBy ids → keys on buildRecruitersTabUrl args.
-// Only client/costCenter/region map to filters per spec; others fall through
-// to a plain redirect (no filter applied).
+// All dimensions carry their chosen value into the Recruiters sub-tab so the
+// redirect lands pre-filtered by whatever metric the row was grouped under.
 const GROUP_BY_FILTER_KEY = {
   client: "client",
+  team: "team",
   costCenter: "costCenter",
+  jobCategory: "jobCategory",
+  jobType: "jobType",
   region: "region",
+  branch: "branch",
 };
 
 // Helper function to parse API data

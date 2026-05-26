@@ -5,7 +5,8 @@ import { Typography } from "@mui/material";
 
 import Icon from "../../../../../../../../components/common/Icon";
 import MagicAiIcon from "../../../../../../components/MagicAiIcon";
-import { buildWorkforcePlanningUrl } from "../../../../redirectHelpers";
+import { buildWorkforcePlanningUrl, WFP_TABLE_TABS } from "../../../../redirectHelpers";
+import { SCROLL_TARGETS } from "../../../../../Analytics/scrollTargets";
 
 import {
   WidgetContainer,
@@ -72,7 +73,13 @@ const RecommendedReallocationWidget = ({ data }) => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const handleWorkforcePlannerClick = () => {
-    navigate(buildWorkforcePlanningUrl({ baseSearchParams: searchParams }));
+    navigate(
+      buildWorkforcePlanningUrl({
+        baseSearchParams: searchParams,
+        tableTab: WFP_TABLE_TABS.REALLOCATION,
+        highlight: SCROLL_TARGETS.WORKFORCE_RECRUITER_TABLE,
+      })
+    );
   };
 
   const recommendations = useMemo(() => {

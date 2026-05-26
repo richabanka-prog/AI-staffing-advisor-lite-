@@ -83,12 +83,41 @@ export const buildSparklineOptions = ({ data, valueKey, dateKey, benchmarkKey })
     credits: { enabled: false },
     title: { text: "" },
     legend: { enabled: false },
-    tooltip: { enabled: false },
+    tooltip: {
+      enabled: true,
+      useHTML: true,
+      outside: true,
+      backgroundColor: "#ffffff",
+      borderColor: "#E2E8F0",
+      borderRadius: 8,
+      borderWidth: 1,
+      shadow: false,
+      padding: 0,
+      formatter: function () {
+        const d = new Date(this.x);
+        const dateStr = Number.isFinite(this.x)
+          ? d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })
+          : "";
+        const val = Number.isInteger(this.y) ? this.y : Number(this.y).toFixed(1);
+        return `
+          <div style="font-family:'SF Pro Text',sans-serif;font-size:12px;color:#1A202C;padding:6px 10px;">
+            <div style="color:#64748B;margin-bottom:2px;">${dateStr}</div>
+            <div style="display:flex;align-items:center;gap:6px;font-weight:600;">
+              <span style="width:8px;height:8px;border-radius:2px;background:${this.series.color?.stops ? LINE_COLOR : this.series.color};display:inline-block;"></span>
+              <span>${this.series.name}: ${val}</span>
+            </div>
+          </div>`;
+      },
+    },
     xAxis: { type: "datetime", visible: false },
     yAxis: { visible: false, min: 0 },
     plotOptions: {
       area: { marker: { enabled: mainSeries.length === 1, radius: 2 } },
-      series: { animation: false, states: { hover: { enabled: false } } },
+      series: {
+        animation: false,
+        states: { hover: { enabled: true, halo: { size: 4 } } },
+        marker: { states: { hover: { enabled: true, radius: 3 } } },
+      },
     },
     series,
   };

@@ -90,6 +90,7 @@ const RegionHealthDistribution = ({
     if (payload.client) args.client = payload.client;
     if (payload.jobCategory) args.jobCategory = payload.jobCategory;
     if (payload.costCenter) args.costCenter = payload.costCenter;
+    if (payload.region) args.region = payload.region;
     if (payload.riskGroupLabel) args.riskLabel = payload.riskGroupLabel;
     navigate(buildOrdersTabUrl({ baseSearchParams: searchParams, ...args }));
   };
@@ -170,7 +171,7 @@ const RegionHealthDistribution = ({
         )}
         <HeaderRight>
           <AnalyticsLink onClick={handleRegionAnalyticsClick}>
-            Region analytics <ArrowRight size={14} strokeWidth={2} />
+            Order analytics <ArrowRight size={14} strokeWidth={2} />
           </AnalyticsLink>
         </HeaderRight>
       </Header>

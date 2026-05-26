@@ -9,9 +9,9 @@
 //   "benchmark_original_values", "benchmark_total_values"
 
 const COLOR_YOURS_ORIGINAL = "#A5D6A7";
-const COLOR_YOURS_TOTAL = "#E8F5E9";
 const COLOR_BENCH_ORIGINAL = "#525DC2";
-const COLOR_BENCH_TOTAL = "#C5CAE9";
+// Missed events render as a single #388E3C outline series (no area fill).
+const COLOR_MISSED_EVENTS = "#388E3C";
 
 const LABEL_KEY = "Funnel Stage";
 
@@ -33,22 +33,10 @@ export const constructFunnelChart = ({ data, showMissedEvents = false, onLoad })
   const yoursOriginal = seriesData(data, "Original Values");
   const yoursTotal = seriesData(data, "Total Values");
   const benchOriginal = seriesData(data, "benchmark_original_values");
-  const benchTotal = seriesData(data, "benchmark_total_values");
 
   const series = [];
 
   // Render benchmark behind, then yours on top so the overlap reads correctly.
-  if (showMissedEvents) {
-    series.push({
-      name: "Benchmark missed",
-      type: "areaspline",
-      data: benchTotal,
-      color: COLOR_BENCH_TOTAL,
-      fillOpacity: 1,
-      zIndex: 1,
-      states: { inactive: { opacity: 1 } },
-    });
-  }
   series.push({
     name: "Benchmark",
     type: "areaspline",
@@ -58,17 +46,6 @@ export const constructFunnelChart = ({ data, showMissedEvents = false, onLoad })
     zIndex: 2,
     states: { inactive: { opacity: 1 } },
   });
-  if (showMissedEvents) {
-    series.push({
-      name: "Yours missed",
-      type: "areaspline",
-      data: yoursTotal,
-      color: COLOR_YOURS_TOTAL,
-      fillOpacity: 0.9,
-      zIndex: 3,
-      states: { inactive: { opacity: 1 } },
-    });
-  }
   series.push({
     name: "Your hiring funnel",
     type: "areaspline",
@@ -78,6 +55,20 @@ export const constructFunnelChart = ({ data, showMissedEvents = false, onLoad })
     zIndex: 4,
     states: { inactive: { opacity: 1 } },
   });
+  // Missed events now render as a single outline series in #388E3C (no area fill)
+  // instead of the previous full-area-filled "*-total" areasplines.
+  if (showMissedEvents) {
+    series.push({
+      name: "Missed events",
+      type: "spline",
+      data: yoursTotal,
+      color: COLOR_MISSED_EVENTS,
+      lineWidth: 2,
+      marker: { enabled: false },
+      zIndex: 5,
+      states: { inactive: { opacity: 1 } },
+    });
+  }
 
   return {
     chart: {

@@ -26,6 +26,7 @@ import { constructFunnelChart, constructFunnelStats } from "./helpers";
 
 const COLOR_YOURS = "#A5D6A7";
 const COLOR_BENCH = "#525DC2";
+const COLOR_MISSED = "#388E3C";
 
 const HiringFunnelVsBenchmark = ({ data, isLoading = false }) => {
   const [showMissed, setShowMissed] = useState(true);
@@ -107,6 +108,11 @@ const HiringFunnelVsBenchmark = ({ data, isLoading = false }) => {
         <LegendItem>
           <LegendDot $color={COLOR_YOURS} /> Your hiring funnel
         </LegendItem>
+        {showMissed && (
+          <LegendItem>
+            <LegendDot $color={COLOR_MISSED} /> Missed events
+          </LegendItem>
+        )}
       </Legend>
     </SectionCard>
   );

@@ -86,6 +86,9 @@ const useTimeProbabilityRedirect = () => {
       buildOrdersTabUrl({
         baseSearchParams: searchParams,
         highlight: SCROLL_TARGETS.BREAKDOWN_BY,
+        // Preselect the Orders "Breakdown by" widget's metric to Fill probability.
+        // Value must match the widget's metricOptions[].key (caret-escaped underscore).
+        breakdownValue: "fill^_probability",
       })
     );
   };

@@ -92,7 +92,8 @@ const KPI_OVERRIDES = [
     overallKey: "overall_avg_time_to_fill",
     aggregation: "averageByPhase",
     diffType: "reverse",
-    format: "decimal1",
+    // Average time to fill is shown as a whole number of days (rounded).
+    format: "number",
   },
   {
     prefix: "predictive_analytics_fill_probability",
