@@ -54,8 +54,13 @@ const DIMENSION_OPTIONS = [
   },
 ];
 
-// Single metric for now per Figma — Risk.
-const METRIC_OPTIONS = [{ key: "risk", display: "Risk" }];
+// Metric options — Risk is the default, TTF and Fill Probability are
+// alternative views of the same breakdown data.
+const METRIC_OPTIONS = [
+  { key: "risk", display: "Risk" },
+  { key: "ttf", display: "Time to Fill" },
+  { key: "fillProbability", display: "Fill Probability" },
+];
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -114,10 +119,9 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
     );
     if (!filtered.length) return null;
 
-    // Sort by high-risk percentage ascending. Highcharts horizontal bars render
-    // bottom-up, so the worst categories appear at the bottom of the chart, but
-    // that flips visually to the top of the rendered list — matching Figma.
-    const sorted = [...filtered].sort((a, b) => (a.high_risk_pct || 0) - (b.high_risk_pct || 0));
+    // Sort by high-risk percentage DESCENDING so the highest-risk categories
+    // (worst first) appear at the top of the rendered horizontal bar chart.
+    const sorted = [...filtered].sort((a, b) => (b.high_risk_pct || 0) - (a.high_risk_pct || 0));
 
     const categories = sorted.map((r) => r.breakdown_value || "—");
 

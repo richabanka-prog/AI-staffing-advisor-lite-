@@ -9,7 +9,8 @@ import {
   SectionSubtitle,
   HeaderControls,
 } from "../../styles";
-import { TitleRow, Dropdown, Legend, LegendDot, LegendItem, ChartHolder, EmptyMsg } from "./styles";
+import UdsDropdown from "../../../../../../../../components/common/Dropdown";
+import { TitleRow, Legend, LegendDot, LegendItem, ChartHolder, EmptyMsg } from "./styles";
 
 const TEAM_COLOR = "#E65100";
 const OTHER_COLOR = "#525DC2";
@@ -168,28 +169,44 @@ const RecruitersComparisonScatter = ({
         <TitleRow>
           <SectionTitle>{title}</SectionTitle>
           {presets.length > 1 ? (
-            <Dropdown value={presetKey} onChange={(e) => setPresetKey(e.target.value)}>
-              {presets.map((p) => (
-                <option key={p} value={p}>
-                  {AXIS_PRESETS[p].label}
-                </option>
-              ))}
-            </Dropdown>
+            <UdsDropdown
+              idKey="id"
+              valueKey="label"
+              options={presets.map((p) => ({ id: p, label: AXIS_PRESETS[p].label }))}
+              selected={{ id: presetKey, label: AXIS_PRESETS[presetKey].label }}
+              onChange={(opt) => setPresetKey(opt.id)}
+            />
           ) : null}
         </TitleRow>
         {showManagersDropdown ? (
           <HeaderControls>
-            <Dropdown
-              value={selectedManagerId || ""}
-              onChange={(e) => onSelectManager?.(e.target.value || null)}
-            >
-              <option value="">All Managers</option>
-              {managers.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.name || m.label || m.id}
-                </option>
-              ))}
-            </Dropdown>
+            <UdsDropdown
+              idKey="id"
+              valueKey="name"
+              placeholder="All Managers"
+              options={[
+                { id: "", name: "All Managers" },
+                ...managers.map((m) => ({
+                  id: m.id || m.manager_id,
+                  name: m.name || m.manager_name || m.label || m.email || m.id || m.manager_id,
+                })),
+              ]}
+              selected={
+                selectedManagerId
+                  ? (() => {
+                      const m = managers.find(
+                        (x) => (x.id || x.manager_id) === selectedManagerId
+                      );
+                      return {
+                        id: selectedManagerId,
+                        name:
+                          m?.name || m?.manager_name || m?.label || m?.email || selectedManagerId,
+                      };
+                    })()
+                  : null
+              }
+              onChange={(opt) => onSelectManager?.(opt.id || null)}
+            />
           </HeaderControls>
         ) : null}
       </SectionHeader>

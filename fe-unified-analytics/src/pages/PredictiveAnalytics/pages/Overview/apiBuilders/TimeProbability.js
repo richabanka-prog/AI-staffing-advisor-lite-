@@ -4,6 +4,12 @@ import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
 const ADDITIONAL_FILTERS = [
   { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+  // Persona-specific identifiers — conditionally included via combinedFilters.
+  // Only the key actually present in combinedFilters lands in the payload.
+  { globalKey: "managerId", localKey: "managerId" },
+  { globalKey: "recruiterId", localKey: "recruiterId" },
+  // Widget-local Evergreen chip on TimeProbabilityV3: All / Sourcing / Hiring.
+  { globalKey: "timeProbabilityOrderPurpose", localKey: "orderPurpose" },
 ];
 
 // Keep old identifier for widget matching with dashboard config

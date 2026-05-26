@@ -115,7 +115,12 @@ const TALeadView = ({
 
   return (
     <TALeadViewContainer>
-      <TALeadV3FirstRow widgetDataMap={widgetDataMap} loaders={loaders} />
+      <TALeadV3FirstRow
+        widgetDataMap={widgetDataMap}
+        loaders={loaders}
+        filters={combinedFilters}
+        onFilterChange={handleFilterChange}
+      />
       {quickInsightsWidget && (
         <Row>
           {loaders[quickInsightsWidget.widgetId] ? (

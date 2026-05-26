@@ -42,6 +42,7 @@ const RECRUITER_GROUP_BY_OPTIONS = [
   { id: "jobType", value: "Job Type" },
   { id: "region", value: "Region" },
   { id: "branch", value: "Branch" },
+  { id: "orderPurpose", value: "Order Purpose" },
 ];
 
 // Options for manager view (Recruiter first)
@@ -52,6 +53,14 @@ const MANAGER_GROUP_BY_OPTIONS = [
   { id: "jobType", value: "Job Type" },
   { id: "region", value: "Region" },
   { id: "branch", value: "Branch" },
+  { id: "orderPurpose", value: "Order Purpose" },
+];
+
+// Static options for the Order Purpose groupBy — not driven by suggestions.
+const ORDER_PURPOSE_STATIC_OPTIONS = [
+  { id: "all_orderPurpose", value: "All Orders", isAllOption: true },
+  { id: "orderPurpose_sourcing", value: "Sourcing" },
+  { id: "orderPurpose_hiring", value: "Hiring" },
 ];
 
 // Use the same chart construction as analytics - no modifications needed
@@ -121,6 +130,7 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
     jobType: "jobType",
     region: "region",
     branch: "branch", // Using branch as the key
+    orderPurpose: "orderPurpose",
   };
 
   // Get "All [option]" label
@@ -134,13 +144,19 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
       Region: "All regions",
       Branch: "All branches",
       Recruiter: "All recruiters",
+      "Order Purpose": "All Orders",
     };
     return labelMap[groupByValue] || `All ${groupByValue.toLowerCase()}s`;
   };
 
   // Extract second dropdown options from suggestions (all available values, not just from hiring funnel data)
   const secondDropdownOptions = useMemo(() => {
-    if (!suggestions || !groupBy?.id) return [];
+    if (!groupBy?.id) return [];
+
+    // Order Purpose is static — not from suggestions.
+    if (groupBy.id === "orderPurpose") return ORDER_PURPOSE_STATIC_OPTIONS;
+
+    if (!suggestions) return [];
 
     // Map groupBy keys to suggestions keys
     const suggestionsKeyMap = {
@@ -179,6 +195,10 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
     if (filterKey === "client") {
       // For client filter, we store id so match against id
       return options.find((opt) => opt.id === filterValue);
+    } else if (filterKey === "orderPurpose") {
+      // BE values are lowercase ("hiring"/"sourcing"); options are title-case.
+      const lc = String(filterValue).toLowerCase();
+      return options.find((opt) => String(opt.value).toLowerCase() === lc);
     } else {
       // For other filters, we store value so match against value
       return options.find((opt) => opt.value === filterValue);
@@ -364,6 +384,9 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
     let newFilterValue = null;
     if (filterKey === "client") {
       newFilterValue = option?.isAllOption ? null : option?.id || null;
+    } else if (filterKey === "orderPurpose") {
+      // BE expects lowercase "hiring" / "sourcing"; "All Orders" clears the filter.
+      newFilterValue = option?.isAllOption ? null : String(option?.value || "").toLowerCase();
     } else {
       newFilterValue = option?.isAllOption ? null : option?.value || null;
     }

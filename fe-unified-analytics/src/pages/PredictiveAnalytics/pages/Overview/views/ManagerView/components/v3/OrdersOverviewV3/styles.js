@@ -1,5 +1,28 @@
 import styled from "styled-components";
 
+export const ChipsRow = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+`;
+
+export const Chip = styled.button`
+  border: 1px solid ${({ $active }) => ($active ? "#303F9F" : "#E2E8F0")};
+  background: ${({ $active }) => ($active ? "#E8EAF6" : "#ffffff")};
+  color: ${({ $active }) => ($active ? "#303F9F" : "#475569")};
+  font-family: "San Francisco", sans-serif;
+  font-size: 11px;
+  font-weight: ${({ $active }) => ($active ? 600 : 500)};
+  padding: 2px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background: ${({ $active }) => ($active ? "#E8EAF6" : "#f7fafc")};
+  }
+`;
+
 export const Subtitle = styled.div`
   font-family: "San Francisco", sans-serif;
   font-size: 13px;

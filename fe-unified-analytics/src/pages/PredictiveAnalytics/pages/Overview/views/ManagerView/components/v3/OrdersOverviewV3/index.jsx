@@ -26,7 +26,15 @@ import {
   StatusBlock,
   StatusLabel,
   StatusChip,
+  ChipsRow,
+  Chip,
 } from "./styles";
+
+const ORDER_PURPOSE_CHIPS = [
+  { id: "all", label: "All", value: null },
+  { id: "sourcing", label: "Sourcing", value: "sourcing" },
+  { id: "hiring", label: "Hiring", value: "hiring" },
+];
 
 const RISK_ORDER = ["VERY_LOW_RISK", "LOW_RISK", "MEDIUM_RISK", "HIGH_RISK", "VERY_HIGH_RISK"];
 
@@ -131,9 +139,23 @@ const capitalizeBandwidth = (status) => {
   return status.charAt(0).toUpperCase() + status.slice(1).toLowerCase();
 };
 
-const OrdersOverviewV3 = ({ data, title = "Orders overview", showStatus = false }) => {
+const OrdersOverviewV3 = ({
+  data,
+  title = "Orders overview",
+  showStatus = false,
+  filters,
+  onFilterChange,
+}) => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+
+  // Read raw local-filter key — the apiBuilder maps it to `orderPurpose` for the
+  // payload, but the widget itself only sees the unmapped localFilters key.
+  const activeOrderPurpose = filters?.ordersOverviewOrderPurpose ?? null;
+  const handleChipClick = (chip) => {
+    if (!onFilterChange) return;
+    onFilterChange({ field: "ordersOverviewOrderPurpose", value: chip.value });
+  };
 
   const handleRedirectToAnalytics = (riskEnum) => {
     navigate(
@@ -177,11 +199,29 @@ const OrdersOverviewV3 = ({ data, title = "Orders overview", showStatus = false 
     return { groups: groupsNorm, totalOrders: total, riskScore: score, bandwidthStatus: status };
   }, [data]);
 
+  const chips = (
+    <ChipsRow>
+      {ORDER_PURPOSE_CHIPS.map((c) => (
+        <Chip
+          key={c.id}
+          $active={(activeOrderPurpose || null) === c.value}
+          onClick={() => handleChipClick(c)}
+          type="button"
+        >
+          {c.label}
+        </Chip>
+      ))}
+    </ChipsRow>
+  );
+
   if (!groups.length) {
     return (
       <CardContainer>
         <CardHeader>
-          <CardTitle>{title}</CardTitle>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, flex: 1, minWidth: 0 }}>
+            <CardTitle>{title}</CardTitle>
+            {chips}
+          </div>
           <ChevronButton onClick={() => handleRedirectToAnalytics()}>
             <ChevronRightIcon />
           </ChevronButton>
@@ -196,7 +236,10 @@ const OrdersOverviewV3 = ({ data, title = "Orders overview", showStatus = false 
   return (
     <CardContainer>
       <CardHeader>
-        <CardTitle>{title}</CardTitle>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, flex: 1, minWidth: 0 }}>
+          <CardTitle>{title}</CardTitle>
+          {chips}
+        </div>
         <ChevronButton onClick={() => handleRedirectToAnalytics()}>
           <ChevronRightIcon />
         </ChevronButton>

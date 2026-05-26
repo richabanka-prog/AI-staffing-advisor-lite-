@@ -64,9 +64,20 @@ const pickFilters = (filters) => {
  * Build a single useFetchWidgetsData entry for a widget id + optional local params.
  * Returns null when filters are not yet ready.
  */
-export const buildKpiQueryEntry = ({ filters, widgetId, localParams = {}, enabled = true }) => {
+export const buildKpiQueryEntry = ({
+  filters,
+  widgetId,
+  localParams = {},
+  enabled = true,
+  stripKeys = [],
+}) => {
   if (!widgetId) return null;
-  const filterMap = { ...pickFilters(filters), ...localParams };
+  let filterMap = { ...pickFilters(filters), ...localParams };
+  if (stripKeys?.length) {
+    filterMap = Object.fromEntries(
+      Object.entries(filterMap).filter(([k]) => !stripKeys.includes(k))
+    );
+  }
   return {
     queryKey: [widgetId, filterMap],
     payload: { filters: filterMap },

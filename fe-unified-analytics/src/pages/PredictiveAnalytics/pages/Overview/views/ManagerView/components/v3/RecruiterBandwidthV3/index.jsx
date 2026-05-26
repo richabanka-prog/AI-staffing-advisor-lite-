@@ -248,12 +248,7 @@ const RecruiterBandwidthV3 = ({ data, filters, onFilterChange }) => {
                     </BandwidthBadge>
                   </Td>
                   <Td>
-                    <RiskyValue $risky={isRisky}>
-                      {String(r.high_risk_orders ?? 0).padStart(
-                        r.high_risk_orders < 10 ? 2 : 0,
-                        "0"
-                      )}
-                    </RiskyValue>
+                    <RiskyValue $risky={isRisky}>{r.high_risk_orders ?? 0}</RiskyValue>
                   </Td>
                   <Td>{r.active_orders ?? 0}</Td>
                   <Td>{fillProb}%</Td>

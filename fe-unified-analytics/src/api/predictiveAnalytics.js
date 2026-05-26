@@ -6,6 +6,7 @@ import {
   updatePredictiveAnalyticsSettings,
   getPredictiveAnalyticsDateRange,
   getPredictiveAnalyticsSuggestionsV2,
+  getWorkforcePlanningRecommendation,
 } from "../apiHandlers/predictiveAnalytics";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 import { LOCAL_STORAGE_KEYS, GLOBAL_FILTER_KEYS } from "../constants/AppConstants";
@@ -78,5 +79,20 @@ export const useFetchPredictiveAnalyticsDateRange = (payload) => {
     staleTime: Infinity,
     retry: 1,
     enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !!payload,
+  });
+};
+
+// Workforce Planning / Scenario Planning "what-if". The query key encodes the full
+// body (clientId + target_drop + persona id) so the default scenario (target_drop: 0)
+// and each Apply-change scenario get their own cache entry; changing target_drop
+// triggers a fresh fetch.
+export const useFetchWorkforcePlanningRecommendation = (payload, enabled = true) => {
+  return useQuery({
+    queryKey: ["predictive-analytics-workforce-planning", { payload }],
+    queryFn: () => getWorkforcePlanningRecommendation(payload),
+    staleTime: Infinity,
+    retry: 1,
+    enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !!payload && !!enabled,
+    keepPreviousData: true,
   });
 };

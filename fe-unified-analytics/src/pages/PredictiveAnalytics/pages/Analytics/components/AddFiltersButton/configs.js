@@ -45,6 +45,16 @@ const METRICS_SECTION = {
       optionsSource: "static:risk",
       staticOptions: riskStatic,
     },
+    {
+      id: "order_purpose",
+      label: "Order Purpose",
+      field: "orderPurpose",
+      optionsSource: "static:orderPurpose",
+      staticOptions: [
+        { value: "sourcing", label: "Sourcing" },
+        { value: "hiring", label: "Hiring" },
+      ],
+    },
   ],
 };
 

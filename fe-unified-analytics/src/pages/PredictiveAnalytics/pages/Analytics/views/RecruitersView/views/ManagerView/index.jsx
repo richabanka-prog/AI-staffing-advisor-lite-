@@ -97,7 +97,13 @@ const ManagerView = ({ selectedPersona, selectedPersonaType }) => {
       widgetsToFetch
         .map((baseId) => ({ baseId, widgetId: idMap[baseId] }))
         .filter((w) => !!w.widgetId)
-        .map(({ widgetId }) => buildKpiQueryEntry({ filters, widgetId }))
+        .map(({ baseId, widgetId }) => {
+          // Manager view scatter expects All recruiters (uses is_selected_team flag to
+          // color "My team" vs "Other") — strip managerId so BE returns everyone.
+          const stripKeys =
+            baseId === WIDGET_IDS.RECRUITERS_COMPARISON ? ["managerId"] : [];
+          return buildKpiQueryEntry({ filters, widgetId, stripKeys });
+        })
         .filter(Boolean),
     [filters, idMap, widgetsToFetch]
   );

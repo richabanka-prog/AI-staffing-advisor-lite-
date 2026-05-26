@@ -159,6 +159,16 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "searchText", localKey: "searchFilter" },
   { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+  // Persona scoping (conditionally included via combinedFilters).
+  { globalKey: "managerId", localKey: "managerId" },
+  { globalKey: "recruiterId", localKey: "recruiterId" },
+  { globalKey: "managerIdFilter", localKey: "managerIdFilter" },
+  { globalKey: "recruiterIdFilter", localKey: "recruiterIdFilter" },
+  // Local-filter UI keys (AddFiltersButton + Evergreen feature).
+  { globalKey: "orderPurpose", localKey: "orderPurpose" },
+  { globalKey: "riskGroupLabel", localKey: "riskGroupLabel" },
+  { globalKey: "fillProbabilityLabel", localKey: "fillProbabilityLabel" },
+  { globalKey: "timeToFillLabel", localKey: "timeToFillLabel" },
 ];
 
 const COLUMNS = [

@@ -304,6 +304,16 @@ const Analytics = ({
     recruiters,
   };
 
+  const workforcePlanningViewProps = {
+    localFilters,
+    handleFilterChange,
+    selectedPersonaType,
+    selectedPersona,
+    suggestions: allSuggestions,
+    managers,
+    recruiters,
+  };
+
   return (
     <AnalyticsWrapper>
       <FiltersContainer>
@@ -349,7 +359,7 @@ const Analytics = ({
         <Route path="orders" element={<OrdersView {...ordersViewProps} />} />
         <Route
           path="workforce-planning"
-          element={<WorkforcePlanningView selectedPersonaType={selectedPersonaType} />}
+          element={<WorkforcePlanningView {...workforcePlanningViewProps} />}
         />
       </Routes>
     </AnalyticsWrapper>
