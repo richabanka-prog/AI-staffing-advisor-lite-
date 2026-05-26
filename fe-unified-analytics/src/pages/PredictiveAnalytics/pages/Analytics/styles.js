@@ -76,6 +76,52 @@ export const Row = styled.div`
   }
 `;
 
+// Horizontal-scrollable KPI tile row used by Orders tab Row 0 (Evergreen feature).
+// Tiles get fixed min-width so the row overflows when more than ~4 fit; scroll
+// arrows are added by the consumer.
+export const ScrollableKpiRow = styled.div`
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  padding-bottom: 4px;
+
+  & > * {
+    flex: 0 0 auto;
+    min-width: 240px;
+    height: auto;
+  }
+`;
+
+export const KpiScrollWrapper = styled.div`
+  position: relative;
+`;
+
+export const KpiScrollButton = styled.button`
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  ${({ $side }) => ($side === "left" ? "left: -8px;" : "right: -8px;")}
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #303f9f;
+  color: #ffffff;
+  border: none;
+  display: ${({ $visible }) => ($visible ? "flex" : "none")};
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(48, 63, 159, 0.25);
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+`;
+
 export const HighlightTarget = styled.div`
   width: 100%;
   border: 2px solid transparent;

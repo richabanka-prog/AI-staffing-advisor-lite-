@@ -11,6 +11,10 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "recruiterId", localKey: "recruiterId" },
   { globalKey: "entity", localKey: "entity" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+  // Widget-local "Evergreen" chip on OrdersOverviewV3: All / Sourcing / Hiring.
+  // The widget writes its chip state to `ordersOverviewOrderPurpose` via
+  // onFilterChange; we map it to the canonical `orderPurpose` BE key here.
+  { globalKey: "ordersOverviewOrderPurpose", localKey: "orderPurpose" },
 ];
 
 export const buildQueryKey = ({ filters }) => {

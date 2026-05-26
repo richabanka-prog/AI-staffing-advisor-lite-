@@ -1,7 +1,14 @@
 import { isAfter, isSameDay, startOfMonth, subMonths } from "date-fns";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
-import { Briefcase, TriangleAlert, Calendar, Target } from "lucide-react";
+import {
+  Briefcase,
+  TriangleAlert,
+  Calendar,
+  Target,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
 import {
   AnalyticsContainer,
@@ -9,6 +16,9 @@ import {
   EmptyContainer,
   HighlightTarget,
   Row,
+  ScrollableKpiRow,
+  KpiScrollWrapper,
+  KpiScrollButton,
 } from "../../styles";
 import { SCROLL_TARGETS } from "../../scrollTargets";
 import { useScrollHighlight } from "../../../../../../utils/useScrollHighlight";
@@ -36,6 +46,7 @@ import { getDashboardIdForProduct } from "../../../../../../utils/helpers";
 
 import KpiTrendCard from "../../components/KpiTrendCard";
 import AddFiltersButton from "../../components/AddFiltersButton";
+import LocalFilterChips from "../../components/AddFiltersButton/LocalFilterChips";
 import { getFilterSections } from "../../components/AddFiltersButton/configs";
 import ManagerAndTeamCard from "./components/ManagerAndTeamCard";
 
@@ -101,6 +112,157 @@ const resolveKpiOverride = (widgetId) =>
   KPI_OVERRIDES.find((k) => widgetId?.startsWith(k.prefix)) || null;
 
 const FUNNEL_TITLE_FOR_RECRUITERS = "Hiring Funnel for Recruiters";
+
+// Evergreen KPI definitions for the 2 synthetic Hiring/Sourcing tiles. They reuse
+// KpiTrendCard with the same overall* keys as the canonical "Total active orders" tile.
+const HIRING_KPI = {
+  title: "Total Hiring Orders",
+  icon: <Briefcase size={18} />,
+  iconColor: "#388E3C",
+  valueKey: ["Total Active Jobs", "total_active_jobs"],
+  dateKey: ["Event Date", "event Date"],
+  prevCurrentKey: ["Prev Current", "prev_current"],
+  overallKey: "overall_total_active_jobs",
+  aggregation: "latest",
+};
+const SOURCING_KPI = {
+  title: "Total Sourcing Orders",
+  icon: <Briefcase size={18} />,
+  iconColor: "#3D5AFE",
+  valueKey: ["Total Active Jobs", "total_active_jobs"],
+  dateKey: ["Event Date", "event Date"],
+  prevCurrentKey: ["Prev Current", "prev_current"],
+  overallKey: "overall_total_active_jobs",
+  aggregation: "latest",
+};
+
+const Row0Scrollable = ({
+  isRecruiter,
+  managerAndTeamData,
+  managerAndTeamLoading,
+  widgets,
+  loaders,
+  renderRow0Widget,
+  hiringData,
+  hiringLoading,
+  sourcingData,
+  sourcingLoading,
+  hidingAll,
+  hidingHiring,
+  hidingSourcing,
+}) => {
+  const scrollRef = useRef(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(false);
+
+  const updateScrollState = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanPrev(el.scrollLeft > 4);
+    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    updateScrollState();
+    const el = scrollRef.current;
+    if (!el) return undefined;
+    const handler = () => updateScrollState();
+    el.addEventListener("scroll", handler, { passive: true });
+    window.addEventListener("resize", handler);
+    return () => {
+      el.removeEventListener("scroll", handler);
+      window.removeEventListener("resize", handler);
+    };
+  }, []);
+
+  // Re-evaluate when content changes (data load can change scrollWidth).
+  useEffect(() => {
+    updateScrollState();
+  }, [widgets, hiringData, sourcingData, hidingAll]);
+
+  const scrollBy = (dir) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const step = Math.max(240, el.clientWidth * 0.6);
+    el.scrollBy({ left: dir === "next" ? step : -step, behavior: "smooth" });
+  };
+
+  return (
+    <KpiScrollWrapper>
+      <KpiScrollButton
+        type="button"
+        $side="left"
+        $visible={canPrev}
+        onClick={() => scrollBy("prev")}
+        aria-label="Scroll left"
+      >
+        <ChevronLeft size={16} />
+      </KpiScrollButton>
+      <KpiScrollButton
+        type="button"
+        $side="right"
+        $visible={canNext}
+        onClick={() => scrollBy("next")}
+        aria-label="Scroll right"
+      >
+        <ChevronRight size={16} />
+      </KpiScrollButton>
+      <ScrollableKpiRow ref={scrollRef}>
+        {isRecruiter && (
+          <div key="manager-and-team" style={{ minWidth: 260 }}>
+            <ManagerAndTeamCard data={managerAndTeamData} isLoading={managerAndTeamLoading} />
+          </div>
+        )}
+        {widgets.map((widget) => {
+          // When an orderPurpose filter is active, hide the canonical "Total active orders" tile.
+          if (
+            hidingAll &&
+            widget.widgetId?.startsWith("predictive_analytics_total_active_jobs")
+          ) {
+            return null;
+          }
+          return loaders[widget.widgetId] && !resolveKpiOverride(widget.widgetId) ? (
+            <WidgetLoader style={{ minWidth: 240 }} key={widget.widgetId} />
+          ) : (
+            renderRow0Widget(widget)
+          );
+        })}
+        {!hidingHiring && (
+          <div key="kpi-hiring" style={{ minWidth: 240 }}>
+            <KpiTrendCard
+              data={hiringData}
+              isLoading={hiringLoading}
+              title={HIRING_KPI.title}
+              icon={HIRING_KPI.icon}
+              iconColor={HIRING_KPI.iconColor}
+              valueKey={HIRING_KPI.valueKey}
+              dateKey={HIRING_KPI.dateKey}
+              prevCurrentKey={HIRING_KPI.prevCurrentKey}
+              overallKey={HIRING_KPI.overallKey}
+              aggregation={HIRING_KPI.aggregation}
+            />
+          </div>
+        )}
+        {!hidingSourcing && (
+          <div key="kpi-sourcing" style={{ minWidth: 240 }}>
+            <KpiTrendCard
+              data={sourcingData}
+              isLoading={sourcingLoading}
+              title={SOURCING_KPI.title}
+              icon={SOURCING_KPI.icon}
+              iconColor={SOURCING_KPI.iconColor}
+              valueKey={SOURCING_KPI.valueKey}
+              dateKey={SOURCING_KPI.dateKey}
+              prevCurrentKey={SOURCING_KPI.prevCurrentKey}
+              overallKey={SOURCING_KPI.overallKey}
+              aggregation={SOURCING_KPI.aggregation}
+            />
+          </div>
+        )}
+      </ScrollableKpiRow>
+    </KpiScrollWrapper>
+  );
+};
 
 const OrdersView = ({
   advancedFilters,
@@ -288,6 +450,55 @@ const OrdersView = ({
     !!(managerAndTeamQuery?.isPending || managerAndTeamQuery?.isFetching) &&
     selectedPersonaType === "recruiter";
 
+  // === Evergreen: Total Hiring / Total Sourcing KPI tiles ============================
+  // Both tiles call the same `predictive_analytics_total_active_jobs` widget with
+  // an additional orderPurpose filter. Distinct queryKeys prevent React Query dedup.
+  const totalActiveJobsWidgetId = useMemo(
+    () =>
+      widgetList?.find((w) =>
+        w?.widgetId?.startsWith("predictive_analytics_total_active_jobs")
+      )?.widgetId || null,
+    [widgetList]
+  );
+
+  // Hide the Hiring/Sourcing tile that matches the active global+local orderPurpose
+  // filter — per spec, choosing a purpose narrows the KPI row down to the matching one.
+  const activeOrderPurpose =
+    combinedFilters?.orderPurpose ||
+    combinedFilters?.ordersOrderPurpose ||
+    null;
+  const hidingHiring = activeOrderPurpose === "sourcing";
+  const hidingSourcing = activeOrderPurpose === "hiring";
+  const hidingAll = !!activeOrderPurpose; // also hide the original "Total active orders" tile
+
+  const hiringPayload = useMemo(() => {
+    if (!combinedFilters) return null;
+    return { filters: { ...combinedFilters, orderPurpose: "hiring" } };
+  }, [combinedFilters]);
+  const sourcingPayload = useMemo(() => {
+    if (!combinedFilters) return null;
+    return { filters: { ...combinedFilters, orderPurpose: "sourcing" } };
+  }, [combinedFilters]);
+
+  const hiringQuery = useFetchWidgetData({
+    queryKey: ["total_active_jobs__hiring", hiringPayload?.filters],
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
+    apiIdentifier: totalActiveJobsWidgetId,
+    payload: hiringPayload,
+    enabled: !!totalActiveJobsWidgetId && !!hiringPayload && !hidingHiring,
+  });
+  const sourcingQuery = useFetchWidgetData({
+    queryKey: ["total_active_jobs__sourcing", sourcingPayload?.filters],
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
+    apiIdentifier: totalActiveJobsWidgetId,
+    payload: sourcingPayload,
+    enabled: !!totalActiveJobsWidgetId && !!sourcingPayload && !hidingSourcing,
+  });
+  const hiringData = hiringQuery?.data?.data?.data || [];
+  const sourcingData = sourcingQuery?.data?.data?.data || [];
+  const hiringLoading = !!(hiringQuery?.isPending || hiringQuery?.isFetching);
+  const sourcingLoading = !!(sourcingQuery?.isPending || sourcingQuery?.isFetching);
+
   const loaders = useMemo(() => {
     if (!widgets?.length) return {};
     const allWidgets = widgets?.flatMap((row) => row);
@@ -414,8 +625,16 @@ const OrdersView = ({
     <AnalyticsContainer>
       <ContentContainer>
         {filterSections?.length ? (
-          <div style={{ display: "flex", alignItems: "center" }}>
+          <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
             <AddFiltersButton
+              sections={filterSections}
+              value={localFilters || {}}
+              suggestions={suggestions}
+              managers={managers}
+              recruiters={recruiters}
+              onFilterChange={handleFilterChange}
+            />
+            <LocalFilterChips
               sections={filterSections}
               value={localFilters || {}}
               suggestions={suggestions}
@@ -427,28 +646,24 @@ const OrdersView = ({
         ) : null}
         {!isLoading && !!widgets?.length && (
           <>
-            {/* Row 0 — KPI tiles + (recruiter only) ManagerAndTeamCard prepended */}
+            {/* Row 0 — horizontally scrollable: ManagerAndTeamCard (Recruiter only) +
+                BE-provided KPI tiles + Evergreen Total Hiring / Total Sourcing. */}
             {!!widgets[0]?.length && (
-              <Row index={0} $compact>
-                {isRecruiter && (
-                  <div style={{ flex: 1, minWidth: 0 }} key="manager-and-team">
-                    <ManagerAndTeamCard
-                      data={managerAndTeamData}
-                      isLoading={managerAndTeamLoading}
-                    />
-                  </div>
-                )}
-                {widgets[0].map((widget) =>
-                  loaders[widget.widgetId] && !resolveKpiOverride(widget.widgetId) ? (
-                    <WidgetLoader
-                      style={{ flex: widget.widgetPosition.width }}
-                      key={widget.widgetId}
-                    />
-                  ) : (
-                    renderRow0Widget(widget)
-                  )
-                )}
-              </Row>
+              <Row0Scrollable
+                isRecruiter={isRecruiter}
+                managerAndTeamData={managerAndTeamData}
+                managerAndTeamLoading={managerAndTeamLoading}
+                widgets={widgets[0]}
+                loaders={loaders}
+                renderRow0Widget={renderRow0Widget}
+                hiringData={hiringData}
+                hiringLoading={hiringLoading}
+                sourcingData={sourcingData}
+                sourcingLoading={sourcingLoading}
+                hidingAll={hidingAll}
+                hidingHiring={hidingHiring}
+                hidingSourcing={hidingSourcing}
+              />
             )}
 
             {/* Rows 1-2 (legacy positions 1 and 2 — typically Breakdown By / Performance Analysis) */}

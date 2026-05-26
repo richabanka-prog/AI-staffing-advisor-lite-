@@ -559,7 +559,12 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
   // Dynamically render widgets by row
   return (
     <ManagerViewContainer>
-      <V3FirstRow widgetDataMap={widgetDataMap} loaders={loaders} />
+      <V3FirstRow
+        widgetDataMap={widgetDataMap}
+        loaders={loaders}
+        filters={combinedFilters}
+        onFilterChange={handleFilterChange}
+      />
       {widgets.map((row, rowIndex) => (
         <Row key={`row-${rowIndex}`}>
           {row.map((widget) => {

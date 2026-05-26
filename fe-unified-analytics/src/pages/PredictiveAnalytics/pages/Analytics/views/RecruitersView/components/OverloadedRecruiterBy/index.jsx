@@ -3,12 +3,12 @@ import { Search } from "lucide-react";
 
 import Chart from "../../../../../../../../components/common/Chart";
 import WidgetLoader from "../../../../../../../../components/common/WidgetLoader";
+import UdsDropdown from "../../../../../../../../components/common/Dropdown";
 import { SectionHeader, SectionTitle, HeaderControls } from "../../styles";
 
 import {
   Card,
   TitleRow,
-  Dropdown,
   Subtitle,
   SearchBox,
   SearchInput,
@@ -118,13 +118,13 @@ const OverloadedRecruiterBy = ({ data, isLoading = false, onFilterChange }) => {
       <SectionHeader>
         <TitleRow>
           <SectionTitle>Overloaded recruiter by</SectionTitle>
-          <Dropdown value={dimension} onChange={(e) => setDimension(e.target.value)}>
-            {DIMENSIONS.map((d) => (
-              <option key={d.key} value={d.key}>
-                {d.label}
-              </option>
-            ))}
-          </Dropdown>
+          <UdsDropdown
+            idKey="key"
+            valueKey="label"
+            options={DIMENSIONS}
+            selected={DIMENSIONS.find((d) => d.key === dimension)}
+            onChange={(opt) => setDimension(opt.key)}
+          />
         </TitleRow>
         <HeaderControls>
           <SearchBox>

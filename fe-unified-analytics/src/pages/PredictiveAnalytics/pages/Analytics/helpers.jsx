@@ -221,6 +221,20 @@ export const getAdvancedFilterOptions = ({ suggestions, allSuggestions, advanced
         advancedFilters,
       }),
     },
+    {
+      id: 19,
+      name: "Order Purpose",
+      field: "orderPurpose",
+      options: [
+        { value: "sourcing", label: "sourcing" },
+        { value: "hiring", label: "hiring" },
+      ].map((item) => ({
+        id: item.value,
+        name: item.value,
+        key: "orderPurpose",
+        label: item.label,
+      })),
+    },
   ];
 };
 
@@ -348,6 +362,15 @@ export const getAdvancedFilterSections = ({ advancedFilters }) => {
           expandableOptions: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More than 2 Months"].map(
             (item) => ({ id: item, name: item, key: "timeToFillLabel", label: item.toLowerCase() })
           ),
+        },
+        {
+          title: "Order Purpose",
+          field: "orderPurpose",
+          expandable: true,
+          expandableOptions: [
+            { id: "sourcing", name: "sourcing", key: "orderPurpose", label: "sourcing" },
+            { id: "hiring", name: "hiring", key: "orderPurpose", label: "hiring" },
+          ],
         },
         // {
         //   "title": "Overall health",

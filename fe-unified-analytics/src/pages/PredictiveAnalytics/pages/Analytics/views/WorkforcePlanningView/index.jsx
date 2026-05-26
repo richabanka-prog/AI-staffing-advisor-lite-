@@ -1,13 +1,27 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, Repeat, Search, Sparkles } from "lucide-react";
+import { useShallow } from "zustand/react/shallow";
 
 import Chart from "../../../../../../components/common/Chart";
 import AddFiltersButton from "../../components/AddFiltersButton";
+import LocalFilterChips from "../../components/AddFiltersButton/LocalFilterChips";
 import { getFilterSections } from "../../components/AddFiltersButton/configs";
+import { useFetchWorkforcePlanningRecommendation } from "../../../../../../api/predictiveAnalytics";
+import { useFetchWidgetData } from "../../../../../../api/common";
+import {
+  GLOBAL_FILTER_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+} from "../../../../../../constants/AppConstants";
+import { useGlobalFiltersStore } from "../../../../../../stores/global";
+import {
+  REALLOCATION_TABLE_CONFIG,
+  REDEPLOYMENT_TABLE_CONFIG,
+} from "../../apiBuilders/WorkforcePlanningTables";
 import {
   ViewWrapper,
   InfoBanner,
   Card,
+  Divider,
   CardHeader,
   HeaderIconWrap,
   HeaderText,
@@ -26,8 +40,12 @@ import {
   FunnelStageLabel,
   FunnelStageValueRow,
   FunnelStageValue,
-  FunnelStageDrop,
+  FunnelStageBump,
   FunnelChartHolder,
+  FunnelLoadingOverlay,
+  FunnelLoadingCenter,
+  CraftingText,
+  SkeletonBar,
   Legend,
   LegendItem,
   LegendDot,
@@ -51,102 +69,62 @@ import {
   Dropdown,
 } from "./styles";
 
-// MOCK — replace with API when ready
-const MOCK_FUNNEL_STAGES = [
-  { label: "Applicants", value: 2300, drop: null },
-  { label: "Interview", value: 1500, drop: 23 },
-  { label: "Submitted", value: 785, drop: 14 },
-  { label: "Onboarding", value: 546, drop: 45 },
-  { label: "Skill Assessment", value: 212, drop: 42 },
-  { label: "Job Offered", value: 94, drop: 56 },
-  { label: "Started", value: 87, drop: 67 },
-];
+const ORIGINAL_COLOR = "#525DC2";
+const PREDICTION_COLOR = "#B4BBE8";
 
-const MOCK_REALLOCATIONS = [
-  {
-    id: 1,
-    initials: "JS",
-    recruiter_name: "John Smith",
-    suggestion_initials: "SP",
-    suggestion_name: "Smita Patel",
-    order_title: "Summit_Cruiser_45_2026_pro...",
-    order_meta: "Production • GIG054307",
-    client: "Adecco",
-    days_open: "65d",
-    from_bandwidth: "overloaded",
-    to_bandwidth: "optimal",
-    reason: "You need to Balance work across team",
-  },
-  {
-    id: 2,
-    initials: "AM",
-    recruiter_name: "Ava Mitchell",
-    suggestion_initials: "SP",
-    suggestion_name: "Smita Patel",
-    order_title: "Summit Voyager 45_45_2026_pro...",
-    order_meta: "Production • GIG054307",
-    client: "Addeco",
-    days_open: "65d",
-    from_bandwidth: "overloaded",
-    to_bandwidth: "stretched",
-    reason: "Balance workload across",
-  },
-  {
-    id: 3,
-    initials: "LB",
-    recruiter_name: "Liam Brooks",
-    suggestion_initials: "SP",
-    suggestion_name: "Smita Patel",
-    order_title: "Summit Explorer 45_45_2026...",
-    order_meta: "Production • GIG054307",
-    client: "Addeco",
-    days_open: "85d",
-    from_bandwidth: "stretched",
-    to_bandwidth: "optimal",
-    reason: "All high risk orders",
-  },
-  {
-    id: 4,
-    initials: "EC",
-    recruiter_name: "Ethan Carter",
-    suggestion_initials: "SP",
-    suggestion_name: "Smita Patel",
-    order_title: "Summit Navigator 45_45_202...",
-    order_meta: "Production • GIG054307",
-    client: "Addeco",
-    days_open: "65d",
-    from_bandwidth: "underutilized",
-    to_bandwidth: "optimal",
-    reason: "You need to Balance work across team",
-  },
-  {
-    id: 5,
-    initials: "SR",
-    recruiter_name: "Sophia Ramirez",
-    suggestion_initials: "SP",
-    suggestion_name: "Smita Patel",
-    order_title: "Summit Adventurer 45_45_20...",
-    order_meta: "Production • GIG054307",
-    client: "Addeco",
-    days_open: "65d",
-    from_bandwidth: "overloaded",
-    to_bandwidth: "optimal",
-    reason: "You need to Balance work across team",
-  },
-];
+// Derive a short display name + 2-letter initials from a name or email value.
+const formatName = (value) => {
+  if (!value) return "—";
+  const raw = String(value);
+  const local = raw.includes("@") ? raw.split("@")[0] : raw;
+  const cleaned = local.replace(/[._]+/g, " ").trim();
+  return cleaned
+    .split(" ")
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+};
 
-const TABS = [
-  { key: "reallocation", label: "Reallocation(45)" },
-  { key: "redeployment", label: "Redeployment(12)" },
-];
+const initialsFromName = (value) => {
+  const name = formatName(value);
+  if (name === "—") return "?";
+  const parts = name.split(" ").filter(Boolean);
+  return ((parts[0]?.[0] || "") + (parts[1]?.[0] || "")).toUpperCase() || "?";
+};
+
+// Order funnel stages by stage_order; Withdrawn (stage_order 99) lands last by design.
+const sortStages = (stages = []) =>
+  [...stages].sort((a, b) => (a.stage_order ?? 0) - (b.stage_order ?? 0));
 
 const RECRUITER_TYPE_OPTIONS = [
   { value: "active", label: "Active recruiter" },
   { value: "all", label: "All recruiters" },
 ];
 
-const buildFunnelChart = () => {
-  const stagesData = MOCK_FUNNEL_STAGES.map((s, i) => ({ y: s.value, name: s.label, x: i }));
+const PAGE_SIZE_OPTIONS = [5, 10, 20, 50];
+
+// Build the areaspline funnel chart options. Renders an Original series and, when
+// prediction data is present, a lighter Prediction overlay series.
+const buildFunnelChart = ({ stages, showPrediction }) => {
+  const originalData = stages.map((s, i) => ({ y: s.total_count ?? 0, name: s.stage, x: i }));
+  const series = [
+    { name: "Original", type: "areaspline", data: originalData, color: ORIGINAL_COLOR },
+  ];
+
+  if (showPrediction) {
+    const predictionData = stages.map((s, i) => ({
+      y: (s.total_count ?? 0) + (s.total_bump_to_hit_target ?? 0),
+      name: s.stage,
+      x: i,
+    }));
+    series.unshift({
+      name: "Prediction",
+      type: "areaspline",
+      data: predictionData,
+      color: PREDICTION_COLOR,
+    });
+  }
+
   return {
     chart: {
       type: "areaspline",
@@ -162,7 +140,7 @@ const buildFunnelChart = () => {
     tooltip: { enabled: false },
     xAxis: {
       labels: { enabled: false },
-      plotLines: MOCK_FUNNEL_STAGES.slice(0, -1).map((_, i) => ({
+      plotLines: stages.slice(0, -1).map((_, i) => ({
         value: i + 1,
         color: "#CBD5E0",
         width: 1,
@@ -176,64 +154,178 @@ const buildFunnelChart = () => {
     },
     yAxis: { visible: false, min: 0 },
     plotOptions: {
-      areaspline: {
-        marker: { enabled: false },
-        lineWidth: 0,
-        fillOpacity: 0.85,
-      },
+      areaspline: { marker: { enabled: false }, lineWidth: 0, fillOpacity: 0.85 },
       series: { animation: false },
     },
-    series: [
-      {
-        name: "Original",
-        type: "areaspline",
-        data: stagesData,
-        color: "#525DC2",
-      },
-    ],
+    series,
   };
 };
 
-const WorkforcePlanningView = ({ selectedPersonaType }) => {
-  const [reduceTo, setReduceTo] = useState(28);
-  const [activeTab, setActiveTab] = useState(TABS[0].key);
+const WorkforcePlanningView = ({
+  selectedPersonaType,
+  selectedPersona,
+  localFilters,
+  handleFilterChange,
+  suggestions = {},
+  managers = [],
+  recruiters = [],
+}) => {
+  const { globalFilters } = useGlobalFiltersStore(
+    useShallow((state) => ({ globalFilters: state.globalFilters }))
+  );
+
+  const clientId = globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID];
+  const personaId = selectedPersona?.id;
+
   const filterSections = useMemo(
     () => getFilterSections({ persona: selectedPersonaType, tab: "workforce-planning" }),
     [selectedPersonaType]
   );
+
+  // Persona id resolution (matches OrdersView): manager → manager_id, recruiter → recruiter_id.
+  const personaPayload = useMemo(() => {
+    const p = {};
+    if (selectedPersonaType === "manager" && personaId) p.manager_id = personaId;
+    if (selectedPersonaType === "recruiter" && personaId) p.recruiter_id = personaId;
+    // AddFilters overrides (TA Lead narrows by chosen manager/recruiter).
+    if (localFilters?.managerIdFilter) p.manager_id = localFilters.managerIdFilter;
+    if (localFilters?.recruiterIdFilter) p.recruiter_id = localFilters.recruiterIdFilter;
+    return p;
+  }, [
+    selectedPersonaType,
+    personaId,
+    localFilters?.managerIdFilter,
+    localFilters?.recruiterIdFilter,
+  ]);
+
+  // --- What-if + funnel (single endpoint) -------------------------------------------
+  // targetDrop 0 → default funnel + avg_time_to_fill. Apply sets targetDrop > 0.
+  const [targetDrop, setTargetDrop] = useState(0);
+  const [sliderValue, setSliderValue] = useState(0);
+  const [sliderTouched, setSliderTouched] = useState(false);
+
+  const recommendPayload = useMemo(() => {
+    if (!clientId) return null;
+    return { client_id: clientId, target_drop: targetDrop, ...personaPayload };
+  }, [clientId, targetDrop, personaPayload]);
+
+  const recommendQuery = useFetchWorkforcePlanningRecommendation(recommendPayload, !!clientId);
+  const recommendData = recommendQuery?.data?.data;
+  const isFunnelLoading = recommendQuery?.isPending || recommendQuery?.isFetching;
+
+  const avgTimeToFill = recommendData?.avg_time_to_fill ?? null;
+  const stages = useMemo(() => sortStages(recommendData?.stage_summary || []), [recommendData]);
+  const showPrediction =
+    targetDrop > 0 && stages.some((s) => (s.total_bump_to_hit_target ?? 0) > 0);
+
+  // Seed the slider to the current avg time-to-fill the first time it arrives.
+  useEffect(() => {
+    if (avgTimeToFill != null && !sliderTouched) {
+      setSliderValue(Math.round(avgTimeToFill));
+    }
+  }, [avgTimeToFill, sliderTouched]);
+
+  const sliderMax = Math.max(1, Math.round(avgTimeToFill ?? 100));
+
+  const handleSliderChange = (val) => {
+    setSliderTouched(true);
+    // Keep whole numbers only — guards against fractional input typed into the box.
+    setSliderValue(Math.min(Math.floor(Number(val) || 0), sliderMax));
+  };
+
+  const handleApply = () => {
+    if (avgTimeToFill == null) return;
+    // Compute the drop from the rounded current value (the "Current: N" shown on the
+    // slider) so target_drop is always a whole number, matching the integer slider.
+    const drop = Math.max(0, Math.round(avgTimeToFill) - sliderValue);
+    setTargetDrop(drop);
+  };
+
+  const chartOptions = useMemo(
+    () => buildFunnelChart({ stages, showPrediction }),
+    [stages, showPrediction]
+  );
+
+  // --- Manager Recruiter-orders table -----------------------------------------------
+  const showRecruiterTable = selectedPersonaType === "manager";
+  const [activeTab, setActiveTab] = useState("reallocation");
   const [recruiterType, setRecruiterType] = useState(RECRUITER_TYPE_OPTIONS[0].value);
+  const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
-  const chartOptions = useMemo(() => buildFunnelChart(), []);
-  const showRecruiterTable = selectedPersonaType === "manager";
+  // Debounce search (400ms) — mirrors BreakdownTable.
+  const debounceRef = useRef(null);
+  useEffect(() => {
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => {
+      setSearch(searchInput);
+      setPage(1);
+    }, 400);
+    return () => debounceRef.current && clearTimeout(debounceRef.current);
+  }, [searchInput]);
 
-  const filteredRows = useMemo(() => {
-    const term = search.trim().toLowerCase();
-    if (!term) return MOCK_REALLOCATIONS;
-    return MOCK_REALLOCATIONS.filter(
-      (r) =>
-        r.recruiter_name.toLowerCase().includes(term) ||
-        r.order_title.toLowerCase().includes(term) ||
-        r.client.toLowerCase().includes(term)
-    );
-  }, [search]);
+  // Reset paging when switching Reallocation/Redeployment.
+  useEffect(() => {
+    setPage(1);
+  }, [activeTab]);
 
-  const pageSize = 5;
-  const totalCount = 30; // mock
-  const rangeStart = filteredRows.length ? (page - 1) * pageSize + 1 : 0;
-  const rangeEnd = Math.min(page * pageSize, totalCount);
+  const tableConfig =
+    activeTab === "reallocation" ? REALLOCATION_TABLE_CONFIG : REDEPLOYMENT_TABLE_CONFIG;
+
+  const tableArgs = useMemo(
+    () => ({
+      filters: globalFilters,
+      searchFilter: search,
+      pageNumber: page,
+      pageSize,
+      managerId: personaPayload.manager_id,
+    }),
+    [globalFilters, search, page, pageSize, personaPayload.manager_id]
+  );
+
+  const tableQuery = useFetchWidgetData({
+    queryKey: tableConfig.buildQueryKey(tableArgs),
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
+    apiIdentifier: tableConfig.identifierKey,
+    payload: tableConfig.buildPayload(tableArgs),
+    enabled: showRecruiterTable && !!clientId,
+  });
+
+  const tableRows = tableQuery?.data?.data?.data || [];
+  const tableLoading = showRecruiterTable && (tableQuery?.isPending || tableQuery?.isFetching);
+  const totalCount = tableRows?.[0]?.total_count ?? tableRows.length;
+
+  const rangeStart = tableRows.length ? (page - 1) * pageSize + 1 : 0;
+  const rangeEnd = Math.min((page - 1) * pageSize + tableRows.length, totalCount);
+  const canNext = tableRows.length === pageSize;
 
   return (
     <ViewWrapper>
       {filterSections?.length ? (
-        <div style={{ display: "flex", alignItems: "center" }}>
-          <AddFiltersButton sections={filterSections} />
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
+          <AddFiltersButton
+            sections={filterSections}
+            value={localFilters || {}}
+            suggestions={suggestions}
+            managers={managers}
+            recruiters={recruiters}
+            onFilterChange={handleFilterChange}
+          />
+          <LocalFilterChips
+            sections={filterSections}
+            value={localFilters || {}}
+            suggestions={suggestions}
+            managers={managers}
+            recruiters={recruiters}
+            onFilterChange={handleFilterChange}
+          />
         </div>
       ) : null}
       <InfoBanner>Widget is not affected by date filters</InfoBanner>
 
-      {/* What-if Simulation */}
+      {/* What-if Simulation + Current Funnel State — single combined card (per Figma) */}
       <Card>
         <CardHeader>
           <HeaderIconWrap>
@@ -254,54 +346,96 @@ const WorkforcePlanningView = ({ selectedPersonaType }) => {
               <SliderTrack
                 type="range"
                 min="0"
-                max="100"
-                value={reduceTo}
-                onChange={(e) => setReduceTo(Number(e.target.value))}
+                max={sliderMax}
+                step="1"
+                value={sliderValue}
+                onChange={(e) => handleSliderChange(e.target.value)}
               />
               <SliderEnds>
                 <span>0</span>
-                <span>Current: {reduceTo}</span>
+                <span>Current: {avgTimeToFill != null ? Math.round(avgTimeToFill) : "—"}</span>
               </SliderEnds>
             </SliderWrap>
             <NumberInput>
               <input
                 type="number"
-                value={reduceTo}
-                onChange={(e) => setReduceTo(Number(e.target.value) || 0)}
+                step="1"
+                value={sliderValue}
+                onChange={(e) => handleSliderChange(e.target.value)}
               />
               <span>D</span>
             </NumberInput>
           </SliderRow>
-          <ApplyButton onClick={() => {}}>Apply change</ApplyButton>
+          <ApplyButton onClick={handleApply} disabled={isFunnelLoading || avgTimeToFill == null}>
+            Apply change
+          </ApplyButton>
         </CardBody>
-      </Card>
 
-      {/* Current Funnel State */}
-      <Card>
-        <CardHeader>
+        <Divider />
+
+        <CardHeader style={{ paddingTop: 0 }}>
           <HeaderText>
             <CardTitle>Current Funnel State</CardTitle>
           </HeaderText>
         </CardHeader>
-        <FunnelStagesRow $count={MOCK_FUNNEL_STAGES.length}>
-          {MOCK_FUNNEL_STAGES.map((s) => (
-            <FunnelStageCol key={s.label}>
-              <FunnelStageLabel>{s.label}</FunnelStageLabel>
-              <FunnelStageValueRow>
-                <FunnelStageValue>{s.value.toLocaleString()}</FunnelStageValue>
-                {s.drop !== null && <FunnelStageDrop>↓{s.drop}%</FunnelStageDrop>}
-              </FunnelStageValueRow>
-            </FunnelStageCol>
-          ))}
-        </FunnelStagesRow>
-        <FunnelChartHolder>
-          <Chart options={chartOptions} />
-        </FunnelChartHolder>
-        <Legend>
-          <LegendItem>
-            <LegendDot $color="#525DC2" /> Original
-          </LegendItem>
-        </Legend>
+        {isFunnelLoading ? (
+          <FunnelLoadingOverlay>
+            <FunnelStagesRow $count={Math.max(stages.length, 7)}>
+              {Array.from({ length: Math.max(stages.length, 7) }).map((_, i) => (
+                <FunnelStageCol key={i}>
+                  <SkeletonBar $w="70%" $h={10} />
+                  <SkeletonBar $w="45%" $h={16} />
+                </FunnelStageCol>
+              ))}
+            </FunnelStagesRow>
+            <FunnelChartHolder>
+              <Chart options={buildFunnelChart({ stages, showPrediction: false })} />
+            </FunnelChartHolder>
+            <FunnelLoadingCenter>
+              <Sparkles size={28} color="#7C5CFC" />
+              <CraftingText>Crafting your adventure plan...</CraftingText>
+            </FunnelLoadingCenter>
+            <Legend>
+              <LegendItem>
+                <SkeletonBar $w={80} $h={14} />
+              </LegendItem>
+              <LegendItem>
+                <SkeletonBar $w={80} $h={14} />
+              </LegendItem>
+            </Legend>
+          </FunnelLoadingOverlay>
+        ) : (
+          <>
+            <FunnelStagesRow $count={stages.length || 1}>
+              {stages.map((s) => (
+                <FunnelStageCol key={s.stage}>
+                  <FunnelStageLabel>{s.stage}</FunnelStageLabel>
+                  <FunnelStageValueRow>
+                    <FunnelStageValue>{(s.total_count ?? 0).toLocaleString()}</FunnelStageValue>
+                    {showPrediction && (s.total_bump_to_hit_target ?? 0) > 0 && (
+                      <FunnelStageBump>
+                        +{Math.round(s.total_bump_to_hit_target).toLocaleString()} needed
+                      </FunnelStageBump>
+                    )}
+                  </FunnelStageValueRow>
+                </FunnelStageCol>
+              ))}
+            </FunnelStagesRow>
+            <FunnelChartHolder>
+              <Chart options={chartOptions} />
+            </FunnelChartHolder>
+            <Legend>
+              {showPrediction && (
+                <LegendItem>
+                  <LegendDot $color={PREDICTION_COLOR} /> Prediction
+                </LegendItem>
+              )}
+              <LegendItem>
+                <LegendDot $color={ORIGINAL_COLOR} /> Original
+              </LegendItem>
+            </Legend>
+          </>
+        )}
       </Card>
 
       {/* Recruiter orders table (manager persona only) */}
@@ -310,11 +444,20 @@ const WorkforcePlanningView = ({ selectedPersonaType }) => {
           <TableHeaderRow>
             <TableTitle>Recruiter orders</TableTitle>
             <Pills>
-              {TABS.map((t) => (
-                <Pill key={t.key} $active={activeTab === t.key} onClick={() => setActiveTab(t.key)}>
-                  {t.label}
-                </Pill>
-              ))}
+              <Pill
+                $active={activeTab === "reallocation"}
+                onClick={() => setActiveTab("reallocation")}
+              >
+                Reallocation
+                {activeTab === "reallocation" && totalCount ? `(${totalCount})` : ""}
+              </Pill>
+              <Pill
+                $active={activeTab === "redeployment"}
+                onClick={() => setActiveTab("redeployment")}
+              >
+                Redeployment
+                {activeTab === "redeployment" && totalCount ? `(${totalCount})` : ""}
+              </Pill>
             </Pills>
           </TableHeaderRow>
 
@@ -330,65 +473,151 @@ const WorkforcePlanningView = ({ selectedPersonaType }) => {
               <Search size={14} color="#94A3B8" />
               <SearchInput
                 placeholder="Search by recruiter name, order, order ID..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
               />
             </SearchBox>
           </TableHeaderRow>
 
           <TableScroll>
-            <Table>
-              <thead>
-                <tr>
-                  <Th>Assigned recruiter</Th>
-                  <Th>Reallocation suggestion</Th>
-                  <Th>Order</Th>
-                  <Th>Client</Th>
-                  <Th>Days Open</Th>
-                  <Th>Bandwidth change</Th>
-                  <Th>Reason</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredRows.map((r) => (
-                  <tr key={r.id}>
-                    <Td>
-                      <RecruiterCell>
-                        <Avatar>{r.initials}</Avatar>
-                        {r.recruiter_name}
-                      </RecruiterCell>
-                    </Td>
-                    <Td>
-                      <SuggestionCell>
-                        <Repeat size={14} strokeWidth={1.75} />
-                        <Avatar>{r.suggestion_initials}</Avatar>
-                        {r.suggestion_name}
-                      </SuggestionCell>
-                    </Td>
-                    <Td>
-                      <div style={{ fontWeight: 500, color: "#303F9F" }}>{r.order_title}</div>
-                      <div style={{ fontSize: 11, color: "#94A3B8" }}>{r.order_meta}</div>
-                    </Td>
-                    <Td>{r.client}</Td>
-                    <Td>{r.days_open}</Td>
-                    <Td>
-                      <BandwidthChangeCell>
-                        <BandwidthChip $status={r.from_bandwidth}>{r.from_bandwidth}</BandwidthChip>
-                        <ArrowRight size={12} color="#94A3B8" />
-                        <BandwidthChip $status={r.to_bandwidth}>{r.to_bandwidth}</BandwidthChip>
-                      </BandwidthChangeCell>
-                    </Td>
-                    <Td>{r.reason}</Td>
+            {activeTab === "reallocation" ? (
+              <Table>
+                <thead>
+                  <tr>
+                    <Th>Assigned recruiter</Th>
+                    <Th>Reallocation suggestion</Th>
+                    <Th>Order</Th>
+                    <Th>Client</Th>
+                    <Th>Days Open</Th>
+                    <Th>Bandwidth change</Th>
+                    <Th>Reason</Th>
                   </tr>
-                ))}
-              </tbody>
-            </Table>
+                </thead>
+                <tbody>
+                  {tableLoading ? (
+                    <tr>
+                      <Td colSpan={7}>Loading…</Td>
+                    </tr>
+                  ) : tableRows.length ? (
+                    tableRows.map((r, idx) => (
+                      <tr key={`${r.order_id}-${idx}`}>
+                        <Td>
+                          <RecruiterCell>
+                            <Avatar>{initialsFromName(r.assigned_recruiter_name)}</Avatar>
+                            {formatName(r.assigned_recruiter_name)}
+                          </RecruiterCell>
+                        </Td>
+                        <Td>
+                          <SuggestionCell>
+                            <Repeat size={14} strokeWidth={1.75} />
+                            <Avatar>{initialsFromName(r.suggested_recruiter_name)}</Avatar>
+                            {formatName(r.suggested_recruiter_name)}
+                          </SuggestionCell>
+                        </Td>
+                        <Td>
+                          <div style={{ fontWeight: 500, color: "#303F9F" }}>
+                            {r.order_category}
+                          </div>
+                          <div style={{ fontSize: 11, color: "#94A3B8" }}>{r.order_id}</div>
+                        </Td>
+                        <Td>{r.client}</Td>
+                        <Td>{r.days_open}d</Td>
+                        <Td>
+                          <BandwidthChangeCell>
+                            <BandwidthChip $status={r.current_bandwidth_status}>
+                              {r.current_bandwidth_status}
+                            </BandwidthChip>
+                            <ArrowRight size={12} color="#94A3B8" />
+                            <BandwidthChip $status={r.projected_bandwidth_status}>
+                              {r.projected_bandwidth_status}
+                            </BandwidthChip>
+                          </BandwidthChangeCell>
+                        </Td>
+                        <Td>{r.reason}</Td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <Td colSpan={7}>No reallocation recommendations</Td>
+                    </tr>
+                  )}
+                </tbody>
+              </Table>
+            ) : (
+              <Table>
+                <thead>
+                  <tr>
+                    <Th>Assigned recruiter</Th>
+                    <Th>Redeployment suggestion</Th>
+                    <Th>Candidate</Th>
+                    <Th>Remaining days</Th>
+                    <Th>Current order</Th>
+                    <Th>Suggested order</Th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {tableLoading ? (
+                    <tr>
+                      <Td colSpan={6}>Loading…</Td>
+                    </tr>
+                  ) : tableRows.length ? (
+                    tableRows.map((r, idx) => (
+                      <tr key={`${r.candidate_name}-${idx}`}>
+                        <Td>
+                          <RecruiterCell>
+                            <Avatar>{initialsFromName(r.assigned_recruiter_name)}</Avatar>
+                            {formatName(r.assigned_recruiter_name)}
+                          </RecruiterCell>
+                        </Td>
+                        <Td>
+                          <SuggestionCell>
+                            <Repeat size={14} strokeWidth={1.75} />
+                            <Avatar>{initialsFromName(r.suggested_recruiter_name)}</Avatar>
+                            {formatName(r.suggested_recruiter_name)}
+                          </SuggestionCell>
+                        </Td>
+                        <Td>{formatName(r.candidate_name)}</Td>
+                        <Td>{r.remaining_days}d</Td>
+                        <Td>
+                          <div style={{ fontWeight: 500 }}>{r.current_order_category}</div>
+                          <div style={{ fontSize: 11, color: "#94A3B8" }}>
+                            {r.current_client_name}
+                          </div>
+                        </Td>
+                        <Td>
+                          <div style={{ fontWeight: 500, color: "#303F9F" }}>
+                            {r.suggested_order_category}
+                          </div>
+                          <div style={{ fontSize: 11, color: "#94A3B8" }}>
+                            {r.suggested_client_name}
+                          </div>
+                        </Td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <Td colSpan={6}>No redeployment recommendations</Td>
+                    </tr>
+                  )}
+                </tbody>
+              </Table>
+            )}
           </TableScroll>
 
           <Footer>
             <span>Items per page:</span>
-            <Dropdown value={pageSize} disabled>
-              <option value={5}>5</option>
+            <Dropdown
+              value={pageSize}
+              onChange={(e) => {
+                setPageSize(Number(e.target.value));
+                setPage(1);
+              }}
+            >
+              {PAGE_SIZE_OPTIONS.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
             </Dropdown>
             <span>
               {rangeStart}-{rangeEnd} of {totalCount}
@@ -396,7 +625,7 @@ const WorkforcePlanningView = ({ selectedPersonaType }) => {
             <PageBtn disabled={page === 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>
               <ChevronLeft size={14} />
             </PageBtn>
-            <PageBtn onClick={() => setPage((p) => p + 1)}>
+            <PageBtn disabled={!canNext} onClick={() => setPage((p) => p + 1)}>
               <ChevronRight size={14} />
             </PageBtn>
           </Footer>

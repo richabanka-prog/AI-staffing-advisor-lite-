@@ -61,7 +61,7 @@ const findKeyForBaseId = (keys, baseId) => {
   });
 };
 
-const RecruiterV3FirstRow = ({ widgetDataMap, loaders }) => {
+const RecruiterV3FirstRow = ({ widgetDataMap, loaders, filters, onFilterChange }) => {
   const [scrollIndex, setScrollIndex] = useState(0);
   const [vpWidth, setVpWidth] = useState(0);
   const viewportRef = useRef(null);
@@ -115,7 +115,12 @@ const RecruiterV3FirstRow = ({ widgetDataMap, loaders }) => {
                   <WidgetLoader />
                 </LoadingCard>
               ) : (
-                <Component data={data} {...extraProps} />
+                <Component
+                  data={data}
+                  filters={filters}
+                  onFilterChange={onFilterChange}
+                  {...extraProps}
+                />
               )}
             </CardSlot>
           ))}

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 
 import Chart from "../../../../../../../../components/common/Chart";
 import WidgetLoader from "../../../../../../../../components/common/WidgetLoader";
+import UdsDropdown from "../../../../../../../../components/common/Dropdown";
 import {
   SectionCard,
   SectionHeader,
@@ -12,7 +13,6 @@ import {
 
 import {
   TitleRow,
-  Dropdown,
   StatsRow,
   StatBlock,
   StatLabel,
@@ -153,27 +153,42 @@ const RecruiterBandwidthDistribution = ({
       <SectionHeader>
         <TitleRow>
           <SectionTitle>Recruiter bandwidth distribution for</SectionTitle>
-          <Dropdown value={metricKey} onChange={(e) => setMetricKey(e.target.value)}>
-            {METRICS.map((m) => (
-              <option key={m.key} value={m.key}>
-                {m.label}
-              </option>
-            ))}
-          </Dropdown>
+          <UdsDropdown
+            idKey="key"
+            valueKey="label"
+            options={METRICS}
+            selected={metric}
+            onChange={(opt) => setMetricKey(opt.key)}
+          />
         </TitleRow>
         {showManagersDropdown ? (
           <HeaderControls>
-            <Dropdown
-              value={selectedManagerId || ""}
-              onChange={(e) => onSelectManager?.(e.target.value || null)}
-            >
-              <option value="">All Managers</option>
-              {managers.map((m) => (
-                <option key={m.id || m.manager_id} value={m.id || m.manager_id}>
-                  {m.name || m.manager_name || m.email || m.id || m.manager_id}
-                </option>
-              ))}
-            </Dropdown>
+            <UdsDropdown
+              idKey="id"
+              valueKey="name"
+              placeholder="All Managers"
+              options={[
+                { id: "", name: "All Managers" },
+                ...managers.map((m) => ({
+                  id: m.id || m.manager_id,
+                  name: m.name || m.manager_name || m.email || m.id || m.manager_id,
+                })),
+              ]}
+              selected={
+                selectedManagerId
+                  ? {
+                      id: selectedManagerId,
+                      name:
+                        managers.find((m) => (m.id || m.manager_id) === selectedManagerId)
+                          ?.name ||
+                        managers.find((m) => (m.id || m.manager_id) === selectedManagerId)
+                          ?.manager_name ||
+                        selectedManagerId,
+                    }
+                  : null
+              }
+              onChange={(opt) => onSelectManager?.(opt.id || null)}
+            />
           </HeaderControls>
         ) : null}
       </SectionHeader>

@@ -29,7 +29,15 @@ export const Card = styled.div`
   border-radius: 12px;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: visible;
+`;
+
+// Horizontal rule separating the What-if Simulation block from the Current Funnel
+// State block inside the single combined card (Figma "Line 61").
+export const Divider = styled.div`
+  height: 1px;
+  background: #e2e8f0;
+  margin: 4px 20px 16px;
 `;
 
 export const CardHeader = styled.div`
@@ -154,19 +162,19 @@ export const NumberInput = styled.div`
 `;
 
 export const ApplyButton = styled.button`
-  background: #303f9f;
-  color: #ffffff;
+  background: ${({ disabled }) => (disabled ? "#E2E8F0" : "#303f9f")};
+  color: ${({ disabled }) => (disabled ? "#94A3B8" : "#ffffff")};
   border: none;
   border-radius: 6px;
   padding: 8px 16px;
   font-size: 13px;
   font-weight: 600;
   font-family: inherit;
-  cursor: pointer;
+  cursor: ${({ disabled }) => (disabled ? "not-allowed" : "pointer")};
   align-self: flex-start;
 
   &:hover {
-    background: #283593;
+    background: ${({ disabled }) => (disabled ? "#E2E8F0" : "#283593")};
   }
 `;
 
@@ -193,6 +201,10 @@ export const FunnelStageLabel = styled.div`
   font-size: 12px;
   color: #64748b;
   font-weight: 500;
+  line-height: 16px;
+  /* Reserve two lines so stages whose label wraps (e.g. "Fit for Role/Screenings
+     Initiated") keep their value row aligned with the single-line columns. */
+  min-height: 32px;
 `;
 
 export const FunnelStageValueRow = styled.div`
@@ -212,8 +224,48 @@ export const FunnelStageDrop = styled.span`
   color: #dc2626;
 `;
 
+// "+N needed" bump shown above a stage after the what-if prediction loads.
+export const FunnelStageBump = styled.span`
+  font-size: 11px;
+  font-weight: 600;
+  color: #303f9f;
+`;
+
+// --- What-if prediction loading state (frame 178:31119) -------------------------
+export const FunnelLoadingOverlay = styled.div`
+  position: relative;
+`;
+
+export const FunnelLoadingCenter = styled.div`
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+`;
+
+export const CraftingText = styled.div`
+  font-size: 16px;
+  font-weight: 600;
+  background: linear-gradient(115.64deg, #1976d2 -35.94%, #283593 30.57%, #ec407a 168.42%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+`;
+
+export const SkeletonBar = styled.div`
+  height: ${({ $h }) => $h || 10}px;
+  width: ${({ $w }) => $w || "60%"};
+  border-radius: 6px;
+  background: #eef2ff;
+`;
+
 export const FunnelChartHolder = styled.div`
   padding: 0 20px 16px;
+  min-height: 236px;
 `;
 
 export const Legend = styled.div`

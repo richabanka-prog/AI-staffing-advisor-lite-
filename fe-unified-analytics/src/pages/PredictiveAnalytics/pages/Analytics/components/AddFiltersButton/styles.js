@@ -5,6 +5,39 @@ export const Wrapper = styled.div`
   display: inline-block;
 `;
 
+export const ChipRow = styled.div`
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+`;
+
+export const FilterChip = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #303f9f;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+`;
+
+export const ChipClose = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #303f9f;
+  cursor: pointer;
+  padding: 0;
+  width: 14px;
+  height: 14px;
+`;
+
 export const Trigger = styled.button`
   display: inline-flex;
   align-items: center;

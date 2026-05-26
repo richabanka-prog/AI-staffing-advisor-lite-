@@ -108,8 +108,49 @@ const renderChange = (change) => {
   );
 };
 
-const TimeProbabilityV3 = ({ data }) => {
+const ORDER_PURPOSE_CHIPS = [
+  { id: "all", label: "All", value: null },
+  { id: "sourcing", label: "Sourcing", value: "sourcing" },
+  { id: "hiring", label: "Hiring", value: "hiring" },
+];
+
+const ChipsRow = ({ activeValue, onSelect }) => (
+  <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
+    {ORDER_PURPOSE_CHIPS.map((c) => {
+      const active = (activeValue || null) === c.value;
+      return (
+        <button
+          key={c.id}
+          type="button"
+          onClick={() => onSelect(c)}
+          style={{
+            border: `1px solid ${active ? "#303F9F" : "#E2E8F0"}`,
+            background: active ? "#E8EAF6" : "#ffffff",
+            color: active ? "#303F9F" : "#475569",
+            fontFamily: '"San Francisco", sans-serif',
+            fontSize: 11,
+            fontWeight: active ? 600 : 500,
+            padding: "2px 10px",
+            borderRadius: 999,
+            cursor: "pointer",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {c.label}
+        </button>
+      );
+    })}
+  </div>
+);
+
+const TimeProbabilityV3 = ({ data, filters, onFilterChange }) => {
   const handleRedirectToAnalytics = useTimeProbabilityRedirect();
+  // Read raw local-filter key — the apiBuilder maps it to `orderPurpose` for the payload.
+  const activeOrderPurpose = filters?.timeProbabilityOrderPurpose ?? null;
+  const handleChipClick = (chip) => {
+    if (!onFilterChange) return;
+    onFilterChange({ field: "timeProbabilityOrderPurpose", value: chip.value });
+  };
   const metrics = useMemo(() => {
     if (!data?.length) return [];
     const parsed = parseTrendStatList({ data, config: TIME_PROB_CONFIG });
@@ -136,7 +177,10 @@ const TimeProbabilityV3 = ({ data }) => {
     return (
       <CardContainerBar>
         <CardHeaderBar>
-          <CardTitle>Time & probability</CardTitle>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, flex: 1, minWidth: 0 }}>
+            <CardTitle>Time & probability</CardTitle>
+            <ChipsRow activeValue={activeOrderPurpose} onSelect={handleChipClick} />
+          </div>
           <ChevronButton onClick={handleRedirectToAnalytics}>
             <ChevronRightIcon />
           </ChevronButton>
@@ -151,7 +195,10 @@ const TimeProbabilityV3 = ({ data }) => {
   return (
     <CardContainerBar>
       <CardHeaderBar>
-        <CardTitle>Time & probability</CardTitle>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, flex: 1, minWidth: 0 }}>
+          <CardTitle>Time & probability</CardTitle>
+          <ChipsRow activeValue={activeOrderPurpose} onSelect={handleChipClick} />
+        </div>
         <ChevronButton onClick={handleRedirectToAnalytics}>
           <ChevronRightIcon />
         </ChevronButton>

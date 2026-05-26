@@ -408,7 +408,12 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
   // Dynamically render widgets by row
   return (
     <RecruiterViewContainer>
-      <RecruiterV3FirstRow widgetDataMap={widgetDataMap} loaders={loaders} />
+      <RecruiterV3FirstRow
+        widgetDataMap={widgetDataMap}
+        loaders={loaders}
+        filters={combinedFilters}
+        onFilterChange={handleFilterChange}
+      />
       {primaryOverviewWidget && !loaders[primaryOverviewWidget.widgetId] && (
         <Row>
           <primaryOverviewWidget.Component

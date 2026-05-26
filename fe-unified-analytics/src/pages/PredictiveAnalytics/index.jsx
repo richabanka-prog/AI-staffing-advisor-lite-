@@ -539,8 +539,11 @@ const PredictiveAnalytics = () => {
                           const params = Object.fromEntries([...searchParams]);
                           const urlSearchParams = "?" + new URLSearchParams(params).toString();
                           const route = TABS.find((t) => t.title === "Analytics")?.route;
+                          // Land directly on the Orders subtab so the filter context (clients,
+                          // cost centers, etc. from TopHealth and similar widgets) shows the
+                          // orders breakdown, not the recruiters list.
                           navigate({
-                            pathname: route,
+                            pathname: `${route}/orders`,
                             search: urlSearchParams,
                           });
                         }}

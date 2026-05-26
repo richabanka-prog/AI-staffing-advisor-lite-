@@ -25,6 +25,7 @@ import {
   useRecruitersWidgetIdMap,
 } from "../../helpers";
 import AddFiltersButton from "../../../../components/AddFiltersButton";
+import LocalFilterChips from "../../../../components/AddFiltersButton/LocalFilterChips";
 import { getFilterSections } from "../../../../components/AddFiltersButton/configs";
 
 const TALeadView = ({
@@ -155,8 +156,16 @@ const TALeadView = ({
   return (
     <ViewWrapper>
       {filterSections?.length ? (
-        <div style={{ display: "flex", alignItems: "center" }}>
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
           <AddFiltersButton
+            sections={filterSections}
+            value={localFilters}
+            suggestions={suggestions}
+            managers={managers}
+            recruiters={recruiters}
+            onFilterChange={handleFilterChange}
+          />
+          <LocalFilterChips
             sections={filterSections}
             value={localFilters}
             suggestions={suggestions}

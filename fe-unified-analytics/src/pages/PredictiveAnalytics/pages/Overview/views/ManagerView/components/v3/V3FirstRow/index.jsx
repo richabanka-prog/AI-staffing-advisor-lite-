@@ -39,7 +39,7 @@ const CARD_WIDTHS = {
 
 const ORDER = [ORDERS_OVERVIEW_ID, PERFORMANCE_OVERVIEW_ID, TIME_PROBABILITY_ID];
 
-const V3FirstRow = ({ widgetDataMap, loaders }) => {
+const V3FirstRow = ({ widgetDataMap, loaders, filters, onFilterChange }) => {
   const [scrollIndex, setScrollIndex] = useState(0);
   const [vpWidth, setVpWidth] = useState(0);
   const viewportRef = useRef(null);
@@ -96,7 +96,7 @@ const V3FirstRow = ({ widgetDataMap, loaders }) => {
                   <WidgetLoader />
                 </LoadingCard>
               ) : (
-                <Component data={data} />
+                <Component data={data} filters={filters} onFilterChange={onFilterChange} />
               )}
             </CardSlot>
           ))}
