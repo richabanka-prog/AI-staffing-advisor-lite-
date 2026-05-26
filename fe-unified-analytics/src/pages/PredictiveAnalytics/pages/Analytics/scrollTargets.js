@@ -7,6 +7,8 @@ export const SCROLL_TARGETS = {
   ACTIVE_RECRUITERS_COMPARISON: "active-recruiters-comparison",
   YOUR_ORDERS_BY: "your-orders-by",
   ALL_RECRUITERS_TABLE: "all-recruiters-table",
+  // Workforce Planning recruiter-orders table (Reallocation / Redeployment tabs).
+  WORKFORCE_RECRUITER_TABLE: "workforce-recruiter-table",
 };
 
 export const HIGHLIGHT_PARAM = "highlight";

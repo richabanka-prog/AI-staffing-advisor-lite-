@@ -35,7 +35,7 @@ export const LabelText = styled.span`
   color: #475569;
   text-decoration: underline dotted #cbd5e0;
   text-underline-offset: 4px;
-  cursor: help;
+  cursor: default;
   white-space: nowrap;
 `;
 

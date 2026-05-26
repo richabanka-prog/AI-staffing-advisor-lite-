@@ -48,6 +48,15 @@ const FILTER_KEYS_FOR_PAYLOAD = [
   "useOldNewTable",
   "upToDateParam",
   "weekStartDay",
+  // Dimension filters seeded from the Overview "Recruiter Capacity By" row redirect.
+  // TODO(BE): confirm these keys are honored by the Recruiters sub-tab widgets.
+  "client",
+  "costCenter",
+  "region",
+  "team",
+  "jobCategory",
+  "jobType",
+  "branch",
 ];
 
 const pickFilters = (filters) => {

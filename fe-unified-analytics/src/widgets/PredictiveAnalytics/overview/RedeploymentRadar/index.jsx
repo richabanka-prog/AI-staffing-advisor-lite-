@@ -1,7 +1,11 @@
 import React, { useState, useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { buildWorkforcePlanningUrl } from "../../../../pages/PredictiveAnalytics/pages/Overview/redirectHelpers";
+import {
+  buildWorkforcePlanningUrl,
+  WFP_TABLE_TABS,
+} from "../../../../pages/PredictiveAnalytics/pages/Overview/redirectHelpers";
+import { SCROLL_TARGETS } from "../../../../pages/PredictiveAnalytics/pages/Analytics/scrollTargets";
 import {
   RedeploymentRadarContainer,
   HeaderSection,
@@ -87,7 +91,13 @@ const RedeploymentRadarWidget = ({ data, config }) => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const handleWorkforcePlannerClick = () => {
-    navigate(buildWorkforcePlanningUrl({ baseSearchParams: searchParams }));
+    navigate(
+      buildWorkforcePlanningUrl({
+        baseSearchParams: searchParams,
+        tableTab: WFP_TABLE_TABS.REDEPLOYMENT,
+        highlight: SCROLL_TARGETS.WORKFORCE_RECRUITER_TABLE,
+      })
+    );
   };
   const [activeTab, setActiveTab] = useState(TABS.REDEPLOYMENT);
 

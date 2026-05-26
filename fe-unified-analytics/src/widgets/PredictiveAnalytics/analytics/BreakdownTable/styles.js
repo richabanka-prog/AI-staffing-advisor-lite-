@@ -141,6 +141,12 @@ export const EmailText = styled.div`
   color: #718096;
   font-weight: 400;
   text-transform: none;
+  /* Keep the email to a single line; truncate with an ellipsis when it overflows
+     so the copy button beside it stays visible. */
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 `;
 export const OrderLink = styled.a`
   font-family:

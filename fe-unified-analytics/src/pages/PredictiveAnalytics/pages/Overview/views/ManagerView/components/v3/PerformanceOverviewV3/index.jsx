@@ -96,8 +96,12 @@ const PerformanceOverviewV3 = ({ data }) => {
       key: "avg_orders_per_recruiter",
       label: "Avg orders per recruiter",
       icon: <AvgOrdersIcon />,
-      value: row.avg_orders_per_recruiter_latest,
-      last: row.avg_orders_per_recruiter_last_month,
+      // TA Lead's `predictive_analytics_overview` ships uppercase keys; Manager's
+      // `predictive_analytics_manager_overview` ships lowercase. Read either form so
+      // the last-month comparison renders for both personas.
+      // TODO(BE): confirm the exact TA-Lead uppercase key names against the live response.
+      value: row.avg_orders_per_recruiter_latest ?? row["Avg Orders Per Recruiter Latest"],
+      last: row.avg_orders_per_recruiter_last_month ?? row["Avg Orders Per Recruiter Last Month"],
       diffType: "normal",
       tooltip: {
         title: "Avg orders per recruiter",
@@ -108,8 +112,10 @@ const PerformanceOverviewV3 = ({ data }) => {
       key: "overloaded_recruiters",
       label: "Overloaded recruiters",
       icon: <OverloadedIcon />,
-      value: row.overloaded_recruiters_latest,
-      last: row.overloaded_recruiters_last_month,
+      // TA Lead ships uppercase keys (lowercase missing) → last-month delta was
+      // dropping out. Read either form. TODO(BE): confirm TA-Lead uppercase key names.
+      value: row.overloaded_recruiters_latest ?? row["Total Overloaded Recruiters Latest"],
+      last: row.overloaded_recruiters_last_month ?? row["Total Overloaded Recruiters Last Month"],
       diffType: "reverse",
       tooltip: {
         title: "Overloaded recruiters",

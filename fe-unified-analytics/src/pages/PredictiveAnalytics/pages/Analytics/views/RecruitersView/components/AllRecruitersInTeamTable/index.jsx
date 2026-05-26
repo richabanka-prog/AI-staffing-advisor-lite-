@@ -1,10 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ExternalLink, Repeat, Search, ArrowUpDown } from "lucide-react";
 import { Tooltip, tooltipClasses, Typography } from "@mui/material";
 import { styled as muiStyled } from "@mui/material/styles";
 
 import { useFetchWidgetData } from "../../../../../../../../api/common";
 import { PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../../../../../constants/AppConstants";
+import {
+  buildOrdersTabUrl,
+  buildInsightsTabUrl,
+  buildWorkforcePlanningUrl,
+  WFP_TABLE_TABS,
+} from "../../../../../Overview/redirectHelpers";
+import { SCROLL_TARGETS } from "../../../../scrollTargets";
 import WidgetLoader from "../../../../../../../../components/common/WidgetLoader";
 import Dropdown from "../../../../../../../../components/common/Dropdown";
 import MagicAiIcon from "../../../../../../components/MagicAiIcon";
@@ -110,11 +118,36 @@ const InsightsTooltip = muiStyled(({ className, ...props }) => (
 
 const SortChevrons = () => <ArrowUpDown size={14} strokeWidth={1.75} color="#94A3B8" />;
 
-const handleAction = (action, recruiterId) => {
-  console.log(`recruiter action: ${action}`, { recruiter_id: recruiterId });
-};
-
 const AllRecruitersInTeamTable = ({ widgetId, filters, selectedPersonaType, enabled = true }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  // Per-row actions: open recruiter → Orders sub-tab filtered to that recruiter;
+  // insights → Insights tab scoped to the recruiter; reallocation → Workforce
+  // Planning with the recruiter filter + Reallocation table tab preselected.
+  const handleAction = (action, recruiterId) => {
+    if (action === "insights") {
+      navigate(buildInsightsTabUrl({ baseSearchParams: searchParams, recruiterId }));
+    } else if (action === "external-link") {
+      navigate(
+        buildOrdersTabUrl({
+          baseSearchParams: searchParams,
+          recruiterIdFilter: recruiterId,
+          highlight: SCROLL_TARGETS.ORDERS_BREAKDOWN_TABLE,
+        })
+      );
+    } else if (action === "reallocation") {
+      navigate(
+        buildWorkforcePlanningUrl({
+          baseSearchParams: searchParams,
+          recruiterIdFilter: recruiterId,
+          tableTab: WFP_TABLE_TABS.REALLOCATION,
+          highlight: SCROLL_TARGETS.WORKFORCE_RECRUITER_TABLE,
+        })
+      );
+    }
+  };
+
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [search, setSearch] = useState("");

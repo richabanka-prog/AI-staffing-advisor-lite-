@@ -14,9 +14,12 @@ import { styled as muiStyled } from "@mui/material/styles";
 import MagicAiIcon from "../../../../../../../components/MagicAiIcon";
 import {
   buildOrdersTabUrl,
+  buildRecruitersTabUrl,
   buildWorkforcePlanningUrl,
   buildInsightsTabUrl,
+  WFP_TABLE_TABS,
 } from "../../../../../redirectHelpers";
+import { SCROLL_TARGETS } from "../../../../../../Analytics/scrollTargets";
 import {
   Card,
   Header,
@@ -93,14 +96,26 @@ const useBandwidthNavigation = () => {
       if (action === "insights") {
         navigate(buildInsightsTabUrl({ baseSearchParams: searchParams, recruiterId }));
       } else if (action === "external-link") {
+        // "Open recruiter" → Recruiters sub-tab, filtered to this recruiter, with the
+        // "All recruiters in team" table highlighted.
         navigate(
-          buildOrdersTabUrl({
+          buildRecruitersTabUrl({
             baseSearchParams: searchParams,
             recruiterIdFilter: recruiterId,
+            highlight: SCROLL_TARGETS.ALL_RECRUITERS_TABLE,
           })
         );
       } else if (action === "reallocation") {
-        navigate(buildWorkforcePlanningUrl({ baseSearchParams: searchParams }));
+        // "Reallocation" → Workforce Planning with this recruiter applied + the
+        // Reallocation table tab preselected and highlighted.
+        navigate(
+          buildWorkforcePlanningUrl({
+            baseSearchParams: searchParams,
+            recruiterIdFilter: recruiterId,
+            tableTab: WFP_TABLE_TABS.REALLOCATION,
+            highlight: SCROLL_TARGETS.WORKFORCE_RECRUITER_TABLE,
+          })
+        );
       }
     },
   };

@@ -30,6 +30,15 @@ export const Chip = styled.button`
 export const ChartHolder = styled.div`
   flex: 1;
   min-height: 240px;
+  /* Fill the stretched card height so the chart matches the sibling widget's
+     height (Active recruiters comparison) instead of only taking content height. */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  & > * {
+    flex: 1;
+    min-height: 0;
+  }
 `;
 
 export const EmptyMsg = styled.div`

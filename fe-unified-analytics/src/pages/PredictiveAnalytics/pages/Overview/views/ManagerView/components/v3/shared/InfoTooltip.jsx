@@ -30,16 +30,6 @@ const TitleBlock = ({ title, body, footer }) => (
   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
     {title && (
       <div style={{ display: "flex", alignItems: "center", gap: 6, fontWeight: 600 }}>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="10" stroke="#94a3b8" strokeWidth="1.5" />
-          <path
-            d="M12 8h.01M11 12h1v4h1"
-            stroke="#94a3b8"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
         <span>{title}</span>
       </div>
     )}

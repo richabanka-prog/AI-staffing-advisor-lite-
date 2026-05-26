@@ -216,10 +216,14 @@ export const RoleMetaText = styled.span`
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
   max-width: 150px;
-  /* Remove: white-space: nowrap; overflow: hidden; text-overflow: ellipsis; */
+  /* Truncate the job category to a single line; the surrounding Tooltip shows
+     the full value on hover. */
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
 `;
 
 export const Separator = styled.div`
@@ -404,8 +408,12 @@ export const ColumnValueCategory = styled.span`
   font-size: ${(props) => props.fontSize || "14px"};
   font-weight: ${(props) => props.fontWeight || "500"};
   line-height: 20px;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
   max-width: 120px;
-  /* Remove: white-space: nowrap; overflow: hidden; text-overflow: ellipsis; */
+  /* Truncate the job category to a single line; the surrounding Tooltip shows
+     the full value on hover. */
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
 `;

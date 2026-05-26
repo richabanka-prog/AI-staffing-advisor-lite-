@@ -178,6 +178,12 @@ const Analytics = ({
     if (searchParams.get(LOCAL_FILTER_PARAMS.region)) {
       incomingLocal.region = searchParams.get(LOCAL_FILTER_PARAMS.region);
     }
+    if (searchParams.get(LOCAL_FILTER_PARAMS.breakdownValue)) {
+      // The Orders "Breakdown by" widget selects its metric from the `breakdownByMetric`
+      // local filter (matched against metricOptions[].key, e.g. "fill^_probability").
+      // Seed it from the redirect's breakdownValue so the widget opens on that metric.
+      incomingLocal.breakdownByMetric = searchParams.get(LOCAL_FILTER_PARAMS.breakdownValue);
+    }
     const incomingJobCategory = searchParams.get("localJobCategory");
 
     const hasAny = Object.keys(incomingLocal).length > 0 || !!incomingJobCategory;
@@ -256,6 +262,7 @@ const Analytics = ({
     ) {
       title = "Scenario Planning";
     }
+    const isSelected = tab.value === activeSubTab;
     return {
       ...tab,
       title,
@@ -266,7 +273,10 @@ const Analytics = ({
           ) : (
             <img src={tab.iconSrc} width={16} height={16} alt={title} />
           )}
-          <Typography variant="subtitle2SemiBold" component="span">
+          <Typography
+            variant={isSelected ? "subtitle2SemiBold" : "subtitle2Regular"}
+            component="span"
+          >
             {title}
           </Typography>
         </SubTabLabel>

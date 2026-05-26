@@ -19,7 +19,10 @@ const buildOptions = ({ rows }) => {
     .sort((a, b) => b.y - a.y);
 
   return {
-    chart: { type: "bar", height: Math.max(260, sorted.length * 28 + 80) },
+    // height: null lets the chart fill its (stretched) container height so the card
+    // matches the sibling "Active recruiters comparison" widget. Falls back to the
+    // content-based min via ChartHolder's min-height.
+    chart: { type: "bar", height: null },
     credits: { enabled: false },
     title: { text: "" },
     legend: { enabled: false },

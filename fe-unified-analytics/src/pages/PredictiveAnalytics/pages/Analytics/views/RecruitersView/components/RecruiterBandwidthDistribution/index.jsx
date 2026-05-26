@@ -97,7 +97,7 @@ const buildOptions = ({ rowsByBandwidth, metric }) => {
       },
     },
     plotOptions: {
-      column: { borderRadius: 6, borderWidth: 0, pointPadding: 0.2 },
+      column: { borderRadius: 6, borderWidth: 0, pointWidth: 16 },
     },
     series: [
       {
