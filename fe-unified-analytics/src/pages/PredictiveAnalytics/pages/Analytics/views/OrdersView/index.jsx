@@ -215,10 +215,7 @@ const Row0Scrollable = ({
         )}
         {widgets.map((widget) => {
           // When an orderPurpose filter is active, hide the canonical "Total active orders" tile.
-          if (
-            hidingAll &&
-            widget.widgetId?.startsWith("predictive_analytics_total_active_jobs")
-          ) {
+          if (hidingAll && widget.widgetId?.startsWith("predictive_analytics_total_active_jobs")) {
             return null;
           }
           return loaders[widget.widgetId] && !resolveKpiOverride(widget.widgetId) ? (
@@ -455,18 +452,15 @@ const OrdersView = ({
   // an additional orderPurpose filter. Distinct queryKeys prevent React Query dedup.
   const totalActiveJobsWidgetId = useMemo(
     () =>
-      widgetList?.find((w) =>
-        w?.widgetId?.startsWith("predictive_analytics_total_active_jobs")
-      )?.widgetId || null,
+      widgetList?.find((w) => w?.widgetId?.startsWith("predictive_analytics_total_active_jobs"))
+        ?.widgetId || null,
     [widgetList]
   );
 
   // Hide the Hiring/Sourcing tile that matches the active global+local orderPurpose
   // filter — per spec, choosing a purpose narrows the KPI row down to the matching one.
   const activeOrderPurpose =
-    combinedFilters?.orderPurpose ||
-    combinedFilters?.ordersOrderPurpose ||
-    null;
+    combinedFilters?.orderPurpose || combinedFilters?.ordersOrderPurpose || null;
   const hidingHiring = activeOrderPurpose === "sourcing";
   const hidingSourcing = activeOrderPurpose === "hiring";
   const hidingAll = !!activeOrderPurpose; // also hide the original "Total active orders" tile

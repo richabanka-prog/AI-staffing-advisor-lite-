@@ -40,7 +40,7 @@ const SIDEBAR_TABS = [
 
 const DEMO_SIDEBAR_TABS = [
   {
-    text: "Programmatic Intelligence",
+    text: "Programmatic IQ",
     route: `${PREDICTIVE_ANALYTICS_ROUTE}/${PREDICTIVE_ANALYTICS_PROGRAMMATIC_INTELLIGENCE_ROUTE_IDENTIFIER}`,
     icon: "programmatic",
     hoverIcon: "programmatic-active",

@@ -109,15 +109,19 @@ const renderChange = (change) => {
 };
 
 const ORDER_PURPOSE_CHIPS = [
-  { id: "all", label: "All", value: null },
+  // "all" is a sentinel — the apiBuilder omits `orderPurpose` when it sees "all" (unfiltered).
+  { id: "all", label: "All", value: "all" },
   { id: "sourcing", label: "Sourcing", value: "sourcing" },
   { id: "hiring", label: "Hiring", value: "hiring" },
 ];
 
+// Default chip selection when the user hasn't clicked one yet.
+const DEFAULT_ORDER_PURPOSE = "hiring";
+
 const ChipsRow = ({ activeValue, onSelect }) => (
   <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
     {ORDER_PURPOSE_CHIPS.map((c) => {
-      const active = (activeValue || null) === c.value;
+      const active = activeValue === c.value;
       return (
         <button
           key={c.id}
@@ -146,7 +150,8 @@ const ChipsRow = ({ activeValue, onSelect }) => (
 const TimeProbabilityV3 = ({ data, filters, onFilterChange }) => {
   const handleRedirectToAnalytics = useTimeProbabilityRedirect();
   // Read raw local-filter key — the apiBuilder maps it to `orderPurpose` for the payload.
-  const activeOrderPurpose = filters?.timeProbabilityOrderPurpose ?? null;
+  // When the user hasn't clicked a chip yet, default to "Hiring" (matches the builder default).
+  const activeOrderPurpose = filters?.timeProbabilityOrderPurpose ?? DEFAULT_ORDER_PURPOSE;
   const handleChipClick = (chip) => {
     if (!onFilterChange) return;
     onFilterChange({ field: "timeProbabilityOrderPurpose", value: chip.value });
