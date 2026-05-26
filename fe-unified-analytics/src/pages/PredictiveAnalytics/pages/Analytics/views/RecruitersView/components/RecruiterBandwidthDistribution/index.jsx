@@ -179,8 +179,7 @@ const RecruiterBandwidthDistribution = ({
                   ? {
                       id: selectedManagerId,
                       name:
-                        managers.find((m) => (m.id || m.manager_id) === selectedManagerId)
-                          ?.name ||
+                        managers.find((m) => (m.id || m.manager_id) === selectedManagerId)?.name ||
                         managers.find((m) => (m.id || m.manager_id) === selectedManagerId)
                           ?.manager_name ||
                         selectedManagerId,

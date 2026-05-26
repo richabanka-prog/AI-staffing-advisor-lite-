@@ -11,11 +11,18 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "recruiterId", localKey: "recruiterId" },
   { globalKey: "entity", localKey: "entity" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
-  // Widget-local "Evergreen" chip on OrdersOverviewV3: All / Sourcing / Hiring.
-  // The widget writes its chip state to `ordersOverviewOrderPurpose` via
-  // onFilterChange; we map it to the canonical `orderPurpose` BE key here.
-  { globalKey: "ordersOverviewOrderPurpose", localKey: "orderPurpose" },
 ];
+
+// Widget-local "Evergreen" chip on OrdersOverviewV3: All / Sourcing / Hiring.
+// The widget writes its chip state to `ordersOverviewOrderPurpose` via onFilterChange;
+// we map it to the canonical `orderPurpose` BE key. Default is "Hiring": when the key is
+// absent (first load, no chip clicked yet) we send "hiring". The "All" chip uses the
+// sentinel value "all", which omits `orderPurpose` entirely (unfiltered).
+const resolveOrderPurpose = (filters) => {
+  const raw = filters?.ordersOverviewOrderPurpose;
+  if (raw === "all") return undefined;
+  return raw || "hiring";
+};
 
 export const buildQueryKey = ({ filters }) => {
   const keys = [...Object.values(GLOBAL_FILTER_KEYS)];
@@ -29,6 +36,9 @@ export const buildQueryKey = ({ filters }) => {
       filterMap[item.localKey] = filters[item.globalKey];
     }
   });
+
+  const orderPurpose = resolveOrderPurpose(filters);
+  if (orderPurpose) filterMap.orderPurpose = orderPurpose;
 
   return [WIDGET_IDENTIFIER, filterMap];
 };
@@ -45,6 +55,9 @@ export const buildPayload = ({ filters }) => {
       filterMap[item.localKey] = filters[item.globalKey];
     }
   });
+
+  const orderPurpose = resolveOrderPurpose(filters);
+  if (orderPurpose) filterMap.orderPurpose = orderPurpose;
 
   return { filters: filterMap };
 };

@@ -20,7 +20,7 @@ export const TABS = [
 
 export const DEMO_TABS = [
   {
-    title: "Programmatic Intelligence",
+    title: "Programmatic IQ",
     route: PREDICTIVE_ANALYTICS_PROGRAMMATIC_INTELLIGENCE_ROUTE_IDENTIFIER,
   },
   {

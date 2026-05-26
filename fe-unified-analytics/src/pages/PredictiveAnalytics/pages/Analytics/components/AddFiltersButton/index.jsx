@@ -30,7 +30,9 @@ const resolveOptionsForItem = (item, { suggestions, managers, recruiters }) => {
 
   if (item.optionsSource.startsWith("static:")) {
     return (item.staticOptions || []).map((v) =>
-      typeof v === "object" && v !== null ? { value: v.value, label: v.label } : { value: v, label: v }
+      typeof v === "object" && v !== null
+        ? { value: v.value, label: v.label }
+        : { value: v, label: v }
     );
   }
 

@@ -194,9 +194,7 @@ const RecruitersComparisonScatter = ({
               selected={
                 selectedManagerId
                   ? (() => {
-                      const m = managers.find(
-                        (x) => (x.id || x.manager_id) === selectedManagerId
-                      );
+                      const m = managers.find((x) => (x.id || x.manager_id) === selectedManagerId);
                       return {
                         id: selectedManagerId,
                         name:

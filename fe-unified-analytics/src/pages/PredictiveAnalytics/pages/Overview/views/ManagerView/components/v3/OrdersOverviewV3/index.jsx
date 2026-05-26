@@ -31,10 +31,14 @@ import {
 } from "./styles";
 
 const ORDER_PURPOSE_CHIPS = [
-  { id: "all", label: "All", value: null },
+  // "all" is a sentinel — the apiBuilder omits `orderPurpose` when it sees "all" (unfiltered).
+  { id: "all", label: "All", value: "all" },
   { id: "sourcing", label: "Sourcing", value: "sourcing" },
   { id: "hiring", label: "Hiring", value: "hiring" },
 ];
+
+// Default chip selection when the user hasn't clicked one yet.
+const DEFAULT_ORDER_PURPOSE = "hiring";
 
 const RISK_ORDER = ["VERY_LOW_RISK", "LOW_RISK", "MEDIUM_RISK", "HIGH_RISK", "VERY_HIGH_RISK"];
 
@@ -150,8 +154,9 @@ const OrdersOverviewV3 = ({
   const [searchParams] = useSearchParams();
 
   // Read raw local-filter key — the apiBuilder maps it to `orderPurpose` for the
-  // payload, but the widget itself only sees the unmapped localFilters key.
-  const activeOrderPurpose = filters?.ordersOverviewOrderPurpose ?? null;
+  // payload, but the widget itself only sees the unmapped localFilters key. When the
+  // user hasn't clicked a chip yet, default to "Hiring" (matches the builder default).
+  const activeOrderPurpose = filters?.ordersOverviewOrderPurpose ?? DEFAULT_ORDER_PURPOSE;
   const handleChipClick = (chip) => {
     if (!onFilterChange) return;
     onFilterChange({ field: "ordersOverviewOrderPurpose", value: chip.value });
@@ -204,7 +209,7 @@ const OrdersOverviewV3 = ({
       {ORDER_PURPOSE_CHIPS.map((c) => (
         <Chip
           key={c.id}
-          $active={(activeOrderPurpose || null) === c.value}
+          $active={activeOrderPurpose === c.value}
           onClick={() => handleChipClick(c)}
           type="button"
         >
