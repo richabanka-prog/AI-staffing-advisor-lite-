@@ -130,8 +130,8 @@ const NavBar = ({
     return false;
   })();
   const isCopilotDisabled = (() => {
-    // if (!!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return false;
-    return false;
+    if (!!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return false;
+    return true;
   })();
 
   const handleRoadmapIframeBackClick = () => {
