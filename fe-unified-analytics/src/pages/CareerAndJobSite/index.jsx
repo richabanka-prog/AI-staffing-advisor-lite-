@@ -69,10 +69,11 @@ const CareerAndJobSite = () => {
     }))
   );
 
-  const { globalFilters, currentProduct } = useGlobalFiltersStore(
+  const { globalFilters, currentProduct, dateFormat } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
       currentProduct: state.currentProduct,
+      dateFormat: state.dateFormat,
     }))
   );
 
@@ -217,6 +218,7 @@ const CareerAndJobSite = () => {
           ?.flatMap((row) => row)
           .find((widget) => widget.widgetId === widgetToDownload);
         const payload = widget.buildPayload({ filters: combinedFilters });
+        payload.filters.dateFormat = dateFormat;
         const params = { format: opt };
         const response = await downloadWidget({
           payload,

@@ -13,7 +13,7 @@ import Loader from "../../../components/common/Loader";
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../api/common";
 import { downloadWidget } from "../../../apiHandlers/common";
 import Mixpanel from "../../../services/MixPanel";
-import { useGlobalDataStore } from "../../../stores/global";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 import {
   buildPayload,
   DOWNLOAD_FORMAT_OPTIONS,
@@ -33,6 +33,12 @@ const ChatbotDetailedInsights = ({ filters, dashboardId = "chatbot_analytics" })
   const { dashboards } = useGlobalDataStore(
     useShallow((state) => ({
       dashboards: state.dashboards,
+    }))
+  );
+
+  const { dateFormat } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      dateFormat: state.dateFormat,
     }))
   );
 
@@ -119,6 +125,7 @@ const ChatbotDetailedInsights = ({ filters, dashboardId = "chatbot_analytics" })
           advancedFilterOptions: [],
           widgetId: widget.widgetId,
         });
+        payload.filters.dateFormat = dateFormat;
         const params = { format };
         const response = await downloadWidget({
           payload,

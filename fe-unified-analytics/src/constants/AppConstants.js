@@ -63,6 +63,7 @@ export const LOCAL_STORAGE_KEYS = {
   TABS_IN_REPORTS_DROPDOWN: "tabsInReportsDropdown",
   SEEN_COPILOT_PROMO: "seenCopilotPromo",
   CONSENTED_EMAILS: "consentedEmails",
+  DATE_FORMAT: "dateFormat",
 };
 
 export const GLOBAL_FILTER_KEYS = {

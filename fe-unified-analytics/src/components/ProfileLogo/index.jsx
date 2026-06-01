@@ -41,7 +41,14 @@ const ProfileLogo = () => {
     }))
   );
 
-  const { globalFilters, currentProduct } = useGlobalFiltersStore();
+  const { globalFilters, currentProduct, dateFormat, setDateFormat } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+      currentProduct: state.currentProduct,
+      dateFormat: state.dateFormat,
+      setDateFormat: state.setDateFormat,
+    }))
+  );
 
   const [isOpen, setIsOpen] = useState(false);
   const [isExchangeSet, toggleExchange] = useState(false);
@@ -78,6 +85,12 @@ const ProfileLogo = () => {
     setItemInLocalStorage(LOCAL_STORAGE_KEYS.EXCHANGE_VISIBILITY, jaxValue);
   };
 
+  const handleUpdateDateFormat = (dateFormat) => {
+    setDateFormat(dateFormat);
+    setItemInLocalStorage(LOCAL_STORAGE_KEYS.DATE_FORMAT, dateFormat);
+    setIsOpen(false);
+  };
+
   useEffect(() => {
     if (userDetails?.exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) {
       const params = Object.fromEntries([...searchParams]);
@@ -89,6 +102,8 @@ const ProfileLogo = () => {
 
   const MENU_ITEMS = getMenuItems({
     globalFilters,
+    dateFormat,
+    handleUpdateDateFormat,
     primaryCurrency: userDetails?.primaryCurrency,
     supportedCurrencies: SUPPORTED_CURRENCIES,
     handleLogout,

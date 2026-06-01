@@ -1,11 +1,17 @@
 import styled from "styled-components";
+import { TextContainer } from "../InfoPopup/styles";
 
 export const DropdownMenuItemElem = styled.div`
   display: flex;
   align-items: center;
+  gap: 0.5rem;
 
   span {
     color: #374151;
+  }
+
+  ${TextContainer} {
+    left: -5.5rem;
   }
 `;
 
@@ -60,7 +66,7 @@ export const DropdownMenuItemList = styled.ul`
 export const DropdownSubMenuItemListContainer = styled.div`
   position: absolute;
   top: 0;
-  right: 14rem;
+  right: 16rem;
   width: 10rem;
   background-color: #ffffff;
   border: 1px solid #e2e8f0;

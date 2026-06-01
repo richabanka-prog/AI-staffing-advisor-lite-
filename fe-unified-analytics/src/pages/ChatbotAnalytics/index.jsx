@@ -43,9 +43,10 @@ const ChatbotAnalytics = () => {
     }))
   );
 
-  const { globalFilters } = useGlobalFiltersStore(
+  const { globalFilters, dateFormat } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
+      dateFormat: state.dateFormat,
     }))
   );
 
@@ -171,6 +172,7 @@ const ChatbotAnalytics = () => {
           filters: combinedFilters,
           advancedFilterOptions: [],
         });
+        payload.filters.dateFormat = dateFormat;
         const params = { format: opt };
         const response = await downloadWidget({
           payload,

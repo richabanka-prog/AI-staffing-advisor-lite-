@@ -8,7 +8,7 @@ export const InfoPopupContainer = styled.div`
 
 export const PopupContainer = styled.div`
   position: fixed;
-  z-index: 1001;
+  z-index: 9999;
   pointer-events: none;
   display: flex;
   flex-direction: column;

@@ -94,6 +94,10 @@ export const DropdownMenuItemList = styled.ul`
   padding: 0;
   margin: 0;
 
+  .date-format-menu-item {
+    filter: brightness(1.2);
+  }
+
   span:last-child div {
     border-bottom-left-radius: 0.5rem;
     border-bottom-right-radius: 0.5rem;
@@ -107,7 +111,7 @@ export const DropdownMenuItemListContainer = styled.div`
   position: absolute;
   top: 2.8rem;
   right: 0;
-  width: 14rem;
+  width: 16rem;
   box-shadow: 0 1px 0.5rem rgba(0, 0, 0, 0.3);
   opacity: 0;
   visibility: hidden;
@@ -179,6 +183,7 @@ export const JAXItemContainer = styled.div`
 
   .jax {
     margin-left: -0.2rem;
+    margin-right: 0.6rem;
   }
 `;
 export const JAXItemText = styled.span`
