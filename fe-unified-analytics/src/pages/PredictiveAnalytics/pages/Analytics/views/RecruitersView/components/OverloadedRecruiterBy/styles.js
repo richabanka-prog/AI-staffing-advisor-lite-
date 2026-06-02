@@ -87,6 +87,24 @@ export const ChartHolder = styled.div`
   scrollbar-width: thin;
 `;
 
+// Static percent scale pinned below the scrolling chart so the 0%–100% axis is
+// always visible (the chart's own axis would only show after scrolling to the
+// bottom). Left padding matches the chart's category-label gutter so ticks align
+// with the plot area.
+export const AxisStrip = styled.div`
+  display: flex;
+  justify-content: space-between;
+  padding-left: ${({ $gutter }) => $gutter || 120}px;
+  padding-right: 8px;
+  margin-top: 2px;
+`;
+
+export const AxisTick = styled.span`
+  font-family: "SF Pro Text", sans-serif;
+  font-size: 11px;
+  color: #94a3b8;
+`;
+
 // Local override of SectionCard for this widget: cap card height and let
 // only the chart area scroll (header + legend stay pinned).
 export const Card = styled.div`

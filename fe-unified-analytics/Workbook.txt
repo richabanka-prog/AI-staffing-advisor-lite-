@@ -2081,3 +2081,151 @@ B. Existing improvements
 #13 — Hiring Funnel secondary dropdown — relates to #4 above (Order Purpose addition). But the existing secondary dropdown already shows no options? Or is it the data-driven groupBy list that's empty? Need to check. - yes 
 
 I have answered all the question do all the above changes mentioned in the previous caht at once only you can do in phases but at one go , make a complete to do 
+
+
+
+>>>>>>>>>>>>>> 26 May >>>>>>>>>>
+Following are the list of issues we are having currently , I have try to give list of issues as per each persona and each tab inside each persona 
+
+Issue in the Side Navigation panel -> "Ai Staffing Advisor" Icon in the side bar need to be changed to PredictiveAnalyticsSelected / PredictiveAnalyticsUnselected present in /pages/PredictiveAnalytics/images folder 
+
+1.Ta Leader Persona -> 
+
+A. Overview -> Please remove question mark appearing while tooltip hover interaction
+i. Performance Overview widget -> Overloaded recruiters last month comparison is not being rendered need to map “overloaded_recruiters_last_month” 
+ii. Overview page as well as Insights page has a bottom extra padding due to which the bottom widgets look like cut from bottom upon default view and when scrolled they are visible match to the Analytics page layout 
+iii. Time and Fill Probability Widget -> upon redirection click redirect to Analytics Tab -> Orders Subtab -> here highlights the “Breakdown by” widget up to  this point all behaviour is correct but inside this “Breakdown by” widget we need to select the “breakdownValueParam” as "fill^_probability"
+iv. “Recruiter Capacity By” -> upon clicking any row redirection it is redirected to Analytics Tab -> Recruiters sub tab and highlight the “All recruiters in team” table which is expected but it shall also apply the filter of client / cost center / region / team / job category / job type filter whatever metric was chosen in “Recruiter Capacity By” widget and in which row the click happened 
+v. Region health distribution widget - "Region analytics" redirection CTA should be renamed to "Order analytics" 
+vi. Region health distribution widget - upon clicking region bar it is redirecting to the Analytics tab -> Orders tab with the Risk filter applied but region filters is not being applied we need to apply this as well 
+
+
+B. Analytics tab -> has 3 Subtabs “Recruiters”aka”Benchmark” | “orders” | “Workforce planning” aka “Scenario Planning” -> when a tab is selected that variation has correct typography i.e. subtitle2SemiBold but when the tab is not selected in that case as well it is subtitle2SemiBold whereas it shall be subtitle2Regular 
+i. Recruiters sub tab
+a. Upon changing filter in All Recruiter comparison the manager filter shall be only applied    to this widget , api all shall also happen only for this widget instead it is happening for all the widgets in ta lead recruiter page 
+b. “All Recruiters Comparison” -> change the copy of legend from “Other recruiters” -> “Recruiters” , only 2 quadrants shall have color instead of all 4 , change tooltip design -> Quadrant design -> https://www.figma.com/design/JcGZuUXRu18yv9n6NKgs3U/Analytics-page?node-id=386-41052&t=oIr0aS9ehFTYWWXy-0
+
+			Tooltip design ->   https://www.figma.com/design/JcGZuUXRu18yv9n6NKgs3U/Analytics-page?node-id=160-198103&t=oIr0aS9ehFTYWWXy-0
+
+
+c. Row 1 KPI widgets no tooltip on trendline charts hover
+d. Recruiter bandwidth distribution for widget - bar width should be 16px
+e. “All Recruiter in the team” has a redirect Icon adjacent to Recruiter name upon clicking this shall open the Analytics tab -> Orders subtab with the recruiter filter in local filters , local filters already has Recruiters Filter and already has list of recruiters in that we need to redirect with the recruiterId and apply that particular recruiter on the Orders sub tab 
+
+
+
+ii. Orders sub tab
+a. The average time to fill widget kpi shall be “overall_avg_time_to_fill” shall be rounded off to a integer
+b. Orders breakdown table -> Recruiter assigned column -> Email should be truncated if exceeding 1 line.
+
+
+
+
+C. Workforce Planning -> https://www.figma.com/design/JcGZuUXRu18yv9n6NKgs3U/Analytics-page?node-id=178-17346&t=oIr0aS9ehFTYWWXy-0 -> match the UI design functionality all working as expected 
+
+
+2. Manager Persona -> 
+
+A. Overview 
+i. Order performance breakdown -> breakdown by and breakdown values keys are not sent correctly and the request is giving 400 due to that 
+ii. Time and Fill Probability Widget -> upon redirection click redirect to Analytics Tab -> Orders Subtab -> here highlights the “Breakdown by” widget up to  this point all behaviour is correct but inside this “Breakdown by” widget we need to select the “breakdownValueParam” as "fill^_probability"
+iii. “Recruiter bandwidth and performance” widget has a open recruiter redirection which is currently opening the Orders sub tab in Analytics tab -> it should open Recruiters sub tab with the recruiter filter applied of the recruiter in which row the click happened  
+iv. Recommended reallocation widget -> insight design -> refer https://www.figma.com/design/3pA6aAlw5AYvMrG7OSZ4px/Overview-Tab?node-id=1291-95287&t=bcg9IkQ140ut6FBo-0
+v. Redeployment Radar & Assignment End -> redeployment card -> job category needs to be truncated
+vi. Recruiter bandwidth and performance widget-> when i click on 'Reallocation' CTA, the selected recruiter's filter should be applied on the Reallocation recommendations table in workforce planning tab-> currently it is redirecting to the workforce planning sub tab as expected but recruiter filter is not getting applied
+vii. Reallocation recommendations and Redeployment Radar widgets-> the top right CTA on these widgets ('Workforce Planning->')-> this should take me to the workforce planning tab which is working as expect but it is not highlighting the  reallocation and redeployment table in the workforce planning and the 'reallocations' and 'redeployments' tabs should be selected in the table respectively 
+
+B. Analytics Tab
+i. Recruiters sub tab
+a. “All Recruiter in the team” has a redirect Icon adjacent to Recruiter name upon clicking this shall open the Analytics tab -> Orders subtab with the recruiter filter in local filters , local filters already has Recruiters Filter and already has list of recruiters in that we need to redirect with the recruiterId and apply that particular recruiter on the Orders sub tab 
+
+ii.. Orders sub tab-> no changes 
+
+
+iii. Workforce Planning -> https://www.figma.com/design/JcGZuUXRu18yv9n6NKgs3U/Analytics-page?node-id=162-225649&t=oIr0aS9ehFTYWWXy-0 -> match the UI design functionality all working as expected 
+
+
+
+
+
+3. Recruiter Persona 
+
+A. Overview  -> no changes 
+
+B. Analytics tab 
+i. Benchmark sub tab 
+a. “Your hiring funnel vs Benchmark” -> update the design as per new design i.e. missed event will now have just a series of “#388E3C” color instead of the whole plot area  
+b. Your orders by widget - fill the height till the widget on the left i.e. Active recruiters comparison widget ,  when there are less items it is just taking the height required for those items 
+	
+
+ii. Orders sub tab 
+a. Row 1 i.e. the KPI widgets row shall have a horizontal scroll CTA similar to overview tab
+
+
+iii. Workforce Planning -> https://www.figma.com/design/JcGZuUXRu18yv9n6NKgs3U/Analytics-page?node-id=171-203313&t=oIr0aS9ehFTYWWXy-0 -> match the UI design functionality all working as expected 
+
+
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>.  1 Jun >>>>>>>>>>>>>>>>>>>>>
+
+
+Change for all personas / not dependent on personas  -> 
+1. "All recruiters comparison" -> here we are showing the "Top Performer" text in first quadrant with "#388E3C" and "Needs improvement" text with "#D32F2F" instead we need to remove these text from the plot and add it with a Square symbol and text marker along with the plot legends itself in the bottom 
+2. In all the KPI widget we show comparison data and we are also showing "trendup/down arrow 0.0% from last period"  instead we need to shoe "No change" 
+3. When we are inside a Account and a Client and let's say we have opened Manager Persona or Rectuiter Persona and now we change the Account and the Client from the Global header the page loads but The old Manager Selection/ Recruiter Selection still persists while this Manager/Recruiter is not a part of the new Manager/Recruiter list of new Client -> here we want the behavior to be whenever we change the Account and Client from the top header we shall moveto predictive-analytics/overview by default and Leadershipview by default 
+4.-> in the orders sub tab the height of all the Widgets is not consistent make it consistent for all widgtes same as overview tab -> if here upon fixing the height of the widget there is no horizontal space left we shall add a Horizontal scroll here along with the left right button same as overview 
+5. All recuiters in the team table -> Reallocation recommendations icon shall also not show cursor pointer if the count is 0 
+1.Ta Leader Persona -> 
+
+A. Overview -> 
+B. Analytics tab -> 
+i. Recruiters sub tab
+1.RecruitersComparisonScatter -> will have different subtitle in different views ->
+a. Ta Leader Persona subtitle -> "See how the team's recruiters stack up against others in fill rate and time to fill."
+2. Overloaded recruiters by -> bar are not clickable it shall be clickable 
+
+
+ii. Orders sub Tab -> 
+1. After removing the local filter by clicking the cross button on Filter chip the filter is getting removed and all the api calls are happeing again whicch is expected but for some api calls like for "Total hiring order" , "Total sourcing order" KPI widget api calls the "riskGroupLabel" filter is not getting removed from the api call request body 
+
+
+
+
+C. Workforce Planning -> 
+
+
+2. Manager Persona -> 
+
+A. Overview ->
+1. "Hiring funnel for" -> "Recruiters" dropdown -> Secondary dropdown -> "All Recriuiters" -> Recuiters list is not rendering here -> add recruiters list here and upon selecting any recuiter from the list shall load the "Hiring Funnel for" Widget api with the selected recruiter filter 
+2. "OrderPerformanceBreakdownWidget" -> the percentage tag in the bottom of the chart "0% 10% ..." -> Typography  -> text color shall be text.main->"#718096" -> also this is overlapping with the chart bottom when the chart is not scrolled and once it is scrolled completely to the bottom it comes with proper layout whcih shall be the case when the chart is not scrolled as well 
+
+
+
+B. Analytics Tab
+i. Recruiters sub tab
+
+1.RecruitersComparisonScatter -> will have different subtitle in different views ->
+a. Manager Persona subtitle -> "See how your team's recruiters stack up against others in fill rate and time to fill."
+2. "All recruiters comparison" -> here we are showing the tooltip legends as "You" and "Recruiter" while we need to show "you"->"My team" "Recruiters" -> "other recruiters" in manager persona view 
+
+ii.. Orders sub tab->
+
+iii. Workforce Planning -> 
+
+
+3. Recruiter Persona 
+
+A. Overview  -> 
+1. 
+B. Analytics tab 
+i. Benchmark sub tab 
+1.RecruitersComparisonScatter -> will have different subtitle in different views ->
+a. Recruiter Persona subtitle -> "See how you stack up against other recruiters in your team."
+b. "RecruitersComparisonScatter"  -> Legend is currently "You" and "Recruiters" -> it shall be "You" and "Other recruiters" 
+2. "You hiring funnel vs benchmark" widget -> we are showing percentage sign for the values as well the the percentage drop of rise , we need to show values just as number and remove percentage from here , percentage shall only be in the drop or rise percetage which is shown correctly currently  
+
+ii. Orders sub tab ->
+-> in the orders sub tab the height of "Manager" Widget and "Total Hiring orders" and "Total Sourcing orders" is not same as other KPI widgets there are some issues here in the height of first row -> check here and make it consistent same as overview tab -> if here upon fixing the height of the widget there is no horizontal space left we shall add a Horizontal scroll here along with the left right button same as overview 
+
+iii. Workforce Planning ->

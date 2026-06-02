@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 import { FileUser, Briefcase } from "lucide-react";
 
@@ -15,7 +15,10 @@ import AllRecruitersInTeamTable from "../../components/AllRecruitersInTeamTable"
 
 import { HighlightTarget } from "../../../../styles";
 import { SCROLL_TARGETS } from "../../../../scrollTargets";
-import { LOCAL_FILTER_PARAMS } from "../../../../../Overview/redirectHelpers";
+import {
+  LOCAL_FILTER_PARAMS,
+  buildRecruitersTabUrl,
+} from "../../../../../Overview/redirectHelpers";
 
 import { ViewWrapper, RowFlex } from "../../styles";
 import {
@@ -34,6 +37,7 @@ const TALeadView = ({
   managers = [],
   recruiters = [],
   suggestions = {},
+  advancedFilters,
 }) => {
   const { weekStart } = useGlobalDataStore(useShallow((state) => ({ weekStart: state.weekStart })));
 
@@ -41,8 +45,25 @@ const TALeadView = ({
     useShallow((state) => ({ globalFilters: state.globalFilters }))
   );
 
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [localFilters, setLocalFilters] = useState({});
+
+  // OverloadedRecruiterBy bar click → redirect to the Recruiters sub-tab filtered
+  // to the clicked dimension value. `orderCategory` maps to the jobCategory param.
+  const handleOverloadedBarClick = useCallback(
+    ({ dimension, value }) => {
+      if (!value) return;
+      const args = {
+        baseSearchParams: searchParams,
+        highlight: SCROLL_TARGETS.ALL_RECRUITERS_TABLE,
+      };
+      if (dimension === "orderCategory") args.jobCategory = value;
+      else args[dimension] = value; // client | costCenter | region
+      navigate(buildRecruitersTabUrl(args));
+    },
+    [navigate, searchParams]
+  );
 
   const handleFilterChange = useCallback(({ field, value }) => {
     setLocalFilters((prev) => {
@@ -84,11 +105,16 @@ const TALeadView = ({
         selectedPersona,
         weekStart,
         localFilters,
+        advancedFilters,
       }),
-    [globalFilters, selectedPersonaType, selectedPersona, weekStart, localFilters]
+    [globalFilters, selectedPersonaType, selectedPersona, weekStart, localFilters, advancedFilters]
   );
 
-  const selectedManagerId = localFilters?.managerId || null;
+  // Each "All Managers" dropdown scopes its filter to only its own widget. The two
+  // dropdowns are independent and never write into the shared localFilters, so the
+  // manager selection never leaks into the KPI cards, OverloadedBy, or the table.
+  const [scatterManagerId, setScatterManagerId] = useState(null);
+  const [bandwidthManagerId, setBandwidthManagerId] = useState(null);
 
   const { idMap } = useRecruitersWidgetIdMap(selectedPersonaType);
 
@@ -109,9 +135,19 @@ const TALeadView = ({
       widgetsToFetch
         .map((baseId) => ({ baseId, widgetId: idMap[baseId] }))
         .filter((w) => !!w.widgetId)
-        .map(({ widgetId }) => buildKpiQueryEntry({ filters, widgetId }))
+        .map(({ baseId, widgetId }) => {
+          // Inject managerId only into the widget that owns the dropdown, so the
+          // manager filter scopes to that single widget's API call.
+          let localParams = {};
+          if (baseId === WIDGET_IDS.RECRUITERS_COMPARISON && scatterManagerId) {
+            localParams = { managerId: scatterManagerId };
+          } else if (baseId === WIDGET_IDS.RECRUITER_BANDWIDTH_DISTRIBUTION && bandwidthManagerId) {
+            localParams = { managerId: bandwidthManagerId };
+          }
+          return buildKpiQueryEntry({ filters, widgetId, localParams });
+        })
         .filter(Boolean),
-    [filters, idMap, widgetsToFetch]
+    [filters, idMap, widgetsToFetch, scatterManagerId, bandwidthManagerId]
   );
 
   const responses = useFetchWidgetsData(kpiQueries);
@@ -227,6 +263,7 @@ const TALeadView = ({
             data={byId[WIDGET_IDS.OVERLOADED_BY]}
             isLoading={loaders[WIDGET_IDS.OVERLOADED_BY]}
             onFilterChange={handleFilterChange}
+            onBarClick={handleOverloadedBarClick}
           />
         </RowFlex>
       </HighlightTarget>
@@ -242,10 +279,11 @@ const TALeadView = ({
             data={byId[WIDGET_IDS.RECRUITERS_COMPARISON]}
             isLoading={loaders[WIDGET_IDS.RECRUITERS_COMPARISON]}
             presets={["fp_vs_ttf"]}
+            subtitle="See how the team's recruiters stack up against others in fill rate and time to fill."
             showManagersDropdown
             managers={managers}
-            selectedManagerId={selectedManagerId}
-            onSelectManager={(id) => handleFilterChange({ field: "managerId", value: id })}
+            selectedManagerId={scatterManagerId}
+            onSelectManager={setScatterManagerId}
             singleSeries
           />
           <RecruiterBandwidthDistribution
@@ -253,8 +291,8 @@ const TALeadView = ({
             isLoading={loaders[WIDGET_IDS.RECRUITER_BANDWIDTH_DISTRIBUTION]}
             showManagersDropdown
             managers={managers}
-            selectedManagerId={selectedManagerId}
-            onSelectManager={(id) => handleFilterChange({ field: "managerId", value: id })}
+            selectedManagerId={bandwidthManagerId}
+            onSelectManager={setBandwidthManagerId}
           />
         </RowFlex>
       </HighlightTarget>

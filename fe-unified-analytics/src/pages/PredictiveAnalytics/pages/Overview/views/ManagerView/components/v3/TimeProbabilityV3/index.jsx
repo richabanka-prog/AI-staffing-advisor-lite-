@@ -69,12 +69,12 @@ const METRIC_TOOLTIPS = {
   "Avg time to Fill": {
     title: "Avg time to Fill",
     body: "Avg of the predicted number of days to get the next hire for the orders",
-    footer: "Sum of (Filled Date – Open Date) / Number of Filled Jobs",
+    // footer: "Sum of (Filled Date – Open Date) / Number of Filled Jobs",
   },
   "Fill probability": {
     title: "Fill probability",
     body: "The predicted probability of getting the next hire for the orders within the next 30 days",
-    footer: "Order model output based on historical trends, job attributes, and market data",
+    // footer: "Order model output based on historical trends, job attributes, and market data",
   },
 };
 
@@ -224,7 +224,7 @@ const TimeProbabilityV3 = ({ data, filters, onFilterChange }) => {
                       <InfoTooltip
                         title={tooltip?.title}
                         body={tooltip?.body}
-                        footer={tooltip?.footer}
+                        // footer={tooltip?.footer}
                       >
                         <LabelText>{m.title}</LabelText>
                       </InfoTooltip>

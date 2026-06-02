@@ -35,8 +35,6 @@ export const LOCAL_FILTER_PARAMS = {
   // Recruiter Capacity By groupBy dimensions (Recruiters sub-tab redirect).
   team: "localTeam",
   jobCategory: "localJobCategory",
-  jobType: "localJobType",
-  branch: "localBranch",
   // Orders "Breakdown by" metric preset (e.g. "fill_probability"), seeded from the
   // Overview Time & Probability chevron redirect.
   breakdownValue: "localBreakdownValue",
@@ -167,8 +165,6 @@ export const buildRecruitersTabUrl = ({
   region,
   team,
   jobCategory,
-  jobType,
-  branch,
   highlight,
 } = {}) => {
   return buildAnalyticsUrl({
@@ -182,8 +178,6 @@ export const buildRecruitersTabUrl = ({
       [LOCAL_FILTER_PARAMS.region]: region,
       [LOCAL_FILTER_PARAMS.team]: team,
       [LOCAL_FILTER_PARAMS.jobCategory]: jobCategory,
-      [LOCAL_FILTER_PARAMS.jobType]: jobType,
-      [LOCAL_FILTER_PARAMS.branch]: branch,
       [HIGHLIGHT_PARAM]: highlight,
     },
   });

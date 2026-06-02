@@ -3,7 +3,6 @@ import {
   GLOBAL_FILTER_KEYS,
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
 } from "../../../../constants/AppConstants";
-import { FILL_PROBABILITY_LABEL_MAP, RISK_LABEL_MAP } from "../../constants";
 import {
   ACTIVE_JOBS_CONFIG_MAP,
   RISKY_POSITIONS_CONFIG_MAP,
@@ -60,6 +59,10 @@ const getOptions = ({ field, parseField, suggestions, allSuggestions, advancedFi
   );
 };
 
+// The Analytics top filter bar (global) is intentionally limited to three
+// dimensions: Client, Cost center, Region. Any other filter a CTA redirect needs
+// to pre-apply is seeded into the target sub-tab's LOCAL filter ("+ Add filters"),
+// not this global bar.
 export const getAdvancedFilterOptions = ({ suggestions, allSuggestions, advancedFilters }) => {
   if (!Object.keys(suggestions || {})?.length) return [];
   return [
@@ -76,169 +79,16 @@ export const getAdvancedFilterOptions = ({ suggestions, allSuggestions, advanced
       options: getOptions({ field: "costCenter", suggestions, allSuggestions, advancedFilters }),
     },
     {
-      id: 3,
-      name: "Order category",
-      field: "jobCategory",
-      options: getOptions({ field: "jobCategory", suggestions, allSuggestions, advancedFilters }),
-    },
-    {
-      id: 4,
-      name: "Order type",
-      field: "jobType",
-      options: getOptions({ field: "jobType", suggestions, allSuggestions, advancedFilters }),
-    },
-    {
-      id: 5,
-      name: "Campaign",
-      field: "campaign",
-      options: getOptions({ field: "campaign", suggestions, allSuggestions, advancedFilters }),
-    },
-    {
-      id: 6,
-      name: "Job group",
-      field: "jobGroup",
-      options: getOptions({ field: "jobGroup", suggestions, allSuggestions, advancedFilters }),
-    },
-    {
-      id: 7,
-      name: "Source type",
-      field: "sourceType",
-      options: ["Sponsored", "Non sponsored"].map((item) => ({
-        id: item,
-        name: item,
-        key: "sourceType",
-        label: item.toLowerCase(),
-      })),
-    },
-    {
-      id: 8,
-      name: "Source name",
-      field: "sourceName",
-      options: getOptions({
-        field: "source",
-        parseField: "sourceName",
-        suggestions,
-        allSuggestions,
-        advancedFilters,
-      }),
-    },
-    {
       id: 9,
       name: "Region",
       field: "region",
       options: getOptions({ field: "region", suggestions, allSuggestions, advancedFilters }),
     },
-    {
-      id: 10,
-      name: "Branch",
-      field: "branch",
-      options: getOptions({ field: "branch", suggestions, allSuggestions, advancedFilters }),
-    },
-    {
-      id: 11,
-      name: "Recruiter",
-      field: "recruiter",
-      options: getOptions({ field: "recruiter", suggestions, allSuggestions, advancedFilters }),
-    },
-    {
-      id: 12,
-      name: "Risk level",
-      field: "riskGroupLabel",
-      options: Object.entries(RISK_LABEL_MAP).map(([key, value]) => ({
-        id: key,
-        name: key,
-        key: "riskGroupLabel",
-        label: value.label.toLowerCase().replace("_", " "),
-      })),
-    },
-    {
-      id: 13,
-      name: "Fill probability",
-      field: "fillProbabilityLabel",
-      options: Object.entries(FILL_PROBABILITY_LABEL_MAP).map(([key, value]) => ({
-        id: key,
-        name: key,
-        key: "fillProbabilityLabel",
-        label: value.label.toLowerCase(),
-      })),
-    },
-    {
-      id: 14,
-      name: "Time to fill",
-      field: "timeToFillLabel",
-      options: [
-        { value: "1 Week", label: "0-7 days" },
-        { value: "2 Weeks", label: "7-15 days" },
-        { value: "1 Month", label: "15-30 days" },
-        { value: "2 Months", label: "30-60 days" },
-        { value: "More than 2 Months", label: "More than 60 days" },
-      ].map((item) => ({
-        id: item.value,
-        name: item.value,
-        key: "timeToFillLabel",
-        label: item.label.toLowerCase(),
-      })),
-    },
-    // {
-    //   id: 15,
-    //   name: "Overall health",
-    //   field: "healthStatus",
-    //   options: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "healthStatus", label: item.toLowerCase() }))
-    // },
-    {
-      id: 16,
-      name: "Zip",
-      field: "zip",
-      options: getOptions({
-        field: "zip",
-        parseField: "jobZip",
-        suggestions,
-        allSuggestions,
-        advancedFilters,
-      }),
-    },
-    {
-      id: 17,
-      name: "Location",
-      field: "city",
-      options: getOptions({
-        field: "city",
-        parseField: "jobCity",
-        suggestions,
-        allSuggestions,
-        advancedFilters,
-      }),
-    },
-    {
-      id: 18,
-      name: "State",
-      field: "state",
-      options: getOptions({
-        field: "state",
-        parseField: "jobState",
-        suggestions,
-        allSuggestions,
-        advancedFilters,
-      }),
-    },
-    {
-      id: 19,
-      name: "Order Purpose",
-      field: "orderPurpose",
-      options: [
-        { value: "sourcing", label: "sourcing" },
-        { value: "hiring", label: "hiring" },
-      ].map((item) => ({
-        id: item.value,
-        name: item.value,
-        key: "orderPurpose",
-        label: item.label,
-      })),
-    },
   ];
 };
 
 export const getAdvancedFilterSections = ({ advancedFilters }) => {
+  // Global Analytics filter bar = Client / Cost center / Region only.
   const sections = [
     {
       title: "Client details",
@@ -260,124 +110,6 @@ export const getAdvancedFilterSections = ({ advancedFilters }) => {
           title: "Region",
           field: "region",
         },
-        {
-          title: "Branch",
-          field: "branch",
-        },
-        {
-          title: "State",
-          field: "state",
-        },
-        {
-          title: "Location",
-          field: "city",
-        },
-        {
-          title: "Zip",
-          field: "zip",
-        },
-      ],
-    },
-    {
-      title: "Source",
-      expandable: true,
-      options: [
-        {
-          title: "Source type",
-          field: "sourceType",
-          expandable: true,
-          expandableOptions: [
-            {
-              name: "Sponsored",
-              key: "sourceType",
-              label: "sponsored",
-            },
-            {
-              name: "Non sponsored",
-              key: "sourceType",
-              label: "non sponsored",
-            },
-          ],
-        },
-        // {
-        //   "title": "Source name",
-        //   field: "sourceName",
-        // },
-      ],
-    },
-    {
-      title: "Order details",
-      options: [
-        {
-          title: "Order type",
-          field: "jobType",
-        },
-        {
-          title: "Order category",
-          field: "jobCategory",
-        },
-        {
-          title: "Campaign",
-          field: "campaign",
-        },
-        {
-          title: "Job group",
-          field: "jobGroup",
-        },
-        {
-          title: "Recruiter",
-          field: "recruiter",
-        },
-      ],
-    },
-    {
-      title: "Metrics",
-      options: [
-        {
-          title: "Risk level",
-          expandable: true,
-          field: "riskGroupLabel",
-          expandableOptions: Object.entries(RISK_LABEL_MAP).map(([key, value]) => ({
-            id: key,
-            name: key,
-            key: "riskGroupLabel",
-            label: value.label.toLowerCase().replace("_", " "),
-          })),
-        },
-        {
-          title: "Fill probability",
-          field: "fillProbabilityLabel",
-          expandable: true,
-          expandableOptions: Object.entries(FILL_PROBABILITY_LABEL_MAP).map(([key, value]) => ({
-            id: key,
-            name: key,
-            key: "fillProbabilityLabel",
-            label: value.label.toLowerCase(),
-          })),
-        },
-        {
-          title: "Time to fill",
-          field: "timeToFillLabel",
-          expandable: true,
-          expandableOptions: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More than 2 Months"].map(
-            (item) => ({ id: item, name: item, key: "timeToFillLabel", label: item.toLowerCase() })
-          ),
-        },
-        {
-          title: "Order Purpose",
-          field: "orderPurpose",
-          expandable: true,
-          expandableOptions: [
-            { id: "sourcing", name: "sourcing", key: "orderPurpose", label: "sourcing" },
-            { id: "hiring", name: "hiring", key: "orderPurpose", label: "hiring" },
-          ],
-        },
-        // {
-        //   "title": "Overall health",
-        //   field: "healthStatus",
-        //   expandable: true,
-        //   expandableOptions: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "healthStatus", label: item.toLowerCase() }))
-        // }
       ],
     },
   ];

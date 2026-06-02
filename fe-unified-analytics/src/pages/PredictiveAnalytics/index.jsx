@@ -387,6 +387,51 @@ const PredictiveAnalytics = () => {
       setShowPersonaSelectionDropdown(true);
     }
   }, [predictiveAnalyticsPermissions, recruiters, managers]);
+
+  // When the user switches Account / Sub-account / Client from the global header,
+  // the previously selected Manager/Recruiter persona no longer belongs to the new
+  // client. Reset to the default Leadership (ta_lead) view and land on Overview so
+  // we never carry a stale persona selection into a client that doesn't have it.
+  const lastAccountClientKeyRef = useRef(null);
+  useEffect(() => {
+    const key = [
+      globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
+    ].join("|");
+
+    // Skip until a client is actually selected.
+    if (!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return;
+
+    // First time we see a client — record it, don't reset (preserves initial persona
+    // init + deep-linked routes on first load).
+    if (lastAccountClientKeyRef.current === null) {
+      lastAccountClientKeyRef.current = key;
+      return;
+    }
+
+    if (lastAccountClientKeyRef.current === key) return;
+    lastAccountClientKeyRef.current = key;
+
+    // Reset persona to default Leadership view.
+    setSelectedPersona(null);
+    setSelectedPersonaType("ta_lead");
+    setPersonaLabel("Leadership View");
+    // Allow persona re-initialization for the new client's persona lists.
+    hasInitializedPersonaRef.current = false;
+
+    // Move to Overview by default, preserving the (now-updated) global filter params.
+    const params = Object.fromEntries([...searchParams]);
+    navigate({
+      pathname: PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE,
+      search: "?" + new URLSearchParams(params).toString(),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+    globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+    globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
+  ]);
   console.log("clientDateRange", permissions);
   return (
     <ThemeProvider theme={appTheme}>
@@ -494,6 +539,7 @@ const PredictiveAnalytics = () => {
                       <Overview
                         selectedPersonaType={selectedPersonaType}
                         selectedPersona={selectedPersona}
+                        recruiters={recruiters}
                         onDetailedInsights={(insight) => {
                           if (insight) {
                             setInsightData(insight);

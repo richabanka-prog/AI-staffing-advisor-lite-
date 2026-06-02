@@ -22,9 +22,10 @@ import { MetricsRow, MetricColumn, MetricHeading, LabelText, Benchmark } from ".
 
 const ICON_COLOR = "#388E3C";
 
-const TooltipBody =
-  "The total number of job openings that are currently open and active for the recruiter during the selected time period";
-
+const TooltipBodyTotalHires =
+  "The total number of candidates who accepted the offer and were moved to hired status.";
+const TooltipBodyWithdrawalRate =
+  "Total Candidates who dropped out of the hiring process before completion.";
 const RecruiterOverviewCardV3 = ({ data }) => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -76,7 +77,7 @@ const RecruiterOverviewCardV3 = ({ data }) => {
       icon: <WorkOutlineIcon width={16} height={16} />,
       value: formatHires(totalHires),
       benchmark: `Benchmark : ${formatHires(companyAvgHires)}`,
-      tooltip: { title: "Total Hires", body: TooltipBody },
+      tooltip: { title: "Total Hires", body: TooltipBodyTotalHires },
     },
     {
       key: "withdrawal_rate",
@@ -84,7 +85,7 @@ const RecruiterOverviewCardV3 = ({ data }) => {
       icon: <WorkOutlineIcon width={16} height={16} />,
       value: formatPercent(withdrawalRateRaw),
       benchmark: `Benchmark : ${formatPercent(companyWithdrawalRateRaw)}`,
-      tooltip: { title: "Withdrawal rate", body: TooltipBody },
+      tooltip: { title: "Withdrawal rate", body: TooltipBodyWithdrawalRate },
     },
   ];
 

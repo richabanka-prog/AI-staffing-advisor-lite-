@@ -78,7 +78,7 @@ const KPI_OVERRIDES = [
   },
   {
     prefix: "predictive_analytics_avg_time_to_fill",
-    title: "Average time to Fill",
+    title: "Average time to fill",
     icon: <Calendar size={18} />,
     iconColor: "#3D5AFE",
     valueKey: [
@@ -97,7 +97,7 @@ const KPI_OVERRIDES = [
   },
   {
     prefix: "predictive_analytics_fill_probability",
-    title: "Average fill Probability",
+    title: "Average fill probability",
     icon: <Target size={18} />,
     iconColor: "#F57C00",
     valueKey: ["Fill Probability", "fill_probability", "Avg Fill Probability"],

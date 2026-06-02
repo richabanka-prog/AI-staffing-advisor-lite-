@@ -289,7 +289,7 @@ const OrdersOverviewV3 = ({
         <InfoTooltip
           title="Risk score"
           body="Score indicating the difficulty in filling of a job order based on the predicted time to fill and fill probability"
-          footer="Derived from machine learning models combining historical performance, market data, and current order attributes."
+          // footer="Derived from machine learning models combining historical performance, market data, and current order attributes."
         >
           <RiskScoreLabel>Risk Score</RiskScoreLabel>
         </InfoTooltip>

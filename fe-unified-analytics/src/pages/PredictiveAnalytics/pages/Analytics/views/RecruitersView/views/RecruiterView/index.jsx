@@ -25,7 +25,7 @@ import {
   useRecruitersWidgetIdMap,
 } from "../../helpers";
 
-const RecruiterView = ({ selectedPersona, selectedPersonaType }) => {
+const RecruiterView = ({ selectedPersona, selectedPersonaType, advancedFilters }) => {
   const { weekStart } = useGlobalDataStore(useShallow((state) => ({ weekStart: state.weekStart })));
 
   const { globalFilters } = useGlobalFiltersStore(
@@ -74,8 +74,9 @@ const RecruiterView = ({ selectedPersona, selectedPersonaType }) => {
         selectedPersona,
         weekStart,
         localFilters,
+        advancedFilters,
       }),
-    [globalFilters, selectedPersonaType, selectedPersona, weekStart, localFilters]
+    [globalFilters, selectedPersonaType, selectedPersona, weekStart, localFilters, advancedFilters]
   );
 
   const { idMap } = useRecruitersWidgetIdMap(selectedPersonaType);
@@ -212,9 +213,10 @@ const RecruiterView = ({ selectedPersona, selectedPersonaType }) => {
             data={byId[WIDGET_IDS.RECRUITERS_COMPARISON]}
             isLoading={loaders[WIDGET_IDS.RECRUITERS_COMPARISON]}
             title="Active recruiters comparison"
+            subtitle="See how you stack up against other recruiters in your team."
             presets={["fp_vs_ttf", "wd_vs_hires"]}
             teamLegendLabel="You"
-            otherLegendLabel="Recruiters"
+            otherLegendLabel="Other recruiters"
           />
         </HighlightTarget>
         <HighlightTarget

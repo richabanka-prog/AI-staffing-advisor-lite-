@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, Repeat, Search, Sparkles } from "lucide-react";
 import { useShallow } from "zustand/react/shallow";
+import { Typography } from "@mui/material";
 
 import { WFP_TABLE_TAB_PARAM, WFP_TABLE_TABS } from "../../../Overview/redirectHelpers";
 import { SCROLL_TARGETS } from "../../scrollTargets";
@@ -9,6 +10,7 @@ import { useScrollHighlight } from "../../../../../../utils/useScrollHighlight";
 import { HighlightTarget } from "../../styles";
 
 import Chart from "../../../../../../components/common/Chart";
+import UdsDropdown from "../../../../../../components/common/Dropdown";
 import AddFiltersButton from "../../components/AddFiltersButton";
 import LocalFilterChips from "../../components/AddFiltersButton/LocalFilterChips";
 import { getFilterSections } from "../../components/AddFiltersButton/configs";
@@ -31,16 +33,18 @@ import {
   CardHeader,
   HeaderIconWrap,
   HeaderText,
-  CardTitle,
-  CardSubtitle,
   CardBody,
   Label,
+  LabelRow,
   SliderRow,
   SliderWrap,
   SliderTrack,
   SliderEnds,
   NumberInput,
   ApplyButton,
+  FunnelArea,
+  DividerOverlay,
+  DividerLine,
   FunnelStagesRow,
   FunnelStageCol,
   FunnelStageLabel,
@@ -56,7 +60,6 @@ import {
   LegendItem,
   LegendDot,
   TableHeaderRow,
-  TableTitle,
   Pills,
   Pill,
   TableScroll,
@@ -102,11 +105,6 @@ const initialsFromName = (value) => {
 const sortStages = (stages = []) =>
   [...stages].sort((a, b) => (a.stage_order ?? 0) - (b.stage_order ?? 0));
 
-const RECRUITER_TYPE_OPTIONS = [
-  { value: "active", label: "Active recruiter" },
-  { value: "all", label: "All recruiters" },
-];
-
 const PAGE_SIZE_OPTIONS = [5, 10, 20, 50];
 
 // Build the areaspline funnel chart options. Renders an Original series and, when
@@ -146,12 +144,8 @@ const buildFunnelChart = ({ stages, showPrediction }) => {
     tooltip: { enabled: false },
     xAxis: {
       labels: { enabled: false },
-      plotLines: stages.slice(0, -1).map((_, i) => ({
-        value: i + 1,
-        color: "#CBD5E0",
-        width: 1,
-        zIndex: 15,
-      })),
+      // Stage dividers are drawn once as a CSS overlay (DividerOverlay) spanning the
+      // label row + chart so they stay aligned with the grid columns.
       lineWidth: 0,
       tickLength: 0,
       minPadding: 0,
@@ -175,6 +169,7 @@ const WorkforcePlanningView = ({
   suggestions = {},
   managers = [],
   recruiters = [],
+  advancedFilters,
 }) => {
   const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({ globalFilters: state.globalFilters }))
@@ -182,6 +177,17 @@ const WorkforcePlanningView = ({
 
   const clientId = globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID];
   const personaId = selectedPersona?.id;
+
+  // Global Analytics filter bar (Client / Cost center / Region) reduced into a
+  // map so WFP queries honor it, mirroring the other Analytics sub-tabs.
+  const advancedFiltersMap = useMemo(
+    () =>
+      advancedFilters?.reduce(
+        (acc, item) => ({ ...acc, [item.field]: String(item.value).replaceAll(",", "^,") }),
+        {}
+      ) || {},
+    [advancedFilters]
+  );
 
   const filterSections = useMemo(
     () => getFilterSections({ persona: selectedPersonaType, tab: "workforce-planning" }),
@@ -220,7 +226,18 @@ const WorkforcePlanningView = ({
   const isFunnelLoading = recommendQuery?.isPending || recommendQuery?.isFetching;
 
   const avgTimeToFill = recommendData?.avg_time_to_fill ?? null;
-  const stages = useMemo(() => sortStages(recommendData?.stage_summary || []), [recommendData]);
+  // Drop the "Withdrawn" stage — it's drop-off, not a funnel step, and including it
+  // spiked the areaspline's right edge upward. Removing it makes the funnel trend
+  // down to the lowest stage (matches Figma).
+  const stages = useMemo(
+    () =>
+      sortStages(
+        (recommendData?.stage_summary || []).filter(
+          (s) => String(s.stage).toLowerCase() !== "withdrawn"
+        )
+      ),
+    [recommendData]
+  );
   const showPrediction =
     targetDrop > 0 && stages.some((s) => (s.total_bump_to_hit_target ?? 0) > 0);
 
@@ -278,11 +295,34 @@ const WorkforcePlanningView = ({
   // Scroll + pulse the recruiter-orders table when redirected with the matching highlight.
   const { registerTarget, highlightedId } = useScrollHighlight({ ready: showRecruiterTable });
 
-  const [recruiterType, setRecruiterType] = useState(RECRUITER_TYPE_OPTIONS[0].value);
+  // Recruiter scope for the table: "" = All recruiters (default). A redirect that
+  // seeds personaPayload.recruiter_id pre-selects that recruiter (once).
+  const [selectedRecruiterId, setSelectedRecruiterId] = useState("");
+  const recruiterSeedRef = useRef(false);
+  useEffect(() => {
+    if (recruiterSeedRef.current) return;
+    if (personaPayload.recruiter_id) {
+      setSelectedRecruiterId(String(personaPayload.recruiter_id));
+      recruiterSeedRef.current = true;
+    }
+  }, [personaPayload.recruiter_id]);
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
+
+  // Recruiter dropdown options: "All recruiters" default + the team's recruiters.
+  const recruiterOptions = useMemo(
+    () => [
+      { id: "", name: "All recruiters" },
+      ...recruiters.map((r) => ({ id: String(r.id), name: r.name || r.email || String(r.id) })),
+    ],
+    [recruiters]
+  );
+  const selectedRecruiterOption = useMemo(
+    () => recruiterOptions.find((o) => o.id === selectedRecruiterId) || recruiterOptions[0],
+    [recruiterOptions, selectedRecruiterId]
+  );
 
   // Debounce search (400ms) — mirrors BreakdownTable.
   const debounceRef = useRef(null);
@@ -305,16 +345,25 @@ const WorkforcePlanningView = ({
 
   const tableArgs = useMemo(
     () => ({
-      filters: globalFilters,
+      filters: { ...globalFilters, ...advancedFiltersMap },
       searchFilter: search,
       pageNumber: page,
       pageSize,
       managerId: personaPayload.manager_id,
-      // Recruiter scope from a "Reallocation"/"open recruiter" redirect (seeded via
-      // localFilters.recruiterIdFilter → personaPayload.recruiter_id).
-      recruiterId: personaPayload.recruiter_id,
+      // Recruiter scope: the dropdown selection wins; otherwise fall back to a
+      // redirect-seeded recruiter (localFilters.recruiterIdFilter → personaPayload).
+      recruiterId: selectedRecruiterId || personaPayload.recruiter_id,
     }),
-    [globalFilters, search, page, pageSize, personaPayload.manager_id, personaPayload.recruiter_id]
+    [
+      globalFilters,
+      advancedFiltersMap,
+      search,
+      page,
+      pageSize,
+      personaPayload.manager_id,
+      personaPayload.recruiter_id,
+      selectedRecruiterId,
+    ]
   );
 
   const tableQuery = useFetchWidgetData({
@@ -364,30 +413,22 @@ const WorkforcePlanningView = ({
             <Sparkles size={16} />
           </HeaderIconWrap>
           <HeaderText>
-            <CardTitle>What-if Simulation</CardTitle>
-            <CardSubtitle>
+            <Typography variant="subtitle2SemiBold" color="#1A202C">
+              What-if Simulation
+            </Typography>
+            <Typography variant="body1Regular" color="#718096">
               Experiment with the time it takes to fill the bar to discover ways to enhance your
               hiring process.
-            </CardSubtitle>
+            </Typography>
           </HeaderText>
         </CardHeader>
         <CardBody>
-          <Label>Reduce time to fill to</Label>
-          <SliderRow>
-            <SliderWrap>
-              <SliderTrack
-                type="range"
-                min="0"
-                max={sliderMax}
-                step="1"
-                value={sliderValue}
-                onChange={(e) => handleSliderChange(e.target.value)}
-              />
-              <SliderEnds>
-                <span>0</span>
-                <span>Current: {avgTimeToFill != null ? Math.round(avgTimeToFill) : "—"}</span>
-              </SliderEnds>
-            </SliderWrap>
+          <LabelRow>
+            <Label as="div">
+              <Typography variant="body1Medium" color="#1A202C">
+                Reduce time to fill to
+              </Typography>
+            </Label>
             <NumberInput>
               <input
                 type="number"
@@ -397,6 +438,23 @@ const WorkforcePlanningView = ({
               />
               <span>D</span>
             </NumberInput>
+          </LabelRow>
+          <SliderRow>
+            <SliderWrap>
+              <SliderTrack
+                type="range"
+                min="0"
+                max={sliderMax}
+                step="1"
+                value={sliderValue}
+                style={{ "--fill": `${sliderMax ? (sliderValue / sliderMax) * 100 : 0}%` }}
+                onChange={(e) => handleSliderChange(e.target.value)}
+              />
+              <SliderEnds>
+                <span>0</span>
+                <span>Current: {avgTimeToFill != null ? Math.round(avgTimeToFill) : "—"}</span>
+              </SliderEnds>
+            </SliderWrap>
           </SliderRow>
           <ApplyButton onClick={handleApply} disabled={isFunnelLoading || avgTimeToFill == null}>
             Apply change
@@ -407,7 +465,9 @@ const WorkforcePlanningView = ({
 
         <CardHeader style={{ paddingTop: 0 }}>
           <HeaderText>
-            <CardTitle>Current Funnel State</CardTitle>
+            <Typography variant="subtitle2Medium" color="#1A202C">
+              Current Funnel State
+            </Typography>
           </HeaderText>
         </CardHeader>
         {isFunnelLoading ? (
@@ -438,24 +498,33 @@ const WorkforcePlanningView = ({
           </FunnelLoadingOverlay>
         ) : (
           <>
-            <FunnelStagesRow $count={stages.length || 1}>
-              {stages.map((s) => (
-                <FunnelStageCol key={s.stage}>
-                  <FunnelStageLabel>{s.stage}</FunnelStageLabel>
-                  <FunnelStageValueRow>
-                    <FunnelStageValue>{(s.total_count ?? 0).toLocaleString()}</FunnelStageValue>
-                    {showPrediction && (s.total_bump_to_hit_target ?? 0) > 0 && (
-                      <FunnelStageBump>
-                        +{Math.round(s.total_bump_to_hit_target).toLocaleString()} needed
-                      </FunnelStageBump>
-                    )}
-                  </FunnelStageValueRow>
-                </FunnelStageCol>
-              ))}
-            </FunnelStagesRow>
-            <FunnelChartHolder>
-              <Chart options={chartOptions} />
-            </FunnelChartHolder>
+            <FunnelArea>
+              {/* Single set of dividers at equal i/N boundaries, spanning the label
+                  row + chart so both align (Figma). */}
+              <DividerOverlay>
+                {stages.slice(1).map((s, i) => (
+                  <DividerLine key={s.stage} $left={((i + 1) / stages.length) * 100} />
+                ))}
+              </DividerOverlay>
+              <FunnelStagesRow $count={stages.length || 1}>
+                {stages.map((s) => (
+                  <FunnelStageCol key={s.stage}>
+                    <FunnelStageLabel>{s.stage}</FunnelStageLabel>
+                    <FunnelStageValueRow>
+                      <FunnelStageValue>{(s.total_count ?? 0).toLocaleString()}</FunnelStageValue>
+                      {showPrediction && (s.total_bump_to_hit_target ?? 0) > 0 && (
+                        <FunnelStageBump>
+                          +{Math.round(s.total_bump_to_hit_target).toLocaleString()} needed
+                        </FunnelStageBump>
+                      )}
+                    </FunnelStageValueRow>
+                  </FunnelStageCol>
+                ))}
+              </FunnelStagesRow>
+              <FunnelChartHolder>
+                <Chart options={chartOptions} />
+              </FunnelChartHolder>
+            </FunnelArea>
             <Legend>
               {showPrediction && (
                 <LegendItem>
@@ -480,7 +549,9 @@ const WorkforcePlanningView = ({
         >
           <Card>
             <TableHeaderRow>
-              <TableTitle>Recruiter orders</TableTitle>
+              <Typography variant="subtitle2Medium" color="#1A202C">
+                Recruiter orders
+              </Typography>
               <Pills>
                 <Pill
                   $active={activeTab === "reallocation"}
@@ -500,13 +571,31 @@ const WorkforcePlanningView = ({
             </TableHeaderRow>
 
             <TableHeaderRow>
-              <Dropdown value={recruiterType} onChange={(e) => setRecruiterType(e.target.value)}>
-                {RECRUITER_TYPE_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </Dropdown>
+              <UdsDropdown
+                options={recruiterOptions}
+                selected={selectedRecruiterOption}
+                idKey="id"
+                valueKey="name"
+                placeholder="All recruiters"
+                onChange={(opt) => {
+                  setSelectedRecruiterId(opt?.id || "");
+                  setPage(1);
+                }}
+                dropdownButtonStyle={{
+                  paddingLeft: "12px",
+                  paddingRight: "12px",
+                  paddingTop: "6px",
+                  paddingBottom: "6px",
+                  background: "white",
+                  borderRadius: "6px",
+                  outline: "1px #E2E8F0 solid",
+                  outlineOffset: "-1px",
+                  fontSize: "13px",
+                  fontWeight: "500",
+                  color: "#1A202C",
+                  minWidth: "160px",
+                }}
+              />
               <SearchBox>
                 <Search size={14} color="#94A3B8" />
                 <SearchInput

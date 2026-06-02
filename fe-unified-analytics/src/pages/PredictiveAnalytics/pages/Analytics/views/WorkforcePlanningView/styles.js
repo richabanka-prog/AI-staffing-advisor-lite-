@@ -89,6 +89,16 @@ export const Label = styled.div`
   font-weight: 500;
 `;
 
+// Label "Reduce time to fill to" + numeric "D" box share one row (box right-aligned),
+// with the slider on its own row below (Figma).
+export const LabelRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 500px;
+`;
+
 export const SliderRow = styled.div`
   display: flex;
   align-items: center;
@@ -97,6 +107,7 @@ export const SliderRow = styled.div`
 
 export const SliderWrap = styled.div`
   flex: 1;
+  max-width: 500px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -107,7 +118,15 @@ export const SliderTrack = styled.input`
   -webkit-appearance: none;
   width: 100%;
   height: 4px;
-  background: #e2e8f0;
+  /* Filled portion (left of thumb) is indigo; remainder is the grey base. The
+     fill percentage is supplied inline as --fill from sliderValue/sliderMax. */
+  background: linear-gradient(
+    to right,
+    #303f9f 0,
+    #303f9f var(--fill, 100%),
+    #e2e8f0 var(--fill, 100%),
+    #e2e8f0 100%
+  );
   border-radius: 2px;
   cursor: pointer;
   outline: none;
@@ -154,6 +173,15 @@ export const NumberInput = styled.div`
     font-size: 14px;
     font-family: inherit;
     color: #1a202c;
+    /* Hide the default number-input spinners. */
+    -moz-appearance: textfield;
+    appearance: textfield;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
   }
   span {
     font-size: 13px;
@@ -165,10 +193,11 @@ export const ApplyButton = styled.button`
   background: ${({ disabled }) => (disabled ? "#E2E8F0" : "#303f9f")};
   color: ${({ disabled }) => (disabled ? "#94A3B8" : "#ffffff")};
   border: none;
-  border-radius: 6px;
+  border-radius: 4px;
   padding: 8px 16px;
-  font-size: 13px;
-  font-weight: 600;
+  /* Text is body1Medium (14/500) per Figma. */
+  font-size: 14px;
+  font-weight: 500;
   font-family: inherit;
   cursor: ${({ disabled }) => (disabled ? "not-allowed" : "pointer")};
   align-self: flex-start;
@@ -176,6 +205,33 @@ export const ApplyButton = styled.button`
   &:hover {
     background: ${({ disabled }) => (disabled ? "#E2E8F0" : "#283593")};
   }
+`;
+
+// Relative wrapper around the stage-label grid + chart so a SINGLE set of vertical
+// dividers (DividerOverlay) can span both and stay perfectly aligned. 20px side
+// padding matches both the grid row and the chart holder, so the overlay's i/N
+// lines sit on the grid column boundaries AND the chart plot.
+export const FunnelArea = styled.div`
+  position: relative;
+`;
+
+export const DividerOverlay = styled.div`
+  position: absolute;
+  top: 0;
+  bottom: 16px;
+  left: 20px;
+  right: 20px;
+  pointer-events: none;
+  z-index: 1;
+`;
+
+export const DividerLine = styled.span`
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #e2e8f0;
+  left: ${({ $left }) => $left}%;
 `;
 
 export const FunnelStagesRow = styled.div`
@@ -190,21 +246,17 @@ export const FunnelStageCol = styled.div`
   flex-direction: column;
   gap: 4px;
   padding: 0 12px;
-  border-right: 1px solid #e2e8f0;
-
-  &:last-child {
-    border-right: none;
-  }
 `;
 
 export const FunnelStageLabel = styled.div`
-  font-size: 12px;
-  color: #64748b;
+  /* subtitle2Medium (16/500), text.darker */
+  font-size: 16px;
+  color: #1a202c;
   font-weight: 500;
-  line-height: 16px;
+  line-height: 20px;
   /* Reserve two lines so stages whose label wraps (e.g. "Fit for Role/Screenings
      Initiated") keep their value row aligned with the single-line columns. */
-  min-height: 32px;
+  min-height: 40px;
 `;
 
 export const FunnelStageValueRow = styled.div`
@@ -304,21 +356,28 @@ export const TableTitle = styled.div`
   color: #1a202c;
 `;
 
+// Connected segmented control: one rounded #CBD5E0-bordered container split into
+// two halves; the active half is filled #EFF3F8.
 export const Pills = styled.div`
   display: inline-flex;
-  gap: 4px;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  overflow: hidden;
 `;
 
 export const Pill = styled.button`
-  border: 1px solid #e2e8f0;
-  background: ${({ $active }) => ($active ? "#3F51B5" : "#ffffff")};
-  color: ${({ $active }) => ($active ? "#ffffff" : "#475569")};
-  font-size: 12px;
+  border: none;
+  background: ${({ $active }) => ($active ? "#EFF3F8" : "#ffffff")};
+  color: ${({ $active }) => ($active ? "#1a202c" : "#475569")};
+  font-size: 13px;
   font-weight: 500;
-  padding: 4px 12px;
-  border-radius: 999px;
+  padding: 6px 16px;
   cursor: pointer;
   font-family: inherit;
+
+  & + & {
+    border-left: 1px solid #cbd5e0;
+  }
 `;
 
 export const TableScroll = styled.div`
@@ -330,23 +389,27 @@ export const Table = styled.table`
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
+  /* Full border around the whole table (header + body), not just per-row. */
+  border: 1px solid #e8eaee;
+  border-radius: 8px;
 `;
 
 export const Th = styled.th`
   text-align: left;
-  padding: 12px 8px;
-  font-size: 13px;
-  font-weight: 400;
-  color: #718096;
-  border-bottom: 1px solid #e2e8f0;
+  padding: 12px;
+  /* body1Medium (14/500), text #3D4759 */
+  font-size: 14px;
+  font-weight: 500;
+  color: #3d4759;
+  border-bottom: 1px solid #e8eaee;
   white-space: nowrap;
 `;
 
 export const Td = styled.td`
-  padding: 12px 8px;
+  padding: 12px;
   font-size: 13px;
   color: #1a202c;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #e8eaee;
   vertical-align: middle;
   white-space: nowrap;
 `;

@@ -20,10 +20,9 @@ import {
 } from "./styles";
 
 const PRIMARY_CLIENT_TOOLTIP =
-  "The total number of job openings that are currently open and active for the recruiter during the selected time period";
+  "The client for whom this recruiter handles the highest number of orders.";
 const PRIMARY_CATEGORY_TOOLTIP =
-  "The total number of job openings that are currently open and active for the recruiter during the selected time period";
-
+  "The order category in which this recruiter handles the highest number of orders.";
 const PrimaryOrdersOverviewV3 = ({ data }) => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -65,8 +64,8 @@ const PrimaryOrdersOverviewV3 = ({ data }) => {
           </ColoredIconWrapper>
         </IconWrap>
         <LabelGroup>
-          <InfoTooltip title="Primary clients" body={PRIMARY_CLIENT_TOOLTIP}>
-            <Label>Primary clients:</Label>
+          <InfoTooltip title="Primary client" body={PRIMARY_CLIENT_TOOLTIP}>
+            <Label>Primary client:</Label>
           </InfoTooltip>
           {primaryClient ? (
             <ValueLink onClick={() => handleClientClick(primaryClient)}>{primaryClient}</ValueLink>
