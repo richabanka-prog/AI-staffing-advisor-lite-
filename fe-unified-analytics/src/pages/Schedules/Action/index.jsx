@@ -1,9 +1,9 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useCallback, useLayoutEffect } from "react";
+import { createPortal } from "react-dom";
 
-import { ActionContainer, IconContainer } from "./styles";
+import { ActionContainer, IconContainer, OptionsListContainer, Option } from "./styles";
 
 import Icon from "../../../components/common/Icon";
-import OptionsList from "../../../components/common/OptionsList";
 
 import useOnClickOutside from "../../../utils/useOnClickOutside";
 
@@ -14,31 +14,77 @@ const OPTIONS = [
 
 const Action = ({ onSelect }) => {
   const [isOptionsOpen, toggleOptions] = useState(false);
-
+  const [targetRect, setTargetRect] = useState(null);
+  const targetRef = useRef(null);
   const optionsRef = useRef(null);
 
-  useOnClickOutside(optionsRef, () => {
+  const updateTargetPosition = useCallback(() => {
+    if (!targetRef.current) return;
+    setTargetRect(targetRef.current.getBoundingClientRect());
+  }, []);
+
+  const showPopup = useCallback(() => {
+    updateTargetPosition();
+    toggleOptions(true);
+  }, [updateTargetPosition]);
+
+  const hidePopup = useCallback(() => {
     toggleOptions(false);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!isOptionsOpen) return undefined;
+    updateTargetPosition();
+    window.addEventListener("scroll", updateTargetPosition, true);
+    window.addEventListener("resize", updateTargetPosition);
+
+    return () => {
+      window.removeEventListener("scroll", updateTargetPosition, true);
+      window.removeEventListener("resize", updateTargetPosition);
+    };
+  }, [isOptionsOpen, updateTargetPosition]);
+
+  useOnClickOutside(targetRef, () => {
+    hidePopup();
   });
 
   return (
-    <ActionContainer>
+    <ActionContainer ref={targetRef}>
       <IconContainer
         onClick={(e) => {
           e.stopPropagation();
-          toggleOptions(!isOptionsOpen);
+          showPopup();
         }}
       >
-        <Icon name="three-dots" alt="options" onClick={() => toggleOptions(!isOptionsOpen)} />
-        {isOptionsOpen && (
-          <OptionsList
-            ref={optionsRef}
-            className="Action__options"
-            options={OPTIONS}
-            idKey="title"
-            onSelect={onSelect}
-          />
-        )}
+        <Icon name="three-dots" alt="options" onClick={showPopup} height="12" width="16" />
+        {isOptionsOpen &&
+          targetRect &&
+          typeof document !== "undefined" &&
+          createPortal(
+            <OptionsListContainer
+              style={{
+                top: targetRect.bottom,
+                left: targetRect.left,
+                transform: "translateX(0)",
+              }}
+            >
+              {!!OPTIONS.length &&
+                OPTIONS.map((option) => (
+                  <Option
+                    key={option.title}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelect(option);
+                    }}
+                    icon={!!option.icon}
+                  >
+                    {!!option.icon && <Icon name={option.icon} height="14" width="14" />}
+                    {option.title || ""}
+                  </Option>
+                ))}
+            </OptionsListContainer>,
+            document.body
+          )}
       </IconContainer>
     </ActionContainer>
   );
