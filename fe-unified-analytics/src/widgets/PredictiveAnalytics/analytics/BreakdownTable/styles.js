@@ -107,6 +107,27 @@ export const Tag = styled.div`
   white-space: nowrap;
 `;
 
+// Order purpose chips: Hiring / Sourcing (#3D5AFE) + Evergreen (#388E3C).
+// body2Medium typography, 8px radius, 1px #E2E8F0 border, 8px/4px padding.
+export const OrderPurposeContainer = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+`;
+
+export const OrderPurposeChip = styled.span`
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  color: ${({ color }) => color || "#3d5afe"};
+`;
+
 export const JobTitle = styled.div`
   display: flex;
   flex-direction: column;

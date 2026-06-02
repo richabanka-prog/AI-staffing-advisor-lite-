@@ -20,7 +20,8 @@ export const Dropdown = styled.select`
 export const Legend = styled.div`
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   font-size: 12px;
   color: #475569;
   margin-top: 4px;
@@ -39,9 +40,26 @@ export const LegendDot = styled.span`
   background: ${({ $color }) => $color || "#cbd5e0"};
 `;
 
+export const LegendSquare = styled.span`
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: ${({ $color }) => $color || "#cbd5e0"};
+`;
+
 export const ChartHolder = styled.div`
   flex: 1;
   min-height: 300px;
+  /* Fill the stretched card height to match the sibling "Your orders by" widget,
+     but never exceed 360px. The chart (height: null) fills this holder. */
+  max-height: 360px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  & > * {
+    flex: 1;
+    min-height: 0;
+  }
 `;
 
 export const EmptyMsg = styled.div`

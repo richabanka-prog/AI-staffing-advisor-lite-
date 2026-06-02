@@ -86,6 +86,8 @@ export const AnalyticsLink = styled.button`
 
 export const ChartContainer = styled.div`
   width: 100%;
+  max-height: 400px;
+  overflow-y: auto;
 `;
 
 export const Footer = styled.div`

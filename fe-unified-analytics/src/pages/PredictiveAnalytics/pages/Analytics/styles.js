@@ -81,16 +81,25 @@ export const Row = styled.div`
 // arrows are added by the consumer.
 export const ScrollableKpiRow = styled.div`
   display: flex;
+  align-items: stretch;
   gap: 1.5rem;
   overflow-x: auto;
   scroll-behavior: smooth;
   scrollbar-width: thin;
   padding-bottom: 4px;
 
+  /* Every tile in the row stretches to the tallest sibling so the first row of
+     widgets (Manager card + Total Hiring / Sourcing + KPI tiles) is height-aligned,
+     matching the Overview tab. The wrapping divs flex so their inner card fills. */
   & > * {
     flex: 0 0 auto;
     min-width: 240px;
-    height: auto;
+    display: flex;
+  }
+
+  & > * > * {
+    width: 100%;
+    height: 100%;
   }
 `;
 
@@ -128,6 +137,17 @@ export const HighlightTarget = styled.div`
   border-radius: 1rem;
   transition: border-color 0.4s ease;
   scroll-margin-top: 1rem;
+
+  /* When stretched by a flex row (e.g. side-by-side widgets in RowFlex), pass the
+     stretched height down so the inner SectionCard fills it instead of only
+     taking content height. Harmless in block/column contexts (single child). */
+  display: flex;
+  flex-direction: column;
+
+  & > * {
+    flex: 1;
+    min-height: 0;
+  }
 
   &[data-highlighted="true"] {
     border-color: #303f9f;

@@ -66,7 +66,15 @@ const ORDER_PURPOSE_STATIC_OPTIONS = [
 // Use the same chart construction as analytics - no modifications needed
 // The chart will show labels on left, bars in middle, and stats on right
 
-const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, suggestions }) => {
+const HiringFunnelWrapper = ({
+  data,
+  config,
+  filters,
+  widgetId,
+  onFilterChange,
+  suggestions,
+  recruiters = [],
+}) => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const handleWorkforcePlannerClick = () => {
@@ -170,9 +178,22 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
     };
 
     const suggestionsKey = suggestionsKeyMap[groupBy.id];
-    if (!suggestionsKey || !suggestions[suggestionsKey]) return [];
-    // Get all options from suggestions (all available values, not just from hiring funnel data)
-    const options = [...new Set(JSON.parse(suggestions[suggestionsKey]))]
+
+    // Build the raw value list from the filter-value catalog. The manager-scoped
+    // catalog doesn't always ship "Recruiter Values", so for the recruiter groupBy
+    // we fall back to the persona-provided recruiters list (recruiter names) so the
+    // secondary dropdown is never empty.
+    let rawValues = [];
+    if (suggestionsKey && suggestions[suggestionsKey]) {
+      rawValues = JSON.parse(suggestions[suggestionsKey]);
+    } else if (groupBy.id === "recruiter" && recruiters?.length) {
+      rawValues = recruiters.map((r) => r?.name).filter(Boolean);
+    }
+
+    if (!rawValues.length) return [];
+
+    // Get all options (all available values, not just from hiring funnel data)
+    const options = [...new Set(rawValues)]
       .filter(Boolean) // Remove null/undefined/empty
       .sort()
       .map((value, index) => ({
@@ -186,7 +207,7 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
       isAllOption: true,
     };
     return [allOption, ...options];
-  }, [suggestions, groupBy.id, groupBy.value]);
+  }, [suggestions, groupBy.id, groupBy.value, recruiters]);
 
   // Helper function to find matching option - client uses id, others use value
   const findMatchingOption = (options, filterKey, filterValue) => {

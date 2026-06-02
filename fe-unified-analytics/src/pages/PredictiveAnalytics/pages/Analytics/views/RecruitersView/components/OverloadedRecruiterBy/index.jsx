@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 
 import Chart from "../../../../../../../../components/common/Chart";
@@ -17,6 +17,8 @@ import {
   LegendItem,
   EmptyMsg,
   ChartHolder,
+  AxisStrip,
+  AxisTick,
 } from "./styles";
 
 const DIMENSIONS = [
@@ -29,13 +31,29 @@ const DIMENSIONS = [
 const COLOR_OVERLOADED = "#3F51B5";
 const COLOR_OTHER = "#90CAF9";
 
-const buildOptions = ({ rows }) => {
+// Left gutter (category labels) — shared by the chart and the pinned axis strip so
+// the strip's ticks line up with the plot area.
+const CHART_LEFT_GUTTER = 120;
+// Match the chart's native percent axis: a tick every 5%.
+const AXIS_TICKS = Array.from({ length: 21 }, (_, i) => i * 5);
+
+const buildOptions = ({ rows, onBarClick }) => {
   if (!rows?.length) return null;
 
   const categories = rows.map((r) => r.group_entity);
 
   return {
-    chart: { type: "bar", height: Math.max(260, rows.length * 36 + 80) },
+    // Content-sized height so every bar renders; the ChartHolder scrolls. The
+    // percent axis is hidden here and rendered as a pinned strip below the chart
+    // (AxisStrip) so it stays visible without scrolling to the bottom.
+    chart: {
+      type: "bar",
+      height: Math.max(220, rows.length * 36 + 24),
+      marginLeft: CHART_LEFT_GUTTER,
+      marginRight: 8,
+      marginBottom: 4,
+      spacingBottom: 0,
+    },
     credits: { enabled: false },
     title: { text: "" },
     legend: { enabled: false },
@@ -48,13 +66,14 @@ const buildOptions = ({ rows }) => {
     },
     yAxis: {
       min: 0,
+      max: 100,
+      tickInterval: 5,
       title: { text: "" },
-      labels: {
-        formatter: function () {
-          return `${Math.round((this.value / this.axis.max) * 100)}%`;
-        },
-        style: { color: "#94A3B8", fontSize: "11px" },
-      },
+      // Axis labels are rendered in the pinned strip below; hide the in-chart ones.
+      // Gridlines stay (every 5%) so they line up with the pinned AxisStrip ticks.
+      labels: { enabled: false },
+      lineWidth: 0,
+      tickLength: 0,
       gridLineColor: "#F1F5F9",
       stackLabels: { enabled: false },
     },
@@ -78,6 +97,14 @@ const buildOptions = ({ rows }) => {
         borderWidth: 0,
         pointPadding: 0.1,
         groupPadding: 0.05,
+        cursor: onBarClick ? "pointer" : undefined,
+        point: {
+          events: {
+            click: function () {
+              onBarClick?.(this.category);
+            },
+          },
+        },
       },
     },
     series: [
@@ -95,7 +122,7 @@ const buildOptions = ({ rows }) => {
   };
 };
 
-const OverloadedRecruiterBy = ({ data, isLoading = false, onFilterChange }) => {
+const OverloadedRecruiterBy = ({ data, isLoading = false, onFilterChange, onBarClick }) => {
   const [dimension, setDimension] = useState(DIMENSIONS[0].key);
   const [search, setSearch] = useState("");
 
@@ -109,7 +136,20 @@ const OverloadedRecruiterBy = ({ data, isLoading = false, onFilterChange }) => {
     return data.filter((r) => (term ? String(r.group_entity).toLowerCase().includes(term) : true));
   }, [data, search]);
 
-  const options = useMemo(() => buildOptions({ rows }), [rows]);
+  // A bar click forwards the active dimension + clicked entity so the parent can
+  // redirect to the Recruiters sub-tab filtered to that dimension value.
+  const handleBarClick = useCallback(
+    (value) => {
+      if (value === undefined || value === null) return;
+      onBarClick?.({ dimension, value });
+    },
+    [dimension, onBarClick]
+  );
+
+  const options = useMemo(
+    () => buildOptions({ rows, onBarClick: onBarClick ? handleBarClick : undefined }),
+    [rows, onBarClick, handleBarClick]
+  );
 
   const placeholder = DIMENSIONS.find((d) => d.key === dimension)?.label?.toLowerCase() || "value";
 
@@ -117,7 +157,7 @@ const OverloadedRecruiterBy = ({ data, isLoading = false, onFilterChange }) => {
     <Card>
       <SectionHeader>
         <TitleRow>
-          <SectionTitle>Overloaded recruiter by</SectionTitle>
+          <SectionTitle>Overloaded recruiters by</SectionTitle>
           <UdsDropdown
             idKey="key"
             valueKey="label"
@@ -143,9 +183,17 @@ const OverloadedRecruiterBy = ({ data, isLoading = false, onFilterChange }) => {
           <WidgetLoader style={{ flex: 1, minHeight: 240 }} />
         </ChartHolder>
       ) : options ? (
-        <ChartHolder>
-          <Chart options={options} />
-        </ChartHolder>
+        <>
+          <ChartHolder>
+            <Chart options={options} />
+          </ChartHolder>
+          {/* Pinned percent scale — stays visible while the bars scroll. */}
+          <AxisStrip $gutter={CHART_LEFT_GUTTER}>
+            {AXIS_TICKS.map((t) => (
+              <AxisTick key={t}>{t}%</AxisTick>
+            ))}
+          </AxisStrip>
+        </>
       ) : (
         <EmptyMsg>No data available</EmptyMsg>
       )}

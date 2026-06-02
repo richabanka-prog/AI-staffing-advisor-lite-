@@ -6,6 +6,9 @@ const AREA_GRADIENT = {
   ],
 };
 
+import { formatPredictiveMetrics } from "../../../../../../utils/predictiveAnalyticsFormatters";
+import { formatDateForWidget } from "../../../../../../utils/dateHelpers";
+
 const LINE_COLOR = "#303F9F";
 const BENCHMARK_LINE_COLOR = "#94A3B8";
 
@@ -26,7 +29,7 @@ const resolveKey = (row, candidates) => {
   return null;
 };
 
-export const buildSparklineOptions = ({ data, valueKey, dateKey, benchmarkKey }) => {
+export const buildSparklineOptions = ({ data, valueKey, dateKey, benchmarkKey, metricTitle }) => {
   if (!data?.length) return null;
 
   const sampleRow = data[0] || {};
@@ -94,17 +97,25 @@ export const buildSparklineOptions = ({ data, valueKey, dateKey, benchmarkKey })
       shadow: false,
       padding: 0,
       formatter: function () {
-        const d = new Date(this.x);
-        const dateStr = Number.isFinite(this.x)
-          ? d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })
-          : "";
-        const val = Number.isInteger(this.y) ? this.y : Number(this.y).toFixed(1);
+        // Date + value formatting matches the Overview Time & Probability tooltip:
+        // formatDateForWidget ("20 Aug, 2025") + formatPredictiveMetrics (days / % /
+        // integer, keyed off the KPI title).
+        const dateStr = Number.isFinite(this.x) ? formatDateForWidget(this.x) : "";
+        const val = metricTitle
+          ? formatPredictiveMetrics({ value: this.y, column: metricTitle })
+          : Number.isInteger(this.y)
+            ? this.y
+            : Number(this.y).toFixed(1);
+        // Label the main series with the metric title (matches Overview); keep the
+        // benchmark line's own name so the two stay distinguishable.
+        const label =
+          this.series.name === "Value" ? metricTitle || this.series.name : this.series.name;
         return `
           <div style="font-family:'SF Pro Text',sans-serif;font-size:12px;color:#1A202C;padding:6px 10px;">
             <div style="color:#64748B;margin-bottom:2px;">${dateStr}</div>
             <div style="display:flex;align-items:center;gap:6px;font-weight:600;">
               <span style="width:8px;height:8px;border-radius:2px;background:${this.series.color?.stops ? LINE_COLOR : this.series.color};display:inline-block;"></span>
-              <span>${this.series.name}: ${val}</span>
+              <span>${label}: ${val}</span>
             </div>
           </div>`;
       },

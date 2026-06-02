@@ -80,12 +80,12 @@ const HiringFunnelVsBenchmark = ({ data, isLoading = false }) => {
                 <StageTitle title={s.title}>{s.title}</StageTitle>
                 <PairRow>
                   <Dot $color={COLOR_YOURS} />
-                  <PairValue>{s.yourValue}%</PairValue>
+                  <PairValue>{s.yourValue}</PairValue>
                   {s.yourDrop ? <PairDrop>{s.yourDrop} ↓</PairDrop> : null}
                 </PairRow>
                 <PairRow>
                   <Dot $color={COLOR_BENCH} />
-                  <PairValue $muted>{s.benchValue}%</PairValue>
+                  <PairValue $muted>{s.benchValue}</PairValue>
                   {s.benchDrop ? <PairDrop>{s.benchDrop} ↓</PairDrop> : null}
                 </PairRow>
               </StatCol>

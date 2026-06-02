@@ -101,15 +101,29 @@ const Analytics = ({
     return getAdvancedFilterSections({ advancedFilters });
   }, [advancedFilters]);
 
+  // Cleared filters (value null/undefined/"") must be REMOVED from localFilters,
+  // not stored as `field: null`. A lingering null key gets spread into every
+  // widget payload (e.g. the Total Hiring / Sourcing KPI request bodies), so the
+  // chip's close button looked like a no-op for those calls. Deleting the key
+  // keeps the filter out of `combinedFilters` entirely.
+  const applyFilterEntry = (lf, field, value) => {
+    const base = lf || {};
+    if (value === null || value === undefined || value === "") {
+      if (!(field in base)) return base;
+      const next = { ...base };
+      delete next[field];
+      return next;
+    }
+    return { ...base, [field]: value };
+  };
+
   const handleFilterChange = (filters) => {
     if (Array.isArray(filters)) {
-      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {});
-      setLocalFilters((lf) => ({ ...lf, ...final }));
+      setLocalFilters((lf) =>
+        filters.reduce((acc, { field, value }) => applyFilterEntry(acc, field, value), lf || {})
+      );
     } else {
-      setLocalFilters((lf) => ({
-        ...lf,
-        [filters.field]: filters.value,
-      }));
+      setLocalFilters((lf) => applyFilterEntry(lf, filters.field, filters.value));
     }
   };
 
@@ -184,29 +198,21 @@ const Analytics = ({
       // Seed it from the redirect's breakdownValue so the widget opens on that metric.
       incomingLocal.breakdownByMetric = searchParams.get(LOCAL_FILTER_PARAMS.breakdownValue);
     }
+    // Order category from a CTA redirect now seeds the sub-tab's LOCAL filter
+    // (the global filter bar is limited to Client / Cost center / Region). It
+    // renders as a removable "+ Add filters" chip via the `jobCategory` field.
     const incomingJobCategory = searchParams.get("localJobCategory");
+    if (incomingJobCategory) {
+      incomingLocal.jobCategory = incomingJobCategory;
+    }
 
-    const hasAny = Object.keys(incomingLocal).length > 0 || !!incomingJobCategory;
+    const hasAny = Object.keys(incomingLocal).length > 0;
     if (!hasAny) {
       seedAppliedRef.current = true;
       return;
     }
 
-    if (Object.keys(incomingLocal).length) {
-      setLocalFilters((lf) => ({ ...(lf || {}), ...incomingLocal }));
-    }
-
-    if (incomingJobCategory) {
-      const next = (advancedFilters || []).filter((f) => f.field !== "jobCategory");
-      next.push({
-        key: "Order category",
-        matcher: "is",
-        value: incomingJobCategory,
-        field: "jobCategory",
-        label: incomingJobCategory.toLowerCase(),
-      });
-      onAdvancedFiltersChange?.(next);
-    }
+    setLocalFilters((lf) => ({ ...(lf || {}), ...incomingLocal }));
 
     // Strip the consumed params so a refresh doesn't re-seed.
     const cleaned = new URLSearchParams(searchParams);
@@ -315,6 +321,7 @@ const Analytics = ({
   };
 
   const workforcePlanningViewProps = {
+    advancedFilters,
     localFilters,
     handleFilterChange,
     selectedPersonaType,

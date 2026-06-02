@@ -25,7 +25,7 @@ import {
   useRecruitersWidgetIdMap,
 } from "../../helpers";
 
-const ManagerView = ({ selectedPersona, selectedPersonaType }) => {
+const ManagerView = ({ selectedPersona, selectedPersonaType, advancedFilters }) => {
   const { weekStart } = useGlobalDataStore(useShallow((state) => ({ weekStart: state.weekStart })));
 
   const { globalFilters } = useGlobalFiltersStore(
@@ -74,8 +74,9 @@ const ManagerView = ({ selectedPersona, selectedPersonaType }) => {
         selectedPersona,
         weekStart,
         localFilters,
+        advancedFilters,
       }),
-    [globalFilters, selectedPersonaType, selectedPersona, weekStart, localFilters]
+    [globalFilters, selectedPersonaType, selectedPersona, weekStart, localFilters, advancedFilters]
   );
 
   const { idMap } = useRecruitersWidgetIdMap(selectedPersonaType);
@@ -210,6 +211,9 @@ const ManagerView = ({ selectedPersona, selectedPersonaType }) => {
             data={byId[WIDGET_IDS.RECRUITERS_COMPARISON]}
             isLoading={loaders[WIDGET_IDS.RECRUITERS_COMPARISON]}
             presets={["fp_vs_ttf"]}
+            subtitle="See how your team's recruiters stack up against others in fill rate and time to fill."
+            teamLegendLabel="My team"
+            otherLegendLabel="Other recruiters"
           />
           <RecruiterBandwidthDistribution
             data={byId[WIDGET_IDS.RECRUITER_BANDWIDTH_DISTRIBUTION]}

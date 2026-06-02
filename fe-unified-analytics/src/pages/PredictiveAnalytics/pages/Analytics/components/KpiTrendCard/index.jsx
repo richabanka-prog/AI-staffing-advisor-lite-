@@ -69,8 +69,9 @@ const KpiTrendCard = ({
         valueKey,
         dateKey,
         benchmarkKey: showBenchmark && !hideBenchmarkSeries ? benchmarkKey : null,
+        metricTitle: title,
       }),
-    [data, valueKey, dateKey, benchmarkKey, showBenchmark, hideBenchmarkSeries]
+    [data, valueKey, dateKey, benchmarkKey, showBenchmark, hideBenchmarkSeries, title]
   );
 
   const diff = useMemo(() => {
@@ -85,11 +86,21 @@ const KpiTrendCard = ({
       return null;
     }
     const pct = ((valueRaw - previousRaw) / Math.abs(previousRaw)) * 100;
-    const isUp = pct > 0;
-    const direction = diffType === "reverse" ? (isUp ? "bad" : "good") : isUp ? "good" : "bad";
     const absPct = Math.abs(pct);
+    // Rounded display value; if it rounds to 0 there is effectively no change.
     const display = absPct < 1 ? absPct.toFixed(1) : Math.round(absPct).toString();
-    return { isUp, direction, display };
+    const noChange = parseFloat(display) === 0;
+    const isUp = pct > 0;
+    const direction = noChange
+      ? "neutral"
+      : diffType === "reverse"
+        ? isUp
+          ? "bad"
+          : "good"
+        : isUp
+          ? "good"
+          : "bad";
+    return { isUp, direction, display, noChange };
   }, [stat, diffType]);
 
   const ChangeArrow = diff?.isUp ? ArrowUp : ArrowDown;
@@ -113,8 +124,14 @@ const KpiTrendCard = ({
           <Value>{stat.value}</Value>
           {!hideDiff && diff ? (
             <ChangeRow $direction={diff.direction}>
-              <ChangeArrow size={12} color={arrowColor} />
-              <span>{diff.display}% from last period</span>
+              {diff.noChange ? (
+                <span>No change</span>
+              ) : (
+                <>
+                  <ChangeArrow size={12} color={arrowColor} />
+                  <span>{diff.display}% from last period</span>
+                </>
+              )}
             </ChangeRow>
           ) : null}
 

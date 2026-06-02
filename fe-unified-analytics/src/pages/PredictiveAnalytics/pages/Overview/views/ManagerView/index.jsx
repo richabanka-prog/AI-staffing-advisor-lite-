@@ -107,7 +107,7 @@ const LoadingContainer = styled.div`
   flex: ${(props) => props.flex || 1};
 `;
 
-const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
+const ManagerView = ({ selectedPersona, onDetailedInsights, recruiters = [] }) => {
   const { hierarchy, products, dashboards, weekStart } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
@@ -614,6 +614,7 @@ const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
                     onFilterChange={handleFilterChange}
                     onDetailedInsights={onDetailedInsights}
                     suggestions={suggestions?.data?.[0]}
+                    recruiters={recruiters}
                   />
                 )}
               </WidgetWrapper>

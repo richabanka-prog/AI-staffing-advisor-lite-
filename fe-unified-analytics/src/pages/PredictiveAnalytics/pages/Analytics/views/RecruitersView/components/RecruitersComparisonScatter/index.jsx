@@ -10,10 +10,22 @@ import {
   HeaderControls,
 } from "../../styles";
 import UdsDropdown from "../../../../../../../../components/common/Dropdown";
-import { TitleRow, Legend, LegendDot, LegendItem, ChartHolder, EmptyMsg } from "./styles";
+import {
+  TitleRow,
+  Legend,
+  LegendDot,
+  LegendSquare,
+  LegendItem,
+  ChartHolder,
+  EmptyMsg,
+} from "./styles";
 
 const TEAM_COLOR = "#E65100";
 const OTHER_COLOR = "#525DC2";
+// Quadrant markers — green top-left "Top performer", pink bottom-right
+// "Needs improvement". Rendered in the bottom legend, not inside the plot.
+const TOP_PERFORMER_COLOR = "#16A34A60";
+const NEEDS_IMPROVEMENT_COLOR = "#DC262660";
 
 const AXIS_PRESETS = {
   fp_vs_ttf: {
@@ -67,6 +79,8 @@ const buildOptions = ({ rows, preset, singleSeries, teamLabel, otherLabel }) => 
   // Draw the two shaded quadrants (green top-left = "Top performer", pink
   // bottom-right = "Needs improvement") as SVG rects clipped to the plot area.
   // Highcharts plotBands span a full axis, so a true quadrant needs custom rects.
+  // The text labels are intentionally NOT drawn inside the plot — they live in
+  // the bottom legend instead (see TOP_PERFORMER_COLOR / NEEDS_IMPROVEMENT_COLOR).
   const drawQuadrants = function () {
     const chart = this;
     if (chart.__quadrants) chart.__quadrants.forEach((el) => el.destroy?.());
@@ -94,28 +108,15 @@ const buildOptions = ({ rows, preset, singleSeries, teamLabel, otherLabel }) => 
         .attr({ fill: "rgba(248, 113, 113, 0.06)", zIndex: 0 })
         .add()
     );
-    // Corner labels.
-    els.push(
-      r
-        .text("Top performer", plotLeft + 10, plotTop + 18)
-        .css({ color: "#16A34A", fontSize: "11px", fontWeight: "500" })
-        .attr({ zIndex: 1 })
-        .add()
-    );
-    const niText = r
-      .text("Needs improvement", 0, plotBottom - 10)
-      .css({ color: "#DC2626", fontSize: "11px", fontWeight: "500" })
-      .attr({ zIndex: 1 })
-      .add();
-    niText.attr({ x: plotRight - (niText.getBBox().width || 0) - 10 });
-    els.push(niText);
     chart.__quadrants = els;
   };
 
   return {
     chart: {
       type: "scatter",
-      height: 360,
+      // height: null lets the chart fill its (stretched) container so the card
+      // matches the sibling "Your orders by" widget; ChartHolder caps it at 360px.
+      height: null,
       zoomType: "xy",
       events: { render: drawQuadrants },
     },
@@ -149,8 +150,9 @@ const buildOptions = ({ rows, preset, singleSeries, teamLabel, otherLabel }) => 
           preset.yFormat === "percent" ? `${Math.round(this.y * 100)}%` : this.y.toFixed(1);
         const xDisplay = this.x.toFixed(0);
         const color = this.series.color;
-        const isSelf = this.point.isSelf || this.series.name === "You";
-        const name = `${this.point.name || "—"}${isSelf ? "(You)" : ""}`;
+        const isSelf = this.point.isSelf || this.series.name === teamLabel;
+        const selfSuffix = isSelf && teamLabel === "You" ? "(You)" : "";
+        const name = `${this.point.name || "—"}${selfSuffix}`;
         return `
           <div style="font-family:'SF Pro Text',sans-serif;font-size:12px;color:#1A202C;padding:10px 12px;min-width:160px;">
             <div style="display:flex;align-items:center;gap:6px;font-weight:600;margin-bottom:8px;">
@@ -275,6 +277,12 @@ const RecruitersComparisonScatter = ({
         )}
         <LegendItem>
           <LegendDot $color={OTHER_COLOR} /> {otherLegendLabel}
+        </LegendItem>
+        <LegendItem>
+          <LegendSquare $color={TOP_PERFORMER_COLOR} /> Top performer
+        </LegendItem>
+        <LegendItem>
+          <LegendSquare $color={NEEDS_IMPROVEMENT_COLOR} /> Needs improvement
         </LegendItem>
       </Legend>
     </SectionCard>

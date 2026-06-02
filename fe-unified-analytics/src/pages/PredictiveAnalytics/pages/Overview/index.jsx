@@ -34,7 +34,13 @@ import { getItemFromLocalStorage } from "../../../../helpers/localStorageHelpers
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../api/common";
 import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
-const Overview = ({ onDetailedInsights, onFilterChange, selectedPersonaType, selectedPersona }) => {
+const Overview = ({
+  onDetailedInsights,
+  onFilterChange,
+  selectedPersonaType,
+  selectedPersona,
+  recruiters = [],
+}) => {
   const { hierarchy, products, dashboards, weekStart } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
@@ -172,15 +178,29 @@ const Overview = ({ onDetailedInsights, onFilterChange, selectedPersonaType, sel
     return widgetData;
   }, [apiResponse, widgets]);
 
+  // Cleared filters (value null/undefined/"") must be REMOVED from localFilters,
+  // not stored as `field: null`. A lingering null gets spread into every Overview
+  // widget payload via combinedFilters (e.g. selecting "All recruiters" in the
+  // Hiring Funnel) and fragments the React Query cache. Deleting the key keeps
+  // the filter out of the payload entirely.
+  const applyFilterEntry = (lf, field, value) => {
+    const base = lf || {};
+    if (value === null || value === undefined || value === "") {
+      if (!(field in base)) return base;
+      const next = { ...base };
+      delete next[field];
+      return next;
+    }
+    return { ...base, [field]: value };
+  };
+
   const handleFilterChange = (filters) => {
     if (Array.isArray(filters)) {
-      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {});
-      setLocalFilters((lf) => ({ ...lf, ...final }));
+      setLocalFilters((lf) =>
+        filters.reduce((acc, { field, value }) => applyFilterEntry(acc, field, value), lf || {})
+      );
     } else {
-      setLocalFilters((lf) => ({
-        ...lf,
-        [filters.field]: filters.value,
-      }));
+      setLocalFilters((lf) => applyFilterEntry(lf, filters.field, filters.value));
     }
   };
 
@@ -219,7 +239,11 @@ const Overview = ({ onDetailedInsights, onFilterChange, selectedPersonaType, sel
 
     if (selectedPersonaType === "manager") {
       return (
-        <ManagerView selectedPersona={selectedPersona} onDetailedInsights={onDetailedInsights} />
+        <ManagerView
+          selectedPersona={selectedPersona}
+          onDetailedInsights={onDetailedInsights}
+          recruiters={recruiters}
+        />
       );
     }
 

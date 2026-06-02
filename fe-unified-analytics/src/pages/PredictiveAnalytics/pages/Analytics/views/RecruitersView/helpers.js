@@ -168,12 +168,21 @@ export const buildCombinedFilters = ({
   selectedPersona,
   weekStart,
   localFilters,
+  advancedFilters,
 }) => {
   if (!globalFilters) return null;
+  // The Analytics global filter bar (Client / Cost center / Region) lives in
+  // advancedFilters. Reduce it in so the Recruiters/Benchmark sub-tab honors the
+  // global filters, mirroring OrdersView's combinedFilters.
+  const advanced = advancedFilters?.reduce(
+    (acc, item) => ({ ...acc, [item.field]: String(item.value).replaceAll(",", "^,") }),
+    {}
+  );
   const out = {
     ...globalFilters,
     weekStartDay: String(weekStart ?? 0),
     ...(localFilters || {}),
+    ...(advanced || {}),
   };
   if (selectedPersonaType === "manager" && selectedPersona?.id) {
     out.managerId = selectedPersona.id;

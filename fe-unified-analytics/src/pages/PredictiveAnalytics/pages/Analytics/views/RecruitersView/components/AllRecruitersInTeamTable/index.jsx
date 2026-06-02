@@ -54,7 +54,7 @@ const PAGE_SIZE_OPTIONS = [5, 10, 20, 50];
 const BANDWIDTH_OPTIONS = [
   { id: "optimal", value: "Optimal" },
   { id: "stretched", value: "Stretched" },
-  { id: "underutilized", value: "Under utilized" },
+  { id: "underutilized", value: "Underutilized" },
   { id: "overloaded", value: "Overloaded" },
 ];
 
@@ -327,16 +327,26 @@ const AllRecruitersInTeamTable = ({ widgetId, filters, selectedPersonaType, enab
                               </IconButton>
                             </InsightsTooltip>
                           )}
-                          {showAllActions && (
-                            <InsightsTooltip title="Reallocation recommendations">
-                              <RepeatBadge
-                                onClick={() => handleAction("reallocation", recruiterId)}
-                              >
-                                <Repeat size={14} strokeWidth={1.75} color="#303F9F" />
-                                <RepeatCount>{r.reallocation_recommendations ?? 0}</RepeatCount>
-                              </RepeatBadge>
-                            </InsightsTooltip>
-                          )}
+                          {showAllActions &&
+                            (() => {
+                              const reallocationCount = Number(r.reallocation_recommendations) || 0;
+                              const hasReallocations = reallocationCount > 0;
+                              return (
+                                <InsightsTooltip title="Reallocation recommendations">
+                                  <RepeatBadge
+                                    $disabled={!hasReallocations}
+                                    onClick={
+                                      hasReallocations
+                                        ? () => handleAction("reallocation", recruiterId)
+                                        : undefined
+                                    }
+                                  >
+                                    <Repeat size={14} strokeWidth={1.75} color="#303F9F" />
+                                    <RepeatCount>{reallocationCount}</RepeatCount>
+                                  </RepeatBadge>
+                                </InsightsTooltip>
+                              );
+                            })()}
                         </ActionsCell>
                       </Td>
                     )}

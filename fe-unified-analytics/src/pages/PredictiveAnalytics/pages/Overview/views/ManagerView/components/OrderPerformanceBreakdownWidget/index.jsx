@@ -162,14 +162,18 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
       },
     ];
 
+    // Size the chart to fit every bar plus room for the bottom % axis, then let
+    // the ChartContainer scroll vertically. Using a content-sized chart height
+    // (instead of scrollablePlotArea) keeps the bottom axis labels from being
+    // clipped/overlapping the footer when the chart is not scrolled.
+    const PER_BAR = 36;
+    const AXIS_AND_PADDING = 56;
+    const chartHeight = Math.max(360, categories.length * PER_BAR + AXIS_AND_PADDING);
+
     return {
       chart: {
         type: "bar",
-        height: 360,
-        scrollablePlotArea: {
-          minHeight: categories.length > 10 ? categories.length * 36 : 360,
-          opacity: 1,
-        },
+        height: chartHeight,
         backgroundColor: "transparent",
       },
       credits: { enabled: false },
@@ -238,7 +242,7 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
         gridLineColor: "#f1f5f9",
         tickInterval: 10,
         labels: {
-          style: { color: "#94a3b8", fontSize: "11px", fontFamily: "San Francisco, sans-serif" },
+          style: { color: "#718096", fontSize: "11px", fontFamily: "San Francisco, sans-serif" },
           formatter: function () {
             return `${this.value}%`;
           },
