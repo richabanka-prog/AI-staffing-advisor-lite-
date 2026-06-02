@@ -342,7 +342,9 @@ const InsightsRecommendations = ({
 
   const uniqueFocusAreas = useMemo(() => [...focusAreasWithCount.keys()], [focusAreasWithCount]);
 
-  // Apply focus_area query param when uniqueFocusAreas data becomes available
+  // Apply focus_area query param when uniqueFocusAreas data becomes available.
+  // The param is a one-time seed into state; clear it from the URL afterwards so a
+  // refresh doesn't re-apply a stale filter (mirrors the open_insight_id pattern).
   useEffect(() => {
     if (hasAppliedFocusAreaParam.current) return;
     const focusAreaParam = initialFocusAreaRef.current;
@@ -357,6 +359,18 @@ const InsightsRecommendations = ({
       );
     }
     hasAppliedFocusAreaParam.current = true;
+    if (searchParams.get("focus_area")) {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete("focus_area");
+          return next;
+        },
+        { replace: true }
+      );
+    }
+    // One-shot seed (ref-gated); intentionally not re-run when searchParams changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uniqueFocusAreas]);
 
   useEffect(() => {
@@ -369,6 +383,18 @@ const InsightsRecommendations = ({
       setSelectedTab(matchingTab.key);
     }
     hasAppliedTagParam.current = true;
+    if (searchParams.get("tag")) {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete("tag");
+          return next;
+        },
+        { replace: true }
+      );
+    }
+    // One-shot seed (ref-gated); intentionally not re-run when searchParams changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabs]);
 
   // Update scroll buttons on mount and when focus areas change

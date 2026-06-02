@@ -1,9 +1,14 @@
 import { useState, useMemo, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { buildOrdersTabUrl } from "../../../../pages/PredictiveAnalytics/pages/Overview/redirectHelpers";
 
 import {
   JobHealthDistributionContainer,
   Header,
   TitleContainer,
+  HeaderRight,
+  AnalyticsLink,
   Body,
   ChartContainer,
   Footer,
@@ -13,7 +18,6 @@ import {
 import Chart from "../../../../components/common/Chart";
 import Dropdown from "../../../../components/common/Dropdown";
 import Title from "../../../../components/common/Title";
-import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 
 import { constructChart } from "./helpers";
 import SearchBox from "../../../../components/common/SearchBox";
@@ -62,9 +66,31 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 };
 
 const JobHealthDistribution = ({ data, config, filters, onFilterChange, onGlobalFilterChange }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [selectedDimension, setSelectedDimension] = useState(null);
   const [selectedMetric, setSelectedMetric] = useState(null);
   const [searchText, setSearchText] = useState("");
+
+  const handleOrderAnalyticsClick = () => {
+    navigate(buildOrdersTabUrl({ baseSearchParams: searchParams }));
+  };
+
+  // Segment-click handler: instead of writing to the global store, redirect to
+  // Orders tab with the dimension entity as a global filter and the risk label
+  // as a local filter.
+  // `payload` is an object like { [dimensionField]: entity, [metricField]: riskKey }.
+  // dimensionField is one of "client" / "jobCategory" / "costCenter" / "region".
+  // metricField is "riskGroupLabel" / "fillProbabilityLabel".
+  const handleSegmentRedirect = (payload) => {
+    if (!payload || typeof payload !== "object") return;
+    const args = {};
+    if (payload.client) args.client = payload.client;
+    if (payload.jobCategory) args.jobCategory = payload.jobCategory;
+    if (payload.costCenter) args.costCenter = payload.costCenter;
+    if (payload.riskGroupLabel) args.riskLabel = payload.riskGroupLabel;
+    navigate(buildOrdersTabUrl({ baseSearchParams: searchParams, ...args }));
+  };
 
   const chartOptions = useMemo(() => {
     if (!data?.length || !config || !selectedDimension || !selectedMetric) return null;
@@ -74,9 +100,10 @@ const JobHealthDistribution = ({ data, config, filters, onFilterChange, onGlobal
       dimension: selectedDimension,
       metric: selectedMetric,
       search: searchText,
-      onFilterChange: onGlobalFilterChange,
+      onFilterChange: handleSegmentRedirect,
     });
-  }, [data, config, selectedDimension, selectedMetric, onGlobalFilterChange, searchText]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, config, selectedDimension, selectedMetric, searchText]);
 
   const handleFilterChange = ({ option, type }) => {
     if (type === "dimension") {
@@ -144,6 +171,11 @@ const JobHealthDistribution = ({ data, config, filters, onFilterChange, onGlobal
           autoFocus={false}
           onChange={setSearchText}
         />
+        <HeaderRight>
+          <AnalyticsLink onClick={handleOrderAnalyticsClick}>
+            Order analytics <ArrowRight size={14} strokeWidth={2} />
+          </AnalyticsLink>
+        </HeaderRight>
       </Header>
       <Body>
         {!!chartOptions && (

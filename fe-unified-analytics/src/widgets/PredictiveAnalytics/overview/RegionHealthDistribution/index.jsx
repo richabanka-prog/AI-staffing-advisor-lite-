@@ -1,9 +1,14 @@
 import { useState, useMemo, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { buildOrdersTabUrl } from "../../../../pages/PredictiveAnalytics/pages/Overview/redirectHelpers";
 
 import {
   RegionHealthDistributionContainer,
   Body,
   Header,
+  HeaderRight,
+  AnalyticsLink,
   ChartContainer,
   Footer,
   Legend,
@@ -12,7 +17,6 @@ import {
 import Chart from "../../../../components/common/Chart";
 import Dropdown from "../../../../components/common/Dropdown";
 import Title from "../../../../components/common/Title";
-import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 
 import { constructChart } from "./helpers";
 import {
@@ -71,8 +75,25 @@ const RegionHealthDistribution = ({
   onFilterChange,
   onGlobalFilterChange,
 }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [selectedDimension, setSelectedDimension] = useState(null);
   const [selectedMetric, setSelectedMetric] = useState(null);
+
+  const handleRegionAnalyticsClick = () => {
+    navigate(buildOrdersTabUrl({ baseSearchParams: searchParams }));
+  };
+
+  const handleSegmentRedirect = (payload) => {
+    if (!payload || typeof payload !== "object") return;
+    const args = {};
+    if (payload.client) args.client = payload.client;
+    if (payload.jobCategory) args.jobCategory = payload.jobCategory;
+    if (payload.costCenter) args.costCenter = payload.costCenter;
+    if (payload.region) args.region = payload.region;
+    if (payload.riskGroupLabel) args.riskLabel = payload.riskGroupLabel;
+    navigate(buildOrdersTabUrl({ baseSearchParams: searchParams, ...args }));
+  };
 
   const chartOptions = useMemo(() => {
     if (!data?.length || !config || !selectedDimension || !selectedMetric) return null;
@@ -82,15 +103,15 @@ const RegionHealthDistribution = ({
       dimension: selectedDimension,
       metric: selectedMetric,
       type: filters?.type,
-      onFilterChange: onGlobalFilterChange,
+      onFilterChange: handleSegmentRedirect,
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     JSON.stringify(data),
     JSON.stringify(config),
     JSON.stringify(selectedDimension),
     JSON.stringify(selectedMetric),
     JSON.stringify(filters),
-    onGlobalFilterChange,
   ]);
 
   const handleFilterChange = ({ option, type }) => {
@@ -148,6 +169,11 @@ const RegionHealthDistribution = ({
             style={{ zIndex: 3 }}
           />
         )}
+        <HeaderRight>
+          <AnalyticsLink onClick={handleRegionAnalyticsClick}>
+            Order analytics <ArrowRight size={14} strokeWidth={2} />
+          </AnalyticsLink>
+        </HeaderRight>
       </Header>
       <Body>
         {!!chartOptions && (

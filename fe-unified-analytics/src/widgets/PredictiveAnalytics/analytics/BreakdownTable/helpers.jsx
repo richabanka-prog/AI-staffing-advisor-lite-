@@ -18,6 +18,8 @@ import {
   Tag,
   TextContainer,
   EmailText,
+  OrderPurposeContainer,
+  OrderPurposeChip,
 } from "./styles";
 
 import Funnel from "./Funnel";
@@ -120,6 +122,7 @@ export const SORTABLE_COLUMNS = {
 export const COLUMN_TO_FIELDS_MAP = {
   "Order title": ["orderId", "orderTitle", "jobCategory"],
   "Risk level": ["riskGroupLabel"],
+  "Order purpose": ["order_purpose", "is_evergreen"],
   Issues: ["issues"],
   "Recruiter assigned": ["recruiterName", "recruiter"],
   "Days open": ["daysOpen"],
@@ -159,11 +162,22 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "searchText", localKey: "searchFilter" },
   { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+  // Persona scoping (conditionally included via combinedFilters).
+  { globalKey: "managerId", localKey: "managerId" },
+  { globalKey: "recruiterId", localKey: "recruiterId" },
+  { globalKey: "managerIdFilter", localKey: "managerIdFilter" },
+  { globalKey: "recruiterIdFilter", localKey: "recruiterIdFilter" },
+  // Local-filter UI keys (AddFiltersButton + Evergreen feature).
+  { globalKey: "orderPurpose", localKey: "orderPurpose" },
+  { globalKey: "riskGroupLabel", localKey: "riskGroupLabel" },
+  { globalKey: "fillProbabilityLabel", localKey: "fillProbabilityLabel" },
+  { globalKey: "timeToFillLabel", localKey: "timeToFillLabel" },
 ];
 
 const COLUMNS = [
   { name: "Order title", key: "Order Title", size: 350 },
   { name: "Risk level", key: "Risk Group Label", size: 100 },
+  { name: "Order purpose", key: "order_purpose", size: 160 },
   { name: "Issues", key: "issues", size: 200 },
   { name: "Recruiter assigned", key: "Recruiter", size: 200 },
   { name: "Days open", key: "Days Open", size: 100 },
@@ -188,6 +202,7 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
       title: "Order details",
       options: [
         { name: "Order title", key: "Order Title", size: 350 },
+        { name: "Order purpose", key: "order_purpose", size: 160 },
         { name: "Campaign", key: "Campaign Name", size: 150 },
       ],
     },
@@ -249,7 +264,10 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
   dimensions: [
     {
       title: "Order details",
-      options: [{ name: "Order title", key: "Order Title", size: 350 }],
+      options: [
+        { name: "Order title", key: "Order Title", size: 350 },
+        { name: "Order purpose", key: "order_purpose", size: 160 },
+      ],
     },
     {
       title: "Organisational details",
@@ -370,6 +388,21 @@ export const getColumnsFromSelections = ({
           <Tag bgColor={RISK_LABEL_MAP[key]?.bgColor} color={RISK_LABEL_MAP[key]?.color}>
             {RISK_LABEL_MAP[formatted]?.label || formatted}
           </Tag>
+        );
+      }
+      if (col.name === "Order purpose") {
+        const row = cell.row.original;
+        const rawPurpose = row["order_purpose"];
+        const isEvergreen = String(row["is_evergreen"]).toLowerCase() === "yes";
+        const purposeLabel = rawPurpose
+          ? String(rawPurpose).charAt(0).toUpperCase() + String(rawPurpose).slice(1).toLowerCase()
+          : null;
+        if (!purposeLabel && !isEvergreen) return "N/A";
+        return (
+          <OrderPurposeContainer>
+            {purposeLabel && <OrderPurposeChip color="#3D5AFE">{purposeLabel}</OrderPurposeChip>}
+            {isEvergreen && <OrderPurposeChip color="#388E3C">Evergreen</OrderPurposeChip>}
+          </OrderPurposeContainer>
         );
       }
       if (col.name === "Issues") {

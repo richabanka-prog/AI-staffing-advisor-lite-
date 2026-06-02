@@ -1,7 +1,16 @@
 import React, { useState, useMemo } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import {
+  buildWorkforcePlanningUrl,
+  WFP_TABLE_TABS,
+} from "../../../../pages/PredictiveAnalytics/pages/Overview/redirectHelpers";
+import { SCROLL_TARGETS } from "../../../../pages/PredictiveAnalytics/pages/Analytics/scrollTargets";
 import {
   RedeploymentRadarContainer,
   HeaderSection,
+  HeaderTopRow,
+  WorkforcePlannerLink,
   Title,
   Subtitle,
   TabsContainer,
@@ -79,6 +88,17 @@ const TABS = {
 };
 
 const RedeploymentRadarWidget = ({ data, config }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const handleWorkforcePlannerClick = () => {
+    navigate(
+      buildWorkforcePlanningUrl({
+        baseSearchParams: searchParams,
+        tableTab: WFP_TABLE_TABS.REDEPLOYMENT,
+        highlight: SCROLL_TARGETS.WORKFORCE_RECRUITER_TABLE,
+      })
+    );
+  };
   const [activeTab, setActiveTab] = useState(TABS.REDEPLOYMENT);
 
   // Parse and transform API data for Redeployment
@@ -343,7 +363,13 @@ const RedeploymentRadarWidget = ({ data, config }) => {
   return (
     <RedeploymentRadarContainer>
       <HeaderSection>
-        <Title>Redeployment Radar & Assignment End</Title>
+        <HeaderTopRow>
+          <Title>Redeployment Radar & Assignment End</Title>
+          <WorkforcePlannerLink onClick={handleWorkforcePlannerClick}>
+            Workforce planner
+            <ArrowRight size={14} />
+          </WorkforcePlannerLink>
+        </HeaderTopRow>
         <Subtitle>
           Upcoming assignment completions and redeployment opportunities in the next 30 days
         </Subtitle>

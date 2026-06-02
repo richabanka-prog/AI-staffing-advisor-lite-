@@ -5,6 +5,8 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "performanceAnalysisDimension", localKey: "performanceParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+  { globalKey: "managerId", localKey: "managerId" },
+  { globalKey: "recruiterId", localKey: "recruiterId" },
 ];
 
 const WIDGET_IDENTIFIER = "predictive_analytics_performance_analysis_by";

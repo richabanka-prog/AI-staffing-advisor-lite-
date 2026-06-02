@@ -10,15 +10,7 @@ import {
 } from "react-router-dom";
 import { startOfDay, endOfDay } from "date-fns";
 
-import {
-  PredictiveAnalyticsContainer,
-  TabsContainer,
-  Tab,
-  Body,
-  TabsWrapper,
-  SettingPersonaWrapper,
-  ModelAccuracyBadge,
-} from "./styles";
+import { PredictiveAnalyticsContainer, Body, SettingsButton, ModelAccuracyBadge } from "./styles";
 
 import Analytics from "./pages/Analytics";
 import InsightsRecommendations from "./pages/InsightsRecommendations";
@@ -32,7 +24,6 @@ import Settings from "./pages/Settings";
 import Subheader from "../../components/common/Subheader";
 import Overview from "./pages/Overview";
 import Nav from "../Reports/Nav";
-import Icon from "../../components/common/Icon";
 import PersonaSelectionDropdown from "./pages/Overview/components/PersonaSelectionDropdown";
 import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined";
 import {
@@ -77,7 +68,8 @@ import {
 } from "../../api/common";
 
 import Mixpanel from "../../services/MixPanel";
-import { CssBaseline, ThemeProvider } from "@mui/material";
+import { Settings as SettingsIcon } from "lucide-react";
+import { CssBaseline, ThemeProvider, Typography } from "@mui/material";
 import { appTheme } from "../../styles/theme";
 import { getDashboardIdForProduct } from "../../utils/helpers";
 import { PERMISSIONS } from "../../constants/Permissions";
@@ -305,11 +297,6 @@ const PredictiveAnalytics = () => {
     [globalFilters]
   );
 
-  const visibleTabs = useMemo(
-    () => (isDemoClient ? [...TABS, ...DEMO_TABS] : TABS),
-    [isDemoClient]
-  );
-
   const handlePersonaSelect = (personaType, persona) => {
     setSelectedPersonaType(personaType);
     setSelectedPersona(persona);
@@ -400,6 +387,51 @@ const PredictiveAnalytics = () => {
       setShowPersonaSelectionDropdown(true);
     }
   }, [predictiveAnalyticsPermissions, recruiters, managers]);
+
+  // When the user switches Account / Sub-account / Client from the global header,
+  // the previously selected Manager/Recruiter persona no longer belongs to the new
+  // client. Reset to the default Leadership (ta_lead) view and land on Overview so
+  // we never carry a stale persona selection into a client that doesn't have it.
+  const lastAccountClientKeyRef = useRef(null);
+  useEffect(() => {
+    const key = [
+      globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
+    ].join("|");
+
+    // Skip until a client is actually selected.
+    if (!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return;
+
+    // First time we see a client — record it, don't reset (preserves initial persona
+    // init + deep-linked routes on first load).
+    if (lastAccountClientKeyRef.current === null) {
+      lastAccountClientKeyRef.current = key;
+      return;
+    }
+
+    if (lastAccountClientKeyRef.current === key) return;
+    lastAccountClientKeyRef.current = key;
+
+    // Reset persona to default Leadership view.
+    setSelectedPersona(null);
+    setSelectedPersonaType("ta_lead");
+    setPersonaLabel("Leadership View");
+    // Allow persona re-initialization for the new client's persona lists.
+    hasInitializedPersonaRef.current = false;
+
+    // Move to Overview by default, preserving the (now-updated) global filter params.
+    const params = Object.fromEntries([...searchParams]);
+    navigate({
+      pathname: PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE,
+      search: "?" + new URLSearchParams(params).toString(),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+    globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+    globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
+  ]);
   console.log("clientDateRange", permissions);
   return (
     <ThemeProvider theme={appTheme}>
@@ -442,18 +474,18 @@ const PredictiveAnalytics = () => {
                     {PersonalLabel}
                   </span>
                 </div>
+                <div style={{ marginLeft: "auto" }} />
                 {activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER &&
                   clientDateRange?.[0]?.["Max Date"] && (
                     <div
                       style={{
-                        marginLeft: "auto",
                         fontSize: "14px",
                         display: "flex",
                         alignItems: "center",
                         gap: "4px",
                       }}
                     >
-                      <span style={{ fontWeight: 400 }}>Last updated on: </span>
+                      <span style={{ fontWeight: 400 }}>Upto latest data: </span>
                       <span style={{ fontWeight: 500 }}>
                         {new Date(clientDateRange[0]["Max Date"]).toLocaleDateString(undefined, {
                           year: "numeric",
@@ -468,77 +500,35 @@ const PredictiveAnalytics = () => {
                     🎯 Trust Score: 84.1%
                   </ModelAccuracyBadge>
                 )}
+                {!!permissions.includes(PERMISSIONS.PREDICTIVE_ANALYTICS_SETTINGS) && (
+                  <SettingsButton
+                    onClick={() => {
+                      const params = Object.fromEntries([...searchParams]);
+                      delete params.focus_area;
+                      delete params.tag;
+                      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                      navigate({
+                        pathname: PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
+                        search: urlSearchParams,
+                      });
+                    }}
+                  >
+                    <SettingsIcon size={16} color="#303F9F" />
+                    <Typography variant="body1Medium" color="#303F9F">
+                      Go to settings
+                    </Typography>
+                  </SettingsButton>
+                )}
+                {showPersonaSelectionDropdown && (
+                  <PersonaSelectionDropdown
+                    recruiters={recruiters}
+                    managers={managers}
+                    onSelect={handlePersonaSelect}
+                    selectedPersonaType={selectedPersonaType}
+                    selectedPersona={selectedPersona}
+                  />
+                )}
               </div>
-            )}
-            {hasPredictiveAnalyticsEnabled && (
-              <TabsContainer>
-                <TabsWrapper>
-                  {visibleTabs.map((tab, index) => (
-                    <Tab
-                      key={tab.title}
-                      isActive={activeTab?.title === tab.title}
-                      onClick={() => {
-                        setLocalFilters(null);
-                        const params = Object.fromEntries([...searchParams]);
-                        // Insights-only params: clear when switching to Overview or Analytics
-                        if (tab.title !== "Insights and recommendations") {
-                          delete params.focus_area;
-                          delete params.tag;
-                        }
-                        const urlSearchParams = "?" + new URLSearchParams(params).toString();
-                        navigate({
-                          pathname: tab.route,
-                          search: urlSearchParams,
-                        });
-                      }}
-                    >
-                      {tab?.title}
-                    </Tab>
-                  ))}
-                </TabsWrapper>
-                <SettingPersonaWrapper>
-                  {hasPredictiveAnalyticsEnabled && showPersonaSelectionDropdown && (
-                    // <div style={{ marginLeft: "auto", marginRight: "1rem" }}>
-                    <PersonaSelectionDropdown
-                      recruiters={recruiters}
-                      managers={managers}
-                      onSelect={handlePersonaSelect}
-                      selectedPersonaType={selectedPersonaType}
-                      selectedPersona={selectedPersona}
-                    />
-                    // </div>
-                  )}
-                  {!!permissions.includes(PERMISSIONS.PREDICTIVE_ANALYTICS_SETTINGS) && (
-                    <Tab
-                      // style={{
-                      //   marginLeft: activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER ? "0" : "auto",
-                      // }}
-                      isActive={isSettings}
-                      onClick={() => {
-                        const params = Object.fromEntries([...searchParams]);
-                        delete params.focus_area;
-                        delete params.tag;
-                        const urlSearchParams = "?" + new URLSearchParams(params).toString();
-                        navigate({
-                          pathname: PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
-                          search: urlSearchParams,
-                        });
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "0.5rem",
-                        }}
-                      >
-                        <Icon name="settings-filled" height={16} width={16} />
-                        Settings
-                      </div>
-                    </Tab>
-                  )}
-                </SettingPersonaWrapper>
-              </TabsContainer>
             )}
             <Body>
               {hasPredictiveAnalyticsEnabled && (
@@ -549,6 +539,7 @@ const PredictiveAnalytics = () => {
                       <Overview
                         selectedPersonaType={selectedPersonaType}
                         selectedPersona={selectedPersona}
+                        recruiters={recruiters}
                         onDetailedInsights={(insight) => {
                           if (insight) {
                             setInsightData(insight);
@@ -594,8 +585,11 @@ const PredictiveAnalytics = () => {
                           const params = Object.fromEntries([...searchParams]);
                           const urlSearchParams = "?" + new URLSearchParams(params).toString();
                           const route = TABS.find((t) => t.title === "Analytics")?.route;
+                          // Land directly on the Orders subtab so the filter context (clients,
+                          // cost centers, etc. from TopHealth and similar widgets) shows the
+                          // orders breakdown, not the recruiters list.
                           navigate({
-                            pathname: route,
+                            pathname: `${route}/orders`,
                             search: urlSearchParams,
                           });
                         }}
@@ -603,11 +597,15 @@ const PredictiveAnalytics = () => {
                     }
                   />
                   <Route
-                    path={PREDICTIVE_ANALYTICS_ANALYTICS_ROUTE_IDENTIFIER}
+                    path={`${PREDICTIVE_ANALYTICS_ANALYTICS_ROUTE_IDENTIFIER}/*`}
                     element={
                       <Analytics
                         // filters={localFilters}
                         advancedFilters={analyticsAdvancedFilters}
+                        selectedPersonaType={selectedPersonaType}
+                        selectedPersona={selectedPersona}
+                        managers={managers}
+                        recruiters={recruiters}
                         onAdvancedFiltersChange={(filters) => {
                           setAnalyticsAdvancedFilters(filters);
                           Mixpanel?.trackEvent?.("PA Filters Applied", {

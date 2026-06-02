@@ -4,6 +4,8 @@ import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
 const ADDITIONAL_FILTERS = [
   { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+  { globalKey: "managerId", localKey: "managerId" },
+  { globalKey: "recruiterId", localKey: "recruiterId" },
 ];
 
 const WIDGET_IDENTIFIER = "predictive_analytics_total_active_jobs";

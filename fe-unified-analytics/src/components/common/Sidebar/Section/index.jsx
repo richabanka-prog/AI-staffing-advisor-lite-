@@ -18,6 +18,8 @@ const Section = ({ title, options, active, expanded, onSelectExpandedOption, onC
               key={option.label}
               icon={option.icon}
               hoverIcon={`${option.icon}-active`}
+              iconSrc={option.iconSrc}
+              activeIconSrc={option.activeIconSrc}
               text={option.label}
               active={option?.label === active?.label}
               expandable={!!option?.expandable}

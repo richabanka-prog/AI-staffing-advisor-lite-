@@ -24,6 +24,33 @@ export const HeaderSection = styled.div`
   gap: 4px;
 `;
 
+export const HeaderTopRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+`;
+
+export const WorkforcePlannerLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #303f9f;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+`;
+
 export const Title = styled.span`
   color: #1a202c;
   font-size: 16px;
@@ -189,10 +216,14 @@ export const RoleMetaText = styled.span`
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
   max-width: 150px;
-  /* Remove: white-space: nowrap; overflow: hidden; text-overflow: ellipsis; */
+  /* Truncate the job category to a single line; the surrounding Tooltip shows
+     the full value on hover. */
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
 `;
 
 export const Separator = styled.div`
@@ -377,8 +408,12 @@ export const ColumnValueCategory = styled.span`
   font-size: ${(props) => props.fontSize || "14px"};
   font-weight: ${(props) => props.fontWeight || "500"};
   line-height: 20px;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
   max-width: 120px;
-  /* Remove: white-space: nowrap; overflow: hidden; text-overflow: ellipsis; */
+  /* Truncate the job category to a single line; the surrounding Tooltip shows
+     the full value on hover. */
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
 `;

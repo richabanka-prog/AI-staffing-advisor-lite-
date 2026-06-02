@@ -39,9 +39,21 @@ export const Tab = styled.button`
   border-bottom: ${(props) => (props.isActive ? "2px solid #303F9F" : "none")};
 `;
 
-export const SettingPersonaWrapper = styled.div`
+export const SettingsButton = styled.button`
   display: flex;
-  gap: 1rem;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  cursor: pointer;
+  color: #303f9f;
+  white-space: nowrap;
+
+  &:hover {
+    background: #f7fafc;
+  }
 `;
 
 export const Body = styled.div`
@@ -71,7 +83,6 @@ export const ModelAccuracyBadge = styled.button`
   font-size: 13px;
   font-weight: 600;
   color: #166534;
-  margin-left: auto;
   white-space: nowrap;
   transition: all 0.2s ease;
 

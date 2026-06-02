@@ -1,5 +1,5 @@
 import { GLOBAL_FILTER_KEYS } from "../../../../../../constants/AppConstants";
-import ClientCategoryWidget from "../../views/RecruiterView/components/ClientCategoryWidget";
+import PrimaryOrdersOverviewV3 from "../../views/RecruiterView/components/v3/PrimaryOrdersOverviewV3";
 
 const WIDGET_IDENTIFIER = "predictive_analytics_recruiter_primary_overview";
 
@@ -72,7 +72,7 @@ export const RECRUITER_CLIENT_CATEGORY_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: ClientCategoryWidget,
+  Component: PrimaryOrdersOverviewV3,
   downloadedFileName: "RecruiterClientCategory",
   config: CONFIG,
 };

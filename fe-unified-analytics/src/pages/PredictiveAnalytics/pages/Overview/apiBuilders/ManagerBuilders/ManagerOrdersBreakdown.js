@@ -6,6 +6,13 @@ const WIDGET_IDENTIFIER = "predictive_analytics_manager_order_breakdowns";
 const ADDITIONAL_FILTERS = [
   { globalKey: "managerId", localKey: "managerId" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+  { globalKey: "orderBreakdownDimension", localKey: "breakdownBy" },
+  // The widget previously sent only `breakdownBy` (dimension); the BE also requires the
+  // metric ("breakdown value"), and omitting it produced a 400. The widget now writes its
+  // selected metric to `orderBreakdownValue`; map it to the BE `breakdownValueParam` key.
+  // TODO(BE): confirm the exact key name (`breakdownValueParam`) and accepted metric values
+  // against the failing request — adjust localKey / widget metric tokens if they differ.
+  { globalKey: "orderBreakdownValue", localKey: "breakdownValueParam" },
 ];
 
 export const buildQueryKey = ({ filters }) => {

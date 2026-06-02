@@ -25,7 +25,7 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
-const BreakdownBy = ({ data, config, filters, onFilterChange }) => {
+const BreakdownBy = ({ data, config, filters, onFilterChange, hideSearch = false }) => {
   const [selectedDimension, setSelectedDimension] = useState(null);
   const [selectedMetric, setSelectedMetric] = useState(null);
   const [selectedRow, setSelectedRow] = useState(null);
@@ -134,12 +134,14 @@ const BreakdownBy = ({ data, config, filters, onFilterChange }) => {
       <Body>
         {!!data?.length && selectedDimension && selectedMetric && (
           <TableContainer>
-            <SearchBox
-              placeholder={selectedDimension?.placeholder}
-              value={searchText}
-              autoFocus={false}
-              onChange={setSearchText}
-            />
+            {!hideSearch && (
+              <SearchBox
+                placeholder={selectedDimension?.placeholder}
+                value={searchText}
+                autoFocus={false}
+                onChange={setSearchText}
+              />
+            )}
             <Table
               data={data}
               config={config}

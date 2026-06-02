@@ -1,66 +1,73 @@
-import {
-  endOfMonth,
-  endOfWeek,
-  isAfter,
-  isSameDay,
-  parse,
-  startOfMonth,
-  startOfWeek,
-  subMonths,
-} from "date-fns";
-import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { endOfMonth, endOfWeek, parse, startOfMonth, startOfWeek } from "date-fns";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Route, Routes, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
+import { User, UserRoundCog } from "lucide-react";
+import { Typography } from "@mui/material";
 
-import {
-  AnalyticsContainer,
-  ContentContainer,
-  EmptyContainer,
-  FiltersContainer,
-  Row,
-} from "./styles";
-
+import Tab from "../../../../components/common/Tab";
 import Datepicker from "../../../../components/common/Datepicker";
-import Loader from "../../../../components/common/Loader";
-import WidgetLoader from "../../../../components/common/WidgetLoader";
-import WidgetSkeleton from "../../../../components/common/WidgetSkeleton";
 import AdvancedFilters from "../../components/AdvancedFilters";
-import SourceAndFunnelWidget from "../../../../widgets/PredictiveAnalytics/analytics/SourceAndFunnel";
+import AddFiltersButton from "./components/AddFiltersButton";
+import { getFilterSections } from "./components/AddFiltersButton/configs";
+import { AnalyticsWrapper, FiltersContainer, SubTabsContainer, SubTabLabel } from "./styles";
+
+import RecruitersView from "./views/RecruitersView";
+import OrdersView from "./views/OrdersView";
+import WorkforcePlanningView from "./views/WorkforcePlanningView";
+
+import { LOCAL_FILTER_PARAMS } from "../Overview/redirectHelpers";
 
 import {
   buildDateRangePayload,
-  buildPayload,
   buildSuggestionsPayload,
   getAdvancedFilterOptions,
   getAdvancedFilterSections,
   getLocalFilters,
-  getOrderedWidgets,
-  getWidgetConfigBasedOnDate,
 } from "./helpers";
 
 import {
   useFetchPredictiveAnalyticsDateRange,
   useFetchPredictiveAnalyticsSuggestions,
-  useFetchPredictiveAnalyticsSuggestionsV2,
 } from "../../../../api/predictiveAnalytics";
-import {
-  GLOBAL_FILTER_KEYS,
-  PREDICTIVE_ANALYTICS_IDENTIFIERS,
-} from "../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
 import { formatDate, parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 import Mixpanel from "../../../../services/MixPanel";
-import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../api/common";
-import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
-const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) => {
-  let [searchParams, setSearchParams] = useSearchParams();
+const SUB_TABS = [
+  {
+    title: "Recruiters",
+    value: "recruiters",
+    Icon: User,
+  },
+  {
+    title: "Orders",
+    value: "orders",
+    iconSrc: "/work_outline_24px.svg",
+  },
+  {
+    title: "Workforce Planning",
+    value: "workforce-planning",
+    Icon: UserRoundCog,
+  },
+];
 
-  const { hierarchy, products, dashboards, weekStart } = useGlobalDataStore(
+const Analytics = ({
+  advancedFilters,
+  onAdvancedFiltersChange,
+  onOrderClick,
+  selectedPersonaType,
+  selectedPersona,
+  managers = [],
+  recruiters = [],
+}) => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const { weekStart } = useGlobalDataStore(
     useShallow((state) => ({
-      hierarchy: state.hierarchy,
-      dashboards: state.dashboards,
-      products: state.products,
       weekStart: state.weekStart,
     }))
   );
@@ -75,55 +82,6 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
   const [selectedDate, setSelectedDate] = useState(null);
   const [dateRange, setDateRange] = useState(null);
 
-  const {
-    data: {
-      data: { main: widgetList = [], managerDashboard = [], recruiterDashboard = [] } = {},
-    } = {},
-    isPending: isWidgetsForDashboardLoading,
-  } = useFetchWidgetsForDashboard({
-    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
-    dashboardId: getDashboardIdForProduct({
-      dashboards,
-      filters: globalFilters,
-      productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
-    }),
-  });
-
-  const filterCatalogWidgetId = useMemo(() => {
-    const allWidgets = [...widgetList, ...managerDashboard, ...recruiterDashboard];
-    return allWidgets?.find((w) =>
-      w.widgetId?.startsWith("predictive_analytics_filter_value_catalog")
-    )?.widgetId;
-  }, [widgetList, managerDashboard, recruiterDashboard]);
-
-  const filterCatalogPayload = useMemo(() => {
-    if (!filterCatalogWidgetId || !globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return null;
-    return {
-      filters: {
-        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
-        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
-      },
-    };
-  }, [filterCatalogWidgetId, globalFilters]);
-
-  const { data: { data: filterCatalog = {} } = {} } = useFetchPredictiveAnalyticsSuggestionsV2(
-    filterCatalogPayload,
-    { widgetId: filterCatalogWidgetId }
-  );
-
-  const analyticsIssueOptions = useMemo(() => {
-    const raw = filterCatalog?.data?.[0]?.analytics_table_issues;
-    if (!raw) return [];
-    try {
-      const issues = typeof raw === "string" ? JSON.parse(raw) : raw;
-      if (!Array.isArray(issues)) return [];
-      return issues.map((str) => ({ key: str, label: str }));
-    } catch {
-      return [];
-    }
-  }, [filterCatalog]);
-
   const { data: { data: suggestions = {} } = {} } = useFetchPredictiveAnalyticsSuggestions(
     buildSuggestionsPayload({ filters: globalFilters, advancedFilters })
   );
@@ -132,10 +90,8 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
     buildSuggestionsPayload({ filters: globalFilters })
   );
 
-  const {
-    data: { data: { data: clientDateRange = [] } = {} } = {},
-    isPending: isDateRangeLoading,
-  } = useFetchPredictiveAnalyticsDateRange(buildDateRangePayload({ filters: globalFilters }));
+  const { data: { data: { data: clientDateRange = [] } = {} } = {} } =
+    useFetchPredictiveAnalyticsDateRange(buildDateRangePayload({ filters: globalFilters }));
 
   const advancedFilterOptions = useMemo(() => {
     return getAdvancedFilterOptions({ suggestions, allSuggestions, advancedFilters });
@@ -145,115 +101,29 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
     return getAdvancedFilterSections({ advancedFilters });
   }, [advancedFilters]);
 
-  const combinedFilters = useMemo(() => {
-    if (!localFilters) return null;
-    let useOldNewTable = "OLD";
-    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE];
-    const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "");
-    if (!!startDate) {
-      const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3));
-      if (isSameDay(startDate, threeMonthsAgo) || isAfter(startDate, threeMonthsAgo)) {
-        useOldNewTable = "NEW";
-      }
+  // Cleared filters (value null/undefined/"") must be REMOVED from localFilters,
+  // not stored as `field: null`. A lingering null key gets spread into every
+  // widget payload (e.g. the Total Hiring / Sourcing KPI request bodies), so the
+  // chip's close button looked like a no-op for those calls. Deleting the key
+  // keeps the filter out of `combinedFilters` entirely.
+  const applyFilterEntry = (lf, field, value) => {
+    const base = lf || {};
+    if (value === null || value === undefined || value === "") {
+      if (!(field in base)) return base;
+      const next = { ...base };
+      delete next[field];
+      return next;
     }
-
-    const combined = advancedFilters?.reduce(
-      (acc, item) => ({
-        ...acc,
-        [item.field]: item.value.replaceAll(",", "^,"),
-      }),
-      {}
-    );
-
-    const maxDate = parseDateToCurrentTimezone(clientDateRange[0]?.["Max Date"]);
-    const upToDateParam =
-      isSameDay(maxDate, selectedDate[0]) && isSameDay(maxDate, selectedDate[1]) ? "yes" : "no";
-
-    return {
-      ...globalFilters,
-      upToDateParam,
-      useOldNewTable,
-      weekStartDay: String(weekStart),
-      ...localFilters,
-      ...combined,
-    };
-  }, [
-    globalFilters,
-    localFilters,
-    weekStart,
-    advancedFilters,
-    selectedDate,
-    JSON.stringify(clientDateRange),
-  ]);
-
-  const isLoading = !products?.length || !hierarchy;
-
-  const widgets = useMemo(() => {
-    if (!widgetList?.length) return [];
-    const widgetMap = getOrderedWidgets(widgetList);
-    return widgetMap;
-  }, [JSON.stringify(widgetList)]);
-
-  const reportsWidgetId = useMemo(() => {
-    return (
-      widgetList?.find((w) =>
-        w?.widgetId?.startsWith("predictive_analytics_job_performance_table_reports")
-      )?.widgetId || ""
-    );
-  }, [widgetList]);
-
-  const configs = useMemo(() => {
-    if (!widgets?.length) return [];
-    const widgetsConfig = widgets
-      ?.flatMap((row) => row)
-      ?.reduce((acc, widget) => ({ ...acc, [widget.widgetId]: widget.config }), {});
-
-    return widgetsConfig;
-  }, [widgets]);
-
-  const apiResponse = useFetchWidgetsData(
-    buildPayload({
-      filters: combinedFilters,
-      advancedFilterOptions: advancedFilterOptions?.filter((item) => ({ field: item.field })),
-      widgets: widgets?.flatMap((row) => row),
-      enabled: !isLoading && !!combinedFilters,
-    })
-  );
-
-  const loaders = useMemo(() => {
-    if (!widgets?.length) return {};
-    const allWidgets = widgets?.flatMap((row) => row);
-    const widgetLoaders = allWidgets.reduce((acc, { widgetId }, index) => {
-      // BreakdownTable manages its own loading — always mount it immediately
-      if (widgetId?.startsWith("predictive_analytics_job_performance_table")) {
-        return { ...acc, [widgetId]: false };
-      }
-      const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle;
-      return { ...acc, [widgetId]: !!isLoading };
-    }, {});
-    return widgetLoaders;
-  }, [apiResponse, widgets]);
-
-  const widgetDataMap = useMemo(() => {
-    if (!widgets?.length) return [];
-    const allWidgets = widgets?.flatMap((row) => row);
-    const widgetData = allWidgets.reduce((acc, { widgetId }, index) => {
-      const data = apiResponse[index]?.data;
-      if (!data) return { ...acc, [widgetId]: [] };
-      return { ...acc, [widgetId]: data?.data?.data || [] };
-    }, {});
-    return widgetData;
-  }, [apiResponse, widgets]);
+    return { ...base, [field]: value };
+  };
 
   const handleFilterChange = (filters) => {
     if (Array.isArray(filters)) {
-      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {});
-      setLocalFilters((lf) => ({ ...lf, ...final }));
+      setLocalFilters((lf) =>
+        filters.reduce((acc, { field, value }) => applyFilterEntry(acc, field, value), lf || {})
+      );
     } else {
-      setLocalFilters((lf) => ({
-        ...lf,
-        [filters.field]: filters.value,
-      }));
+      setLocalFilters((lf) => applyFilterEntry(lf, filters.field, filters.value));
     }
   };
 
@@ -289,10 +159,70 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
   };
 
   useEffect(() => {
-    if (!!widgets?.length) {
-      setLocalFilters((lf) => (!lf ? getLocalFilters() : lf));
+    setLocalFilters((lf) => (!lf ? getLocalFilters() : lf));
+  }, []);
+
+  // Seed localFilters + advancedFilters from URL params written by Overview-tab
+  // CTAs (LOCAL_FILTER_PARAMS.*). Runs once per param-present; the params are
+  // consumed (cleared from URL) so a refresh doesn't re-apply.
+  const seedAppliedRef = useRef(false);
+  useEffect(() => {
+    if (seedAppliedRef.current) return;
+    if (!Object.keys(suggestions || {}).length && !advancedFilters?.length) {
+      // Wait for suggestions to load so we can translate field labels into
+      // advancedFilters option objects with the right `label` shape.
     }
-  }, [JSON.stringify(widgets)]);
+
+    const incomingLocal = {};
+    if (searchParams.get(LOCAL_FILTER_PARAMS.riskGroupLabel)) {
+      incomingLocal.riskGroupLabel = searchParams.get(LOCAL_FILTER_PARAMS.riskGroupLabel);
+    }
+    if (searchParams.get(LOCAL_FILTER_PARAMS.recruiterIdFilter)) {
+      incomingLocal.recruiterIdFilter = searchParams.get(LOCAL_FILTER_PARAMS.recruiterIdFilter);
+    }
+    if (searchParams.get(LOCAL_FILTER_PARAMS.managerIdFilter)) {
+      incomingLocal.managerIdFilter = searchParams.get(LOCAL_FILTER_PARAMS.managerIdFilter);
+    }
+    if (searchParams.get(LOCAL_FILTER_PARAMS.client)) {
+      incomingLocal.client = searchParams.get(LOCAL_FILTER_PARAMS.client);
+    }
+    if (searchParams.get(LOCAL_FILTER_PARAMS.costCenter)) {
+      incomingLocal.costCenter = searchParams.get(LOCAL_FILTER_PARAMS.costCenter);
+    }
+    if (searchParams.get(LOCAL_FILTER_PARAMS.region)) {
+      incomingLocal.region = searchParams.get(LOCAL_FILTER_PARAMS.region);
+    }
+    if (searchParams.get(LOCAL_FILTER_PARAMS.breakdownValue)) {
+      // The Orders "Breakdown by" widget selects its metric from the `breakdownByMetric`
+      // local filter (matched against metricOptions[].key, e.g. "fill^_probability").
+      // Seed it from the redirect's breakdownValue so the widget opens on that metric.
+      incomingLocal.breakdownByMetric = searchParams.get(LOCAL_FILTER_PARAMS.breakdownValue);
+    }
+    // Order category from a CTA redirect now seeds the sub-tab's LOCAL filter
+    // (the global filter bar is limited to Client / Cost center / Region). It
+    // renders as a removable "+ Add filters" chip via the `jobCategory` field.
+    const incomingJobCategory = searchParams.get("localJobCategory");
+    if (incomingJobCategory) {
+      incomingLocal.jobCategory = incomingJobCategory;
+    }
+
+    const hasAny = Object.keys(incomingLocal).length > 0;
+    if (!hasAny) {
+      seedAppliedRef.current = true;
+      return;
+    }
+
+    setLocalFilters((lf) => ({ ...(lf || {}), ...incomingLocal }));
+
+    // Strip the consumed params so a refresh doesn't re-seed.
+    const cleaned = new URLSearchParams(searchParams);
+    Object.values(LOCAL_FILTER_PARAMS).forEach((k) => cleaned.delete(k));
+    cleaned.delete("localJobCategory");
+    setSearchParams(cleaned, { replace: true });
+
+    seedAppliedRef.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (!!globalFilters) {
@@ -325,42 +255,84 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
     Mixpanel.trackEvent("PA Analytics Page Opened");
   }, []);
 
-  const sourceAndFunnelWidget = useMemo(() => {
-    const sourceWidget = widgets[3]?.find((widget) =>
-      widget.widgetId.startsWith("predictive_analytics_source_performance")
-    );
-    const funnelWidget = widgets[3]?.find((widget) =>
-      widget.widgetId.startsWith("predictive_analytics_hiring_funnel")
-    );
+  const activeSubTab =
+    SUB_TABS.find((t) => location.pathname.endsWith(`/${t.value}`))?.value || SUB_TABS[0].value;
 
-    if (!sourceWidget || !funnelWidget) return null;
+  const tabOptions = SUB_TABS.map((tab) => {
+    let title = tab.title;
+    if (tab.value === "recruiters" && selectedPersonaType === "recruiter") {
+      title = "Benchmark";
+    } else if (
+      tab.value === "workforce-planning" &&
+      (selectedPersonaType === "ta_lead" || selectedPersonaType === "recruiter")
+    ) {
+      title = "Scenario Planning";
+    }
+    const isSelected = tab.value === activeSubTab;
+    return {
+      ...tab,
+      title,
+      renderTitleText: () => (
+        <SubTabLabel>
+          {tab.Icon ? (
+            <tab.Icon size={16} strokeWidth={2} />
+          ) : (
+            <img src={tab.iconSrc} width={16} height={16} alt={title} />
+          )}
+          <Typography
+            variant={isSelected ? "subtitle2SemiBold" : "subtitle2Regular"}
+            component="span"
+          >
+            {title}
+          </Typography>
+        </SubTabLabel>
+      ),
+    };
+  });
 
-    const dataSource = widgetDataMap[sourceWidget.widgetId] || [];
-    const dataFunnel = widgetDataMap[funnelWidget.widgetId] || [];
-    const configSource = configs[sourceWidget.widgetId];
-    const configFunnel = configs[funnelWidget.widgetId];
+  const ordersViewProps = {
+    advancedFilters,
+    advancedFilterOptions,
+    onOrderClick,
+    localFilters,
+    selectedDate,
+    clientDateRange,
+    handleFilterChange,
+    selectedPersonaType,
+    selectedPersona,
+    suggestions: allSuggestions,
+    managers,
+    recruiters,
+  };
 
-    return (
-      <SourceAndFunnelWidget
-        dataSource={dataSource}
-        dataFunnel={dataFunnel}
-        configSource={configSource}
-        configFunnel={configFunnel}
-        filters={
-          !!sourceWidget?.buildFilterProps
-            ? sourceWidget?.buildFilterProps({
-                filters: combinedFilters,
-                config: configs[sourceWidget.widgetId],
-              })
-            : null
-        }
-        onFilterChange={handleFilterChange}
-      />
-    );
-  }, [widgets, widgetDataMap, configs, combinedFilters, handleFilterChange]);
+  const recruitersViewProps = {
+    advancedFilters,
+    advancedFilterOptions,
+    onOrderClick,
+    localFilters,
+    selectedDate,
+    clientDateRange,
+    handleFilterChange,
+    selectedPersonaType,
+    selectedPersona,
+    suggestions: allSuggestions,
+    managers,
+    recruiters,
+  };
+
+  const workforcePlanningViewProps = {
+    advancedFilters,
+    localFilters,
+    handleFilterChange,
+    selectedPersonaType,
+    selectedPersona,
+    suggestions: allSuggestions,
+    managers,
+    recruiters,
+  };
 
   return (
-    <AnalyticsContainer>
+    <AnalyticsWrapper>
       <FiltersContainer>
         <AdvancedFilters
           filters={advancedFilterOptions}
@@ -374,119 +346,40 @@ const Analytics = ({ advancedFilters, onAdvancedFiltersChange, onOrderClick }) =
           selected={selectedDate}
           className="Predictive__Datepicker"
           showLatestOption={true}
-          disabled={Object.values(loaders).some((loader) => !!loader)}
           minDate={parseDateToCurrentTimezone(dateRange?.[0])}
           maxDate={parseDateToCurrentTimezone(dateRange?.[1])}
           onChange={onDateChange}
         />
       </FiltersContainer>
-      <ContentContainer>
-        {!isLoading && !!widgets?.length && (
-          <>
-            {!!widgets?.length &&
-              [...widgets.slice(0, 3)].map((row, index) => (
-                <Row key={row[0]?.widgetId} index={index}>
-                  {row.map((widget) =>
-                    loaders[widget.widgetId] ? (
-                      <WidgetLoader
-                        style={{ flex: widget.widgetPosition.width }}
-                        key={widget.widgetId}
-                      />
-                    ) : (
-                      <WidgetSkeleton
-                        style={{ flex: widget.widgetPosition.width }}
-                        key={widget.widgetId}
-                      >
-                        <widget.Component
-                          data={widgetDataMap[widget.widgetId]}
-                          config={getWidgetConfigBasedOnDate(
-                            configs[widget.widgetId],
-                            selectedDate,
-                            clientDateRange
-                          )}
-                          filters={
-                            !!widget?.buildFilterProps
-                              ? widget?.buildFilterProps({
-                                  filters: combinedFilters,
-                                  config: configs[widget.widgetId],
-                                })
-                              : null
-                          }
-                          onFilterChange={handleFilterChange}
-                          advancedFilters={advancedFilters}
-                          advancedFiltersOptions={advancedFilterOptions}
-                          combinedFilters={combinedFilters}
-                          onOrderClick={onOrderClick}
-                          issueOptions={analyticsIssueOptions}
-                        />
-                      </WidgetSkeleton>
-                    )
-                  )}
-                </Row>
-              ))}
-            {!!widgets[3]?.length && (
-              <Row>
-                {widgets[3]?.some((widget) => loaders[widget.widgetId]) ? (
-                  <WidgetLoader style={{ flex: "1" }} key="source-funnel-combined" />
-                ) : (
-                  <WidgetSkeleton style={{ flex: "1" }} key="source-funnel-combined">
-                    {sourceAndFunnelWidget}
-                  </WidgetSkeleton>
-                )}
-              </Row>
-            )}
-            {!!widgets?.length &&
-              [...widgets.slice(4)]?.map((row, index) => (
-                <Row key={row[0]?.widgetId} index={index}>
-                  {row.map((widget) =>
-                    loaders[widget.widgetId] ? (
-                      <WidgetLoader
-                        style={{ flex: widget.widgetPosition.width }}
-                        key={widget.widgetId}
-                      />
-                    ) : (
-                      <WidgetSkeleton
-                        style={{ flex: widget.widgetPosition.width }}
-                        key={widget.widgetId}
-                      >
-                        <widget.Component
-                          data={widgetDataMap[widget.widgetId]}
-                          config={getWidgetConfigBasedOnDate(
-                            configs[widget.widgetId],
-                            selectedDate,
-                            clientDateRange
-                          )}
-                          filters={
-                            !!widget?.buildFilterProps
-                              ? widget?.buildFilterProps({
-                                  filters: combinedFilters,
-                                  config: configs[widget.widgetId],
-                                })
-                              : null
-                          }
-                          onFilterChange={handleFilterChange}
-                          advancedFilters={advancedFilters}
-                          advancedFiltersOptions={advancedFilterOptions}
-                          combinedFilters={combinedFilters}
-                          widgetId={widget.widgetId}
-                          reportsWidgetId={reportsWidgetId}
-                          onOrderClick={onOrderClick}
-                          issueOptions={analyticsIssueOptions}
-                        />
-                      </WidgetSkeleton>
-                    )
-                  )}
-                </Row>
-              ))}
-          </>
-        )}
-        {isLoading && (
-          <EmptyContainer>
-            <Loader size="medium" />
-          </EmptyContainer>
-        )}
-      </ContentContainer>
-    </AnalyticsContainer>
+      <SubTabsContainer>
+        <Tab
+          options={tabOptions}
+          displayKey="title"
+          valueKey="value"
+          selected={activeSubTab}
+          onTabChange={(item) => {
+            const params = location.search;
+            navigate({ pathname: item.value, search: params });
+          }}
+          tabOptionStyle={(props) => `
+            padding: 12px;
+            border-bottom: ${props.active ? "2px solid #283593" : "2px solid transparent"};
+            &:hover {
+              border-bottom: ${props.active ? "2px solid #283593" : "2px solid transparent"};
+            }
+          `}
+        />
+      </SubTabsContainer>
+      <Routes>
+        <Route index element={<RecruitersView {...recruitersViewProps} />} />
+        <Route path="recruiters" element={<RecruitersView {...recruitersViewProps} />} />
+        <Route path="orders" element={<OrdersView {...ordersViewProps} />} />
+        <Route
+          path="workforce-planning"
+          element={<WorkforcePlanningView {...workforcePlanningViewProps} />}
+        />
+      </Routes>
+    </AnalyticsWrapper>
   );
 };
 

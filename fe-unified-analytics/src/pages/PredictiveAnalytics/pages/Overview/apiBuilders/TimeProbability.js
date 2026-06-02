@@ -4,7 +4,21 @@ import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
 const ADDITIONAL_FILTERS = [
   { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+  // Persona-specific identifiers — conditionally included via combinedFilters.
+  // Only the key actually present in combinedFilters lands in the payload.
+  { globalKey: "managerId", localKey: "managerId" },
+  { globalKey: "recruiterId", localKey: "recruiterId" },
 ];
+
+// Widget-local Evergreen chip on TimeProbabilityV3: All / Sourcing / Hiring.
+// Default is "Hiring": when `timeProbabilityOrderPurpose` is absent (first load, no chip
+// clicked) we send "hiring". The "All" chip uses the sentinel value "all", which omits
+// `orderPurpose` entirely (unfiltered).
+const resolveOrderPurpose = (filters) => {
+  const raw = filters?.timeProbabilityOrderPurpose;
+  if (raw === "all") return undefined;
+  return raw || "hiring";
+};
 
 // Keep old identifier for widget matching with dashboard config
 const WIDGET_IDENTIFIER = "predictive_analytics_time_n_probability_trend";
@@ -26,6 +40,9 @@ export const buildQueryKey = ({ filters }) => {
     }
   });
 
+  const orderPurpose = resolveOrderPurpose(filters);
+  if (orderPurpose) filterMap.orderPurpose = orderPurpose;
+
   // Use API_ENDPOINT for query key to ensure proper cache differentiation
   return [filterMap];
 };
@@ -45,6 +62,9 @@ export const buildPayload = ({ filters }) => {
       filterMap[item.localKey] = filters[item.globalKey];
     }
   });
+
+  const orderPurpose = resolveOrderPurpose(filters);
+  if (orderPurpose) filterMap.orderPurpose = orderPurpose;
 
   return {
     filters: filterMap,

@@ -1,4 +1,9 @@
 import React, { useState, useMemo, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import { buildRecruitersTabUrl } from "../../../../pages/PredictiveAnalytics/pages/Overview/redirectHelpers";
+import { SCROLL_TARGETS } from "../../../../pages/PredictiveAnalytics/pages/Analytics/scrollTargets";
+
 import {
   RecruiterCapacityContainer,
   HeaderSection,
@@ -6,7 +11,6 @@ import {
   HeaderLeft,
   HeaderTitle,
   HeaderRight,
-  SortByLabel,
   TableContainer,
   Table,
   TableHeader,
@@ -21,20 +25,35 @@ import {
   TableCellRight,
   UtilizationColumn,
   UtilizationCell,
-  ProgressBarWrapper,
-  ProgressBarFill,
   UtilizationPercentage,
   OrdersColumn,
   RecruitersColumn,
   BandwidthColumn,
   Badge,
   BadgeText,
+  AnalyticsLink,
+  ActionsColumn,
+  ActionsCell,
+  ActionsHeader,
+  ExternalLinkButton,
 } from "./styles";
 
 import Dropdown from "../../../../components/common/Dropdown";
 import Icon from "../../../../components/common/Icon";
-import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
+
+// Map RecruiterCapacity groupBy ids → keys on buildRecruitersTabUrl args.
+// All dimensions carry their chosen value into the Recruiters sub-tab so the
+// redirect lands pre-filtered by whatever metric the row was grouped under.
+const GROUP_BY_FILTER_KEY = {
+  client: "client",
+  team: "team",
+  costCenter: "costCenter",
+  jobCategory: "jobCategory",
+  jobType: "jobType",
+  region: "region",
+  branch: "branch",
+};
 
 // Helper function to parse API data
 const parseApiData = (apiData, groupByKey) => {
@@ -115,6 +134,25 @@ const getUtilizationColor = (utilization) => {
 };
 
 const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  const handleRecruiterAnalyticsClick = () => {
+    navigate(buildRecruitersTabUrl({ baseSearchParams: searchParams }));
+  };
+
+  const handleRowExternalLinkClick = (row, currentGroupById) => {
+    const filterKey = GROUP_BY_FILTER_KEY[currentGroupById];
+    const filterArgs = filterKey ? { [filterKey]: row?.groupByValue } : {};
+    navigate(
+      buildRecruitersTabUrl({
+        baseSearchParams: searchParams,
+        ...filterArgs,
+        highlight: SCROLL_TARGETS.ALL_RECRUITERS_TABLE,
+      })
+    );
+  };
+
   // Initialize groupBy from filters or default to "client"
   const getInitialGroupBy = () => {
     if (filters?.recruiterCapacityParam) {
@@ -294,6 +332,11 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
               }}
             />
           </HeaderLeft>
+          <HeaderRight>
+            <AnalyticsLink onClick={handleRecruiterAnalyticsClick}>
+              Recruiter analytics <ArrowRight size={14} strokeWidth={2} />
+            </AnalyticsLink>
+          </HeaderRight>
         </HeaderRow>
         <div
           style={{
@@ -416,6 +459,19 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
               </TableRow>
             ))}
           </BandwidthColumn>
+          <ActionsColumn>
+            <ActionsHeader />
+            {tableData.map((row, index) => (
+              <ActionsCell key={`actions-${row.groupByValue}-${index}`}>
+                <ExternalLinkButton
+                  onClick={() => handleRowExternalLinkClick(row, groupBy?.id)}
+                  aria-label="Open analytics"
+                >
+                  <ExternalLink size={16} strokeWidth={1.75} color="#303F9F" />
+                </ExternalLinkButton>
+              </ActionsCell>
+            ))}
+          </ActionsColumn>
         </TableContainer>
       ) : (
         <div

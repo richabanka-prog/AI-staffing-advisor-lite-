@@ -1,11 +1,11 @@
 import { GLOBAL_FILTER_KEYS } from "../../../../../../constants/AppConstants";
-import RecruiterOverviewWidget from "../../views/ManagerView/components/RecruiterOverviewWidget";
+import PerformanceOverviewV3 from "../../views/ManagerView/components/v3/PerformanceOverviewV3";
 
 const WIDGET_IDENTIFIER = "predictive_analytics_manager_overview";
 
-// Additional filters specific to manager widgets
 const ADDITIONAL_FILTERS = [
   { globalKey: "managerId", localKey: "managerId" },
+  { globalKey: "entity", localKey: "entity" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
 ];
 
@@ -16,7 +16,6 @@ export const buildQueryKey = ({ filters }) => {
     return acc;
   }, {});
 
-  // Add manager-specific filters
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
       filterMap[item.localKey] = filters[item.globalKey];
@@ -33,7 +32,6 @@ export const buildPayload = ({ filters }) => {
     return acc;
   }, {});
 
-  // Add manager-specific filters
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
       filterMap[item.localKey] = filters[item.globalKey];
@@ -43,13 +41,11 @@ export const buildPayload = ({ filters }) => {
   return { filters: filterMap };
 };
 
-export const buildFilterProps = ({ filters, config }) => {
-  return {};
-};
+export const buildFilterProps = () => ({});
 
 export const CONFIG = {
   showTitle: true,
-  title: "Manager Overview",
+  title: "Performance Overview",
 };
 
 export const MANAGER_OVERVIEW_CONFIG_MAP = {
@@ -57,7 +53,7 @@ export const MANAGER_OVERVIEW_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: RecruiterOverviewWidget,
-  downloadedFileName: "ManagerOverview",
+  Component: PerformanceOverviewV3,
+  downloadedFileName: "ManagerPerformanceOverview",
   config: CONFIG,
 };

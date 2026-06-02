@@ -323,3 +323,74 @@ export const BadgeText = styled.span`
   font-weight: 500;
   line-height: 18px;
 `;
+
+export const AnalyticsLink = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #303f9f;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  white-space: nowrap;
+  padding: 4px 6px;
+  border-radius: 4px;
+
+  &:hover {
+    background: #eef2ff;
+  }
+`;
+
+export const ActionsColumn = styled.div`
+  flex-shrink: 0;
+  width: 64px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  display: flex;
+`;
+
+// Each row in this column must be exactly the same height as the data rows in the other
+// columns (which render at 48px due to their text content + min-height: 48px).
+// Using an exact height (not min-height) here prevents the 28px button + 12px padding
+// from pushing this cell to ~52px, which would accumulate row-by-row misalignment.
+export const ActionsCell = styled.div`
+  align-self: stretch;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  background: white;
+  border-bottom: 1px #e2e8f0 solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
+// Empty header that exactly mirrors the height + border of the other column headers.
+export const ActionsHeader = styled.div`
+  align-self: stretch;
+  height: 48px;
+  box-sizing: border-box;
+  border-bottom: 1px #e2e8f0 solid;
+`;
+
+export const ExternalLinkButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 6px;
+  border: none;
+  background: #f4f5fb;
+  cursor: pointer;
+  color: #303f9f;
+
+  &:hover {
+    background: #e6e9f7;
+  }
+`;
