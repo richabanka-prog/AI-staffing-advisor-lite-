@@ -17,6 +17,24 @@ import { getScreenName } from "../../../../utils/helpers";
 // import Section from './Section';
 import useOnClickOutside from "../../../../utils/useOnClickOutside";
 import Section from "./Section";
+import { STRING_SEPARATOR } from "../../../../constants/AppConstants";
+
+// Title-case each word of a chip value so the applied chip matches the capitalized dropdown
+// options. Done in JS (not CSS) because the chip text is rendered inside the shared FilterLabel
+// whose Tooltip passes textTransform:none, defeating a scoped text-transform rule. Preserves the
+// STRING_SEPARATOR used to join multi-value selections so FilterLabel's truncation still works.
+const titleCaseChipValue = (value) => {
+  if (!value || typeof value !== "string") return value;
+  return value
+    .split(STRING_SEPARATOR)
+    .map((part) =>
+      part
+        .split(" ")
+        .map((word) => (word ? word.charAt(0).toUpperCase() + word.slice(1).toLowerCase() : word))
+        .join(" ")
+    )
+    .join(STRING_SEPARATOR);
+};
 
 const AdvancedFilters = ({
   filters,
@@ -121,7 +139,7 @@ const AdvancedFilters = ({
           <FilterLabel
             key={item.key}
             label={`${item.key} ${item.matcher}`}
-            text={item.label}
+            text={titleCaseChipValue(item.label)}
             disabled={disabled}
             onClick={() => handleLabelClick(item, index)}
             onRemove={() => handleRemoveFilter(item)}

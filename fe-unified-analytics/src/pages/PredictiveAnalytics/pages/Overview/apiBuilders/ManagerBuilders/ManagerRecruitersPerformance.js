@@ -9,6 +9,9 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
   { globalKey: "recruiterTablePage", localKey: "pageNumber", default: "1" },
   { globalKey: "recruiterTablePageSize", localKey: "pageSize", default: "10" },
+  // Server-side sort (optional — omitted from the payload when no column is sorted).
+  { globalKey: "recruiterTableSortBy", localKey: "sort_by" },
+  { globalKey: "recruiterTableSortOrder", localKey: "sort_orders" },
 ];
 
 const buildFilterMap = (filters) => {
@@ -34,10 +37,13 @@ export const buildQueryKey = ({ filters }) => [WIDGET_IDENTIFIER, buildFilterMap
 
 export const buildPayload = ({ filters }) => ({ filters: buildFilterMap(filters) });
 
-// Expose current page state to the widget so it can render the active page indicator.
+// Expose current page + sort state to the widget so it can render the active page indicator
+// and the sort direction on the header it owns.
 export const buildFilterProps = ({ filters }) => ({
   pageNumber: Number(filters?.recruiterTablePage) || 1,
   pageSize: Number(filters?.recruiterTablePageSize) || 10,
+  sortBy: filters?.recruiterTableSortBy || null,
+  sortOrder: filters?.recruiterTableSortOrder || null,
 });
 
 export const CONFIG = {

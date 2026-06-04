@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ExternalLink, Repeat, Search, ArrowUpDown } from "lucide-react";
-import { Tooltip, tooltipClasses, Typography } from "@mui/material";
-import { styled as muiStyled } from "@mui/material/styles";
+import { Typography } from "@mui/material";
 
 import { useFetchWidgetData } from "../../../../../../../../api/common";
 import { PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../../../../../constants/AppConstants";
@@ -13,9 +12,11 @@ import {
   WFP_TABLE_TABS,
 } from "../../../../../Overview/redirectHelpers";
 import { SCROLL_TARGETS } from "../../../../scrollTargets";
+import { translateIdFilters } from "../../helpers";
 import WidgetLoader from "../../../../../../../../components/common/WidgetLoader";
 import Dropdown from "../../../../../../../../components/common/Dropdown";
 import MagicAiIcon from "../../../../../../components/MagicAiIcon";
+import LightTooltip from "../../../../../../components/LightTooltip";
 
 import {
   Card,
@@ -52,6 +53,9 @@ import {
 const PAGE_SIZE_OPTIONS = [5, 10, 20, 50];
 
 const BANDWIDTH_OPTIONS = [
+  // "All bandwidth" has a null id so the request-filter guard (bandwidth?.id) omits the
+  // `bandwidth` key from the payload → default, unfiltered table response.
+  { id: null, value: "All bandwidth" },
   { id: "optimal", value: "Optimal" },
   { id: "stretched", value: "Stretched" },
   { id: "underutilized", value: "Underutilized" },
@@ -77,7 +81,7 @@ const SORT_BY_API_MAP = {
 const fmtPercent = (v) => {
   const n = parseFloat(v);
   if (!Number.isFinite(n)) return "—";
-  return `${(n * 100).toFixed(0)}%`;
+  return `${(n * 100).toFixed(1)}%`;
 };
 
 const fmtDays = (v) => {
@@ -96,25 +100,6 @@ const capitalizeBandwidth = (status) => {
   if (!status) return "";
   return status.charAt(0).toUpperCase() + status.slice(1).toLowerCase();
 };
-
-const InsightsTooltip = muiStyled(({ className, ...props }) => (
-  <Tooltip {...props} arrow classes={{ popper: className }} placement="top" />
-))(() => ({
-  [`& .${tooltipClasses.tooltip}`]: {
-    backgroundColor: "#ffffff",
-    color: "#1a202c",
-    border: "1px solid #e2e8f0",
-    borderRadius: "6px",
-    fontSize: "11px",
-    padding: "6px 10px",
-    fontFamily: '"San Francisco", sans-serif',
-    boxShadow: "0 4px 12px rgba(15, 23, 42, 0.08)",
-  },
-  [`& .${tooltipClasses.arrow}`]: {
-    color: "#ffffff",
-    "&::before": { border: "1px solid #e2e8f0" },
-  },
-}));
 
 const SortChevrons = () => <ArrowUpDown size={14} strokeWidth={1.75} color="#94A3B8" />;
 
@@ -152,7 +137,8 @@ const AllRecruitersInTeamTable = ({ widgetId, filters, selectedPersonaType, enab
   const [pageSize, setPageSize] = useState(10);
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [bandwidth, setBandwidth] = useState(null);
+  // Default to "All bandwidth" (null id → no bandwidth filter in the payload).
+  const [bandwidth, setBandwidth] = useState(BANDWIDTH_OPTIONS[0]);
   const [sortKey, setSortKey] = useState(null);
   const [sortDir, setSortDir] = useState(null);
 
@@ -178,7 +164,9 @@ const AllRecruitersInTeamTable = ({ widgetId, filters, selectedPersonaType, enab
 
   const requestFilters = useMemo(
     () => ({
-      ...(filters || {}),
+      // Translate the local managerIdFilter/recruiterIdFilter into the BE keys managerId/recruiterId
+      // (this table is not the scatter, so it always translates — raw *IdFilter never hits the BE).
+      ...translateIdFilters(filters || {}),
       ...(debouncedSearch ? { searchFilter: debouncedSearch } : {}),
       ...(bandwidth?.id ? { bandwidth: bandwidth.id } : {}),
       pageNumber: page,
@@ -223,11 +211,11 @@ const AllRecruitersInTeamTable = ({ widgetId, filters, selectedPersonaType, enab
     }
     cols.push({ key: "bandwidth", label: "Bandwidth", sortable: true });
     if (showManagerCol) {
-      cols.push({ key: "manager_name", label: "Manager", sortable: true });
+      cols.push({ key: "managerName", label: "Manager", sortable: true });
     }
     cols.push(
       { key: "clients", label: "Clients", sortable: true },
-      { key: "order_category_count", label: "Order Category", sortable: true },
+      { key: "order_category_count", label: "Order Categories", sortable: true },
       { key: "active_orders", label: "Active orders", sortable: true },
       { key: "risky_orders", label: "Risky orders", sortable: true },
       { key: "avg_fill_probability", label: "Avg fill probability", sortable: true },
@@ -311,28 +299,28 @@ const AllRecruitersInTeamTable = ({ widgetId, filters, selectedPersonaType, enab
                       <Td>
                         <ActionsCell>
                           {showAllActions && (
-                            <InsightsTooltip title="View AI insights">
+                            <LightTooltip title="View AI insights" placement="top">
                               <InsightsChip onClick={() => handleAction("insights", recruiterId)}>
                                 <MagicAiIcon width={12} height={16} />
                                 <GradientText>Insights</GradientText>
                               </InsightsChip>
-                            </InsightsTooltip>
+                            </LightTooltip>
                           )}
                           {(showAllActions || showLinkOnly) && (
-                            <InsightsTooltip title="Open recruiter">
+                            <LightTooltip title="Open recruiter" placement="top">
                               <IconButton
                                 onClick={() => handleAction("external-link", recruiterId)}
                               >
                                 <ExternalLink size={16} strokeWidth={1.75} color="#303F9F" />
                               </IconButton>
-                            </InsightsTooltip>
+                            </LightTooltip>
                           )}
                           {showAllActions &&
                             (() => {
                               const reallocationCount = Number(r.reallocation_recommendations) || 0;
                               const hasReallocations = reallocationCount > 0;
                               return (
-                                <InsightsTooltip title="Reallocation recommendations">
+                                <LightTooltip title="Reallocation recommendations" placement="top">
                                   <RepeatBadge
                                     $disabled={!hasReallocations}
                                     onClick={
@@ -341,10 +329,16 @@ const AllRecruitersInTeamTable = ({ widgetId, filters, selectedPersonaType, enab
                                         : undefined
                                     }
                                   >
-                                    <Repeat size={14} strokeWidth={1.75} color="#303F9F" />
-                                    <RepeatCount>{reallocationCount}</RepeatCount>
+                                    <Repeat
+                                      size={14}
+                                      strokeWidth={1.75}
+                                      color={hasReallocations ? "#303F9F" : "#C5CAE9"}
+                                    />
+                                    <RepeatCount $disabled={!hasReallocations}>
+                                      {reallocationCount}
+                                    </RepeatCount>
                                   </RepeatBadge>
-                                </InsightsTooltip>
+                                </LightTooltip>
                               );
                             })()}
                         </ActionsCell>

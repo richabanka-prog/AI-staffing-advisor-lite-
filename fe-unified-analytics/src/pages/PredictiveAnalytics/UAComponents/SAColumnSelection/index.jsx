@@ -13,7 +13,7 @@ import {
 import Icon from "../../../../components/common/Icon";
 import Button from "../../../../components/common/Button";
 import MultiselectList from "../../../../components/common/MultiselectList";
-import Tooltip from "../../../../components/common/Tooltip";
+import LightTooltip from "../../components/LightTooltip";
 import Mixpanel from "../../../../services/MixPanel";
 import SAReorder from "./SAReorder";
 
@@ -248,9 +248,13 @@ const SAColumnSelection = ({
       </Body>
       <Footer>
         <Button text="Reset" onClick={handleReset} />
-        <Tooltip text={disabled ? "Select atleast 1 column in each type" : ""}>
-          <Button text="Apply changes" type="submit" disabled={disabled} onClick={handleSubmit} />
-        </Tooltip>
+        <LightTooltip title={disabled ? "Select atleast 1 column in each type" : ""} arrow>
+          {/* span wrapper: MUI Tooltip needs a non-disabled, ref-forwarding child to receive hover
+              events (a disabled <Button> emits none). */}
+          <span>
+            <Button text="Apply changes" type="submit" disabled={disabled} onClick={handleSubmit} />
+          </span>
+        </LightTooltip>
       </Footer>
     </ColumnSelectionContainer>
   );

@@ -33,26 +33,25 @@ export const Body = styled.div`
 export const ChartContainer = styled.div``;
 export const Footer = styled.div`
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: start;
+  gap: 8px;
 `;
-export const Legend = styled.div`
-  background: linear-gradient(
-    90deg,
-    #e8eaf6 0%,
-    #c5cae9 25%,
-    #9fa8da 50%,
-    #7986cb 75%,
-    #5c6bc0 100%
-  );
-  color: #1a202c;
-  font-size: 12px;
-  font-weight: 500;
-  display: flex;
+
+// Risk legend: label text + 5 discrete indigo swatches (light → dark) instead of a single
+// gradient bar (mirrors the Order Performance Breakdown legend).
+export const LegendSwatches = styled.div`
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 4px;
-  padding: 0.5rem 1rem;
+  gap: 2px;
+`;
+
+export const LegendSwatch = styled.span`
+  width: 28px;
+  height: 12px;
+  border-radius: 2px;
+  background: ${({ $color }) => $color};
 `;
 
 export const HeaderRight = styled.div`

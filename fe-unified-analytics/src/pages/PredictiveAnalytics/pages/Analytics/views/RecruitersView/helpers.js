@@ -37,19 +37,20 @@ export const WIDGET_IDS = {
 };
 
 // Filter keys passed in payloads. Manager / Recruiter persona builders inject these.
+// NOTE: the local identifier keys `managerIdFilter`/`recruiterIdFilter` are intentionally NOT
+// here — they are LOCAL match-keys (AddFilters chip field + redirect seed). They are translated
+// to the BE keys `managerId`/`recruiterId` by translateIdFilters() before payload build. (The
+// scatter widget is the one exception that keeps the raw *IdFilter — see translateIdFilters.)
 const FILTER_KEYS_FOR_PAYLOAD = [
   ...Object.values(GLOBAL_FILTER_KEYS),
   "managerId",
-  "managerIdFilter",
   "recruiterId",
-  "recruiterIdFilter",
   "overLoadRecruiterBy",
   "ordersBy",
   "useOldNewTable",
   "upToDateParam",
   "weekStartDay",
   // Dimension filters seeded from the Overview "Recruiter Capacity By" row redirect.
-  // TODO(BE): confirm these keys are honored by the Recruiters sub-tab widgets.
   "client",
   "costCenter",
   "region",
@@ -69,6 +70,36 @@ const pickFilters = (filters) => {
   }, {});
 };
 
+// Widgets that must receive the RAW managerIdFilter/recruiterIdFilter instead of the translated
+// managerId/recruiterId. The "All recruiters comparison" scatter needs the raw filter so the BE
+// can flag is_selected_team ("My team"/"You" coloring) while still returning EVERY recruiter.
+const RAW_ID_FILTER_WIDGETS = [WIDGET_IDS.RECRUITERS_COMPARISON];
+const wantsRawIdFilters = (widgetId) =>
+  !!widgetId && RAW_ID_FILTER_WIDGETS.some((p) => widgetId.startsWith(p));
+
+// Translate the LOCAL id-filter keys into the BE keys before a payload is built.
+//  - Default (no widgetId, or any non-scatter widget): managerIdFilter→managerId,
+//    recruiterIdFilter→recruiterId; the raw *IdFilter keys are dropped.
+//  - Scatter widget: keep the raw *IdFilter and drop the persona managerId/recruiterId (so the BE
+//    returns all recruiters but knows which team is "mine").
+export const translateIdFilters = (filters, widgetId) => {
+  const out = { ...(filters || {}) };
+  const rawMgr = out.managerIdFilter;
+  const rawRec = out.recruiterIdFilter;
+  delete out.managerIdFilter;
+  delete out.recruiterIdFilter;
+  if (wantsRawIdFilters(widgetId)) {
+    if (rawMgr) out.managerIdFilter = rawMgr;
+    if (rawRec) out.recruiterIdFilter = rawRec;
+    delete out.managerId;
+    delete out.recruiterId;
+  } else {
+    if (!out.managerId && rawMgr) out.managerId = rawMgr;
+    if (!out.recruiterId && rawRec) out.recruiterId = rawRec;
+  }
+  return out;
+};
+
 /**
  * Build a single useFetchWidgetsData entry for a widget id + optional local params.
  * Returns null when filters are not yet ready.
@@ -81,7 +112,18 @@ export const buildKpiQueryEntry = ({
   stripKeys = [],
 }) => {
   if (!widgetId) return null;
-  let filterMap = { ...pickFilters(filters), ...localParams };
+  // Re-attach the raw local id-filters (pickFilters intentionally drops them) so the translator
+  // can map/keep them per widget. Translate FIRST, then spread localParams so an explicitly
+  // injected id (e.g. TA-Lead scatter dropdown's managerId) always wins.
+  const base = translateIdFilters(
+    {
+      ...pickFilters(filters),
+      ...(filters?.managerIdFilter ? { managerIdFilter: filters.managerIdFilter } : {}),
+      ...(filters?.recruiterIdFilter ? { recruiterIdFilter: filters.recruiterIdFilter } : {}),
+    },
+    widgetId
+  );
+  let filterMap = { ...base, ...localParams };
   if (stripKeys?.length) {
     filterMap = Object.fromEntries(
       Object.entries(filterMap).filter(([k]) => !stripKeys.includes(k))

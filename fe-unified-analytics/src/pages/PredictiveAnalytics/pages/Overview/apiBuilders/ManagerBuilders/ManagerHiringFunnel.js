@@ -16,7 +16,10 @@ const hiringFunnelFilters = [
   "region",
   "costCenter",
   "jobCategory",
-  "recruiterId", // For manager view when recruiter is selected
+  // Funnel-scoped recruiter key (mapped to the `recruiter` payload field below).
+  // Deliberately NOT the shared `recruiterId` — that would make the shared Orders
+  // Overview / Time & Probability widgets refetch when a recruiter is picked here.
+  "hiringFunnelRecruiterId",
   "branch",
 ];
 
@@ -73,7 +76,8 @@ export const buildPayload = ({ filters }) => {
 
   hiringFunnelFilters.forEach((filterKey) => {
     if (filters[filterKey] && filters[filterKey] !== null && filters[filterKey] !== undefined) {
-      if (filterKey === "recruiterId") {
+      if (filterKey === "hiringFunnelRecruiterId") {
+        // BE payload expects the recruiter (email) under `recruiter`.
         filterMap["recruiter"] = filters[filterKey];
       } else {
         filterMap[filterKey] = filters[filterKey];

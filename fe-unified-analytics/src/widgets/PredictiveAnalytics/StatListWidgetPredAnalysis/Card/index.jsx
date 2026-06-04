@@ -15,7 +15,6 @@ import {
 
 import Icon from "../../../../components/common/Icon";
 import { IrisTooltip } from "@joveo/react-iris";
-import { styled, Tooltip, tooltipClasses } from "@mui/material";
 import LightTooltip from "../../../../pages/PredictiveAnalytics/components/LightTooltip";
 
 const Card = ({

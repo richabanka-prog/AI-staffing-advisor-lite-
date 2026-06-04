@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   ExternalLink,
@@ -8,10 +8,10 @@ import {
   ArrowRight,
   ArrowUpDown,
 } from "lucide-react";
-import { Tooltip, tooltipClasses, Typography } from "@mui/material";
-import { styled as muiStyled } from "@mui/material/styles";
+import { Typography } from "@mui/material";
 
 import MagicAiIcon from "../../../../../../../components/MagicAiIcon";
+import LightTooltip from "../../../../../../../components/LightTooltip";
 import {
   buildOrdersTabUrl,
   buildRecruitersTabUrl,
@@ -54,7 +54,7 @@ import {
 const COLUMNS = [
   { key: "recruiter", label: "Recruiter", sortable: true, align: "left" },
   { key: "actions", label: "", sortable: false, align: "left", isActions: true },
-  { key: "bandwidth", label: "Bandwidth", sortable: false, align: "left" },
+  { key: "bandwidth", label: "Bandwidth", sortable: true, align: "left" },
   { key: "risky", label: "Risky Orders", sortable: true, align: "left" },
   { key: "active", label: "Active Orders", sortable: true, align: "left" },
   { key: "fillProb", label: "Avg fill probability", sortable: true, align: "left" },
@@ -64,28 +64,22 @@ const COLUMNS = [
 
 const PAGE_SIZE_OPTIONS = [10, 20, 50];
 
-const SortChevrons = () => <ArrowUpDown size={14} strokeWidth={1.75} color="#94A3B8" />;
+// Column key → BE `sort_by` enum value (snake_case). Non-sortable columns omitted.
+const SORT_BY_API_MAP = {
+  recruiter: "recruiter_name",
+  bandwidth: "bandwidth_status",
+  risky: "risky_orders",
+  active: "active_orders",
+  fillProb: "avg_fill_probability",
+  ttf: "avg_time_to_fill",
+  hires: "total_hires",
+};
+// Reverse lookup: BE enum → column key (to mark the active sorted column from filters).
+const COL_KEY_BY_SORT_API = Object.fromEntries(
+  Object.entries(SORT_BY_API_MAP).map(([colKey, apiKey]) => [apiKey, colKey])
+);
 
-const InsightsTooltip = muiStyled(({ className, ...props }) => (
-  <Tooltip {...props} arrow classes={{ popper: className }} placement="top" />
-))(() => ({
-  [`& .${tooltipClasses.tooltip}`]: {
-    backgroundColor: "#ffffff",
-    color: "#1a202c",
-    border: "1px solid #e2e8f0",
-    borderRadius: "6px",
-    fontSize: "11px",
-    padding: "6px 10px",
-    fontFamily: '"San Francisco", sans-serif',
-    boxShadow: "0 4px 12px rgba(15, 23, 42, 0.08)",
-  },
-  [`& .${tooltipClasses.arrow}`]: {
-    color: "#ffffff",
-    "&::before": {
-      border: "1px solid #e2e8f0",
-    },
-  },
-}));
+const SortChevrons = () => <ArrowUpDown size={14} strokeWidth={1.75} color="#94A3B8" />;
 
 const useBandwidthNavigation = () => {
   const navigate = useNavigate();
@@ -141,8 +135,12 @@ const RecruiterBandwidthV3 = ({ data, filters, onFilterChange }) => {
   const { handleRecruiterAnalytics, handleAction } = useBandwidthNavigation();
   const pageNumber = filters?.pageNumber || 1;
   const pageSize = filters?.pageSize || 10;
-  const [sortKey, setSortKey] = useState(null);
-  const [sortDir, setSortDir] = useState("desc");
+
+  // Server-side sort: the active column + direction come from filters. The apiBuilder maps
+  // recruiterTableSortBy/SortOrder → the BE `sort_by`/`sort_orders` payload keys, and exposes
+  // the current values back to the widget as sortBy/sortOrder via buildFilterProps.
+  const sortKey = filters?.sortBy ? COL_KEY_BY_SORT_API[filters.sortBy] || null : null;
+  const sortDir = filters?.sortOrder ? filters.sortOrder.toLowerCase() : null;
 
   const recruiters = useMemo(() => (Array.isArray(data) ? data : []), [data]);
 
@@ -168,13 +166,20 @@ const RecruiterBandwidthV3 = ({ data, filters, onFilterChange }) => {
     ]);
   };
 
+  // 3-state server-side sort (asc → desc → none), mirroring AllRecruitersInTeamTable.
+  // Writes the BE-keyed sortBy/sortOrder into localFilters and resets to page 1.
   const handleSort = (key) => {
-    if (sortKey === key) {
-      setSortDir((d) => (d === "asc" ? "desc" : "asc"));
-    } else {
-      setSortKey(key);
-      setSortDir("desc");
-    }
+    const apiKey = SORT_BY_API_MAP[key];
+    if (!apiKey || !onFilterChange) return;
+
+    // Next direction for this column: new column → asc; same column asc → desc; desc → cleared.
+    const nextDir = sortKey === key ? (sortDir === "asc" ? "desc" : null) : "asc";
+
+    onFilterChange([
+      { field: "recruiterTableSortBy", value: nextDir ? apiKey : null },
+      { field: "recruiterTableSortOrder", value: nextDir ? nextDir.toUpperCase() : null },
+      { field: "recruiterTablePage", value: "1" },
+    ]);
   };
 
   if (!recruiters.length) {
@@ -236,23 +241,42 @@ const RecruiterBandwidthV3 = ({ data, filters, onFilterChange }) => {
                   </Td>
                   <Td>
                     <ActionsCell>
-                      <InsightsTooltip title="View AI insights">
+                      <LightTooltip title="View AI insights" placement="top">
                         <InsightsChip onClick={() => handleAction("insights", recruiterId)}>
                           <MagicAiIcon width={12} height={16} />
                           <GradientText>Insights</GradientText>
                         </InsightsChip>
-                      </InsightsTooltip>
-                      <InsightsTooltip title="Open recruiter">
+                      </LightTooltip>
+                      <LightTooltip title="Open recruiter" placement="top">
                         <IconButton onClick={() => handleAction("external-link", recruiterId)}>
                           <ExternalLink size={16} strokeWidth={1.75} color="#303F9F" />
                         </IconButton>
-                      </InsightsTooltip>
-                      <InsightsTooltip title="Reallocation recommendations">
-                        <RepeatBadge onClick={() => handleAction("reallocation", recruiterId)}>
-                          <Repeat size={14} strokeWidth={1.75} color="#303F9F" />
-                          <RepeatCount>{r.reallocation_recommendations ?? 0}</RepeatCount>
-                        </RepeatBadge>
-                      </InsightsTooltip>
+                      </LightTooltip>
+                      {(() => {
+                        const reallocationCount = Number(r.reallocation_recommendations) || 0;
+                        const hasReallocations = reallocationCount > 0;
+                        return (
+                          <LightTooltip title="Reallocation recommendations" placement="top">
+                            <RepeatBadge
+                              $disabled={!hasReallocations}
+                              onClick={
+                                hasReallocations
+                                  ? () => handleAction("reallocation", recruiterId)
+                                  : undefined
+                              }
+                            >
+                              <Repeat
+                                size={14}
+                                strokeWidth={1.75}
+                                color={hasReallocations ? "#303F9F" : "#C5CAE9"}
+                              />
+                              <RepeatCount $disabled={!hasReallocations}>
+                                {reallocationCount}
+                              </RepeatCount>
+                            </RepeatBadge>
+                          </LightTooltip>
+                        );
+                      })()}
                     </ActionsCell>
                   </Td>
                   <Td>

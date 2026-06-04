@@ -200,7 +200,7 @@ export const RepeatBadge = styled.button`
 export const RepeatCount = styled.span`
   font-size: 13px;
   font-weight: 600;
-  color: #303f9f;
+  color: ${({ $disabled }) => ($disabled ? "#c5cae9" : "#303f9f")};
 `;
 
 const BANDWIDTH_BG = {

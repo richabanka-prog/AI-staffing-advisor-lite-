@@ -148,6 +148,14 @@ const InsightsRecommendations = ({
   const initialTagRef = useRef(new URLSearchParams(window.location.search).get("tag"));
   const hasAppliedTagParam = useRef(false);
 
+  // `?recruiterId=` from a "View insights for recruiter" CTA (Overview RecruiterBandwidthV3
+  // / Analytics AllRecruitersInTeamTable). Capture once so we can scope the list to that
+  // recruiter even after we strip the param from the URL.
+  const initialRecruiterIdRef = useRef(
+    new URLSearchParams(window.location.search).get("recruiterId")
+  );
+  const hasClearedRecruiterIdRef = useRef(false);
+
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
@@ -208,8 +216,33 @@ const InsightsRecommendations = ({
       filters.recruiterId = selectedPersona.id;
     }
 
+    // A "View insights for recruiter X" CTA scopes the list to that recruiter — the
+    // URL value wins over the persona default (e.g. a Manager viewing recruiter X).
+    // recruiterId flows to the payload + queryKey via the apiBuilder's ADDITIONAL_FILTERS.
+    if (initialRecruiterIdRef.current) {
+      filters.recruiterId = initialRecruiterIdRef.current;
+    }
+
     return filters;
   }, [globalFilters, selectedPersonaType, selectedPersona]);
+
+  // Clear-on-consume: strip ?recruiterId= from the URL once (the value is held in
+  // initialRecruiterIdRef so the scoping survives), mirroring focus_area/tag/open_insight_id.
+  useEffect(() => {
+    if (hasClearedRecruiterIdRef.current) return;
+    hasClearedRecruiterIdRef.current = true;
+    if (searchParams.get("recruiterId")) {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete("recruiterId");
+          return next;
+        },
+        { replace: true }
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Build widget payload
   const widgetPayload = useMemo(() => {

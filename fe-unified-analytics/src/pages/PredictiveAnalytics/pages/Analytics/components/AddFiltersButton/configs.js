@@ -13,7 +13,7 @@ const fillProbabilityStatic = [
   "Highly possible",
   "Possible",
   "Slightly possible",
-  "Doubful",
+  "Doubtful",
 ];
 
 const riskStatic = ["Very low risk", "Low risk", "Medium risk", "High risk", "Very high risk"];

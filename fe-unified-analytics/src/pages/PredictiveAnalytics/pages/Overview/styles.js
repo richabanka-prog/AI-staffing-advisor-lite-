@@ -25,7 +25,7 @@ export const ContentContainer = styled.div`
   gap: 1.5rem;
   /* Match the Analytics tab's bottom buffer so the last widgets aren't clipped
      on the default (unscrolled) view. */
-  padding-bottom: 108px;
+  padding-bottom: 64px;
   flex: 1;
 `;
 export const EmptyContainer = styled.div`

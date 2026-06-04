@@ -4,7 +4,11 @@ import { ArrowRight, ChevronLeft, ChevronRight, Repeat, Search, Sparkles } from 
 import { useShallow } from "zustand/react/shallow";
 import { Typography } from "@mui/material";
 
-import { WFP_TABLE_TAB_PARAM, WFP_TABLE_TABS } from "../../../Overview/redirectHelpers";
+import {
+  WFP_TABLE_TAB_PARAM,
+  WFP_TABLE_TABS,
+  ANALYTICS_WFP_PARAMS,
+} from "../../../Overview/redirectHelpers";
 import { SCROLL_TARGETS } from "../../scrollTargets";
 import { useScrollHighlight } from "../../../../../../utils/useScrollHighlight";
 import { HighlightTarget } from "../../styles";
@@ -284,9 +288,15 @@ const WorkforcePlanningView = ({
   useEffect(() => {
     if (wfpTabSeededRef.current) return;
     if (searchParams.get(WFP_TABLE_TAB_PARAM)) {
-      const cleaned = new URLSearchParams(searchParams);
-      cleaned.delete(WFP_TABLE_TAB_PARAM);
-      setSearchParams(cleaned, { replace: true });
+      // Functional updater so this commutes with the concurrent ?highlight= clear.
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete(WFP_TABLE_TAB_PARAM);
+          return next;
+        },
+        { replace: true }
+      );
     }
     wfpTabSeededRef.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -295,10 +305,33 @@ const WorkforcePlanningView = ({
   // Scroll + pulse the recruiter-orders table when redirected with the matching highlight.
   const { registerTarget, highlightedId } = useScrollHighlight({ ready: showRecruiterTable });
 
-  // Recruiter scope for the table: "" = All recruiters (default). A redirect that
-  // seeds personaPayload.recruiter_id pre-selects that recruiter (once).
+  // Recruiter scope for the table: "" = All recruiters (default).
   const [selectedRecruiterId, setSelectedRecruiterId] = useState("");
   const recruiterSeedRef = useRef(false);
+
+  // (1) Redirect seed: a "reallocation"/"open recruiter" CTA writes the WFP-namespaced
+  // recruiter param. Consume it into the dropdown selection, then clear-on-consume.
+  useEffect(() => {
+    if (recruiterSeedRef.current) return;
+    const fromUrl = searchParams.get(ANALYTICS_WFP_PARAMS.recruiterIdFilter);
+    if (fromUrl) {
+      setSelectedRecruiterId(String(fromUrl));
+      recruiterSeedRef.current = true;
+      // Functional updater so this commutes with the concurrent ?highlight= clear.
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete(ANALYTICS_WFP_PARAMS.recruiterIdFilter);
+          return next;
+        },
+        { replace: true }
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // (2) Fallback: a manually-applied AddFilters recruiter chip (personaPayload) also
+  // pre-selects the dropdown, if no URL redirect seed took it first.
   useEffect(() => {
     if (recruiterSeedRef.current) return;
     if (personaPayload.recruiter_id) {
@@ -383,7 +416,7 @@ const WorkforcePlanningView = ({
   const canNext = tableRows.length === pageSize;
 
   return (
-    <ViewWrapper>
+    <ViewWrapper id="workforce-planning-view">
       {filterSections?.length ? (
         <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
           <AddFiltersButton
@@ -404,8 +437,6 @@ const WorkforcePlanningView = ({
           />
         </div>
       ) : null}
-      <InfoBanner>Widget is not affected by date filters</InfoBanner>
-
       {/* What-if Simulation + Current Funnel State — single combined card (per Figma) */}
       <Card>
         <CardHeader>
@@ -417,8 +448,8 @@ const WorkforcePlanningView = ({
               What-if Simulation
             </Typography>
             <Typography variant="body1Regular" color="#718096">
-              Experiment with the time it takes to fill the bar to discover ways to enhance your
-              hiring process.
+              Experiment with different time-to-fill targets and see their impact on funnel
+              performance.
             </Typography>
           </HeaderText>
         </CardHeader>
@@ -436,7 +467,9 @@ const WorkforcePlanningView = ({
                 value={sliderValue}
                 onChange={(e) => handleSliderChange(e.target.value)}
               />
-              <span>D</span>
+              <Typography variant="body1Regular" color="text.darker">
+                days
+              </Typography>
             </NumberInput>
           </LabelRow>
           <SliderRow>

@@ -131,7 +131,10 @@ const HiringFunnelWrapper = ({
 
   // Map groupBy to filter keys for API payload
   const filterKeyMap = {
-    recruiter: "recruiterId",
+    // Funnel-scoped key (NOT the shared `recruiterId`): selecting a recruiter in the
+    // funnel's secondary dropdown must only refetch the hiring-funnel widget, not the
+    // shared Orders Overview / Time & Probability widgets which also read `recruiterId`.
+    recruiter: "hiringFunnelRecruiterId",
     client: "client",
     costCenter: "costCenter",
     jobCategory: "jobCategory",
@@ -179,31 +182,48 @@ const HiringFunnelWrapper = ({
 
     const suggestionsKey = suggestionsKeyMap[groupBy.id];
 
-    // Build the raw value list from the filter-value catalog. The manager-scoped
-    // catalog doesn't always ship "Recruiter Values", so for the recruiter groupBy
-    // we fall back to the persona-provided recruiters list (recruiter names) so the
-    // secondary dropdown is never empty.
+    // Build the raw value list from the filter-value catalog. For the recruiter
+    // groupBy the catalog ships recruiter EMAILS — we keep the email as the option
+    // VALUE (sent to the API + used for matching) but DISPLAY the recruiter name by
+    // mapping email→name from the persona-provided `recruiters` list. Falls back to
+    // the recruiters list itself when the manager-scoped catalog omits the values.
     let rawValues = [];
     if (suggestionsKey && suggestions[suggestionsKey]) {
       rawValues = JSON.parse(suggestions[suggestionsKey]);
     } else if (groupBy.id === "recruiter" && recruiters?.length) {
-      rawValues = recruiters.map((r) => r?.name).filter(Boolean);
+      rawValues = recruiters.map((r) => r?.email).filter(Boolean);
     }
 
     if (!rawValues.length) return [];
 
-    // Get all options (all available values, not just from hiring funnel data)
+    // email → name lookup for the recruiter groupBy (case-insensitive on email).
+    const recruiterNameByEmail =
+      groupBy.id === "recruiter"
+        ? (recruiters || []).reduce((acc, r) => {
+            if (r?.email) acc[String(r.email).toLowerCase()] = r.name || r.email;
+            return acc;
+          }, {})
+        : {};
+
+    // Each option keeps `value` (the catalog value — recruiter email for recruiter)
+    // for send/match, plus a `label` used purely for display (recruiter name, else
+    // the value itself for non-recruiter dimensions).
     const options = [...new Set(rawValues)]
       .filter(Boolean) // Remove null/undefined/empty
       .sort()
       .map((value, index) => ({
         id: `${groupBy.id}_${index}_${value}`,
-        value: value,
+        value,
+        label:
+          groupBy.id === "recruiter"
+            ? recruiterNameByEmail[String(value).toLowerCase()] || value
+            : value,
       }));
     // Add "All [option]" as the first option
     const allOption = {
       id: `all_${groupBy.id}`,
       value: getAllOptionLabel(groupBy.value),
+      label: getAllOptionLabel(groupBy.value),
       isAllOption: true,
     };
     return [allOption, ...options];
@@ -498,19 +518,21 @@ const HiringFunnelWrapper = ({
             }}
             customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
           />
-          {/* Second dropdown - always show */}
+          {/* Second dropdown - always show. valueKey="label" so it DISPLAYS + searches
+              by the recruiter name (mapped from email); each option still carries
+              `value` (the email) which handleSecondFilterChange sends to the API. */}
           <DropdownWithSearch
             idKey="id"
-            valueKey="value"
+            valueKey="label"
             options={
               secondDropdownOptions?.length > 0
                 ? secondDropdownOptions
-                : [{ id: "no-options", value: "No options" }]
+                : [{ id: "no-options", value: "No options", label: "No options" }]
             }
             selected={
               secondFilter ||
               (secondDropdownOptions?.length === 0
-                ? { id: "no-options", value: "No options" }
+                ? { id: "no-options", value: "No options", label: "No options" }
                 : null)
             }
             onChange={handleSecondFilterChange}

@@ -36,9 +36,10 @@ import {
 import { parseColumnOrder } from "../../../../pages/Reports/helpers";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
 import { useState } from "react";
-import { Tooltip, Box } from "@mui/material";
+import { Box } from "@mui/material";
 import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+import LightTooltip from "../../../../pages/PredictiveAnalytics/components/LightTooltip";
 import FunnelHeader from "./FunnelHeader";
 import {
   GLOBAL_FILTER_KEYS,
@@ -57,11 +58,11 @@ const CopyOrderId = ({ orderId, tooltipLabel = "Copy Order ID" }) => {
   };
 
   return (
-    <Tooltip title={copied ? "Copied!" : tooltipLabel} arrow>
+    <LightTooltip title={copied ? "Copied!" : tooltipLabel} arrow>
       <CopyIconButton onClick={handleCopy}>
         <ContentCopyOutlinedIcon sx={{ fontSize: 14 }} />
       </CopyIconButton>
-    </Tooltip>
+    </LightTooltip>
   );
 };
 
@@ -162,11 +163,11 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "searchText", localKey: "searchFilter" },
   { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
-  // Persona scoping (conditionally included via combinedFilters).
+  // Persona scoping (conditionally included via combinedFilters). The local
+  // managerIdFilter/recruiterIdFilter are translated to managerId/recruiterId upstream
+  // (OrdersView combinedFilters → translateIdFilters), so only the BE keys are emitted here.
   { globalKey: "managerId", localKey: "managerId" },
   { globalKey: "recruiterId", localKey: "recruiterId" },
-  { globalKey: "managerIdFilter", localKey: "managerIdFilter" },
-  { globalKey: "recruiterIdFilter", localKey: "recruiterIdFilter" },
   // Local-filter UI keys (AddFiltersButton + Evergreen feature).
   { globalKey: "orderPurpose", localKey: "orderPurpose" },
   { globalKey: "riskGroupLabel", localKey: "riskGroupLabel" },
@@ -416,21 +417,9 @@ export const getColumnsFromSelections = ({
               <IssueTag key={issue}>{issue}</IssueTag>
             ))}
             {overflow.length > 0 && (
-              <Tooltip
+              <LightTooltip
                 arrow
-                componentsProps={{
-                  tooltip: {
-                    sx: {
-                      backgroundColor: "#FFFFFF",
-                      color: "#3D4759",
-                      boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.1)",
-                      padding: "8px 12px",
-                      "& .MuiTooltip-arrow": {
-                        color: "#FFFFFF",
-                      },
-                    },
-                  },
-                }}
+                sx={{ color: "#3D4759", padding: "8px 12px" }}
                 title={
                   <Box>
                     <Box
@@ -458,7 +447,7 @@ export const getColumnsFromSelections = ({
                 }
               >
                 <IssueOverflowTag>+{overflow.length}</IssueOverflowTag>
-              </Tooltip>
+              </LightTooltip>
             )}
           </IssueTagsContainer>
         );
@@ -472,26 +461,7 @@ export const getColumnsFromSelections = ({
           : "N/A";
         return (
           <JobTitle>
-            <Tooltip
-              title={row["Order Title"] || ""}
-              arrow
-              placement="top"
-              componentsProps={{
-                tooltip: {
-                  sx: {
-                    backgroundColor: "#FFFFFF",
-                    color: "text.dark",
-                    fontSize: "12px",
-                    fontWeight: 400,
-                    border: "1px solid #E2E8F0",
-                    "& .MuiTooltip-arrow": {
-                      color: "#FFFFFF",
-                      "&::before": { border: "1px solid #E2E8F0" },
-                    },
-                  },
-                },
-              }}
-            >
+            <LightTooltip title={row["Order Title"] || ""} arrow placement="top">
               <OrderLink
                 onClick={(e) => {
                   e.stopPropagation();
@@ -502,7 +472,7 @@ export const getColumnsFromSelections = ({
               >
                 {row["Order Title"]}
               </OrderLink>
-            </Tooltip>
+            </LightTooltip>
             <OrderSubRow>
               <JobTitleSubText>
                 {categoryLabel} &bull; {orderId}

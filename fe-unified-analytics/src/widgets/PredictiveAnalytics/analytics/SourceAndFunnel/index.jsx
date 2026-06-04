@@ -35,7 +35,6 @@ import {
 import Title from "../../../../components/common/Title";
 import EmptyText from "../../../../components/common/EmptyText";
 import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
-import Tooltip from "../../../../components/common/Tooltip";
 import Chart from "../../../../components/common/Chart";
 import Dropdown from "../../../../components/common/Dropdown";
 import Icon from "../../../../components/common/Icon";

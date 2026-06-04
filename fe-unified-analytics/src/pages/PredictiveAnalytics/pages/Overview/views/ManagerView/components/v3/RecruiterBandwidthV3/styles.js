@@ -177,18 +177,18 @@ export const RepeatBadge = styled.button`
   border-radius: 6px;
   border: none;
   background: #f4f5fb;
-  cursor: pointer;
+  cursor: ${({ $disabled }) => ($disabled ? "default" : "pointer")};
   font-family: inherit;
 
   &:hover {
-    background: #e6e9f7;
+    background: ${({ $disabled }) => ($disabled ? "#f4f5fb" : "#e6e9f7")};
   }
 `;
 
 export const RepeatCount = styled.span`
   font-size: 13px;
   font-weight: 600;
-  color: #303f9f;
+  color: ${({ $disabled }) => ($disabled ? "#c5cae9" : "#303f9f")};
 `;
 
 // Bandwidth chip — colors mirror InsightsRecommendations/styles.js BandwidthChip so all

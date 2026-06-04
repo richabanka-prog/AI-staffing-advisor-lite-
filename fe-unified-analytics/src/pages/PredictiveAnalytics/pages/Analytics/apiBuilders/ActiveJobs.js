@@ -6,6 +6,7 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
   { globalKey: "managerId", localKey: "managerId" },
   { globalKey: "recruiterId", localKey: "recruiterId" },
+  { globalKey: "riskGroupLabel", localKey: "riskGroupLabel" },
 ];
 
 const WIDGET_IDENTIFIER = "predictive_analytics_total_active_jobs";

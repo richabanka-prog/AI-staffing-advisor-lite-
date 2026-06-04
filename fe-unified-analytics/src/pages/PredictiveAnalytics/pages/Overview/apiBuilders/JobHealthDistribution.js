@@ -126,7 +126,7 @@ export const CONFIG = {
       display: "Fill probability",
       column: "Fill probability",
       filterKey: "fillProbabilityLabel",
-      order: ["Extremely possible", "Highly possible", "Slightly possible", "Possible", "Doubful"],
+      order: ["Extremely possible", "Highly possible", "Slightly possible", "Possible", "Doubtful"],
     },
     {
       key: "risk",

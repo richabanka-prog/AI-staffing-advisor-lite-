@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Typography } from "@mui/material";
 
 import Chart from "../../../../../../../../components/common/Chart";
 import WidgetLoader from "../../../../../../../../components/common/WidgetLoader";
@@ -16,7 +17,7 @@ import {
   StatsRow,
   StatBlock,
   StatLabel,
-  StatValue,
+  StatValueShimmer,
   ChartHolder,
   EmptyMsg,
   Legend,
@@ -111,6 +112,7 @@ const buildOptions = ({ rowsByBandwidth, metric }) => {
 const RecruiterBandwidthDistribution = ({
   data,
   isLoading = false,
+  subtitle = "A detailed overview of orders under risk",
   showManagersDropdown = false,
   managers = [],
   selectedManagerId,
@@ -191,12 +193,18 @@ const RecruiterBandwidthDistribution = ({
           </HeaderControls>
         ) : null}
       </SectionHeader>
-      <SectionSubtitle>A detailed overview of orders under risk</SectionSubtitle>
+      <SectionSubtitle>{subtitle}</SectionSubtitle>
       <StatsRow>
         {summary.map((s) => (
           <StatBlock key={s.key}>
             <StatLabel>{s.label}</StatLabel>
-            <StatValue>{s.value}</StatValue>
+            {isLoading ? (
+              <StatValueShimmer />
+            ) : (
+              <Typography variant="subtitle2SemiBold" sx={{ color: "#3D4759" }}>
+                {s.value}
+              </Typography>
+            )}
           </StatBlock>
         ))}
       </StatsRow>

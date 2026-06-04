@@ -14,6 +14,7 @@ import {
 } from "../../../constants/AppRoutes";
 import { useGlobalFiltersStore } from "../../../stores/global";
 import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
+import { stripLocalFilterParams } from "../pages/Overview/redirectHelpers";
 
 const DEMO_CLIENT_ID = "8ee2d026-5a01-4b28-b9c4-bdcedf306918";
 
@@ -74,15 +75,18 @@ const SidePAOption = ({ isExpanded }) => {
   const visibleTabs = isDemoClient ? [...SIDEBAR_TABS, ...DEMO_SIDEBAR_TABS] : SIDEBAR_TABS;
 
   const handleOptionClick = (route) => {
-    const params = Object.fromEntries([...searchParams]);
+    // Strip ALL analytics local-filter params (+ highlight/wfpTableTab) so a tab switch never
+    // carries another tab's local filters across routes. Then also drop the insights-only
+    // focus_area/tag unless we're heading to the insights tab (preserves existing behavior).
+    const params = stripLocalFilterParams(searchParams);
     if (!route.includes("insights-recommendations")) {
-      delete params.focus_area;
-      delete params.tag;
+      params.delete("focus_area");
+      params.delete("tag");
     }
-    const urlSearchParams = "?" + new URLSearchParams(params).toString();
+    const search = params.toString();
     navigate({
       pathname: route,
-      search: urlSearchParams,
+      search: search ? `?${search}` : "",
     });
   };
 

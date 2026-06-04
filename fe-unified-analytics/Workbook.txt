@@ -2229,3 +2229,7 @@ ii. Orders sub tab ->
 -> in the orders sub tab the height of "Manager" Widget and "Total Hiring orders" and "Total Sourcing orders" is not same as other KPI widgets there are some issues here in the height of first row -> check here and make it consistent same as overview tab -> if here upon fixing the height of the widget there is no horizontal space left we shall add a Horizontal scroll here along with the left right button same as overview 
 
 iii. Workforce Planning ->
+
+>>>>>>>>>>>>>>>>>>>>>>>>>  4 Jun >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+1. Manager Persona -> Overview Tab -> Hiring Funnel for widget we have 2 Dropdowns 1.Recruiter / cost center / job category etc 2. Secondary Dorpdown with values of recruiters etc. here we are using the filter value catalog api and fetching list of recuiter for a manager from that but that api is returning us only the list of rectuiter emails and we are rendering that but instead we need the list of recruiter names display here and upon choosing any recruiter we send the recuiter email in the api call request body which is also happening currently , so what we need here is we have a complete list of all recuiters in the persona selection dropdown -> we need to map the names from there 

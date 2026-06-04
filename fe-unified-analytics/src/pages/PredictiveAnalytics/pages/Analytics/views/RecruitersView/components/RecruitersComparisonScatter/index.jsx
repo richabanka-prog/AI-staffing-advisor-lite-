@@ -72,7 +72,7 @@ const buildOptions = ({ rows, preset, singleSeries, teamLabel, otherLabel }) => 
   const yMid = (Math.min(...ys) + Math.max(...ys)) / 2;
 
   const yLabelFormatter = function () {
-    if (preset.yFormat === "percent") return `${Math.round(this.value * 100)}%`;
+    if (preset.yFormat === "percent") return `${(this.value * 100).toFixed(1)}%`;
     return this.value;
   };
 
@@ -147,7 +147,7 @@ const buildOptions = ({ rows, preset, singleSeries, teamLabel, otherLabel }) => 
       padding: 0,
       formatter: function () {
         const yDisplay =
-          preset.yFormat === "percent" ? `${Math.round(this.y * 100)}%` : this.y.toFixed(1);
+          preset.yFormat === "percent" ? `${(this.y * 100).toFixed(1)}%` : this.y.toFixed(1);
         const xDisplay = this.x.toFixed(0);
         const color = this.series.color;
         const isSelf = this.point.isSelf || this.series.name === teamLabel;

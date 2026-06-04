@@ -22,23 +22,45 @@ const SEGMENT_RISK_TO_LABEL = {
   "Very high risk": "Very high risk",
 };
 
-// Local-filter URL params. Use distinct, namespaced names so they don't collide
-// with global filter keys; the OrdersView/RecruitersView code reads these on
-// mount and seeds them into localFilters state.
-export const LOCAL_FILTER_PARAMS = {
-  riskGroupLabel: "localRiskGroupLabel",
-  recruiterIdFilter: "localRecruiterIdFilter",
-  managerIdFilter: "localManagerIdFilter",
-  client: "localClient",
-  costCenter: "localCostCenter",
-  region: "localRegion",
-  // Recruiter Capacity By groupBy dimensions (Recruiters sub-tab redirect).
-  team: "localTeam",
-  jobCategory: "localJobCategory",
-  // Orders "Breakdown by" metric preset (e.g. "fill_probability"), seeded from the
-  // Overview Time & Probability chevron redirect.
-  breakdownValue: "localBreakdownValue",
+// Local-filter URL params, NAMESPACED per destination tab+sub-tab. Each redirect
+// only ever writes its own target's params, and only that target's seed effect
+// reads+clears them — so a param can never be grabbed by the wrong view, and a
+// stale param from one CTA can't collide with another (the "mess" we're fixing).
+//
+// localStateKey → URL param name. The localStateKey is the key the value lands on
+// in that view's `localFilters` (and the field a removable chip uses).
+export const ANALYTICS_ORDERS_PARAMS = {
+  riskGroupLabel: "analyticsOrdersLocalRiskGroupLabel",
+  recruiterIdFilter: "analyticsOrdersLocalRecruiterIdFilter",
+  client: "analyticsOrdersLocalClient",
+  costCenter: "analyticsOrdersLocalCostCenter",
+  region: "analyticsOrdersLocalRegion",
+  jobCategory: "analyticsOrdersLocalJobCategory",
+  // Orders "Breakdown by" metric preset → seeds the `breakdownByMetric` local key.
+  breakdownByMetric: "analyticsOrdersLocalBreakdownValue",
 };
+
+export const ANALYTICS_RECRUITERS_PARAMS = {
+  managerIdFilter: "analyticsRecruitersLocalManagerIdFilter",
+  recruiterIdFilter: "analyticsRecruitersLocalRecruiterIdFilter",
+  client: "analyticsRecruitersLocalClient",
+  costCenter: "analyticsRecruitersLocalCostCenter",
+  region: "analyticsRecruitersLocalRegion",
+  team: "analyticsRecruitersLocalTeam",
+  jobCategory: "analyticsRecruitersLocalJobCategory",
+};
+
+export const ANALYTICS_WFP_PARAMS = {
+  recruiterIdFilter: "analyticsWfpLocalRecruiterIdFilter",
+};
+
+// Build a paramsToSet object (URL param name → value) from a namespaced map and a
+// values object keyed by the map's localStateKeys. Unspecified/empty values are
+// passed through so setOrDelete removes them from baseSearchParams.
+const paramsFromMap = (map, values) =>
+  Object.fromEntries(
+    Object.entries(map).map(([stateKey, paramName]) => [paramName, values[stateKey]])
+  );
 
 export const SUB_TABS = {
   ORDERS: "orders",
@@ -53,22 +75,32 @@ export const WFP_TABLE_TABS = {
   REDEPLOYMENT: "redeployment",
 };
 
-// Map dimensions used in Overview-tab segment widgets to Analytics-tab filter keys.
-// `client`/`jobCategory`/`costCenter` → global filter keys (clientId/jobgroupId/...?)
-// Re-using the Analytics advanced-filter `field` names since OrdersView already
-// reads those via combinedFilters (see Analytics/helpers.jsx advancedFilters).
-export const ADVANCED_FILTER_KEYS = {
-  client: "client",
-  jobCategory: "jobCategory",
-  costCenter: "costCenter",
-  region: "region",
-};
-
 const cloneBaseParams = (baseSearchParams) => {
   if (!baseSearchParams) return new URLSearchParams();
   if (typeof baseSearchParams === "string") return new URLSearchParams(baseSearchParams);
   // URLSearchParams or any iterable of entries
   return new URLSearchParams(baseSearchParams);
+};
+
+// Every namespaced local-filter URL param across all 3 sub-tabs, plus the two control params
+// (highlight, wfpTableTab). Used to strip local params on PLAIN tab/sub-tab navigation so they
+// never ride across routes. The build*Url CTAs intentionally do NOT use this — they setOrDelete
+// only their own target's params from baseSearchParams.
+export const ALL_ANALYTICS_LOCAL_PARAMS = [
+  ...Object.values(ANALYTICS_ORDERS_PARAMS),
+  ...Object.values(ANALYTICS_RECRUITERS_PARAMS),
+  ...Object.values(ANALYTICS_WFP_PARAMS),
+  HIGHLIGHT_PARAM,
+  WFP_TABLE_TAB_PARAM,
+];
+
+// Strip all analytics local-filter params from a search-params-like input (URLSearchParams, query
+// string, or entries-iterable). ALWAYS returns a NEW URLSearchParams; never mutates the input.
+// Use on plain tab/sub-tab navigation only.
+export const stripLocalFilterParams = (searchParamsLike) => {
+  const params = cloneBaseParams(searchParamsLike);
+  ALL_ANALYTICS_LOCAL_PARAMS.forEach((k) => params.delete(k));
+  return params;
 };
 
 const setOrDelete = (params, key, value) => {
@@ -116,15 +148,15 @@ export const buildOrdersTabUrl = ({
     subTab: SUB_TABS.ORDERS,
     baseSearchParams,
     paramsToSet: {
-      [LOCAL_FILTER_PARAMS.riskGroupLabel]: resolvedRiskLabel,
-      [LOCAL_FILTER_PARAMS.recruiterIdFilter]: recruiterIdFilter,
-      [LOCAL_FILTER_PARAMS.client]: client,
-      [LOCAL_FILTER_PARAMS.costCenter]: costCenter,
-      [LOCAL_FILTER_PARAMS.region]: region,
-      [LOCAL_FILTER_PARAMS.breakdownValue]: breakdownValue,
-      // jobCategory uses its own param so the Orders view's seeder can route it
-      // through the existing advancedFilters reducer (analytics tab consumes it).
-      localJobCategory: jobCategory,
+      ...paramsFromMap(ANALYTICS_ORDERS_PARAMS, {
+        riskGroupLabel: resolvedRiskLabel,
+        recruiterIdFilter,
+        client,
+        costCenter,
+        region,
+        jobCategory,
+        breakdownByMetric: breakdownValue,
+      }),
       [HIGHLIGHT_PARAM]: highlight,
     },
   });
@@ -171,13 +203,15 @@ export const buildRecruitersTabUrl = ({
     subTab: SUB_TABS.RECRUITERS,
     baseSearchParams,
     paramsToSet: {
-      [LOCAL_FILTER_PARAMS.managerIdFilter]: managerIdFilter,
-      [LOCAL_FILTER_PARAMS.recruiterIdFilter]: recruiterIdFilter,
-      [LOCAL_FILTER_PARAMS.client]: client,
-      [LOCAL_FILTER_PARAMS.costCenter]: costCenter,
-      [LOCAL_FILTER_PARAMS.region]: region,
-      [LOCAL_FILTER_PARAMS.team]: team,
-      [LOCAL_FILTER_PARAMS.jobCategory]: jobCategory,
+      ...paramsFromMap(ANALYTICS_RECRUITERS_PARAMS, {
+        managerIdFilter,
+        recruiterIdFilter,
+        client,
+        costCenter,
+        region,
+        team,
+        jobCategory,
+      }),
       [HIGHLIGHT_PARAM]: highlight,
     },
   });
@@ -201,7 +235,7 @@ export const buildWorkforcePlanningUrl = ({
     subTab: SUB_TABS.WORKFORCE_PLANNING,
     baseSearchParams,
     paramsToSet: {
-      [LOCAL_FILTER_PARAMS.recruiterIdFilter]: recruiterIdFilter,
+      ...paramsFromMap(ANALYTICS_WFP_PARAMS, { recruiterIdFilter }),
       [WFP_TABLE_TAB_PARAM]: tableTab,
       [HIGHLIGHT_PARAM]: highlight,
     },

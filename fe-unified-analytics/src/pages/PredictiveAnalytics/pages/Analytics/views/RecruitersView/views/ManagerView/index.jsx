@@ -15,7 +15,7 @@ import AllRecruitersInTeamTable from "../../components/AllRecruitersInTeamTable"
 
 import { HighlightTarget } from "../../../../styles";
 import { SCROLL_TARGETS } from "../../../../scrollTargets";
-import { LOCAL_FILTER_PARAMS } from "../../../../../Overview/redirectHelpers";
+import { ANALYTICS_RECRUITERS_PARAMS } from "../../../../../Overview/redirectHelpers";
 
 import { ViewWrapper, RowFlex } from "../../styles";
 import {
@@ -52,16 +52,24 @@ const ManagerView = ({ selectedPersona, selectedPersonaType, advancedFilters }) 
   useEffect(() => {
     if (seedAppliedRef.current) return;
     const incoming = {};
-    Object.entries(LOCAL_FILTER_PARAMS).forEach(([stateKey, paramKey]) => {
+    Object.entries(ANALYTICS_RECRUITERS_PARAMS).forEach(([stateKey, paramKey]) => {
       const v = searchParams.get(paramKey);
       if (v) incoming[stateKey] = v;
     });
     if (Object.keys(incoming).length) {
       setLocalFilters((prev) => ({ ...prev, ...incoming }));
-      const cleaned = new URLSearchParams(searchParams);
-      Object.values(LOCAL_FILTER_PARAMS).forEach((k) => cleaned.delete(k));
-      setSearchParams(cleaned, { replace: true });
     }
+    // Clear-on-consume: ALWAYS strip this sub-tab's params on first mount (even when none were
+    // present) so a redirect can never leave Recruiters params in the URL. Functional updater so
+    // it commutes with the concurrent ?highlight= clear (each deletes only its own keys).
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        Object.values(ANALYTICS_RECRUITERS_PARAMS).forEach((k) => next.delete(k));
+        return next;
+      },
+      { replace: true }
+    );
     seedAppliedRef.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -98,11 +106,11 @@ const ManagerView = ({ selectedPersona, selectedPersonaType, advancedFilters }) 
       widgetsToFetch
         .map((baseId) => ({ baseId, widgetId: idMap[baseId] }))
         .filter((w) => !!w.widgetId)
-        .map(({ baseId, widgetId }) => {
-          // Manager view scatter expects All recruiters (uses is_selected_team flag to
-          // color "My team" vs "Other") — strip managerId so BE returns everyone.
-          const stripKeys = baseId === WIDGET_IDS.RECRUITERS_COMPARISON ? ["managerId"] : [];
-          return buildKpiQueryEntry({ filters, widgetId, stripKeys });
+        .map(({ widgetId }) => {
+          // The scatter ("All recruiters comparison") keeps the raw managerIdFilter and drops the
+          // persona managerId (so the BE returns everyone but flags "My team") — handled centrally
+          // by translateIdFilters in buildKpiQueryEntry, keyed on the widget id.
+          return buildKpiQueryEntry({ filters, widgetId });
         })
         .filter(Boolean),
     [filters, idMap, widgetsToFetch]
@@ -218,6 +226,7 @@ const ManagerView = ({ selectedPersona, selectedPersonaType, advancedFilters }) 
           <RecruiterBandwidthDistribution
             data={byId[WIDGET_IDS.RECRUITER_BANDWIDTH_DISTRIBUTION]}
             isLoading={loaders[WIDGET_IDS.RECRUITER_BANDWIDTH_DISTRIBUTION]}
+            subtitle="See how recruiter bandwidth is spread across your team."
           />
         </RowFlex>
       </HighlightTarget>

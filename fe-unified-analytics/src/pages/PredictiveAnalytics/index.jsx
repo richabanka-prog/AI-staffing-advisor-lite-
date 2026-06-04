@@ -7,6 +7,7 @@ import {
   Routes,
   createSearchParams,
   useNavigate,
+  useLocation,
 } from "react-router-dom";
 import { startOfDay, endOfDay } from "date-fns";
 
@@ -25,6 +26,7 @@ import Subheader from "../../components/common/Subheader";
 import Overview from "./pages/Overview";
 import Nav from "../Reports/Nav";
 import PersonaSelectionDropdown from "./pages/Overview/components/PersonaSelectionDropdown";
+import { stripLocalFilterParams } from "./pages/Overview/redirectHelpers";
 import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined";
 import {
   PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE,
@@ -90,6 +92,7 @@ const DEMO_CLIENT_ID = "8ee2d026-5a01-4b28-b9c4-bdcedf306918";
 const PredictiveAnalytics = () => {
   let [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const { username, dashboards, permissions, predictiveAnalyticsPermissions, hierarchy } =
     useGlobalDataStore(
@@ -272,6 +275,18 @@ const PredictiveAnalytics = () => {
     }
   }, [window.location.pathname]);
 
+  // The in-place Detailed Insights view (opened from an Insights card) is parent local state, not a
+  // route. Without this, navigating to another tab leaves it mounted over the new tab. Close it
+  // whenever we leave the Insights & Recommendations route. Covers sidebar tabs, Settings, browser
+  // back, and programmatic nav — every way the route can change.
+  useEffect(() => {
+    const currentRoute = location.pathname.split("/").pop();
+    if (currentRoute !== PREDICTIVE_ANALYTICS_INSIGHTS_RECOMMENDATIONS_ROUTE_IDENTIFIER) {
+      if (isDetailedInsightsOpen) toggleDetailedInsights(false);
+      if (insightSelected) setInsightSelected(null);
+    }
+  }, [location.pathname, isDetailedInsightsOpen, insightSelected]);
+
   const isSettings = useMemo(() => {
     return (
       window.location.pathname.split("/").pop() === PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER
@@ -420,11 +435,12 @@ const PredictiveAnalytics = () => {
     // Allow persona re-initialization for the new client's persona lists.
     hasInitializedPersonaRef.current = false;
 
-    // Move to Overview by default, preserving the (now-updated) global filter params.
-    const params = Object.fromEntries([...searchParams]);
+    // Move to Overview by default, preserving the (now-updated) global filter params but
+    // stripping any stale analytics local-filter params so they don't survive the reset.
+    const search = stripLocalFilterParams(searchParams).toString();
     navigate({
       pathname: PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE,
-      search: "?" + new URLSearchParams(params).toString(),
+      search: search ? `?${search}` : "",
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -485,7 +501,7 @@ const PredictiveAnalytics = () => {
                         gap: "4px",
                       }}
                     >
-                      <span style={{ fontWeight: 400 }}>Upto latest data: </span>
+                      <span style={{ fontWeight: 400 }}>Up to latest data: </span>
                       <span style={{ fontWeight: 500 }}>
                         {new Date(clientDateRange[0]["Max Date"]).toLocaleDateString(undefined, {
                           year: "numeric",
@@ -503,13 +519,13 @@ const PredictiveAnalytics = () => {
                 {!!permissions.includes(PERMISSIONS.PREDICTIVE_ANALYTICS_SETTINGS) && (
                   <SettingsButton
                     onClick={() => {
-                      const params = Object.fromEntries([...searchParams]);
-                      delete params.focus_area;
-                      delete params.tag;
-                      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                      const params = stripLocalFilterParams(searchParams);
+                      params.delete("focus_area");
+                      params.delete("tag");
+                      const search = params.toString();
                       navigate({
                         pathname: PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
-                        search: urlSearchParams,
+                        search: search ? `?${search}` : "",
                       });
                     }}
                   >
@@ -544,23 +560,25 @@ const PredictiveAnalytics = () => {
                           if (insight) {
                             setInsightData(insight);
                           }
-                          const params = Object.fromEntries([...searchParams]);
+                          // Strip stale analytics local-filter params, then set the insights-tab
+                          // params this CTA owns (focus_area / tag / open_insight_id).
+                          const params = stripLocalFilterParams(searchParams);
                           if (insight?.["Insight Group"] === "focus_area") {
-                            params.focus_area = insight["Insight Group Value"];
+                            params.set("focus_area", insight["Insight Group Value"]);
                           }
                           if (insight?.["Insight Group"] === "tag") {
-                            params.tag = insight["Insight Group Value"];
+                            params.set("tag", insight["Insight Group Value"]);
                           }
                           if (insight?.openDetailedView === true && insight?.insight_id) {
-                            params.open_insight_id = insight.insight_id;
+                            params.set("open_insight_id", insight.insight_id);
                           }
-                          const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                          const search = params.toString();
                           const route = TABS.find(
                             (t) => t.title === "Insights and recommendations"
                           )?.route;
                           navigate({
                             pathname: route,
-                            search: urlSearchParams,
+                            search: search ? `?${search}` : "",
                           });
                         }}
                         onFilterChange={(filters) => {
@@ -582,15 +600,16 @@ const PredictiveAnalytics = () => {
                               };
                             });
                           setAnalyticsAdvancedFilters(advancedFilters);
-                          const params = Object.fromEntries([...searchParams]);
-                          const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                          // Filter context travels via React state (analyticsAdvancedFilters), not
+                          // these URL params — strip stale analytics local params so none ride along.
+                          const search = stripLocalFilterParams(searchParams).toString();
                           const route = TABS.find((t) => t.title === "Analytics")?.route;
                           // Land directly on the Orders subtab so the filter context (clients,
                           // cost centers, etc. from TopHealth and similar widgets) shows the
                           // orders breakdown, not the recruiters list.
                           navigate({
                             pathname: `${route}/orders`,
-                            search: urlSearchParams,
+                            search: search ? `?${search}` : "",
                           });
                         }}
                       />
@@ -768,11 +787,10 @@ const PredictiveAnalytics = () => {
             element={
               <Settings
                 onClose={() => {
-                  const params = Object.fromEntries([...searchParams]);
-                  const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                  const search = stripLocalFilterParams(searchParams).toString();
                   navigate({
                     pathname: activeTab?.route || PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER,
-                    search: urlSearchParams,
+                    search: search ? `?${search}` : "",
                   });
                 }}
               />

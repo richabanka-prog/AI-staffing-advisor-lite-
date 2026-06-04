@@ -12,7 +12,7 @@ export const formatPredictiveMetrics = ({ value, column, type = "standard", curr
     return `${Math.round(value * 100)}%`;
   }
   if (column.toLocaleLowerCase().includes("withdrawal")) {
-    return `${Math.round(value * 100)}%`;
+    return `${parseFloat((value * 100).toFixed(1))}%`;
   }
   if (column.toLocaleLowerCase().includes("health")) {
     return `${Math.round(value * 100)}%`;

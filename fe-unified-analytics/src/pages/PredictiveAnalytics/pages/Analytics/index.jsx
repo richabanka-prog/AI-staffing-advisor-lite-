@@ -6,7 +6,6 @@ import { User, UserRoundCog } from "lucide-react";
 import { Typography } from "@mui/material";
 
 import Tab from "../../../../components/common/Tab";
-import Datepicker from "../../../../components/common/Datepicker";
 import AdvancedFilters from "../../components/AdvancedFilters";
 import AddFiltersButton from "./components/AddFiltersButton";
 import { getFilterSections } from "./components/AddFiltersButton/configs";
@@ -16,7 +15,7 @@ import RecruitersView from "./views/RecruitersView";
 import OrdersView from "./views/OrdersView";
 import WorkforcePlanningView from "./views/WorkforcePlanningView";
 
-import { LOCAL_FILTER_PARAMS } from "../Overview/redirectHelpers";
+import { ANALYTICS_ORDERS_PARAMS, stripLocalFilterParams } from "../Overview/redirectHelpers";
 
 import {
   buildDateRangePayload,
@@ -32,7 +31,7 @@ import {
 } from "../../../../api/predictiveAnalytics";
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
-import { formatDate, parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
+import { formatDate } from "../../../../utils/dateHelpers";
 import Mixpanel from "../../../../services/MixPanel";
 
 const SUB_TABS = [
@@ -162,63 +161,40 @@ const Analytics = ({
     setLocalFilters((lf) => (!lf ? getLocalFilters() : lf));
   }, []);
 
-  // Seed localFilters + advancedFilters from URL params written by Overview-tab
-  // CTAs (LOCAL_FILTER_PARAMS.*). Runs once per param-present; the params are
-  // consumed (cleared from URL) so a refresh doesn't re-apply.
+  // Seed localFilters from the Orders-namespaced URL params written by Overview-tab
+  // CTAs (ANALYTICS_ORDERS_PARAMS.*). Runs once; the params are consumed (cleared
+  // from URL) so a refresh doesn't re-apply, and no other sub-tab can read them.
   const seedAppliedRef = useRef(false);
   useEffect(() => {
     if (seedAppliedRef.current) return;
-    if (!Object.keys(suggestions || {}).length && !advancedFilters?.length) {
-      // Wait for suggestions to load so we can translate field labels into
-      // advancedFilters option objects with the right `label` shape.
-    }
 
+    // Read ONLY this sub-tab's namespaced redirect params (Orders). Each maps to the
+    // localFilters key it lands on (incl. breakdownByMetric for the "Breakdown by"
+    // widget and jobCategory as a removable "+ Add filters" chip). Distinct names
+    // mean no other sub-tab can read or strip these.
     const incomingLocal = {};
-    if (searchParams.get(LOCAL_FILTER_PARAMS.riskGroupLabel)) {
-      incomingLocal.riskGroupLabel = searchParams.get(LOCAL_FILTER_PARAMS.riskGroupLabel);
-    }
-    if (searchParams.get(LOCAL_FILTER_PARAMS.recruiterIdFilter)) {
-      incomingLocal.recruiterIdFilter = searchParams.get(LOCAL_FILTER_PARAMS.recruiterIdFilter);
-    }
-    if (searchParams.get(LOCAL_FILTER_PARAMS.managerIdFilter)) {
-      incomingLocal.managerIdFilter = searchParams.get(LOCAL_FILTER_PARAMS.managerIdFilter);
-    }
-    if (searchParams.get(LOCAL_FILTER_PARAMS.client)) {
-      incomingLocal.client = searchParams.get(LOCAL_FILTER_PARAMS.client);
-    }
-    if (searchParams.get(LOCAL_FILTER_PARAMS.costCenter)) {
-      incomingLocal.costCenter = searchParams.get(LOCAL_FILTER_PARAMS.costCenter);
-    }
-    if (searchParams.get(LOCAL_FILTER_PARAMS.region)) {
-      incomingLocal.region = searchParams.get(LOCAL_FILTER_PARAMS.region);
-    }
-    if (searchParams.get(LOCAL_FILTER_PARAMS.breakdownValue)) {
-      // The Orders "Breakdown by" widget selects its metric from the `breakdownByMetric`
-      // local filter (matched against metricOptions[].key, e.g. "fill^_probability").
-      // Seed it from the redirect's breakdownValue so the widget opens on that metric.
-      incomingLocal.breakdownByMetric = searchParams.get(LOCAL_FILTER_PARAMS.breakdownValue);
-    }
-    // Order category from a CTA redirect now seeds the sub-tab's LOCAL filter
-    // (the global filter bar is limited to Client / Cost center / Region). It
-    // renders as a removable "+ Add filters" chip via the `jobCategory` field.
-    const incomingJobCategory = searchParams.get("localJobCategory");
-    if (incomingJobCategory) {
-      incomingLocal.jobCategory = incomingJobCategory;
+    Object.entries(ANALYTICS_ORDERS_PARAMS).forEach(([stateKey, paramName]) => {
+      const v = searchParams.get(paramName);
+      if (v) incomingLocal[stateKey] = v;
+    });
+
+    if (Object.keys(incomingLocal).length > 0) {
+      setLocalFilters((lf) => ({ ...(lf || {}), ...incomingLocal }));
     }
 
-    const hasAny = Object.keys(incomingLocal).length > 0;
-    if (!hasAny) {
-      seedAppliedRef.current = true;
-      return;
-    }
-
-    setLocalFilters((lf) => ({ ...(lf || {}), ...incomingLocal }));
-
-    // Strip the consumed params so a refresh doesn't re-seed.
-    const cleaned = new URLSearchParams(searchParams);
-    Object.values(LOCAL_FILTER_PARAMS).forEach((k) => cleaned.delete(k));
-    cleaned.delete("localJobCategory");
-    setSearchParams(cleaned, { replace: true });
+    // Clear-on-consume: ALWAYS strip this sub-tab's params on first mount (even when none
+    // were present), so a redirect that wrote Orders params can never leave them in the URL
+    // — e.g. if the user lands on a different sub-tab first. Use the FUNCTIONAL updater (not a
+    // captured `searchParams` snapshot) so this commutes with the concurrent ?highlight= clear
+    // from useScrollHighlight — each deletes only its own keys from the live params.
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        Object.values(ANALYTICS_ORDERS_PARAMS).forEach((k) => next.delete(k));
+        return next;
+      },
+      { replace: true }
+    );
 
     seedAppliedRef.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -297,6 +273,9 @@ const Analytics = ({
     localFilters,
     selectedDate,
     clientDateRange,
+    // Date Range Selector now lives in the Orders sub-tab's local-filter row.
+    dateRange,
+    onDateChange,
     handleFilterChange,
     selectedPersonaType,
     selectedPersona,
@@ -342,14 +321,8 @@ const Analytics = ({
           onChange={onAdvancedFiltersChange}
           sectionView={true}
         />
-        <Datepicker
-          selected={selectedDate}
-          className="Predictive__Datepicker"
-          showLatestOption={true}
-          minDate={parseDateToCurrentTimezone(dateRange?.[0])}
-          maxDate={parseDateToCurrentTimezone(dateRange?.[1])}
-          onChange={onDateChange}
-        />
+        {/* Date Range Selector moved into the Orders sub-tab's local-filter row
+            (see OrdersView) — it is only relevant there. */}
       </FiltersContainer>
       <SubTabsContainer>
         <Tab
@@ -358,8 +331,10 @@ const Analytics = ({
           valueKey="value"
           selected={activeSubTab}
           onTabChange={(item) => {
-            const params = location.search;
-            navigate({ pathname: item.value, search: params });
+            // Strip every sub-tab's local-filter params before switching so the destination
+            // sub-tab never inherits another's stale local filters (e.g. Orders→Recruiters).
+            const search = stripLocalFilterParams(location.search).toString();
+            navigate({ pathname: item.value, search: search ? `?${search}` : "" });
           }}
           tabOptionStyle={(props) => `
             padding: 12px;

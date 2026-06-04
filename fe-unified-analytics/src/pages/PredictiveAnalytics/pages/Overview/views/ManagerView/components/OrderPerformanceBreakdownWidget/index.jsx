@@ -22,17 +22,45 @@ import {
   Controls,
   ChartContainer,
   Footer,
-  GradientLegend,
+  LegendLabel,
+  LegendSwatches,
+  LegendSwatch,
   AnalyticsLink,
   TitleRow,
+  AxisStrip,
+  AxisTick,
 } from "./styles";
+import { Typography } from "@mui/material";
 
 // Two-segment indigo palette: not-high-risk vs high-risk.
 const RISK_HIGH = "#5C6BC0";
 const RISK_OTHER = "#C5CAE9";
+// 5-step indigo scale (light → dark) for the discrete risk legend swatches.
+const LEGEND_COLORS = ["#E8EAF6", "#C5CAE9", "#9FA8DA", "#7986CB", "#5C6BC0"];
+// Single-series indigo for the non-stacked metrics (TTF / Fill probability).
+const METRIC_BAR_COLOR = "#5C6BC0";
 
 const SEGMENT_HIGH = "High risk";
 const SEGMENT_OTHER = "Other";
+
+// Pin the category-label gutter so the chart's plot-area left edge is deterministic
+// and the pinned axis strip below it can align its ticks under the gridlines.
+const CHART_LEFT_GUTTER = 130;
+const PER_BAR = 36;
+const AXIS_AND_PADDING = 56;
+
+// Round a max value up to a clean ceiling so the value-axis ticks read nicely.
+const niceCeil = (value) => {
+  if (!value || value <= 0) return 10;
+  if (value <= 10) return 10;
+  if (value <= 30) return Math.ceil(value / 5) * 5;
+  if (value <= 100) return Math.ceil(value / 10) * 10;
+  return Math.ceil(value / 50) * 50;
+};
+
+// Evenly spaced tick values from 0..max in `steps` intervals (inclusive of both ends).
+const buildTicks = (max, steps) =>
+  Array.from({ length: steps + 1 }, (_, i) => Math.round((max / steps) * i));
 
 // Dimension values are sent back to the API as `breakdownBy` so backend
 // returns the array for the chosen breakdown.
@@ -89,16 +117,14 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
   const [selectedMetric, setSelectedMetric] = useState(METRIC_OPTIONS[0]);
   const [searchText, setSearchText] = useState("");
 
-  // Seed the global filters with the default dimension AND metric on first render so the
-  // initial API request includes both `breakdownBy` and `breakdownValueParam` (the BE
-  // requires both; sending dimension alone returned a 400).
+  // Seed the global filters with the default dimension on first render so the initial
+  // API request includes `breakdownBy`. The metric is NOT seeded — it's a client-side
+  // view toggle (one response already carries every metric's fields), so it never
+  // touches the payload or query key and switching it does not refetch.
   useEffect(() => {
     if (!onFilterChange) return;
     if (!filters?.orderBreakdownDimension) {
       onFilterChange({ field: "orderBreakdownDimension", value: selectedDimension.key });
-    }
-    if (!filters?.orderBreakdownValue) {
-      onFilterChange({ field: "orderBreakdownValue", value: selectedMetric.key });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -113,114 +139,54 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
     }
   };
 
+  // Metric is a purely client-side view toggle — no onFilterChange, so no refetch.
   const handleMetricChange = (option) => {
     setSelectedMetric(option);
-    if (onFilterChange) {
-      onFilterChange({ field: "orderBreakdownValue", value: option.key });
-    }
   };
 
-  const chartOptions = useMemo(() => {
-    if (!rows.length) return null;
+  // Builds the chart options for the active metric AND the descriptor for the pinned
+  // axis strip ({ axisTicks, tickSuffix }) so both stay in sync. The metric switches
+  // are entirely client-side — every metric is derived from the same response.
+  const { chartOptions, axisTicks, tickSuffix } = useMemo(() => {
+    const empty = { chartOptions: null, axisTicks: [], tickSuffix: "" };
+    if (!rows.length) return empty;
 
     const filtered = rows.filter((r) =>
       String(r.breakdown_value || "")
         .toLowerCase()
         .includes(searchText.toLowerCase())
     );
-    if (!filtered.length) return null;
+    if (!filtered.length) return empty;
 
-    // Sort by high-risk percentage DESCENDING so the highest-risk categories
-    // (worst first) appear at the top of the rendered horizontal bar chart.
-    const sorted = [...filtered].sort((a, b) => (b.high_risk_pct || 0) - (a.high_risk_pct || 0));
+    const metric = selectedMetric.key;
 
-    const categories = sorted.map((r) => r.breakdown_value || "—");
-
-    const highCounts = sorted.map((r) => Number(r.high_risk_count) || 0);
-    const otherCounts = sorted.map((r) =>
-      Math.max(0, (Number(r.job_count) || 0) - (Number(r.high_risk_count) || 0))
+    // Sort worst-first so the most-at-risk / slowest / least-likely categories appear
+    // at the top of the horizontal bar chart, per metric.
+    const sortValue = (r) => {
+      if (metric === "ttf") return Number(r.avg_ttf) || 0;
+      if (metric === "fillProbability") return Number(r.avg_fill_probability) || 0;
+      return Number(r.high_risk_pct) || 0;
+    };
+    // Risk + TTF: worst is the largest value (most high-risk %, longest time to fill).
+    // Fill probability: worst is the SMALLEST value (least likely to fill) → ascending.
+    const sorted = [...filtered].sort((a, b) =>
+      metric === "fillProbability" ? sortValue(a) - sortValue(b) : sortValue(b) - sortValue(a)
     );
 
-    const series = [
-      {
-        name: SEGMENT_OTHER,
-        data: otherCounts.map((c, i) => {
-          const total = Number(sorted[i].job_count) || 0 || 1;
-          return (c / total) * 100;
-        }),
-        color: RISK_OTHER,
-        _counts: otherCounts,
-      },
-      {
-        name: SEGMENT_HIGH,
-        data: highCounts.map((c, i) => {
-          const total = Number(sorted[i].job_count) || 0 || 1;
-          return (c / total) * 100;
-        }),
-        color: RISK_HIGH,
-        _counts: highCounts,
-      },
-    ];
-
-    // Size the chart to fit every bar plus room for the bottom % axis, then let
-    // the ChartContainer scroll vertically. Using a content-sized chart height
-    // (instead of scrollablePlotArea) keeps the bottom axis labels from being
-    // clipped/overlapping the footer when the chart is not scrolled.
-    const PER_BAR = 36;
-    const AXIS_AND_PADDING = 56;
+    const categories = sorted.map((r) => r.breakdown_value || "—");
     const chartHeight = Math.max(360, categories.length * PER_BAR + AXIS_AND_PADDING);
 
-    return {
+    // Shared chart shell — only series / yAxis / tooltip / stacking vary by metric.
+    const baseChart = {
       chart: {
         type: "bar",
         height: chartHeight,
         backgroundColor: "transparent",
+        marginLeft: CHART_LEFT_GUTTER,
+        marginRight: 8,
       },
       credits: { enabled: false },
       title: { text: "" },
-      tooltip: {
-        useHTML: true,
-        backgroundColor: "#ffffff",
-        borderColor: "#e2e8f0",
-        borderRadius: 8,
-        shadow: false,
-        style: { color: "#1a202c" },
-        formatter: function () {
-          const pointIndex = this.point.index;
-          const count = this.series.userOptions._counts?.[pointIndex] ?? 0;
-          const pct = Math.round(this.y);
-          const color = this.series.name === SEGMENT_HIGH ? RISK_HIGH : RISK_OTHER;
-          return renderToStaticMarkup(
-            <div
-              style={{
-                fontFamily: '"San Francisco", sans-serif',
-                fontSize: 12,
-                color: "#1a202c",
-                padding: "4px 2px",
-                minWidth: 180,
-              }}
-            >
-              <div style={{ fontWeight: 600, marginBottom: 6 }}>{this.x}</div>
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span
-                  style={{
-                    width: 10,
-                    height: 10,
-                    background: color,
-                    borderRadius: 2,
-                    display: "inline-block",
-                    flexShrink: 0,
-                  }}
-                />
-                <span style={{ flex: 1 }}>{this.series.name} Orders</span>
-                <span style={{ fontWeight: 600 }}>
-                  {count}({pct}%)
-                </span>
-              </div>
-            </div>
-          );
-        },
-      },
       xAxis: {
         type: "category",
         categories,
@@ -234,48 +200,210 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
           },
         },
       },
-      yAxis: {
-        title: { enabled: false },
-        min: 0,
-        max: 100,
-        gridLineWidth: 1,
-        gridLineColor: "#f1f5f9",
-        tickInterval: 10,
-        labels: {
-          style: { color: "#718096", fontSize: "11px", fontFamily: "San Francisco, sans-serif" },
-          formatter: function () {
-            return `${this.value}%`;
-          },
-        },
-      },
       legend: { enabled: false },
-      plotOptions: {
-        series: {
-          stacking: "percent",
-          cursor: "pointer",
-          pointPadding: 0,
-          groupPadding: 0.15,
-          borderWidth: 0,
+    };
+
+    // yAxis with in-chart labels hidden (rendered in the pinned strip below) but
+    // gridlines kept so they line up with the strip ticks.
+    const makeYAxis = (max, interval) => ({
+      title: { enabled: false },
+      min: 0,
+      max,
+      tickInterval: interval,
+      gridLineWidth: 1,
+      gridLineColor: "#f1f5f9",
+      lineWidth: 0,
+      tickLength: 0,
+      labels: { enabled: false },
+    });
+
+    // ── Risk: stacked-percent High risk vs Other ────────────────────────────────
+    if (metric === "risk") {
+      const highCounts = sorted.map((r) => Number(r.high_risk_count) || 0);
+      const otherCounts = sorted.map((r) =>
+        Math.max(0, (Number(r.job_count) || 0) - (Number(r.high_risk_count) || 0))
+      );
+      const toPct = (c, i) => {
+        const total = Number(sorted[i].job_count) || 1;
+        return (c / total) * 100;
+      };
+      const series = [
+        {
+          name: SEGMENT_OTHER,
+          data: otherCounts.map(toPct),
+          color: RISK_OTHER,
+          _counts: otherCounts,
         },
-        bar: {
-          pointWidth: 22,
-          states: {
-            inactive: { enabled: false },
-            hover: { brightness: -0.05 },
+        {
+          name: SEGMENT_HIGH,
+          data: highCounts.map(toPct),
+          color: RISK_HIGH,
+          _counts: highCounts,
+        },
+      ];
+
+      return {
+        axisTicks: buildTicks(100, 10),
+        tickSuffix: "%",
+        chartOptions: {
+          ...baseChart,
+          tooltip: {
+            useHTML: true,
+            backgroundColor: "#ffffff",
+            borderColor: "#e2e8f0",
+            borderRadius: 8,
+            shadow: false,
+            style: { color: "#1a202c" },
+            formatter: function () {
+              const pointIndex = this.point.index;
+              const count = this.series.userOptions._counts?.[pointIndex] ?? 0;
+              const pct = Math.round(this.y);
+              const color = this.series.name === SEGMENT_HIGH ? RISK_HIGH : RISK_OTHER;
+              return renderToStaticMarkup(
+                <div
+                  style={{
+                    fontFamily: '"San Francisco", sans-serif',
+                    fontSize: 12,
+                    color: "#1a202c",
+                    padding: "4px 2px",
+                    minWidth: 180,
+                  }}
+                >
+                  <div style={{ fontWeight: 600, marginBottom: 6 }}>{this.x}</div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <span
+                      style={{
+                        width: 10,
+                        height: 10,
+                        background: color,
+                        borderRadius: 2,
+                        display: "inline-block",
+                        flexShrink: 0,
+                      }}
+                    />
+                    <span style={{ flex: 1 }}>{this.series.name} Orders</span>
+                    <span style={{ fontWeight: 600 }}>
+                      {count}({pct}%)
+                    </span>
+                  </div>
+                </div>
+              );
+            },
           },
-          events: {
-            click: function (e) {
-              const category = e.point.category;
-              handleSegmentClick({
-                category,
-                riskLabel: e.point.series.name,
-                dimensionKey: selectedDimension.key,
-              });
+          yAxis: makeYAxis(100, 10),
+          plotOptions: {
+            series: {
+              stacking: "percent",
+              cursor: "pointer",
+              pointPadding: 0,
+              groupPadding: 0.15,
+              borderWidth: 0,
+            },
+            bar: {
+              pointWidth: 22,
+              states: { inactive: { enabled: false }, hover: { brightness: -0.05 } },
+              events: {
+                click: function (e) {
+                  handleSegmentClick({
+                    category: e.point.category,
+                    riskLabel: e.point.series.name,
+                    dimensionKey: selectedDimension.key,
+                  });
+                },
+              },
+            },
+          },
+          series,
+        },
+      };
+    }
+
+    // ── TTF / Fill probability: single-value horizontal bars ─────────────────────
+    const isTtf = metric === "ttf";
+    const rawValues = sorted.map((r) =>
+      isTtf ? Number(r.avg_ttf) || 0 : (Number(r.avg_fill_probability) || 0) * 100
+    );
+    const suffix = isTtf ? "" : "%";
+    const seriesName = isTtf ? "Avg time to fill" : "Fill probability";
+    const yMax = isTtf ? niceCeil(Math.max(0, ...rawValues)) : 100;
+    const ticks = isTtf ? buildTicks(yMax, 6) : buildTicks(100, 10);
+
+    return {
+      axisTicks: ticks,
+      tickSuffix: suffix,
+      chartOptions: {
+        ...baseChart,
+        tooltip: {
+          useHTML: true,
+          backgroundColor: "#ffffff",
+          borderColor: "#e2e8f0",
+          borderRadius: 8,
+          shadow: false,
+          style: { color: "#1a202c" },
+          formatter: function () {
+            const value = Math.round(this.y);
+            const valueText = isTtf ? `${value} days` : `${value}%`;
+            return renderToStaticMarkup(
+              <div
+                style={{
+                  fontFamily: '"San Francisco", sans-serif',
+                  fontSize: 12,
+                  color: "#1a202c",
+                  padding: "4px 2px",
+                  minWidth: 180,
+                }}
+              >
+                <div style={{ fontWeight: 600, marginBottom: 6 }}>{this.x}</div>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <span
+                    style={{
+                      width: 10,
+                      height: 10,
+                      background: METRIC_BAR_COLOR,
+                      borderRadius: 2,
+                      display: "inline-block",
+                      flexShrink: 0,
+                    }}
+                  />
+                  <span style={{ flex: 1 }}>{seriesName}</span>
+                  <span style={{ fontWeight: 600 }}>{valueText}</span>
+                </div>
+              </div>
+            );
+          },
+        },
+        yAxis: makeYAxis(yMax, yMax / (isTtf ? 6 : 10)),
+        plotOptions: {
+          series: {
+            cursor: "pointer",
+            pointPadding: 0,
+            groupPadding: 0.15,
+            borderWidth: 0,
+          },
+          bar: {
+            pointWidth: 22,
+            states: { inactive: { enabled: false }, hover: { brightness: -0.05 } },
+            events: {
+              click: function (e) {
+                // No risk label for single-value bars — the redirect helper no-ops the
+                // risk filter when riskLabel is undefined, seeding only the dimension.
+                handleSegmentClick({
+                  category: e.point.category,
+                  riskLabel: undefined,
+                  dimensionKey: selectedDimension.key,
+                });
+              },
             },
           },
         },
+        series: [
+          {
+            name: seriesName,
+            data: rawValues.map((v) => Math.round(v * 100) / 100),
+            color: METRIC_BAR_COLOR,
+          },
+        ],
       },
-      series,
     };
   }, [rows, searchText, selectedDimension, selectedMetric]);
 
@@ -328,9 +456,28 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
           <ChartContainer>
             <Chart options={chartOptions} />
           </ChartContainer>
-          <Footer>
-            <GradientLegend>Very Low Risk to High Risk Orders(%)</GradientLegend>
-          </Footer>
+          {/* Pinned axis scale — stays visible while the bars scroll. Follows the
+              active metric (% for risk/fill-probability, days for TTF). */}
+          <AxisStrip $gutter={CHART_LEFT_GUTTER}>
+            {axisTicks.map((t) => (
+              <AxisTick key={t}>
+                {t}
+                {tickSuffix}
+              </AxisTick>
+            ))}
+          </AxisStrip>
+          {selectedMetric.key === "risk" && (
+            <Footer>
+              <Typography variant="body2Regular" color="text.darker">
+                Very Low Risk to Very High Risk Orders(%)
+              </Typography>
+              <LegendSwatches>
+                {LEGEND_COLORS.map((c) => (
+                  <LegendSwatch key={c} $color={c} />
+                ))}
+              </LegendSwatches>
+            </Footer>
+          )}
         </>
       )}
     </WidgetContainer>

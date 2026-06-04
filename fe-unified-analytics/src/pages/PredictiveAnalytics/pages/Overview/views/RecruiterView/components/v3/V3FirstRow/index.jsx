@@ -64,16 +64,9 @@ const findKeyForBaseId = (keys, baseId) => {
 const RecruiterV3FirstRow = ({ widgetDataMap, loaders, filters, onFilterChange }) => {
   const [scrollIndex, setScrollIndex] = useState(0);
   const [vpWidth, setVpWidth] = useState(0);
+  const [trackWidth, setTrackWidth] = useState(0);
   const viewportRef = useRef(null);
-
-  useEffect(() => {
-    const update = () => {
-      if (viewportRef.current) setVpWidth(viewportRef.current.offsetWidth);
-    };
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
+  const trackRef = useRef(null);
 
   const cards = ORDER.map((id) => {
     const Component = COMPONENT_MAP[id];
@@ -86,8 +79,26 @@ const RecruiterV3FirstRow = ({ widgetDataMap, loaders, filters, onFilterChange }
   });
 
   const totalCards = cards.length;
-  const totalTrackWidth =
+  // Sum of the declared slot widths — used only as a fallback before the DOM is measured.
+  const declaredTrackWidth =
     cards.reduce((acc, c) => acc + c.width, 0) + (totalCards - 1) * V3_CARD_GAP;
+
+  // Measure the REAL rendered track + viewport widths. The summed slot widths under-report
+  // when a card (e.g. RecruiterOverviewCardV3) renders wider than its declared slot, which
+  // made maxOffset too small so the last card stayed clipped at the end of scroll. Re-measure
+  // on resize and whenever the cards/data change (post-load sizes differ from skeletons).
+  useEffect(() => {
+    const update = () => {
+      if (viewportRef.current) setVpWidth(viewportRef.current.offsetWidth);
+      if (trackRef.current) setTrackWidth(trackRef.current.scrollWidth);
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [widgetDataMap, loaders]);
+
+  const totalTrackWidth = trackWidth || declaredTrackWidth;
   const maxOffset = Math.max(0, totalTrackWidth - vpWidth);
   const avgCardWidth = totalCards > 0 ? totalTrackWidth / totalCards : V3_CARD_WIDTH;
   const stepSize = avgCardWidth + V3_CARD_GAP;
@@ -107,7 +118,7 @@ const RecruiterV3FirstRow = ({ widgetDataMap, loaders, filters, onFilterChange }
   return (
     <RowContainer>
       <CarouselViewport ref={viewportRef}>
-        <CarouselTrack offset={offset}>
+        <CarouselTrack ref={trackRef} offset={offset}>
           {cards.map(({ id, Component, data, isLoading, width, extraProps }) => (
             <CardSlot key={id} $width={width}>
               {isLoading ? (

@@ -38,12 +38,19 @@ const SCROLL_TOP_OFFSET = 16; // breathing room above the target
  *   const { registerTarget, highlightedId } = useScrollHighlight({ ready: !isLoading });
  *   <HighlightTarget ref={registerTarget(SCROLL_TARGETS.X)} data-highlighted={highlightedId === SCROLL_TARGETS.X || undefined}>
  */
+// Max attempts to find the target node before giving up (target may still be
+// loading when the param arrives). ~ MAX_FIND_ATTEMPTS frames ≈ a few hundred ms.
+const MAX_FIND_ATTEMPTS = 60;
+
 export const useScrollHighlight = ({ ready = true } = {}) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const targetId = searchParams.get(HIGHLIGHT_PARAM);
   const targetsRef = useRef({});
   const [highlightedId, setHighlightedId] = useState(null);
-  const appliedRef = useRef(false);
+  // Track which highlight request we've already handled so a single ?highlight=
+  // value fires once — but a NEW value (or the same target requested again after
+  // the param was cleared) re-arms automatically because handledIdRef !== targetId.
+  const handledIdRef = useRef(null);
 
   const registerTarget = (id) => (node) => {
     if (node) {
@@ -54,38 +61,59 @@ export const useScrollHighlight = ({ ready = true } = {}) => {
   };
 
   useEffect(() => {
-    if (!targetId || !ready || appliedRef.current) return;
-    const node = targetsRef.current[targetId];
-    if (!node) return;
+    // Re-arm on every new highlight request; ignore once we've handled this exact id.
+    if (!targetId || !ready || handledIdRef.current === targetId) return;
 
-    appliedRef.current = true;
-    // Wait one frame so layout settles before measuring.
-    const raf = requestAnimationFrame(() => {
+    let rafId = null;
+    let attempts = 0;
+
+    // Poll across frames until the target node is registered (it may mount after
+    // the param arrives, e.g. data still loading). Only then scroll + clear the
+    // param — so a still-loading widget never misses its highlight.
+    const tryApply = () => {
+      const node = targetsRef.current[targetId];
+      if (!node) {
+        if (attempts++ < MAX_FIND_ATTEMPTS) {
+          rafId = requestAnimationFrame(tryApply);
+        }
+        return;
+      }
+
+      handledIdRef.current = targetId;
+
       const scrollParent = findScrollParent(node);
       const targetRect = node.getBoundingClientRect();
       const parentRect = scrollParent.getBoundingClientRect();
-      // Offset from parent's current scrollTop to the target's top edge.
       const delta = targetRect.top - parentRect.top;
       const nextTop = Math.max(0, scrollParent.scrollTop + delta - SCROLL_TOP_OFFSET);
       scrollParent.scrollTo({ top: nextTop, behavior: "smooth" });
 
       setHighlightedId(targetId);
 
-      // Clear the URL param so a manual refresh doesn't re-highlight.
-      const next = new URLSearchParams(searchParams);
-      next.delete(HIGHLIGHT_PARAM);
-      setSearchParams(next, { replace: true });
-    });
+      // Clear the URL param only AFTER we've found the target and scrolled, so a
+      // not-yet-mounted widget doesn't lose its highlight on first arrival.
+      // Use the FUNCTIONAL updater (not a captured `searchParams` snapshot): the clear
+      // is deferred across frames, and basing it on a stale snapshot would resurrect
+      // params that another effect (e.g. the Orders seed) already stripped meanwhile.
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete(HIGHLIGHT_PARAM);
+          return next;
+        },
+        { replace: true }
+      );
 
-    const timer = setTimeout(() => {
-      setHighlightedId(null);
-    }, HIGHLIGHT_DURATION_MS);
+      // Not captured for cleanup on purpose — we want the highlight to fade even if
+      // the effect re-runs after we strip the param (setSearchParams → re-render).
+      setTimeout(() => setHighlightedId(null), HIGHLIGHT_DURATION_MS);
+    };
+
+    rafId = requestAnimationFrame(tryApply);
 
     return () => {
-      cancelAnimationFrame(raf);
-      // Do NOT clear the timer on cleanup — we want the highlight to fade
-      // even if the effect re-runs (e.g. after we strip the URL param and
-      // setSearchParams triggers a re-render).
+      if (rafId) cancelAnimationFrame(rafId);
+      // The fade timeout is intentionally not cancelled here (see note above).
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [targetId, ready]);

@@ -17,6 +17,7 @@ import {
   EmptyMsg,
 } from "./styles";
 import { buildSparklineOptions, parseKpi } from "./helpers";
+import { computeMetricDelta } from "../../../../metricDelta";
 
 const KpiTrendCard = ({
   data,
@@ -75,32 +76,16 @@ const KpiTrendCard = ({
   );
 
   const diff = useMemo(() => {
-    const { valueRaw, previousRaw } = stat;
-    if (
-      valueRaw === null ||
-      previousRaw === null ||
-      previousRaw === 0 ||
-      !Number.isFinite(valueRaw) ||
-      !Number.isFinite(previousRaw)
-    ) {
-      return null;
-    }
-    const pct = ((valueRaw - previousRaw) / Math.abs(previousRaw)) * 100;
-    const absPct = Math.abs(pct);
-    // Rounded display value; if it rounds to 0 there is effectively no change.
-    const display = absPct < 1 ? absPct.toFixed(1) : Math.round(absPct).toString();
-    const noChange = parseFloat(display) === 0;
-    const isUp = pct > 0;
-    const direction = noChange
-      ? "neutral"
-      : diffType === "reverse"
-        ? isUp
-          ? "bad"
-          : "good"
-        : isUp
-          ? "good"
-          : "bad";
-    return { isUp, direction, display, noChange };
+    // Math + edge cases are shared with the Overview ChangeIndicator (single source of truth).
+    const delta = computeMetricDelta(stat.valueRaw, stat.previousRaw, { diffType });
+    if (!delta) return null;
+    // Analytics presentation uses `display` for the percentage label.
+    return {
+      isUp: delta.isUp,
+      direction: delta.direction,
+      display: delta.percentDisplay,
+      noChange: delta.noChange,
+    };
   }, [stat, diffType]);
 
   const ChangeArrow = diff?.isUp ? ArrowUp : ArrowDown;

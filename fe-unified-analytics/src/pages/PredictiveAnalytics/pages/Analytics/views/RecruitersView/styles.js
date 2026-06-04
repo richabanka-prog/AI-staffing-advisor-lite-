@@ -9,7 +9,7 @@ export const ViewWrapper = styled.div`
   height: 100%;
   overflow-y: auto;
   scrollbar-width: thin;
-  padding-bottom: 108px;
+  padding-bottom: 124px;
 `;
 
 export const RowFlex = styled.div`

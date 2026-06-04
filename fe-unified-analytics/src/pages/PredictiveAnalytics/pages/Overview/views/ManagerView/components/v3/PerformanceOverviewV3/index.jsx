@@ -125,7 +125,7 @@ const PerformanceOverviewV3 = ({ data }) => {
   ];
 
   const formatValue = (value) => {
-    if (value === null || value === undefined) return "—";
+    if (value === null || value === undefined) return "0";
     if (typeof value === "number") {
       return Number.isInteger(value) ? value.toString() : value.toFixed(1);
     }

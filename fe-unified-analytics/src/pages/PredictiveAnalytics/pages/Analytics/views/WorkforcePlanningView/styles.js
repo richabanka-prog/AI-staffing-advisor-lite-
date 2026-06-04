@@ -8,7 +8,7 @@ export const ViewWrapper = styled.div`
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
-  padding-bottom: 84px;
+  padding-bottom: 132px;
   font-family: "SF Pro Text", "San Francisco", sans-serif;
 `;
 

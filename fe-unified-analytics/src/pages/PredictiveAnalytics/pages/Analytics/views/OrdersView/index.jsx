@@ -26,6 +26,7 @@ import { useScrollHighlight } from "../../../../../../utils/useScrollHighlight";
 import Loader from "../../../../../../components/common/Loader";
 import WidgetLoader from "../../../../../../components/common/WidgetLoader";
 import WidgetSkeleton from "../../../../../../components/common/WidgetSkeleton";
+import Datepicker from "../../../../../../components/common/Datepicker";
 import SourceAndFunnelWidget from "../../../../../../widgets/PredictiveAnalytics/analytics/SourceAndFunnel";
 
 import { buildPayload, getOrderedWidgets, getWidgetConfigBasedOnDate } from "../../helpers";
@@ -48,6 +49,7 @@ import KpiTrendCard from "../../components/KpiTrendCard";
 import AddFiltersButton from "../../components/AddFiltersButton";
 import LocalFilterChips from "../../components/AddFiltersButton/LocalFilterChips";
 import { getFilterSections } from "../../components/AddFiltersButton/configs";
+import { translateIdFilters } from "../RecruitersView/helpers";
 import ManagerAndTeamCard from "./components/ManagerAndTeamCard";
 
 // Map Row-0 widget ids → KpiTrendCard props (icon, color, value/date keys, format).
@@ -66,7 +68,7 @@ const KPI_OVERRIDES = [
   },
   {
     prefix: "predictive_analytics_risky_positions",
-    title: "Total risky positions",
+    title: "Total risky orders",
     icon: <TriangleAlert size={18} />,
     iconColor: "#D32F2F",
     valueKey: ["Risky Positions", "risky_positions"],
@@ -117,7 +119,7 @@ const FUNNEL_TITLE_FOR_RECRUITERS = "Hiring Funnel for Recruiters";
 // Evergreen KPI definitions for the 2 synthetic Hiring/Sourcing tiles. They reuse
 // KpiTrendCard with the same overall* keys as the canonical "Total active orders" tile.
 const HIRING_KPI = {
-  title: "Total Hiring Orders",
+  title: "Total hiring orders",
   icon: <Briefcase size={18} />,
   iconColor: "#388E3C",
   valueKey: ["Total Active Jobs", "total_active_jobs"],
@@ -127,7 +129,7 @@ const HIRING_KPI = {
   aggregation: "latest",
 };
 const SOURCING_KPI = {
-  title: "Total Sourcing Orders",
+  title: "Total sourcing orders",
   icon: <Briefcase size={18} />,
   iconColor: "#3D5AFE",
   valueKey: ["Total Active Jobs", "total_active_jobs"],
@@ -269,6 +271,8 @@ const OrdersView = ({
   localFilters,
   selectedDate,
   clientDateRange,
+  dateRange,
+  onDateChange,
   handleFilterChange,
   selectedPersonaType,
   selectedPersona,
@@ -378,7 +382,10 @@ const OrdersView = ({
       upToDateParam,
       useOldNewTable,
       weekStartDay: String(weekStart),
-      ...localFilters,
+      // Translate the local managerIdFilter/recruiterIdFilter into the BE keys managerId/recruiterId
+      // before they reach the BreakdownTable (which reads combinedFilters). Orders has no scatter,
+      // so this always translates; riskGroupLabel / breakdownBy* / dimension chips pass through.
+      ...translateIdFilters(localFilters),
       ...combined,
       ...personaFilters,
     };
@@ -597,7 +604,7 @@ const OrdersView = ({
       );
     }
     return (
-      <div style={{ flex: 1, minWidth: 0 }} key={widget.widgetId}>
+      <div style={{ minWidth: 240 }} key={widget.widgetId}>
         <KpiTrendCard
           data={widgetDataMap[widget.widgetId]}
           isLoading={!!loaders[widget.widgetId]}
@@ -619,26 +626,48 @@ const OrdersView = ({
   return (
     <AnalyticsContainer>
       <ContentContainer>
-        {filterSections?.length ? (
+        {/* Local-filter row: AddFilters + chips on the left, Date Range Selector on the right.
+            The date selector lives here (Orders sub-tab only), not in the global filters row. */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 8,
+          }}
+        >
           <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-            <AddFiltersButton
-              sections={filterSections}
-              value={localFilters || {}}
-              suggestions={suggestions}
-              managers={managers}
-              recruiters={recruiters}
-              onFilterChange={handleFilterChange}
-            />
-            <LocalFilterChips
-              sections={filterSections}
-              value={localFilters || {}}
-              suggestions={suggestions}
-              managers={managers}
-              recruiters={recruiters}
-              onFilterChange={handleFilterChange}
-            />
+            {filterSections?.length ? (
+              <>
+                <AddFiltersButton
+                  sections={filterSections}
+                  value={localFilters || {}}
+                  suggestions={suggestions}
+                  managers={managers}
+                  recruiters={recruiters}
+                  onFilterChange={handleFilterChange}
+                />
+                <LocalFilterChips
+                  sections={filterSections}
+                  value={localFilters || {}}
+                  suggestions={suggestions}
+                  managers={managers}
+                  recruiters={recruiters}
+                  onFilterChange={handleFilterChange}
+                />
+              </>
+            ) : null}
           </div>
-        ) : null}
+          <Datepicker
+            selected={selectedDate}
+            className="Predictive__Datepicker"
+            showLatestOption={true}
+            minDate={parseDateToCurrentTimezone(dateRange?.[0])}
+            maxDate={parseDateToCurrentTimezone(dateRange?.[1])}
+            onChange={onDateChange}
+          />
+        </div>
         {!isLoading && !!widgets?.length && (
           <>
             {/* Row 0 — horizontally scrollable: ManagerAndTeamCard (Recruiter only) +

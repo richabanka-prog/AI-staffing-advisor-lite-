@@ -90,25 +90,49 @@ export const ChartContainer = styled.div`
   overflow-y: auto;
 `;
 
+// Static value/percent scale pinned below the scrolling chart so the axis is always
+// visible (the chart's own axis would only show after scrolling to the bottom). Left
+// padding matches the chart's category-label gutter so ticks align with the plot area.
+export const AxisStrip = styled.div`
+  display: flex;
+  justify-content: space-between;
+  padding-left: ${({ $gutter }) => $gutter || 120}px;
+  padding-right: 8px;
+  margin-top: 2px;
+`;
+
+export const AxisTick = styled.span`
+  font-family: "San Francisco", sans-serif;
+  font-size: 11px;
+  color: #718096;
+`;
+
 export const Footer = styled.div`
   display: flex;
+  flex-direction: column;
   justify-content: flex-start;
-  align-items: center;
+  align-items: start;
+  gap: 8px;
   padding-top: 4px;
 `;
 
-export const GradientLegend = styled.div`
-  background: linear-gradient(
-    90deg,
-    #e8eaf6 0%,
-    #c5cae9 25%,
-    #9fa8da 50%,
-    #7986cb 75%,
-    #5c6bc0 100%
-  );
+// Risk legend: label text + 5 discrete indigo swatches (light → dark) instead of a single
+// gradient bar, matching the Figma reference.
+export const LegendLabel = styled.span`
   color: #1a202c;
   font-size: 12px;
   font-weight: 500;
-  border-radius: 4px;
-  padding: 6px 14px;
+`;
+
+export const LegendSwatches = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+`;
+
+export const LegendSwatch = styled.span`
+  width: 28px;
+  height: 12px;
+  border-radius: 2px;
+  background: ${({ $color }) => $color};
 `;

@@ -4,7 +4,8 @@ import { SubheaderContainer } from "../../components/common/Subheader/styles";
 
 export const PredictiveAnalyticsContainer = styled.div`
   width: 100%;
-  height: calc(100vh - 110px);
+  height: 100vh;
+  scroll-y: auto;
   padding: 2rem;
   padding-bottom: 0;
   display: flex;

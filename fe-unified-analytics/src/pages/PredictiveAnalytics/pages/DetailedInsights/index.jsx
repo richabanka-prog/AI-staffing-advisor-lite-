@@ -52,7 +52,7 @@ import {
 import Loader from "../../../../components/common/Loader";
 import WidgetLoader from "../../../../components/common/WidgetLoader";
 import Mixpanel from "../../../../services/MixPanel";
-import { Box, Button, Collapse, Divider, Skeleton, Tooltip, Typography } from "@mui/material";
+import { Box, Button, Collapse, Divider, Skeleton, Typography } from "@mui/material";
 import {
   FocusAreaItem,
   FocusAreasList,
@@ -1427,24 +1427,7 @@ const DetailedInsights = ({
                           <Typography variant="body1Regular" color="text.main">
                             {assignedRecruiter.email.toLowerCase()}
                           </Typography>
-                          <Tooltip
-                            title={isEmailCopied ? "Copied!" : "Copy email"}
-                            arrow
-                            componentsProps={{
-                              tooltip: {
-                                sx: {
-                                  backgroundColor: "#FFFFFF",
-                                  color: "text.main",
-                                  border: "1px solid #E2E8F0",
-                                  fontSize: "12px",
-                                  "& .MuiTooltip-arrow": {
-                                    color: "#FFFFFF",
-                                    "&::before": { border: "1px solid #E2E8F0" },
-                                  },
-                                },
-                              },
-                            }}
-                          >
+                          <LightTooltip title={isEmailCopied ? "Copied!" : "Copy email"} arrow>
                             <Box
                               component="span"
                               sx={{
@@ -1462,7 +1445,7 @@ const DetailedInsights = ({
                             >
                               <Icon name="copy" style={{ fontSize: 14 }} />
                             </Box>
-                          </Tooltip>
+                          </LightTooltip>
                         </Box>
                       )}
                     </Box>
@@ -1660,24 +1643,7 @@ const DetailedInsights = ({
                         <Typography variant="body1Regular" color="text.main">
                           {assignedRecruiter.email.toLowerCase()}
                         </Typography>
-                        <Tooltip
-                          title={isEmailCopied ? "Copied!" : "Copy email"}
-                          arrow
-                          componentsProps={{
-                            tooltip: {
-                              sx: {
-                                backgroundColor: "#FFFFFF",
-                                color: "text.main",
-                                border: "1px solid #E2E8F0",
-                                fontSize: "12px",
-                                "& .MuiTooltip-arrow": {
-                                  color: "#FFFFFF",
-                                  "&::before": { border: "1px solid #E2E8F0" },
-                                },
-                              },
-                            },
-                          }}
-                        >
+                        <LightTooltip title={isEmailCopied ? "Copied!" : "Copy email"} arrow>
                           <Box
                             component="span"
                             sx={{
@@ -1695,7 +1661,7 @@ const DetailedInsights = ({
                           >
                             <Icon name="copy" style={{ fontSize: 14 }} />
                           </Box>
-                        </Tooltip>
+                        </LightTooltip>
                       </Box>
                     )}
                   </Box>

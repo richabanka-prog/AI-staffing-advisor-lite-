@@ -3,17 +3,29 @@ import OrderPerformanceBreakdownWidget from "../../views/ManagerView/components/
 
 const WIDGET_IDENTIFIER = "predictive_analytics_manager_order_breakdowns";
 
+// Widget dimension token → BE `breakdownBy` value. The widget keeps the stable
+// internal tokens (client/category/costCenter) — they double as the redirect
+// `dimensionKey` in buildOrdersTabUrlFromBreakdownSegment — so the BE-contract
+// naming is confined to this boundary (mirrors hiringFunnelRecruiterId → recruiter
+// in ManagerHiringFunnel.js).
+const BREAKDOWN_BY_API = {
+  client: "client",
+  category: "job_category",
+  costCenter: "cost_center",
+};
+
 const ADDITIONAL_FILTERS = [
   { globalKey: "managerId", localKey: "managerId" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
-  { globalKey: "orderBreakdownDimension", localKey: "breakdownBy" },
-  // The widget previously sent only `breakdownBy` (dimension); the BE also requires the
-  // metric ("breakdown value"), and omitting it produced a 400. The widget now writes its
-  // selected metric to `orderBreakdownValue`; map it to the BE `breakdownValueParam` key.
-  // TODO(BE): confirm the exact key name (`breakdownValueParam`) and accepted metric values
-  // against the failing request — adjust localKey / widget metric tokens if they differ.
-  { globalKey: "orderBreakdownValue", localKey: "breakdownValueParam" },
+  { globalKey: "orderBreakdownDimension", localKey: "breakdown_by" },
+  // NOTE: the metric (Risk / Time to fill / Fill probability) is NOT sent to the BE.
+  // One response already carries high_risk_*, avg_ttf and avg_fill_probability per row,
+  // so the widget switches metric views purely client-side — no refetch.
 ];
+
+// Map a dimension/breakdown_by value to its BE token; pass everything else through.
+const mapAdditionalValue = (localKey, value) =>
+  localKey === "breakdown_by" ? (BREAKDOWN_BY_API[value] ?? value) : value;
 
 export const buildQueryKey = ({ filters }) => {
   const keys = [...Object.values(GLOBAL_FILTER_KEYS)];
@@ -24,7 +36,7 @@ export const buildQueryKey = ({ filters }) => {
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey];
+      filterMap[item.localKey] = mapAdditionalValue(item.localKey, filters[item.globalKey]);
     }
   });
 
@@ -40,7 +52,7 @@ export const buildPayload = ({ filters }) => {
 
   ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey];
+      filterMap[item.localKey] = mapAdditionalValue(item.localKey, filters[item.globalKey]);
     }
   });
 

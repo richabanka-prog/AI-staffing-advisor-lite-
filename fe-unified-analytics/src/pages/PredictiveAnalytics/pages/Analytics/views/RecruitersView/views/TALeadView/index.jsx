@@ -16,7 +16,7 @@ import AllRecruitersInTeamTable from "../../components/AllRecruitersInTeamTable"
 import { HighlightTarget } from "../../../../styles";
 import { SCROLL_TARGETS } from "../../../../scrollTargets";
 import {
-  LOCAL_FILTER_PARAMS,
+  ANALYTICS_RECRUITERS_PARAMS,
   buildRecruitersTabUrl,
 } from "../../../../../Overview/redirectHelpers";
 
@@ -83,16 +83,24 @@ const TALeadView = ({
   useEffect(() => {
     if (seedAppliedRef.current) return;
     const incoming = {};
-    Object.entries(LOCAL_FILTER_PARAMS).forEach(([stateKey, paramKey]) => {
+    Object.entries(ANALYTICS_RECRUITERS_PARAMS).forEach(([stateKey, paramKey]) => {
       const v = searchParams.get(paramKey);
       if (v) incoming[stateKey] = v;
     });
     if (Object.keys(incoming).length) {
       setLocalFilters((prev) => ({ ...prev, ...incoming }));
-      const cleaned = new URLSearchParams(searchParams);
-      Object.values(LOCAL_FILTER_PARAMS).forEach((k) => cleaned.delete(k));
-      setSearchParams(cleaned, { replace: true });
     }
+    // Clear-on-consume: ALWAYS strip this sub-tab's params on first mount (even when none were
+    // present) so a redirect can never leave Recruiters params in the URL. Functional updater so
+    // it commutes with the concurrent ?highlight= clear (each deletes only its own keys).
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        Object.values(ANALYTICS_RECRUITERS_PARAMS).forEach((k) => next.delete(k));
+        return next;
+      },
+      { replace: true }
+    );
     seedAppliedRef.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -289,6 +297,7 @@ const TALeadView = ({
           <RecruiterBandwidthDistribution
             data={byId[WIDGET_IDS.RECRUITER_BANDWIDTH_DISTRIBUTION]}
             isLoading={loaders[WIDGET_IDS.RECRUITER_BANDWIDTH_DISTRIBUTION]}
+            subtitle="See how recruiter bandwidth is spread across all teams."
             showManagersDropdown
             managers={managers}
             selectedManagerId={bandwidthManagerId}

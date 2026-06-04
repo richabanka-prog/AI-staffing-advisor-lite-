@@ -1,9 +1,25 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
 
 export const TitleRow = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
+`;
+
+// Shimmer placeholder shown in each stat value while data is loading (instead of "N/A").
+const shimmer = keyframes`
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+`;
+
+export const StatValueShimmer = styled.span`
+  display: inline-block;
+  width: 48px;
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #edf0f5 25%, #f7f9fc 50%, #edf0f5 75%);
+  background-size: 400px 100%;
+  animation: ${shimmer} 1.2s ease-in-out infinite;
 `;
 
 export const Dropdown = styled.select`
@@ -32,13 +48,6 @@ export const StatBlock = styled.div`
 export const StatLabel = styled.span`
   font-size: 11px;
   color: #718096;
-  font-family: "SF Pro Text", sans-serif;
-`;
-
-export const StatValue = styled.span`
-  font-size: 16px;
-  font-weight: 600;
-  color: #1a202c;
   font-family: "SF Pro Text", sans-serif;
 `;
 

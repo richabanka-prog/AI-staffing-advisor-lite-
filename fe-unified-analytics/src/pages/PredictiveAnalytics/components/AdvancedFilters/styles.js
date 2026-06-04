@@ -24,12 +24,26 @@ export const AdvancedFilterContainer = styled.div`
     text-transform: capitalize;
   }
 
+  /* Chip value is title-cased in JS (titleCaseChipValue) to match the dropdown; this keeps
+     the dropdown-side capitalize for the option list. */
   ${Text} {
     text-transform: capitalize;
   }
 
+  /* Chip hover tooltip (shared dark Tooltip's Box) — restyle to the white look used across
+     PA, scoped here so other products keep the default dark tooltip. The arrow color comes
+     from an inline --arrowColor on the Box (defaults to dark), so override the arrow's
+     border-color directly for the bottom placement the chip uses. */
   ${Box} {
     text-transform: capitalize;
+    background-color: #ffffff;
+    color: #3d4759;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0px 4px 12px rgba(15, 23, 42, 0.1);
+
+    &.box-bottom::after {
+      border-color: transparent transparent #ffffff transparent;
+    }
   }
 `;
 export const FilterContainer = styled.div`

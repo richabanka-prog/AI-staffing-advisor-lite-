@@ -1,12 +1,11 @@
 import React, { useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import { Tooltip, tooltipClasses } from "@mui/material";
-import { styled as muiStyled } from "@mui/material/styles";
+import { Typography } from "@mui/material";
 
 import { CardContainer, CardHeader, CardTitle, ChevronButton, EmptyState } from "../shared/styles";
 import InfoTooltip from "../shared/InfoTooltip";
-import { Typography } from "@mui/material";
+import LightTooltip from "../../../../../../../components/LightTooltip";
 
 import { buildOrdersTabUrl } from "../../../../../redirectHelpers";
 import { SCROLL_TARGETS } from "../../../../../../Analytics/scrollTargets";
@@ -70,28 +69,14 @@ const normalizeRiskKey = (raw) => {
   return matched ? matched[0] : null;
 };
 
-const SegmentTooltip = muiStyled(({ className, ...props }) => (
-  <Tooltip {...props} arrow classes={{ popper: className }} placement="top" />
-))(() => ({
-  [`& .${tooltipClasses.tooltip}`]: {
-    backgroundColor: "#ffffff",
-    color: "#1a202c",
-    border: "1px solid #e2e8f0",
-    borderRadius: "8px",
-    padding: "12px 14px",
-    fontSize: "12px",
-    lineHeight: 1.6,
-    fontFamily: '"San Francisco", sans-serif',
-    boxShadow: "0 8px 24px rgba(15, 23, 42, 0.12)",
-    minWidth: 200,
-  },
-  [`& .${tooltipClasses.arrow}`]: {
-    color: "#ffffff",
-    "&::before": {
-      border: "1px solid #e2e8f0",
-    },
-  },
-}));
+// Rich segment tooltip uses the shared LightTooltip with a wider, padded body for the
+// multi-line SegmentTooltipBody content.
+const SEGMENT_TOOLTIP_SX = {
+  padding: "12px 14px",
+  lineHeight: 1.6,
+  minWidth: 200,
+  color: "#1a202c",
+};
 
 const SegmentTooltipBody = ({ group }) => {
   const pct = ((group.risk_group_pct || 0) * 100).toFixed(0);
@@ -256,13 +241,18 @@ const OrdersOverviewV3 = ({
         <BarTrack>
           {groups.map((g) =>
             g._hasPct ? (
-              <SegmentTooltip key={g.risk_group_label} title={<SegmentTooltipBody group={g} />}>
+              <LightTooltip
+                key={g.risk_group_label}
+                title={<SegmentTooltipBody group={g} />}
+                placement="top"
+                sx={SEGMENT_TOOLTIP_SX}
+              >
                 <BarSegment
                   $color={RISK_COLORS[g.risk_group_label]}
                   $flex={g._normalizedPct}
                   onClick={() => handleRedirectToAnalytics(g.risk_group_label)}
                 />
-              </SegmentTooltip>
+              </LightTooltip>
             ) : null
           )}
         </BarTrack>

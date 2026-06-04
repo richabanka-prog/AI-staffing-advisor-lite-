@@ -3,6 +3,8 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { buildOrdersTabUrl } from "../../../../pages/PredictiveAnalytics/pages/Overview/redirectHelpers";
 
+import { Typography } from "@mui/material";
+
 import {
   RegionHealthDistributionContainer,
   Body,
@@ -11,7 +13,8 @@ import {
   AnalyticsLink,
   ChartContainer,
   Footer,
-  Legend,
+  LegendSwatches,
+  LegendSwatch,
 } from "./styles";
 
 import Chart from "../../../../components/common/Chart";
@@ -24,6 +27,9 @@ import {
   FILL_PROBABILITY_LABEL_MAP,
 } from "../../../../pages/PredictiveAnalytics/constants";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
+
+// 5-step indigo scale (light → dark) for the discrete risk legend swatches.
+const LEGEND_COLORS = ["#E8EAF6", "#C5CAE9", "#9FA8DA", "#7986CB", "#5C6BC0"];
 
 // Helper function to get proper label from either risk or probability maps
 const getLabel = (value) => {
@@ -184,7 +190,14 @@ const RegionHealthDistribution = ({
         {!chartOptions && !data?.length && <EmptyStateWithSVG />}
         {!!chartOptions && (
           <Footer>
-            <Legend>{`${getLabel(selectedMetric.order.at(-1))} to ${getLabel(selectedMetric.order.at(0))} ->`}</Legend>
+            <Typography variant="body2Regular" color="text.darker">
+              {`${getLabel(selectedMetric.order.at(0))} to ${getLabel(selectedMetric.order.at(-1))}`}
+            </Typography>
+            <LegendSwatches>
+              {LEGEND_COLORS.map((c) => (
+                <LegendSwatch key={c} $color={c} />
+              ))}
+            </LegendSwatches>
           </Footer>
         )}
       </Body>
