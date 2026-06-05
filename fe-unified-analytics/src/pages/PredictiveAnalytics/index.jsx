@@ -317,7 +317,28 @@ const PredictiveAnalytics = () => {
     setSelectedPersona(persona);
     setPersonaLabel(PERSONA_LABEL_MAP[personaType] || "Leadership View");
 
-    // Add any additional logic needed when persona changes
+    // Changing the persona (TA Lead <-> Manager <-> Recruiter, or Manager 1 -> Manager 2,
+    // Recruiter 1 -> Recruiter 2) invalidates every previously selected filter — a recruiter
+    // chosen under Manager 1 doesn't exist under Manager 2, an advanced-filter value picked for
+    // one persona has no meaning for another, etc. Reset the filter state THIS component owns
+    // (the advanced-filter chip bar + the Insights chips/selectedView).
+    //
+    // The PER-VIEW localFilters (the Orders "+ Add filters" client/riskGroupLabel, the Overview
+    // Hiring-Funnel recruiter selector, etc.) live inside the persona views, NOT here. Those are
+    // cleared by REMOUNTING the whole subtree: <Overview> and <Analytics> carry a
+    // `key={`${selectedPersonaType}|${selectedPersona?.id}`}`, so a persona change recreates them
+    // with default localFilters. (Resetting them from here is impossible — the parent doesn't own
+    // that state — which is why an earlier per-component reset attempt failed.)
+    //
+    // NOTE: do NOT call setSearchParams here. It triggers a router navigation that re-renders the
+    // PersonaSelectionDropdown mid-click and stops its own setIsOpen(false) from closing the menu
+    // after a selection. Stripping stale analytics*Local* params is unnecessary anyway — every
+    // Analytics sub-tab seeds those params only once on mount (seedAppliedRef), so a mid-session
+    // persona change never re-reads them; the next plain tab nav strips them (§11.7).
+    setLocalFilters(null);
+    setAnalyticsAdvancedFilters([]);
+    setInsightsAdvancedFilters([]);
+    toggleSelectedView(null);
   };
 
   useEffect(() => {
@@ -553,6 +574,13 @@ const PredictiveAnalytics = () => {
                     path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER}
                     element={
                       <Overview
+                        // Remount the whole persona-scoped subtree on ANY persona change (type OR
+                        // identity, e.g. Manager 1 -> Manager 2). A fresh mount gives the child views
+                        // default localFilters, so a filter applied under the old persona can't ride
+                        // into the new persona's payload (the stale value used to survive in the per-
+                        // view localFilters and keep affecting the displayed data even after the chip
+                        // disappeared). See PREDICTIVE_ANALYTICS_V3_CONTEXT.md §10.2 / §5 #11.
+                        key={`${selectedPersonaType}|${selectedPersona?.id ?? ""}`}
                         selectedPersonaType={selectedPersonaType}
                         selectedPersona={selectedPersona}
                         recruiters={recruiters}
@@ -619,6 +647,11 @@ const PredictiveAnalytics = () => {
                     path={`${PREDICTIVE_ANALYTICS_ANALYTICS_ROUTE_IDENTIFIER}/*`}
                     element={
                       <Analytics
+                        // Remount on ANY persona change so the Analytics sub-tabs (Orders/Recruiters/
+                        // WFP) start from default localFilters — a "+ Add filters" selection (e.g.
+                        // client / riskGroupLabel) applied under the old persona must not keep
+                        // shipping in the new persona's widget payloads. See §10.2 / §5 #11.
+                        key={`${selectedPersonaType}|${selectedPersona?.id ?? ""}`}
                         // filters={localFilters}
                         advancedFilters={analyticsAdvancedFilters}
                         selectedPersonaType={selectedPersonaType}

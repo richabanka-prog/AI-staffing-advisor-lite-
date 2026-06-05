@@ -35,6 +35,10 @@ const ManagerView = ({ selectedPersona, selectedPersonaType, advancedFilters }) 
   const [searchParams, setSearchParams] = useSearchParams();
   const [localFilters, setLocalFilters] = useState({});
 
+  // A persona change (incl. Manager 1 -> Manager 2) remounts the Analytics subtree via the `key` on
+  // <Analytics> (PredictiveAnalytics/index.jsx), so this view restarts with localFilters = {} and no
+  // stale dropdown selection rides into the new persona's payload. No reset hook needed.
+
   const handleFilterChange = useCallback(({ field, value }) => {
     setLocalFilters((prev) => {
       if (value === null || value === undefined || value === "") {

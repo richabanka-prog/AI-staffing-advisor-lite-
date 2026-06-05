@@ -110,6 +110,10 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
 
   const [localFilters, setLocalFilters] = useState(null);
 
+  // A persona change (incl. Recruiter 1 -> Recruiter 2) remounts this view via the `key` on
+  // <Overview> (PredictiveAnalytics/index.jsx), so localFilters restarts at null and no stale
+  // widget-level dropdown selection can ride into the new recruiter's payload. No reset hook needed.
+
   const {
     data: { data: { recruiterDashboard = [] } = {} } = {},
     isPending: isWidgetsForDashboardLoading,

@@ -55,7 +55,7 @@ const PAGE_SIZE_OPTIONS = [5, 10, 20, 50];
 const BANDWIDTH_OPTIONS = [
   // "All bandwidth" has a null id so the request-filter guard (bandwidth?.id) omits the
   // `bandwidth` key from the payload → default, unfiltered table response.
-  { id: null, value: "All bandwidth" },
+  { id: null, value: "All bandwidths" },
   { id: "optimal", value: "Optimal" },
   { id: "stretched", value: "Stretched" },
   { id: "underutilized", value: "Underutilized" },
@@ -229,7 +229,6 @@ const AllRecruitersInTeamTable = ({ widgetId, filters, selectedPersonaType, enab
       <Header>
         <HeaderLeft>
           <Title>All recruiters in the team</Title>
-          <Subtitle>A detailed overview of orders under risk</Subtitle>
         </HeaderLeft>
       </Header>
 

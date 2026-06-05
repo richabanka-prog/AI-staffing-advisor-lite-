@@ -394,7 +394,7 @@ export const getColumnsFromSelections = ({
       if (col.name === "Order purpose") {
         const row = cell.row.original;
         const rawPurpose = row["order_purpose"];
-        const isEvergreen = String(row["is_evergreen"]).toLowerCase() === "yes";
+        const isEvergreen = String(row["is_evergreen (Yes / No)"]).toLowerCase() === "yes";
         const purposeLabel = rawPurpose
           ? String(rawPurpose).charAt(0).toUpperCase() + String(rawPurpose).slice(1).toLowerCase()
           : null;

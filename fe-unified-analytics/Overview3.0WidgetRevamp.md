@@ -467,7 +467,8 @@ const RISK_COLORS = {
 
 **Tooltip (Figma format):** `{Category}` / `▣ {Risk Label} Orders {count}({pct}%)` — white bg, San Francisco font, 12px.
 
-**Footer legend:** gradient pill "Very Low Risk to High Risk Orders(%)" with the indigo gradient.
+**Footer legend:** 5 discrete indigo swatches rendered **dark→light** (`[...LEGEND_COLORS].reverse()`) with text
+"Very High Risk to Very Low Risk Orders(%)" (reversed 2026-06-05). Legend-only — chart colors come from `RISK_HIGH`/`RISK_OTHER`.
 
 **Click on segment:** `console.log("redirect to analytics page with filter", { source, dimension, category, riskLabel })`.
 
@@ -510,7 +511,7 @@ const horizontalFunnelConfig = {
 
 **Header CTA added:** "Recruiter analytics →" link (lucide `<ArrowRight>`, `#303F9F`) inside `<HeaderRight>` block. Click → `console.log("redirect to analytics page", { source: "recruiter-capacity" })`.
 
-**External-link column added:** new `<ActionsColumn>` after the Bandwidth column. Each row renders a square `<ExternalLinkButton>` (lucide `<ExternalLink>` `#303F9F`, `bg #F4F5FB`).
+**External-link column added:** new `<ActionsColumn>` after the Bandwidth column. Each row renders a square `<ExternalLinkButton>` (lucide `<ExternalLink>` `#303F9F`, `bg #F4F5FB`), wrapped in the shared `LightTooltip` titled **"Order analytics"** (top, arrow) (2026-06-05).
 
 **Row alignment fix (critical):** `<ActionsCell>` and `<ActionsHeader>` use exact `height: 48px` (NOT `min-height`) with `box-sizing: border-box` so the 28px button + padding doesn't push cells to 52px and accumulate misalignment row-by-row.
 

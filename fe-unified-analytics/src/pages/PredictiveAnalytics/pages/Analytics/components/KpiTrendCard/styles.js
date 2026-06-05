@@ -53,6 +53,16 @@ export const Value = styled.div`
   line-height: 1.2;
 `;
 
+// Unit label (e.g. "days") shown after the value — same typography as the value.
+export const ValueUnit = styled.span`
+  margin-left: 4px;
+  font-family: "SF Pro Text", "San Francisco", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1a202c;
+  line-height: 1.2;
+`;
+
 export const ChangeRow = styled.div`
   display: flex;
   align-items: center;

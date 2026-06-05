@@ -10,6 +10,7 @@ import {
   IconWrapper,
   Title,
   Value,
+  ValueUnit,
   ChangeRow,
   BenchmarkLine,
   BenchmarkValue,
@@ -37,6 +38,8 @@ const KpiTrendCard = ({
   format = "number",
   aggregation = "latest",
   diffType = "normal",
+  // Optional unit shown after the value (e.g. "days" for Average time to fill).
+  unit = "",
 }) => {
   const stat = useMemo(
     () =>
@@ -106,7 +109,10 @@ const KpiTrendCard = ({
         <WidgetLoader style={{ flex: 1, minHeight: 80 }} />
       ) : hasData ? (
         <>
-          <Value>{stat.value}</Value>
+          <Value>
+            {stat.value}
+            {unit ? <ValueUnit>{unit}</ValueUnit> : null}
+          </Value>
           {!hideDiff && diff ? (
             <ChangeRow $direction={diff.direction}>
               {diff.noChange ? (

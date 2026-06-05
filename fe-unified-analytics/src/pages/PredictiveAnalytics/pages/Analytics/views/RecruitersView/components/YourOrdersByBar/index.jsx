@@ -29,7 +29,16 @@ const buildOptions = ({ rows }) => {
     xAxis: {
       categories: sorted.map((s) => s.name),
       lineColor: "#E2E8F0",
-      labels: { style: { color: "#475569", fontSize: "12px", fontFamily: "SF Pro Text" } },
+      // body1Regular: SF Pro Text, 400, 14px / 20px line-height, color #718096.
+      labels: {
+        style: {
+          color: "#718096",
+          fontFamily: "SF Pro Text",
+          fontWeight: "400",
+          fontSize: "14px",
+          lineHeight: "20px",
+        },
+      },
     },
     yAxis: {
       min: 0,
@@ -40,7 +49,7 @@ const buildOptions = ({ rows }) => {
     tooltip: {
       useHTML: true,
       formatter: function () {
-        return `<div style="font-family:SF Pro Text;font-size:12px;"><b>${this.x}</b><br/>Orders: ${this.y}</div>`;
+        return `<div style="font-family:SF Pro;font-size:12px;"><b>${this.x}</b><br/>Orders: ${this.y}</div>`;
       },
     },
     plotOptions: {

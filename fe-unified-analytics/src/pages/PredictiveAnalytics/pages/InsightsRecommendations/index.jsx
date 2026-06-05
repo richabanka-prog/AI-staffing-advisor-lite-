@@ -594,13 +594,22 @@ const InsightsRecommendations = ({
     }
   }, [insights, selectedPersonaType]);
 
-  const prevPersonaRef = useRef(selectedPersonaType);
+  // Reset every Insights filter when the persona changes — keyed on persona TYPE *and* identity
+  // so Manager 1 -> Manager 2 (same type) resets too, not just TA Lead <-> Manager <-> Recruiter.
+  // Clears the advanced-filter chips plus the persona-agnostic UI selections (tag tab, focus-area
+  // chips, immediate-actions toggle, pagination) so a persona switch lands on a clean slate.
+  const prevPersonaKeyRef = useRef(`${selectedPersonaType || ""}|${selectedPersona?.id || ""}`);
   useEffect(() => {
-    if (prevPersonaRef.current !== selectedPersonaType) {
-      prevPersonaRef.current = selectedPersonaType;
+    const personaKey = `${selectedPersonaType || ""}|${selectedPersona?.id || ""}`;
+    if (prevPersonaKeyRef.current !== personaKey) {
+      prevPersonaKeyRef.current = personaKey;
       onAdvancedFiltersChange([]);
+      setSelectedTab("All");
+      setSelectedFocusAreas([]);
+      setImmediateActionsOnly(false);
+      setCurrentPage(1);
     }
-  }, [selectedPersonaType, onAdvancedFiltersChange]);
+  }, [selectedPersonaType, selectedPersona?.id, onAdvancedFiltersChange]);
 
   useEffect(() => {
     const doesTabExist = tabs.find((tab) => tab.key === selectedTab);

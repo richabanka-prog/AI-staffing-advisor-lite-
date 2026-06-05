@@ -193,10 +193,10 @@ const JobHealthDistribution = ({ data, config, filters, onFilterChange, onGlobal
         {!!chartOptions && (
           <Footer>
             <Typography variant="body2Regular" color="text.darker">
-              {`${getLabel(selectedMetric.order.at(0))} to ${getLabel(selectedMetric.order.at(-1))}`}
+              {`${getLabel(selectedMetric.order.at(-1))} to ${getLabel(selectedMetric.order.at(0))}`}
             </Typography>
             <LegendSwatches>
-              {LEGEND_COLORS.map((c) => (
+              {[...LEGEND_COLORS].reverse().map((c) => (
                 <LegendSwatch key={c} $color={c} />
               ))}
             </LegendSwatches>

@@ -1,4 +1,10 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
+
+// Left-to-right shimmer sweep for skeleton loaders.
+const shimmer = keyframes`
+  0% { background-position: -468px 0; }
+  100% { background-position: 468px 0; }
+`;
 
 export const ViewWrapper = styled.div`
   display: flex;
@@ -207,6 +213,32 @@ export const ApplyButton = styled.button`
   }
 `;
 
+// Shown beside "Apply change" once a what-if change has been applied. White CTA,
+// body1Medium (14/500), #3D4759 — resets the page to its default (pre-apply) state.
+export const RestoreButton = styled.button`
+  background: #ffffff;
+  color: #3d4759;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  align-self: flex-start;
+
+  &:hover {
+    background: #f7fafc;
+  }
+`;
+
+// Holds Apply + Restore side by side.
+export const ActionRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+`;
+
 // Relative wrapper around the stage-label grid + chart so a SINGLE set of vertical
 // dividers (DividerOverlay) can span both and stay perfectly aligned. 20px side
 // padding matches both the grid row and the chart holder, so the overlay's i/N
@@ -315,6 +347,17 @@ export const SkeletonBar = styled.div`
   background: #eef2ff;
 `;
 
+// Animated shimmer line for table-cell skeletons (keeps row height stable while loading
+// instead of collapsing to a single "Loading…" line).
+export const ShimmerLine = styled.div`
+  height: ${({ $h }) => $h || 12}px;
+  width: ${({ $w }) => $w || "80%"};
+  border-radius: 6px;
+  background: linear-gradient(90deg, #eef2ff 25%, #e2e8f0 50%, #eef2ff 75%);
+  background-size: 936px 100%;
+  animation: ${shimmer} 1.4s ease-in-out infinite;
+`;
+
 export const FunnelChartHolder = styled.div`
   padding: 0 20px 16px;
   min-height: 236px;
@@ -387,11 +430,20 @@ export const TableScroll = styled.div`
 
 export const Table = styled.table`
   width: 100%;
-  border-collapse: collapse;
+  /* separate (not collapse) so border-radius actually renders; overflow:hidden clips the
+     rounded corners. border-spacing:0 keeps cells flush. */
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 13px;
-  /* Full border around the whole table (header + body), not just per-row. */
   border: 1px solid #e8eaee;
   border-radius: 8px;
+  overflow: hidden;
+
+  /* Last body row has no bottom border, so the table's own rounded bottom border is the only
+     line — no double line where the table meets the pagination footer below. */
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
 `;
 
 export const Th = styled.th`
@@ -470,13 +522,53 @@ export const BandwidthChangeCell = styled.div`
   gap: 6px;
 `;
 
+// Two-line column header: bold "Order" over a muted "Order category • Order ID" subline.
+export const ThSub = styled.div`
+  font-size: 11px;
+  font-weight: 400;
+  color: #94a3b8;
+  margin-top: 2px;
+`;
+
+// Order cell: order title over "category • id [copy]".
+export const OrderTitle = styled.div`
+  font-weight: 500;
+  color: #1a202c;
+`;
+
+export const OrderMetaRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+`;
+
+export const CopyIconButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  color: #94a3b8;
+  line-height: 0;
+
+  &:hover {
+    color: #303f9f;
+  }
+`;
+
 export const Footer = styled.div`
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 12px;
   padding: 12px 20px;
-  border-top: 1px solid #e2e8f0;
+  /* No top border — the rounded table above already closes itself, so a divider here would
+     read as a double line between the table and the pagination row. */
   font-size: 12px;
   color: #475569;
 `;

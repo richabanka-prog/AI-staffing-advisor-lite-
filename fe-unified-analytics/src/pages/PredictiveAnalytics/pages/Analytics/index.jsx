@@ -161,6 +161,12 @@ const Analytics = ({
     setLocalFilters((lf) => (!lf ? getLocalFilters() : lf));
   }, []);
 
+  // Persona-change filter reset is handled by remounting <Analytics> via a `key` in
+  // PredictiveAnalytics/index.jsx — a fresh mount restarts localFilters at its default (null →
+  // getLocalFilters() below), so a "+ Add filters" selection (client / riskGroupLabel) applied
+  // under the old persona never rides into the new persona's payload. The CTA-seed effect below
+  // still runs once on (re)mount. (Replaces the former useResetFiltersOnPersonaChange hook.)
+
   // Seed localFilters from the Orders-namespaced URL params written by Overview-tab
   // CTAs (ANALYTICS_ORDERS_PARAMS.*). Runs once; the params are consumed (cleared
   // from URL) so a refresh doesn't re-apply, and no other sub-tab can read them.

@@ -210,6 +210,10 @@ const Overview = ({
     }
   }, [JSON.stringify(widgets)]);
 
+  // Persona-change filter reset is handled by remounting this whole subtree via a `key` on
+  // <Overview> in PredictiveAnalytics/index.jsx — a fresh mount gives default localFilters, so no
+  // stale persona-scoped filter survives. (Replaces the former useResetFiltersOnPersonaChange hook.)
+
   useEffect(() => {
     Mixpanel.trackEvent("PA Overview Page Opened");
   }, []);

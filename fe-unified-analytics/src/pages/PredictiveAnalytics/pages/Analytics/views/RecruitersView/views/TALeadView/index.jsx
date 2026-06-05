@@ -49,6 +49,11 @@ const TALeadView = ({
   const [searchParams, setSearchParams] = useSearchParams();
   const [localFilters, setLocalFilters] = useState({});
 
+  // A persona change remounts the Analytics subtree via the `key` on <Analytics>
+  // (PredictiveAnalytics/index.jsx), so this view restarts with localFilters = {} and no stale
+  // dropdown selection (e.g. the scatter's injected managerId) rides into the new persona's
+  // payload. No reset hook needed.
+
   // OverloadedRecruiterBy bar click → redirect to the Recruiters sub-tab filtered
   // to the clicked dimension value. `orderCategory` maps to the jobCategory param.
   const handleOverloadedBarClick = useCallback(

@@ -41,6 +41,7 @@ import {
 import Dropdown from "../../../../components/common/Dropdown";
 import Icon from "../../../../components/common/Icon";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
+import LightTooltip from "../../../../pages/PredictiveAnalytics/components/LightTooltip";
 
 // Map RecruiterCapacity groupBy ids → keys on buildRecruitersTabUrl args.
 // All dimensions carry their chosen value into the Recruiters sub-tab so the
@@ -463,12 +464,14 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
             <ActionsHeader />
             {tableData.map((row, index) => (
               <ActionsCell key={`actions-${row.groupByValue}-${index}`}>
-                <ExternalLinkButton
-                  onClick={() => handleRowExternalLinkClick(row, groupBy?.id)}
-                  aria-label="Open analytics"
-                >
-                  <ExternalLink size={16} strokeWidth={1.75} color="#303F9F" />
-                </ExternalLinkButton>
+                <LightTooltip title="Order analytics" placement="top" arrow>
+                  <ExternalLinkButton
+                    onClick={() => handleRowExternalLinkClick(row, groupBy?.id)}
+                    aria-label="Order analytics"
+                  >
+                    <ExternalLink size={16} strokeWidth={1.75} color="#303F9F" />
+                  </ExternalLinkButton>
+                </LightTooltip>
               </ActionsCell>
             ))}
           </ActionsColumn>

@@ -469,10 +469,10 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
           {selectedMetric.key === "risk" && (
             <Footer>
               <Typography variant="body2Regular" color="text.darker">
-                Very Low Risk to Very High Risk Orders(%)
+                Very High Risk to Very Low Risk Orders
               </Typography>
               <LegendSwatches>
-                {LEGEND_COLORS.map((c) => (
+                {[...LEGEND_COLORS].reverse().map((c) => (
                   <LegendSwatch key={c} $color={c} />
                 ))}
               </LegendSwatches>

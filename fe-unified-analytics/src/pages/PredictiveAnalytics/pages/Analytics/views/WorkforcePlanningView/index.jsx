@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ArrowRight, ChevronLeft, ChevronRight, Repeat, Search, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, Repeat, Search, Sparkles } from "lucide-react";
 import { useShallow } from "zustand/react/shallow";
 import { Typography } from "@mui/material";
+import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
+
+import LightTooltip from "../../../../components/LightTooltip";
 
 import {
   WFP_TABLE_TAB_PARAM,
@@ -18,20 +21,24 @@ import UdsDropdown from "../../../../../../components/common/Dropdown";
 import AddFiltersButton from "../../components/AddFiltersButton";
 import LocalFilterChips from "../../components/AddFiltersButton/LocalFilterChips";
 import { getFilterSections } from "../../components/AddFiltersButton/configs";
-import { useFetchWorkforcePlanningRecommendation } from "../../../../../../api/predictiveAnalytics";
-import { useFetchWidgetData } from "../../../../../../api/common";
+import EmptyStateWithSVG from "../../../../components/EmptyStateWithSVG";
+import {
+  useFetchWorkforcePlanningRecommendation,
+  useFetchPredictiveAnalyticsSuggestionsV2,
+} from "../../../../../../api/predictiveAnalytics";
+import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../../../api/common";
 import {
   GLOBAL_FILTER_KEYS,
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
 } from "../../../../../../constants/AppConstants";
-import { useGlobalFiltersStore } from "../../../../../../stores/global";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../../../stores/global";
+import { getDashboardIdForProduct } from "../../../../../../utils/helpers";
 import {
   REALLOCATION_TABLE_CONFIG,
   REDEPLOYMENT_TABLE_CONFIG,
 } from "../../apiBuilders/WorkforcePlanningTables";
 import {
   ViewWrapper,
-  InfoBanner,
   Card,
   Divider,
   CardHeader,
@@ -46,6 +53,8 @@ import {
   SliderEnds,
   NumberInput,
   ApplyButton,
+  RestoreButton,
+  ActionRow,
   FunnelArea,
   DividerOverlay,
   DividerLine,
@@ -60,6 +69,7 @@ import {
   FunnelLoadingCenter,
   CraftingText,
   SkeletonBar,
+  ShimmerLine,
   Legend,
   LegendItem,
   LegendDot,
@@ -73,8 +83,10 @@ import {
   Avatar,
   RecruiterCell,
   SuggestionCell,
-  BandwidthChip,
-  BandwidthChangeCell,
+  ThSub,
+  OrderTitle,
+  OrderMetaRow,
+  CopyIconButton,
   Footer,
   PageBtn,
   SearchBox,
@@ -105,6 +117,39 @@ const initialsFromName = (value) => {
   return ((parts[0]?.[0] || "") + (parts[1]?.[0] || "")).toUpperCase() || "?";
 };
 
+// Copy-to-clipboard order-id button (mirrors BreakdownTable/ImpactedJobsTable's CopyOrderId).
+const CopyOrderId = ({ value }) => {
+  const [copied, setCopied] = useState(false);
+  if (!value) return null;
+  const handleCopy = (e) => {
+    e.stopPropagation();
+    navigator.clipboard?.writeText(String(value)).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    });
+  };
+  return (
+    <LightTooltip title={copied ? "Copied!" : "Copy Order ID"} arrow>
+      <CopyIconButton onClick={handleCopy} aria-label="Copy Order ID">
+        <ContentCopyOutlinedIcon sx={{ fontSize: 12 }} />
+      </CopyIconButton>
+    </LightTooltip>
+  );
+};
+
+// Shimmer skeleton rows for the recruiter-orders table while loading — keeps the table at
+// its normal height (one ShimmerLine per cell) instead of collapsing to a "Loading…" line.
+const SkeletonRows = ({ rows = 6, cols }) =>
+  Array.from({ length: rows }).map((_, r) => (
+    <tr key={`sk-${r}`}>
+      {Array.from({ length: cols }).map((__, c) => (
+        <Td key={`sk-${r}-${c}`}>
+          <ShimmerLine $w={c === 0 ? "70%" : "60%"} />
+        </Td>
+      ))}
+    </tr>
+  ));
+
 // Order funnel stages by stage_order; Withdrawn (stage_order 99) lands last by design.
 const sortStages = (stages = []) =>
   [...stages].sort((a, b) => (a.stage_order ?? 0) - (b.stage_order ?? 0));
@@ -113,10 +158,55 @@ const PAGE_SIZE_OPTIONS = [5, 10, 20, 50];
 
 // Build the areaspline funnel chart options. Renders an Original series and, when
 // prediction data is present, a lighter Prediction overlay series.
+const GRADIENT_BG = "linear-gradient(115.64deg, #1976D2 -35.94%, #283593 30.57%, #EC407A 168.42%)";
+
+// Tooltip HTML at the line/point intersection (mirrors the OrderFunnelAnalysis funnel pattern).
+// Default: stage name + ▪ Original {value}. After Apply (showPrediction): adds a gradient-square
+// "Prediction" row "+{bump}" in #303F9F + "Candidates needed".
+const funnelTooltipHtml = ({ stage, original, bump, showPrediction }) => {
+  const orderRow = `
+    <div style="display:flex;align-items:center;gap:6px;margin-top:6px;">
+      <span style="width:10px;height:10px;border-radius:2px;background:${ORIGINAL_COLOR};display:inline-block;"></span>
+      <span style="color:#475569;">Original</span>
+      <span style="color:#1A202C;font-weight:600;margin-left:auto;">${(original ?? 0).toLocaleString()}</span>
+    </div>`;
+  const predictionRow =
+    showPrediction && (bump ?? 0) > 0
+      ? `
+    <div style="display:flex;align-items:center;gap:6px;margin-top:6px;">
+      <span style="width:10px;height:10px;border-radius:2px;background:${GRADIENT_BG};display:inline-block;"></span>
+      <span style="color:#475569;">Prediction</span>
+      <span style="color:#303F9F;font-weight:600;margin-left:auto;">+${Math.round(bump).toLocaleString()}</span>
+      <span style="color:#94A3B8;">Candidates needed</span>
+    </div>`
+      : "";
+  return `
+    <div style="font-family:SF Pro;font-size:12px;min-width:180px;">
+      <div style="color:#1A202C;font-weight:600;">${stage || ""}</div>
+      ${orderRow}
+      ${predictionRow}
+    </div>`;
+};
+
 const buildFunnelChart = ({ stages, showPrediction }) => {
-  const originalData = stages.map((s, i) => ({ y: s.total_count ?? 0, name: s.stage, x: i }));
+  // Attach the stage's original count + bump to each Original point so the tooltip
+  // (anchored at that point) can render both rows without cross-series lookups.
+  const originalData = stages.map((s, i) => ({
+    y: s.total_count ?? 0,
+    name: s.stage,
+    x: i,
+    custom: { original: s.total_count ?? 0, bump: s.total_bump_to_hit_target ?? 0 },
+  }));
   const series = [
-    { name: "Original", type: "areaspline", data: originalData, color: ORIGINAL_COLOR },
+    {
+      name: "Original",
+      type: "areaspline",
+      data: originalData,
+      color: ORIGINAL_COLOR,
+      // Original owns the tooltip; the marker is the visible anchor dot at the intersection
+      // (shown on hover; always-on points would clutter the small funnel).
+      marker: { enabled: false, radius: 4, symbol: "circle", states: { hover: { enabled: true } } },
+    },
   ];
 
   if (showPrediction) {
@@ -130,6 +220,11 @@ const buildFunnelChart = ({ stages, showPrediction }) => {
       type: "areaspline",
       data: predictionData,
       color: PREDICTION_COLOR,
+      // Prediction is a purely visual overlay — fully non-interactive so the hover marker +
+      // tooltip ALWAYS bind to the Original point (the marker was landing on this taller
+      // series, floating it above the visible Original band).
+      enableMouseTracking: false,
+      marker: { enabled: false, states: { hover: { enabled: false } } },
     });
   }
 
@@ -145,7 +240,42 @@ const buildFunnelChart = ({ stages, showPrediction }) => {
     title: { text: "" },
     credits: { enabled: false },
     legend: { enabled: false },
-    tooltip: { enabled: false },
+    // Tooltip is pinned to the hovered Original point via `positioner` so the readout sits
+    // right at the line/area intersection — NOT following the cursor and NOT drifting to the
+    // taller Prediction overlay (which previously left the marker floating above the band).
+    tooltip: {
+      enabled: true,
+      useHTML: true,
+      outside: true,
+      backgroundColor: "#ffffff",
+      borderColor: "#E2E8F0",
+      borderRadius: 8,
+      shadow: true,
+      padding: 10,
+      hideDelay: 80,
+      positioner: function (labelWidth, labelHeight, point) {
+        // `point.plotX/plotY` are the hovered Original point's pixel coords inside the plot.
+        // Center the box horizontally on the point and place it just above the point; clamp
+        // into the chart so edge stages don't overflow.
+        const chart = this.chart;
+        const x = chart.plotLeft + point.plotX - labelWidth / 2;
+        const y = chart.plotTop + point.plotY - labelHeight - 12;
+        const clampedX = Math.max(
+          chart.plotLeft,
+          Math.min(x, chart.plotLeft + chart.plotWidth - labelWidth)
+        );
+        return { x: clampedX, y: Math.max(0, y) };
+      },
+      formatter: function () {
+        const c = this.point?.options?.custom || {};
+        return funnelTooltipHtml({
+          stage: this.point?.name || this.key,
+          original: c.original ?? this.y,
+          bump: c.bump ?? 0,
+          showPrediction,
+        });
+      },
+    },
     xAxis: {
       labels: { enabled: false },
       // Stage dividers are drawn once as a CSS overlay (DividerOverlay) spanning the
@@ -158,7 +288,13 @@ const buildFunnelChart = ({ stages, showPrediction }) => {
     },
     yAxis: { visible: false, min: 0 },
     plotOptions: {
-      areaspline: { marker: { enabled: false }, lineWidth: 0, fillOpacity: 0.85 },
+      areaspline: {
+        lineWidth: 0,
+        fillOpacity: 0.85,
+        // Don't let the cursor "stick" to the nearest series across the plot — only register a
+        // hover when actually over a point, so Original owns the tooltip cleanly.
+        stickyTracking: false,
+      },
       series: { animation: false },
     },
     series,
@@ -177,6 +313,9 @@ const WorkforcePlanningView = ({
 }) => {
   const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({ globalFilters: state.globalFilters }))
+  );
+  const { dashboards } = useGlobalDataStore(
+    useShallow((state) => ({ dashboards: state.dashboards }))
   );
 
   const clientId = globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID];
@@ -219,6 +358,10 @@ const WorkforcePlanningView = ({
   const [targetDrop, setTargetDrop] = useState(0);
   const [sliderValue, setSliderValue] = useState(0);
   const [sliderTouched, setSliderTouched] = useState(false);
+  // Draft string for the number box so the user can fully CLEAR it while typing (an empty
+  // string is allowed transiently). null = "mirror sliderValue"; "" = user cleared the field.
+  // Committed to a number on blur (empty → 0).
+  const [inputDraft, setInputDraft] = useState(null);
 
   const recommendPayload = useMemo(() => {
     if (!clientId) return null;
@@ -256,9 +399,31 @@ const WorkforcePlanningView = ({
 
   const handleSliderChange = (val) => {
     setSliderTouched(true);
+    setInputDraft(null); // slider drives the number box again
     // Keep whole numbers only — guards against fractional input typed into the box.
     setSliderValue(Math.min(Math.floor(Number(val) || 0), sliderMax));
   };
+
+  // Number box: integer-only, but allow a transient EMPTY value so backspace can clear it
+  // (the old "empty → 0" forced a stuck 0). The draft holds the raw string; sliderValue tracks
+  // any valid digits as the user types.
+  const handleNumberInputChange = (rawValue) => {
+    const intOnly = rawValue.replace(/[^\d]/g, "");
+    setSliderTouched(true);
+    setInputDraft(intOnly); // may be "" while clearing
+    if (intOnly !== "") {
+      setSliderValue(Math.min(Number(intOnly), sliderMax));
+    }
+  };
+
+  // On blur, commit an empty box to 0 and re-sync the display to sliderValue.
+  const handleNumberInputBlur = () => {
+    if (inputDraft === "") setSliderValue(0);
+    setInputDraft(null);
+  };
+
+  // What the number box shows: the draft while editing, else the live sliderValue.
+  const inputDisplayValue = inputDraft === null ? sliderValue : inputDraft;
 
   const handleApply = () => {
     if (avgTimeToFill == null) return;
@@ -268,6 +433,18 @@ const WorkforcePlanningView = ({
     setTargetDrop(drop);
   };
 
+  // Restore the default (pre-apply) state: clear the what-if target so the funnel drops
+  // the prediction overlay, and re-seed the slider to the current avg time-to-fill.
+  const handleRestoreDefault = () => {
+    setTargetDrop(0);
+    setSliderTouched(false);
+    setInputDraft(null);
+    if (avgTimeToFill != null) setSliderValue(Math.round(avgTimeToFill));
+  };
+
+  // Show "Restore to default" only after a what-if change has been applied.
+  const hasAppliedChange = targetDrop > 0;
+
   const chartOptions = useMemo(
     () => buildFunnelChart({ stages, showPrediction }),
     [stages, showPrediction]
@@ -275,6 +452,81 @@ const WorkforcePlanningView = ({
 
   // --- Manager Recruiter-orders table -----------------------------------------------
   const showRecruiterTable = selectedPersonaType === "manager";
+
+  // Recruiter dropdown options scoped to the SELECTED manager — sourced from the
+  // filter-value-catalog (same widget the Overview Manager Hiring-Funnel secondary dropdown
+  // uses), NOT the full `recruiters` prop. The catalog ships recruiter EMAILS under
+  // "Recruiter Values"; we map each email → its recruiter id via the `recruiters` prop and use
+  // that id as the option value (the table's `recruiterId` filter expects the recruiter id, same
+  // as the redirect-seed `personaPayload.recruiter_id` path). Emails with no id match are dropped.
+  const { data: { data: { main: wfpWidgetList = [], managerDashboard = [] } = {} } = {} } =
+    useFetchWidgetsForDashboard({
+      productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+      dashboardId: getDashboardIdForProduct({
+        dashboards,
+        filters: globalFilters,
+        productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+      }),
+    });
+
+  const filterCatalogWidgetId = useMemo(() => {
+    const all = [...wfpWidgetList, ...managerDashboard];
+    return all?.find((w) => w.widgetId?.startsWith("predictive_analytics_filter_value_catalog"))
+      ?.widgetId;
+  }, [wfpWidgetList, managerDashboard]);
+
+  const filterCatalogPayload = useMemo(() => {
+    if (!filterCatalogWidgetId || !clientId) return null;
+    return {
+      filters: {
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId,
+        // Scope to the selected manager so only that manager's recruiters come back.
+        ...(personaPayload.manager_id
+          ? { [GLOBAL_FILTER_KEYS.MANAGER_ID]: personaPayload.manager_id }
+          : {}),
+      },
+    };
+  }, [filterCatalogWidgetId, clientId, globalFilters, personaPayload.manager_id]);
+
+  const { data: { data: filterCatalog = {} } = {} } = useFetchPredictiveAnalyticsSuggestionsV2(
+    filterCatalogPayload,
+    { widgetId: filterCatalogWidgetId }
+  );
+
+  // Parse "Recruiter Values" (JSON array of emails) → dropdown options. The catalog response
+  // nests the values under `data[0]` (same as OrdersView's filterCatalog and the Overview
+  // ManagerView suggestions which pass `suggestions.data[0]`), NOT at the top level.
+  const managerRecruiterOptions = useMemo(() => {
+    const raw = filterCatalog?.data?.[0]?.["Recruiter Values"];
+    if (!raw) return [];
+    let emails = [];
+    try {
+      emails = typeof raw === "string" ? JSON.parse(raw) : raw;
+    } catch {
+      emails = [];
+    }
+    if (!Array.isArray(emails)) return [];
+    // email → recruiter from the persona-provided list (case-insensitive), used to enrich the
+    // display name + resolve an id. Build options for EVERY catalog email (never drop one): the
+    // option value is the recruiter id when we can match it, else the email itself — the table's
+    // `recruiterId` filter accepts the email too (same value the Overview Hiring-Funnel sends).
+    const byEmail = (recruiters || []).reduce((acc, r) => {
+      if (r?.email) acc[String(r.email).toLowerCase()] = r;
+      return acc;
+    }, {});
+    return [...new Set(emails)]
+      .filter(Boolean)
+      .map((email) => {
+        const match = byEmail[String(email).toLowerCase()];
+        return {
+          id: String(match?.id ?? email),
+          name: match?.name || formatName(email),
+        };
+      })
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [filterCatalog, recruiters]);
 
   // Preselect the table tab from the ?wfpTableTab= param written by the Overview
   // Reallocation / Redeployment "Workforce planner →" CTAs (consumed once on mount).
@@ -344,13 +596,11 @@ const WorkforcePlanningView = ({
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
 
-  // Recruiter dropdown options: "All recruiters" default + the team's recruiters.
+  // Recruiter dropdown options: "All recruiters" default + ONLY the selected manager's
+  // recruiters (from the filter-value-catalog above), not every recruiter in the client.
   const recruiterOptions = useMemo(
-    () => [
-      { id: "", name: "All recruiters" },
-      ...recruiters.map((r) => ({ id: String(r.id), name: r.name || r.email || String(r.id) })),
-    ],
-    [recruiters]
+    () => [{ id: "", name: "All recruiters" }, ...managerRecruiterOptions],
+    [managerRecruiterOptions]
   );
   const selectedRecruiterOption = useMemo(
     () => recruiterOptions.find((o) => o.id === selectedRecruiterId) || recruiterOptions[0],
@@ -464,8 +714,15 @@ const WorkforcePlanningView = ({
               <input
                 type="number"
                 step="1"
-                value={sliderValue}
-                onChange={(e) => handleSliderChange(e.target.value)}
+                min="0"
+                value={inputDisplayValue}
+                // Integer-only; backspace can fully clear the box (draft holds "" transiently).
+                onChange={(e) => handleNumberInputChange(e.target.value)}
+                onBlur={handleNumberInputBlur}
+                onKeyDown={(e) => {
+                  // Block decimal/exponent keys outright (number inputs otherwise allow them).
+                  if ([".", ",", "e", "E", "+", "-"].includes(e.key)) e.preventDefault();
+                }}
               />
               <Typography variant="body1Regular" color="text.darker">
                 days
@@ -489,9 +746,23 @@ const WorkforcePlanningView = ({
               </SliderEnds>
             </SliderWrap>
           </SliderRow>
-          <ApplyButton onClick={handleApply} disabled={isFunnelLoading || avgTimeToFill == null}>
-            Apply change
-          </ApplyButton>
+          <ActionRow>
+            <ApplyButton
+              onClick={handleApply}
+              // Disable when there's nothing to apply: no data, still loading, or the target is
+              // 0 / empty (a 0-day target is not a valid what-if).
+              disabled={
+                isFunnelLoading || avgTimeToFill == null || sliderValue === 0 || inputDraft === ""
+              }
+            >
+              Apply change
+            </ApplyButton>
+            {hasAppliedChange && (
+              <RestoreButton onClick={handleRestoreDefault} disabled={isFunnelLoading}>
+                Restore to default
+              </RestoreButton>
+            )}
+          </ActionRow>
         </CardBody>
 
         <Divider />
@@ -529,6 +800,10 @@ const WorkforcePlanningView = ({
               </LegendItem>
             </Legend>
           </FunnelLoadingOverlay>
+        ) : !stages.length ? (
+          <FunnelChartHolder>
+            <EmptyStateWithSVG />
+          </FunnelChartHolder>
         ) : (
           <>
             <FunnelArea>
@@ -632,7 +907,11 @@ const WorkforcePlanningView = ({
               <SearchBox>
                 <Search size={14} color="#94A3B8" />
                 <SearchInput
-                  placeholder="Search by recruiter name, order, order ID..."
+                  placeholder={
+                    activeTab === "redeployment"
+                      ? "Search by assigned recruiter, current order etc ..."
+                      : "Search by recruiter name, order, order ID..."
+                  }
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                 />
@@ -646,18 +925,19 @@ const WorkforcePlanningView = ({
                     <tr>
                       <Th>Assigned recruiter</Th>
                       <Th>Reallocation suggestion</Th>
-                      <Th>Order</Th>
+                      <Th>
+                        Order
+                        <ThSub>Order category • Order ID</ThSub>
+                      </Th>
                       <Th>Client</Th>
                       <Th>Days Open</Th>
-                      <Th>Bandwidth change</Th>
+                      <Th>Predicted impact</Th>
                       <Th>Reason</Th>
                     </tr>
                   </thead>
                   <tbody>
                     {tableLoading ? (
-                      <tr>
-                        <Td colSpan={7}>Loading…</Td>
-                      </tr>
+                      <SkeletonRows rows={Math.min(pageSize, 6)} cols={7} />
                     ) : tableRows.length ? (
                       tableRows.map((r, idx) => (
                         <tr key={`${r.order_id}-${idx}`}>
@@ -675,30 +955,27 @@ const WorkforcePlanningView = ({
                             </SuggestionCell>
                           </Td>
                           <Td>
-                            <div style={{ fontWeight: 500, color: "#303F9F" }}>
-                              {r.order_category}
-                            </div>
-                            <div style={{ fontSize: 11, color: "#94A3B8" }}>{r.order_id}</div>
+                            <OrderTitle>{r.order_title || "—"}</OrderTitle>
+                            <OrderMetaRow>
+                              <span>
+                                {r.order_category}
+                                {r.order_category && r.order_id ? " • " : ""}
+                                {r.order_id}
+                              </span>
+                              <CopyOrderId value={r.order_id} />
+                            </OrderMetaRow>
                           </Td>
                           <Td>{r.client}</Td>
                           <Td>{r.days_open}d</Td>
-                          <Td>
-                            <BandwidthChangeCell>
-                              <BandwidthChip $status={r.current_bandwidth_status}>
-                                {r.current_bandwidth_status}
-                              </BandwidthChip>
-                              <ArrowRight size={12} color="#94A3B8" />
-                              <BandwidthChip $status={r.projected_bandwidth_status}>
-                                {r.projected_bandwidth_status}
-                              </BandwidthChip>
-                            </BandwidthChangeCell>
-                          </Td>
+                          <Td>{r.predicted_impact ?? "—"}</Td>
                           <Td>{r.reason}</Td>
                         </tr>
                       ))
                     ) : (
                       <tr>
-                        <Td colSpan={7}>No reallocation recommendations</Td>
+                        <Td colSpan={7}>
+                          <EmptyStateWithSVG />
+                        </Td>
                       </tr>
                     )}
                   </tbody>
@@ -717,9 +994,7 @@ const WorkforcePlanningView = ({
                   </thead>
                   <tbody>
                     {tableLoading ? (
-                      <tr>
-                        <Td colSpan={6}>Loading…</Td>
-                      </tr>
+                      <SkeletonRows rows={Math.min(pageSize, 6)} cols={6} />
                     ) : tableRows.length ? (
                       tableRows.map((r, idx) => (
                         <tr key={`${r.candidate_name}-${idx}`}>
@@ -756,7 +1031,9 @@ const WorkforcePlanningView = ({
                       ))
                     ) : (
                       <tr>
-                        <Td colSpan={6}>No redeployment recommendations</Td>
+                        <Td colSpan={6}>
+                          <EmptyStateWithSVG />
+                        </Td>
                       </tr>
                     )}
                   </tbody>

@@ -125,6 +125,10 @@ const ManagerView = ({ selectedPersona, onDetailedInsights, recruiters = [] }) =
 
   const [localFilters, setLocalFilters] = useState(null);
 
+  // A persona change (incl. Manager 1 -> Manager 2) remounts this view via the `key` on <Overview>
+  // (PredictiveAnalytics/index.jsx), so localFilters restarts at null — dropping the Hiring Funnel's
+  // `hiringFunnelRecruiterId` and every other widget-level dropdown selection. No reset hook needed.
+
   const {
     data: { data: { managerDashboard = [] } = {} } = {},
     isPending: isWidgetsForDashboardLoading,
