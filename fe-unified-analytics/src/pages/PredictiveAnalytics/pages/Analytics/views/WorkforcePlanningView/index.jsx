@@ -692,7 +692,7 @@ const WorkforcePlanningView = ({
             value={localFilters || {}}
             suggestions={suggestions}
             managers={managers}
-            recruiters={recruiters}
+            recruiters={managerRecruiterOptions?.length ? managerRecruiterOptions : recruiters}
             onFilterChange={handleFilterChange}
           />
           <LocalFilterChips
@@ -700,7 +700,7 @@ const WorkforcePlanningView = ({
             value={localFilters || {}}
             suggestions={suggestions}
             managers={managers}
-            recruiters={recruiters}
+            recruiters={managerRecruiterOptions?.length ? managerRecruiterOptions : recruiters}
             onFilterChange={handleFilterChange}
           />
         </div>
