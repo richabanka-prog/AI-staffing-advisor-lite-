@@ -22,7 +22,6 @@ import {
   Controls,
   ChartContainer,
   Footer,
-  LegendLabel,
   LegendSwatches,
   LegendSwatch,
   AnalyticsLink,
@@ -35,28 +34,35 @@ import { Typography } from "@mui/material";
 // Two-segment indigo palette: not-high-risk vs high-risk.
 const RISK_HIGH = "#5C6BC0";
 const RISK_OTHER = "#C5CAE9";
-// 5-step indigo scale (light → dark) for the discrete risk legend swatches.
+// 5-step indigo scale (light → dark) — risk legend swatches AND the TTF/fill-probability bucket
+// segment colors (best→worst).
 const LEGEND_COLORS = ["#E8EAF6", "#C5CAE9", "#9FA8DA", "#7986CB", "#5C6BC0"];
-// Single-series indigo for the non-stacked metrics (TTF / Fill probability).
-const METRIC_BAR_COLOR = "#5C6BC0";
 
 const SEGMENT_HIGH = "High risk";
 const SEGMENT_OTHER = "Other";
+
+// For TTF / Fill probability the BE returns rows BUCKETED by `breakdown_label` (multiple rows per
+// breakdown_value, one per bucket). We render those as a stacked-percent bar segmented by bucket
+// (job_count weighted) — same shape as the Risk plot, just with the metric's own buckets. Buckets
+// are ordered best→worst and colored with the 5-step indigo scale (light→dark = best→worst) so the
+// visual reads consistently with Risk. Unknown labels fall back to a neutral grey.
+const BUCKET_ORDER_BY_METRIC = {
+  ttf: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More than 2 Months"],
+  fillProbability: [
+    "Extremely possible",
+    "Highly possible",
+    "Possible",
+    "Slightly possible",
+    "Doubtful",
+  ],
+};
+const BUCKET_FALLBACK_COLOR = "#CBD5E0";
 
 // Pin the category-label gutter so the chart's plot-area left edge is deterministic
 // and the pinned axis strip below it can align its ticks under the gridlines.
 const CHART_LEFT_GUTTER = 130;
 const PER_BAR = 36;
 const AXIS_AND_PADDING = 56;
-
-// Round a max value up to a clean ceiling so the value-axis ticks read nicely.
-const niceCeil = (value) => {
-  if (!value || value <= 0) return 10;
-  if (value <= 10) return 10;
-  if (value <= 30) return Math.ceil(value / 5) * 5;
-  if (value <= 100) return Math.ceil(value / 10) * 10;
-  return Math.ceil(value / 50) * 50;
-};
 
 // Evenly spaced tick values from 0..max in `steps` intervals (inclusive of both ends).
 const buildTicks = (max, steps) =>
@@ -72,8 +78,8 @@ const DIMENSION_OPTIONS = [
   },
   {
     key: "category",
-    display: "Job Category",
-    placeholder: "Search job categories",
+    display: "Order Category",
+    placeholder: "Search order categories",
   },
   {
     key: "costCenter",
@@ -155,8 +161,8 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
   // Builds the chart options for the active metric AND the descriptor for the pinned
   // axis strip ({ axisTicks, tickSuffix }) so both stay in sync. The metric switches
   // are entirely client-side — every metric is derived from the same response.
-  const { chartOptions, axisTicks, tickSuffix } = useMemo(() => {
-    const empty = { chartOptions: null, axisTicks: [], tickSuffix: "" };
+  const { chartOptions, axisTicks, tickSuffix, legend } = useMemo(() => {
+    const empty = { chartOptions: null, axisTicks: [], tickSuffix: "", legend: null };
     if (!rows.length) return empty;
 
     const filtered = rows.filter((r) =>
@@ -326,21 +332,70 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
       };
     }
 
-    // ── TTF / Fill probability: single-value horizontal bars ─────────────────────
-    const isTtf = metric === "ttf";
-    const rawValues = sorted.map((r) =>
-      isTtf ? Number(r.avg_ttf) || 0 : (Number(r.avg_fill_probability) || 0) * 100
-    );
-    const suffix = isTtf ? "" : "%";
-    const seriesName = isTtf ? "Avg time to fill" : "Fill probability";
-    const yMax = isTtf ? niceCeil(Math.max(0, ...rawValues)) : 100;
-    const ticks = isTtf ? buildTicks(yMax, 6) : buildTicks(100, 10);
+    // ── TTF / Fill probability: stacked-percent by `breakdown_label` bucket ───────
+    // The BE returns rows bucketed by breakdown_label (multiple per breakdown_value). Group by
+    // breakdown_value, sum job_count per bucket, and render a stacked-percent bar segmented by the
+    // metric's buckets (same shape as Risk). Buckets in canonical best→worst order; any label the
+    // BE sends that isn't in the canonical list is appended so nothing is dropped.
+    const canonicalBuckets = BUCKET_ORDER_BY_METRIC[metric] || [];
+    const seenBuckets = [];
+    const byValue = new Map();
+    filtered.forEach((r) => {
+      const value = r.breakdown_value || "—";
+      const bucket = r.breakdown_label || "Unknown";
+      if (!canonicalBuckets.includes(bucket) && !seenBuckets.includes(bucket)) {
+        seenBuckets.push(bucket);
+      }
+      if (!byValue.has(value)) byValue.set(value, {});
+      const counts = byValue.get(value);
+      counts[bucket] = (counts[bucket] || 0) + (Number(r.job_count) || 0);
+    });
+
+    // Bucket list = canonical order first (only buckets actually present in the data), then any
+    // extra labels the BE sent. Worst is LAST so the darkest indigo stacks at the end (matches
+    // Risk's high-risk-darkest reading).
+    const bucketPresent = (b) => [...byValue.values()].some((counts) => (counts[b] || 0) > 0);
+    const buckets = [...canonicalBuckets.filter(bucketPresent), ...seenBuckets];
+    if (!buckets.length) return empty;
+
+    // Color each bucket from the 5-step indigo scale; with >5 buckets, clamp to the darkest.
+    const bucketColor = (i) =>
+      LEGEND_COLORS[Math.min(i, LEGEND_COLORS.length - 1)] || BUCKET_FALLBACK_COLOR;
+    const totalFor = (counts) =>
+      Object.values(counts).reduce((acc, c) => acc + (Number(c) || 0), 0) || 0;
+
+    // Sort breakdown_values worst-first: by the share of orders in the WORST bucket (last in the
+    // buckets array), descending — so the most-affected values appear at the top.
+    const worstBucket = buckets[buckets.length - 1];
+    const valueEntries = [...byValue.entries()].sort((a, b) => {
+      const at = totalFor(a[1]) || 1;
+      const bt = totalFor(b[1]) || 1;
+      const aWorst = (a[1][worstBucket] || 0) / at;
+      const bWorst = (b[1][worstBucket] || 0) / bt;
+      return bWorst - aWorst;
+    });
+
+    const groupedCategories = valueEntries.map(([value]) => value);
+    const groupedHeight = Math.max(360, groupedCategories.length * PER_BAR + AXIS_AND_PADDING);
+
+    const series = buckets.map((bucket, i) => {
+      const counts = valueEntries.map(([, c]) => Number(c[bucket]) || 0);
+      const pcts = valueEntries.map(([, c], idx) => {
+        const total = totalFor(c) || 1;
+        return (counts[idx] / total) * 100;
+      });
+      return { name: bucket, data: pcts, color: bucketColor(i), _counts: counts };
+    });
 
     return {
-      axisTicks: ticks,
-      tickSuffix: suffix,
+      axisTicks: buildTicks(100, 10),
+      tickSuffix: "%",
+      // Footer legend: one swatch per bucket, in render order (best→worst).
+      legend: buckets.map((bucket, i) => ({ label: bucket, color: bucketColor(i) })),
       chartOptions: {
         ...baseChart,
+        chart: { ...baseChart.chart, height: groupedHeight },
+        xAxis: { ...baseChart.xAxis, categories: groupedCategories },
         tooltip: {
           useHTML: true,
           backgroundColor: "#ffffff",
@@ -349,8 +404,9 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
           shadow: false,
           style: { color: "#1a202c" },
           formatter: function () {
-            const value = Math.round(this.y);
-            const valueText = isTtf ? `${value} days` : `${value}%`;
+            const pointIndex = this.point.index;
+            const count = this.series.userOptions._counts?.[pointIndex] ?? 0;
+            const pct = Math.round(this.y);
             return renderToStaticMarkup(
               <div
                 style={{
@@ -358,7 +414,7 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
                   fontSize: 12,
                   color: "#1a202c",
                   padding: "4px 2px",
-                  minWidth: 180,
+                  minWidth: 200,
                 }}
               >
                 <div style={{ fontWeight: 600, marginBottom: 6 }}>{this.x}</div>
@@ -367,22 +423,25 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
                     style={{
                       width: 10,
                       height: 10,
-                      background: METRIC_BAR_COLOR,
+                      background: this.series.color,
                       borderRadius: 2,
                       display: "inline-block",
                       flexShrink: 0,
                     }}
                   />
-                  <span style={{ flex: 1 }}>{seriesName}</span>
-                  <span style={{ fontWeight: 600 }}>{valueText}</span>
+                  <span style={{ flex: 1 }}>{this.series.name} Orders</span>
+                  <span style={{ fontWeight: 600 }}>
+                    {count}({pct}%)
+                  </span>
                 </div>
               </div>
             );
           },
         },
-        yAxis: makeYAxis(yMax, yMax / (isTtf ? 6 : 10)),
+        yAxis: makeYAxis(100, 10),
         plotOptions: {
           series: {
+            stacking: "percent",
             cursor: "pointer",
             pointPadding: 0,
             groupPadding: 0.15,
@@ -393,8 +452,8 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
             states: { inactive: { enabled: false }, hover: { brightness: -0.05 } },
             events: {
               click: function (e) {
-                // No risk label for single-value bars — the redirect helper no-ops the
-                // risk filter when riskLabel is undefined, seeding only the dimension.
+                // Seed only the dimension on click — the redirect helper maps risk labels only, so
+                // TTF / fill-probability buckets don't carry a label filter (parity with prior).
                 handleSegmentClick({
                   category: e.point.category,
                   riskLabel: undefined,
@@ -404,13 +463,7 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
             },
           },
         },
-        series: [
-          {
-            name: seriesName,
-            data: rawValues.map((v) => Math.round(v * 100) / 100),
-            color: METRIC_BAR_COLOR,
-          },
-        ],
+        series,
       },
     };
   }, [rows, searchText, selectedDimension, selectedMetric]);
@@ -474,7 +527,7 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
               </AxisTick>
             ))}
           </AxisStrip>
-          {selectedMetric.key === "risk" && (
+          {selectedMetric.key === "risk" ? (
             <Footer>
               <Typography variant="body2Regular" color="text.darker">
                 Very High Risk to Very Low Risk Orders
@@ -485,6 +538,24 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
                 ))}
               </LegendSwatches>
             </Footer>
+          ) : (
+            !!legend?.length && (
+              <Footer>
+                <LegendSwatches>
+                  {legend.map((item) => (
+                    <span
+                      key={item.label}
+                      style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
+                    >
+                      <LegendSwatch $color={item.color} />
+                      <Typography variant="body2Regular" color="text.darker">
+                        {item.label}
+                      </Typography>
+                    </span>
+                  ))}
+                </LegendSwatches>
+              </Footer>
+            )
           )}
         </>
       )}

@@ -45,6 +45,7 @@ import {
   GLOBAL_FILTER_KEYS,
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
 } from "../../../../constants/AppConstants";
+import { ORDERS_LOCAL_DIMENSION_FILTERS } from "../../../../pages/PredictiveAnalytics/pages/Analytics/apiBuilders/ordersLocalFilters";
 
 const CopyOrderId = ({ orderId, tooltipLabel = "Copy Order ID" }) => {
   const [copied, setCopied] = useState(false);
@@ -173,6 +174,12 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "riskGroupLabel", localKey: "riskGroupLabel" },
   { globalKey: "fillProbabilityLabel", localKey: "fillProbabilityLabel" },
   { globalKey: "timeToFillLabel", localKey: "timeToFillLabel" },
+  // Location / Source / Order-detail "+ Add filters" chips (branch/state/region/city/zip/
+  // sourceName/jobType/jobCategory/campaign/jobGroup/client/costCenter). The table builds its OWN
+  // paginated payload (it's excluded from the batch buildPayload), so these must be whitelisted
+  // HERE too — same shared list the Orders apiBuilders use — or the breakdown-table API never
+  // receives the filter even though combinedFilters carries it.
+  ...ORDERS_LOCAL_DIMENSION_FILTERS,
 ];
 
 const COLUMNS = [

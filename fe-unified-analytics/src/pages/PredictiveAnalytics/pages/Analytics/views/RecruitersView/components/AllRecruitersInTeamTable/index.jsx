@@ -111,6 +111,8 @@ const AllRecruitersInTeamTable = ({ widgetId, filters, selectedPersonaType, enab
   // insights → Insights tab scoped to the recruiter; reallocation → Workforce
   // Planning with the recruiter filter + Reallocation table tab preselected.
   const handleAction = (action, recruiterId) => {
+    // No real identifier on the row → don't navigate with a bogus filter value.
+    if (!recruiterId) return;
     if (action === "insights") {
       navigate(buildInsightsTabUrl({ baseSearchParams: searchParams, recruiterId }));
     } else if (action === "external-link") {
@@ -288,10 +290,15 @@ const AllRecruitersInTeamTable = ({ widgetId, filters, selectedPersonaType, enab
             </Thead>
             <Tbody>
               {rows.map((r, idx) => {
-                const recruiterId =
-                  r.recruiter_id || r.recruiter_email || `${r.recruiter_name}-${idx}`;
+                // Filter value for the CTAs — must be a real identifier the BE accepts
+                // (recruiter id, or the email which the recruiterId filter also accepts, same as
+                // the "+ Add filters" Recruiter option / Overview Hiring-Funnel). NEVER the
+                // name+index fallback, which produced a bogus "Jessica Bertram-5" the BE can't match.
+                const recruiterFilterValue = r.recruiter_id || r.recruiter_email || null;
+                // React row key only — a synthetic name+index fallback is fine here.
+                const rowKey = recruiterFilterValue || `${r.recruiter_name}-${idx}`;
                 return (
-                  <Tr key={recruiterId}>
+                  <Tr key={rowKey}>
                     <Td>
                       <RecruiterCell>{r.recruiter_name ?? "—"}</RecruiterCell>
                     </Td>
@@ -300,7 +307,9 @@ const AllRecruitersInTeamTable = ({ widgetId, filters, selectedPersonaType, enab
                         <ActionsCell>
                           {showAllActions && (
                             <LightTooltip title="View AI insights" placement="top">
-                              <InsightsChip onClick={() => handleAction("insights", recruiterId)}>
+                              <InsightsChip
+                                onClick={() => handleAction("insights", recruiterFilterValue)}
+                              >
                                 <MagicAiIcon width={12} height={16} />
                                 <GradientText>Insights</GradientText>
                               </InsightsChip>
@@ -309,7 +318,7 @@ const AllRecruitersInTeamTable = ({ widgetId, filters, selectedPersonaType, enab
                           {(showAllActions || showLinkOnly) && (
                             <LightTooltip title="Open recruiter" placement="top">
                               <IconButton
-                                onClick={() => handleAction("external-link", recruiterId)}
+                                onClick={() => handleAction("external-link", recruiterFilterValue)}
                               >
                                 <ExternalLink size={16} strokeWidth={1.75} color="#303F9F" />
                               </IconButton>
@@ -325,7 +334,7 @@ const AllRecruitersInTeamTable = ({ widgetId, filters, selectedPersonaType, enab
                                     $disabled={!hasReallocations}
                                     onClick={
                                       hasReallocations
-                                        ? () => handleAction("reallocation", recruiterId)
+                                        ? () => handleAction("reallocation", recruiterFilterValue)
                                         : undefined
                                     }
                                   >

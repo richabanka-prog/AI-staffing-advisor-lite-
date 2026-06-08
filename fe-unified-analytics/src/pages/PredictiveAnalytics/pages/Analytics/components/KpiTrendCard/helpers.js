@@ -163,6 +163,25 @@ const latestValueFromTimeline = (data, valueKey, dateKey) => {
   return Number.isFinite(val) ? val : null;
 };
 
+// The "last period" baseline for the delta. The BE ships the "Previous" phase as a daily ramp
+// (e.g. avg_active_orders_per_recruiter climbing 8.25 → 13.05 over the prior month) ending just
+// before the single "Current" point. The Overview's `*_last_month` value equals the START of that
+// ramp — i.e. the OLDEST "Previous" reading — NOT its average. Averaging the Previous window (the
+// earlier bug) made the Analytics delta disagree with Overview (e.g. 25% vs the correct 59%). So
+// `previous` = the oldest reading within the "Previous" phase, by date.
+const oldestPhaseValue = (data, valueKey, dateKey, prevCurrentKey, phase) => {
+  const sampleRow = data[0] || {};
+  const resolvedPC = resolveKey(sampleRow, prevCurrentKey) || prevCurrentKey;
+  const resolvedDate = resolveKey(sampleRow, dateKey) || dateKey;
+  const resolvedVal = resolveKey(sampleRow, valueKey) || valueKey;
+  const phaseNormalized = String(phase).toLowerCase();
+  const rows = data.filter((d) => String(d[resolvedPC]).toLowerCase() === phaseNormalized);
+  if (!rows.length) return null;
+  const sorted = [...rows].sort((a, b) => new Date(a[resolvedDate]) - new Date(b[resolvedDate]));
+  const val = parseFloat(sorted[0]?.[resolvedVal]);
+  return Number.isFinite(val) ? val : null;
+};
+
 export const parseKpi = ({
   data,
   valueKey,
@@ -196,42 +215,38 @@ export const parseKpi = ({
     }
   }
 
+  // CURRENT (the displayed value / "this period"): overallKey wins (set above); else per aggregation
+  // — Current-phase sum/avg, or the latest timeline reading.
   if (aggregation === "sumByPhase" || aggregation === "averageByPhase") {
-    const currentCount = countRowsForPhase(data, prevCurrentKey, "Current");
-    const previousCount = countRowsForPhase(data, prevCurrentKey, "Previous");
-    const currentSum = sumByPhase(data, valueKey, prevCurrentKey, "Current");
-    const previousSum = sumByPhase(data, valueKey, prevCurrentKey, "Previous");
-    if (aggregation === "averageByPhase") {
-      if (current === null) current = currentCount ? currentSum / currentCount : null;
-      previous = previousCount ? previousSum / previousCount : null;
-    } else {
-      if (current === null) current = currentSum;
-      previous = previousSum;
+    if (current === null) {
+      const currentCount = countRowsForPhase(data, prevCurrentKey, "Current");
+      const currentSum = sumByPhase(data, valueKey, prevCurrentKey, "Current");
+      current =
+        aggregation === "averageByPhase"
+          ? currentCount
+            ? currentSum / currentCount
+            : null
+          : currentSum;
     }
-  } else {
-    // "latest" — current = most recent reading on the timeline.
-    if (current === null) current = latestValueFromTimeline(data, valueKey, dateKey);
+  } else if (current === null) {
+    current = latestValueFromTimeline(data, valueKey, dateKey);
+  }
 
-    // previous = the "Previous"-phase row (matches the Overview *_last_month baseline and the
-    // averageByPhase KPIs). Falling back to the oldest timeline point — the old behaviour — made
-    // the delta disagree with Overview AND produced absurd jumps (e.g. 1 → 30 = 2900%) when the
-    // earliest reading was tiny; the Previous phase is the true last-period value, so prev=0 now
-    // correctly routes through computeMetricDelta's 100% cap.
-    const prevCount = countRowsForPhase(data, prevCurrentKey, "Previous");
-    const prevSum = prevCount ? sumByPhase(data, valueKey, prevCurrentKey, "Previous") : null;
-    if (prevCount) {
-      previous = prevSum / prevCount;
-    } else {
-      const sampleRow = data[0] || {};
-      const resolvedDate = resolveKey(sampleRow, dateKey) || dateKey;
-      const resolvedVal = resolveKey(sampleRow, valueKey) || valueKey;
-      const sorted = [...data].sort(
-        (a, b) => new Date(a[resolvedDate]) - new Date(b[resolvedDate])
-      );
-      const first = sorted[0];
-      const firstVal = parseFloat(first?.[resolvedVal]);
-      previous = Number.isFinite(firstVal) ? firstVal : null;
-    }
+  // PREVIOUS ("last period" baseline) — UNIFIED across all aggregations: the OLDEST reading in the
+  // "Previous" phase. The BE ships "Previous" as a daily ramp ending just before "Current", and the
+  // Overview's `*_last_month` equals the START of that ramp (the oldest point), NOT its average.
+  // Averaging the window (prior bug) gave the wrong delta (e.g. Analytics 25% vs Overview's correct
+  // 59% for avg-orders-per-recruiter). Falls back to the global oldest timeline point only when the
+  // response carries no "Previous"-phase tag at all. (prev=0 still routes through computeMetricDelta's
+  // 100% cap.)
+  previous = oldestPhaseValue(data, valueKey, dateKey, prevCurrentKey, "Previous");
+  if (previous === null) {
+    const sampleRow = data[0] || {};
+    const resolvedDate = resolveKey(sampleRow, dateKey) || dateKey;
+    const resolvedVal = resolveKey(sampleRow, valueKey) || valueKey;
+    const sorted = [...data].sort((a, b) => new Date(a[resolvedDate]) - new Date(b[resolvedDate]));
+    const firstVal = parseFloat(sorted[0]?.[resolvedVal]);
+    previous = Number.isFinite(firstVal) ? firstVal : null;
   }
 
   let benchmark = null;

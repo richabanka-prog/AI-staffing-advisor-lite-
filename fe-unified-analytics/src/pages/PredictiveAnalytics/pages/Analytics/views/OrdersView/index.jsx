@@ -31,7 +31,7 @@ import SourceAndFunnelWidget from "../../../../../../widgets/PredictiveAnalytics
 
 import { buildPayload, getOrderedWidgets, getWidgetConfigBasedOnDate } from "../../helpers";
 
-import { useFetchPredictiveAnalyticsSuggestionsV2 } from "../../../../../../api/predictiveAnalytics";
+import useFilterValueCatalog from "../../../../hooks/useFilterValueCatalog";
 import {
   GLOBAL_FILTER_KEYS,
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
@@ -296,65 +296,28 @@ const OrdersView = ({
     }))
   );
 
-  const {
-    data: {
-      data: { main: widgetList = [], managerDashboard = [], recruiterDashboard = [] } = {},
-    } = {},
-  } = useFetchWidgetsForDashboard({
-    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
-    dashboardId: getDashboardIdForProduct({
-      dashboards,
-      filters: globalFilters,
+  const { data: { data: { main: widgetList = [], recruiterDashboard = [] } = {} } = {} } =
+    useFetchWidgetsForDashboard({
       productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
-    }),
+      dashboardId: getDashboardIdForProduct({
+        dashboards,
+        filters: globalFilters,
+        productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+      }),
+    });
+
+  // Shared PERSONA-SCOPED filter_value_catalog (one fetch per persona, cached across tabs, refetches
+  // on persona change). Its internal widget-list fetch dedupes with this view's via React Query.
+  const { filterCatalog, parseCatalogValues } = useFilterValueCatalog({
+    selectedPersonaType,
+    selectedPersona,
   });
 
-  const filterCatalogWidgetId = useMemo(() => {
-    const allWidgets = [...widgetList, ...managerDashboard, ...recruiterDashboard];
-    return allWidgets?.find((w) =>
-      w.widgetId?.startsWith("predictive_analytics_filter_value_catalog")
-    )?.widgetId;
-  }, [widgetList, managerDashboard, recruiterDashboard]);
-
-  const filterCatalogPayload = useMemo(() => {
-    if (!filterCatalogWidgetId || !globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return null;
-    return {
-      filters: {
-        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
-        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
-      },
-    };
-  }, [filterCatalogWidgetId, globalFilters]);
-
-  const { data: { data: filterCatalog = {} } = {} } = useFetchPredictiveAnalyticsSuggestionsV2(
-    filterCatalogPayload,
-    { widgetId: filterCatalogWidgetId }
-  );
-
   const analyticsIssueOptions = useMemo(() => {
-    const raw = filterCatalog?.data?.[0]?.analytics_table_issues;
-    if (!raw) return [];
-    try {
-      const issues = typeof raw === "string" ? JSON.parse(raw) : raw;
-      if (!Array.isArray(issues)) return [];
-      return issues.map((str) => ({ key: str, label: str }));
-    } catch {
-      return [];
-    }
+    const issues = parseCatalogValues("analytics_table_issues");
+    return issues.map((str) => ({ key: str, label: str }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filterCatalog]);
-
-  // Parse a "<X> Values" key from the filter_value_catalog (data[0], JSON-stringified array).
-  const parseCatalogValues = (key) => {
-    const raw = filterCatalog?.data?.[0]?.[key];
-    if (!raw) return [];
-    try {
-      const arr = typeof raw === "string" ? JSON.parse(raw) : raw;
-      return Array.isArray(arr) ? arr.filter(Boolean) : [];
-    } catch {
-      return [];
-    }
-  };
 
   // Source the "+ Add filters" option lists from filter_value_catalog so every persona's
   // dropdowns are populated from the same catalog (keyed by the AddFiltersButton

@@ -1,5 +1,6 @@
 import StatWithChartWidget from "../../../../../widgets/common/StatWithChart";
 import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { ORDERS_LOCAL_DIMENSION_FILTERS } from "./ordersLocalFilters";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "upToDateParam", localKey: "upToDateParam" },
@@ -10,6 +11,8 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "fillProbabilityLabel", localKey: "fillProbabilityLabel" },
   { globalKey: "timeToFillLabel", localKey: "timeToFillLabel" },
   { globalKey: "orderPurpose", localKey: "orderPurpose" },
+  // Location / Source / Order-detail "+ Add filters" chips (Leadership had these as no-op chips).
+  ...ORDERS_LOCAL_DIMENSION_FILTERS,
 ];
 
 const WIDGET_IDENTIFIER = "predictive_analytics_fill_probability";

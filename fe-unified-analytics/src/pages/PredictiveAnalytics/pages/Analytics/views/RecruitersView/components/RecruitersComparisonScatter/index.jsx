@@ -27,6 +27,12 @@ const OTHER_COLOR = "#525DC2";
 const TOP_PERFORMER_COLOR = "#16A34A60";
 const NEEDS_IMPROVEMENT_COLOR = "#DC262660";
 
+// Fixed chart height (within ChartHolder's 300–360px band). Using a DEFINITE height instead of
+// height:null breaks the measure-feedback loop: height:null made Highcharts size to the holder
+// while the holder's `height:100%` was indefinite (content-driven flex column), so each render
+// reflowed → holder grew → resize → render… until max-height:360px clamped it ("grows then stops").
+const CHART_HEIGHT = 340;
+
 const AXIS_PRESETS = {
   fp_vs_ttf: {
     label: "Fill probability vs time to fill",
@@ -126,9 +132,9 @@ const buildOptions = ({ rows, preset, singleSeries, teamLabel, otherLabel }) => 
   return {
     chart: {
       type: "scatter",
-      // height: null lets the chart fill its (stretched) container so the card
-      // matches the sibling "Your orders by" widget; ChartHolder caps it at 360px.
-      height: null,
+      // DEFINITE height (not null) — see CHART_HEIGHT note: avoids the holder/chart measure loop
+      // that made the widget grow on every render.
+      height: CHART_HEIGHT,
       zoomType: "xy",
       events: { render: drawQuadrants },
     },
@@ -189,8 +195,23 @@ const buildOptions = ({ rows, preset, singleSeries, teamLabel, otherLabel }) => 
     series: singleSeries
       ? [{ name: otherLabel, data: otherPoints, color: OTHER_COLOR }]
       : [
-          { name: teamLabel, data: teamPoints, color: TEAM_COLOR },
-          { name: otherLabel, data: otherPoints, color: OTHER_COLOR },
+          // "Recruiters" first (lower zIndex) and "You" last with a higher zIndex + a white-bordered,
+          // slightly larger marker, so the team point is ALWAYS drawn ON TOP. Otherwise, when a "You"
+          // recruiter shares exact coords with the cluster of zero-data recruiters (e.g. 90 / 0.01),
+          // the later-drawn "Recruiters" series buried the "You" dot and it looked like it never rendered.
+          { name: otherLabel, data: otherPoints, color: OTHER_COLOR, zIndex: 1 },
+          {
+            name: teamLabel,
+            data: teamPoints,
+            color: TEAM_COLOR,
+            zIndex: 2,
+            marker: {
+              radius: 6,
+              symbol: "circle",
+              lineWidth: 1.5,
+              lineColor: "#ffffff",
+            },
+          },
         ],
   };
 };

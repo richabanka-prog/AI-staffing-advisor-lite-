@@ -29,6 +29,7 @@ import {
   useFetchPredictiveAnalyticsDateRange,
   useFetchPredictiveAnalyticsSuggestions,
 } from "../../../../api/predictiveAnalytics";
+import useFilterValueCatalog from "../../hooks/useFilterValueCatalog";
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
 import { formatDate } from "../../../../utils/dateHelpers";
@@ -89,12 +90,51 @@ const Analytics = ({
     buildSuggestionsPayload({ filters: globalFilters })
   );
 
+  // Shared PERSONA-SCOPED filter_value_catalog (one fetch per persona, cached across tabs; refetches
+  // on persona change). Drives the TOP advanced-filter bar's Client/Cost center/Region options so
+  // every persona — incl. Manager — gets populated dropdowns (the V1 `suggestions` endpoint returned
+  // nothing for Manager). See hooks/useFilterValueCatalog.
+  const { filterCatalog, parseCatalogValues } = useFilterValueCatalog({
+    selectedPersonaType,
+    selectedPersona,
+  });
+
+  // Catalog-backed client/costCenter/region arrays, keyed the way getOptions expects. Merged OVER
+  // the V1 suggestions so the bar prefers the catalog but still works if the catalog is absent.
+  const catalogAdvancedValues = useMemo(
+    () => ({
+      client: parseCatalogValues("Client Values"),
+      costCenter: parseCatalogValues("Cost Center Values"),
+      region: parseCatalogValues("Region Values"),
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [filterCatalog]
+  );
+
+  const mergeCatalogValues = (base) => {
+    const out = { ...(base || {}) };
+    Object.entries(catalogAdvancedValues).forEach(([key, values]) => {
+      if (values?.length) out[key] = values;
+    });
+    return out;
+  };
+
   const { data: { data: { data: clientDateRange = [] } = {} } = {} } =
     useFetchPredictiveAnalyticsDateRange(buildDateRangePayload({ filters: globalFilters }));
 
   const advancedFilterOptions = useMemo(() => {
-    return getAdvancedFilterOptions({ suggestions, allSuggestions, advancedFilters });
-  }, [JSON.stringify(suggestions), JSON.stringify(allSuggestions), advancedFilters]);
+    return getAdvancedFilterOptions({
+      suggestions: mergeCatalogValues(suggestions),
+      allSuggestions: mergeCatalogValues(allSuggestions),
+      advancedFilters,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    JSON.stringify(suggestions),
+    JSON.stringify(allSuggestions),
+    JSON.stringify(catalogAdvancedValues),
+    advancedFilters,
+  ]);
 
   const advancedFilterSections = useMemo(() => {
     return getAdvancedFilterSections({ advancedFilters });
@@ -167,31 +207,44 @@ const Analytics = ({
   // under the old persona never rides into the new persona's payload. The CTA-seed effect below
   // still runs once on (re)mount. (Replaces the former useResetFiltersOnPersonaChange hook.)
 
-  // Seed localFilters from the Orders-namespaced URL params written by Overview-tab
-  // CTAs (ANALYTICS_ORDERS_PARAMS.*). Runs once; the params are consumed (cleared
-  // from URL) so a refresh doesn't re-apply, and no other sub-tab can read them.
-  const seedAppliedRef = useRef(false);
+  // Seed localFilters from the Orders-namespaced URL params written by CTAs
+  // (ANALYTICS_ORDERS_PARAMS.*) — both cross-tab (Overview→Orders, fresh Analytics mount) AND
+  // intra-Analytics (Recruiters/WFP→Orders, where <Analytics> does NOT remount — only the child
+  // <Route> swaps). The earlier once-per-mount guard meant an intra-Analytics CTA's freshly-written
+  // params were never consumed (the effect had already run on mount). So this now RE-RUNS whenever
+  // an Orders param appears: it reads them into localFilters and strips them. Stripping removes the
+  // params, so the effect is self-terminating (it won't re-fire once consumed).
+  //
+  // Signature of the currently-present Orders params — the effect runs whenever it changes from
+  // empty→present (and the strip then drives it back to empty).
+  const ordersParamsSignature = Object.values(ANALYTICS_ORDERS_PARAMS)
+    .map((paramName) => `${paramName}=${searchParams.get(paramName) ?? ""}`)
+    .join("&");
+  const ordersSeedInitRef = useRef(false);
   useEffect(() => {
-    if (seedAppliedRef.current) return;
-
-    // Read ONLY this sub-tab's namespaced redirect params (Orders). Each maps to the
-    // localFilters key it lands on (incl. breakdownByMetric for the "Breakdown by"
-    // widget and jobCategory as a removable "+ Add filters" chip). Distinct names
-    // mean no other sub-tab can read or strip these.
+    // Read ONLY this sub-tab's namespaced redirect params (Orders). Each maps to the localFilters
+    // key it lands on (incl. breakdownByMetric for the "Breakdown by" widget and jobCategory as a
+    // removable "+ Add filters" chip). Distinct names mean no other sub-tab can read or strip these.
     const incomingLocal = {};
     Object.entries(ANALYTICS_ORDERS_PARAMS).forEach(([stateKey, paramName]) => {
       const v = searchParams.get(paramName);
       if (v) incomingLocal[stateKey] = v;
     });
 
-    if (Object.keys(incomingLocal).length > 0) {
+    const hasIncoming = Object.keys(incomingLocal).length > 0;
+
+    // Nothing to do after the initial mount once there are no Orders params present — avoids a
+    // redundant setSearchParams on every unrelated URL change.
+    if (!hasIncoming && ordersSeedInitRef.current) return;
+
+    if (hasIncoming) {
       setLocalFilters((lf) => ({ ...(lf || {}), ...incomingLocal }));
     }
 
-    // Clear-on-consume: ALWAYS strip this sub-tab's params on first mount (even when none
-    // were present), so a redirect that wrote Orders params can never leave them in the URL
-    // — e.g. if the user lands on a different sub-tab first. Use the FUNCTIONAL updater (not a
-    // captured `searchParams` snapshot) so this commutes with the concurrent ?highlight= clear
+    // Clear-on-consume: strip this sub-tab's params (always on the first mount even when none were
+    // present, so a redirect that wrote Orders params can never leave them in the URL when the user
+    // lands on a different sub-tab first; and after every consume). Use the FUNCTIONAL updater (not
+    // a captured `searchParams` snapshot) so this commutes with the concurrent ?highlight= clear
     // from useScrollHighlight — each deletes only its own keys from the live params.
     setSearchParams(
       (prev) => {
@@ -202,9 +255,9 @@ const Analytics = ({
       { replace: true }
     );
 
-    seedAppliedRef.current = true;
+    ordersSeedInitRef.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [ordersParamsSignature]);
 
   useEffect(() => {
     if (!!globalFilters) {

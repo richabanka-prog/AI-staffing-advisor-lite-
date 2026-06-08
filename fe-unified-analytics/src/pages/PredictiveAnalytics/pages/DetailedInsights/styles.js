@@ -5,9 +5,16 @@ export const DetailedInsightsContainer = styled.div`
   flex-direction: column;
   gap: 1.5rem;
   width: 100%;
-  /* height: 100%; */
-  overflow: auto;
-  padding-bottom: 1rem;
+  /* Make THIS element the scroll container so the padding-bottom is reachable. It mounts as a flex
+     child of PredictiveAnalyticsContainer (in-place from the Insights tab) or inside the route
+     wrapper div (InsightDetailsWrapper) — both are flex / definite-height parents. flex:1 +
+     min-height:0 lets it fill the remaining space and scroll internally (the flex min-height:0
+     idiom), instead of growing unbounded and letting an ancestor clip the bottom. Mirrors the
+     working OverviewContainer / Analytics ContentContainer pattern. */
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
 `;
 export const Header = styled.div`
   display: flex;
@@ -18,8 +25,9 @@ export const Body = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  /* flex: 1; */
-  height: 100%;
+  /* No height:100% — let Body grow to its content so the parent DetailedInsightsContainer scrolls
+     (and its padding-bottom stays reachable). Capping Body at 100% would make its own content
+     overflow/clip instead of the container scrolling. */
 `;
 export const BackContainer = styled.div`
   display: flex;

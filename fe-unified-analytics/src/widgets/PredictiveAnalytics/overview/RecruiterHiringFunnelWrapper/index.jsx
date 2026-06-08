@@ -28,8 +28,8 @@ import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/
 const RECRUITER_GROUP_BY_OPTIONS = [
   { id: "client", value: "Client" },
   { id: "costCenter", value: "Cost Center" },
-  { id: "jobCategory", value: "Job Category" },
-  { id: "jobType", value: "Job Type" },
+  { id: "jobCategory", value: "Order Category" },
+  { id: "jobType", value: "Order Type" },
   { id: "region", value: "Region" },
   { id: "branch", value: "Branch" },
 ];
@@ -38,8 +38,8 @@ const RECRUITER_GROUP_BY_OPTIONS = [
 const MANAGER_GROUP_BY_OPTIONS = [
   { id: "recruiter", value: "Recruiter" },
   { id: "costCenter", value: "Cost Center" },
-  { id: "jobCategory", value: "Job Category" },
-  { id: "jobType", value: "Job Type" },
+  { id: "jobCategory", value: "Order Category" },
+  { id: "jobType", value: "Order Type" },
   { id: "region", value: "Region" },
   { id: "branch", value: "Branch" },
 ];
