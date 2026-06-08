@@ -94,6 +94,13 @@ const buildOptions = ({ rows, preset, singleSeries, teamLabel, otherLabel }) => 
     return this.value;
   };
 
+  // Round the x-axis tick labels (Time to fill days / Hires) to whole numbers — mirrors the
+  // tooltip's `this.x.toFixed(0)`. Without this, non-integer Highcharts ticks (e.g. 37.85) render
+  // with decimals while the tooltip shows the rounded value, an inconsistency.
+  const xLabelFormatter = function () {
+    return Math.round(this.value);
+  };
+
   // Draw the two shaded quadrants (green top-left = "Top performer", pink
   // bottom-right = "Needs improvement") as SVG rects clipped to the plot area.
   // Highcharts plotBands span a full axis, so a true quadrant needs custom rects.
@@ -146,7 +153,7 @@ const buildOptions = ({ rows, preset, singleSeries, teamLabel, otherLabel }) => 
       gridLineColor: "#F1F5F9",
       gridLineWidth: 1,
       lineColor: "#E2E8F0",
-      labels: { style: { color: "#64748B", fontSize: "11px" } },
+      labels: { formatter: xLabelFormatter, style: { color: "#64748B", fontSize: "11px" } },
       plotLines: [{ color: "#CBD5E0", width: 1, value: xMid, dashStyle: "Dash", zIndex: 2 }],
     },
     yAxis: {

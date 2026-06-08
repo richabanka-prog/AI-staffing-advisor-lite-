@@ -45,25 +45,20 @@ const METRICS_SECTION = {
       optionsSource: "static:risk",
       staticOptions: riskStatic,
     },
-    {
-      id: "order_purpose",
-      label: "Order Purpose",
-      field: "orderPurpose",
-      optionsSource: "static:orderPurpose",
-      staticOptions: [
-        { value: "sourcing", label: "Sourcing" },
-        { value: "hiring", label: "Hiring" },
-      ],
-    },
   ],
 };
 
-// WFP / Scenario Planning sub-tab: same metrics as Orders MINUS "Order Purpose"
-// (order_purpose is an Orders-only chip; the WFP recommend/tables don't expose it).
-// Derived from METRICS_SECTION so the other three metric items stay in lockstep.
-const METRICS_SECTION_WFP = {
-  ...METRICS_SECTION,
-  items: METRICS_SECTION.items.filter((item) => item.field !== "orderPurpose"),
+// Reusable "Order Purpose" item — lives under the "Order details" section (it describes the
+// order, not a performance metric). Static Sourcing/Hiring options; field maps to BE order_purpose.
+const ORDER_PURPOSE_ITEM = {
+  id: "order_purpose",
+  label: "Order Purpose",
+  field: "orderPurpose",
+  optionsSource: "static:orderPurpose",
+  staticOptions: [
+    { value: "sourcing", label: "Sourcing" },
+    { value: "hiring", label: "Hiring" },
+  ],
 };
 
 const LOCATION_SECTION = {
@@ -150,6 +145,7 @@ const ORDER_DETAILS_ORDERS_TAB = {
       optionsSource: "suggestions:jobGroup",
       hasSearch: true,
     },
+    ORDER_PURPOSE_ITEM,
     // Client + Cost center removed from local filters — they live in the TOP global
     // advanced-filter bar (Client | Cost center | Region).
   ],
@@ -187,6 +183,7 @@ const ORDER_DETAILS_RECRUITER_VARIANT = {
       optionsSource: "suggestions:jobGroup",
       hasSearch: true,
     },
+    ORDER_PURPOSE_ITEM,
     // Client + Cost center removed from local filters — they live in the TOP global
     // advanced-filter bar (Client | Cost center | Region).
   ],
@@ -273,7 +270,7 @@ export const getFilterSections = ({ persona, tab }) => {
       ];
     }
     if (tab === "workforce-planning") {
-      return [TEAM_MANAGER_WFP, METRICS_SECTION_WFP];
+      return [TEAM_MANAGER_WFP, METRICS_SECTION];
     }
   }
   if (persona === "ta_lead") {
@@ -290,7 +287,7 @@ export const getFilterSections = ({ persona, tab }) => {
       ];
     }
     if (tab === "workforce-planning") {
-      return [TEAM_TA_LEAD_ORDERS, METRICS_SECTION_WFP];
+      return [TEAM_TA_LEAD_ORDERS, METRICS_SECTION];
     }
   }
   if (persona === "recruiter") {
@@ -299,7 +296,7 @@ export const getFilterSections = ({ persona, tab }) => {
       return [LOCATION_SECTION, SOURCE_SECTION, ORDER_DETAILS_RECRUITER_VARIANT, METRICS_SECTION];
     }
     if (tab === "workforce-planning") {
-      return [METRICS_SECTION_WFP];
+      return [METRICS_SECTION];
     }
   }
   return null;

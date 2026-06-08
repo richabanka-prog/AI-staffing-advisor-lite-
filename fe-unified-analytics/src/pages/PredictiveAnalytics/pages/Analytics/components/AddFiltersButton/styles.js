@@ -68,7 +68,7 @@ export const Popover = styled.div`
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
   z-index: 50;
   padding: 8px 0;
-  max-height: 70vh;
+  max-height: 480px;
   overflow-y: auto;
 `;
 

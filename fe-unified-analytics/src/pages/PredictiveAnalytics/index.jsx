@@ -475,6 +475,13 @@ const PredictiveAnalytics = () => {
     // Allow persona re-initialization for the new client's persona lists.
     hasInitializedPersonaRef.current = false;
 
+    // Clear the top Analytics advanced-filter bar chips (Client / Cost center / Region) and the
+    // Insights advanced filters — they belong to the previous client and must not carry over
+    // (mirrors handlePersonaSelect's reset). The local "+ Add filters" chips live in the
+    // remounted <Analytics>/<Overview> subtree (persona key-remount) + are URL-stripped below.
+    setAnalyticsAdvancedFilters([]);
+    setInsightsAdvancedFilters([]);
+
     // Move to Overview by default, preserving the (now-updated) global filter params but
     // stripping any stale analytics local-filter params so they don't survive the reset.
     const search = stripLocalFilterParams(searchParams).toString();
