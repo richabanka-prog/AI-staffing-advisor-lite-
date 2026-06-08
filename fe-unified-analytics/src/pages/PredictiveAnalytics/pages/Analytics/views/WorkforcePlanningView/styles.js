@@ -35,13 +35,16 @@ export const UnachievableBanner = styled.div`
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  background: #fff3e0;
-  color: #b45309;
+  background: #ffebee;
+  color: #3d4759;
   padding: 10px 16px;
   border-radius: 8px;
   font-size: 13px;
   line-height: 1.4;
   margin-bottom: 12px;
+  border: 1px solid #ef9a9a;
+  margin-left: 20px;
+  margin-right: 20px;
 `;
 
 export const Card = styled.div`

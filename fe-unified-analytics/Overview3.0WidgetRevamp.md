@@ -772,8 +772,14 @@ When applying this v3 pattern to other tabs:
 
 ## 7. Outstanding / Known Gaps
 
-- **Sort headers in Recruiter Bandwidth V3** — local-only sort state, not wired to API (§5.5).
-- **All console-log redirects** — to be replaced with real router navigation (§5.7).
+- **Sort headers in Recruiter Bandwidth V3** — ✅ RESOLVED: server-side sort wired to BE `sortBy`/`sortOrder`
+  (camelCase enums); red Risky-Orders color removed; reallocation tooltip → "Reallocate to {n} other recruiters".
+  See `PREDICTIVE_ANALYTICS_V3_CONTEXT.md` §10.4.
+- **All console-log redirects** — ✅ mostly RESOLVED: Overview CTAs now navigate via `build*Url` helpers (OrdersOverviewV3
+  segment carries the Hiring/Sourcing chip as `orderPurpose`; RecruiterBandwidthV3 "Open recruiter" → Orders sub-tab;
+  RecruiterCapacity/PrimaryClient → Orders with the relevant filter). AllOrdersAndPriorityActions My-Order card now shows
+  an "Order Purpose" chip after Risk Level. Order Performance Breakdown sends `breakdownBy`+`breakdownValueParam` to BE.
+  See `PREDICTIVE_ANALYTICS_V3_CONTEXT.md` §10.4 / §11.
 - **TA Lead Right Column height** — TopClientsHealth widget caps at `maxHeight: 1100px` and may end short of LeftColumn's bottom (Recruiter Capacity + Insights + HealthTabsCard stack). User flagged this; deferred for a separate look.
 - **`predictive_analytics_manager_recruiters_performance_table`** — only the `..._table` variant matches our config-map key. The duplicate `..._v2_pre_prod` and base `..._pre_prod` variants in BE response are silently dropped (good — defensive).
 - **Manager Insights widget** — kept as-is, no v3 design provided yet. May get a refresh in a future iteration.

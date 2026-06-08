@@ -84,10 +84,14 @@ export const getPredictiveAnalyticsSuggestionsV2 = (payload, params) => {
 // Workforce Planning / Scenario Planning "what-if" recommendation. Drives both the
 // default funnel (target_drop: 0) and the post-Apply prediction (target_drop > 0).
 export const getWorkforcePlanningRecommendation = (payload, params) => {
-  return unifiedServiceClient.post(`/predictive-analytics/workforce-planning/recommendations`, payload, {
-    headers: {
-      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
-    },
-    params,
-  });
+  return unifiedServiceClient.post(
+    `/predictive-analytics/workforce-planning/recommendations`,
+    payload,
+    {
+      headers: {
+        accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
+      },
+      params,
+    }
+  );
 };
