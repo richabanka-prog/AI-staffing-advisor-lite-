@@ -218,7 +218,7 @@ export const BandwidthBadge = styled.span`
 
 export const RiskyValue = styled.span`
   font-weight: 500;
-  color: ${({ $risky }) => ($risky ? "#dc2626" : "#1a202c")};
+  color: #1a202c;
 `;
 
 export const PaginationBar = styled.div`

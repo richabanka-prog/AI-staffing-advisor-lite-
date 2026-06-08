@@ -2,22 +2,12 @@ import { useState, useMemo, useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { isAfter, isSameDay, startOfMonth, subMonths } from "date-fns";
 
-import {
-  OverviewContainer,
-  Row,
-  FirstRow,
-  Col0,
-  Col1,
-  ContentContainer,
-  EmptyContainer,
-} from "./styles";
+import { OverviewContainer, ContentContainer } from "./styles";
 
-import WidgetLoader from "../../../../components/common/WidgetLoader";
-import WidgetSkeleton from "../../../../components/common/WidgetSkeleton";
-import Loader from "../../../../components/common/Loader";
 import TALeadView from "./views/TALeadView";
 import RecruiterView from "./views/RecruiterView";
 import ManagerView from "./views/ManagerView";
+import PALoadingSkeleton from "../../components/PALoadingSkeleton";
 
 import { buildPayload, getLocalFilters, getOrderedWidgets } from "./helpers";
 import { RECRUITER_CAPACITY_CONFIG_MAP } from "./apiBuilders/RecruiterCapacity";
@@ -101,7 +91,11 @@ const Overview = ({
     };
   }, [globalFilters, localFilters, weekStart, selectedPersona]);
 
-  const isLoading = !products?.length || !hierarchy;
+  // Include the dashboard widget-LIST fetch: without it the TA Lead branch of renderView()
+  // falls through to `return null` while the list is in flight (widgets === []), producing a
+  // blank body before the per-widget skeletons can lay out. Only the LIST call belongs here —
+  // never the per-widget useFetchWidgetsData state, or the grid would never render.
+  const isLoading = !products?.length || !hierarchy || isWidgetsForDashboardLoading;
 
   const widgets = useMemo(() => {
     if (!widgetList?.length) return [];
@@ -218,20 +212,12 @@ const Overview = ({
     Mixpanel.trackEvent("PA Overview Page Opened");
   }, []);
 
-  const Load = (flex = "1", key, styles = {}) => (
-    <LoadingContainer style={{ flex, ...styles }} key={key}>
-      <WidgetLoader />
-    </LoadingContainer>
-  );
-
   const renderView = () => {
-    // Show loader while data is loading
+    // Skeleton grid while global data OR the dashboard widget-list is still loading. Mirrors the
+    // persona's real layout and reuses the same WidgetLoader shimmer the widgets show during their
+    // data fetch, so the transition list-loading -> per-widget-loading is a seamless continuation.
     if (isLoading) {
-      return (
-        <EmptyContainer>
-          <Loader size="medium" />
-        </EmptyContainer>
-      );
+      return <PALoadingSkeleton variant={selectedPersonaType} />;
     }
 
     // Render based on selected persona type

@@ -14,7 +14,6 @@ import MagicAiIcon from "../../../../../../../components/MagicAiIcon";
 import LightTooltip from "../../../../../../../components/LightTooltip";
 import {
   buildOrdersTabUrl,
-  buildRecruitersTabUrl,
   buildWorkforcePlanningUrl,
   buildInsightsTabUrl,
   WFP_TABLE_TABS,
@@ -64,15 +63,17 @@ const COLUMNS = [
 
 const PAGE_SIZE_OPTIONS = [10, 20, 50];
 
-// Column key → BE `sort_by` enum value (snake_case). Non-sortable columns omitted.
+// Column key → BE `sortBy` enum value (camelCase, per the agreed sort contract). Non-sortable
+// columns omitted. The recruiter column sorts by name; recruiterEmail/reallocationRecommendations
+// are valid BE enums too (no dedicated sortable column for them in this table today).
 const SORT_BY_API_MAP = {
-  recruiter: "recruiter_name",
-  bandwidth: "bandwidth_status",
-  risky: "risky_orders",
-  active: "active_orders",
-  fillProb: "avg_fill_probability",
-  ttf: "avg_time_to_fill",
-  hires: "total_hires",
+  recruiter: "recruiterName",
+  bandwidth: "bandwidthStatus",
+  risky: "riskyOrders",
+  active: "activeOrders",
+  fillProb: "avgFillProb",
+  ttf: "avgTimeToFill",
+  hires: "totalHires",
 };
 // Reverse lookup: BE enum → column key (to mark the active sorted column from filters).
 const COL_KEY_BY_SORT_API = Object.fromEntries(
@@ -90,13 +91,13 @@ const useBandwidthNavigation = () => {
       if (action === "insights") {
         navigate(buildInsightsTabUrl({ baseSearchParams: searchParams, recruiterId }));
       } else if (action === "external-link") {
-        // "Open recruiter" → Recruiters sub-tab, filtered to this recruiter, with the
-        // "All recruiters in team" table highlighted.
+        // "Open recruiter" → Orders sub-tab, filtered to this recruiter page-wide, with the
+        // orders breakdown table highlighted.
         navigate(
-          buildRecruitersTabUrl({
+          buildOrdersTabUrl({
             baseSearchParams: searchParams,
             recruiterIdFilter: recruiterId,
-            highlight: SCROLL_TARGETS.ALL_RECRUITERS_TABLE,
+            highlight: SCROLL_TARGETS.ORDERS_BREAKDOWN_TABLE,
           })
         );
       } else if (action === "reallocation") {
@@ -230,7 +231,6 @@ const RecruiterBandwidthV3 = ({ data, filters, onFilterChange }) => {
           </Thead>
           <Tbody>
             {recruiters.map((r) => {
-              const isRisky = r.active_orders > 0 && r.high_risk_orders / r.active_orders >= 0.5;
               const fillProb = ((r.avg_fill_prob || 0) * 100).toFixed(0);
               const ttf = Math.round(r.avg_time_to_fill || 0);
               const recruiterId = r.recruiter_id;
@@ -256,7 +256,10 @@ const RecruiterBandwidthV3 = ({ data, filters, onFilterChange }) => {
                         const reallocationCount = Number(r.reallocation_recommendations) || 0;
                         const hasReallocations = reallocationCount > 0;
                         return (
-                          <LightTooltip title="Reallocation recommendations" placement="top">
+                          <LightTooltip
+                            title={`Reallocate to ${reallocationCount} other recruiters`}
+                            placement="top"
+                          >
                             <RepeatBadge
                               $disabled={!hasReallocations}
                               onClick={
@@ -287,7 +290,7 @@ const RecruiterBandwidthV3 = ({ data, filters, onFilterChange }) => {
                     </BandwidthBadge>
                   </Td>
                   <Td>
-                    <RiskyValue $risky={isRisky}>{r.high_risk_orders ?? 0}</RiskyValue>
+                    <RiskyValue>{r.high_risk_orders ?? 0}</RiskyValue>
                   </Td>
                   <Td>{r.active_orders ?? 0}</Td>
                   <Td>{fillProb}%</Td>

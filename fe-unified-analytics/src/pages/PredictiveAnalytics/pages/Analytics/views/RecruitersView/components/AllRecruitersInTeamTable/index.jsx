@@ -114,11 +114,12 @@ const AllRecruitersInTeamTable = ({ widgetId, filters, selectedPersonaType, enab
     if (action === "insights") {
       navigate(buildInsightsTabUrl({ baseSearchParams: searchParams, recruiterId }));
     } else if (action === "external-link") {
+      // "Open recruiter" → Orders sub-tab with the recruiter filter applied page-wide; no widget
+      // highlight (the recruiter scopes the whole page, so nothing specific to scroll to).
       navigate(
         buildOrdersTabUrl({
           baseSearchParams: searchParams,
           recruiterIdFilter: recruiterId,
-          highlight: SCROLL_TARGETS.ORDERS_BREAKDOWN_TABLE,
         })
       );
     } else if (action === "reallocation") {

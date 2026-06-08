@@ -47,6 +47,7 @@ export const IssuesListContainer = styled.div`
   flex: 1;
   overflow-y: auto;
   min-height: 0;
+  max-height: 300px;
 `;
 export const IssuesDropdownTitle = styled.div`
   padding: 8px 16px 12px;

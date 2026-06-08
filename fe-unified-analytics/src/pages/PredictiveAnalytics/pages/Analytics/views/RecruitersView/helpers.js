@@ -100,6 +100,58 @@ export const translateIdFilters = (filters, widgetId) => {
   return out;
 };
 
+// Email → readable name (recruiter@demo.com → "Recruiter"). Mirrors the WFP formatName.
+const recruiterNameFromEmail = (value) => {
+  if (!value) return "";
+  const raw = String(value);
+  const local = raw.includes("@") ? raw.split("@")[0] : raw;
+  return local
+    .replace(/[._]+/g, " ")
+    .trim()
+    .split(" ")
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+};
+
+/**
+ * Build recruiter dropdown options ([{ id, name }]) from the filter_value_catalog response.
+ * The catalog nests values under `data[0]` and ships "Recruiter Values" as a JSON-stringified
+ * array of emails. Each email is mapped to the persona `recruiters` list (case-insensitive) to
+ * resolve an id + display name; an unmatched email becomes its own id (the recruiterId filter
+ * accepts the email too, same as the Overview Hiring-Funnel). Never drops a catalog email.
+ *
+ * @param {object} filterCatalog - the `filterCatalog` object (reads `filterCatalog.data[0]`)
+ * @param {Array<{id,name,email}>} recruiters - persona-provided recruiter list (for id/name)
+ * @returns {Array<{id:string, name:string}>}
+ */
+export const buildRecruiterOptionsFromCatalog = (filterCatalog, recruiters) => {
+  const raw = filterCatalog?.data?.[0]?.["Recruiter Values"];
+  if (!raw) return [];
+  let emails = [];
+  try {
+    emails = typeof raw === "string" ? JSON.parse(raw) : raw;
+  } catch {
+    emails = [];
+  }
+  if (!Array.isArray(emails)) return [];
+  const byEmail = (recruiters || []).reduce((acc, r) => {
+    if (r?.email) acc[String(r.email).toLowerCase()] = r;
+    return acc;
+  }, {});
+  return [...new Set(emails)]
+    .filter(Boolean)
+    .map((email) => {
+      const match = byEmail[String(email).toLowerCase()];
+      return {
+        id: String(match?.id ?? email),
+        name: match?.name || recruiterNameFromEmail(email),
+        email,
+      };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+};
+
 /**
  * Build a single useFetchWidgetsData entry for a widget id + optional local params.
  * Returns null when filters are not yet ready.

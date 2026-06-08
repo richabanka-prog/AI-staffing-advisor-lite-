@@ -9,6 +9,9 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "managerId", localKey: "managerId" },
   { globalKey: "recruiterId", localKey: "recruiterId" },
   { globalKey: "riskGroupLabel", localKey: "riskGroupLabel" },
+  { globalKey: "fillProbabilityLabel", localKey: "fillProbabilityLabel" },
+  { globalKey: "timeToFillLabel", localKey: "timeToFillLabel" },
+  { globalKey: "orderPurpose", localKey: "orderPurpose" },
 ];
 
 const WIDGET_IDENTIFIER = "predictive_analytics_breakdown_by";

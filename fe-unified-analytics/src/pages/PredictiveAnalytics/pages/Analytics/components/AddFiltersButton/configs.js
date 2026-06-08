@@ -196,6 +196,20 @@ const ORDER_DETAILS_RECRUITER_VARIANT = {
       optionsSource: "suggestions:jobGroup",
       hasSearch: true,
     },
+    {
+      id: "client",
+      label: "Client",
+      field: "client",
+      optionsSource: "suggestions:client",
+      hasSearch: true,
+    },
+    {
+      id: "cost_center",
+      label: "Cost center",
+      field: "costCenter",
+      optionsSource: "suggestions:costCenter",
+      hasSearch: true,
+    },
   ],
 };
 
@@ -248,13 +262,36 @@ const TEAM_MANAGER_WFP = {
   ],
 };
 
+// Manager Orders sub-tab: scope to one of the manager's recruiters. Same shape as the WFP
+// recruiter filter (field recruiterIdFilter → translated to recruiterId by translateIdFilters);
+// options come from filter_value_catalog "Recruiter Values" mapped via the persona recruiters list.
+const TEAM_MANAGER_ORDERS = {
+  id: "team",
+  label: "Team",
+  items: [
+    {
+      id: "recruiter",
+      label: "Recruiter",
+      field: "recruiterIdFilter",
+      optionsSource: "recruiters",
+      hasSearch: true,
+    },
+  ],
+};
+
 // Returns the section list for the given persona + tab, or null if no filter
 // button should be shown (e.g. Manager Recruiters tab, Recruiter Benchmark tab).
 export const getFilterSections = ({ persona, tab }) => {
   if (persona === "manager") {
     if (tab === "recruiters") return null;
     if (tab === "orders") {
-      return [LOCATION_SECTION, SOURCE_SECTION, ORDER_DETAILS_ORDERS_TAB, METRICS_SECTION];
+      return [
+        LOCATION_SECTION,
+        SOURCE_SECTION,
+        ORDER_DETAILS_ORDERS_TAB,
+        TEAM_MANAGER_ORDERS,
+        METRICS_SECTION,
+      ];
     }
     if (tab === "workforce-planning") {
       return [TEAM_MANAGER_WFP, METRICS_SECTION];

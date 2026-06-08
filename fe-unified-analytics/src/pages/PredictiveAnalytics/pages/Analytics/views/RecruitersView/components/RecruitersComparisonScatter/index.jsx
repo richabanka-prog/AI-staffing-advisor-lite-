@@ -37,13 +37,27 @@ const AXIS_PRESETS = {
     yFormat: "percent",
   },
   wd_vs_hires: {
-    label: "Withdrawals vs Hires",
+    label: "Withdrawal rate vs Hires",
     xKey: "total_hires",
     yKey: "withdrawal_percent",
     xLabel: "Hires",
-    yLabel: "Withdrawals",
+    yLabel: "Withdrawal rate",
     yFormat: "percent",
   },
+};
+
+// Robustly read the "selected team" flag. The BE key is "is_selected_team (Yes / No)" with a
+// "Yes"/"No" string, but be defensive about casing/whitespace and the shorter `is_selected_team`
+// alias / a boolean so the "You" (selected-team) point is never silently dropped into the
+// "other recruiters" series.
+const isSelectedTeamRow = (r) => {
+  const raw = r?.["is_selected_team (Yes / No)"] ?? r?.is_selected_team;
+  if (raw === true) return true;
+  return (
+    String(raw ?? "")
+      .trim()
+      .toLowerCase() === "yes"
+  );
 };
 
 const buildOptions = ({ rows, preset, singleSeries, teamLabel, otherLabel }) => {
@@ -53,12 +67,10 @@ const buildOptions = ({ rows, preset, singleSeries, teamLabel, otherLabel }) => 
   rows.forEach((r) => {
     const x = parseFloat(r[preset.xKey]);
     const y = parseFloat(r[preset.yKey]);
+    // Number.isFinite keeps legitimate 0 values (e.g. 0 hires) — only NaN/null are dropped.
     if (!Number.isFinite(x) || !Number.isFinite(y)) return;
     const pt = { x, y, name: r.recruiter_name };
-    if (
-      !singleSeries &&
-      (r["is_selected_team (Yes / No)"] === "Yes" || r.is_selected_team === "Yes")
-    ) {
+    if (!singleSeries && isSelectedTeamRow(r)) {
       teamPoints.push(pt);
     } else {
       otherPoints.push(pt);

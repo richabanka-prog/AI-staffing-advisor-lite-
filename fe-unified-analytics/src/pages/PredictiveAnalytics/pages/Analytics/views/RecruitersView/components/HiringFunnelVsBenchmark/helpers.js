@@ -114,7 +114,12 @@ export const constructFunnelChart = ({ data, showMissedEvents = false, onLoad })
       formatter: function () {
         const stage = this.points?.[0]?.point?.name || "";
         const lines = this.points
-          .filter((p) => p.series.name === "Your hiring funnel" || p.series.name === "Benchmark")
+          .filter(
+            (p) =>
+              p.series.name === "Your hiring funnel" ||
+              p.series.name === "Benchmark" ||
+              p.series.name === "Missed events"
+          )
           .map(
             (p) =>
               `<div style="display:flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;background:${p.series.color};border-radius:2px;"></span><span>${p.series.name}: <b>${Math.round(p.y)}</b></span></div>`

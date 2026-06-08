@@ -117,15 +117,19 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
   const [selectedMetric, setSelectedMetric] = useState(METRIC_OPTIONS[0]);
   const [searchText, setSearchText] = useState("");
 
-  // Seed the global filters with the default dimension on first render so the initial
-  // API request includes `breakdownBy`. The metric is NOT seeded — it's a client-side
-  // view toggle (one response already carries every metric's fields), so it never
-  // touches the payload or query key and switching it does not refetch.
+  // Seed the global filters with the default dimension AND metric on first render so the initial
+  // API request includes both `breakdownBy` and `breakdownValueParam`. Both now drive the BE query
+  // — switching the metric refetches with the chosen breakdownValueParam.
   useEffect(() => {
     if (!onFilterChange) return;
+    const seed = [];
     if (!filters?.orderBreakdownDimension) {
-      onFilterChange({ field: "orderBreakdownDimension", value: selectedDimension.key });
+      seed.push({ field: "orderBreakdownDimension", value: selectedDimension.key });
     }
+    if (!filters?.orderBreakdownMetric) {
+      seed.push({ field: "orderBreakdownMetric", value: selectedMetric.key });
+    }
+    if (seed.length) onFilterChange(seed.length === 1 ? seed[0] : seed);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -139,9 +143,13 @@ const OrderPerformanceBreakdownWidget = ({ data, filters, onFilterChange }) => {
     }
   };
 
-  // Metric is a purely client-side view toggle — no onFilterChange, so no refetch.
+  // Metric now drives the BE query (breakdownValueParam) so the returned data is scoped to the
+  // chosen metric — push it to the filters to refetch.
   const handleMetricChange = (option) => {
     setSelectedMetric(option);
+    if (onFilterChange) {
+      onFilterChange({ field: "orderBreakdownMetric", value: option.key });
+    }
   };
 
   // Builds the chart options for the active metric AND the descriptor for the pinned

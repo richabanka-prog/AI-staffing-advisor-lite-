@@ -38,6 +38,9 @@ export const ANALYTICS_ORDERS_PARAMS = {
   jobCategory: "analyticsOrdersLocalJobCategory",
   // Orders "Breakdown by" metric preset → seeds the `breakdownByMetric` local key.
   breakdownByMetric: "analyticsOrdersLocalBreakdownValue",
+  // Hiring/Sourcing chip carried from the Risky-Orders-Overview segment click → seeds the
+  // `orderPurpose` local key (consumed by every Orders widget via combinedFilters).
+  orderPurpose: "analyticsOrdersLocalOrderPurpose",
 };
 
 export const ANALYTICS_RECRUITERS_PARAMS = {
@@ -141,6 +144,7 @@ export const buildOrdersTabUrl = ({
   region,
   recruiterIdFilter,
   breakdownValue,
+  orderPurpose,
   highlight,
 } = {}) => {
   const resolvedRiskLabel = riskLabel || (riskEnum ? RISK_ENUM_TO_LABEL[riskEnum] : null);
@@ -156,6 +160,7 @@ export const buildOrdersTabUrl = ({
         region,
         jobCategory,
         breakdownByMetric: breakdownValue,
+        orderPurpose,
       }),
       [HIGHLIGHT_PARAM]: highlight,
     },

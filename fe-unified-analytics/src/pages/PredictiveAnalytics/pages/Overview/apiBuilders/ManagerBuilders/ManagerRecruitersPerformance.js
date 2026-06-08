@@ -9,9 +9,10 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
   { globalKey: "recruiterTablePage", localKey: "pageNumber", default: "1" },
   { globalKey: "recruiterTablePageSize", localKey: "pageSize", default: "10" },
-  // Server-side sort (optional — omitted from the payload when no column is sorted).
-  { globalKey: "recruiterTableSortBy", localKey: "sort_by" },
-  { globalKey: "recruiterTableSortOrder", localKey: "sort_orders" },
+  // Server-side sort (optional — omitted from the payload when no column is sorted). BE keys per
+  // the agreed contract: sortBy (camelCase enum) + sortOrder.
+  { globalKey: "recruiterTableSortBy", localKey: "sortBy" },
+  { globalKey: "recruiterTableSortOrder", localKey: "sortOrder" },
 ];
 
 const buildFilterMap = (filters) => {

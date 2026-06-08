@@ -209,15 +209,29 @@ export const parseKpi = ({
       previous = previousSum;
     }
   } else {
-    // "latest" — most recent reading on the timeline; previous = oldest reading
+    // "latest" — current = most recent reading on the timeline.
     if (current === null) current = latestValueFromTimeline(data, valueKey, dateKey);
-    const sampleRow = data[0] || {};
-    const resolvedDate = resolveKey(sampleRow, dateKey) || dateKey;
-    const resolvedVal = resolveKey(sampleRow, valueKey) || valueKey;
-    const sorted = [...data].sort((a, b) => new Date(a[resolvedDate]) - new Date(b[resolvedDate]));
-    const first = sorted[0];
-    const firstVal = parseFloat(first?.[resolvedVal]);
-    previous = Number.isFinite(firstVal) ? firstVal : null;
+
+    // previous = the "Previous"-phase row (matches the Overview *_last_month baseline and the
+    // averageByPhase KPIs). Falling back to the oldest timeline point — the old behaviour — made
+    // the delta disagree with Overview AND produced absurd jumps (e.g. 1 → 30 = 2900%) when the
+    // earliest reading was tiny; the Previous phase is the true last-period value, so prev=0 now
+    // correctly routes through computeMetricDelta's 100% cap.
+    const prevCount = countRowsForPhase(data, prevCurrentKey, "Previous");
+    const prevSum = prevCount ? sumByPhase(data, valueKey, prevCurrentKey, "Previous") : null;
+    if (prevCount) {
+      previous = prevSum / prevCount;
+    } else {
+      const sampleRow = data[0] || {};
+      const resolvedDate = resolveKey(sampleRow, dateKey) || dateKey;
+      const resolvedVal = resolveKey(sampleRow, valueKey) || valueKey;
+      const sorted = [...data].sort(
+        (a, b) => new Date(a[resolvedDate]) - new Date(b[resolvedDate])
+      );
+      const first = sorted[0];
+      const firstVal = parseFloat(first?.[resolvedVal]);
+      previous = Number.isFinite(firstVal) ? firstVal : null;
+    }
   }
 
   let benchmark = null;

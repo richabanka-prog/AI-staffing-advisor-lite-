@@ -26,6 +26,7 @@ import Subheader from "../../components/common/Subheader";
 import Overview from "./pages/Overview";
 import Nav from "../Reports/Nav";
 import PersonaSelectionDropdown from "./pages/Overview/components/PersonaSelectionDropdown";
+import PALoadingSkeleton from "./components/PALoadingSkeleton";
 import { stripLocalFilterParams } from "./pages/Overview/redirectHelpers";
 import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined";
 import {
@@ -76,6 +77,7 @@ import { appTheme } from "../../styles/theme";
 import { getDashboardIdForProduct } from "../../utils/helpers";
 import { PERMISSIONS } from "../../constants/Permissions";
 import Upgrade from "../Upgrade";
+import Locked from "../../components/common/Locked";
 import { searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import AiStaffingUpsellBanner from "./Images/AI_STAFFFING_UPSELL.svg";
 import Crousel1 from "./Images/Crousel1.svg";
@@ -307,6 +309,23 @@ const PredictiveAnalytics = () => {
     );
   }, [hierarchy, globalFilters]);
 
+  // `hierarchy` is bootstrapped separately (and later) than the 4 core session calls that gate
+  // <Outlet/> in pages/index.jsx, so this page can mount while it's still null. While loading,
+  // `hasPredictiveAnalyticsEnabled` is false AND the <Upgrade> branch (needs hierarchy !== null)
+  // is unreachable — without this flag the whole content area would render blank. Use == to also
+  // catch undefined.
+  const isHierarchyLoading = hierarchy == null;
+
+  // Account/sub-account chosen but NO client selected: PA is client-scoped, so show a "pick a
+  // client" prompt (mirrors SocialAnalytics) instead of the upgrade upsell. Only when an account
+  // context exists — otherwise fall through to the normal upgrade/enabled branches.
+  const noClientSelected =
+    !globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID] &&
+    !!(
+      globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
+      globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]
+    );
+
   const isDemoClient = useMemo(
     () => globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID] === DEMO_CLIENT_ID,
     [globalFilters]
@@ -476,7 +495,7 @@ const PredictiveAnalytics = () => {
       <PredictiveAnalyticsContainer>
         {!isDetailedInsightsOpen && !isSettings && (
           <>
-            {hasPredictiveAnalyticsEnabled && (
+            {(hasPredictiveAnalyticsEnabled || isHierarchyLoading) && (
               <div
                 style={{
                   display: "flex",
@@ -568,7 +587,8 @@ const PredictiveAnalytics = () => {
               </div>
             )}
             <Body>
-              {hasPredictiveAnalyticsEnabled && (
+              {isHierarchyLoading && <PALoadingSkeleton variant={selectedPersonaType} />}
+              {!isHierarchyLoading && hasPredictiveAnalyticsEnabled && (
                 <Routes>
                   <Route
                     path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER}
@@ -759,7 +779,20 @@ const PredictiveAnalytics = () => {
                   <Route path="*" element={<Navigate to="/404" />} />
                 </Routes>
               )}
-              {!hasPredictiveAnalyticsEnabled &&
+              {!isHierarchyLoading &&
+                !hasPredictiveAnalyticsEnabled &&
+                hierarchy !== null &&
+                noClientSelected && (
+                  <Locked
+                    title="Select a specific client to view AI Staffing advisor"
+                    texts={[
+                      "This page provides analytics tailored to specific clients. Please select a client from the dropdown to view relevant data.",
+                    ]}
+                  />
+                )}
+              {!isHierarchyLoading &&
+                !hasPredictiveAnalyticsEnabled &&
+                !noClientSelected &&
                 hierarchy !== null &&
                 (() => {
                   const results = searchHierarchyAcrossProducts(hierarchy, globalFilters);

@@ -170,6 +170,7 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
         fillProbability: formatFillProbability(item.fill_probability),
         timeToFill: formatTimeToFill(item.avg_time_to_fill_days),
         riskLevel: item.risk_level || "",
+        orderPurpose: item.order_purpose || "",
         insightId: item.insight_id || "",
         priorityActionCount: actionCountByInsightId[item.insight_id] || 0,
       }));

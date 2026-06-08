@@ -1,7 +1,10 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowRight, ExternalLink } from "lucide-react";
-import { buildRecruitersTabUrl } from "../../../../pages/PredictiveAnalytics/pages/Overview/redirectHelpers";
+import {
+  buildRecruitersTabUrl,
+  buildOrdersTabUrl,
+} from "../../../../pages/PredictiveAnalytics/pages/Overview/redirectHelpers";
 import { SCROLL_TARGETS } from "../../../../pages/PredictiveAnalytics/pages/Analytics/scrollTargets";
 
 import {
@@ -142,14 +145,22 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
     navigate(buildRecruitersTabUrl({ baseSearchParams: searchParams }));
   };
 
+  // Per-row "Order analytics" CTA → Orders sub-tab, pre-filtered by the row's grouped dimension
+  // (e.g. when grouped by Client, applies the client "+ Add filters" value), with the orders
+  // breakdown table highlighted. Only dimensions the Orders sub-tab supports as filters are
+  // carried (client/costCenter/region/jobCategory); others just open Orders unfiltered.
+  const ORDERS_SUPPORTED_FILTER_KEYS = ["client", "costCenter", "region", "jobCategory"];
   const handleRowExternalLinkClick = (row, currentGroupById) => {
     const filterKey = GROUP_BY_FILTER_KEY[currentGroupById];
-    const filterArgs = filterKey ? { [filterKey]: row?.groupByValue } : {};
+    const filterArgs =
+      filterKey && ORDERS_SUPPORTED_FILTER_KEYS.includes(filterKey)
+        ? { [filterKey]: row?.groupByValue }
+        : {};
     navigate(
-      buildRecruitersTabUrl({
+      buildOrdersTabUrl({
         baseSearchParams: searchParams,
         ...filterArgs,
-        highlight: SCROLL_TARGETS.ALL_RECRUITERS_TABLE,
+        highlight: SCROLL_TARGETS.ORDERS_BREAKDOWN_TABLE,
       })
     );
   };

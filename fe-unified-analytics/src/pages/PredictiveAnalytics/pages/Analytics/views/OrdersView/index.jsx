@@ -49,7 +49,7 @@ import KpiTrendCard from "../../components/KpiTrendCard";
 import AddFiltersButton from "../../components/AddFiltersButton";
 import LocalFilterChips from "../../components/AddFiltersButton/LocalFilterChips";
 import { getFilterSections } from "../../components/AddFiltersButton/configs";
-import { translateIdFilters } from "../RecruitersView/helpers";
+import { translateIdFilters, buildRecruiterOptionsFromCatalog } from "../RecruitersView/helpers";
 import ManagerAndTeamCard from "./components/ManagerAndTeamCard";
 
 // Map Row-0 widget ids → KpiTrendCard props (icon, color, value/date keys, format).
@@ -343,6 +343,46 @@ const OrdersView = ({
       return [];
     }
   }, [filterCatalog]);
+
+  // Parse a "<X> Values" key from the filter_value_catalog (data[0], JSON-stringified array).
+  const parseCatalogValues = (key) => {
+    const raw = filterCatalog?.data?.[0]?.[key];
+    if (!raw) return [];
+    try {
+      const arr = typeof raw === "string" ? JSON.parse(raw) : raw;
+      return Array.isArray(arr) ? arr.filter(Boolean) : [];
+    } catch {
+      return [];
+    }
+  };
+
+  // Source the "+ Add filters" option lists from filter_value_catalog so every persona's
+  // dropdowns are populated from the same catalog (keyed by the AddFiltersButton
+  // "suggestions:<key>" convention). Merge over any incoming suggestions prop.
+  const catalogSuggestions = useMemo(
+    () => ({
+      ...suggestions,
+      client: parseCatalogValues("Client Values"),
+      costCenter: parseCatalogValues("Cost Center Values"),
+      region: parseCatalogValues("Region Values"),
+      branch: parseCatalogValues("Branch Values"),
+      state: parseCatalogValues("Job State Values"),
+      city: parseCatalogValues("Job City Values"),
+      zip: parseCatalogValues("Job Zip Values"),
+      jobCategory: parseCatalogValues("Job Category Values"),
+      jobType: parseCatalogValues("Job Type Values"),
+      sourceName: parseCatalogValues("Source Values"),
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [filterCatalog, suggestions]
+  );
+
+  // Recruiter dropdown options for the Manager Orders sub-tab "+ Add filters" Recruiter filter,
+  // sourced from the catalog "Recruiter Values" (emails) mapped to the persona recruiter list.
+  const catalogRecruiterOptions = useMemo(
+    () => buildRecruiterOptionsFromCatalog(filterCatalog, recruiters),
+    [filterCatalog, recruiters]
+  );
 
   // Inject persona-specific identifier into the filter payload so backend
   // scopes data per persona (Manager: managerId, Recruiter: recruiterId).
@@ -645,17 +685,21 @@ const OrdersView = ({
                 <AddFiltersButton
                   sections={filterSections}
                   value={localFilters || {}}
-                  suggestions={suggestions}
+                  suggestions={catalogSuggestions}
                   managers={managers}
-                  recruiters={recruiters}
+                  recruiters={
+                    catalogRecruiterOptions?.length ? catalogRecruiterOptions : recruiters
+                  }
                   onFilterChange={handleFilterChange}
                 />
                 <LocalFilterChips
                   sections={filterSections}
                   value={localFilters || {}}
-                  suggestions={suggestions}
+                  suggestions={catalogSuggestions}
                   managers={managers}
-                  recruiters={recruiters}
+                  recruiters={
+                    catalogRecruiterOptions?.length ? catalogRecruiterOptions : recruiters
+                  }
                   onFilterChange={handleFilterChange}
                 />
               </>

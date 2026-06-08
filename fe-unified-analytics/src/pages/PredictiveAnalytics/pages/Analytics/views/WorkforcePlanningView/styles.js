@@ -29,6 +29,21 @@ export const InfoBanner = styled.div`
   font-size: 13px;
 `;
 
+// Shown above the (default) funnel when the recommend API returns is_achievable=false — the
+// chosen time-to-fill target is too aggressive for the current funnel.
+export const UnachievableBanner = styled.div`
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #fff3e0;
+  color: #b45309;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+`;
+
 export const Card = styled.div`
   background: #ffffff;
   border: 1px solid #e2e8f0;

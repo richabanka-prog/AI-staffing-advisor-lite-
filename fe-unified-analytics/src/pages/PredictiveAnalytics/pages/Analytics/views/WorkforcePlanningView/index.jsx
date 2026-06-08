@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Repeat, Search, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, Repeat, Search, Sparkles, AlertTriangle } from "lucide-react";
 import { useShallow } from "zustand/react/shallow";
 import { Typography } from "@mui/material";
 import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
@@ -37,6 +37,7 @@ import {
   REALLOCATION_TABLE_CONFIG,
   REDEPLOYMENT_TABLE_CONFIG,
 } from "../../apiBuilders/WorkforcePlanningTables";
+import { buildRecruiterOptionsFromCatalog } from "../RecruitersView/helpers";
 import {
   ViewWrapper,
   Card,
@@ -73,6 +74,7 @@ import {
   Legend,
   LegendItem,
   LegendDot,
+  UnachievableBanner,
   TableHeaderRow,
   Pills,
   Pill,
@@ -363,10 +365,43 @@ const WorkforcePlanningView = ({
   // Committed to a number on blur (empty → 0).
   const [inputDraft, setInputDraft] = useState(null);
 
+  // Global (advanced-filter bar) + local (metric chip) filters forwarded to /recommendations and
+  // the WFP tables. 🟡 BE-contract keys (confirm w/ BE): region / client / cost_center from the
+  // advanced bar; fill_probability_label / risk_group_label / time_to_fill_label / order_purpose
+  // from the local chips (field names fillProbabilityLabel / riskGroupLabel / timeToFillLabel /
+  // orderPurpose). Empty values are omitted.
+  const recommendFilters = useMemo(() => {
+    const out = {};
+    const setIf = (key, value) => {
+      if (value !== undefined && value !== null && value !== "") out[key] = value;
+    };
+    // Advanced-filter bar (global): keyed by AdvancedFilters field names.
+    setIf("region", advancedFiltersMap.region);
+    setIf("client", advancedFiltersMap.client);
+    setIf("cost_center", advancedFiltersMap.costCenter);
+    // Local metric chips.
+    setIf("fill_probability_label", localFilters?.fillProbabilityLabel);
+    setIf("risk_group_label", localFilters?.riskGroupLabel);
+    setIf("time_to_fill_label", localFilters?.timeToFillLabel);
+    setIf("order_purpose", localFilters?.orderPurpose);
+    return out;
+  }, [
+    advancedFiltersMap,
+    localFilters?.fillProbabilityLabel,
+    localFilters?.riskGroupLabel,
+    localFilters?.timeToFillLabel,
+    localFilters?.orderPurpose,
+  ]);
+
   const recommendPayload = useMemo(() => {
     if (!clientId) return null;
-    return { client_id: clientId, target_drop: targetDrop, ...personaPayload };
-  }, [clientId, targetDrop, personaPayload]);
+    return {
+      client_id: clientId,
+      target_drop: targetDrop,
+      ...personaPayload,
+      ...recommendFilters,
+    };
+  }, [clientId, targetDrop, personaPayload, recommendFilters]);
 
   const recommendQuery = useFetchWorkforcePlanningRecommendation(recommendPayload, !!clientId);
   const recommendData = recommendQuery?.data?.data;
@@ -385,8 +420,14 @@ const WorkforcePlanningView = ({
       ),
     [recommendData]
   );
+  // BE flags an impossible target (TTF too low for the current funnel) via is_achievable=false.
+  // In that case we show the DEFAULT/current funnel (no prediction overlay) plus a guidance
+  // message instead of a bumped prediction. 🟡 BE-contract key: is_achievable.
+  const isTargetUnachievable = targetDrop > 0 && recommendData?.is_achievable === false;
   const showPrediction =
-    targetDrop > 0 && stages.some((s) => (s.total_bump_to_hit_target ?? 0) > 0);
+    !isTargetUnachievable &&
+    targetDrop > 0 &&
+    stages.some((s) => (s.total_bump_to_hit_target ?? 0) > 0);
 
   // Seed the slider to the current avg time-to-fill the first time it arrives.
   useEffect(() => {
@@ -495,38 +536,13 @@ const WorkforcePlanningView = ({
     { widgetId: filterCatalogWidgetId }
   );
 
-  // Parse "Recruiter Values" (JSON array of emails) → dropdown options. The catalog response
-  // nests the values under `data[0]` (same as OrdersView's filterCatalog and the Overview
-  // ManagerView suggestions which pass `suggestions.data[0]`), NOT at the top level.
-  const managerRecruiterOptions = useMemo(() => {
-    const raw = filterCatalog?.data?.[0]?.["Recruiter Values"];
-    if (!raw) return [];
-    let emails = [];
-    try {
-      emails = typeof raw === "string" ? JSON.parse(raw) : raw;
-    } catch {
-      emails = [];
-    }
-    if (!Array.isArray(emails)) return [];
-    // email → recruiter from the persona-provided list (case-insensitive), used to enrich the
-    // display name + resolve an id. Build options for EVERY catalog email (never drop one): the
-    // option value is the recruiter id when we can match it, else the email itself — the table's
-    // `recruiterId` filter accepts the email too (same value the Overview Hiring-Funnel sends).
-    const byEmail = (recruiters || []).reduce((acc, r) => {
-      if (r?.email) acc[String(r.email).toLowerCase()] = r;
-      return acc;
-    }, {});
-    return [...new Set(emails)]
-      .filter(Boolean)
-      .map((email) => {
-        const match = byEmail[String(email).toLowerCase()];
-        return {
-          id: String(match?.id ?? email),
-          name: match?.name || formatName(email),
-        };
-      })
-      .sort((a, b) => a.name.localeCompare(b.name));
-  }, [filterCatalog, recruiters]);
+  // Recruiter dropdown options from the filter_value_catalog "Recruiter Values" (emails) mapped to
+  // the persona recruiter list. Shared with the Orders "+ Add filters" Recruiter filter — single
+  // source of truth in RecruitersView/helpers (buildRecruiterOptionsFromCatalog).
+  const managerRecruiterOptions = useMemo(
+    () => buildRecruiterOptionsFromCatalog(filterCatalog, recruiters),
+    [filterCatalog, recruiters]
+  );
 
   // Preselect the table tab from the ?wfpTableTab= param written by the Overview
   // Reallocation / Redeployment "Workforce planner →" CTAs (consumed once on mount).
@@ -628,7 +644,9 @@ const WorkforcePlanningView = ({
 
   const tableArgs = useMemo(
     () => ({
-      filters: { ...globalFilters, ...advancedFiltersMap },
+      // Same global (advanced bar) + local (metric chip) filters as the funnel /recommendations
+      // payload so the reallocation/redeployment tables stay scoped to the active filters.
+      filters: { ...globalFilters, ...advancedFiltersMap, ...recommendFilters },
       searchFilter: search,
       pageNumber: page,
       pageSize,
@@ -640,6 +658,7 @@ const WorkforcePlanningView = ({
     [
       globalFilters,
       advancedFiltersMap,
+      recommendFilters,
       search,
       page,
       pageSize,
@@ -806,6 +825,15 @@ const WorkforcePlanningView = ({
           </FunnelChartHolder>
         ) : (
           <>
+            {isTargetUnachievable && (
+              <UnachievableBanner>
+                <AlertTriangle size={16} color="#F57C00" style={{ flexShrink: 0, marginTop: 1 }} />
+                <span>
+                  <strong>Target not achievable:</strong> This time-to-fill target is too low for
+                  the current hiring funnel. Try increasing the number of days.
+                </span>
+              </UnachievableBanner>
+            )}
             <FunnelArea>
               {/* Single set of dividers at equal i/N boundaries, spanning the label
                   row + chart so both align (Figma). */}
@@ -989,7 +1017,10 @@ const WorkforcePlanningView = ({
                       <Th>Candidate</Th>
                       <Th>Remaining days</Th>
                       <Th>Current order</Th>
-                      <Th>Suggested order</Th>
+                      <Th>
+                        Suggested role
+                        <ThSub>Order category • Client name</ThSub>
+                      </Th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1020,12 +1051,14 @@ const WorkforcePlanningView = ({
                             </div>
                           </Td>
                           <Td>
-                            <div style={{ fontWeight: 500, color: "#303F9F" }}>
-                              {r.suggested_order_category}
-                            </div>
-                            <div style={{ fontSize: 11, color: "#94A3B8" }}>
-                              {r.suggested_client_name}
-                            </div>
+                            <OrderTitle>{r.suggested_order_title || "—"}</OrderTitle>
+                            <OrderMetaRow>
+                              <span>
+                                {r.suggested_order_category}
+                                {r.suggested_order_category && r.suggested_client_name ? " • " : ""}
+                                {r.suggested_client_name}
+                              </span>
+                            </OrderMetaRow>
                           </Td>
                         </tr>
                       ))

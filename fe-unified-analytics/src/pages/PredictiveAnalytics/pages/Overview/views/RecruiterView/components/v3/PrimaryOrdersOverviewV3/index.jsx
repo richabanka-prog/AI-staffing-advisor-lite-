@@ -28,10 +28,22 @@ const PrimaryOrdersOverviewV3 = ({ data }) => {
   const [searchParams] = useSearchParams();
 
   const handleClientClick = (client) => {
-    navigate(buildOrdersTabUrl({ baseSearchParams: searchParams, client }));
+    navigate(
+      buildOrdersTabUrl({
+        baseSearchParams: searchParams,
+        client,
+        highlight: SCROLL_TARGETS.ORDERS_BREAKDOWN_TABLE,
+      })
+    );
   };
   const handleCategoryClick = (category) => {
-    navigate(buildOrdersTabUrl({ baseSearchParams: searchParams, jobCategory: category }));
+    navigate(
+      buildOrdersTabUrl({
+        baseSearchParams: searchParams,
+        jobCategory: category,
+        highlight: SCROLL_TARGETS.ORDERS_BREAKDOWN_TABLE,
+      })
+    );
   };
   const handleBenchmarkAnalyticsClick = () => {
     navigate(

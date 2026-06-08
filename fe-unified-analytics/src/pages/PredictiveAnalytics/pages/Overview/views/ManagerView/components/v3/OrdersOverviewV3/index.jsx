@@ -152,6 +152,9 @@ const OrdersOverviewV3 = ({
       buildOrdersTabUrl({
         baseSearchParams: searchParams,
         riskEnum,
+        // Carry the active Hiring/Sourcing chip as the order_purpose filter ("All" → none).
+        orderPurpose:
+          activeOrderPurpose && activeOrderPurpose !== "all" ? activeOrderPurpose : null,
         highlight: SCROLL_TARGETS.ORDERS_BREAKDOWN_TABLE,
       })
     );

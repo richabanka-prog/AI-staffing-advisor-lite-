@@ -2233,3 +2233,194 @@ iii. Workforce Planning ->
 >>>>>>>>>>>>>>>>>>>>>>>>>  4 Jun >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
 1. Manager Persona -> Overview Tab -> Hiring Funnel for widget we have 2 Dropdowns 1.Recruiter / cost center / job category etc 2. Secondary Dorpdown with values of recruiters etc. here we are using the filter value catalog api and fetching list of recuiter for a manager from that but that api is returning us only the list of rectuiter emails and we are rendering that but instead we need the list of recruiter names display here and upon choosing any recruiter we send the recuiter email in the api call request body which is also happening currently , so what we need here is we have a complete list of all recuiters in the persona selection dropdown -> we need to map the names from there 
+
+
+
+>>>>>>>>>>>>>>>>>>>>>>>>> 8 JUN .......>>>>>>>>>>>
+
+
+1. We need to wire filters of all the personas from filter_value_catalog api -> no managerId or recruiterId key in Leadership persona view , managerId filter in Manager persona view and Recuiter Id Filter in Recruiter Persona view 
+-> api respone is in format -> for refrence -> 
+```[
+  {
+    "Manager Values": "[\n  \"MGR005\"\n]",
+    "Recruiter Values": "[\n  \"jonas.lindner@demotech.com\",\n  \"pedro.hernandezvargas@demotech.com\",\n  \"jamie.benton@demotech.com\",\n  \"mindy.moore@demotech.com\",\n  \"jessica.bertram@demotech.com\",\n  \"erica.sosa@demotech.com\",\n  \"stefy.voss@demotech.com\",\n  \"rafael.hernandez@demotech.com\",\n  \"stephen.vance@demotech.com\",\n  \"alex.tinajero@demotech.com\",\n  \"joselyn.vallarta@demotech.com\"\n]",
+    "Branch Values": "[\n  \"22364\",\n  \"22581\",\n  \"10422\",\n  \"22202\",\n  \"20458\"\n]",
+    "Client Values": "[\n  \"Crimson Technologies\",\n  \"Redwood Manufacturing\",\n  \"Jupiter Engineering\",\n  \"Stellar Industries\",\n  \"Pacific Aerospace Group\",\n  \"Alpine Engineering\",\n  \"Meridian Aerospace\",\n  \"Westfield Aerospace\",\n  \"Keystone Industries\",\n  \"Phoenix Technologies\",\n  \"Zephyr Manufacturing\",\n  \"Victory Industries\",\n  \"Dynasty Engineering\",\n  \"Xenon Industries Inc\",\n  \"Metro Industrial Services\",\n  \"Eclipse Industries\",\n  \"Orion Industrial Group\",\n  \"Riverside Manufacturing\",\n  \"Horizon Manufacturing\",\n  \"KeyStone Engineering\",\n  \"Quantum Industries\",\n  \"Trident Engineering\"\n]",
+    "Cost Center Values": "[\n  \"20458\",\n  \"22581\",\n  \"22364\",\n  \"10422\",\n  \"22202\"\n]",
+    "Fill Probability Values": "[\n  \"POSSIBLE\",\n  \"SLIGHTLY POSSIBLE\",\n  \"DOUBTFUL\",\n  \"EXTREMELY POSSIBLE\",\n  \"HIGHLY POSSIBLE\"\n]",
+    "Job Category Values": "[\n  \"Call Center\",\n  \"Maintenance\",\n  \"Supply Chain\",\n  \"Arts/Design/Media\",\n  \"Procurement\",\n  \"Science\",\n  \"Marketing\",\n  \"Culinary\",\n  \"Human Resources\",\n  \"Industrial\",\n  \"Aerospace/Aviation\",\n  \"Skilled Trades\",\n  \"Customer Service\",\n  \"Pharmaceutical\",\n  \"QA / QC\",\n  \"Administrative/Office\",\n  \"Training\",\n  \"Regulatory Affairs\",\n  \"Engineering\",\n  \"Assembly\",\n  \"Warehouse\",\n  \"Technical\",\n  \"Shipping and Receiving\",\n  \"Management\",\n  \"Production\",\n  \"Logistics\",\n  \"Manufacturing\",\n  \"Office/Clerical\",\n  \"Operations\",\n  \"Hospitality\"\n]",
+    "Job City Values": "[\n  \"Medley, FL\",\n  \"Mesa, AZ\",\n  \"Minneapolis, MN\",\n  \"Franklin, NC\",\n  \"Collierville, TN\",\n  \"Albany, NY\",\n  \"Harvard, MA\",\n  \"Jacksonville, FL\",\n  \"Charlotte, NC\",\n  \"Phoenix, AZ\",\n  \"Irving, TX\",\n  \"Lewisburg, TN\",\n  \"Kinston, NC\",\n  \"Centennial, CO\",\n  \"Athens, GA\",\n  \"Chattanooga, TN\",\n  \"Jefferson, GA\",\n  \"Kaneohe, HI\",\n  \"New Orleans, LA\",\n  \"Foley, AL\",\n  \"Chandler, AZ\",\n  \"Fort Wayne, IN\",\n  \"Columbus, GA\",\n  \"Tampa, FL\",\n  \"Jacksonville, NC\",\n  \"Berkeley, MO\",\n  \"City of Industry, CA\",\n  \"Ogden, UT\",\n  \"Kansas City, MO\",\n  \"Rocky Mount, NC\",\n  \"Renton, WA\",\n  \"Mason, OH\",\n  \"Swartz Creek, MI\",\n  \"Marietta, GA\",\n  \"Oklahoma City, OK\",\n  \"West Valley City, UT\",\n  \"East Syracuse, NY\",\n  \"Palmdale, CA\",\n  \"Asheville, NC\",\n  \"Palm Beach Gardens, FL\",\n  \"Colorado Springs, CO\",\n  \"Tukwila, WA\",\n  \"Fort Walton Beach, FL\",\n  \"Newport News, VA\",\n  \"Cheyenne, WY\",\n  \"Manhattan Beach, CA\",\n  \"Portage, MI\",\n  \"Dayton, OH\",\n  \"Richardson, TX\",\n  \"McAllen, TX\",\n  \"Charleston, SC\",\n  \"North Charleston, SC\",\n  \"Americus, GA\",\n  \"Ashburn, VA\",\n  \"Wylie, TX\",\n  \"Atlanta, GA\",\n  \"Sunnyvale, CA\",\n  \"El Segundo, CA\",\n  \"Chula Vista, CA\",\n  \"Township of Brown, MI\",\n  \"Oxford, OH\",\n  \"Bridgeport, WV\",\n  \"Tempe, AZ\",\n  \"Everett, WA\",\n  \"Indianapolis, IN\",\n  \"Plymouth Meeting, PA\",\n  \"Rochester, NY\",\n  \"Torrance, CA\",\n  \"Dulles District, VA\",\n  \"Coventry, RI\",\n  \"Oakland, CA\",\n  \"Ridley Park, PA\",\n  \"Cambridge, MA\",\n  \"Columbia, SC\",\n  \"Seal Beach, CA\",\n  \"Elkridge, MD\",\n  \"Acton, MA\",\n  \"Coppell, TX\"\n]",
+    "Job State Values": "[\n  \"Alabama\",\n  \"Tennessee\",\n  \"California\",\n  \"Texas\",\n  \"Massachusetts\",\n  \"North Carolina\",\n  \"Ohio\",\n  \"Colorado\",\n  \"Maryland\",\n  \"Michigan\",\n  \"Pennsylvania\",\n  \"Missouri\",\n  \"Washington\",\n  \"Oklahoma\",\n  \"Louisiana\",\n  \"Minnesota\",\n  \"Florida\",\n  \"Hawaii\",\n  \"West Virginia\",\n  \"Virginia\",\n  \"Indiana\",\n  \"Utah\",\n  \"Arizona\",\n  \"Georgia\",\n  \"Rhode Island\",\n  \"New York\",\n  \"South Carolina\",\n  \"Wyoming\"\n]",
+    "Job Type Values": "[\n  \"Temp\",\n  \"Sourcing\"\n]",
+    "Job Zip Values": "[\n  \"322263402\",\n  \"49002\",\n  \"64120-2301\",\n  \"287343045\",\n  \"78501-9359\",\n  \"85286-6615\",\n  \"28269-3738\",\n  \"23608-3647\",\n  \"33408-2722\",\n  \"90266-0266\",\n  \"852866615\",\n  \"27804\",\n  \"46802\",\n  \"80112\",\n  \"30339\",\n  \"30066-3068\",\n  \"46204\",\n  \"365351582\",\n  \"28269\",\n  \"288031729\",\n  \"30601\",\n  \"33418\",\n  \"85027-2708\",\n  \"29403\",\n  \"02141-2296\",\n  \"48183-1679\",\n  \"46231\",\n  \"850346513\",\n  \"29418-6938\",\n  \"631341004\",\n  \"98168\",\n  \"980575535\",\n  \"852125823\",\n  \"85034-3442\",\n  \"980578057\",\n  \"98204-1910\",\n  \"285047928\",\n  \"96863-5097\",\n  \"294033110\",\n  \"37407\",\n  \"190789078\",\n  \"93550-7401\",\n  \"982036293\",\n  \"01434\",\n  \"20147-5864\",\n  \"75098-5209\",\n  \"75019-4445\",\n  \"28546-6351\",\n  \"844049133\",\n  \"45414-3967\",\n  \"30549\",\n  \"55427-3620\",\n  \"85215\",\n  \"37091-2135\",\n  \"28269-7630\",\n  \"94089\",\n  \"14623-3525\",\n  \"30549-2525\",\n  \"90601-1604\",\n  \"731355922\",\n  \"201666874\",\n  \"36535-1582\",\n  \"33610-8302\",\n  \"85215-9707\",\n  \"75082-3523\",\n  \"13057\",\n  \"48473\",\n  \"75063-2414\",\n  \"80916-2776\",\n  \"31709-3676\",\n  \"33418-7231\",\n  \"850345509\",\n  \"12201\",\n  \"33178\",\n  \"701435077\",\n  \"85034-2802\",\n  \"29203\",\n  \"98204\",\n  \"28262-5323\",\n  \"820012680\",\n  \"31901\",\n  \"907405603\",\n  \"21075-7063\",\n  \"01720-4482\",\n  \"982041452\",\n  \"02816-7851\",\n  \"85284\",\n  \"37091\",\n  \"90504-6002\",\n  \"13057-1759\",\n  \"45040-9498\",\n  \"981084002\",\n  \"94621-1430\",\n  \"919102001\",\n  \"325483861\",\n  \"38017-9303\",\n  \"19462-1547\",\n  \"84120\",\n  \"26330-1562\",\n  \"45056-1070\",\n  \"85288-2964\",\n  \"750823523\",\n  \"902453507\"\n]",
+    "Region Values": "[\n  \"Southeast\",\n  \"Midwest\",\n  \"Southwest\",\n  \"Northeast\",\n  \"West\"\n]",
+    "Risk Group Values": "[\n  \"MEDIUM_RISK\",\n  \"VERY_LOW_RISK\",\n  \"HIGH_RISK\",\n  \"VERY_HIGH_RISK\"\n]",
+    "Source Type Values": "[\n  \"Non sponsored\"\n]",
+    "Time to Fill Values": "[\n  \"2 Weeks\",\n  \"More than 2 Months\",\n  \"1 Month\",\n  \"2 Months\"\n]",
+    "Source Values": "[\n  \"Passive Sourcing\",\n  \"ZipRecruiter apply\",\n  \"Referral\",\n  \"Indeed apply\",\n  \"CareerBuilder Apply\",\n  \"Direct Recruit\",\n  \"Monster\",\n  \"Indeed\",\n  \"pds.us\",\n  \"directemployersjoveo\",\n  \"CareerBuilder\",\n  \"Hiring Event\",\n  \"Indeed Resume\",\n  \"Other\",\n  \"Craigslist\",\n  \"ZipRecruiter\",\n  \"Walk-In\",\n  \"Textkernel\"\n]",
+    "insights_table_issues": "[\n  \"high_withdrawal\",\n  \"risk_concentration\",\n  \"low_pipeline\",\n  \"cost_center_concentration\",\n  \"fast_time_to_fill\",\n  \"withdrawal_concentration\",\n  \"risk_classification\",\n  \"below_benchmark_conversion\",\n  \"late_stage_bottleneck\",\n  \"untouched_orders\",\n  \"stale_order\",\n  \"low_pipeline_density\",\n  \"high_withdrawal_rate\",\n  \"bottleneck_concentration\",\n  \"missing_salaries\",\n  \"high_fill_probability\",\n  \"stale_orders\",\n  \"untouched_order\",\n  \"strong_pipeline\",\n  \"missing_salary\",\n  \"early_stage_bottleneck\",\n  \"funnel_bottleneck\",\n  \"predicted_ttf\",\n  \"category_concentration\",\n  \"stage_dropout\",\n  \"quick_win_concentration\"\n]",
+    "analytics_table_issues": "[\n  \"Recruiter Management\",\n  \"Withdrawal\",\n  \"Untouched Order\",\n  \"Risk\",\n  \"Funnel Bottleneck\",\n  \"Compensation\",\n  \"Sourcing\",\n  \"Stale Order\",\n  \"Recruiter Overload\",\n  \"Quick Win\",\n  \"Order Management\",\n  \"Client Communication\"\n]"
+  }
+]```
+
+2. All we need to ensure all the global and local filters work in each Tab and each subtab for each persona view 
+
+3. We are showing a upsell page for clients Staffing advisor is not enabled we also need to have a state here when account is selected but no client is selected "Select a specific client to view AI Staffing advisor \n This pafe procvides analytics tailored to specific clients. Please select a client from the dropdown to view relevant data" -> this is already implemented in Social Anlytics product. 
+
+4. In workforce Planning sub tab in all persona -> if the user choooses a drop which is not possible the we will get a key in reccommendations api -> "is_achievable" = false and in such cases we wills how the default funnel saying -> "Target not achievable: This time-to-fill target is too low for the current hiring funnel. Try increasing the number of days." -> FIGMA DESIGN ->  "https://www.figma.com/design/JcGZuUXRu18yv9n6NKgs3U/Analytics-page?node-id=1422-47337&t=fIbs0Jl0F4HcCJNN-0"
+
+5. Mismatch in last month comparison trend of Avg orders per recruiter , Total Recruiter between Overview and Recruiters sub tab this is issue for other KPI widgets as well in other personas as well 
+
+6. Active recruiter comparison widget -> Dropdown has 2 values -> 1.Fill probability vs time to fill 2. Withdrawals vs Hires -> change this to 2."Withdrawal rate vs Hires" 
+
+7. Benchmark aka Recruiters sub tab -> "Active recruiters comparison" -> some issues in plotting "You" somtimes and asome issues in plotting other recruiters sometime check this -> sampel respone ->
+```[
+    {
+        "recruiter_name": "Jamie Benton",
+        "is_selected_team (Yes / No)": "No",
+        "fill_probability": 0.01,
+        "avg_time_to_fill": 90,
+        "total_hires": 0,
+        "withdrawal_percent": 0.202276
+    },
+    {
+      recruiter_name: "Alexandra Knight", 
+    is_selected_team (Yes / No): "Yes", 
+    fill_probability: 0.01,
+    "avg_time_to_fill": 52.868883556125,
+        "total_hires": 5,
+        "withdrawal_percent": 0.137435}
+    {
+        "recruiter_name": "Joselyn Vallarta",
+        "is_selected_team (Yes / No)": "No",
+        "fill_probability": 0.1233917345704,
+        "avg_time_to_fill": 52.868883556125,
+        "total_hires": 5,
+        "withdrawal_percent": 0.137435
+    },
+    
+    {
+        "recruiter_name": "Mj Reichmanlee",
+        "is_selected_team (Yes / No)": "No",
+        "fill_probability": 0.1520428649404,
+        "avg_time_to_fill": 46.720582605133,
+        "total_hires": 13,
+        "withdrawal_percent": 0.093656
+    },
+    {
+        "recruiter_name": "Gladys Gonzalez",
+        "is_selected_team (Yes / No)": "No",
+        "fill_probability": 0.1747405803159,
+        "avg_time_to_fill": 45.718789086304,
+        "total_hires": 16,
+        "withdrawal_percent": 0.154749
+    },
+    
+]```
+
+
+1. Ta Lead Persona view -> 
+A. Overview Tab -> 
+1. "Recruiter capacity by" table -> Order analytics CTA -> redirects to orders sub tab which is correct but there shall bea client global filter applied as well 
+2. Risky orders overview -> segement bar click -> opens Orders subtab -> ordersbreakdown table with Risk lvel filter here we need to apply order_purpose filter as well as "hiring" or "sourcing" as per the chip selected which was there in the "Risky orders overview" widget when we clicked on bar 
+3. Mismatch in last month comparison trend of Avg orders per recruiter , Total Recruiter between Overview and Recruiters sub tab this is issue for other KPI widgets as well in other personas as well 
+
+
+
+B. Analytics tab -> 
+i. Recruiters sub tab
+
+ii. Orders sub Tab -> 
+1. Add Filter local button -> filter is being applied in Ui but I cannot see the view reloading i.e. the api calls being triggered with the respective applied filter key 
+
+
+
+
+C. Workforce Planning -> 
+1. Global Filters is not working in Scenario Planning tab -> keys for global filter specific to /reccommendations api -> (region, client, cost_center)
+2. Local Filters are not working in scenario planning tab -> 
+```fill_probability_label:
+Extremely possible
+Highly possible
+Possible
+Slightly possible
+Doubful
+
+risk_group_label:
+Very low risk
+Low risk
+Medium risk
+High risk
+Very high risk
+
+time_to_fill_label:
+1 Week
+2 Weeks
+1 Month
+2 Months
+More than 2 Months
+
+order_purpose:
+Hiring
+Sourcing
+```
+
+
+
+2. Manager Persona -> 
+
+A. Overview ->
+1. "Recruiter bandwidth & performance" table -> There is CTA "Open recruiter" -> upon clicking this the redirect should be to Ananlytics tab -> orders subtab ->  "orders breakdown" table highlight and recruiter local filter applied to the whole page  
+2. "Recruiter bandwidth & performance" table -> there is CTA "Recommended reallocation" -> here we need to change the tooltip to "Reallocate to <n count shown in CTA> other recruiters" 
+3. "Recruiter bandwidth & performance" table-> add sorting -> Key should be sortBy, sortOrder. 
+             Values should be 
+              recruiterName
+              recruiterEmail
+              bandwidthStatus
+              activeOrders
+              avgFillProb
+              avgTimeToFill
+              riskyOrders
+              totalHires
+              reallocationRecommendations
+4. "Recruiter bandwidth & performance" table  -> there is  red color shown for Risk Orders column value of the risky orders is > 50% of total orders we need to remove this red color          
+5. Order Performance breakdown widget -> currently we are only sending breakdownby param and plotting the plot as per data in that only we need to add 
+"breakdownBy -> client, costCenter, jobCategory
+breakdownValueParam -> risk, fillProbability, timeToFill" both here and plot as per that this plot will be similar to Order health distribution plot in Overview tab for Leadership persona 
+
+
+B. Analytics Tab
+i. Recruiters sub tab -> 
+a. 'All Recruiters in the team' table -> has a CTA for "Open recruiter' this cta -> shall open the Manager Persona -> Analytics tab -> Orders Sub tab -> whole page no highlight widget -> and the recruiter filter shall be applied 
+
+
+ii. Orders sub tab->
+a. in Local filter -> "Recruiter" filter option is missing add that -> take the options value filter_value_catalog api -> map the email with names from the persona recruiter list -> wire the filter  
+b. Orders breakdown table -> issues filter dropdown we need to put a max heigh of 300px on this dorpdown 
+
+
+iii. Workforce Planning -> 
+a. we did a change for Order cloumn in reallocation table we need to do the same in Redeployment table -> Column header -> "Suggested role \n Order caregory • Client name" -> row value -> "data.suggested_order_title \n data.suggested_order_category • data.suggested_client_name" 
+
+C. Insights Tab
+
+
+3. Recruiter Persona 
+
+A. Overview  -> 
+1. Primary Client widget -> click redirects to orders subtab which is current -> but client Global filter shall also be applied 
+2. All orders and Priority actions ->  widget -> My Order Widget -> here we need to add a "Order Purpose" chip after the  "Risk Level" chip mapped to "data.order_purpose"
+
+B. Analytics tab 
+i. Benchmark sub tab 
+a. "Your hiring funnel vs Benchmark" widget -> in tooltip hover in plot add values of Missed events as well 
+
+
+ii. Orders sub tab ->
+a. the last comparison logic for KPI widgets shall be same as Overview Tab , also if the last period was 0 and current is somevalue we should show 100 increase from last period currently we are showing 2900% increase in such cases 
+
+
+iii. Workforce Planning ->
+
+C. Insights Tab
