@@ -238,7 +238,40 @@ const Analytics = ({
     if (!hasIncoming && ordersSeedInitRef.current) return;
 
     if (hasIncoming) {
-      setLocalFilters((lf) => ({ ...(lf || {}), ...incomingLocal }));
+      // Client / Cost center / Region belong to the TOP global advanced-filter bar (the only 3
+      // fields it owns), NOT the per-sub-tab "+ Add filters". A CTA (e.g. the Overview "Order
+      // performance breakdown" segment click) seeds them as Orders local params; route those into
+      // `advancedFilters` so they SHOW as chips in the top bar (and still reach the payload via
+      // combinedFilters' advancedFilters reduce). Everything else (riskGroupLabel / orderPurpose /
+      // breakdownByMetric / recruiterIdFilter / jobCategory) stays in localFilters as before.
+      const TOP_BAR_FIELDS = ["client", "costCenter", "region"];
+      const topBarChips = [];
+      const localOnly = {};
+      Object.entries(incomingLocal).forEach(([key, value]) => {
+        if (TOP_BAR_FIELDS.includes(key)) {
+          const section = advancedFilterOptions?.find((o) => o.field === key);
+          topBarChips.push({
+            key: section?.name || key,
+            matcher: "is",
+            value,
+            field: key,
+            label: String(value).toLowerCase(),
+          });
+        } else {
+          localOnly[key] = value;
+        }
+      });
+
+      if (Object.keys(localOnly).length) {
+        setLocalFilters((lf) => ({ ...(lf || {}), ...localOnly }));
+      }
+      if (topBarChips.length && onAdvancedFiltersChange) {
+        // Merge with existing chips, replacing any same-field chip (don't duplicate client).
+        const existing = (advancedFilters || []).filter(
+          (f) => !topBarChips.some((c) => c.field === f.field)
+        );
+        onAdvancedFiltersChange([...existing, ...topBarChips]);
+      }
     }
 
     // Clear-on-consume: strip this sub-tab's params (always on the first mount even when none were
