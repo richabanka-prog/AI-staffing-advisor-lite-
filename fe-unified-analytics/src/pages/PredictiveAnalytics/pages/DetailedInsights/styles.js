@@ -5,16 +5,11 @@ export const DetailedInsightsContainer = styled.div`
   flex-direction: column;
   gap: 1.5rem;
   width: 100%;
-  /* Make THIS element the scroll container so the padding-bottom is reachable. It mounts as a flex
-     child of PredictiveAnalyticsContainer (in-place from the Insights tab) or inside the route
-     wrapper div (InsightDetailsWrapper) — both are flex / definite-height parents. flex:1 +
-     min-height:0 lets it fill the remaining space and scroll internally (the flex min-height:0
-     idiom), instead of growing unbounded and letting an ancestor clip the bottom. Mirrors the
-     working OverviewContainer / Analytics ContentContainer pattern. */
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
+  padding-bottom: 84px;
 `;
 export const Header = styled.div`
   display: flex;

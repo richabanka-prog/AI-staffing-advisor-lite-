@@ -119,8 +119,8 @@ const GROUP_BY_OPTIONS = [
   { id: "client", value: "Client", filterValue: "client" },
   { id: "team", value: "Team", filterValue: "team" },
   { id: "costCenter", value: "Cost Center", filterValue: "cost_center" },
-  { id: "jobCategory", value: "Job Category", filterValue: "job_category" },
-  { id: "jobType", value: "Job Type", filterValue: "job_type" },
+  { id: "jobCategory", value: "Order Category", filterValue: "job_category" },
+  { id: "jobType", value: "Order Type", filterValue: "job_type" },
   { id: "region", value: "Region", filterValue: "region" },
   { id: "branch", value: "Branch", filterValue: "branch" },
 ];

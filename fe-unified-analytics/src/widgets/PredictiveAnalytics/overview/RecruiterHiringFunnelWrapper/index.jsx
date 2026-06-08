@@ -118,8 +118,8 @@ const RecruiterHiringFunnelWrapper = ({
     const labelMap = {
       Client: "All clients",
       "Cost Center": "All cost centers",
-      "Job Category": "All job categories",
-      "Job Type": "All job types",
+      "Order Category": "All order categories",
+      "Order Type": "All order types",
       Region: "All regions",
       Branch: "All branches",
       Recruiter: "All recruiters",

@@ -552,6 +552,11 @@ export const ThSub = styled.div`
 export const OrderTitle = styled.div`
   font-weight: 500;
   color: #1a202c;
+  /* Order titles can be long — cap at 180px and ellipsize; full title shown in a tooltip. */
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 `;
 
 export const OrderMetaRow = styled.div`

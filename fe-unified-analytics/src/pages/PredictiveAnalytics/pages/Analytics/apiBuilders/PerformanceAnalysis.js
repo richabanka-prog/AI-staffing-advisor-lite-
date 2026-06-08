@@ -108,12 +108,12 @@ export const CONFIG = {
     },
     {
       key: "job^_type",
-      display: "Job type",
+      display: "Order Type",
       column: "Job type",
     },
     {
       key: "job^_category",
-      display: "Job category",
+      display: "Order Category",
       column: "Job category",
     },
   ],

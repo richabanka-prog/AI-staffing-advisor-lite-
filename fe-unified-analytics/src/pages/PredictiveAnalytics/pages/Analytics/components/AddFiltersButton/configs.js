@@ -76,13 +76,8 @@ const LOCATION_SECTION = {
       optionsSource: "suggestions:state",
       hasSearch: true,
     },
-    {
-      id: "region",
-      label: "Region",
-      field: "region",
-      optionsSource: "suggestions:region",
-      hasSearch: true,
-    },
+    // Region removed from local filters — it lives in the TOP global advanced-filter bar
+    // (Client | Cost center | Region) which now works for all personas.
     {
       id: "city",
       label: "City",
@@ -147,20 +142,8 @@ const ORDER_DETAILS_ORDERS_TAB = {
       optionsSource: "suggestions:jobGroup",
       hasSearch: true,
     },
-    {
-      id: "client",
-      label: "Client",
-      field: "client",
-      optionsSource: "suggestions:client",
-      hasSearch: true,
-    },
-    {
-      id: "cost_center",
-      label: "Cost center",
-      field: "costCenter",
-      optionsSource: "suggestions:costCenter",
-      hasSearch: true,
-    },
+    // Client + Cost center removed from local filters — they live in the TOP global
+    // advanced-filter bar (Client | Cost center | Region).
   ],
 };
 
@@ -196,20 +179,8 @@ const ORDER_DETAILS_RECRUITER_VARIANT = {
       optionsSource: "suggestions:jobGroup",
       hasSearch: true,
     },
-    {
-      id: "client",
-      label: "Client",
-      field: "client",
-      optionsSource: "suggestions:client",
-      hasSearch: true,
-    },
-    {
-      id: "cost_center",
-      label: "Cost center",
-      field: "costCenter",
-      optionsSource: "suggestions:costCenter",
-      hasSearch: true,
-    },
+    // Client + Cost center removed from local filters — they live in the TOP global
+    // advanced-filter bar (Client | Cost center | Region).
   ],
 };
 

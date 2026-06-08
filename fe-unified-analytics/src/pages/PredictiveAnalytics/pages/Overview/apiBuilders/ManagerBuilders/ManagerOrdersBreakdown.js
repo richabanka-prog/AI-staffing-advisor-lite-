@@ -69,9 +69,14 @@ export const buildPayload = ({ filters }) => {
   return { filters: filterMap };
 };
 
-export const buildFilterProps = ({ filters, config }) => {
-  return {};
-};
+// Expose the current dimension + metric selection (the widget's raw tokens, e.g. client / risk) so
+// the widget can DERIVE its dropdown selection from props. The widget unmounts during the breakdown
+// refetch (ManagerView swaps it for a loader), so deriving from props — which survive the remount
+// via the parent's localFilters — keeps the metric dropdown from snapping back to Risk.
+export const buildFilterProps = ({ filters }) => ({
+  orderBreakdownDimension: filters?.orderBreakdownDimension || null,
+  orderBreakdownMetric: filters?.orderBreakdownMetric || null,
+});
 
 export const CONFIG = {
   showTitle: true,

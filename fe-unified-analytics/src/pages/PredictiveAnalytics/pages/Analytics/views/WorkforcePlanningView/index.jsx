@@ -983,7 +983,9 @@ const WorkforcePlanningView = ({
                             </SuggestionCell>
                           </Td>
                           <Td>
-                            <OrderTitle>{r.order_title || "—"}</OrderTitle>
+                            <LightTooltip title={r.order_title || ""} arrow>
+                              <OrderTitle>{r.order_title || "—"}</OrderTitle>
+                            </LightTooltip>
                             <OrderMetaRow>
                               <span>
                                 {r.order_category}
@@ -1016,7 +1018,10 @@ const WorkforcePlanningView = ({
                       <Th>Redeployment suggestion</Th>
                       <Th>Candidate</Th>
                       <Th>Remaining days</Th>
-                      <Th>Current order</Th>
+                      <Th>
+                        Current role
+                        <ThSub>Order category • Client name</ThSub>
+                      </Th>
                       <Th>
                         Suggested role
                         <ThSub>Order category • Client name</ThSub>
@@ -1045,13 +1050,21 @@ const WorkforcePlanningView = ({
                           <Td>{formatName(r.candidate_name)}</Td>
                           <Td>{r.remaining_days}d</Td>
                           <Td>
-                            <div style={{ fontWeight: 500 }}>{r.current_order_category}</div>
-                            <div style={{ fontSize: 11, color: "#94A3B8" }}>
-                              {r.current_client_name}
-                            </div>
+                            <LightTooltip title={r.current_order_title || ""} arrow>
+                              <OrderTitle>{r.current_order_title || "—"}</OrderTitle>
+                            </LightTooltip>
+                            <OrderMetaRow>
+                              <span>
+                                {r.current_order_category}
+                                {r.current_order_category && r.current_client_name ? " • " : ""}
+                                {r.current_client_name}
+                              </span>
+                            </OrderMetaRow>
                           </Td>
                           <Td>
-                            <OrderTitle>{r.suggested_order_title || "—"}</OrderTitle>
+                            <LightTooltip title={r.suggested_order_title || ""} arrow>
+                              <OrderTitle>{r.suggested_order_title || "—"}</OrderTitle>
+                            </LightTooltip>
                             <OrderMetaRow>
                               <span>
                                 {r.suggested_order_category}

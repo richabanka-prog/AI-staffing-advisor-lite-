@@ -113,15 +113,15 @@ export const CONFIG = {
     },
     {
       key: "job^_type",
-      display: "Job type",
+      display: "Order Type",
       column: "Job type",
-      placeholder: "Search job types",
+      placeholder: "Search order types",
     },
     {
       key: "job^_category",
-      display: "Job category",
+      display: "Order Category",
       column: "Job category",
-      placeholder: "Search job categories",
+      placeholder: "Search order categories",
     },
   ],
   metricOptions: [
