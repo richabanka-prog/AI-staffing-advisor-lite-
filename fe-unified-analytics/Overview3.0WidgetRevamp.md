@@ -427,50 +427,33 @@ const formatActionFromType = (type, fallbackAction) => {
 **Files:** `views/ManagerView/components/OrderPerformanceBreakdownWidget/{index.jsx, styles.js}` (rewrote in place).
 **Identifier:** unchanged — `predictive_analytics_manager_order_breakdowns`.
 
+> ⚠️ **SUPERSEDED 2026-06-08 — see `PREDICTIVE_ANALYTICS_V3_CONTEXT.md` §10.4 #7/#13/#14.** The widget now sends BOTH
+> `breakdownBy` (client/jobCategory/costCenter) AND `breakdownValueParam` (risk/timeToFill/fillProbability) to the BE, and
+> the BE returns rows **bucketed by `breakdown_label`** (multiple rows per `breakdown_value`) for ALL THREE metrics. The
+> `buildBuckets(row)` mock + the 2-segment `RISK_HIGH/RISK_OTHER` risk path are GONE. Current behavior below.
+
 **Layout:**
-- Title: "Order performance breakdown" (no "by" suffix).
-- Subtitle: "A detailed overview of orders under risk".
-- Search box (placeholder per dimension: "Search clients" / "Search job categories" / "Search cost centers") + Dimension dropdown + Metric dropdown (`Risk` only).
-- "Order analytics →" top-right link (console-log).
-- Body: Highcharts horizontal stacked bar chart (`type: "bar"`, `stacking: "percent"`).
+- Title: "Order performance breakdown"; Subtitle: "A detailed overview of orders under risk".
+- Search box (placeholder per dimension: "Search clients" / "Search order categories" / "Search cost centers") + Dimension
+  dropdown + Metric dropdown (**Risk / Time to Fill / Fill Probability** — all three drive the BE via `breakdownValueParam`).
+- "Order analytics →" top-right link (real redirect via `buildOrdersTabUrl`).
+- Body: Highcharts horizontal stacked-percent bar — **one bar per `breakdown_value`, segmented by `breakdown_label` bucket**
+  (job_count-weighted), for every metric. Same shape as the TA-Lead Job/Region health distribution.
 
-**Dimensions:** Job Category / Client / Cost Center.
+**Dimensions:** Order Category (display; key `category`→BE `jobCategory`) / Client / Cost Center.
+**Metric → buckets** (`BUCKET_ORDER_BY_METRIC`, best→worst, colored light→dark from `LEGEND_COLORS`):
+- risk → Very low / Low / Medium / High / Very high risk
+- ttf → 1 Week / 2 Weeks / 1 Month / 2 Months / More than 2 Months
+- fillProbability → Extremely / Highly / Possible / Slightly possible / Doubtful
 
-**Color palette (indigo gradient):**
-```js
-const RISK_COLORS = {
-  "Very low risk":  "#E8EAF6",
-  "Low risk":       "#C5CAE9",
-  "Medium risk":    "#9FA8DA",
-  "High risk":      "#7986CB",
-  "Very high risk": "#5C6BC0",
-};
-```
+**Metric + dimension selection is DERIVED FROM `filters`** (`orderBreakdownMetric`/`orderBreakdownDimension`, exposed by the
+apiBuilder's `buildFilterProps`), NOT local `useState` — because ManagerView swaps the widget for a loader during refetch
+(unmount), so local state would reset to Risk (§10.4 #14).
 
-**MOCK DATA REFERENCE** *(replace when BE provides per-bucket counts):*
-- The current `predictive_analytics_manager_order_breakdowns` API returns aggregate per-row (`high_risk_pct`, `avg_ttf`, etc.) — **no per-bucket counts** for the 5 risk levels.
-- `buildBuckets(row)` derives 5 risk-level counts locally from `high_risk_pct` and `job_count`:
-  ```js
-  const total = row.job_count || 0;
-  const highPct = row.high_risk_pct || 0;
-  const highCount = Math.round(total * highPct);
-  const remaining = total - highCount;
-  return {
-    "Very low risk": Math.round(remaining * 0.4),
-    "Low risk": Math.round(remaining * 0.3),
-    "Medium risk": remaining - (40% + 30% rounded),
-    "High risk": Math.round(highCount * 0.4),
-    "Very high risk": highCount - Math.round(highCount * 0.4),
-  };
-  ```
-- **When BE adds per-bucket counts** (e.g. fields like `very_low_risk_count`, `low_risk_count`, ...), swap `buildBuckets(row)` for direct field reads. Rest of chart code unchanged.
-
-**Tooltip (Figma format):** `{Category}` / `▣ {Risk Label} Orders {count}({pct}%)` — white bg, San Francisco font, 12px.
-
-**Footer legend:** 5 discrete indigo swatches rendered **dark→light** (`[...LEGEND_COLORS].reverse()`) with text
-"Very High Risk to Very Low Risk Orders(%)" (reversed 2026-06-05). Legend-only — chart colors come from `RISK_HIGH`/`RISK_OTHER`.
-
-**Click on segment:** `console.log("redirect to analytics page with filter", { source, dimension, category, riskLabel })`.
+**Tooltip:** `{breakdown_value}` / `▣ {bucket} Orders {count}({pct}%)` — white bg, SF font, 12px.
+**Footer legend:** one labeled swatch per bucket present (best→worst).
+**Click on segment:** real redirect — `buildOrdersTabUrlFromBreakdownSegment` (seeds the dimension as the TOP-bar
+client/costCenter chip + `riskLabel` for the risk metric only).
 
 ### 3.6 Hiring Funnel V3 (Manager view, applicable to Recruiter view too)
 
@@ -647,10 +630,14 @@ const MOCK_ORDERS = [
 **Replace with:** real per-order details from BE. The current API (`predictive_analytics_manager_reallocation_recommendations`) returns `recommendation.order_ids[]` — BE either needs to extend this response with order details, or expose a new endpoint to fetch order details by IDs.
 **Render logic:** show top 3 from the real list; "+N more orders →" link computes from `recommendation.num_orders - 3`.
 
-### 5.2 Order Performance Breakdown — Per-bucket risk counts
+### 5.2 Order Performance Breakdown — Per-bucket risk counts ✅ RESOLVED (2026-06-08)
+
+> **No longer a mock.** The BE now returns real per-`breakdown_label` buckets (multiple rows per `breakdown_value`) for all
+> three metrics, and the widget renders them directly (group-by-value, sum `job_count` per bucket). `buildBuckets(row)` was
+> DELETED. See `PREDICTIVE_ANALYTICS_V3_CONTEXT.md` §10.4 #13. The historical mock is kept below for reference only.
 
 **File:** `views/ManagerView/components/OrderPerformanceBreakdownWidget/index.jsx`
-**Function:** `buildBuckets(row)`
+**Function:** `buildBuckets(row)` — REMOVED
 ```js
 const buildBuckets = (row) => {
   const total = row.job_count || 0;

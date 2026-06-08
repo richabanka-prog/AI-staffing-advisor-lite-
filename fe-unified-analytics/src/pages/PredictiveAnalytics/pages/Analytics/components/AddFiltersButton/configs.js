@@ -58,6 +58,14 @@ const METRICS_SECTION = {
   ],
 };
 
+// WFP / Scenario Planning sub-tab: same metrics as Orders MINUS "Order Purpose"
+// (order_purpose is an Orders-only chip; the WFP recommend/tables don't expose it).
+// Derived from METRICS_SECTION so the other three metric items stay in lockstep.
+const METRICS_SECTION_WFP = {
+  ...METRICS_SECTION,
+  items: METRICS_SECTION.items.filter((item) => item.field !== "orderPurpose"),
+};
+
 const LOCATION_SECTION = {
   id: "location",
   label: "Location",
@@ -265,7 +273,7 @@ export const getFilterSections = ({ persona, tab }) => {
       ];
     }
     if (tab === "workforce-planning") {
-      return [TEAM_MANAGER_WFP, METRICS_SECTION];
+      return [TEAM_MANAGER_WFP, METRICS_SECTION_WFP];
     }
   }
   if (persona === "ta_lead") {
@@ -282,7 +290,7 @@ export const getFilterSections = ({ persona, tab }) => {
       ];
     }
     if (tab === "workforce-planning") {
-      return [TEAM_TA_LEAD_ORDERS, METRICS_SECTION];
+      return [TEAM_TA_LEAD_ORDERS, METRICS_SECTION_WFP];
     }
   }
   if (persona === "recruiter") {
@@ -291,7 +299,7 @@ export const getFilterSections = ({ persona, tab }) => {
       return [LOCATION_SECTION, SOURCE_SECTION, ORDER_DETAILS_RECRUITER_VARIANT, METRICS_SECTION];
     }
     if (tab === "workforce-planning") {
-      return [METRICS_SECTION];
+      return [METRICS_SECTION_WFP];
     }
   }
   return null;

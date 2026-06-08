@@ -367,9 +367,10 @@ const WorkforcePlanningView = ({
 
   // Global (advanced-filter bar) + local (metric chip) filters forwarded to /recommendations and
   // the WFP tables. 🟡 BE-contract keys (confirm w/ BE): region / client / cost_center from the
-  // advanced bar; fill_probability_label / risk_group_label / time_to_fill_label / order_purpose
-  // from the local chips (field names fillProbabilityLabel / riskGroupLabel / timeToFillLabel /
-  // orderPurpose). Empty values are omitted.
+  // advanced bar; fill_probability_label / risk_group_label / time_to_fill_label from the local
+  // chips (field names fillProbabilityLabel / riskGroupLabel / timeToFillLabel). Empty values are
+  // omitted. NOTE: "Order Purpose" is intentionally NOT a WFP filter (Orders-only chip), so
+  // order_purpose is not forwarded here.
   const recommendFilters = useMemo(() => {
     const out = {};
     const setIf = (key, value) => {
@@ -383,14 +384,12 @@ const WorkforcePlanningView = ({
     setIf("fill_probability_label", localFilters?.fillProbabilityLabel);
     setIf("risk_group_label", localFilters?.riskGroupLabel);
     setIf("time_to_fill_label", localFilters?.timeToFillLabel);
-    setIf("order_purpose", localFilters?.orderPurpose);
     return out;
   }, [
     advancedFiltersMap,
     localFilters?.fillProbabilityLabel,
     localFilters?.riskGroupLabel,
     localFilters?.timeToFillLabel,
-    localFilters?.orderPurpose,
   ]);
 
   const recommendPayload = useMemo(() => {
