@@ -827,7 +827,7 @@ const WorkforcePlanningView = ({
           <>
             {isTargetUnachievable && (
               <UnachievableBanner>
-                <AlertTriangle size={16} color="#F57C00" style={{ flexShrink: 0, marginTop: 1 }} />
+                <AlertTriangle size={16} color="#E35141" style={{ flexShrink: 0, marginTop: 1 }} />
                 <span>
                   <strong>Target not achievable:</strong> This time-to-fill target is too low for
                   the current hiring funnel. Try increasing the number of days.
