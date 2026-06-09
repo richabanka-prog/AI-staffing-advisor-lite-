@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef, useMemo, useCallback } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useSearchParams, Outlet, useLocation, useNavigate } from "react-router-dom";
-// import { ChatBot } from "@joveo/fe-analytics-chatbot";
+import { ChatBot } from "@joveo/fe-analytics-chatbot";
 
 import { PagesContainer, EmptyContainer, Body } from "./styles";
 
@@ -499,7 +499,7 @@ const Pages = () => {
         )}
         {isError && <Fallback />}
         {!isLoading && !isError && <Outlet />}
-        {/* <ChatBot
+        <ChatBot
           botId={CONVERSATIONAL_BOT_ID}
           hierarchy={hierarchy?.[PROGRAMMATIC_IDENTIFIERS?.productKey]}
           redirect={
@@ -536,7 +536,7 @@ const Pages = () => {
             setIsChatbotOpenInitially(false);
           }}
           onUnauthorized={handleUnauthorizedFromBot}
-        /> */}
+        />
       </Body>
     </PagesContainer>
   );
