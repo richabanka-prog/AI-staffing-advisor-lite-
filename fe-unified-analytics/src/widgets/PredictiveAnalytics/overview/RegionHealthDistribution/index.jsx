@@ -1,18 +1,25 @@
 import { useState, useMemo, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { buildOrdersTabUrl } from "../../../../pages/PredictiveAnalytics/pages/Overview/redirectHelpers";
+
+import { Typography } from "@mui/material";
 
 import {
   RegionHealthDistributionContainer,
   Body,
   Header,
+  HeaderRight,
+  AnalyticsLink,
   ChartContainer,
   Footer,
-  Legend,
+  LegendSwatches,
+  LegendSwatch,
 } from "./styles";
 
 import Chart from "../../../../components/common/Chart";
 import Dropdown from "../../../../components/common/Dropdown";
 import Title from "../../../../components/common/Title";
-import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 
 import { constructChart } from "./helpers";
 import {
@@ -20,6 +27,9 @@ import {
   FILL_PROBABILITY_LABEL_MAP,
 } from "../../../../pages/PredictiveAnalytics/constants";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
+
+// 5-step indigo scale (light → dark) for the discrete risk legend swatches.
+const LEGEND_COLORS = ["#E8EAF6", "#C5CAE9", "#9FA8DA", "#7986CB", "#5C6BC0"];
 
 // Helper function to get proper label from either risk or probability maps
 const getLabel = (value) => {
@@ -71,8 +81,25 @@ const RegionHealthDistribution = ({
   onFilterChange,
   onGlobalFilterChange,
 }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [selectedDimension, setSelectedDimension] = useState(null);
   const [selectedMetric, setSelectedMetric] = useState(null);
+
+  const handleRegionAnalyticsClick = () => {
+    navigate(buildOrdersTabUrl({ baseSearchParams: searchParams }));
+  };
+
+  const handleSegmentRedirect = (payload) => {
+    if (!payload || typeof payload !== "object") return;
+    const args = {};
+    if (payload.client) args.client = payload.client;
+    if (payload.jobCategory) args.jobCategory = payload.jobCategory;
+    if (payload.costCenter) args.costCenter = payload.costCenter;
+    if (payload.region) args.region = payload.region;
+    if (payload.riskGroupLabel) args.riskLabel = payload.riskGroupLabel;
+    navigate(buildOrdersTabUrl({ baseSearchParams: searchParams, ...args }));
+  };
 
   const chartOptions = useMemo(() => {
     if (!data?.length || !config || !selectedDimension || !selectedMetric) return null;
@@ -82,15 +109,15 @@ const RegionHealthDistribution = ({
       dimension: selectedDimension,
       metric: selectedMetric,
       type: filters?.type,
-      onFilterChange: onGlobalFilterChange,
+      onFilterChange: handleSegmentRedirect,
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     JSON.stringify(data),
     JSON.stringify(config),
     JSON.stringify(selectedDimension),
     JSON.stringify(selectedMetric),
     JSON.stringify(filters),
-    onGlobalFilterChange,
   ]);
 
   const handleFilterChange = ({ option, type }) => {
@@ -148,6 +175,11 @@ const RegionHealthDistribution = ({
             style={{ zIndex: 3 }}
           />
         )}
+        <HeaderRight>
+          <AnalyticsLink onClick={handleRegionAnalyticsClick}>
+            Order analytics <ArrowRight size={14} strokeWidth={2} />
+          </AnalyticsLink>
+        </HeaderRight>
       </Header>
       <Body>
         {!!chartOptions && (
@@ -158,7 +190,14 @@ const RegionHealthDistribution = ({
         {!chartOptions && !data?.length && <EmptyStateWithSVG />}
         {!!chartOptions && (
           <Footer>
-            <Legend>{`${getLabel(selectedMetric.order.at(-1))} to ${getLabel(selectedMetric.order.at(0))} ->`}</Legend>
+            <Typography variant="body2Regular" color="text.darker">
+              {`${getLabel(selectedMetric.order.at(-1))} to ${getLabel(selectedMetric.order.at(0))}`}
+            </Typography>
+            <LegendSwatches>
+              {[...LEGEND_COLORS].reverse().map((c) => (
+                <LegendSwatch key={c} $color={c} />
+              ))}
+            </LegendSwatches>
           </Footer>
         )}
       </Body>

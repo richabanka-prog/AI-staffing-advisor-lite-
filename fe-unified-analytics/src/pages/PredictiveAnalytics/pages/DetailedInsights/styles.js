@@ -5,9 +5,11 @@ export const DetailedInsightsContainer = styled.div`
   flex-direction: column;
   gap: 1.5rem;
   width: 100%;
-  /* height: 100%; */
-  overflow: auto;
-  padding-bottom: 1rem;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-bottom: 84px;
 `;
 export const Header = styled.div`
   display: flex;
@@ -18,8 +20,9 @@ export const Body = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  /* flex: 1; */
-  height: 100%;
+  /* No height:100% — let Body grow to its content so the parent DetailedInsightsContainer scrolls
+     (and its padding-bottom stays reachable). Capping Body at 100% would make its own content
+     overflow/clip instead of the container scrolling. */
 `;
 export const BackContainer = styled.div`
   display: flex;

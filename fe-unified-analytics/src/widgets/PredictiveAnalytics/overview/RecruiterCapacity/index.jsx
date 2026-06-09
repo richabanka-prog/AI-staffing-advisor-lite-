@@ -1,4 +1,12 @@
 import React, { useState, useMemo, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import {
+  buildRecruitersTabUrl,
+  buildOrdersTabUrl,
+} from "../../../../pages/PredictiveAnalytics/pages/Overview/redirectHelpers";
+import { SCROLL_TARGETS } from "../../../../pages/PredictiveAnalytics/pages/Analytics/scrollTargets";
+
 import {
   RecruiterCapacityContainer,
   HeaderSection,
@@ -6,7 +14,6 @@ import {
   HeaderLeft,
   HeaderTitle,
   HeaderRight,
-  SortByLabel,
   TableContainer,
   Table,
   TableHeader,
@@ -21,20 +28,36 @@ import {
   TableCellRight,
   UtilizationColumn,
   UtilizationCell,
-  ProgressBarWrapper,
-  ProgressBarFill,
   UtilizationPercentage,
   OrdersColumn,
   RecruitersColumn,
   BandwidthColumn,
   Badge,
   BadgeText,
+  AnalyticsLink,
+  ActionsColumn,
+  ActionsCell,
+  ActionsHeader,
+  ExternalLinkButton,
 } from "./styles";
 
 import Dropdown from "../../../../components/common/Dropdown";
 import Icon from "../../../../components/common/Icon";
-import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
+import LightTooltip from "../../../../pages/PredictiveAnalytics/components/LightTooltip";
+
+// Map RecruiterCapacity groupBy ids → keys on buildRecruitersTabUrl args.
+// All dimensions carry their chosen value into the Recruiters sub-tab so the
+// redirect lands pre-filtered by whatever metric the row was grouped under.
+const GROUP_BY_FILTER_KEY = {
+  client: "client",
+  team: "team",
+  costCenter: "costCenter",
+  jobCategory: "jobCategory",
+  jobType: "jobType",
+  region: "region",
+  branch: "branch",
+};
 
 // Helper function to parse API data
 const parseApiData = (apiData, groupByKey) => {
@@ -96,8 +119,8 @@ const GROUP_BY_OPTIONS = [
   { id: "client", value: "Client", filterValue: "client" },
   { id: "team", value: "Team", filterValue: "team" },
   { id: "costCenter", value: "Cost Center", filterValue: "cost_center" },
-  { id: "jobCategory", value: "Job Category", filterValue: "job_category" },
-  { id: "jobType", value: "Job Type", filterValue: "job_type" },
+  { id: "jobCategory", value: "Order Category", filterValue: "job_category" },
+  { id: "jobType", value: "Order Type", filterValue: "job_type" },
   { id: "region", value: "Region", filterValue: "region" },
   { id: "branch", value: "Branch", filterValue: "branch" },
 ];
@@ -115,6 +138,33 @@ const getUtilizationColor = (utilization) => {
 };
 
 const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  const handleRecruiterAnalyticsClick = () => {
+    navigate(buildRecruitersTabUrl({ baseSearchParams: searchParams }));
+  };
+
+  // Per-row "Order analytics" CTA → Orders sub-tab, pre-filtered by the row's grouped dimension
+  // (e.g. when grouped by Client, applies the client "+ Add filters" value), with the orders
+  // breakdown table highlighted. Only dimensions the Orders sub-tab supports as filters are
+  // carried (client/costCenter/region/jobCategory); others just open Orders unfiltered.
+  const ORDERS_SUPPORTED_FILTER_KEYS = ["client", "costCenter", "region", "jobCategory"];
+  const handleRowExternalLinkClick = (row, currentGroupById) => {
+    const filterKey = GROUP_BY_FILTER_KEY[currentGroupById];
+    const filterArgs =
+      filterKey && ORDERS_SUPPORTED_FILTER_KEYS.includes(filterKey)
+        ? { [filterKey]: row?.groupByValue }
+        : {};
+    navigate(
+      buildOrdersTabUrl({
+        baseSearchParams: searchParams,
+        ...filterArgs,
+        highlight: SCROLL_TARGETS.ORDERS_BREAKDOWN_TABLE,
+      })
+    );
+  };
+
   // Initialize groupBy from filters or default to "client"
   const getInitialGroupBy = () => {
     if (filters?.recruiterCapacityParam) {
@@ -294,6 +344,11 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
               }}
             />
           </HeaderLeft>
+          <HeaderRight>
+            <AnalyticsLink onClick={handleRecruiterAnalyticsClick}>
+              Recruiter analytics <ArrowRight size={14} strokeWidth={2} />
+            </AnalyticsLink>
+          </HeaderRight>
         </HeaderRow>
         <div
           style={{
@@ -416,6 +471,21 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
               </TableRow>
             ))}
           </BandwidthColumn>
+          <ActionsColumn>
+            <ActionsHeader />
+            {tableData.map((row, index) => (
+              <ActionsCell key={`actions-${row.groupByValue}-${index}`}>
+                <LightTooltip title="Order analytics" placement="top" arrow>
+                  <ExternalLinkButton
+                    onClick={() => handleRowExternalLinkClick(row, groupBy?.id)}
+                    aria-label="Order analytics"
+                  >
+                    <ExternalLink size={16} strokeWidth={1.75} color="#303F9F" />
+                  </ExternalLinkButton>
+                </LightTooltip>
+              </ActionsCell>
+            ))}
+          </ActionsColumn>
         </TableContainer>
       ) : (
         <div

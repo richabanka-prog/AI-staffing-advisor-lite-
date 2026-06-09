@@ -34,7 +34,8 @@ export default defineConfig({
         secure: false,
       },
       "/unified-service/v1": {
-        target: "http://unified-service-pre-prod.prod.joveo.com:8061",
+        // target: "http://unified-service-pre-prod.prod.joveo.com:8061",
+        target:"http://unified-service-sa-esb.prod.joveo.com:8061",
         changeOrigin: true,
         secure: false,
       },

@@ -15,7 +15,7 @@ import {
 
 import Icon from "../../../../../components/common/Icon";
 import { LandmarkIcon, JobOutlineIcon } from "../../../../../components/common/icons";
-import Tooltip from "../../../../../components/common/Tooltip";
+import LightTooltip from "../../../../../pages/PredictiveAnalytics/components/LightTooltip";
 import {
   QuickWinIcon,
   RiskIcon,
@@ -39,15 +39,6 @@ const DEFAULT_TAG_STYLE = {
   bgColor: "#E8F5E9",
   color: "#D32F2F",
   iconSvg: "FocusArea",
-};
-
-const METRIC_TOOLTIP_STYLE = {
-  backgroundColor: "#FFFFFF",
-  color: "#718096",
-  fontSize: "12px",
-  fontWeight: 400,
-  padding: "6px",
-  arrowColor: "#FFFFFF",
 };
 
 const Card = ({ insight, onClick, cardWidth }) => {
@@ -86,24 +77,24 @@ const Card = ({ insight, onClick, cardWidth }) => {
 
       <MetricsRow>
         <MetricsGroup>
-          <Tooltip text="Cost centers affected" tooltipStyle={METRIC_TOOLTIP_STYLE}>
+          <LightTooltip title="Cost centers affected" placement="top" arrow>
             <MetricItem>
               <LandmarkIcon width={16} height={16} />
               <MetricValue>{affectedCostCenters}</MetricValue>
             </MetricItem>
-          </Tooltip>
-          <Tooltip text="Clients affected" tooltipStyle={METRIC_TOOLTIP_STYLE}>
+          </LightTooltip>
+          <LightTooltip title="Clients affected" placement="top" arrow>
             <MetricItem>
               <Icon name="building" width={16} height={16} />
               <MetricValue>{affectedClients}</MetricValue>
             </MetricItem>
-          </Tooltip>
-          <Tooltip text="Orders affected" tooltipStyle={METRIC_TOOLTIP_STYLE}>
+          </LightTooltip>
+          <LightTooltip title="Orders affected" placement="top" arrow>
             <MetricItem>
               <JobOutlineIcon width={18} height={18} />
               <MetricValue>{affectedJobs}</MetricValue>
             </MetricItem>
-          </Tooltip>
+          </LightTooltip>
         </MetricsGroup>
         <ChevronButton>
           <Icon name="arrow-right" width={24} height={24} style={{ color: "#525DC2" }} />

@@ -84,6 +84,14 @@ const OrderCard = ({ order, selected, onClick }) => {
             <MetricLabel>Risk Level</MetricLabel>
             <RiskChip style={riskStyle}>{order.riskLevel || "-"}</RiskChip>
           </MetricItem>
+          {order.orderPurpose && (
+            <MetricItem>
+              <MetricLabel>Order Purpose</MetricLabel>
+              <MetricValue style={{ textTransform: "capitalize" }}>
+                {order.orderPurpose}
+              </MetricValue>
+            </MetricItem>
+          )}
         </MetricsRow>
       </CardBody>
 

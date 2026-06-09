@@ -148,6 +148,14 @@ const InsightsRecommendations = ({
   const initialTagRef = useRef(new URLSearchParams(window.location.search).get("tag"));
   const hasAppliedTagParam = useRef(false);
 
+  // `?recruiterId=` from a "View insights for recruiter" CTA (Overview RecruiterBandwidthV3
+  // / Analytics AllRecruitersInTeamTable). Capture once so we can scope the list to that
+  // recruiter even after we strip the param from the URL.
+  const initialRecruiterIdRef = useRef(
+    new URLSearchParams(window.location.search).get("recruiterId")
+  );
+  const hasClearedRecruiterIdRef = useRef(false);
+
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
@@ -208,8 +216,33 @@ const InsightsRecommendations = ({
       filters.recruiterId = selectedPersona.id;
     }
 
+    // A "View insights for recruiter X" CTA scopes the list to that recruiter — the
+    // URL value wins over the persona default (e.g. a Manager viewing recruiter X).
+    // recruiterId flows to the payload + queryKey via the apiBuilder's ADDITIONAL_FILTERS.
+    if (initialRecruiterIdRef.current) {
+      filters.recruiterId = initialRecruiterIdRef.current;
+    }
+
     return filters;
   }, [globalFilters, selectedPersonaType, selectedPersona]);
+
+  // Clear-on-consume: strip ?recruiterId= from the URL once (the value is held in
+  // initialRecruiterIdRef so the scoping survives), mirroring focus_area/tag/open_insight_id.
+  useEffect(() => {
+    if (hasClearedRecruiterIdRef.current) return;
+    hasClearedRecruiterIdRef.current = true;
+    if (searchParams.get("recruiterId")) {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete("recruiterId");
+          return next;
+        },
+        { replace: true }
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Build widget payload
   const widgetPayload = useMemo(() => {
@@ -342,7 +375,9 @@ const InsightsRecommendations = ({
 
   const uniqueFocusAreas = useMemo(() => [...focusAreasWithCount.keys()], [focusAreasWithCount]);
 
-  // Apply focus_area query param when uniqueFocusAreas data becomes available
+  // Apply focus_area query param when uniqueFocusAreas data becomes available.
+  // The param is a one-time seed into state; clear it from the URL afterwards so a
+  // refresh doesn't re-apply a stale filter (mirrors the open_insight_id pattern).
   useEffect(() => {
     if (hasAppliedFocusAreaParam.current) return;
     const focusAreaParam = initialFocusAreaRef.current;
@@ -357,6 +392,18 @@ const InsightsRecommendations = ({
       );
     }
     hasAppliedFocusAreaParam.current = true;
+    if (searchParams.get("focus_area")) {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete("focus_area");
+          return next;
+        },
+        { replace: true }
+      );
+    }
+    // One-shot seed (ref-gated); intentionally not re-run when searchParams changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uniqueFocusAreas]);
 
   useEffect(() => {
@@ -369,6 +416,18 @@ const InsightsRecommendations = ({
       setSelectedTab(matchingTab.key);
     }
     hasAppliedTagParam.current = true;
+    if (searchParams.get("tag")) {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete("tag");
+          return next;
+        },
+        { replace: true }
+      );
+    }
+    // One-shot seed (ref-gated); intentionally not re-run when searchParams changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabs]);
 
   // Update scroll buttons on mount and when focus areas change
@@ -535,13 +594,22 @@ const InsightsRecommendations = ({
     }
   }, [insights, selectedPersonaType]);
 
-  const prevPersonaRef = useRef(selectedPersonaType);
+  // Reset every Insights filter when the persona changes — keyed on persona TYPE *and* identity
+  // so Manager 1 -> Manager 2 (same type) resets too, not just TA Lead <-> Manager <-> Recruiter.
+  // Clears the advanced-filter chips plus the persona-agnostic UI selections (tag tab, focus-area
+  // chips, immediate-actions toggle, pagination) so a persona switch lands on a clean slate.
+  const prevPersonaKeyRef = useRef(`${selectedPersonaType || ""}|${selectedPersona?.id || ""}`);
   useEffect(() => {
-    if (prevPersonaRef.current !== selectedPersonaType) {
-      prevPersonaRef.current = selectedPersonaType;
+    const personaKey = `${selectedPersonaType || ""}|${selectedPersona?.id || ""}`;
+    if (prevPersonaKeyRef.current !== personaKey) {
+      prevPersonaKeyRef.current = personaKey;
       onAdvancedFiltersChange([]);
+      setSelectedTab("All");
+      setSelectedFocusAreas([]);
+      setImmediateActionsOnly(false);
+      setCurrentPage(1);
     }
-  }, [selectedPersonaType, onAdvancedFiltersChange]);
+  }, [selectedPersonaType, selectedPersona?.id, onAdvancedFiltersChange]);
 
   useEffect(() => {
     const doesTabExist = tabs.find((tab) => tab.key === selectedTab);

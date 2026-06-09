@@ -9,6 +9,9 @@ export const Container = styled.div`
   height: calc(100% - 5rem);
   min-height: 0;
   overflow-y: auto;
+  /* Match the Analytics tab's bottom buffer so the last cards aren't clipped
+     on the default (unscrolled) view. */
+  padding-bottom: 108px;
 `;
 export const TopHeader = styled.div``;
 

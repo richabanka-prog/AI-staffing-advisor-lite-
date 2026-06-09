@@ -18,6 +18,8 @@ import {
   Tag,
   TextContainer,
   EmailText,
+  OrderPurposeContainer,
+  OrderPurposeChip,
 } from "./styles";
 
 import Funnel from "./Funnel";
@@ -34,14 +36,16 @@ import {
 import { parseColumnOrder } from "../../../../pages/Reports/helpers";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
 import { useState } from "react";
-import { Tooltip, Box } from "@mui/material";
+import { Box } from "@mui/material";
 import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+import LightTooltip from "../../../../pages/PredictiveAnalytics/components/LightTooltip";
 import FunnelHeader from "./FunnelHeader";
 import {
   GLOBAL_FILTER_KEYS,
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
 } from "../../../../constants/AppConstants";
+import { ORDERS_LOCAL_DIMENSION_FILTERS } from "../../../../pages/PredictiveAnalytics/pages/Analytics/apiBuilders/ordersLocalFilters";
 
 const CopyOrderId = ({ orderId, tooltipLabel = "Copy Order ID" }) => {
   const [copied, setCopied] = useState(false);
@@ -55,11 +59,11 @@ const CopyOrderId = ({ orderId, tooltipLabel = "Copy Order ID" }) => {
   };
 
   return (
-    <Tooltip title={copied ? "Copied!" : tooltipLabel} arrow>
+    <LightTooltip title={copied ? "Copied!" : tooltipLabel} arrow>
       <CopyIconButton onClick={handleCopy}>
         <ContentCopyOutlinedIcon sx={{ fontSize: 14 }} />
       </CopyIconButton>
-    </Tooltip>
+    </LightTooltip>
   );
 };
 
@@ -120,6 +124,7 @@ export const SORTABLE_COLUMNS = {
 export const COLUMN_TO_FIELDS_MAP = {
   "Order title": ["orderId", "orderTitle", "jobCategory"],
   "Risk level": ["riskGroupLabel"],
+  "Order purpose": ["order_purpose", "is_evergreen"],
   Issues: ["issues"],
   "Recruiter assigned": ["recruiterName", "recruiter"],
   "Days open": ["daysOpen"],
@@ -159,11 +164,28 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "searchText", localKey: "searchFilter" },
   { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+  // Persona scoping (conditionally included via combinedFilters). The local
+  // managerIdFilter/recruiterIdFilter are translated to managerId/recruiterId upstream
+  // (OrdersView combinedFilters → translateIdFilters), so only the BE keys are emitted here.
+  { globalKey: "managerId", localKey: "managerId" },
+  { globalKey: "recruiterId", localKey: "recruiterId" },
+  // Local-filter UI keys (AddFiltersButton + Evergreen feature).
+  { globalKey: "orderPurpose", localKey: "orderPurpose" },
+  { globalKey: "riskGroupLabel", localKey: "riskGroupLabel" },
+  { globalKey: "fillProbabilityLabel", localKey: "fillProbabilityLabel" },
+  { globalKey: "timeToFillLabel", localKey: "timeToFillLabel" },
+  // Location / Source / Order-detail "+ Add filters" chips (branch/state/region/city/zip/
+  // sourceName/jobType/jobCategory/campaign/jobGroup/client/costCenter). The table builds its OWN
+  // paginated payload (it's excluded from the batch buildPayload), so these must be whitelisted
+  // HERE too — same shared list the Orders apiBuilders use — or the breakdown-table API never
+  // receives the filter even though combinedFilters carries it.
+  ...ORDERS_LOCAL_DIMENSION_FILTERS,
 ];
 
 const COLUMNS = [
   { name: "Order title", key: "Order Title", size: 350 },
   { name: "Risk level", key: "Risk Group Label", size: 100 },
+  { name: "Order purpose", key: "order_purpose", size: 160 },
   { name: "Issues", key: "issues", size: 200 },
   { name: "Recruiter assigned", key: "Recruiter", size: 200 },
   { name: "Days open", key: "Days Open", size: 100 },
@@ -188,6 +210,7 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
       title: "Order details",
       options: [
         { name: "Order title", key: "Order Title", size: 350 },
+        { name: "Order purpose", key: "order_purpose", size: 160 },
         { name: "Campaign", key: "Campaign Name", size: 150 },
       ],
     },
@@ -249,7 +272,10 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
   dimensions: [
     {
       title: "Order details",
-      options: [{ name: "Order title", key: "Order Title", size: 350 }],
+      options: [
+        { name: "Order title", key: "Order Title", size: 350 },
+        { name: "Order purpose", key: "order_purpose", size: 160 },
+      ],
     },
     {
       title: "Organisational details",
@@ -372,6 +398,21 @@ export const getColumnsFromSelections = ({
           </Tag>
         );
       }
+      if (col.name === "Order purpose") {
+        const row = cell.row.original;
+        const rawPurpose = row["order_purpose"];
+        const isEvergreen = String(row["is_evergreen (Yes / No)"]).toLowerCase() === "yes";
+        const purposeLabel = rawPurpose
+          ? String(rawPurpose).charAt(0).toUpperCase() + String(rawPurpose).slice(1).toLowerCase()
+          : null;
+        if (!purposeLabel && !isEvergreen) return "N/A";
+        return (
+          <OrderPurposeContainer>
+            {purposeLabel && <OrderPurposeChip color="#3D5AFE">{purposeLabel}</OrderPurposeChip>}
+            {isEvergreen && <OrderPurposeChip color="#388E3C">Evergreen</OrderPurposeChip>}
+          </OrderPurposeContainer>
+        );
+      }
       if (col.name === "Issues") {
         const issues = parseIssues(cell.getValue());
         if (!issues?.length) return "-";
@@ -383,21 +424,9 @@ export const getColumnsFromSelections = ({
               <IssueTag key={issue}>{issue}</IssueTag>
             ))}
             {overflow.length > 0 && (
-              <Tooltip
+              <LightTooltip
                 arrow
-                componentsProps={{
-                  tooltip: {
-                    sx: {
-                      backgroundColor: "#FFFFFF",
-                      color: "#3D4759",
-                      boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.1)",
-                      padding: "8px 12px",
-                      "& .MuiTooltip-arrow": {
-                        color: "#FFFFFF",
-                      },
-                    },
-                  },
-                }}
+                sx={{ color: "#3D4759", padding: "8px 12px" }}
                 title={
                   <Box>
                     <Box
@@ -425,7 +454,7 @@ export const getColumnsFromSelections = ({
                 }
               >
                 <IssueOverflowTag>+{overflow.length}</IssueOverflowTag>
-              </Tooltip>
+              </LightTooltip>
             )}
           </IssueTagsContainer>
         );
@@ -439,26 +468,7 @@ export const getColumnsFromSelections = ({
           : "N/A";
         return (
           <JobTitle>
-            <Tooltip
-              title={row["Order Title"] || ""}
-              arrow
-              placement="top"
-              componentsProps={{
-                tooltip: {
-                  sx: {
-                    backgroundColor: "#FFFFFF",
-                    color: "text.dark",
-                    fontSize: "12px",
-                    fontWeight: 400,
-                    border: "1px solid #E2E8F0",
-                    "& .MuiTooltip-arrow": {
-                      color: "#FFFFFF",
-                      "&::before": { border: "1px solid #E2E8F0" },
-                    },
-                  },
-                },
-              }}
-            >
+            <LightTooltip title={row["Order Title"] || ""} arrow placement="top">
               <OrderLink
                 onClick={(e) => {
                   e.stopPropagation();
@@ -469,7 +479,7 @@ export const getColumnsFromSelections = ({
               >
                 {row["Order Title"]}
               </OrderLink>
-            </Tooltip>
+            </LightTooltip>
             <OrderSubRow>
               <JobTitleSubText>
                 {categoryLabel} &bull; {orderId}

@@ -17,6 +17,16 @@ import {
   PROGRAMMATIC_ROUTE,
   SOCIAL_ANALYTICS_REPORT_ROUTE,
 } from "../../../constants/AppRoutes";
+import PredictiveAnalyticsIconUnselected from "../../../pages/PredictiveAnalytics/Images/PredictiveAnalyticsIconUnselected.svg";
+import PredictiveAnalyticsIconSelected from "../../../pages/PredictiveAnalytics/Images/PredictiveAnalyticsIconSelected.svg";
+
+// The PA product nav entry uses bundled SVGs (selected/unselected) instead of the
+// CDN icon-name convention used by other products.
+const PREDICTIVE_ANALYTICS_SIDEBAR_OPTION = {
+  ...PREDICTIVE_ANALYTICS_IDENTIFIERS,
+  iconSrc: PredictiveAnalyticsIconUnselected,
+  activeIconSrc: PredictiveAnalyticsIconSelected,
+};
 
 const SECTIONS = [
   {
@@ -30,7 +40,7 @@ const SECTIONS = [
       REPORTS_IDENTIFIERS,
       MARKET_INSIGHTS_IDENTIFIERS,
       SOCIAL_ANALYTICS_IDENTIFIERS,
-      PREDICTIVE_ANALYTICS_IDENTIFIERS,
+      PREDICTIVE_ANALYTICS_SIDEBAR_OPTION,
       CHATBOT_ANALYTICS_IDENTIFIERS,
     ],
   },

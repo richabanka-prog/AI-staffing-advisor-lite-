@@ -1,0 +1,2426 @@
+so currently we have rendered everything what was in the v2.1 release , in the Analytics tab is now rendered in the recruiter tab inside anaytics tab and order and workforce planning views have been made with empty images ,
+
+1. Analytics ->
+Recruiter Tab (manager view / ta_lead view)::-> 
+Row 1 : ->
+Widget 1 : -> widgetId-> "predictive_analytics_active_recruiter_pre_prod -> managerId filter in case of manager view -> 
+->response -> 
+```
+{
+    "data": [
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-07-01",
+            "Active Recruiter": 4,
+            "total_active_recruiter": 8
+        },
+        {
+            "Prev Current": "Current",
+            "Event Date": "2025-08-18",
+            "Active Recruiter": 7,
+            "total_active_recruiter": 8
+        },
+        {
+            "Prev Current": "Current",
+            "Event Date": "2025-08-19",
+            "Active Recruiter": 6,
+            "total_active_recruiter": 8
+        }
+    ]
+}```
+
+```FileUserIcon in error.dark/#C62828 color <>  “Total active recruiters" -> typography -> body1Medium  -> color -> text.darker/#1A202C
+\n Value 
+\n Trend Icon comparison from last month 
+\n Trend Chart```
+ Widget 2 : -> widgetId -> "predictive_analytics_average_orders_trend_pre_prod" -> managerId filter in case of manager persona view
+ response ->
+ ```{
+    "data": [
+        {
+            "prev_current": "Previous",
+            "event Date": "2025-07-01",
+            "avg_active_orders_per_recruiter": 6.222222,
+            "overall_orders_per_recruiter": 17.777778
+        },
+        {
+            "prev_current": "Previous",
+            "event Date": "2025-07-02",
+            "avg_active_orders_per_recruiter": 6.555556,
+            "overall_orders_per_recruiter": 17.777778
+        },
+        {
+            "prev_current": "Current",
+            "event Date": "2025-08-05",
+            "avg_active_orders_per_recruiter": 12.666667,
+            "overall_orders_per_recruiter": 17.777778
+        },
+        {
+            "prev_current": "Current",
+            "event Date": "2025-08-06",
+            "avg_active_orders_per_recruiter": 12.888889,
+            "overall_orders_per_recruiter": 17.777778
+        },
+        
+    ]
+}```
+```WorkOutlined icon in succes.main/ #388E3C color <> “Avg orders per recruiter” -> typography ->  body1Medium-> color -> text.darker/#1A202C 
+\n Value 
+\n Trend Icon comparison from last month 
+\n Trend Chart```
+Widget 3-> widgetId -> "predictive_analytics_overloaded_recruiters_trend_pre_prod" -> managerId filter for manager persona view 
+response -> 
+```{
+    "data": [
+        {
+            "prev_current": "Previous",
+            "event Date": "2025-07-01",
+            "recruiter_count": 4,
+            "total_overloaded_recruiters": 22
+        },
+        {
+            "prev_current": "Previous",
+            "event Date": "2025-07-02",
+            "recruiter_count": 4,
+            "total_overloaded_recruiters": 22
+        },
+        {
+            "prev_current": "Current",
+            "event Date": "2025-07-22",
+            "recruiter_count": 4,
+            "total_overloaded_recruiters": 22
+        },
+        {
+            "prev_current": "Current",
+            "event Date": "2025-07-23",
+            "recruiter_count": 4,
+            "total_overloaded_recruiters": 22
+        },
+        
+    ]
+}```
+``` WorkOutlined icon in error.main/ #D32F2F color <> “Overloaded recruiters” -> typography ->  body1Medium-> color -> text.darker/#1A202C 
+\n Value 
+\n Trend Icon comparison from last month 
+\n Trend Chart
+Row 2-> 
+Widget 4-> widegtId -> "predictive_analytics_overloaded_recruiter_by_pre_prod" -> managerId filter for manager persona view ->
+response -> 
+```{
+    "data": [
+        {
+            "group_entity": "10422",
+            "overloaded_recruiters": 2,
+            "other_recruiters": 1
+        },
+        {
+            "group_entity": "22581",
+            "overloaded_recruiters": 2,
+            "other_recruiters": 1
+        },
+        {
+            "group_entity": "22202",
+            "overloaded_recruiters": 2,
+            "other_recruiters": 2
+        },
+        {
+            "group_entity": "20023",
+            "overloaded_recruiters": 1,
+            "other_recruiters": 0
+        },
+        {
+            "group_entity": "22364",
+            "overloaded_recruiters": 1,
+            "other_recruiters": 1
+        },
+        {
+            "group_entity": "23028",
+            "overloaded_recruiters": 0,
+            "other_recruiters": 1
+        }
+    ]
+}```
+```”Overloaded recruiter by “ -> typography -> subtitle2Medium -> color -> #3D4759 / text.dark <> Dropdown of selections among -> a.Client b.Cost Center c.Order category d. Region -> <> <End of row> SearchBox
+\n “A detailed overview of orders under risk’ -> body2Regular -> Color -> text.main/#718096 - 
+\n Same redistribution chart as Order Health Distribution by widget in Overview tab 
+\n chart legends ```
+
+Row 3 -> 
+Widget 5-> widegtId -> "predictive_analytics_recruiters_comparison_pre_prod" -> managerId filter for manager persona view ->
+response ->
+```{
+    "data": [
+        {
+            "recruiter_name": "Earl Sawyer",
+            "is_selected_team (Yes / No)": "Yes",
+            "fill_probability": 0.056766096599,
+            "avg_time_to_fill": 56.4473208858,
+            "total_hires": 2,
+            "withdrawal_percent": 0.24186856
+        },
+        {
+            "recruiter_name": "Rick Ingle",
+            "is_selected_team (Yes / No)": "Yes",
+            "fill_probability": 0.0794355927761,
+            "avg_time_to_fill": 57.964221015737,
+            "total_hires": 0,
+            "withdrawal_percent": 0.205160473684
+        },
+        {
+            "recruiter_name": "Scott Vanengelen",
+            "is_selected_team (Yes / No)": "Yes",
+            "fill_probability": 0.0967261964945,
+            "avg_time_to_fill": 47.36319251795,
+            "total_hires": 6,
+            "withdrawal_percent": 0.186687
+        },
+        {
+            "recruiter_name": "Vishal Bhardwaj",
+            "is_selected_team (Yes / No)": "Yes",
+            "fill_probability": 0.1182129370043,
+            "avg_time_to_fill": 82.198127264,
+            "total_hires": 0,
+            "withdrawal_percent": 0.066116
+        },
+        {
+            "recruiter_name": "Amy Fairman",
+            "is_selected_team (Yes / No)": "Yes",
+            "fill_probability": 0.1295243209868,
+            "avg_time_to_fill": 43.159186964676,
+            "total_hires": 2,
+            "withdrawal_percent": 0.194165764706
+        },
+        {
+            "recruiter_name": "Leah Swan",
+            "is_selected_team (Yes / No)": "Yes",
+            "fill_probability": 0.1644895060961,
+            "avg_time_to_fill": 42.422712734667,
+            "total_hires": 0,
+            "withdrawal_percent": 0.156465
+        },
+        {
+            "recruiter_name": "Adam Willis",
+            "is_selected_team (Yes / No)": "Yes",
+            "fill_probability": 0.1940645452859,
+            "avg_time_to_fill": 38.066628030957,
+            "total_hires": 3,
+            "withdrawal_percent": 0.106313869565
+        },
+        {
+            "recruiter_name": "Cassidy Hurlbut",
+            "is_selected_team (Yes / No)": "Yes",
+            "fill_probability": 0.2897849675948,
+            "avg_time_to_fill": 35.581419813,
+            "total_hires": 3,
+            "withdrawal_percent": 0.099415
+        }
+    ]
+}```
+
+```”All recruiters comparison “ -> typography -> subtitle2Medium -> color -> #3D4759 / text.dark 
+\n “See how your team's recruiters stack up against others in fill rate and time to fill.”’ -> body2Regular -> Color -> text.main/#718096 - Dropdown of all Managers in case of ta_lead view
+\n Chart  
+\n chart legends ```
+
+Widget 6 -> widgetId -> "predictive_analytics_recruiter_bandwidth_distribution_pre_prod" -> managerId filter for manager persona view -> 
+response ->
+```{
+    "data": [
+        {
+            "bandwidth": "optimal",
+            "recruiter_count": 1,
+            "avg_fill_probability": 0.084456791192,
+            "avg_time_to_fill_days": 75.078796561538
+        },
+        {
+            "bandwidth": "overloaded",
+            "recruiter_count": 3,
+            "avg_fill_probability": 0.1167329347515,
+            "avg_time_to_fill_days": 52.176340208711
+        }
+    ]
+}```
+```”Recruiter bandwidth distribution for “ -> typography -> subtitle2Medium -> color -> #3D4759 / text.dark <> Dropdown of selections among -> a.Recruiter count b.Avg Fill probability c.Avg time to fill -> \n “A detailed overview of orders under risk’ -> body2Regular -> Color -> text.main/#718096 - 
+\n Same redistribution chart as Order Health Distribution by widget in Overview tab 
+\n chart legends ```
+
+
+Row 4 -> 
+widget 7 -> widgetId -> "predictive_analytics_all_recruiters_in_the_team_pre_prod" -> managerId filter for manager persona view ->
+response ->
+```{
+    "data": [
+        {
+            "recruiter_name": "Steven Krebs",
+            "reallocation_recommendations": 0,
+            "bandwidth": "Optimal",
+            "manager_name": "Keonna Love",
+            "clients": 1,
+            "order_category_count": 6,
+            "active_orders": 13,
+            "risky_orders": 0,
+            "avg_fill_probability": 0.2679610814619,
+            "avg_time_to_fill": 34.825863064692,
+            "total_hires": 5,
+            "withdrawals": 14,
+            "total_count": 9
+        }
+    ]
+}```
+```”All recruiters in the team“ -> typography -> subtitle2Medium -> color -> #3D4759 / text. 
+\Filer Bandwidth of selections among -> a.Optimal b.Stretched c. Under utilized d. overloaded -> <> SearchBox
+\n “A detailed overview of orders under risk’ -> body2Regular -> Color -> text.main/#718096 - 
+\n Table (Additonal Mananger name Column in ta_lead view) 
+All Table Columns -> Recruiter Name | Bandwidth ( Sorting) | Manager (only in case of ta_lead persona view) |  Clients (Sorting) | Order category ( Sorting) | Active orders ( Sorting) | Risky orders ( Sorting) | Avg fill probability ( Sorting)
+\n Pagination ```
+
+
+Recruiter Tab -> named as "Benchmark" for Recruiter persona view (recruiter persona view )::-> 
+Row 1 : ->
+Widget 1 : -> widgetId -> "predictive_analytics_total_clients_trend_pre_prod" -> recruiterId filter for recruiter view ->
+response -> 
+```{
+    "data": [
+        {
+            "event Date": "2025-07-01",
+            "prev_current": "Current",
+            "total_clients": 1,
+            "overall_total_clients": 1
+        },
+        {
+            "event Date": "2025-07-02",
+            "prev_current": "Current",
+            "total_clients": 1,
+            "overall_total_clients": 1
+        },
+        {
+            "event Date": "2025-08-20",
+            "prev_current": "Current",
+            "total_clients": 1,
+            "overall_total_clients": 1
+        }
+    ]
+}```
+```BuildingIcon in error.dark/#C62828 color <>  “Total clients" -> typography -> body1Medium  -> color -> text.darker /#1A202C
+\n Value 
+\n Trend Icon comparison from last month 
+\n Trend Chart```
+ Widget 2 : -> widgetId -> "predictive_analytics_total_order_categories_trend_pre_prod" -> recruiterId filter for recruiter persona view ->
+ response ->
+ ```{
+    "data": [
+        {
+            "event Date": "2025-07-01",
+            "prev_current": "Previous",
+            "order_categories": 7,
+            "overall_total_categories": 11
+        },
+        {
+            "event Date": "2025-07-02",
+            "prev_current": "Previous",
+            "order_categories": 7,
+            "overall_total_categories": 11
+        },
+        {
+            "event Date": "2025-07-28",
+            "prev_current": "Current",
+            "order_categories": 7,
+            "overall_total_categories": 11
+        },
+        {
+            "event Date": "2025-07-29",
+            "prev_current": "Current",
+            "order_categories": 7,
+            "overall_total_categories": 11
+        },
+        {
+            "event Date": "2025-07-30",
+            "prev_current": "Current",
+            "order_categories": 8,
+            "overall_total_categories": 11
+        },
+    ]
+}```
+```WorkOutlined icon in succes.main/ #388E3C color <> “Total order categories” -> typography ->  body1Medium-> color -> text.darker /#1A202C
+\n Value 
+\n Trend Icon comparison from last month 
+\n Trend Chart```
+Widget 3-> widgetId -> "predictive_analytics_total_hires_trend_pre_prod" -> recruiterId filter for recruiter persona view ->
+response ->
+```{
+    "data": [
+        {
+            "event Date": "2025-08-17",
+            "prev_current": "Previous",
+            "total_hires": 3,
+            "benchmark_hires": 16.648148,
+            "overall_total_hires": 12
+        },
+        {
+            "event Date": "2025-08-18",
+            "prev_current": "Previous",
+            "total_hires": 3,
+            "benchmark_hires": 16.648148,
+            "overall_total_hires": 12
+        },
+        {
+            "event Date": "2025-08-19",
+            "prev_current": "Current",
+            "total_hires": 3,
+            "benchmark_hires": 16.648148,
+            "overall_total_hires": 12
+        },
+        {
+            "event Date": "2025-08-20",
+            "prev_current": "Current",
+            "total_hires": 3,
+            "benchmark_hires": 16.648148,
+            "overall_total_hires": 12
+        }
+    ]
+}```
+``` user-plus lucide icon icon in #304FFE color <> “Total hires” -> typography ->  body1Medium-> color -> text.darker /#1A202C
+\n Value 
+\n Benchmark : bencnhamarkValue
+Trend Chart
+Widget 4-> widgetId -> "predictive_analytics_withdrawal_rate_trend_pre_prod" -> recuiterId filter recruiter persona view ->
+response ->
+```{
+    "data": [
+        {
+            "event Date": "2025-07-01",
+            "prev_current": "Previous",
+            "withdrawal_rate": 0.173502,
+            "benchmark_withdrawal_rate": 0.196844,
+            "overall_withdrawal_rate": 0.170334
+        },
+        {
+            "event Date": "2025-07-02",
+            "prev_current": "Previous",
+            "withdrawal_rate": 0.172727,
+            "benchmark_withdrawal_rate": 0.196844,
+            "overall_withdrawal_rate": 0.170334
+        },
+        {
+            "event Date": "2025-07-20",
+            "prev_current": "Current",
+            "withdrawal_rate": 0.172131,
+            "benchmark_withdrawal_rate": 0.196844,
+            "overall_withdrawal_rate": 0.170334
+        },
+        
+    ]
+}```
+``` user-minus lucide icon icon in #D32F2F color <> “Withdrawal rates” -> typography ->  body1Medium-> color -> text.darker /#1A202C
+\n Value 
+\n Benchmark : bencnhamarkValue
+\nTrend Chart
+Row 2-> 
+Widget 4-> widgetId -> "predictive_analytics_recruiters_comparison_pre_prod" -> recruiterId filter for recruiter persona view ->
+response -> 
+```{
+    "data": [
+        {
+            "recruiter_name": "Earl Sawyer",
+            "is_selected_team (Yes / No)": "Yes",
+            "fill_probability": 0.056766096599,
+            "avg_time_to_fill": 56.4473208858,
+            "total_hires": 2,
+            "withdrawal_percent": 0.24186856
+        },
+        {
+            "recruiter_name": "Rick Ingle",
+            "is_selected_team (Yes / No)": "Yes",
+            "fill_probability": 0.0794355927761,
+            "avg_time_to_fill": 57.964221015737,
+            "total_hires": 0,
+            "withdrawal_percent": 0.205160473684
+        },
+        {
+            "recruiter_name": "Scott Vanengelen",
+            "is_selected_team (Yes / No)": "Yes",
+            "fill_probability": 0.0967261964945,
+            "avg_time_to_fill": 47.36319251795,
+            "total_hires": 6,
+            "withdrawal_percent": 0.186687
+        },
+        {
+            "recruiter_name": "Vishal Bhardwaj",
+            "is_selected_team (Yes / No)": "Yes",
+            "fill_probability": 0.1182129370043,
+            "avg_time_to_fill": 82.198127264,
+            "total_hires": 0,
+            "withdrawal_percent": 0.066116
+        },
+        {
+            "recruiter_name": "Amy Fairman",
+            "is_selected_team (Yes / No)": "Yes",
+            "fill_probability": 0.1295243209868,
+            "avg_time_to_fill": 43.159186964676,
+            "total_hires": 2,
+            "withdrawal_percent": 0.194165764706
+        },
+        {
+            "recruiter_name": "Leah Swan",
+            "is_selected_team (Yes / No)": "Yes",
+            "fill_probability": 0.1644895060961,
+            "avg_time_to_fill": 42.422712734667,
+            "total_hires": 0,
+            "withdrawal_percent": 0.156465
+        },
+        {
+            "recruiter_name": "Adam Willis",
+            "is_selected_team (Yes / No)": "Yes",
+            "fill_probability": 0.1940645452859,
+            "avg_time_to_fill": 38.066628030957,
+            "total_hires": 3,
+            "withdrawal_percent": 0.106313869565
+        },
+        {
+            "recruiter_name": "Cassidy Hurlbut",
+            "is_selected_team (Yes / No)": "Yes",
+            "fill_probability": 0.2897849675948,
+            "avg_time_to_fill": 35.581419813,
+            "total_hires": 3,
+            "withdrawal_percent": 0.099415
+        }
+    ]
+}```
+```”Active recruiters comparison “ -> typography -> subtitle2Medium -> color -> #3D4759 / text. <> Dropdown of selections among -> a.Fill probability vs time to fill b.Withdrawals vs Hires <> <End of row> 
+\n “A detailed overview of orders under risk’ -> body2Regular -> Color -> text.main/#718096 - 
+\n Same redistribution chart as Order Health Distribution by widget in Overview tab 
+\n chart legends ```
+
+Widget 5 -> widgetId -> "predictive_analytics_recruiter_orders_by_pre_prod" -> recruiterId filter for recuiter persona view ->
+response ->
+```{
+    "data": [
+        {
+            "order_by_value": "Management",
+            "order_count": 1
+        },
+        {
+            "order_by_value": "Logistics",
+            "order_count": 1
+        },
+        {
+            "order_by_value": "Industrial",
+            "order_count": 1
+        },
+        {
+            "order_by_value": "R&D",
+            "order_count": 1
+        },
+        {
+            "order_by_value": "Finance",
+            "order_count": 1
+        },
+        {
+            "order_by_value": "Technical",
+            "order_count": 2
+        },
+        {
+            "order_by_value": "Engineering",
+            "order_count": 2
+        },
+        {
+            "order_by_value": "QA / QC",
+            "order_count": 3
+        },
+        {
+            "order_by_value": "Warehouse",
+            "order_count": 5
+        },
+        {
+            "order_by_value": "Procurement",
+            "order_count": 6
+        }
+    ]
+}```
+```”Your orders by “ -> typography -> subtitle2Medium -> color -> #3D4759 / text.dark <> "Cleints" | "Categroies" selection filter chip component 
+\n Bar graph chart 
+\n chart legends ```
+
+
+Row 3 -> 
+Widget 6 -> widgetId -> "predictive_analytics_recruiter_hiring_funnel_pre_prod" -> recuiterId filter for recruiter persona view -> 
+response -> 
+```{
+    "data": [
+        {
+            "Sort By": 1,
+            "Recruiter ID": "ADAM.WILLIS",
+            "Funnel Stage": "Sourced",
+            "Original Values": 563,
+            "Total Values": 677,
+            "Total Drop From Prev State": null,
+            "Original Drop From Prev State": null,
+            "Conversion From Previous State": null,
+            "benchmark_original_values": 256.276596,
+            "benchmark_total_values": 283.702128,
+            "benchmark_original_drop_from_prev_state": null,
+            "benchmark_total_drop_from_prev_state": null
+        },
+        {
+            "Sort By": 2,
+            "Recruiter ID": "ADAM.WILLIS",
+            "Funnel Stage": "Prescreen",
+            "Original Values": 39,
+            "Total Values": 252,
+            "Total Drop From Prev State": 0.62777,
+            "Original Drop From Prev State": 0.930728,
+            "Conversion From Previous State": 0.069272,
+            "benchmark_original_values": 28.851064,
+            "benchmark_total_values": 105.510638,
+            "benchmark_original_drop_from_prev_state": 0.887422166322,
+            "benchmark_total_drop_from_prev_state": 0.628093596816
+        },
+        {
+            "Sort By": 3,
+            "Recruiter ID": "ADAM.WILLIS",
+            "Funnel Stage": "Scheduled for Interview",
+            "Original Values": 12,
+            "Total Values": 192,
+            "Total Drop From Prev State": 0.238095,
+            "Original Drop From Prev State": 0.692308,
+            "Conversion From Previous State": 0.307692,
+            "benchmark_original_values": 6.212766,
+            "benchmark_total_values": 68.170213,
+            "benchmark_original_drop_from_prev_state": 0.784660766757,
+            "benchmark_total_drop_from_prev_state": 0.353901992328
+        },
+        {
+            "Sort By": 4,
+            "Recruiter ID": "ADAM.WILLIS",
+            "Funnel Stage": "Showed for interview",
+            "Original Values": 1,
+            "Total Values": 189,
+            "Total Drop From Prev State": 0.015625,
+            "Original Drop From Prev State": 0.916667,
+            "Conversion From Previous State": 0.083333,
+            "benchmark_original_values": 4,
+            "benchmark_total_values": 67.574468,
+            "benchmark_original_drop_from_prev_state": 0.356164387971,
+            "benchmark_total_drop_from_prev_state": 0.008739080806
+        },
+        {
+            "Sort By": 5,
+            "Recruiter ID": "ADAM.WILLIS",
+            "Funnel Stage": "Submission",
+            "Original Values": 74,
+            "Total Values": 189,
+            "Total Drop From Prev State": 0,
+            "Original Drop From Prev State": -73,
+            "Conversion From Previous State": 74,
+            "benchmark_original_values": 32.595745,
+            "benchmark_total_values": 67.234043,
+            "benchmark_original_drop_from_prev_state": -7.14893625,
+            "benchmark_total_drop_from_prev_state": 0.00503777551
+        },
+        {
+            "Sort By": 6,
+            "Recruiter ID": "ADAM.WILLIS",
+            "Funnel Stage": "Fit for Role/Screenings Initiated",
+            "Original Values": 42,
+            "Total Values": 44,
+            "Total Drop From Prev State": 0.767196,
+            "Original Drop From Prev State": 0.432432,
+            "Conversion From Previous State": 0.567568,
+            "benchmark_original_values": 30.222222,
+            "benchmark_total_values": 31.244444,
+            "benchmark_original_drop_from_prev_state": 0.072816958164,
+            "benchmark_total_drop_from_prev_state": 0.535288336
+        },
+        {
+            "Sort By": 7,
+            "Recruiter ID": "ADAM.WILLIS",
+            "Funnel Stage": "Confirmed to Start",
+            "Original Values": 19,
+            "Total Values": 21,
+            "Total Drop From Prev State": 0.522727,
+            "Original Drop From Prev State": 0.547619,
+            "Conversion From Previous State": 0.452381,
+            "benchmark_original_values": 6.95122,
+            "benchmark_total_values": 8.097561,
+            "benchmark_original_drop_from_prev_state": 0.769996395368,
+            "benchmark_total_drop_from_prev_state": 0.740831969998
+        },
+        {
+            "Sort By": 8,
+            "Recruiter ID": "ADAM.WILLIS",
+            "Funnel Stage": "Start",
+            "Original Values": 12,
+            "Total Values": 12,
+            "Total Drop From Prev State": 0.428571,
+            "Original Drop From Prev State": 0.368421,
+            "Conversion From Previous State": 0.631579,
+            "benchmark_original_values": 5.447368,
+            "benchmark_total_values": 5.447368,
+            "benchmark_original_drop_from_prev_state": 0.216343605871,
+            "benchmark_total_drop_from_prev_state": 0.327282869496
+        },
+        {
+            "Sort By": 99,
+            "Recruiter ID": "ADAM.WILLIS",
+            "Funnel Stage": "Withdrawn",
+            "Original Values": 272,
+            "Total Values": 272,
+            "Total Drop From Prev State": -21.666667,
+            "Original Drop From Prev State": -21.666667,
+            "Conversion From Previous State": 22.666667,
+            "benchmark_original_values": 148.702128,
+            "benchmark_total_values": 148.702128,
+            "benchmark_original_drop_from_prev_state": -26.297977298394,
+            "benchmark_total_drop_from_prev_state": -26.297977298394
+        }
+    ]
+}```
+```”Your Hiring funnel vs benchmark“ -> typography -> subtitle2Medium -> color -> #3D4759 / text.dark <> End of row<>"Checkbox" "Show missed events"
+\n “Values are normalized to compare stage-wise drop rates. They do not represent absolute candidate counts.’ -> body2Regular -> Color -> text.main/#718096 - 
+\n Hiring Funnel 
+\n Chart Legend
+ ```
+Row 4 -> 
+Widget 7 -> widgetId -> "predictive_analytics_all_recruiters_in_the_team_pre_prod" -> recruiterId filter for recruiter persona view ->
+response ->
+```{
+    "data": [
+        {
+            "recruiter_name": "Steven Krebs",
+            "reallocation_recommendations": 0,
+            "bandwidth": "Optimal",
+            "manager_name": "Keonna Love",
+            "clients": 1,
+            "order_category_count": 6,
+            "active_orders": 13,
+            "risky_orders": 0,
+            "avg_fill_probability": 0.2679610814619,
+            "avg_time_to_fill": 34.825863064692,
+            "total_hires": 5,
+            "withdrawals": 14,
+            "total_count": 9
+        }
+    ]
+}```
+```”All recruiters in the team“ -> typography -> subtitle2Medium -> color -> #3D4759 / text. 
+\Filer Bandwidth of selections among -> a.Optimal b.Stretched c. Under utilized d. overloaded -> <> SearchBox
+\n “A detailed overview of orders under risk’ -> body2Regular -> Color -> text.main/#718096 - 
+\n Table (Additonal Mananger name Column in ta_lead view)
+\n Pagination ```
+
+
+1. Analytics ->
+Orders tab (manager view / ta_lead view / recruiter view )::-> 
+
+attached image 1 -> Order tab in Analytics tab -> manager View 
+attached image 2 -> Order tab in Analytics tab -> ta_lead View 
+attached image 3 -> Order tab in Analytics tab -> recruiter View 
+attached image 4 -> Extra Manager and team widget in recruiter view
+attached image 5 -> Extra Manager and team widget and its different variantions as per bandwidth_status in recruiter view  
+
+Row 1 : ->
+Widget 1 (Extra Widget only in case of Recruiter View )  -> widgetId -> predictive_analytics_recruiter_manager_and_team_pre_prod -> recruiterId filter along with all filters ->
+response -> 
+```{
+    "data": [
+        {
+            "manager_name": "Keonna Love",
+            "team_members": 10,
+            "bandwidth_status": "overloaded"
+        }
+    ]
+}```
+UI -> 
+```"Manager" -> typography -> body1Regular -> text.main / #718096 color 
+\n "manager_name" value ->typography -> subtitle2Medium -> text.darker / #1A202C color 
+\n "Total team members" ->typography -> body1Regular -> text.main / #718096 color 
+\n "team_members' value -> typography -> subtitle2Medium -> text.darker / #1A202C color 
+\n Bottom Section with info lucide icon "Your bandwidth : "bandwidth_status" value ->typography -> body1Medium -> color ->
+ #D32F2F color and background #FFEBEE for Overloaded / #388E3C color and background #E8F5E9 for Optimal / #3D4759 color and background #EFF3F8 for underutilised / #F57C00 color and background #FFF3E0 for stretched
+ ```
+
+
+Widget 1 : -> widgetId-> "predictive_analytics_total_active_jobs_pre_prod -> managerId / recruiterId filter in case of manager/recruiter view ->
+response -> {
+    "data": [
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-07-21",
+            "Total Active Jobs": 13,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-07-22",
+            "Total Active Jobs": 13,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-07-23",
+            "Total Active Jobs": 13,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-07-24",
+            "Total Active Jobs": 13,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-07-25",
+            "Total Active Jobs": 13,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-07-26",
+            "Total Active Jobs": 13,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-07-27",
+            "Total Active Jobs": 13,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-07-28",
+            "Total Active Jobs": 13,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-07-29",
+            "Total Active Jobs": 13,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-07-30",
+            "Total Active Jobs": 15,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-07-31",
+            "Total Active Jobs": 16,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-01",
+            "Total Active Jobs": 16,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-02",
+            "Total Active Jobs": 17,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-03",
+            "Total Active Jobs": 17,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-04",
+            "Total Active Jobs": 17,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-05",
+            "Total Active Jobs": 17,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-06",
+            "Total Active Jobs": 17,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-07",
+            "Total Active Jobs": 17,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-08",
+            "Total Active Jobs": 17,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-09",
+            "Total Active Jobs": 17,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-10",
+            "Total Active Jobs": 17,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-11",
+            "Total Active Jobs": 17,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-12",
+            "Total Active Jobs": 17,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-13",
+            "Total Active Jobs": 19,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-14",
+            "Total Active Jobs": 19,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-15",
+            "Total Active Jobs": 20,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-16",
+            "Total Active Jobs": 22,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-17",
+            "Total Active Jobs": 22,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-18",
+            "Total Active Jobs": 23,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-19",
+            "Total Active Jobs": 23,
+            "overall_total_active_jobs": 24
+        },
+        {
+            "Prev Current": "Current",
+            "Event Date": "2025-08-20",
+            "Total Active Jobs": 23,
+            "overall_total_active_jobs": 24
+        }
+    ]
+}
+```WorkOutlined in success.main/ #388E3C color <>  "Total active orders" -> typography -> body1Medium  -> color -> text.darker/#1A202C
+\n Value 
+\n Trend Icon comparison from last month 
+\n Trend Chart```
+ Widget 2 : -> widgetId ->predictive_analytics_risky_positions_pre_prod -> managerId / recruiterId filter in case of manager/recruiter view
+ response -> 
+ ```{
+    "data": [
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-07-21",
+            "Risky Positions": 187,
+            "overall_risky_positions": 307
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-07-22",
+            "Risky Positions": 186,
+            "overall_risky_positions": 307
+        },
+        {
+            "Prev Current": "Previous",
+            "Event Date": "2025-08-07",
+            "Risky Positions": 213,
+            "overall_risky_positions": 307
+        },
+        {
+            "Prev Current": "Current",
+            "Event Date": "2025-08-20",
+            "Risky Positions": 261,
+            "overall_risky_positions": 307
+        }
+    ]
+}```
+```triangle-alert lucide icon in error.main/ #D32F2F color <> “Average risky positions” -> typography ->  body1Medium-> color -> text.darker/#1A202C 
+\n Value 
+\n Trend Icon comparison from last month 
+\n Trend Chart```
+Widget 3-> UI revamp -> data same as old "Average time to Fill" widget->widgetId ->predictive_analytics_avg_time_to_fill_pre_prod -> managerId / recruiterId filter in case of manager/recruiter view
+``` calendar lucide icon in #3D5AFE color <> “Average time to Fill” -> typography ->  body1Medium-> color -> text.darker/#1A202C 
+\n Value 
+\n Trend Icon comparison from last month 
+\n Trend Chart
+
+Widget 4-> UI revamp -> data same as old "Fill Probability" widget->widgetId ->predictive_analytics_fill_probability_pre_prod -> managerId / recruiterId filter in case of manager/recruiter view
+```target lucide Icon in #F57C00 color ”Average fill Probability“ -> typography -> subtitle2Medium -> color -> #3D4759 / text.dark <> Dropdown of selections among -> a.Client b.Cost Center c.Order category d. Region -> <> <End of row> SearchBox
+\n “A detailed overview of orders under risk’ -> body2Regular -> Color -> text.main/#718096 - 
+\n Same redistribution chart as Order Health Distribution by widget in Overview tab 
+\n chart legends ```
+
+Row 2 -> 
+Widget 5-> ```"Breakdown by" widget same as old -> remove Searchbox from here rest all stays the same -> managerId / recruiterId filter in case of manager/recruiter view ```
+
+Row 3 -> 
+Widget 6 ->``` "Performance analysis by" widget same as old -> no UI changes as well -> managerId / recruiterId filter in case of manager/recruiter view```
+
+
+Row 4 -> 
+widget 7 -> All Sources | Sponsored | Non sponsored options compare by widget -> no cahnge stays the same -> just only copy change in -> Hiring Funnel title on right now is "Hiring Funnel for Recuiters" -> managerId / recruiterId filter in case of manager/recruiter view
+
+Row 5 -> 
+widget 8 -> Orders BreakDown table -> all same no changes here -> managerId / recruiterId filter in case of manager/recruiter view
+
+
+
+
+
+>>>>>>>>>>>>>>>>> <>19may <> <<<<<<<<<<<<<<<<<<<<<<
+
+
+A. Recruiters / Benchmark sub-tab
+A.1 — TA Lead view (RecruitersView/views/TALeadView/index.jsx)
+#	Widget	Component	Backend widget ID base
+1	Total active recruiters (KPI tile)	KpiTrendCard	ACTIVE_RECRUITER -> map the value with BE response key -> "overall_active_recruiter" 
+2	Avg orders per recruiter (KPI tile)	KpiTrendCard	AVG_ORDERS_TREND -> map the value with BE response key -> "overall_orders_per_recruiter" 
+3	Overloaded recruiters (KPI tile)	KpiTrendCard	OVERLOADED_TREND -> "total_overloaded_recruiters" 
+4	Overloaded recruiters by …	OverloadedRecruiterBy	OVERLOADED_BY -> here send a key in filters called "        "overLoadRecruiterBy": "costCenter" | "client" | "orderCategory" | "region" 
+5	Recruiters comparison (scatter, fp_vs_ttf preset, with managers dropdown)	RecruitersComparisonScatter	RECRUITERS_COMPARISON -> here in the ta_lead view we just need to see Recuiters chip in "#525DC2" color with a option of chossing mamanger from list of managers from the filter which is present currently -> add that list of managers data is available in PersonSelectiondropdown and upon choosing a manager send "managerId" in api filters -> attached screenshot 1 
+6	Recruiter bandwidth distribution	RecruiterBandwidthDistribution	RECRUITER_BANDWIDTH_DISTRIBUTION -> Add a Manager filter dropdow "managerId" in filters  similar to "All Recruiters comparison widget" in top adjacent to "Recruiter Count" | "Avg Fill Probability" | "Avg time to fill" Dropdown Also we are not able to render values for Overload Streched Underutilized Optimal in all cases below the response check it and map properly 
+"{
+    "data": [
+        {
+            "bandwidth": "optimal",
+            "recruiter_count": 1,
+            "avg_fill_probability": 0.0210845960647,
+            "avg_time_to_fill_days": 80.658070222983
+        },
+        {
+            "bandwidth": "overloaded",
+            "recruiter_count": 3,
+            "avg_fill_probability": 0.0194570125758,
+            "avg_time_to_fill_days": 97.484245531983
+        },
+        {
+            "bandwidth": "underutilized",
+            "recruiter_count": 1,
+            "avg_fill_probability": 0.0197436946892,
+            "avg_time_to_fill_days": 95.2107374032
+        }
+    ]
+}" 
+7	All recruiters in team (table)	AllRecruitersInTeamTable	ALL_RECRUITERS_TABLE ->
+ -> here 
+sortOrder key value shall be in caps "ASC" | "DESC" 
+sortBy key -> possible values -> activeOrders
+riskyOrders
+clientsCount
+orderCategoryCount
+avgFillProbability
+avgTimeToFill
+totalHires
+withdrawalCount
+reallocationRecommendations
+recruiterName
+recruiterEmail
+bandwidthStatus
+also we need to fix the searchstring key to "searchFilter" 
+
+A.2 — Manager view (RecruitersView/views/ManagerView/index.jsx)
+Same widget set as TA Lead, but:
+
+RecruitersComparisonScatter has no showManagersDropdown prop
+No top AddFiltersButton -> yes here we need to show other Recruiters "#525DC2" and My team "#E65100" -> i.e. 2 types of recruiter on scatter plot and for this manager view plot we will bedefault add the managerid filter by key "managerIdFilter" to map my team and other -> refer attached image 2 
+
+other all changes stay the same here as ta_lead view as well 
+
+A.3 — Recruiter view ("Benchmark" tab) (RecruitersView/views/RecruiterView/index.jsx)
+Completely different widget set:
+
+#	Widget	Component	Backend widget ID base
+1	Total clients (KPI tile)	KpiTrendCard	TOTAL_CLIENTS ->  map the value with BE response key -> "overall_total_clients"
+2	Total order categories (KPI tile)	KpiTrendCard	TOTAL_ORDER_CATEGORIES -> map the value with BE response key -> "overall_total_categories" 
+3	Total hires (KPI tile, with benchmark)	KpiTrendCard	TOTAL_HIRES  -> map the value with BE response key -> "overall_total_hires" -> don't show last month comparison here just benchmark is fine -> also we do not need to show the benchmark line in graph as well  
+4	Withdrawal rate (KPI tile, with benchmark, reverse diff)	KpiTrendCard	WITHDRAWAL_RATE ->map the value with BE response key -> "overall_withdrawal_rate" -> don't show last month comparison here just benchmark is fine -> also we do not need to show the benchmark line in graph as well  
+5	Active recruiters comparison (scatter, fp_vs_ttf + wd_vs_hires presets)	RecruitersComparisonScatter	RECRUITERS_COMPARISON -> yes here we need to show "Recruiters" "#525DC2" and You "#E65100" -> i.e. 2 types of recruiter on scatter plot and for this recruiter view plot we will bydefault add the recruiterId filter by key "recruiterIdFilter" to map me and other -> refer attached image 3 
+6	Your orders by …	YourOrdersByBar	RECRUITER_ORDERS_BY -> add "ordersBy" key in api filter request -> options are "client" | "category"  
+7	Hiring funnel vs benchmark	HiringFunnelVsBenchmark	RECRUITER_HIRING_FUNNEL
+8	All recruiters in team (table)	AllRecruitersInTeamTable	ALL_RECRUITERS_TABLE -> 
+here -> 
+sortOrder key value shall be in caps "ASC" | "DESC" 
+sortBy key -> possible values -> activeOrders
+riskyOrders
+clientsCount
+orderCategoryCount
+avgFillProbability
+avgTimeToFill
+totalHires
+withdrawalCount
+reallocationRecommendations
+recruiterName
+recruiterEmail
+bandwidthStatus
+-> also we need to fix the searchstring key to "searchFilter" 
+
+
+B. Orders sub-tab (OrdersView/index.jsx)
+Single shared file, persona-conditional. Widgets are dispatched dynamically from BE widgetList via getOrderedWidgets. Wired-up widgets:
+
+B.1 — Row 0 (KPI tiles) -> this has a min-height of 350px this shall not be the case the widgets shall have whatever height they are coming with to fit content 
+#	Widget	Component	Backend widget ID prefix
+0a	Manager and Team card (Recruiter persona only — prepended)	ManagerAndTeamCard	predictive_analytics_recruiter_manager_and_team
+1	Total active orders	KpiTrendCard	predictive_analytics_total_active_jobs ->map the value with BE response key -> "overall_total_active_jobs" 
+2	Average risky positions (reverse diff)	KpiTrendCard	predictive_analytics_risky_positions -> change copy here of "Avg. risky positions" to -> "Total risky positions" -> map the value with BE response key -> "overall_risky_positions" 
+3	Average time to Fill (reverse diff)	KpiTrendCard	predictive_analytics_avg_time_to_fill -> map the value with BE response key -> "overall_avg_time_to_fill" 
+4	Average fill Probability	KpiTrendCard	predictive_analytics_fill_probability -> map the value with BE response key -> "overall_fill_probability" 
+B.2 — Rows 1–2 (BE-driven via WIDGETS_CONFIG_MAP)
+Widget	Backend ID prefix
+Breakdown By (chart)	predictive_analytics_breakdown_by -> no change 
+Performance Analysis	predictive_analytics_performance_analysis -> no change
+B.3 — Row 3 (combined widget) - no change 
+#	Widget	Component	Backend widget ID prefix
+–	Source Performance + Hiring Funnel (combined; funnel title overridden to "Hiring Funnel for Recruiters")	SourceAndFunnelWidget	predictive_analytics_source_performance + predictive_analytics_hiring_funnel
+B.4 — Row 4+ (BE-driven) 
+Widget	Backend ID prefix
+Orders Breakdown table (BreakdownTable)	predictive_analytics_job_performance_table (data) + predictive_analytics_job_performance_table_reports (downloads)
+B.5 — Top of view
+AddFiltersButton (sections from getFilterSections({ persona, tab: "orders" })) — visibility depends on persona's filter sections config.
+All persona variants render the same widget set with these conditional differences:
+
+Recruiter persona: prepends ManagerAndTeamCard to Row 0
+Manager / Recruiter personas: inject managerId / recruiterId into combined filters so BE returns persona-scoped data
+C. Workforce Planning / Scenario Planning sub-tab (WorkforcePlanningView/index.jsx)
+Same widget set across all 3 personas, with one Manager-only addition:
+#	Widget	Component	Data source
+1	What-if Simulation (slider, "Reduce time to fill to")	local <Card>	local state only
+2	Current Funnel State (funnel stats + areaspline chart)	local <Card> + Highcharts	MOCK (MOCK_FUNNEL_STAGES)
+3	Recruiter orders (table with Reallocation/Redeployment tabs, search, pagination) — Manager persona only (showRecruiterTable = selectedPersonaType === "manager")	local <Card> + table	MOCK (MOCK_REALLOCATIONS)
+Plus: AddFiltersButton (top, persona-driven sections) + InfoBanner ("Widget is not affected by date filters").
+
+
+.....>>>>>>>>>Questions <<<<<<<<<<<<<<<......
+
+Q1 — KPI tile "overall_*" keys vs. trend data:
+You're asking me to read the headline value from overall_active_recruiter, overall_orders_per_recruiter, etc. Right now KpiTrendCard aggregates the headline value from the trend rows via aggregation: "averageByPhase" / "latest" over valueKey/dateKey/prevCurrentKey. Two scenarios:
+
+(a) BE response is { data: [ {overall_active_recruiter: 54, ...trend rows} ] } — i.e. the overall_* lives on one of the rows.
+(b) BE response is { data: [{overall_active_recruiter: 54}], trend: [...] } or some separate shape.
+Which shape? Could you paste a sample BE response for one of the KPI widgets (e.g. ACTIVE_RECRUITER)?
+->"predictive_analytics_active_recruiter_pre_prod"-> api response ->
+```[
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-07-21",
+    "Active Recruiter": 50,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-07-22",
+    "Active Recruiter": 43,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-07-23",
+    "Active Recruiter": 42,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-07-24",
+    "Active Recruiter": 40,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-07-25",
+    "Active Recruiter": 40,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-07-26",
+    "Active Recruiter": 0,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-07-27",
+    "Active Recruiter": 1,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-07-28",
+    "Active Recruiter": 44,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-07-29",
+    "Active Recruiter": 42,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-07-30",
+    "Active Recruiter": 37,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-07-31",
+    "Active Recruiter": 43,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-01",
+    "Active Recruiter": 36,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-02",
+    "Active Recruiter": 2,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-03",
+    "Active Recruiter": 1,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-04",
+    "Active Recruiter": 37,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-05",
+    "Active Recruiter": 45,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-06",
+    "Active Recruiter": 43,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-07",
+    "Active Recruiter": 44,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-08",
+    "Active Recruiter": 35,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-09",
+    "Active Recruiter": 1,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-10",
+    "Active Recruiter": 1,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-11",
+    "Active Recruiter": 46,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-12",
+    "Active Recruiter": 52,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-13",
+    "Active Recruiter": 44,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-14",
+    "Active Recruiter": 41,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-15",
+    "Active Recruiter": 34,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-16",
+    "Active Recruiter": 0,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-17",
+    "Active Recruiter": 0,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-18",
+    "Active Recruiter": 45,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Previous",
+    "Event Date": "2025-08-19",
+    "Active Recruiter": 44,
+    "total_active_recruiter": 61
+  },
+  {
+    "Prev Current": "Current",
+    "Event Date": "2025-08-20",
+    "Active Recruiter": 0,
+    "total_active_recruiter": 61
+  }
+]```
+->"predictive_analytics_average_orders_trend_pre_prod" -> api response 
+```[
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-07-21",
+    "avg_active_orders_per_recruiter": 10.5,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-07-22",
+    "avg_active_orders_per_recruiter": 10.685185,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-07-23",
+    "avg_active_orders_per_recruiter": 10.907407,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-07-24",
+    "avg_active_orders_per_recruiter": 11.203704,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-07-25",
+    "avg_active_orders_per_recruiter": 11.388889,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-07-26",
+    "avg_active_orders_per_recruiter": 11.518519,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-07-27",
+    "avg_active_orders_per_recruiter": 11.5,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-07-28",
+    "avg_active_orders_per_recruiter": 11.759259,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-07-29",
+    "avg_active_orders_per_recruiter": 11.907407,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-07-30",
+    "avg_active_orders_per_recruiter": 12.12963,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-07-31",
+    "avg_active_orders_per_recruiter": 12.425926,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-01",
+    "avg_active_orders_per_recruiter": 12.685185,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-02",
+    "avg_active_orders_per_recruiter": 12.907407,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-03",
+    "avg_active_orders_per_recruiter": 12.981481,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-04",
+    "avg_active_orders_per_recruiter": 13.092593,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-05",
+    "avg_active_orders_per_recruiter": 13.407407,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-06",
+    "avg_active_orders_per_recruiter": 13.62963,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-07",
+    "avg_active_orders_per_recruiter": 13.888889,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-08",
+    "avg_active_orders_per_recruiter": 14.277778,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-09",
+    "avg_active_orders_per_recruiter": 14.5,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-10",
+    "avg_active_orders_per_recruiter": 14.574074,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-11",
+    "avg_active_orders_per_recruiter": 14.648148,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-12",
+    "avg_active_orders_per_recruiter": 14.962963,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-13",
+    "avg_active_orders_per_recruiter": 15.296296,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-14",
+    "avg_active_orders_per_recruiter": 15.592593,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-15",
+    "avg_active_orders_per_recruiter": 16.018519,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-16",
+    "avg_active_orders_per_recruiter": 16.166667,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-17",
+    "avg_active_orders_per_recruiter": 16.166667,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-18",
+    "avg_active_orders_per_recruiter": 16.537037,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Previous",
+    "event Date": "2025-08-19",
+    "avg_active_orders_per_recruiter": 16.981481,
+    "overall_orders_per_recruiter": 17.277778
+  },
+  {
+    "prev_current": "Current",
+    "event Date": "2025-08-20",
+    "avg_active_orders_per_recruiter": 16.925926,
+    "overall_orders_per_recruiter": 17.277778
+  }
+]```
+Also — for TA Lead/Manager KPI tiles, should we keep the trend sparkline + prev/current diff, or are we just showing the overall_* value as the headline (and the sparkline/diff stays as-is from trend rows)? -> just change the value 
+
+Q2 — OverloadedRecruiterBy overLoadRecruiterBy filter:
+The widget already has a tab/dropdown that switches between Cost center / Client / Order category / Region. Today is that selection currently sent to the BE under a different key, or not sent at all? I'll add overLoadRecruiterBy and emit it via onFilterChange from inside the widget — confirm. - yes dropdown is present
+
+Q3 — RecruitersComparisonScatter "managers dropdown" (TA Lead):
+The dropdown shows "All Managers" today (screenshot 1) and you said the managers list "is available in PersonSelectiondropdown". The list is currently held in PredictiveAnalytics/index.jsx state (the managers memo built from the data widget). To get it into the scatter component inside the Recruiters view, I'll need to:
+
+pass managers prop down from Analytics/index.jsx (which doesn't currently receive it) OR
+re-fetch predictive_analytics_recruiter_manager_data inside the Recruiters view.
+Prop drilling is cleaner — confirm I should thread managers through Analytics → RecruitersView → TALeadView/ManagerView? -> do prop drilling just for the list 
+
+Q4 — Manager-view scatter "My team" vs "Other recruiters" coloring:
+You said add managerIdFilter key. Two interpretations:
+
+(a) Send managerIdFilter: <selectedManagerId> and BE returns rows tagged as "my team" / "other" — then we color by that tag.
+(b) Send managerIdFilter: <selectedManagerId> and BE returns 2 separate datasets / a team flag on each row.
+What field name does each row have to identify "my team" vs "other"? Same question for the Recruiter view scatter ("You" vs "Recruiters") with recruiterIdFilter.->
+api response -> 
+[
+  {
+    "recruiter_name": "Gabreon Davis",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.01,
+    "avg_time_to_fill": 90,
+    "total_hires": 0,
+    "withdrawal_percent": 0.22723055
+  },
+  {
+    "recruiter_name": "Leah Swan",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.01,
+    "avg_time_to_fill": 90,
+    "total_hires": 0,
+    "withdrawal_percent": 0.198341555556
+  },
+  {
+    "recruiter_name": "Jamie Benton",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.01,
+    "avg_time_to_fill": 90,
+    "total_hires": 0,
+    "withdrawal_percent": 0.218568625
+  },
+  {
+    "recruiter_name": "Mindy Moore",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.01,
+    "avg_time_to_fill": 90,
+    "total_hires": 0,
+    "withdrawal_percent": 0.191451538462
+  },
+  {
+    "recruiter_name": "Mark Yarbrough",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.01,
+    "avg_time_to_fill": 90,
+    "total_hires": 0,
+    "withdrawal_percent": 0.073807888889
+  },
+  {
+    "recruiter_name": "Lucinda Contreras",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.01,
+    "avg_time_to_fill": 90,
+    "total_hires": 0,
+    "withdrawal_percent": 0.20567073913
+  },
+  {
+    "recruiter_name": "Vishal Bhardwaj",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.01,
+    "avg_time_to_fill": 90,
+    "total_hires": 0,
+    "withdrawal_percent": 0.066116
+  },
+  {
+    "recruiter_name": "Cynthia Escobar",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.01,
+    "avg_time_to_fill": 90,
+    "total_hires": 0,
+    "withdrawal_percent": 0.136008
+  },
+  {
+    "recruiter_name": "Rick Ingle",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.01,
+    "avg_time_to_fill": 90,
+    "total_hires": 0,
+    "withdrawal_percent": 0.212260368421
+  },
+  {
+    "recruiter_name": "Tyler Reynolds",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0111492574238,
+    "avg_time_to_fill": 85.819731191667,
+    "total_hires": 1,
+    "withdrawal_percent": 0.183098833333
+  },
+  {
+    "recruiter_name": "Stacie Wert",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0117209751769,
+    "avg_time_to_fill": 87.031950464667,
+    "total_hires": 1,
+    "withdrawal_percent": 0.248927791667
+  },
+  {
+    "recruiter_name": "Bert Mastin",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0120313530393,
+    "avg_time_to_fill": 85.998365758722,
+    "total_hires": 1,
+    "withdrawal_percent": 0.187241666667
+  },
+  {
+    "recruiter_name": "Stefy Voss",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0138873121345,
+    "avg_time_to_fill": 86.844264576261,
+    "total_hires": 1,
+    "withdrawal_percent": 0.201137304348
+  },
+  {
+    "recruiter_name": "Linoshka Riverafont",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0145886441063,
+    "avg_time_to_fill": 87.0332547036,
+    "total_hires": 1,
+    "withdrawal_percent": 0.18426004
+  },
+  {
+    "recruiter_name": "Earl Sawyer",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0157388771703,
+    "avg_time_to_fill": 84.61711667804,
+    "total_hires": 2,
+    "withdrawal_percent": 0.23239392
+  },
+  {
+    "recruiter_name": "Andrea Benson",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0160432743321,
+    "avg_time_to_fill": 86.66195199515,
+    "total_hires": 1,
+    "withdrawal_percent": 0.2304746
+  },
+  {
+    "recruiter_name": "Tyrel Lucke",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0164442928168,
+    "avg_time_to_fill": 84.463240723917,
+    "total_hires": 2,
+    "withdrawal_percent": 0.199287625
+  },
+  {
+    "recruiter_name": "Clyde Callwood",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0174450407145,
+    "avg_time_to_fill": 83.000107676677,
+    "total_hires": 3,
+    "withdrawal_percent": 0.153539870968
+  },
+  {
+    "recruiter_name": "Scott Vanengelen",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0194130359819,
+    "avg_time_to_fill": 82.36957098,
+    "total_hires": 3,
+    "withdrawal_percent": 0.181815263158
+  },
+  {
+    "recruiter_name": "Andrew Davidson",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0199689440994,
+    "avg_time_to_fill": 86.585369318522,
+    "total_hires": 1,
+    "withdrawal_percent": 0.228765956522
+  },
+  {
+    "recruiter_name": "Tyler Belisle",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0199768330639,
+    "avg_time_to_fill": 78.059592153611,
+    "total_hires": 4,
+    "withdrawal_percent": 0.141151333333
+  },
+  {
+    "recruiter_name": "Adam Willis",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.022890097066,
+    "avg_time_to_fill": 83.656316950783,
+    "total_hires": 2,
+    "withdrawal_percent": 0.11590373913
+  },
+  {
+    "recruiter_name": "Jonas Lindner",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0238813452269,
+    "avg_time_to_fill": 80.752116821174,
+    "total_hires": 3,
+    "withdrawal_percent": 0.209394304348
+  },
+  {
+    "recruiter_name": "Tina Cheng",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0278364485625,
+    "avg_time_to_fill": 79.174288581231,
+    "total_hires": 2,
+    "withdrawal_percent": 0.262273153846
+  },
+  {
+    "recruiter_name": "Sean Ryckman",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0304953567188,
+    "avg_time_to_fill": 77.493099147364,
+    "total_hires": 2,
+    "withdrawal_percent": 0.154082818182
+  },
+  {
+    "recruiter_name": "Ramon Quintana",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0305175206693,
+    "avg_time_to_fill": 79.472341385462,
+    "total_hires": 2,
+    "withdrawal_percent": 0.123316461538
+  },
+  {
+    "recruiter_name": "Kristen Schabell",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0326739558484,
+    "avg_time_to_fill": 65.164061749613,
+    "total_hires": 11,
+    "withdrawal_percent": 0.148762096774
+  },
+  {
+    "recruiter_name": null,
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0335606491964,
+    "avg_time_to_fill": 58.944253685818,
+    "total_hires": 5,
+    "withdrawal_percent": 0.113558181818
+  },
+  {
+    "recruiter_name": "Steven Krebs",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0353843839623,
+    "avg_time_to_fill": 55.58532676625,
+    "total_hires": 8,
+    "withdrawal_percent": 0.0265926875
+  },
+  {
+    "recruiter_name": "Amy Fairman",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0371978550457,
+    "avg_time_to_fill": 85.105053631176,
+    "total_hires": 2,
+    "withdrawal_percent": 0.2016395
+  },
+  {
+    "recruiter_name": "Rebecca Burrows",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0373621854891,
+    "avg_time_to_fill": 82.921216932313,
+    "total_hires": 3,
+    "withdrawal_percent": 0.07141325
+  },
+  {
+    "recruiter_name": "Christy Campbell",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0408717422205,
+    "avg_time_to_fill": 68.15482997615,
+    "total_hires": 6,
+    "withdrawal_percent": 0.22344415
+  },
+  {
+    "recruiter_name": "Joselyn Vallarta",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0679457307898,
+    "avg_time_to_fill": 18.785597987,
+    "total_hires": 2,
+    "withdrawal_percent": 0
+  },
+  {
+    "recruiter_name": "Kimberly Wade",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0691041894394,
+    "avg_time_to_fill": 20.657418978,
+    "total_hires": 3,
+    "withdrawal_percent": 0.166666666667
+  },
+  {
+    "recruiter_name": "Rachna Panchal",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.0831186954958,
+    "avg_time_to_fill": 67.945160918348,
+    "total_hires": 7,
+    "withdrawal_percent": 0.06609673913
+  },
+  {
+    "recruiter_name": "Alex Tinajero",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.108990374911,
+    "avg_time_to_fill": 46.815329798526,
+    "total_hires": 13,
+    "withdrawal_percent": 0.078869473684
+  },
+  {
+    "recruiter_name": "Heather Young",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.1091900883102,
+    "avg_time_to_fill": 60.832514718083,
+    "total_hires": 9,
+    "withdrawal_percent": 0.172087583333
+  },
+  {
+    "recruiter_name": "Kelli Uhde",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.1291323705893,
+    "avg_time_to_fill": 22.81874922675,
+    "total_hires": 4,
+    "withdrawal_percent": 0
+  },
+  {
+    "recruiter_name": "Judylynn Jensen",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.2074774354186,
+    "avg_time_to_fill": 16.144814761,
+    "total_hires": 1,
+    "withdrawal_percent": 0
+  },
+  {
+    "recruiter_name": "Toby Buchanan",
+    "is_selected_team (Yes / No)": "No",
+    "fill_probability": 0.2164361809236,
+    "avg_time_to_fill": 12.4833555755,
+    "total_hires": 2,
+    "withdrawal_percent": 0
+  },
+  {
+    "recruiter_name": "Stephen Vance",
+    "is_selected_team (Yes / No)": "Yes",
+    "fill_probability": 0.2298136427683,
+    "avg_time_to_fill": 29.737700639714,
+    "total_hires": 8,
+    "withdrawal_percent": 0.140136
+  },
+  {
+    "recruiter_name": "Cassidy Hurlbut",
+    "is_selected_team (Yes / No)": "Yes",
+    "fill_probability": 0.2785544654728,
+    "avg_time_to_fill": 17.599915039,
+    "total_hires": 2,
+    "withdrawal_percent": 0.1666665
+  }
+]
+is_selected_team (Yes / No) is the key to identify 
+Q5 — Recruiter benchmark KPIs (Total hires, Withdrawal rate):
+"don't show last month comparison here just benchmark is fine" — does that mean:
+
+(a) hide the prev_current % change pill entirely, keep the sparkline, keep the benchmark line below the value? Or - yes plot shall be there without the benchmark series 
+(b) hide everything except the value + benchmark label?
+You also said "also we do not need to show the benchmark line in graph as well" — confirming this means remove the benchmark series from the sparkline chart but keep the "Benchmark: N" text below the value. Right? - yes 
+
+Q6 — YourOrdersByBar ordersBy filter:
+Widget already has a Client/Category toggle UI presumably — I'll wire it to emit ordersBy: "client" | "category" via onFilterChange. Same question as Q2 — confirm there's no existing filter key for this today, and it should be added fresh. - yes add it 
+
+Q7 — AllRecruitersInTeamTable sort/search:
+
+sortOrder → uppercase "ASC"/"DESC" (today probably lowercase) 
+sortBy → enum of the 12 values you listed
+searchString → searchFilter
+These all live inside the table's own apiBuilders / payload-building. I'll change the keys in the payload. Two questions:
+
+Does the table also handle pageNumber/pageSize — those stay the same key names, right? - yes , and this is working perfectly fine as well curretly 
+The current sortBy values in code might be different from the new enum (e.g. recruiter_name vs recruiterName). Should I map old→new only in the API payload, or also rename the internal state keys? Cleanest is to use the new enum everywhere — confirm. - yes
+Q8 — RecruiterBandwidthDistribution empty bandwidths:
+Your sample response has only 3 bandwidths (optimal, overloaded, underutilized) — stretched is missing. You want me to render all 4 bandwidth categories always, with 0 for missing ones. Confirm. Also need to verify what key the widget currently expects vs. the actual response keys (bandwidth vs e.g. Bandwidth). -> instead of 0 give N/A if not present and if present and the value is actually 0 then show 0 
+
+Q9 — Orders KPI tiles overall_* keys:
+Same Q1 question — are the overall_total_active_jobs, overall_risky_positions, overall_avg_time_to_fill, overall_fill_probability on the trend rows, or a separate aggregate field on the response? Sample response would clarify.
+-> I have shared the response above , just confirm that you got the doubt or you want me to paste response for each api call seperately 
+Q10 — Orders B.1 min-height 350px:
+You said "this has a min-height of 350px". I see KpiTrendCard is wrapped in either <WidgetSkeleton> (a generic skeleton wrapper) or a plain <div>. The 350px likely comes from WidgetSkeleton. Want me to remove the min-height only for Row 0 (KPI tiles) or everywhere? Probably just Row 0 since other rows have substantive charts that benefit from a min-height. -> yes just row 0 
+
+
+
+
+>>>>>>>>>>>>>>> 21 May >>>>>>>>>>>>>>>>>>>>
+
+Overview tab — stubbed CTAs awaiting wiring
+A. Manager view
+OrdersOverviewV3 — V3 first-row card
+
+1.Chevron CTA (top-right) + segment-bar clicks → both console.log("redirect to analytics page", { riskFilter }) (line 112) -> 
+-> redirect to ananlytics tab -> orders tab and scroll to Orders Breakdown table -> Border of the "Orders Breakdown" widget convert to color 2px solid #303F9F for 10 seconds 
+-> in case of segment bar click we also apply the global metrics -> Risk Level filter -> clicked risk filter and same behaviour as above scroll and highlight the "Orders breakdown" widget  
+PerformanceOverviewV3 — V3 first-row card
+2. Chevron CTA → console.log("redirect to analytics page", { source: "performance-overview" }) (line 42) ->
+-> Redirect to ANalytics tab -> Recruiters tab -> hight light the "Overloaded recruiter by" widget with border 2px solid #303F9F for 10 seconds 
+
+TimeProbabilityV3 — V3 first-row card
+3. Chevron CTA → console.log("redirect to analytics page", { source: "time-probability" }) (line 78) ->
+-> redirect to Analytics tab -> orders tab -> hightlight the "Breakdown by" widget with border 2px solid #303F9F for 10 seconds 
+
+RecruiterBandwidthV3 — Recruiter bandwidth & performance table
+4. "Recruiter analytics →" header link → console.log("redirect to analytics page", { source: "recruiter-bandwidth" }) (line 86)
+-> redirect to Analytics Tab -> orders tab -> whole page open 
+5. Per-row Insights chip → console.log("recruiter action: insights", { recruiter_id }) (line 82) -> 
+->open Insights & Recommendation tab 
+6. Per-row external-link icon → same handler, recruiter action: external-link -> 
+-> open Analytics tab -> oders tab - add recruiter filter from the new set of local filters we have added in orders tab -> recruiterfilter with recruiterId 
+-> currently the new local filters upon clicking the filters there is no options loading we need the same set of option load here as we load in global filters 
+
+7. Per-row Repeat badge → same handler, recruiter action: reallocation ->
+-> redirect to Analytics tab -> workforce planning tab 
+
+RecommendedReallocationWidget
+8. "Workforce planner →" header link → console.log("redirect to workforce planner", { source: "recommended-reallocations" }) (line 70)->
+-> redirect to analytics tab -> workforce planning tab 
+9. (Note: per the v3 doc, there was also an "+N more orders →" link tied to a MOCK_ORDERS accordion — that mock data appears to have been removed from the file, so this CTA may no longer exist. Worth confirming.) -> yes correct 
+
+"Redeployment Radar & Assignment End"
+Add a top right CTA named "Workforce planner" -> -> redirect to analytics tab -> workforce planning tab 
+
+OrderPerformanceBreakdownWidget
+10. "Order analytics →" header link → console.log("redirect to analytics page", { source: "order-performance-breakdown" }) (line 62) ->
+-> ridirect to analytics tab -> orders tab 
+11. Stacked-bar segment click → console.log("redirect to analytics page with filter", { source, dimension, category, riskLabel }) (line 66)->
+-> redirect to analytics tab -> orders tab -> with filter of Order Category / Client / Cost Center applied 
+
+HiringFunnelWrapper (Manager + Recruiter)
+12. "Workforce planner →" header link → console.log("redirect to workforce planner", { source: "hiring-funnel" }) (line 36) ->
+redirect to analytics tab -> workforce palnner tab 
+
+B. TA Lead view
+OrdersOverviewV3 — reused (TA Lead title override "Risky Orders overview"): same chevron + segment CTAs as #1->
+-> redirect to ananlytics tab -> orders tab and scroll to Orders Breakdown table -> Border of the "Orders Breakdown" widget convert to color 2px solid #303F9F for 10 seconds 
+-> in case of segment bar click we also apply the global metrics -> Risk Level filter -> clicked risk filter and same behaviour as above scroll and highlight the "Orders breakdown" widget  
+PerformanceOverviewV3 — reused: same as #2
+-> Redirect to Analytics tab -> Recruiters tab -> hight light the "Overloaded recruiter by" widget with border 2px solid #303F9F for 10 seconds 
+
+TimeProbabilityV3 — reused: same as #3
+-> -> redirect to Analytics tab -> orders tab -> hightlight the "Breakdown by" widget with border 2px solid #303F9F for 10 seconds 
+
+
+RecruiterCapacity
+13. "Recruiter analytics →" header link → console.log("redirect to analytics page", { source: "recruiter-capacity" }) (line 43) -> 
+-> redirect to analytics tab -> recruiter tab 
+14. Per-row external-link button → console.log("redirect to analytics page", { source: "recruiter-capacity-row", groupBy, row }) (line 47) ->
+-> redirect to analytics tab ->recruiters ->  "All recruiters in the team" table -> with region / cost center / client filter 
+
+JobHealthDistribution
+15. "Order analytics →" header link → console.log("redirect to analytics page", { source: "order-health-distribution" }) (line 67) -> 
+-> redirect to analytics tab -> orders tab 
+-> upon click the segment in graph -> redirect to analytics tab -> orders tab with adding filter of client/job category / cost center in global filter and risk level in local filter 
+RegionHealthDistribution
+16. "Region analytics →" header link → console.log("redirect to analytics page", { source: "region-health-distribution" }) (line 70)
+-> redirect to analytics tab -> orders tab 
+-> upon click the segment in graph -> redirect to analytics tab -> orders tab with adding filter of client /job category / cost center in global filter and risk level in local filter 
+
+C. Recruiter view
+OrdersOverviewV3 (Recruiter variant — showStatus={true}): same chevron + segment CTAs as #1 ->
+-> -> redirect to ananlytics tab -> orders tab and scroll to Orders Breakdown table -> Border of the "Orders Breakdown" widget convert to color 2px solid #303F9F for 10 seconds 
+-> in case of segment bar click we also apply the global metrics -> Risk Level filter -> clicked risk filter and same behaviour as above scroll and highlight the "Orders breakdown" widget  
+
+TimeProbabilityV3 (reused): same as #3
+-> redirect to Analytics tab -> orders tab -> hightlight the "Breakdown by" widget with border 2px solid #303F9F for 10 seconds 
+
+RecruiterOverviewCardV3
+17. Chevron CTA → console.log("redirect to analytics page", { source: "recruiter-overview" }) (line 26)
+-> Analytics tab -> recruiters aka benchmark tab in case of recruiterview i.e. this view -> scroll to -> "Active Recruiters comparison"  widget and hightlight the "Active Recruiters comparison" widget with border 2px solid #303F9F for 10 seconds 
+
+PrimaryOrdersOverviewV3 — Recruiter full-width row
+18. Primary client name click → console.log("redirect to analytics page", { filter: { client } }) (line 25) -> 
+-> redirect to analytics tab -> orders tab with global client filter applied 
+19. Primary category name click → console.log("redirect to analytics page", { filter: { jobCategory: category } }) (line 29)
+->redirect to analytics tab -> orders tab with global order category filter applied 
+20. "Benchmark analytics →" right-side link → console.log("redirect to analytics page", { source: "primary-overview-benchmark" }) (line 33)
+-> redirect to analytics tab -> recruiters aka benchmark tab in case of recruiterview i.e. this view -> scroll to "Your Order by" widget hightlight the "Your Order by" widget with border 2px solid #303F9F for 10 seconds  
+
+HiringFunnelWrapper (also rendered for Recruiter via shared wrapper): same "Workforce planner →" CTA as #12
+-> redirect to analytics tab -> workforce palnner tab
+
+>>>>>>>>>> EvergreenJobs >>>>>>>>>>>
+index.jsx
+We need to do the following change to support a new feature called
+1. Evergreen jobs , now changes are as follows 
+
+Overview page -> TaLead View /Manager view / Recruiter view -> 
+
+1. Orders Overview KPI Widget -> here the current view will be called ALL and we need to add 2 chips called "Sourcing" "Hiring" upon clicking which we will send one more filter in the api request "orderPurpose" -> "hiring" / "sourcing" and show data the response will be same -> design refer to attched image 1 
+2. Time & Probability KPI Widget -> here the current view will be called ALL and we need to add 2 chips called "Sourcing" "Hiring" upon clicking which we will send one more filter in the api request "orderPurpose" -> "hiring" / "sourcing" and show data the response will be same -> design refer to attched image 2 
+
+Overview page -> Manager / Recruiter View 
+Hiring funnel for widget has 2 dropdown one has options as "Recruiter" "Cost Center" "Job Category" "Job type" "Region" "Branch" > add a otpion here -> "Order Purpose" -> with options in the second dropdown as "All Orders" "Sourcing" "Hiring" with filter in the api request "orderPurpose" -> "hiring" / "sourcing"
+
+
+Analytics Page -> Orders Tab -> TaLead / Manager / recruiter View ->
+
+Add 2 new KPI widegts here with the horizontal scroll button same as overview tab -> refer attached image 3 
+Strucutre of the below widget will be same a Total active orders 
+1.Total Hiring Orders ->predictive_analytics_total_active_jobs -> add orderPurpose filter as "hiring"
+
+2. Total Sourcing Orders ->predictive_analytics_total_active_jobs -> add orderPurpose filter as "sourcing"
+
+Analytics Page -> Orders Tab -> TaLead / Manager View 
+-> add a filter in global and as well as local filter of Order Purpose -> options -> Sourcing / Hiring -> upon chossing filter just show the hiring / sorucing kpi widget as put a filter of "orderPuspose" : "hiring"/"sourcing" in all api requests 
+
+
+2. Other than that we have the following improments that needs to be done in existing 
+1. Analytics tab -> Recruiters tab -> All Recruiter Comparison -> ta-leader view -> ALL Manager filters UI dropdown is not having options 
+2.Analytics tab -> Recruiters tab -> All Recruiter Comparison All Recruiter Comparison -> Manager view -> Remove managerId from api response 
+
+3.Performance Overwiew (overloaded recruiters)-> TA Lead/ Manager Persona -> Last month comparison missing
+4.Time and Probability overview -> Recruiter Persona -> No recruiter ID is passed in the request body
+5."Recruiter persona overview-> My orders widget doesn't show immediate action count
+
+6.Overview,Insights page -> bottom padding should not be fixed while scrolling
+Scenario planning widget not visible - in truncated mode
+7. Dropdowns are system generated - not as per UDS -> for this refer the mnager persona and other previos dropdowns of v2.1 
+8.Analytics tab -> all tabs -> Recheck the global filters and local tab filters again. They are not coming as expected -> table api is not having the global filter key rest all apis the I can see it is being applied and the local filters shall also have ui same to global filter i.e. chip on selection of a filter and shall aplly as well
+
+9.Ta_lead view-> clciking on top 10 clients and cost center should take us to the Orders subtab in Analytics, currently its taking us to the recruiters subtab
+10."Manager view-> Recruiter bandwidth and performance widget-> the risky orders column has values like 00, 01,... instead of 0, 1,..
+
+11."Manager view-> Overview-> Order performance breakdown -> the sorting should be done such that high risk clients come on top
+
+12.Manager view-> Overview-> Order performance breakdown -> client/ cost center/ job category dropdown is not working-> its showing clients only. The secondary dropdown to select metrices has just one option (Risk), TTF and Fill probability is missing
+13."Manager view-> Overview-> Hiring Funnel-> secondary dropdown doesn't show any options
+
+
+>>>>>>>>>> calrifications.....>>>>>>>>>
+
+A. Evergreen "orderPurpose" feature
+
+The 3 chips on Orders Overview and Time & Probability — "All" / "Sourcing" / "Hiring":
+
+"All" sends no orderPurpose filter, "Hiring" sends orderPurpose: "hiring", "Sourcing" sends orderPurpose: "sourcing" — correct? -> yes 
+Default selected chip is "All" — correct? -> 
+Does the chip selection on Orders Overview affect ONLY that widget's API call, or should it also drive the Time & Probability widget (and vice versa)? My read: independent — each widget has its own chip state. - independent
+The 2 new KPI widgets on Analytics → Orders tab (Total Hiring Orders, Total Sourcing Orders):
+
+Both use the same widget identifier predictive_analytics_total_active_jobs but with orderPurpose: "hiring" and orderPurpose: "sourcing" injected respectively. So they need separate query keys (React Query will dedupe otherwise). Confirm. - yes 
+Where in the existing KPI row do they sit? After the existing 4 tiles (Total active orders / Risky positions / TTF / Fill prob)? Or before? The screenshot shows them at the end of the row with a horizontal-scroll arrow — meaning the row should overflow horizontally with the scroll button you have in the Overview-tab carousel. Confirm.
+Should the Manager/Recruiter persona's prepended <ManagerAndTeamCard> (recruiter view) still come first? - yes 
+Order Purpose as a global filter on Orders tab (TA Lead / Manager):
+
+Spec says: "upon choosing filter just show the hiring/sourcing kpi widget" — does that mean:
+(a) When the global orderPurpose filter is set, hide the "Total active orders" tile and show ONLY "Total Hiring" or "Total Sourcing" matching the choice, OR - yes 
+(b) Keep all 3 tiles visible but apply orderPurpose to every API call?
+For Recruiter view, the spec says "TaLead / Manager View" gets the global filter — not Recruiter. Why? Should recruiters be excluded from the filter? I'll skip for them unless you say otherwise.
+Hiring Funnel dropdown additions:
+
+Add "Order Purpose" as a top-level groupBy option. When selected, the second dropdown shows "All Orders" / "Sourcing" / "Hiring". When "All Orders" is picked, send no orderPurpose; otherwise send hiring/sourcing. Confirm. - yes 
+Applies to Manager + Recruiter views — the spec says TA Lead doesn't get this. Confirm (the funnel is shared via HiringFunnelWrapper). - yes 
+B. Existing improvements
+
+#3 — Performance Overview last-month comparison missing: The card currently uses overallKey (which doesn't compute a previousRaw, so the diff pill is hidden). Should I restore the %-from-last-period row by computing diff from the trend prev_current rows even when overallKey is set? - keep it as it is ignore this change
+
+#5 — "My orders widget doesn't show immediate action count": Which widget is "My orders" exactly? Is this the ManagerAndTeamCard on Recruiter's Orders tab, or some other widget? I don't recognize this label — can you point me to the file or describe the location? - ignore 
+
+#6 — Bottom padding should not be fixed while scrolling, Scenario planning truncated: This is the padding-bottom: 108px on ContentContainer. Removing it might break other layouts. Want me to just remove it on the Analytics container, or shrink it? - ignore this 
+
+#7 — UDS dropdowns: You want all <select> HTML elements in the new v3 widgets replaced with the project's Dropdown component (the one used in v2.1)? That covers a lot of files. Should I do this everywhere in PA v3 (including the persona dropdowns in TA Lead's scatter, bandwidth widget's manager dropdown, RecruitersComparisonScatter preset dropdown, etc.)? - yes 
+
+#8 — Global/local filter rewiring — this is the biggest one:
+
+"table api is not having the global filter key" — the BreakdownTable widget. Does it not receive globalFilters at all? Or just specific keys are missing? I'll need to inspect. - I dont think any 
+"local filters shall also have ui same to global filter i.e. chip on selection" — you want the local filters (AddFiltersButton selections) to render as visible chips above the table, the same way <AdvancedFilters> chips work. Confirm. - not above the table but at the place where local filters are in the same row above all the content and below sub tabs 
+#13 — Hiring Funnel secondary dropdown — relates to #4 above (Order Purpose addition). But the existing secondary dropdown already shows no options? Or is it the data-driven groupBy list that's empty? Need to check. - yes 
+
+I have answered all the question do all the above changes mentioned in the previous caht at once only you can do in phases but at one go , make a complete to do 
+
+
+
+>>>>>>>>>>>>>> 26 May >>>>>>>>>>
+Following are the list of issues we are having currently , I have try to give list of issues as per each persona and each tab inside each persona 
+
+Issue in the Side Navigation panel -> "Ai Staffing Advisor" Icon in the side bar need to be changed to PredictiveAnalyticsSelected / PredictiveAnalyticsUnselected present in /pages/PredictiveAnalytics/images folder 
+
+1.Ta Leader Persona -> 
+
+A. Overview -> Please remove question mark appearing while tooltip hover interaction
+i. Performance Overview widget -> Overloaded recruiters last month comparison is not being rendered need to map “overloaded_recruiters_last_month” 
+ii. Overview page as well as Insights page has a bottom extra padding due to which the bottom widgets look like cut from bottom upon default view and when scrolled they are visible match to the Analytics page layout 
+iii. Time and Fill Probability Widget -> upon redirection click redirect to Analytics Tab -> Orders Subtab -> here highlights the “Breakdown by” widget up to  this point all behaviour is correct but inside this “Breakdown by” widget we need to select the “breakdownValueParam” as "fill^_probability"
+iv. “Recruiter Capacity By” -> upon clicking any row redirection it is redirected to Analytics Tab -> Recruiters sub tab and highlight the “All recruiters in team” table which is expected but it shall also apply the filter of client / cost center / region / team / job category / job type filter whatever metric was chosen in “Recruiter Capacity By” widget and in which row the click happened 
+v. Region health distribution widget - "Region analytics" redirection CTA should be renamed to "Order analytics" 
+vi. Region health distribution widget - upon clicking region bar it is redirecting to the Analytics tab -> Orders tab with the Risk filter applied but region filters is not being applied we need to apply this as well 
+
+
+B. Analytics tab -> has 3 Subtabs “Recruiters”aka”Benchmark” | “orders” | “Workforce planning” aka “Scenario Planning” -> when a tab is selected that variation has correct typography i.e. subtitle2SemiBold but when the tab is not selected in that case as well it is subtitle2SemiBold whereas it shall be subtitle2Regular 
+i. Recruiters sub tab
+a. Upon changing filter in All Recruiter comparison the manager filter shall be only applied    to this widget , api all shall also happen only for this widget instead it is happening for all the widgets in ta lead recruiter page 
+b. “All Recruiters Comparison” -> change the copy of legend from “Other recruiters” -> “Recruiters” , only 2 quadrants shall have color instead of all 4 , change tooltip design -> Quadrant design -> https://www.figma.com/design/JcGZuUXRu18yv9n6NKgs3U/Analytics-page?node-id=386-41052&t=oIr0aS9ehFTYWWXy-0
+
+			Tooltip design ->   https://www.figma.com/design/JcGZuUXRu18yv9n6NKgs3U/Analytics-page?node-id=160-198103&t=oIr0aS9ehFTYWWXy-0
+
+
+c. Row 1 KPI widgets no tooltip on trendline charts hover
+d. Recruiter bandwidth distribution for widget - bar width should be 16px
+e. “All Recruiter in the team” has a redirect Icon adjacent to Recruiter name upon clicking this shall open the Analytics tab -> Orders subtab with the recruiter filter in local filters , local filters already has Recruiters Filter and already has list of recruiters in that we need to redirect with the recruiterId and apply that particular recruiter on the Orders sub tab 
+
+
+
+ii. Orders sub tab
+a. The average time to fill widget kpi shall be “overall_avg_time_to_fill” shall be rounded off to a integer
+b. Orders breakdown table -> Recruiter assigned column -> Email should be truncated if exceeding 1 line.
+
+
+
+
+C. Workforce Planning -> https://www.figma.com/design/JcGZuUXRu18yv9n6NKgs3U/Analytics-page?node-id=178-17346&t=oIr0aS9ehFTYWWXy-0 -> match the UI design functionality all working as expected 
+
+
+2. Manager Persona -> 
+
+A. Overview 
+i. Order performance breakdown -> breakdown by and breakdown values keys are not sent correctly and the request is giving 400 due to that 
+ii. Time and Fill Probability Widget -> upon redirection click redirect to Analytics Tab -> Orders Subtab -> here highlights the “Breakdown by” widget up to  this point all behaviour is correct but inside this “Breakdown by” widget we need to select the “breakdownValueParam” as "fill^_probability"
+iii. “Recruiter bandwidth and performance” widget has a open recruiter redirection which is currently opening the Orders sub tab in Analytics tab -> it should open Recruiters sub tab with the recruiter filter applied of the recruiter in which row the click happened  
+iv. Recommended reallocation widget -> insight design -> refer https://www.figma.com/design/3pA6aAlw5AYvMrG7OSZ4px/Overview-Tab?node-id=1291-95287&t=bcg9IkQ140ut6FBo-0
+v. Redeployment Radar & Assignment End -> redeployment card -> job category needs to be truncated
+vi. Recruiter bandwidth and performance widget-> when i click on 'Reallocation' CTA, the selected recruiter's filter should be applied on the Reallocation recommendations table in workforce planning tab-> currently it is redirecting to the workforce planning sub tab as expected but recruiter filter is not getting applied
+vii. Reallocation recommendations and Redeployment Radar widgets-> the top right CTA on these widgets ('Workforce Planning->')-> this should take me to the workforce planning tab which is working as expect but it is not highlighting the  reallocation and redeployment table in the workforce planning and the 'reallocations' and 'redeployments' tabs should be selected in the table respectively 
+
+B. Analytics Tab
+i. Recruiters sub tab
+a. “All Recruiter in the team” has a redirect Icon adjacent to Recruiter name upon clicking this shall open the Analytics tab -> Orders subtab with the recruiter filter in local filters , local filters already has Recruiters Filter and already has list of recruiters in that we need to redirect with the recruiterId and apply that particular recruiter on the Orders sub tab 
+
+ii.. Orders sub tab-> no changes 
+
+
+iii. Workforce Planning -> https://www.figma.com/design/JcGZuUXRu18yv9n6NKgs3U/Analytics-page?node-id=162-225649&t=oIr0aS9ehFTYWWXy-0 -> match the UI design functionality all working as expected 
+
+
+
+
+
+3. Recruiter Persona 
+
+A. Overview  -> no changes 
+
+B. Analytics tab 
+i. Benchmark sub tab 
+a. “Your hiring funnel vs Benchmark” -> update the design as per new design i.e. missed event will now have just a series of “#388E3C” color instead of the whole plot area  
+b. Your orders by widget - fill the height till the widget on the left i.e. Active recruiters comparison widget ,  when there are less items it is just taking the height required for those items 
+	
+
+ii. Orders sub tab 
+a. Row 1 i.e. the KPI widgets row shall have a horizontal scroll CTA similar to overview tab
+
+
+iii. Workforce Planning -> https://www.figma.com/design/JcGZuUXRu18yv9n6NKgs3U/Analytics-page?node-id=171-203313&t=oIr0aS9ehFTYWWXy-0 -> match the UI design functionality all working as expected 
+
+
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>.  1 Jun >>>>>>>>>>>>>>>>>>>>>
+
+
+Change for all personas / not dependent on personas  -> 
+1. "All recruiters comparison" -> here we are showing the "Top Performer" text in first quadrant with "#388E3C" and "Needs improvement" text with "#D32F2F" instead we need to remove these text from the plot and add it with a Square symbol and text marker along with the plot legends itself in the bottom 
+2. In all the KPI widget we show comparison data and we are also showing "trendup/down arrow 0.0% from last period"  instead we need to shoe "No change" 
+3. When we are inside a Account and a Client and let's say we have opened Manager Persona or Rectuiter Persona and now we change the Account and the Client from the Global header the page loads but The old Manager Selection/ Recruiter Selection still persists while this Manager/Recruiter is not a part of the new Manager/Recruiter list of new Client -> here we want the behavior to be whenever we change the Account and Client from the top header we shall moveto predictive-analytics/overview by default and Leadershipview by default 
+4.-> in the orders sub tab the height of all the Widgets is not consistent make it consistent for all widgtes same as overview tab -> if here upon fixing the height of the widget there is no horizontal space left we shall add a Horizontal scroll here along with the left right button same as overview 
+5. All recuiters in the team table -> Reallocation recommendations icon shall also not show cursor pointer if the count is 0 
+1.Ta Leader Persona -> 
+
+A. Overview -> 
+B. Analytics tab -> 
+i. Recruiters sub tab
+1.RecruitersComparisonScatter -> will have different subtitle in different views ->
+a. Ta Leader Persona subtitle -> "See how the team's recruiters stack up against others in fill rate and time to fill."
+2. Overloaded recruiters by -> bar are not clickable it shall be clickable 
+
+
+ii. Orders sub Tab -> 
+1. After removing the local filter by clicking the cross button on Filter chip the filter is getting removed and all the api calls are happeing again whicch is expected but for some api calls like for "Total hiring order" , "Total sourcing order" KPI widget api calls the "riskGroupLabel" filter is not getting removed from the api call request body 
+
+
+
+
+C. Workforce Planning -> 
+
+
+2. Manager Persona -> 
+
+A. Overview ->
+1. "Hiring funnel for" -> "Recruiters" dropdown -> Secondary dropdown -> "All Recriuiters" -> Recuiters list is not rendering here -> add recruiters list here and upon selecting any recuiter from the list shall load the "Hiring Funnel for" Widget api with the selected recruiter filter 
+2. "OrderPerformanceBreakdownWidget" -> the percentage tag in the bottom of the chart "0% 10% ..." -> Typography  -> text color shall be text.main->"#718096" -> also this is overlapping with the chart bottom when the chart is not scrolled and once it is scrolled completely to the bottom it comes with proper layout whcih shall be the case when the chart is not scrolled as well 
+
+
+
+B. Analytics Tab
+i. Recruiters sub tab
+
+1.RecruitersComparisonScatter -> will have different subtitle in different views ->
+a. Manager Persona subtitle -> "See how your team's recruiters stack up against others in fill rate and time to fill."
+2. "All recruiters comparison" -> here we are showing the tooltip legends as "You" and "Recruiter" while we need to show "you"->"My team" "Recruiters" -> "other recruiters" in manager persona view 
+
+ii.. Orders sub tab->
+
+iii. Workforce Planning -> 
+
+
+3. Recruiter Persona 
+
+A. Overview  -> 
+1. 
+B. Analytics tab 
+i. Benchmark sub tab 
+1.RecruitersComparisonScatter -> will have different subtitle in different views ->
+a. Recruiter Persona subtitle -> "See how you stack up against other recruiters in your team."
+b. "RecruitersComparisonScatter"  -> Legend is currently "You" and "Recruiters" -> it shall be "You" and "Other recruiters" 
+2. "You hiring funnel vs benchmark" widget -> we are showing percentage sign for the values as well the the percentage drop of rise , we need to show values just as number and remove percentage from here , percentage shall only be in the drop or rise percetage which is shown correctly currently  
+
+ii. Orders sub tab ->
+-> in the orders sub tab the height of "Manager" Widget and "Total Hiring orders" and "Total Sourcing orders" is not same as other KPI widgets there are some issues here in the height of first row -> check here and make it consistent same as overview tab -> if here upon fixing the height of the widget there is no horizontal space left we shall add a Horizontal scroll here along with the left right button same as overview 
+
+iii. Workforce Planning ->
+
+>>>>>>>>>>>>>>>>>>>>>>>>>  4 Jun >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+1. Manager Persona -> Overview Tab -> Hiring Funnel for widget we have 2 Dropdowns 1.Recruiter / cost center / job category etc 2. Secondary Dorpdown with values of recruiters etc. here we are using the filter value catalog api and fetching list of recuiter for a manager from that but that api is returning us only the list of rectuiter emails and we are rendering that but instead we need the list of recruiter names display here and upon choosing any recruiter we send the recuiter email in the api call request body which is also happening currently , so what we need here is we have a complete list of all recuiters in the persona selection dropdown -> we need to map the names from there 
+
+
+
+>>>>>>>>>>>>>>>>>>>>>>>>> 8 JUN .......>>>>>>>>>>>
+
+
+1. We need to wire filters of all the personas from filter_value_catalog api -> no managerId or recruiterId key in Leadership persona view , managerId filter in Manager persona view and Recuiter Id Filter in Recruiter Persona view 
+-> api respone is in format -> for refrence -> 
+```[
+  {
+    "Manager Values": "[\n  \"MGR005\"\n]",
+    "Recruiter Values": "[\n  \"jonas.lindner@demotech.com\",\n  \"pedro.hernandezvargas@demotech.com\",\n  \"jamie.benton@demotech.com\",\n  \"mindy.moore@demotech.com\",\n  \"jessica.bertram@demotech.com\",\n  \"erica.sosa@demotech.com\",\n  \"stefy.voss@demotech.com\",\n  \"rafael.hernandez@demotech.com\",\n  \"stephen.vance@demotech.com\",\n  \"alex.tinajero@demotech.com\",\n  \"joselyn.vallarta@demotech.com\"\n]",
+    "Branch Values": "[\n  \"22364\",\n  \"22581\",\n  \"10422\",\n  \"22202\",\n  \"20458\"\n]",
+    "Client Values": "[\n  \"Crimson Technologies\",\n  \"Redwood Manufacturing\",\n  \"Jupiter Engineering\",\n  \"Stellar Industries\",\n  \"Pacific Aerospace Group\",\n  \"Alpine Engineering\",\n  \"Meridian Aerospace\",\n  \"Westfield Aerospace\",\n  \"Keystone Industries\",\n  \"Phoenix Technologies\",\n  \"Zephyr Manufacturing\",\n  \"Victory Industries\",\n  \"Dynasty Engineering\",\n  \"Xenon Industries Inc\",\n  \"Metro Industrial Services\",\n  \"Eclipse Industries\",\n  \"Orion Industrial Group\",\n  \"Riverside Manufacturing\",\n  \"Horizon Manufacturing\",\n  \"KeyStone Engineering\",\n  \"Quantum Industries\",\n  \"Trident Engineering\"\n]",
+    "Cost Center Values": "[\n  \"20458\",\n  \"22581\",\n  \"22364\",\n  \"10422\",\n  \"22202\"\n]",
+    "Fill Probability Values": "[\n  \"POSSIBLE\",\n  \"SLIGHTLY POSSIBLE\",\n  \"DOUBTFUL\",\n  \"EXTREMELY POSSIBLE\",\n  \"HIGHLY POSSIBLE\"\n]",
+    "Job Category Values": "[\n  \"Call Center\",\n  \"Maintenance\",\n  \"Supply Chain\",\n  \"Arts/Design/Media\",\n  \"Procurement\",\n  \"Science\",\n  \"Marketing\",\n  \"Culinary\",\n  \"Human Resources\",\n  \"Industrial\",\n  \"Aerospace/Aviation\",\n  \"Skilled Trades\",\n  \"Customer Service\",\n  \"Pharmaceutical\",\n  \"QA / QC\",\n  \"Administrative/Office\",\n  \"Training\",\n  \"Regulatory Affairs\",\n  \"Engineering\",\n  \"Assembly\",\n  \"Warehouse\",\n  \"Technical\",\n  \"Shipping and Receiving\",\n  \"Management\",\n  \"Production\",\n  \"Logistics\",\n  \"Manufacturing\",\n  \"Office/Clerical\",\n  \"Operations\",\n  \"Hospitality\"\n]",
+    "Job City Values": "[\n  \"Medley, FL\",\n  \"Mesa, AZ\",\n  \"Minneapolis, MN\",\n  \"Franklin, NC\",\n  \"Collierville, TN\",\n  \"Albany, NY\",\n  \"Harvard, MA\",\n  \"Jacksonville, FL\",\n  \"Charlotte, NC\",\n  \"Phoenix, AZ\",\n  \"Irving, TX\",\n  \"Lewisburg, TN\",\n  \"Kinston, NC\",\n  \"Centennial, CO\",\n  \"Athens, GA\",\n  \"Chattanooga, TN\",\n  \"Jefferson, GA\",\n  \"Kaneohe, HI\",\n  \"New Orleans, LA\",\n  \"Foley, AL\",\n  \"Chandler, AZ\",\n  \"Fort Wayne, IN\",\n  \"Columbus, GA\",\n  \"Tampa, FL\",\n  \"Jacksonville, NC\",\n  \"Berkeley, MO\",\n  \"City of Industry, CA\",\n  \"Ogden, UT\",\n  \"Kansas City, MO\",\n  \"Rocky Mount, NC\",\n  \"Renton, WA\",\n  \"Mason, OH\",\n  \"Swartz Creek, MI\",\n  \"Marietta, GA\",\n  \"Oklahoma City, OK\",\n  \"West Valley City, UT\",\n  \"East Syracuse, NY\",\n  \"Palmdale, CA\",\n  \"Asheville, NC\",\n  \"Palm Beach Gardens, FL\",\n  \"Colorado Springs, CO\",\n  \"Tukwila, WA\",\n  \"Fort Walton Beach, FL\",\n  \"Newport News, VA\",\n  \"Cheyenne, WY\",\n  \"Manhattan Beach, CA\",\n  \"Portage, MI\",\n  \"Dayton, OH\",\n  \"Richardson, TX\",\n  \"McAllen, TX\",\n  \"Charleston, SC\",\n  \"North Charleston, SC\",\n  \"Americus, GA\",\n  \"Ashburn, VA\",\n  \"Wylie, TX\",\n  \"Atlanta, GA\",\n  \"Sunnyvale, CA\",\n  \"El Segundo, CA\",\n  \"Chula Vista, CA\",\n  \"Township of Brown, MI\",\n  \"Oxford, OH\",\n  \"Bridgeport, WV\",\n  \"Tempe, AZ\",\n  \"Everett, WA\",\n  \"Indianapolis, IN\",\n  \"Plymouth Meeting, PA\",\n  \"Rochester, NY\",\n  \"Torrance, CA\",\n  \"Dulles District, VA\",\n  \"Coventry, RI\",\n  \"Oakland, CA\",\n  \"Ridley Park, PA\",\n  \"Cambridge, MA\",\n  \"Columbia, SC\",\n  \"Seal Beach, CA\",\n  \"Elkridge, MD\",\n  \"Acton, MA\",\n  \"Coppell, TX\"\n]",
+    "Job State Values": "[\n  \"Alabama\",\n  \"Tennessee\",\n  \"California\",\n  \"Texas\",\n  \"Massachusetts\",\n  \"North Carolina\",\n  \"Ohio\",\n  \"Colorado\",\n  \"Maryland\",\n  \"Michigan\",\n  \"Pennsylvania\",\n  \"Missouri\",\n  \"Washington\",\n  \"Oklahoma\",\n  \"Louisiana\",\n  \"Minnesota\",\n  \"Florida\",\n  \"Hawaii\",\n  \"West Virginia\",\n  \"Virginia\",\n  \"Indiana\",\n  \"Utah\",\n  \"Arizona\",\n  \"Georgia\",\n  \"Rhode Island\",\n  \"New York\",\n  \"South Carolina\",\n  \"Wyoming\"\n]",
+    "Job Type Values": "[\n  \"Temp\",\n  \"Sourcing\"\n]",
+    "Job Zip Values": "[\n  \"322263402\",\n  \"49002\",\n  \"64120-2301\",\n  \"287343045\",\n  \"78501-9359\",\n  \"85286-6615\",\n  \"28269-3738\",\n  \"23608-3647\",\n  \"33408-2722\",\n  \"90266-0266\",\n  \"852866615\",\n  \"27804\",\n  \"46802\",\n  \"80112\",\n  \"30339\",\n  \"30066-3068\",\n  \"46204\",\n  \"365351582\",\n  \"28269\",\n  \"288031729\",\n  \"30601\",\n  \"33418\",\n  \"85027-2708\",\n  \"29403\",\n  \"02141-2296\",\n  \"48183-1679\",\n  \"46231\",\n  \"850346513\",\n  \"29418-6938\",\n  \"631341004\",\n  \"98168\",\n  \"980575535\",\n  \"852125823\",\n  \"85034-3442\",\n  \"980578057\",\n  \"98204-1910\",\n  \"285047928\",\n  \"96863-5097\",\n  \"294033110\",\n  \"37407\",\n  \"190789078\",\n  \"93550-7401\",\n  \"982036293\",\n  \"01434\",\n  \"20147-5864\",\n  \"75098-5209\",\n  \"75019-4445\",\n  \"28546-6351\",\n  \"844049133\",\n  \"45414-3967\",\n  \"30549\",\n  \"55427-3620\",\n  \"85215\",\n  \"37091-2135\",\n  \"28269-7630\",\n  \"94089\",\n  \"14623-3525\",\n  \"30549-2525\",\n  \"90601-1604\",\n  \"731355922\",\n  \"201666874\",\n  \"36535-1582\",\n  \"33610-8302\",\n  \"85215-9707\",\n  \"75082-3523\",\n  \"13057\",\n  \"48473\",\n  \"75063-2414\",\n  \"80916-2776\",\n  \"31709-3676\",\n  \"33418-7231\",\n  \"850345509\",\n  \"12201\",\n  \"33178\",\n  \"701435077\",\n  \"85034-2802\",\n  \"29203\",\n  \"98204\",\n  \"28262-5323\",\n  \"820012680\",\n  \"31901\",\n  \"907405603\",\n  \"21075-7063\",\n  \"01720-4482\",\n  \"982041452\",\n  \"02816-7851\",\n  \"85284\",\n  \"37091\",\n  \"90504-6002\",\n  \"13057-1759\",\n  \"45040-9498\",\n  \"981084002\",\n  \"94621-1430\",\n  \"919102001\",\n  \"325483861\",\n  \"38017-9303\",\n  \"19462-1547\",\n  \"84120\",\n  \"26330-1562\",\n  \"45056-1070\",\n  \"85288-2964\",\n  \"750823523\",\n  \"902453507\"\n]",
+    "Region Values": "[\n  \"Southeast\",\n  \"Midwest\",\n  \"Southwest\",\n  \"Northeast\",\n  \"West\"\n]",
+    "Risk Group Values": "[\n  \"MEDIUM_RISK\",\n  \"VERY_LOW_RISK\",\n  \"HIGH_RISK\",\n  \"VERY_HIGH_RISK\"\n]",
+    "Source Type Values": "[\n  \"Non sponsored\"\n]",
+    "Time to Fill Values": "[\n  \"2 Weeks\",\n  \"More than 2 Months\",\n  \"1 Month\",\n  \"2 Months\"\n]",
+    "Source Values": "[\n  \"Passive Sourcing\",\n  \"ZipRecruiter apply\",\n  \"Referral\",\n  \"Indeed apply\",\n  \"CareerBuilder Apply\",\n  \"Direct Recruit\",\n  \"Monster\",\n  \"Indeed\",\n  \"pds.us\",\n  \"directemployersjoveo\",\n  \"CareerBuilder\",\n  \"Hiring Event\",\n  \"Indeed Resume\",\n  \"Other\",\n  \"Craigslist\",\n  \"ZipRecruiter\",\n  \"Walk-In\",\n  \"Textkernel\"\n]",
+    "insights_table_issues": "[\n  \"high_withdrawal\",\n  \"risk_concentration\",\n  \"low_pipeline\",\n  \"cost_center_concentration\",\n  \"fast_time_to_fill\",\n  \"withdrawal_concentration\",\n  \"risk_classification\",\n  \"below_benchmark_conversion\",\n  \"late_stage_bottleneck\",\n  \"untouched_orders\",\n  \"stale_order\",\n  \"low_pipeline_density\",\n  \"high_withdrawal_rate\",\n  \"bottleneck_concentration\",\n  \"missing_salaries\",\n  \"high_fill_probability\",\n  \"stale_orders\",\n  \"untouched_order\",\n  \"strong_pipeline\",\n  \"missing_salary\",\n  \"early_stage_bottleneck\",\n  \"funnel_bottleneck\",\n  \"predicted_ttf\",\n  \"category_concentration\",\n  \"stage_dropout\",\n  \"quick_win_concentration\"\n]",
+    "analytics_table_issues": "[\n  \"Recruiter Management\",\n  \"Withdrawal\",\n  \"Untouched Order\",\n  \"Risk\",\n  \"Funnel Bottleneck\",\n  \"Compensation\",\n  \"Sourcing\",\n  \"Stale Order\",\n  \"Recruiter Overload\",\n  \"Quick Win\",\n  \"Order Management\",\n  \"Client Communication\"\n]"
+  }
+]```
+
+2. All we need to ensure all the global and local filters work in each Tab and each subtab for each persona view 
+
+3. We are showing a upsell page for clients Staffing advisor is not enabled we also need to have a state here when account is selected but no client is selected "Select a specific client to view AI Staffing advisor \n This pafe procvides analytics tailored to specific clients. Please select a client from the dropdown to view relevant data" -> this is already implemented in Social Anlytics product. 
+
+4. In workforce Planning sub tab in all persona -> if the user choooses a drop which is not possible the we will get a key in reccommendations api -> "is_achievable" = false and in such cases we wills how the default funnel saying -> "Target not achievable: This time-to-fill target is too low for the current hiring funnel. Try increasing the number of days." -> FIGMA DESIGN ->  "https://www.figma.com/design/JcGZuUXRu18yv9n6NKgs3U/Analytics-page?node-id=1422-47337&t=fIbs0Jl0F4HcCJNN-0"
+
+5. Mismatch in last month comparison trend of Avg orders per recruiter , Total Recruiter between Overview and Recruiters sub tab this is issue for other KPI widgets as well in other personas as well 
+
+6. Active recruiter comparison widget -> Dropdown has 2 values -> 1.Fill probability vs time to fill 2. Withdrawals vs Hires -> change this to 2."Withdrawal rate vs Hires" 
+
+7. Benchmark aka Recruiters sub tab -> "Active recruiters comparison" -> some issues in plotting "You" somtimes and asome issues in plotting other recruiters sometime check this -> sampel respone ->
+```[
+    {
+        "recruiter_name": "Jamie Benton",
+        "is_selected_team (Yes / No)": "No",
+        "fill_probability": 0.01,
+        "avg_time_to_fill": 90,
+        "total_hires": 0,
+        "withdrawal_percent": 0.202276
+    },
+    {
+      recruiter_name: "Alexandra Knight", 
+    is_selected_team (Yes / No): "Yes", 
+    fill_probability: 0.01,
+    "avg_time_to_fill": 52.868883556125,
+        "total_hires": 5,
+        "withdrawal_percent": 0.137435}
+    {
+        "recruiter_name": "Joselyn Vallarta",
+        "is_selected_team (Yes / No)": "No",
+        "fill_probability": 0.1233917345704,
+        "avg_time_to_fill": 52.868883556125,
+        "total_hires": 5,
+        "withdrawal_percent": 0.137435
+    },
+    
+    {
+        "recruiter_name": "Mj Reichmanlee",
+        "is_selected_team (Yes / No)": "No",
+        "fill_probability": 0.1520428649404,
+        "avg_time_to_fill": 46.720582605133,
+        "total_hires": 13,
+        "withdrawal_percent": 0.093656
+    },
+    {
+        "recruiter_name": "Gladys Gonzalez",
+        "is_selected_team (Yes / No)": "No",
+        "fill_probability": 0.1747405803159,
+        "avg_time_to_fill": 45.718789086304,
+        "total_hires": 16,
+        "withdrawal_percent": 0.154749
+    },
+    
+]```
+
+
+1. Ta Lead Persona view -> 
+A. Overview Tab -> 
+1. "Recruiter capacity by" table -> Order analytics CTA -> redirects to orders sub tab which is correct but there shall bea client global filter applied as well 
+2. Risky orders overview -> segement bar click -> opens Orders subtab -> ordersbreakdown table with Risk lvel filter here we need to apply order_purpose filter as well as "hiring" or "sourcing" as per the chip selected which was there in the "Risky orders overview" widget when we clicked on bar 
+3. Mismatch in last month comparison trend of Avg orders per recruiter , Total Recruiter between Overview and Recruiters sub tab this is issue for other KPI widgets as well in other personas as well 
+
+
+
+B. Analytics tab -> 
+i. Recruiters sub tab
+
+ii. Orders sub Tab -> 
+1. Add Filter local button -> filter is being applied in Ui but I cannot see the view reloading i.e. the api calls being triggered with the respective applied filter key 
+
+
+
+
+C. Workforce Planning -> 
+1. Global Filters is not working in Scenario Planning tab -> keys for global filter specific to /reccommendations api -> (region, client, cost_center)
+2. Local Filters are not working in scenario planning tab -> 
+```fill_probability_label:
+Extremely possible
+Highly possible
+Possible
+Slightly possible
+Doubful
+
+risk_group_label:
+Very low risk
+Low risk
+Medium risk
+High risk
+Very high risk
+
+time_to_fill_label:
+1 Week
+2 Weeks
+1 Month
+2 Months
+More than 2 Months
+
+order_purpose:
+Hiring
+Sourcing
+```
+
+
+
+2. Manager Persona -> 
+
+A. Overview ->
+1. "Recruiter bandwidth & performance" table -> There is CTA "Open recruiter" -> upon clicking this the redirect should be to Ananlytics tab -> orders subtab ->  "orders breakdown" table highlight and recruiter local filter applied to the whole page  
+2. "Recruiter bandwidth & performance" table -> there is CTA "Recommended reallocation" -> here we need to change the tooltip to "Reallocate to <n count shown in CTA> other recruiters" 
+3. "Recruiter bandwidth & performance" table-> add sorting -> Key should be sortBy, sortOrder. 
+             Values should be 
+              recruiterName
+              recruiterEmail
+              bandwidthStatus
+              activeOrders
+              avgFillProb
+              avgTimeToFill
+              riskyOrders
+              totalHires
+              reallocationRecommendations
+4. "Recruiter bandwidth & performance" table  -> there is  red color shown for Risk Orders column value of the risky orders is > 50% of total orders we need to remove this red color          
+5. Order Performance breakdown widget -> currently we are only sending breakdownby param and plotting the plot as per data in that only we need to add 
+"breakdownBy -> client, costCenter, jobCategory
+breakdownValueParam -> risk, fillProbability, timeToFill" both here and plot as per that this plot will be similar to Order health distribution plot in Overview tab for Leadership persona 
+
+
+B. Analytics Tab
+i. Recruiters sub tab -> 
+a. 'All Recruiters in the team' table -> has a CTA for "Open recruiter' this cta -> shall open the Manager Persona -> Analytics tab -> Orders Sub tab -> whole page no highlight widget -> and the recruiter filter shall be applied 
+
+
+ii. Orders sub tab->
+a. in Local filter -> "Recruiter" filter option is missing add that -> take the options value filter_value_catalog api -> map the email with names from the persona recruiter list -> wire the filter  
+b. Orders breakdown table -> issues filter dropdown we need to put a max heigh of 300px on this dorpdown 
+
+
+iii. Workforce Planning -> 
+a. we did a change for Order cloumn in reallocation table we need to do the same in Redeployment table -> Column header -> "Suggested role \n Order caregory • Client name" -> row value -> "data.suggested_order_title \n data.suggested_order_category • data.suggested_client_name" 
+
+C. Insights Tab
+
+
+3. Recruiter Persona 
+
+A. Overview  -> 
+1. Primary Client widget -> click redirects to orders subtab which is current -> but client Global filter shall also be applied 
+2. All orders and Priority actions ->  widget -> My Order Widget -> here we need to add a "Order Purpose" chip after the  "Risk Level" chip mapped to "data.order_purpose"
+
+B. Analytics tab 
+i. Benchmark sub tab 
+a. "Your hiring funnel vs Benchmark" widget -> in tooltip hover in plot add values of Missed events as well 
+
+
+ii. Orders sub tab ->
+a. the last comparison logic for KPI widgets shall be same as Overview Tab , also if the last period was 0 and current is somevalue we should show 100 increase from last period currently we are showing 2900% increase in such cases 
+
+
+iii. Workforce Planning ->
+
+C. Insights Tab

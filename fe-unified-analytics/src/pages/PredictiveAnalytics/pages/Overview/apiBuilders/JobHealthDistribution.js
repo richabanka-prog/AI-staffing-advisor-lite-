@@ -86,17 +86,17 @@ export const CONFIG = {
     },
     {
       key: "job^_category",
-      display: "Job Category",
+      display: "Order Category",
       column: "Job category",
       filterKey: "jobCategory",
-      placeholder: "Search job categories",
+      placeholder: "Search order categories",
     },
     {
       key: "job^_type",
-      display: "Job type",
+      display: "Order Type",
       column: "Job type",
       filterKey: "jobType",
-      placeholder: "Search job types",
+      placeholder: "Search order types",
     },
     {
       key: "region",
@@ -126,7 +126,7 @@ export const CONFIG = {
       display: "Fill probability",
       column: "Fill probability",
       filterKey: "fillProbabilityLabel",
-      order: ["Extremely possible", "Highly possible", "Slightly possible", "Possible", "Doubful"],
+      order: ["Extremely possible", "Highly possible", "Slightly possible", "Possible", "Doubtful"],
     },
     {
       key: "risk",

@@ -23,7 +23,9 @@ export const OverviewContainer = styled.div`
 export const ContentContainer = styled.div`
   display: flex;
   gap: 1.5rem;
-  padding-bottom: 2rem;
+  /* Match the Analytics tab's bottom buffer so the last widgets aren't clipped
+     on the default (unscrolled) view. */
+  padding-bottom: 64px;
   flex: 1;
 `;
 export const EmptyContainer = styled.div`

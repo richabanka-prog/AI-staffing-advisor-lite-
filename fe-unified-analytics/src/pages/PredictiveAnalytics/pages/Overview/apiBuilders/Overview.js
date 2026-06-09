@@ -1,11 +1,5 @@
-import StatListWidget from "../../../../../widgets/PredictiveAnalytics/StatListWidgetPredAnalysis";
 import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
-import {
-  WorkOutlineIcon,
-  CPCIcon,
-  FileUserIcon,
-  ClipboardListIcon,
-} from "../../../../../components/common/icons";
+import PerformanceOverviewV3 from "../views/ManagerView/components/v3/PerformanceOverviewV3";
 
 const ADDITIONAL_FILTERS = [{ globalKey: "useOldNewTable", localKey: "useOldNewTable" }];
 
@@ -67,44 +61,6 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   showTitle: true,
   title: "Performance overview",
-  iconHeight: 24,
-  iconWidth: 24,
-  usePredictiveFormatting: true,
-  metrics: [
-    {
-      title: "Total active orders",
-      iconComponent: WorkOutlineIcon,
-      key: "Total Active Jobs",
-      compareKey: "Total Active Jobs Last Month",
-      type: "number",
-      diffType: "normal", // increase is good
-    },
-    {
-      title: "Risky positions",
-      iconComponent: CPCIcon,
-      key: "Risky Positions",
-      compareKey: "Risky Positions Last Month",
-      type: "number",
-      riskyPercentKey: "Risky Percent",
-      diffType: "reverse", // decrease is good for risky positions
-    },
-    {
-      title: "Active Recruiters",
-      iconComponent: FileUserIcon,
-      key: "Total Active Recruiters Latest",
-      compareKey: "Total Active Recruiters Last Month",
-      type: "number",
-      diffType: "normal", // increase is good
-    },
-    {
-      title: "Avg Orders per Recruiter",
-      iconComponent: ClipboardListIcon,
-      key: "Avg Orders per Recruiter",
-      type: "number",
-      // No compareKey
-    },
-  ],
-  orientation: "vertical",
 };
 
 export const OVERVIEW_CONFIG_MAP = {
@@ -112,7 +68,7 @@ export const OVERVIEW_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: StatListWidget,
+  Component: PerformanceOverviewV3,
   downloadedFileName: "Overview",
   config: CONFIG,
 };

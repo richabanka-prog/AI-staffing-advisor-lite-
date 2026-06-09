@@ -5,68 +5,10 @@ import ChartTooltip from "../../../../components/common/ChartTooltip";
 import { RISK_LABEL_MAP } from "../../../../pages/PredictiveAnalytics/constants";
 import { WidgetLabelText } from "../../../../pages/PredictiveAnalytics/styles";
 
-const COLORS = [
-  {
-    linearGradient: {
-      x1: 0,
-      x2: 0,
-      y1: 0,
-      y2: 1,
-    },
-    stops: [
-      [0, "#FC8372"],
-      [1, "#FA5959"],
-    ],
-  },
-  {
-    linearGradient: {
-      x1: 0,
-      x2: 0,
-      y1: 0,
-      y2: 1,
-    },
-    stops: [
-      [0, "#FEAE8A"],
-      [1, "#FC8372"],
-    ],
-  },
-  {
-    linearGradient: {
-      x1: 0,
-      x2: 0,
-      y1: 0,
-      y2: 1,
-    },
-    stops: [
-      [0, "#D5C592"],
-      [1, "#FEAE8A"],
-    ],
-  },
-  {
-    linearGradient: {
-      x1: 0,
-      x2: 0,
-      y1: 0,
-      y2: 1,
-    },
-    stops: [
-      [1, "#9DC98D"],
-      [0, "#D5C592"],
-    ],
-  },
-  {
-    linearGradient: {
-      x1: 0,
-      x2: 0,
-      y1: 0,
-      y2: 1,
-    },
-    stops: [
-      [1, "#85CB8B"],
-      [0, "#9DC98D"],
-    ],
-  },
-];
+// Indigo palette (light → dark) shared with Manager v3 Order Performance Breakdown.
+// Order matches the metric.order array (worst-first): Very High → ... → Very Low.
+// Series are reversed via [...COLORS].reverse() in the chart constructor below.
+const COLORS = ["#5C6BC0", "#7986CB", "#9FA8DA", "#C5CAE9", "#E8EAF6"];
 
 // const COLORS = [
 //   "#D6D9F8",

@@ -7,18 +7,11 @@ import {
   Routes,
   createSearchParams,
   useNavigate,
+  useLocation,
 } from "react-router-dom";
 import { startOfDay, endOfDay } from "date-fns";
 
-import {
-  PredictiveAnalyticsContainer,
-  TabsContainer,
-  Tab,
-  Body,
-  TabsWrapper,
-  SettingPersonaWrapper,
-  ModelAccuracyBadge,
-} from "./styles";
+import { PredictiveAnalyticsContainer, Body, SettingsButton, ModelAccuracyBadge } from "./styles";
 
 import Analytics from "./pages/Analytics";
 import InsightsRecommendations from "./pages/InsightsRecommendations";
@@ -32,8 +25,9 @@ import Settings from "./pages/Settings";
 import Subheader from "../../components/common/Subheader";
 import Overview from "./pages/Overview";
 import Nav from "../Reports/Nav";
-import Icon from "../../components/common/Icon";
 import PersonaSelectionDropdown from "./pages/Overview/components/PersonaSelectionDropdown";
+import PALoadingSkeleton from "./components/PALoadingSkeleton";
+import { stripLocalFilterParams } from "./pages/Overview/redirectHelpers";
 import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined";
 import {
   PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE,
@@ -77,11 +71,13 @@ import {
 } from "../../api/common";
 
 import Mixpanel from "../../services/MixPanel";
-import { CssBaseline, ThemeProvider } from "@mui/material";
+import { Settings as SettingsIcon } from "lucide-react";
+import { CssBaseline, ThemeProvider, Typography } from "@mui/material";
 import { appTheme } from "../../styles/theme";
 import { getDashboardIdForProduct } from "../../utils/helpers";
 import { PERMISSIONS } from "../../constants/Permissions";
 import Upgrade from "../Upgrade";
+import Locked from "../../components/common/Locked";
 import { searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import AiStaffingUpsellBanner from "./Images/AI_STAFFFING_UPSELL.svg";
 import Crousel1 from "./Images/Crousel1.svg";
@@ -98,6 +94,7 @@ const DEMO_CLIENT_ID = "8ee2d026-5a01-4b28-b9c4-bdcedf306918";
 const PredictiveAnalytics = () => {
   let [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const { username, dashboards, permissions, predictiveAnalyticsPermissions, hierarchy } =
     useGlobalDataStore(
@@ -280,6 +277,18 @@ const PredictiveAnalytics = () => {
     }
   }, [window.location.pathname]);
 
+  // The in-place Detailed Insights view (opened from an Insights card) is parent local state, not a
+  // route. Without this, navigating to another tab leaves it mounted over the new tab. Close it
+  // whenever we leave the Insights & Recommendations route. Covers sidebar tabs, Settings, browser
+  // back, and programmatic nav — every way the route can change.
+  useEffect(() => {
+    const currentRoute = location.pathname.split("/").pop();
+    if (currentRoute !== PREDICTIVE_ANALYTICS_INSIGHTS_RECOMMENDATIONS_ROUTE_IDENTIFIER) {
+      if (isDetailedInsightsOpen) toggleDetailedInsights(false);
+      if (insightSelected) setInsightSelected(null);
+    }
+  }, [location.pathname, isDetailedInsightsOpen, insightSelected]);
+
   const isSettings = useMemo(() => {
     return (
       window.location.pathname.split("/").pop() === PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER
@@ -300,14 +309,26 @@ const PredictiveAnalytics = () => {
     );
   }, [hierarchy, globalFilters]);
 
+  // `hierarchy` is bootstrapped separately (and later) than the 4 core session calls that gate
+  // <Outlet/> in pages/index.jsx, so this page can mount while it's still null. While loading,
+  // `hasPredictiveAnalyticsEnabled` is false AND the <Upgrade> branch (needs hierarchy !== null)
+  // is unreachable — without this flag the whole content area would render blank. Use == to also
+  // catch undefined.
+  const isHierarchyLoading = hierarchy == null;
+
+  // Account/sub-account chosen but NO client selected: PA is client-scoped, so show a "pick a
+  // client" prompt (mirrors SocialAnalytics) instead of the upgrade upsell. Only when an account
+  // context exists — otherwise fall through to the normal upgrade/enabled branches.
+  const noClientSelected =
+    !globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID] &&
+    !!(
+      globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
+      globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]
+    );
+
   const isDemoClient = useMemo(
     () => globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID] === DEMO_CLIENT_ID,
     [globalFilters]
-  );
-
-  const visibleTabs = useMemo(
-    () => (isDemoClient ? [...TABS, ...DEMO_TABS] : TABS),
-    [isDemoClient]
   );
 
   const handlePersonaSelect = (personaType, persona) => {
@@ -315,7 +336,28 @@ const PredictiveAnalytics = () => {
     setSelectedPersona(persona);
     setPersonaLabel(PERSONA_LABEL_MAP[personaType] || "Leadership View");
 
-    // Add any additional logic needed when persona changes
+    // Changing the persona (TA Lead <-> Manager <-> Recruiter, or Manager 1 -> Manager 2,
+    // Recruiter 1 -> Recruiter 2) invalidates every previously selected filter — a recruiter
+    // chosen under Manager 1 doesn't exist under Manager 2, an advanced-filter value picked for
+    // one persona has no meaning for another, etc. Reset the filter state THIS component owns
+    // (the advanced-filter chip bar + the Insights chips/selectedView).
+    //
+    // The PER-VIEW localFilters (the Orders "+ Add filters" client/riskGroupLabel, the Overview
+    // Hiring-Funnel recruiter selector, etc.) live inside the persona views, NOT here. Those are
+    // cleared by REMOUNTING the whole subtree: <Overview> and <Analytics> carry a
+    // `key={`${selectedPersonaType}|${selectedPersona?.id}`}`, so a persona change recreates them
+    // with default localFilters. (Resetting them from here is impossible — the parent doesn't own
+    // that state — which is why an earlier per-component reset attempt failed.)
+    //
+    // NOTE: do NOT call setSearchParams here. It triggers a router navigation that re-renders the
+    // PersonaSelectionDropdown mid-click and stops its own setIsOpen(false) from closing the menu
+    // after a selection. Stripping stale analytics*Local* params is unnecessary anyway — every
+    // Analytics sub-tab seeds those params only once on mount (seedAppliedRef), so a mid-session
+    // persona change never re-reads them; the next plain tab nav strips them (§11.7).
+    setLocalFilters(null);
+    setAnalyticsAdvancedFilters([]);
+    setInsightsAdvancedFilters([]);
+    toggleSelectedView(null);
   };
 
   useEffect(() => {
@@ -400,6 +442,59 @@ const PredictiveAnalytics = () => {
       setShowPersonaSelectionDropdown(true);
     }
   }, [predictiveAnalyticsPermissions, recruiters, managers]);
+
+  // When the user switches Account / Sub-account / Client from the global header,
+  // the previously selected Manager/Recruiter persona no longer belongs to the new
+  // client. Reset to the default Leadership (ta_lead) view and land on Overview so
+  // we never carry a stale persona selection into a client that doesn't have it.
+  const lastAccountClientKeyRef = useRef(null);
+  useEffect(() => {
+    const key = [
+      globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
+    ].join("|");
+
+    // Skip until a client is actually selected.
+    if (!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return;
+
+    // First time we see a client — record it, don't reset (preserves initial persona
+    // init + deep-linked routes on first load).
+    if (lastAccountClientKeyRef.current === null) {
+      lastAccountClientKeyRef.current = key;
+      return;
+    }
+
+    if (lastAccountClientKeyRef.current === key) return;
+    lastAccountClientKeyRef.current = key;
+
+    // Reset persona to default Leadership view.
+    setSelectedPersona(null);
+    setSelectedPersonaType("ta_lead");
+    setPersonaLabel("Leadership View");
+    // Allow persona re-initialization for the new client's persona lists.
+    hasInitializedPersonaRef.current = false;
+
+    // Clear the top Analytics advanced-filter bar chips (Client / Cost center / Region) and the
+    // Insights advanced filters — they belong to the previous client and must not carry over
+    // (mirrors handlePersonaSelect's reset). The local "+ Add filters" chips live in the
+    // remounted <Analytics>/<Overview> subtree (persona key-remount) + are URL-stripped below.
+    setAnalyticsAdvancedFilters([]);
+    setInsightsAdvancedFilters([]);
+
+    // Move to Overview by default, preserving the (now-updated) global filter params but
+    // stripping any stale analytics local-filter params so they don't survive the reset.
+    const search = stripLocalFilterParams(searchParams).toString();
+    navigate({
+      pathname: PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE,
+      search: search ? `?${search}` : "",
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+    globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+    globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
+  ]);
   console.log("clientDateRange", permissions);
   return (
     <ThemeProvider theme={appTheme}>
@@ -407,7 +502,7 @@ const PredictiveAnalytics = () => {
       <PredictiveAnalyticsContainer>
         {!isDetailedInsightsOpen && !isSettings && (
           <>
-            {hasPredictiveAnalyticsEnabled && (
+            {(hasPredictiveAnalyticsEnabled || isHierarchyLoading) && (
               <div
                 style={{
                   display: "flex",
@@ -442,18 +537,18 @@ const PredictiveAnalytics = () => {
                     {PersonalLabel}
                   </span>
                 </div>
+                <div style={{ marginLeft: "auto" }} />
                 {activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER &&
                   clientDateRange?.[0]?.["Max Date"] && (
                     <div
                       style={{
-                        marginLeft: "auto",
                         fontSize: "14px",
                         display: "flex",
                         alignItems: "center",
                         gap: "4px",
                       }}
                     >
-                      <span style={{ fontWeight: 400 }}>Last updated on: </span>
+                      <span style={{ fontWeight: 400 }}>Up to latest data: </span>
                       <span style={{ fontWeight: 500 }}>
                         {new Date(clientDateRange[0]["Max Date"]).toLocaleDateString(undefined, {
                           year: "numeric",
@@ -468,108 +563,77 @@ const PredictiveAnalytics = () => {
                     🎯 Trust Score: 84.1%
                   </ModelAccuracyBadge>
                 )}
+                {!!permissions.includes(PERMISSIONS.PREDICTIVE_ANALYTICS_SETTINGS) && (
+                  <SettingsButton
+                    onClick={() => {
+                      const params = stripLocalFilterParams(searchParams);
+                      params.delete("focus_area");
+                      params.delete("tag");
+                      const search = params.toString();
+                      navigate({
+                        pathname: PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
+                        search: search ? `?${search}` : "",
+                      });
+                    }}
+                  >
+                    <SettingsIcon size={16} color="#303F9F" />
+                    <Typography variant="body1Medium" color="#303F9F">
+                      Go to settings
+                    </Typography>
+                  </SettingsButton>
+                )}
+                {showPersonaSelectionDropdown && (
+                  <PersonaSelectionDropdown
+                    recruiters={recruiters}
+                    managers={managers}
+                    onSelect={handlePersonaSelect}
+                    selectedPersonaType={selectedPersonaType}
+                    selectedPersona={selectedPersona}
+                  />
+                )}
               </div>
             )}
-            {hasPredictiveAnalyticsEnabled && (
-              <TabsContainer>
-                <TabsWrapper>
-                  {visibleTabs.map((tab, index) => (
-                    <Tab
-                      key={tab.title}
-                      isActive={activeTab?.title === tab.title}
-                      onClick={() => {
-                        setLocalFilters(null);
-                        const params = Object.fromEntries([...searchParams]);
-                        // Insights-only params: clear when switching to Overview or Analytics
-                        if (tab.title !== "Insights and recommendations") {
-                          delete params.focus_area;
-                          delete params.tag;
-                        }
-                        const urlSearchParams = "?" + new URLSearchParams(params).toString();
-                        navigate({
-                          pathname: tab.route,
-                          search: urlSearchParams,
-                        });
-                      }}
-                    >
-                      {tab?.title}
-                    </Tab>
-                  ))}
-                </TabsWrapper>
-                <SettingPersonaWrapper>
-                  {hasPredictiveAnalyticsEnabled && showPersonaSelectionDropdown && (
-                    // <div style={{ marginLeft: "auto", marginRight: "1rem" }}>
-                    <PersonaSelectionDropdown
-                      recruiters={recruiters}
-                      managers={managers}
-                      onSelect={handlePersonaSelect}
-                      selectedPersonaType={selectedPersonaType}
-                      selectedPersona={selectedPersona}
-                    />
-                    // </div>
-                  )}
-                  {!!permissions.includes(PERMISSIONS.PREDICTIVE_ANALYTICS_SETTINGS) && (
-                    <Tab
-                      // style={{
-                      //   marginLeft: activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER ? "0" : "auto",
-                      // }}
-                      isActive={isSettings}
-                      onClick={() => {
-                        const params = Object.fromEntries([...searchParams]);
-                        delete params.focus_area;
-                        delete params.tag;
-                        const urlSearchParams = "?" + new URLSearchParams(params).toString();
-                        navigate({
-                          pathname: PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
-                          search: urlSearchParams,
-                        });
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "0.5rem",
-                        }}
-                      >
-                        <Icon name="settings-filled" height={16} width={16} />
-                        Settings
-                      </div>
-                    </Tab>
-                  )}
-                </SettingPersonaWrapper>
-              </TabsContainer>
-            )}
             <Body>
-              {hasPredictiveAnalyticsEnabled && (
+              {isHierarchyLoading && <PALoadingSkeleton variant={selectedPersonaType} />}
+              {!isHierarchyLoading && hasPredictiveAnalyticsEnabled && (
                 <Routes>
                   <Route
                     path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER}
                     element={
                       <Overview
+                        // Remount the whole persona-scoped subtree on ANY persona change (type OR
+                        // identity, e.g. Manager 1 -> Manager 2). A fresh mount gives the child views
+                        // default localFilters, so a filter applied under the old persona can't ride
+                        // into the new persona's payload (the stale value used to survive in the per-
+                        // view localFilters and keep affecting the displayed data even after the chip
+                        // disappeared). See PREDICTIVE_ANALYTICS_V3_CONTEXT.md §10.2 / §5 #11.
+                        key={`${selectedPersonaType}|${selectedPersona?.id ?? ""}`}
                         selectedPersonaType={selectedPersonaType}
                         selectedPersona={selectedPersona}
+                        recruiters={recruiters}
                         onDetailedInsights={(insight) => {
                           if (insight) {
                             setInsightData(insight);
                           }
-                          const params = Object.fromEntries([...searchParams]);
+                          // Strip stale analytics local-filter params, then set the insights-tab
+                          // params this CTA owns (focus_area / tag / open_insight_id).
+                          const params = stripLocalFilterParams(searchParams);
                           if (insight?.["Insight Group"] === "focus_area") {
-                            params.focus_area = insight["Insight Group Value"];
+                            params.set("focus_area", insight["Insight Group Value"]);
                           }
                           if (insight?.["Insight Group"] === "tag") {
-                            params.tag = insight["Insight Group Value"];
+                            params.set("tag", insight["Insight Group Value"]);
                           }
                           if (insight?.openDetailedView === true && insight?.insight_id) {
-                            params.open_insight_id = insight.insight_id;
+                            params.set("open_insight_id", insight.insight_id);
                           }
-                          const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                          const search = params.toString();
                           const route = TABS.find(
                             (t) => t.title === "Insights and recommendations"
                           )?.route;
                           navigate({
                             pathname: route,
-                            search: urlSearchParams,
+                            search: search ? `?${search}` : "",
                           });
                         }}
                         onFilterChange={(filters) => {
@@ -591,23 +655,36 @@ const PredictiveAnalytics = () => {
                               };
                             });
                           setAnalyticsAdvancedFilters(advancedFilters);
-                          const params = Object.fromEntries([...searchParams]);
-                          const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                          // Filter context travels via React state (analyticsAdvancedFilters), not
+                          // these URL params — strip stale analytics local params so none ride along.
+                          const search = stripLocalFilterParams(searchParams).toString();
                           const route = TABS.find((t) => t.title === "Analytics")?.route;
+                          // Land directly on the Orders subtab so the filter context (clients,
+                          // cost centers, etc. from TopHealth and similar widgets) shows the
+                          // orders breakdown, not the recruiters list.
                           navigate({
-                            pathname: route,
-                            search: urlSearchParams,
+                            pathname: `${route}/orders`,
+                            search: search ? `?${search}` : "",
                           });
                         }}
                       />
                     }
                   />
                   <Route
-                    path={PREDICTIVE_ANALYTICS_ANALYTICS_ROUTE_IDENTIFIER}
+                    path={`${PREDICTIVE_ANALYTICS_ANALYTICS_ROUTE_IDENTIFIER}/*`}
                     element={
                       <Analytics
+                        // Remount on ANY persona change so the Analytics sub-tabs (Orders/Recruiters/
+                        // WFP) start from default localFilters — a "+ Add filters" selection (e.g.
+                        // client / riskGroupLabel) applied under the old persona must not keep
+                        // shipping in the new persona's widget payloads. See §10.2 / §5 #11.
+                        key={`${selectedPersonaType}|${selectedPersona?.id ?? ""}`}
                         // filters={localFilters}
                         advancedFilters={analyticsAdvancedFilters}
+                        selectedPersonaType={selectedPersonaType}
+                        selectedPersona={selectedPersona}
+                        managers={managers}
+                        recruiters={recruiters}
                         onAdvancedFiltersChange={(filters) => {
                           setAnalyticsAdvancedFilters(filters);
                           Mixpanel?.trackEvent?.("PA Filters Applied", {
@@ -709,7 +786,20 @@ const PredictiveAnalytics = () => {
                   <Route path="*" element={<Navigate to="/404" />} />
                 </Routes>
               )}
-              {!hasPredictiveAnalyticsEnabled &&
+              {!isHierarchyLoading &&
+                !hasPredictiveAnalyticsEnabled &&
+                hierarchy !== null &&
+                noClientSelected && (
+                  <Locked
+                    title="Select a specific client to view AI Staffing advisor"
+                    texts={[
+                      "This page provides analytics tailored to specific clients. Please select a client from the dropdown to view relevant data.",
+                    ]}
+                  />
+                )}
+              {!isHierarchyLoading &&
+                !hasPredictiveAnalyticsEnabled &&
+                !noClientSelected &&
                 hierarchy !== null &&
                 (() => {
                   const results = searchHierarchyAcrossProducts(hierarchy, globalFilters);
@@ -770,11 +860,10 @@ const PredictiveAnalytics = () => {
             element={
               <Settings
                 onClose={() => {
-                  const params = Object.fromEntries([...searchParams]);
-                  const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                  const search = stripLocalFilterParams(searchParams).toString();
                   navigate({
                     pathname: activeTab?.route || PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER,
-                    search: urlSearchParams,
+                    search: search ? `?${search}` : "",
                   });
                 }}
               />

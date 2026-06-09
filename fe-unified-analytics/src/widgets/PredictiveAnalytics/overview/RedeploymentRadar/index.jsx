@@ -1,7 +1,16 @@
 import React, { useState, useMemo } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import {
+  buildWorkforcePlanningUrl,
+  WFP_TABLE_TABS,
+} from "../../../../pages/PredictiveAnalytics/pages/Overview/redirectHelpers";
+import { SCROLL_TARGETS } from "../../../../pages/PredictiveAnalytics/pages/Analytics/scrollTargets";
 import {
   RedeploymentRadarContainer,
   HeaderSection,
+  HeaderTopRow,
+  WorkforcePlannerLink,
   Title,
   Subtitle,
   TabsContainer,
@@ -48,7 +57,7 @@ import {
 
 import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 import Icon from "../../../../components/common/Icon";
-import Tooltip from "../../../../components/common/Tooltip";
+import LightTooltip from "../../../../pages/PredictiveAnalytics/components/LightTooltip";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 // Helper function to format date from YYYY-MM-DD to MM/DD/YYYY
@@ -79,6 +88,17 @@ const TABS = {
 };
 
 const RedeploymentRadarWidget = ({ data, config }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const handleWorkforcePlannerClick = () => {
+    navigate(
+      buildWorkforcePlanningUrl({
+        baseSearchParams: searchParams,
+        tableTab: WFP_TABLE_TABS.REDEPLOYMENT,
+        highlight: SCROLL_TARGETS.WORKFORCE_RECRUITER_TABLE,
+      })
+    );
+  };
   const [activeTab, setActiveTab] = useState(TABS.REDEPLOYMENT);
 
   // Parse and transform API data for Redeployment
@@ -201,17 +221,29 @@ const RedeploymentRadarWidget = ({ data, config }) => {
               <SectionContainer>
                 <RoleInfo>
                   <RoleLabel>Current Role</RoleLabel>
-                  <Tooltip text={getTooltipTitle(item.currentRole?.title)} position="bottom">
+                  <LightTooltip
+                    title={getTooltipTitle(item.currentRole?.title)}
+                    placement="bottom"
+                    arrow
+                  >
                     <RoleTitle>{item.currentRole?.title || "N/A"}</RoleTitle>
-                  </Tooltip>
+                  </LightTooltip>
                   <RoleMeta>
-                    <Tooltip text={getTooltipTitle(item.currentRole?.category)} position="bottom">
+                    <LightTooltip
+                      title={getTooltipTitle(item.currentRole?.category)}
+                      placement="bottom"
+                      arrow
+                    >
                       <RoleMetaText>{item.currentRole?.category || "N/A"}</RoleMetaText>
-                    </Tooltip>
+                    </LightTooltip>
                     <Separator />
-                    <Tooltip text={getTooltipTitle(item.currentRole?.client)} position="bottom">
+                    <LightTooltip
+                      title={getTooltipTitle(item.currentRole?.client)}
+                      placement="bottom"
+                      arrow
+                    >
                       <RoleMetaText>{item.currentRole?.client || "N/A"}</RoleMetaText>
-                    </Tooltip>
+                    </LightTooltip>
                   </RoleMeta>
                 </RoleInfo>
                 <RecruiterLabel>
@@ -229,38 +261,42 @@ const RedeploymentRadarWidget = ({ data, config }) => {
               <SectionContainer>
                 <RoleInfo>
                   <RoleLabel>Suggested Re-assignment</RoleLabel>
-                  <Tooltip
-                    text={getTooltipTitle(item.suggestedReassignment?.title)}
-                    position="bottom"
+                  <LightTooltip
+                    title={getTooltipTitle(item.suggestedReassignment?.title)}
+                    placement="bottom"
+                    arrow
                   >
                     <RoleTitle>{item.suggestedReassignment?.title || "N/A"}</RoleTitle>
-                  </Tooltip>
+                  </LightTooltip>
                   <RoleMeta>
-                    <Tooltip
-                      text={getTooltipTitle(item.suggestedReassignment?.category)}
-                      position="bottom"
+                    <LightTooltip
+                      title={getTooltipTitle(item.suggestedReassignment?.category)}
+                      placement="bottom"
+                      arrow
                     >
                       <RoleMetaText>{item.suggestedReassignment?.category || "N/A"}</RoleMetaText>
-                    </Tooltip>
+                    </LightTooltip>
                     <Separator />
-                    <Tooltip
-                      text={getTooltipTitle(item.suggestedReassignment?.client)}
-                      position="bottom"
+                    <LightTooltip
+                      title={getTooltipTitle(item.suggestedReassignment?.client)}
+                      placement="bottom"
+                      arrow
                     >
                       <RoleMetaText>{item.suggestedReassignment?.client || "N/A"}</RoleMetaText>
-                    </Tooltip>
+                    </LightTooltip>
                   </RoleMeta>
                 </RoleInfo>
                 <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
                   <RecruiterLabel>Reallocate to :</RecruiterLabel>
-                  <Tooltip
-                    text={getTooltipTitle(item.suggestedReassignment?.reallocateTo)}
-                    position="bottom"
+                  <LightTooltip
+                    title={getTooltipTitle(item.suggestedReassignment?.reallocateTo)}
+                    placement="bottom"
+                    arrow
                   >
                     <RecruiterInfo>
                       {item.suggestedReassignment?.reallocateTo || "N/A"}
                     </RecruiterInfo>
-                  </Tooltip>
+                  </LightTooltip>
                 </div>
               </SectionContainer>
             </CardDetails>
@@ -287,7 +323,7 @@ const RedeploymentRadarWidget = ({ data, config }) => {
           </NameColumn>
           <RightColumnsContainer>
             <CategoryColumn>
-              <HeaderColumnLabel>Job Category</HeaderColumnLabel>
+              <HeaderColumnLabel>Order Category</HeaderColumnLabel>
             </CategoryColumn>
             <DateColumn>
               <HeaderColumnLabel>End Date</HeaderColumnLabel>
@@ -307,9 +343,9 @@ const RedeploymentRadarWidget = ({ data, config }) => {
               </NameColumn>
               <RightColumnsContainer>
                 <CategoryColumn>
-                  <Tooltip text={getTooltipTitle(item.jobCategory)} position="bottom">
+                  <LightTooltip title={getTooltipTitle(item.jobCategory)} placement="top" arrow>
                     <ColumnValueCategory>{item.jobCategory}</ColumnValueCategory>
-                  </Tooltip>
+                  </LightTooltip>
                 </CategoryColumn>
                 <DateColumn>
                   <ColumnValue>{item.endDate}</ColumnValue>
@@ -343,7 +379,13 @@ const RedeploymentRadarWidget = ({ data, config }) => {
   return (
     <RedeploymentRadarContainer>
       <HeaderSection>
-        <Title>Redeployment Radar & Assignment End</Title>
+        <HeaderTopRow>
+          <Title>Redeployment Radar & Assignment End</Title>
+          <WorkforcePlannerLink onClick={handleWorkforcePlannerClick}>
+            Workforce planner
+            <ArrowRight size={14} />
+          </WorkforcePlannerLink>
+        </HeaderTopRow>
         <Subtitle>
           Upcoming assignment completions and redeployment opportunities in the next 30 days
         </Subtitle>

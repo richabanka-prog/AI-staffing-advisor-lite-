@@ -2,22 +2,12 @@ import { useState, useMemo, useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { isAfter, isSameDay, startOfMonth, subMonths } from "date-fns";
 
-import {
-  OverviewContainer,
-  Row,
-  FirstRow,
-  Col0,
-  Col1,
-  ContentContainer,
-  EmptyContainer,
-} from "./styles";
+import { OverviewContainer, ContentContainer } from "./styles";
 
-import WidgetLoader from "../../../../components/common/WidgetLoader";
-import WidgetSkeleton from "../../../../components/common/WidgetSkeleton";
-import Loader from "../../../../components/common/Loader";
 import TALeadView from "./views/TALeadView";
 import RecruiterView from "./views/RecruiterView";
 import ManagerView from "./views/ManagerView";
+import PALoadingSkeleton from "../../components/PALoadingSkeleton";
 
 import { buildPayload, getLocalFilters, getOrderedWidgets } from "./helpers";
 import { RECRUITER_CAPACITY_CONFIG_MAP } from "./apiBuilders/RecruiterCapacity";
@@ -34,7 +24,13 @@ import { getItemFromLocalStorage } from "../../../../helpers/localStorageHelpers
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../api/common";
 import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
-const Overview = ({ onDetailedInsights, onFilterChange, selectedPersonaType, selectedPersona }) => {
+const Overview = ({
+  onDetailedInsights,
+  onFilterChange,
+  selectedPersonaType,
+  selectedPersona,
+  recruiters = [],
+}) => {
   const { hierarchy, products, dashboards, weekStart } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
@@ -95,7 +91,11 @@ const Overview = ({ onDetailedInsights, onFilterChange, selectedPersonaType, sel
     };
   }, [globalFilters, localFilters, weekStart, selectedPersona]);
 
-  const isLoading = !products?.length || !hierarchy;
+  // Include the dashboard widget-LIST fetch: without it the TA Lead branch of renderView()
+  // falls through to `return null` while the list is in flight (widgets === []), producing a
+  // blank body before the per-widget skeletons can lay out. Only the LIST call belongs here —
+  // never the per-widget useFetchWidgetsData state, or the grid would never render.
+  const isLoading = !products?.length || !hierarchy || isWidgetsForDashboardLoading;
 
   const widgets = useMemo(() => {
     if (!widgetList?.length) return [];
@@ -118,7 +118,19 @@ const Overview = ({ onDetailedInsights, onFilterChange, selectedPersonaType, sel
     //   widgetList.push(recruiterCapacityWidget)
     // }
 
-    const widgetMap = getOrderedWidgets(widgetList);
+    // Defensive filter — `predictive_analytics_manager_overview` is a Manager-only widget;
+    // even if BE accidentally ships it in `overview[]`, it shouldn't render in TA Lead.
+    // Note: `predictive_analytics_orders_overview` is now rendered by TA Lead too (in the
+    // V3 first-row carousel), so we no longer exclude it.
+    const TA_LEAD_EXCLUDED_PREFIXES = ["predictive_analytics_manager_overview"];
+    const filteredWidgetList = widgetList.filter(
+      (w) =>
+        !TA_LEAD_EXCLUDED_PREFIXES.some(
+          (id) => w.widgetId === id || w.widgetId?.startsWith(id + "_")
+        )
+    );
+
+    const widgetMap = getOrderedWidgets(filteredWidgetList);
     return widgetMap;
   }, [JSON.stringify(widgetList), selectedPersonaType]);
 
@@ -160,15 +172,29 @@ const Overview = ({ onDetailedInsights, onFilterChange, selectedPersonaType, sel
     return widgetData;
   }, [apiResponse, widgets]);
 
+  // Cleared filters (value null/undefined/"") must be REMOVED from localFilters,
+  // not stored as `field: null`. A lingering null gets spread into every Overview
+  // widget payload via combinedFilters (e.g. selecting "All recruiters" in the
+  // Hiring Funnel) and fragments the React Query cache. Deleting the key keeps
+  // the filter out of the payload entirely.
+  const applyFilterEntry = (lf, field, value) => {
+    const base = lf || {};
+    if (value === null || value === undefined || value === "") {
+      if (!(field in base)) return base;
+      const next = { ...base };
+      delete next[field];
+      return next;
+    }
+    return { ...base, [field]: value };
+  };
+
   const handleFilterChange = (filters) => {
     if (Array.isArray(filters)) {
-      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {});
-      setLocalFilters((lf) => ({ ...lf, ...final }));
+      setLocalFilters((lf) =>
+        filters.reduce((acc, { field, value }) => applyFilterEntry(acc, field, value), lf || {})
+      );
     } else {
-      setLocalFilters((lf) => ({
-        ...lf,
-        [filters.field]: filters.value,
-      }));
+      setLocalFilters((lf) => applyFilterEntry(lf, filters.field, filters.value));
     }
   };
 
@@ -178,24 +204,20 @@ const Overview = ({ onDetailedInsights, onFilterChange, selectedPersonaType, sel
     }
   }, [JSON.stringify(widgets)]);
 
+  // Persona-change filter reset is handled by remounting this whole subtree via a `key` on
+  // <Overview> in PredictiveAnalytics/index.jsx — a fresh mount gives default localFilters, so no
+  // stale persona-scoped filter survives. (Replaces the former useResetFiltersOnPersonaChange hook.)
+
   useEffect(() => {
     Mixpanel.trackEvent("PA Overview Page Opened");
   }, []);
 
-  const Load = (flex = "1", key, styles = {}) => (
-    <LoadingContainer style={{ flex, ...styles }} key={key}>
-      <WidgetLoader />
-    </LoadingContainer>
-  );
-
   const renderView = () => {
-    // Show loader while data is loading
+    // Skeleton grid while global data OR the dashboard widget-list is still loading. Mirrors the
+    // persona's real layout and reuses the same WidgetLoader shimmer the widgets show during their
+    // data fetch, so the transition list-loading -> per-widget-loading is a seamless continuation.
     if (isLoading) {
-      return (
-        <EmptyContainer>
-          <Loader size="medium" />
-        </EmptyContainer>
-      );
+      return <PALoadingSkeleton variant={selectedPersonaType} />;
     }
 
     // Render based on selected persona type
@@ -207,7 +229,11 @@ const Overview = ({ onDetailedInsights, onFilterChange, selectedPersonaType, sel
 
     if (selectedPersonaType === "manager") {
       return (
-        <ManagerView selectedPersona={selectedPersona} onDetailedInsights={onDetailedInsights} />
+        <ManagerView
+          selectedPersona={selectedPersona}
+          onDetailedInsights={onDetailedInsights}
+          recruiters={recruiters}
+        />
       );
     }
 

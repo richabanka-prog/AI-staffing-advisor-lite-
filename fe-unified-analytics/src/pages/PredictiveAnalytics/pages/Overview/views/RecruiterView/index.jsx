@@ -13,10 +13,49 @@ import { parseDateToCurrentTimezone } from "../../../../../../utils/dateHelpers"
 import { useFetchPredictiveAnalyticsSuggestionsV2 } from "../../../../../../api/predictiveAnalytics";
 import WidgetLoader from "../../../../../../components/common/WidgetLoader";
 
-import { buildPayload, getOrderedWidgets } from "../../helpers";
+import { buildPayload, getOrderedWidgets, WIDGETS_CONFIG_MAP } from "../../helpers";
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../../../api/common";
 import { RECRUITER_QUICK_INSIGHTS_CONFIG_MAP } from "../../apiBuilders/RecruiterBuilder/RecruiterQuickInsights";
 import { getDashboardIdForProduct } from "../../../../../../utils/helpers";
+
+import RecruiterV3FirstRow from "./components/v3/V3FirstRow";
+
+// V3 widget identifiers consumed by the RecruiterV3FirstRow carousel.
+const V3_FIRST_ROW_IDS = [
+  "predictive_analytics_orders_overview",
+  "predictive_analytics_time_n_probability_trend",
+  "predictive_analytics_recruiter_overview",
+];
+
+// Bottom-row standalone widget (revamped from the old Recruiter Orders Overview).
+const PRIMARY_OVERVIEW_ID = "predictive_analytics_recruiter_primary_overview";
+
+// Old widgets the v3 layout replaces — must be excluded from the regular grid.
+const REPLACED_LEGACY_WIDGET_IDS = [
+  "predictive_analytics_recruiter_orders_overview",
+  "predictive_analytics_recruiter_performance_overview",
+];
+
+// Widgets owned by v3 (rendered explicitly, not via the grid map).
+const V3_OWNED_IDS = [...V3_FIRST_ROW_IDS, PRIMARY_OVERVIEW_ID];
+
+const matchesId = (widgetId, baseId) => {
+  if (!widgetId) return false;
+  return widgetId === baseId || widgetId.startsWith(baseId + "_");
+};
+
+// Disambiguate when multiple base IDs share a stem (e.g. `_recruiter_overview` is a prefix of
+// `_recruiter_orders_overview`). Match the longest base ID first.
+const PRIORITIZED_BASE_IDS = [...V3_OWNED_IDS, ...REPLACED_LEGACY_WIDGET_IDS].sort(
+  (a, b) => b.length - a.length
+);
+
+const widgetIdToBase = (widgetId) =>
+  PRIORITIZED_BASE_IDS.find((baseId) => matchesId(widgetId, baseId));
+
+const isV3OwnedWidget = (widgetId) => V3_OWNED_IDS.includes(widgetIdToBase(widgetId));
+const isReplacedLegacyWidget = (widgetId) =>
+  REPLACED_LEGACY_WIDGET_IDS.includes(widgetIdToBase(widgetId));
 
 const RecruiterViewContainer = styled.div`
   display: flex;
@@ -70,6 +109,10 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
   );
 
   const [localFilters, setLocalFilters] = useState(null);
+
+  // A persona change (incl. Recruiter 1 -> Recruiter 2) remounts this view via the `key` on
+  // <Overview> (PredictiveAnalytics/index.jsx), so localFilters restarts at null and no stale
+  // widget-level dropdown selection can ride into the new recruiter's payload. No reset hook needed.
 
   const {
     data: { data: { recruiterDashboard = [] } = {} } = {},
@@ -151,13 +194,39 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
       )?.widgetId,
     }
   );
+  // V3 widgets owned by RecruiterV3FirstRow + the standalone Primary Overview row —
+  // pulled out of the main grid so they don't double-render. They still need to be in
+  // widgetsForApi (below) so React Query fetches their data.
+  const v3RowWidgets = useMemo(() => {
+    const widgetList = recruiterDashboard || [];
+    return V3_FIRST_ROW_IDS.map((baseId) => {
+      const existing = widgetList.find((w) => matchesId(w.widgetId, baseId));
+      if (!existing) return null;
+      const config = WIDGETS_CONFIG_MAP[baseId];
+      if (!config) return null;
+      return { ...existing, ...config, widgetId: existing.widgetId };
+    }).filter(Boolean);
+  }, [recruiterDashboard]);
+
+  const primaryOverviewWidget = useMemo(() => {
+    const widgetList = recruiterDashboard || [];
+    const existing = widgetList.find((w) => matchesId(w.widgetId, PRIMARY_OVERVIEW_ID));
+    if (!existing) return null;
+    const config = WIDGETS_CONFIG_MAP[PRIMARY_OVERVIEW_ID];
+    if (!config) return null;
+    return { ...existing, ...config, widgetId: existing.widgetId };
+  }, [recruiterDashboard]);
+
   // Get widgets dynamically from apiDashboards
   const widgets = useMemo(() => {
     const widgetList = recruiterDashboard || [];
-    // Filter out data-only widgets (row < 0) and hiring funnel from row 3
+    // Filter out data-only widgets (row < 0), v3-owned widgets (rendered explicitly above),
+    // and legacy widgets that v3 replaces (Recruiter Orders Overview / Performance Overview).
     const renderableWidgets = widgetList.filter(
       (widget) =>
         widget.widgetPosition?.row >= 0 &&
+        !isV3OwnedWidget(widget.widgetId) &&
+        !isReplacedLegacyWidget(widget.widgetId) &&
         !(
           widget.widgetId?.startsWith("predictive_analytics_recruiter_hiring_funnel") &&
           widget.widgetPosition?.row === 3
@@ -271,8 +340,16 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
   }, [widgets]);
 
   const allWidgetsFlat = useMemo(() => {
-    return widgets?.flatMap((row) => row) || [];
-  }, [widgets]);
+    const grid = widgets?.flatMap((row) => row) || [];
+    // Append v3 widgets + primary overview so React Query fetches their data.
+    const extras = [...v3RowWidgets, primaryOverviewWidget].filter(Boolean);
+    extras.forEach((w) => {
+      if (!grid.find((existing) => existing.widgetId === w.widgetId)) {
+        grid.push(w);
+      }
+    });
+    return grid;
+  }, [widgets, v3RowWidgets, primaryOverviewWidget]);
 
   const apiResponse = useFetchWidgetsData(
     buildPayload({
@@ -335,6 +412,20 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
   // Dynamically render widgets by row
   return (
     <RecruiterViewContainer>
+      <RecruiterV3FirstRow
+        widgetDataMap={widgetDataMap}
+        loaders={loaders}
+        filters={combinedFilters}
+        onFilterChange={handleFilterChange}
+      />
+      {primaryOverviewWidget && !loaders[primaryOverviewWidget.widgetId] && (
+        <Row>
+          <primaryOverviewWidget.Component
+            data={widgetDataMap[primaryOverviewWidget.widgetId]}
+            config={configs[primaryOverviewWidget.widgetId]}
+          />
+        </Row>
+      )}
       {widgets.map((row, rowIndex) => {
         const renderableRow = row.filter((w) => w.Component);
         if (!renderableRow.length) return null;
@@ -353,10 +444,8 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
               }
 
               // Render widget component dynamically
-              // Set fixed height of 700px for hiring funnel widget
-              const isHiringFunnel = widget.widgetId?.includes("hiring_funnel");
               const isQuickInsights = widget.widgetId?.includes("quick_insights");
-              const fixedHeight = isHiringFunnel ? 700 : null;
+              const fixedHeight = null;
 
               const isAllOrdersWidget = widget.widgetId?.startsWith(
                 "predictive_analytics_recruiter_order_details"

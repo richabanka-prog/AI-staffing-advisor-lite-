@@ -52,7 +52,7 @@ import {
 import Loader from "../../../../components/common/Loader";
 import WidgetLoader from "../../../../components/common/WidgetLoader";
 import Mixpanel from "../../../../services/MixPanel";
-import { Box, Button, Collapse, Divider, Skeleton, Tooltip, Typography } from "@mui/material";
+import { Box, Button, Collapse, Divider, Skeleton, Typography } from "@mui/material";
 import {
   FocusAreaItem,
   FocusAreasList,
@@ -71,7 +71,7 @@ import EmptyStateWithSVG from "../../components/EmptyStateWithSVG";
 import PredictedImpactIcon from "../../components/PredictedImpactIcon";
 import LightTooltip from "../../components/LightTooltip";
 import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../api/common";
-import { useFetchPredictiveAnalyticsSuggestionsV2 } from "../../../../api/predictiveAnalytics";
+import useFilterValueCatalog from "../../hooks/useFilterValueCatalog";
 import { getDashboardIdForProduct } from "../../../../utils/helpers";
 import WhyHappenedSection from "./WhyHappened";
 import Chart from "../../../../components/common/Chart";
@@ -180,14 +180,7 @@ const DetailedInsights = ({
   );
 
   const {
-    data: {
-      data: {
-        main: mainWidgets = [],
-        nestedDashboard: widgetList = [],
-        managerDashboard = [],
-        recruiterDashboard = [],
-      } = {},
-    } = {},
+    data: { data: { nestedDashboard: widgetList = [], recruiterDashboard = [] } = {} } = {},
     isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
@@ -198,39 +191,17 @@ const DetailedInsights = ({
     }),
   });
 
-  const filterCatalogWidgetId = useMemo(() => {
-    const allWidgets = [...mainWidgets, ...managerDashboard, ...recruiterDashboard];
-    return allWidgets?.find((w) =>
-      w.widgetId?.startsWith("predictive_analytics_filter_value_catalog")
-    )?.widgetId;
-  }, [mainWidgets, managerDashboard, recruiterDashboard]);
-
-  const filterCatalogPayload = useMemo(() => {
-    if (!filterCatalogWidgetId || !globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return null;
-    return {
-      filters: {
-        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
-        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
-      },
-    };
-  }, [filterCatalogWidgetId, globalFilters]);
-
-  const { data: { data: filterCatalog = {} } = {} } = useFetchPredictiveAnalyticsSuggestionsV2(
-    filterCatalogPayload,
-    { widgetId: filterCatalogWidgetId }
-  );
+  // Shared PERSONA-SCOPED filter_value_catalog (one fetch per persona, cached across tabs, refetches
+  // on persona change). Its internal widget-list fetch dedupes with this view's via React Query.
+  const { filterCatalog, parseCatalogValues } = useFilterValueCatalog({
+    selectedPersonaType: personaType,
+    selectedPersona,
+  });
 
   const insightsIssueOptions = useMemo(() => {
-    const raw = filterCatalog?.data?.[0]?.insights_table_issues;
-    if (!raw) return [];
-    try {
-      const issues = typeof raw === "string" ? JSON.parse(raw) : raw;
-      if (!Array.isArray(issues)) return [];
-      return issues.map((str) => ({ key: str, label: str }));
-    } catch {
-      return [];
-    }
+    const issues = parseCatalogValues("insights_table_issues");
+    return issues.map((str) => ({ key: str, label: str }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filterCatalog]);
 
   const tablePayload = isNoInsight
@@ -1427,24 +1398,7 @@ const DetailedInsights = ({
                           <Typography variant="body1Regular" color="text.main">
                             {assignedRecruiter.email.toLowerCase()}
                           </Typography>
-                          <Tooltip
-                            title={isEmailCopied ? "Copied!" : "Copy email"}
-                            arrow
-                            componentsProps={{
-                              tooltip: {
-                                sx: {
-                                  backgroundColor: "#FFFFFF",
-                                  color: "text.main",
-                                  border: "1px solid #E2E8F0",
-                                  fontSize: "12px",
-                                  "& .MuiTooltip-arrow": {
-                                    color: "#FFFFFF",
-                                    "&::before": { border: "1px solid #E2E8F0" },
-                                  },
-                                },
-                              },
-                            }}
-                          >
+                          <LightTooltip title={isEmailCopied ? "Copied!" : "Copy email"} arrow>
                             <Box
                               component="span"
                               sx={{
@@ -1462,7 +1416,7 @@ const DetailedInsights = ({
                             >
                               <Icon name="copy" style={{ fontSize: 14 }} />
                             </Box>
-                          </Tooltip>
+                          </LightTooltip>
                         </Box>
                       )}
                     </Box>
@@ -1660,24 +1614,7 @@ const DetailedInsights = ({
                         <Typography variant="body1Regular" color="text.main">
                           {assignedRecruiter.email.toLowerCase()}
                         </Typography>
-                        <Tooltip
-                          title={isEmailCopied ? "Copied!" : "Copy email"}
-                          arrow
-                          componentsProps={{
-                            tooltip: {
-                              sx: {
-                                backgroundColor: "#FFFFFF",
-                                color: "text.main",
-                                border: "1px solid #E2E8F0",
-                                fontSize: "12px",
-                                "& .MuiTooltip-arrow": {
-                                  color: "#FFFFFF",
-                                  "&::before": { border: "1px solid #E2E8F0" },
-                                },
-                              },
-                            },
-                          }}
-                        >
+                        <LightTooltip title={isEmailCopied ? "Copied!" : "Copy email"} arrow>
                           <Box
                             component="span"
                             sx={{
@@ -1695,7 +1632,7 @@ const DetailedInsights = ({
                           >
                             <Icon name="copy" style={{ fontSize: 14 }} />
                           </Box>
-                        </Tooltip>
+                        </LightTooltip>
                       </Box>
                     )}
                   </Box>

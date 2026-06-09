@@ -96,8 +96,8 @@ export const FILL_PROBABILITY_LABEL_MAP = {
     color: "#F85555",
     bgColor: "#FFF2F4",
   },
-  Doubful: {
-    label: "Doubful",
+  Doubtful: {
+    label: "Doubtful",
     color: "#D32F2F",
     bgColor: "#FFEBEE",
   },

@@ -1,40 +1,85 @@
 import React, { useMemo, useState, useEffect, useRef } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { buildWorkforcePlanningUrl } from "../../../../pages/PredictiveAnalytics/pages/Overview/redirectHelpers";
+
 import Dropdown from "../../../../components/common/Dropdown";
 import DropdownWithSearch from "../../../../components/common/DropdownWithSearch";
-import HiringFunnelWidget from "../../analytics/HiringFunnel";
+import Checkbox from "../../../../components/common/Checkbox";
+import Chart from "../../../../components/common/Chart";
+import Icon from "../../../../components/common/Icon";
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
+import { constructStats, constructChart } from "../../detailedInsights/OrderFunnelAnalysis/helpers";
+
 import {
   WrapperContainer,
   HeaderSection,
   HeaderLeft,
   HeaderTitle,
+  HeaderRight,
+  WorkforcePlannerLink,
+  Subtitle,
+  Body,
+  StatsContainer,
+  Stats,
+  StatTitle,
+  ValueContainer,
+  Value,
+  DropContainer,
+  Drop,
+  ChartContainer,
+  LegendRow,
+  LegendItem,
+  LegendSwatch,
   CUSTOM_OPTIONS_CONTAINER_STYLE,
 } from "./styles";
-import Checkbox from "../../../../components/common/Checkbox";
 
 // Base options for recruiter view
 const RECRUITER_GROUP_BY_OPTIONS = [
   { id: "client", value: "Client" },
   { id: "costCenter", value: "Cost Center" },
-  { id: "jobCategory", value: "Job Category" },
-  { id: "jobType", value: "Job Type" },
+  { id: "jobCategory", value: "Order Category" },
+  { id: "jobType", value: "Order Type" },
   { id: "region", value: "Region" },
   { id: "branch", value: "Branch" },
+  { id: "orderPurpose", value: "Order Purpose" },
 ];
 
 // Options for manager view (Recruiter first)
 const MANAGER_GROUP_BY_OPTIONS = [
   { id: "recruiter", value: "Recruiter" },
   { id: "costCenter", value: "Cost Center" },
-  { id: "jobCategory", value: "Job Category" },
-  { id: "jobType", value: "Job Type" },
+  { id: "jobCategory", value: "Order Category" },
+  { id: "jobType", value: "Order Type" },
   { id: "region", value: "Region" },
   { id: "branch", value: "Branch" },
+  { id: "orderPurpose", value: "Order Purpose" },
+];
+
+// Static options for the Order Purpose groupBy — not driven by suggestions.
+const ORDER_PURPOSE_STATIC_OPTIONS = [
+  { id: "all_orderPurpose", value: "All Orders", isAllOption: true },
+  { id: "orderPurpose_sourcing", value: "Sourcing" },
+  { id: "orderPurpose_hiring", value: "Hiring" },
 ];
 
 // Use the same chart construction as analytics - no modifications needed
 // The chart will show labels on left, bars in middle, and stats on right
 
-const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, suggestions }) => {
+const HiringFunnelWrapper = ({
+  data,
+  config,
+  filters,
+  widgetId,
+  onFilterChange,
+  suggestions,
+  recruiters = [],
+}) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const handleWorkforcePlannerClick = () => {
+    navigate(buildWorkforcePlanningUrl({ baseSearchParams: searchParams }));
+  };
   // State for Show Backfill checkbox
   const [showBackfill, setShowBackfill] = useState(true);
 
@@ -86,13 +131,17 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
 
   // Map groupBy to filter keys for API payload
   const filterKeyMap = {
-    recruiter: "recruiterId",
+    // Funnel-scoped key (NOT the shared `recruiterId`): selecting a recruiter in the
+    // funnel's secondary dropdown must only refetch the hiring-funnel widget, not the
+    // shared Orders Overview / Time & Probability widgets which also read `recruiterId`.
+    recruiter: "hiringFunnelRecruiterId",
     client: "client",
     costCenter: "costCenter",
     jobCategory: "jobCategory",
     jobType: "jobType",
     region: "region",
     branch: "branch", // Using branch as the key
+    orderPurpose: "orderPurpose",
   };
 
   // Get "All [option]" label
@@ -101,18 +150,24 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
     const labelMap = {
       Client: "All clients",
       "Cost Center": "All cost centers",
-      "Job Category": "All job categories",
-      "Job Type": "All job types",
+      "Order Category": "All order categories",
+      "Order Type": "All order types",
       Region: "All regions",
       Branch: "All branches",
       Recruiter: "All recruiters",
+      "Order Purpose": "All Orders",
     };
     return labelMap[groupByValue] || `All ${groupByValue.toLowerCase()}s`;
   };
 
   // Extract second dropdown options from suggestions (all available values, not just from hiring funnel data)
   const secondDropdownOptions = useMemo(() => {
-    if (!suggestions || !groupBy?.id) return [];
+    if (!groupBy?.id) return [];
+
+    // Order Purpose is static — not from suggestions.
+    if (groupBy.id === "orderPurpose") return ORDER_PURPOSE_STATIC_OPTIONS;
+
+    if (!suggestions) return [];
 
     // Map groupBy keys to suggestions keys
     const suggestionsKeyMap = {
@@ -126,23 +181,53 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
     };
 
     const suggestionsKey = suggestionsKeyMap[groupBy.id];
-    if (!suggestionsKey || !suggestions[suggestionsKey]) return [];
-    // Get all options from suggestions (all available values, not just from hiring funnel data)
-    const options = [...new Set(JSON.parse(suggestions[suggestionsKey]))]
+
+    // Build the raw value list from the filter-value catalog. For the recruiter
+    // groupBy the catalog ships recruiter EMAILS — we keep the email as the option
+    // VALUE (sent to the API + used for matching) but DISPLAY the recruiter name by
+    // mapping email→name from the persona-provided `recruiters` list. Falls back to
+    // the recruiters list itself when the manager-scoped catalog omits the values.
+    let rawValues = [];
+    if (suggestionsKey && suggestions[suggestionsKey]) {
+      rawValues = JSON.parse(suggestions[suggestionsKey]);
+    } else if (groupBy.id === "recruiter" && recruiters?.length) {
+      rawValues = recruiters.map((r) => r?.email).filter(Boolean);
+    }
+
+    if (!rawValues.length) return [];
+
+    // email → name lookup for the recruiter groupBy (case-insensitive on email).
+    const recruiterNameByEmail =
+      groupBy.id === "recruiter"
+        ? (recruiters || []).reduce((acc, r) => {
+            if (r?.email) acc[String(r.email).toLowerCase()] = r.name || r.email;
+            return acc;
+          }, {})
+        : {};
+
+    // Each option keeps `value` (the catalog value — recruiter email for recruiter)
+    // for send/match, plus a `label` used purely for display (recruiter name, else
+    // the value itself for non-recruiter dimensions).
+    const options = [...new Set(rawValues)]
       .filter(Boolean) // Remove null/undefined/empty
       .sort()
       .map((value, index) => ({
         id: `${groupBy.id}_${index}_${value}`,
-        value: value,
+        value,
+        label:
+          groupBy.id === "recruiter"
+            ? recruiterNameByEmail[String(value).toLowerCase()] || value
+            : value,
       }));
     // Add "All [option]" as the first option
     const allOption = {
       id: `all_${groupBy.id}`,
       value: getAllOptionLabel(groupBy.value),
+      label: getAllOptionLabel(groupBy.value),
       isAllOption: true,
     };
     return [allOption, ...options];
-  }, [suggestions, groupBy.id, groupBy.value]);
+  }, [suggestions, groupBy.id, groupBy.value, recruiters]);
 
   // Helper function to find matching option - client uses id, others use value
   const findMatchingOption = (options, filterKey, filterValue) => {
@@ -151,6 +236,10 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
     if (filterKey === "client") {
       // For client filter, we store id so match against id
       return options.find((opt) => opt.id === filterValue);
+    } else if (filterKey === "orderPurpose") {
+      // BE values are lowercase ("hiring"/"sourcing"); options are title-case.
+      const lc = String(filterValue).toLowerCase();
+      return options.find((opt) => String(opt.value).toLowerCase() === lc);
     } else {
       // For other filters, we store value so match against value
       return options.find((opt) => opt.value === filterValue);
@@ -336,6 +425,9 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
     let newFilterValue = null;
     if (filterKey === "client") {
       newFilterValue = option?.isAllOption ? null : option?.id || null;
+    } else if (filterKey === "orderPurpose") {
+      // BE expects lowercase "hiring" / "sourcing"; "All Orders" clears the filter.
+      newFilterValue = option?.isAllOption ? null : String(option?.value || "").toLowerCase();
     } else {
       newFilterValue = option?.isAllOption ? null : option?.value || null;
     }
@@ -351,6 +443,52 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
       onFilterChange({ field: filterKey, value: newFilterValue || null });
     }
   };
+
+  // ==== Adapt config + transformed data for the horizontal areaspline funnel ==========
+  // Manager/Recruiter funnel APIs use different keys than detailedInsights' OrderFunnelAnalysis,
+  // so we map them here so the horizontal chart helpers can consume our data shape.
+  const horizontalFunnelConfig = useMemo(
+    () => ({
+      labelKey: config?.titleKey || "Funnel Stage",
+      valueKey: config?.statKey || "Original Values",
+      dropKey: config?.dropKey || "Original Drop From Prev State",
+      // Only enable the second series ("Total Values") when "Show missed events" is on.
+      totalValueKey: showBackfill ? config?.backfillStatKey || "Total Values" : null,
+    }),
+    [config, showBackfill]
+  );
+
+  const sortedFunnelData = useMemo(() => {
+    if (!transformedData?.length) return [];
+    return [...transformedData]
+      .filter((row) => row["Funnel Stage"] !== "Withdrawn")
+      .sort((a, b) => (a["Sort By"] ?? 0) - (b["Sort By"] ?? 0));
+  }, [transformedData]);
+
+  const stats = useMemo(
+    () =>
+      sortedFunnelData?.length && horizontalFunnelConfig
+        ? constructStats({ data: sortedFunnelData, config: horizontalFunnelConfig })
+        : [],
+    [sortedFunnelData, horizontalFunnelConfig]
+  );
+
+  const [chartWidth, setChartWidth] = useState(0);
+  const chartOptions = useMemo(
+    () =>
+      sortedFunnelData?.length && horizontalFunnelConfig
+        ? constructChart({
+            data: sortedFunnelData,
+            config: horizontalFunnelConfig,
+            onLoad: setChartWidth,
+            showMissedEvents: showBackfill,
+          })
+        : null,
+    [sortedFunnelData, horizontalFunnelConfig, showBackfill]
+  );
+
+  const statWidth = stats?.length ? chartWidth / stats.length : 0;
+  const isFunnelEmpty = !sortedFunnelData?.length || !chartOptions;
 
   return (
     <WrapperContainer>
@@ -380,19 +518,21 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
             }}
             customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
           />
-          {/* Second dropdown - always show */}
+          {/* Second dropdown - always show. valueKey="label" so it DISPLAYS + searches
+              by the recruiter name (mapped from email); each option still carries
+              `value` (the email) which handleSecondFilterChange sends to the API. */}
           <DropdownWithSearch
             idKey="id"
-            valueKey="value"
+            valueKey="label"
             options={
               secondDropdownOptions?.length > 0
                 ? secondDropdownOptions
-                : [{ id: "no-options", value: "No options" }]
+                : [{ id: "no-options", value: "No options", label: "No options" }]
             }
             selected={
               secondFilter ||
               (secondDropdownOptions?.length === 0
-                ? { id: "no-options", value: "No options" }
+                ? { id: "no-options", value: "No options", label: "No options" }
                 : null)
             }
             onChange={handleSecondFilterChange}
@@ -422,7 +562,7 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
             }}
           />
         </HeaderLeft>
-        <div>
+        <HeaderRight>
           <Checkbox
             id="showBackfill"
             label="Show missed events"
@@ -430,17 +570,60 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
             name="showBackfill"
             onChange={(e) => setShowBackfill(e.target.checked)}
           />
-        </div>
+          <WorkforcePlannerLink onClick={handleWorkforcePlannerClick}>
+            Workforce planner <ArrowRight size={14} strokeWidth={2} />
+          </WorkforcePlannerLink>
+        </HeaderRight>
       </HeaderSection>
-      <HiringFunnelWidget
-        data={transformedData}
-        config={config}
-        filters={filters}
-        onFilterChange={onFilterChange}
-        hideDrops={true}
-        hideHeader={true}
-        showBackfill={showBackfill}
-      />
+
+      <Subtitle>
+        The funnel shows the cumulative performance at each stage for the full lifecycle of your
+        orders.
+      </Subtitle>
+
+      <Body>
+        {stats?.length > 0 && (
+          <StatsContainer style={{ width: chartWidth ? `${chartWidth}px` : "100%" }}>
+            {stats.map((stat) => (
+              <Stats key={stat.title} style={{ width: statWidth ? `${statWidth}px` : undefined }}>
+                <StatTitle title={stat.title}>{stat.title}</StatTitle>
+                <ValueContainer>
+                  <Value>{stat.value}</Value>
+                  {stat.drop != null && (
+                    <DropContainer>
+                      <Icon name="redDown" />
+                      <Drop>{stat.drop}</Drop>
+                    </DropContainer>
+                  )}
+                </ValueContainer>
+              </Stats>
+            ))}
+          </StatsContainer>
+        )}
+
+        {chartOptions && (
+          <ChartContainer>
+            <Chart options={chartOptions} />
+          </ChartContainer>
+        )}
+
+        {isFunnelEmpty && <EmptyStateWithSVG />}
+      </Body>
+
+      {!isFunnelEmpty && (
+        <LegendRow>
+          <LegendItem>
+            <LegendSwatch $color="#525DC2" />
+            Original
+          </LegendItem>
+          {showBackfill && (
+            <LegendItem>
+              <LegendSwatch $color="#D9D9D9" />
+              Missed events
+            </LegendItem>
+          )}
+        </LegendRow>
+      )}
     </WrapperContainer>
   );
 };

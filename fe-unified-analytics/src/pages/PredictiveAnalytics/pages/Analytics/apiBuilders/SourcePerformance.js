@@ -1,10 +1,19 @@
 import SourcePerformance from "../../../../../widgets/PredictiveAnalytics/analytics/SourcePerformance";
 import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { ORDERS_LOCAL_DIMENSION_FILTERS } from "./ordersLocalFilters";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "sourceAndFunnelSourceType", localKey: "sourceType" },
   { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+  { globalKey: "managerId", localKey: "managerId" },
+  { globalKey: "recruiterId", localKey: "recruiterId" },
+  { globalKey: "riskGroupLabel", localKey: "riskGroupLabel" },
+  { globalKey: "fillProbabilityLabel", localKey: "fillProbabilityLabel" },
+  { globalKey: "timeToFillLabel", localKey: "timeToFillLabel" },
+  { globalKey: "orderPurpose", localKey: "orderPurpose" },
+  // Location / Source / Order-detail "+ Add filters" chips (Leadership had these as no-op chips).
+  ...ORDERS_LOCAL_DIMENSION_FILTERS,
 ];
 
 const WIDGET_IDENTIFIER = "predictive_analytics_source_performance";

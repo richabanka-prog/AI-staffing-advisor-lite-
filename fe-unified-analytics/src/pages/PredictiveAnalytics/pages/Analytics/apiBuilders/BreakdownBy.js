@@ -1,11 +1,20 @@
 import BreakdownBy from "../../../../../widgets/PredictiveAnalytics/analytics/BreakdownBy";
 import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { ORDERS_LOCAL_DIMENSION_FILTERS } from "./ordersLocalFilters";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "breakdownByDimension", localKey: "breakdownParam" },
   { globalKey: "breakdownByMetric", localKey: "breakdownValueParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+  { globalKey: "managerId", localKey: "managerId" },
+  { globalKey: "recruiterId", localKey: "recruiterId" },
+  { globalKey: "riskGroupLabel", localKey: "riskGroupLabel" },
+  { globalKey: "fillProbabilityLabel", localKey: "fillProbabilityLabel" },
+  { globalKey: "timeToFillLabel", localKey: "timeToFillLabel" },
+  { globalKey: "orderPurpose", localKey: "orderPurpose" },
+  // Location / Source / Order-detail "+ Add filters" chips (Leadership had these as no-op chips).
+  ...ORDERS_LOCAL_DIMENSION_FILTERS,
 ];
 
 const WIDGET_IDENTIFIER = "predictive_analytics_breakdown_by";
@@ -104,15 +113,15 @@ export const CONFIG = {
     },
     {
       key: "job^_type",
-      display: "Job type",
+      display: "Order Type",
       column: "Job type",
-      placeholder: "Search job types",
+      placeholder: "Search order types",
     },
     {
       key: "job^_category",
-      display: "Job category",
+      display: "Order Category",
       column: "Job category",
-      placeholder: "Search job categories",
+      placeholder: "Search order categories",
     },
   ],
   metricOptions: [
