@@ -28,6 +28,11 @@ const PREDICTIVE_ANALYTICS_SIDEBAR_OPTION = {
   activeIconSrc: PredictiveAnalyticsIconSelected,
 };
 
+const PREDICTIVE_ANALYTICS_LITE_SIDEBAR_OPTION = {
+  ...PREDICTIVE_ANALYTICS_SIDEBAR_OPTION,
+  label: "AI Staffing Advisor Lite",
+};
+
 const SECTIONS = [
   {
     title: "Products",
@@ -40,7 +45,7 @@ const SECTIONS = [
       REPORTS_IDENTIFIERS,
       MARKET_INSIGHTS_IDENTIFIERS,
       SOCIAL_ANALYTICS_IDENTIFIERS,
-      PREDICTIVE_ANALYTICS_SIDEBAR_OPTION,
+      PREDICTIVE_ANALYTICS_LITE_SIDEBAR_OPTION,
       CHATBOT_ANALYTICS_IDENTIFIERS,
     ],
   },
@@ -108,6 +113,9 @@ export const getSections = (customDashboards, products, filters) => {
     if (item.label === MARKET_INSIGHTS_IDENTIFIERS.label && !doesMIExist) return false;
     if (item.label === SOCIAL_ANALYTICS_IDENTIFIERS.label && !doesSAExist) return false;
     if (item.label === CHATBOT_ANALYTICS_IDENTIFIERS.label && !doesCAExist) return false;
+    if (item.label === PREDICTIVE_ANALYTICS_LITE_SIDEBAR_OPTION.label && !doesPAExist) {
+      return false;
+    }
     if (
       item.label === REPORTS_IDENTIFIERS.label &&
       !doesProgrammaticExist &&

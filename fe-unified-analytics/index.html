@@ -34,7 +34,7 @@
   <script type="module" src="/src/index.jsx"></script>
   <script type="text/javascript">
     const accountsAppUrl = '%UA_ACCOUNTS_APP_URL%';
-    if (!!accountsAppUrl) {
+    if (accountsAppUrl && !accountsAppUrl.startsWith('%')) {
       const scriptElement = document.createElement('script');
       scriptElement.src = `${accountsAppUrl}/inject.js`;
       document.body.appendChild(scriptElement);

@@ -261,16 +261,15 @@ export const getFilterSections = ({ persona, tab }) => {
   if (persona === "manager") {
     if (tab === "recruiters") return null;
     if (tab === "orders") {
-      return [
-        LOCATION_SECTION,
-        SOURCE_SECTION,
-        ORDER_DETAILS_ORDERS_TAB,
-        TEAM_MANAGER_ORDERS,
-        METRICS_SECTION,
-      ];
+      // Lite: remove TEAM_MANAGER_ORDERS (recruiter filter)
+      return [LOCATION_SECTION, SOURCE_SECTION, ORDER_DETAILS_ORDERS_TAB, METRICS_SECTION];
+    }
+    if (tab === "programmatic-intelligence") {
+      return [LOCATION_SECTION, SOURCE_SECTION, ORDER_DETAILS_ORDERS_TAB, METRICS_SECTION];
     }
     if (tab === "workforce-planning") {
-      return [TEAM_MANAGER_WFP, METRICS_SECTION];
+      // Lite: remove TEAM_MANAGER_WFP (recruiter filter)
+      return [METRICS_SECTION];
     }
   }
   if (persona === "ta_lead") {
@@ -278,21 +277,23 @@ export const getFilterSections = ({ persona, tab }) => {
       return [TEAM_TA_LEAD_RECRUITERS];
     }
     if (tab === "orders") {
-      return [
-        LOCATION_SECTION,
-        SOURCE_SECTION,
-        ORDER_DETAILS_ORDERS_TAB,
-        TEAM_TA_LEAD_ORDERS,
-        METRICS_SECTION,
-      ];
+      // Lite: remove TEAM_TA_LEAD_ORDERS (manager/recruiter filters)
+      return [LOCATION_SECTION, SOURCE_SECTION, ORDER_DETAILS_ORDERS_TAB, METRICS_SECTION];
+    }
+    if (tab === "programmatic-intelligence") {
+      return [LOCATION_SECTION, SOURCE_SECTION, ORDER_DETAILS_ORDERS_TAB, METRICS_SECTION];
     }
     if (tab === "workforce-planning") {
-      return [TEAM_TA_LEAD_ORDERS, METRICS_SECTION];
+      // Lite: remove TEAM_TA_LEAD_ORDERS (manager/recruiter filters)
+      return [METRICS_SECTION];
     }
   }
   if (persona === "recruiter") {
     if (tab === "recruiters") return null;
     if (tab === "orders") {
+      return [LOCATION_SECTION, SOURCE_SECTION, ORDER_DETAILS_RECRUITER_VARIANT, METRICS_SECTION];
+    }
+    if (tab === "programmatic-intelligence") {
       return [LOCATION_SECTION, SOURCE_SECTION, ORDER_DETAILS_RECRUITER_VARIANT, METRICS_SECTION];
     }
     if (tab === "workforce-planning") {

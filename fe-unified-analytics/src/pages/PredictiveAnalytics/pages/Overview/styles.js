@@ -105,6 +105,7 @@ export const TALeadViewContainer = styled.div`
 
 export const HealthTabsCard = styled.div`
   background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -114,14 +115,40 @@ export const HealthTabsCard = styled.div`
 
 export const HealthTabsHeader = styled.div`
   display: flex;
-  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
   border-bottom: 1px solid #e2e8f0;
-  padding: 0.5rem 0.8rem 0 0.8rem;
+  padding: 0 24px;
+`;
+
+export const HealthTabsTabGroup = styled.div`
+  display: flex;
+  gap: 1.5rem;
+`;
+
+export const HealthTabsAnalyticsLink = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #303f9f;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  padding: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  &:hover {
+    opacity: 0.8;
+  }
 `;
 
 export const HealthTab = styled.button`
   font-size: 14px;
-  padding: 0.5rem 0;
+  padding: 16px 0;
   border: none;
   background: none;
   cursor: pointer;
@@ -160,6 +187,7 @@ export const LeftColumn = styled.div`
 export const RightColumn = styled.div`
   display: flex;
   flex-direction: column;
+  gap: 1.5rem;
   flex: 2;
   min-width: 0;
 `;

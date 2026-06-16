@@ -2,7 +2,7 @@ import { endOfMonth, endOfWeek, parse, startOfMonth, startOfWeek } from "date-fn
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Route, Routes, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
-import { User, UserRoundCog } from "lucide-react";
+import { User, UserRoundCog, Atom } from "lucide-react";
 import { Typography } from "@mui/material";
 
 import Tab from "../../../../components/common/Tab";
@@ -14,6 +14,7 @@ import { AnalyticsWrapper, FiltersContainer, SubTabsContainer, SubTabLabel } fro
 import RecruitersView from "./views/RecruitersView";
 import OrdersView from "./views/OrdersView";
 import WorkforcePlanningView from "./views/WorkforcePlanningView";
+import ProgrammaticIntelligenceView from "./views/ProgrammaticIntelligenceView";
 
 import { ANALYTICS_ORDERS_PARAMS, stripLocalFilterParams } from "../Overview/redirectHelpers";
 
@@ -35,24 +36,6 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/gl
 import { formatDate } from "../../../../utils/dateHelpers";
 import Mixpanel from "../../../../services/MixPanel";
 
-const SUB_TABS = [
-  {
-    title: "Recruiters",
-    value: "recruiters",
-    Icon: User,
-  },
-  {
-    title: "Orders",
-    value: "orders",
-    iconSrc: "/work_outline_24px.svg",
-  },
-  {
-    title: "Workforce Planning",
-    value: "workforce-planning",
-    Icon: UserRoundCog,
-  },
-];
-
 const Analytics = ({
   advancedFilters,
   onAdvancedFiltersChange,
@@ -72,10 +55,51 @@ const Analytics = ({
     }))
   );
 
-  const { globalFilters } = useGlobalFiltersStore(
+  const { globalFilters, isPALiteMode } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
+      isPALiteMode: state.isPALiteMode,
     }))
+  );
+
+  const SUB_TABS = useMemo(
+    () =>
+      isPALiteMode
+        ? [
+            {
+              title: "Orders",
+              value: "orders",
+              iconSrc: "/work_outline_24px.svg",
+            },
+            {
+              title: "Programmatic Intelligence",
+              value: "programmatic-intelligence",
+              Icon: Atom,
+            },
+            {
+              title: "Workforce Planning",
+              value: "workforce-planning",
+              Icon: UserRoundCog,
+            },
+          ]
+        : [
+            {
+              title: "Recruiters",
+              value: "recruiters",
+              Icon: User,
+            },
+            {
+              title: "Orders",
+              value: "orders",
+              iconSrc: "/work_outline_24px.svg",
+            },
+            {
+              title: "Workforce Planning",
+              value: "workforce-planning",
+              Icon: UserRoundCog,
+            },
+          ],
+    [isPALiteMode]
   );
 
   const [localFilters, setLocalFilters] = useState(null);
@@ -328,9 +352,7 @@ const Analytics = ({
 
   const tabOptions = SUB_TABS.map((tab) => {
     let title = tab.title;
-    if (tab.value === "recruiters" && selectedPersonaType === "recruiter") {
-      title = "Benchmark";
-    } else if (
+    if (
       tab.value === "workforce-planning" &&
       (selectedPersonaType === "ta_lead" || selectedPersonaType === "recruiter")
     ) {
@@ -358,6 +380,23 @@ const Analytics = ({
     };
   });
 
+  const recruitersViewProps = {
+    advancedFilters,
+    advancedFilterOptions,
+    onOrderClick,
+    localFilters,
+    selectedDate,
+    clientDateRange,
+    dateRange,
+    onDateChange,
+    handleFilterChange,
+    selectedPersonaType,
+    selectedPersona,
+    suggestions: allSuggestions,
+    managers,
+    recruiters,
+  };
+
   const ordersViewProps = {
     advancedFilters,
     advancedFilterOptions,
@@ -376,19 +415,19 @@ const Analytics = ({
     recruiters,
   };
 
-  const recruitersViewProps = {
+  const programmaticIntelligenceViewProps = {
     advancedFilters,
     advancedFilterOptions,
-    onOrderClick,
+    onAdvancedFiltersChange,
     localFilters,
     selectedDate,
     clientDateRange,
+    dateRange,
+    onDateChange,
     handleFilterChange,
     selectedPersonaType,
     selectedPersona,
     suggestions: allSuggestions,
-    managers,
-    recruiters,
   };
 
   const workforcePlanningViewProps = {
@@ -438,9 +477,17 @@ const Analytics = ({
         />
       </SubTabsContainer>
       <Routes>
-        <Route index element={<RecruitersView {...recruitersViewProps} />} />
-        <Route path="recruiters" element={<RecruitersView {...recruitersViewProps} />} />
+        {!isPALiteMode && (
+          <Route path="recruiters" element={<RecruitersView {...recruitersViewProps} />} />
+        )}
+        <Route index element={<OrdersView {...ordersViewProps} />} />
         <Route path="orders" element={<OrdersView {...ordersViewProps} />} />
+        {isPALiteMode && (
+          <Route
+            path="programmatic-intelligence"
+            element={<ProgrammaticIntelligenceView {...programmaticIntelligenceViewProps} />}
+          />
+        )}
         <Route
           path="workforce-planning"
           element={<WorkforcePlanningView {...workforcePlanningViewProps} />}

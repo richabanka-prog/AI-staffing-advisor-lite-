@@ -22,13 +22,14 @@ import DemandForecasting from "./pages/DemandForecasting";
 import ScenarioPlanner from "./pages/ScenarioPlanner";
 import ModelTrust from "./pages/ModelTrust";
 import Settings from "./pages/Settings";
+import UnlockPro from "./pages/UnlockPro";
 import Subheader from "../../components/common/Subheader";
 import Overview from "./pages/Overview";
 import Nav from "../Reports/Nav";
 import PersonaSelectionDropdown from "./pages/Overview/components/PersonaSelectionDropdown";
 import PALoadingSkeleton from "./components/PALoadingSkeleton";
 import { stripLocalFilterParams } from "./pages/Overview/redirectHelpers";
-import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined";
+import Tab from "../../components/common/Tab";
 import {
   PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE,
   PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER,
@@ -39,6 +40,7 @@ import {
   PREDICTIVE_ANALYTICS_PROGRAMMATIC_INTELLIGENCE_ROUTE_IDENTIFIER,
   PREDICTIVE_ANALYTICS_DEMAND_FORECASTING_ROUTE_IDENTIFIER,
   PREDICTIVE_ANALYTICS_SCENARIO_PLANNER_ROUTE_IDENTIFIER,
+  PREDICTIVE_ANALYTICS_UNLOCK_PRO_ROUTE_IDENTIFIER,
 } from "../../constants/AppRoutes";
 import { TABS, DEMO_TABS } from "./helpers";
 import { useGlobalFiltersStore, useGlobalDataStore } from "../../stores/global";
@@ -107,9 +109,11 @@ const PredictiveAnalytics = () => {
       }))
     );
 
-  const { globalFilters } = useGlobalFiltersStore(
+  const { globalFilters, isPALiteMode, setIsPALiteMode } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
+      isPALiteMode: state.isPALiteMode,
+      setIsPALiteMode: state.setIsPALiteMode,
     }))
   );
 
@@ -127,6 +131,21 @@ const PredictiveAnalytics = () => {
   const [PersonalLabel, setPersonaLabel] = useState("Leadership View");
   const [showModelTrustPopup, setShowModelTrustPopup] = useState(false);
   const hasInitializedPersonaRef = useRef(false);
+
+  const clientId = globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID];
+
+  useEffect(() => {
+    if (!clientId) return;
+    const saved = localStorage.getItem(`pa_mode_${clientId}`);
+    setIsPALiteMode(saved === "lite");
+  }, [clientId, setIsPALiteMode]);
+
+  const handleModeToggle = (mode) => {
+    setIsPALiteMode(mode === "lite");
+    if (clientId) {
+      localStorage.setItem(`pa_mode_${clientId}`, mode);
+    }
+  };
 
   const {
     data: { data: { managerDashboard = [], recruiterDashboard = [] } = {} } = {},
@@ -516,27 +535,14 @@ const PredictiveAnalytics = () => {
                   showSaveSchedule={false}
                   showDatepicker={false}
                 />
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "4px",
-                    backgroundColor: "#E2E8F0",
-                    padding: "8px 12px",
-                    borderRadius: "16px",
-                  }}
-                >
-                  <PersonOutlineOutlinedIcon style={{ fontSize: "16px", color: "#3D4759" }} />
-                  <span
-                    style={{
-                      fontSize: "14px",
-                      fontWeight: "500",
-                      color: "#3D4759",
-                    }}
-                  >
-                    {PersonalLabel}
-                  </span>
-                </div>
+                <Tab
+                  options={[
+                    { title: "Full", value: "full" },
+                    { title: "Lite", value: "lite" },
+                  ]}
+                  selected={isPALiteMode ? "lite" : "full"}
+                  onTabChange={(tab) => handleModeToggle(tab.value)}
+                />
                 <div style={{ marginLeft: "auto" }} />
                 {activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER &&
                   clientDateRange?.[0]?.["Max Date"] && (
@@ -582,7 +588,7 @@ const PredictiveAnalytics = () => {
                     </Typography>
                   </SettingsButton>
                 )}
-                {showPersonaSelectionDropdown && (
+                {!isPALiteMode && showPersonaSelectionDropdown && (
                   <PersonaSelectionDropdown
                     recruiters={recruiters}
                     managers={managers}
@@ -767,6 +773,12 @@ const PredictiveAnalytics = () => {
                     <Route
                       path={PREDICTIVE_ANALYTICS_SCENARIO_PLANNER_ROUTE_IDENTIFIER}
                       element={<ScenarioPlanner />}
+                    />
+                  )}
+                  {isPALiteMode && (
+                    <Route
+                      path={PREDICTIVE_ANALYTICS_UNLOCK_PRO_ROUTE_IDENTIFIER}
+                      element={<UnlockPro />}
                     />
                   )}
                   <Route

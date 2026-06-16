@@ -1,4 +1,6 @@
-import { useState, useMemo } from "react";
+import { Fragment, useState, useMemo } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import {
   Row,
   TALeadViewContainer,
@@ -6,6 +8,8 @@ import {
   LoadingContainer,
   HealthTabsCard,
   HealthTabsHeader,
+  HealthTabsTabGroup,
+  HealthTabsAnalyticsLink,
   HealthTab,
   HealthTabContent,
   ColumnsWrapper,
@@ -14,11 +18,14 @@ import {
 } from "../../styles";
 import WidgetLoader from "../../../../../../components/common/WidgetLoader";
 import TALeadV3FirstRow from "./components/V3FirstRow";
+import { buildOrdersTabUrl } from "../../redirectHelpers";
+import RecommendedProgrammaticActions from "../../../../../../widgets/PredictiveAnalytics/overview/RecommendedProgrammaticActions";
 
 const QUICK_INSIGHTS_IDENTIFIER = "predictive_analytics_quick_insights";
 const TIME_PROBABILITY_IDENTIFIER = "predictive_analytics_time_n_probability_trend";
 const ORDER_HEALTH_IDENTIFIER = "predictive_analytics_job_health_distribution_by";
 const REGION_HEALTH_IDENTIFIER = "predictive_analytics_region_health_distribution_by";
+const RECRUITER_CAPACITY_IDENTIFIER = "predictive_analytics_region_recruiter_capacity";
 
 // Widget IDs rendered by the V3 first-row carousel — exclude them from the rest of the grid.
 const V3_FIRST_ROW_IDS = [
@@ -60,7 +67,22 @@ const TALeadView = ({
   onFilterChange,
   onDetailedInsights,
 }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [activeHealthTab, setActiveHealthTab] = useState(HEALTH_TABS[0].key);
+
+  const handleOrderAnalyticsClick = () => {
+    navigate(buildOrdersTabUrl({ baseSearchParams: searchParams }));
+  };
+
+  const isRecruiterCapacityWidget = (widgetId) =>
+    !!widgetId && widgetId.includes(RECRUITER_CAPACITY_IDENTIFIER);
+
+  const renderRecommendedProgrammaticActions = () => (
+    <SkeletonContainer style={{ flex: "0 0 520px", minHeight: "520px" }}>
+      <RecommendedProgrammaticActions />
+    </SkeletonContainer>
+  );
 
   const Load = (flex = "1", key, styles = {}) => (
     <LoadingContainer style={{ flex, ...styles }} key={key}>
@@ -148,11 +170,11 @@ const TALeadView = ({
                 !w.widgetId?.includes(QUICK_INSIGHTS_IDENTIFIER) &&
                 !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER)
             )
-            ?.map((widget) =>
-              loaders[widget.widgetId] ? (
+            ?.map((widget) => {
+              const widgetNode = loaders[widget.widgetId] ? (
                 Load(1, widget.widgetId, { minHeight: "520px" })
               ) : (
-                <SkeletonContainer style={{ maxHeight: "520px" }} key={widget.widgetId}>
+                <SkeletonContainer style={{ maxHeight: "520px" }}>
                   <widget.Component
                     data={widgetDataMap[widget.widgetId]}
                     config={configs[widget.widgetId]}
@@ -169,18 +191,23 @@ const TALeadView = ({
                     onDetailedInsights={onDetailedInsights}
                   />
                 </SkeletonContainer>
-              )
-            )}
+              );
+
+              return (
+                <Fragment key={widget.widgetId}>
+                  {widgetNode}
+                  {isRecruiterCapacityWidget(widget.widgetId) &&
+                    renderRecommendedProgrammaticActions()}
+                </Fragment>
+              );
+            })}
           {widgets?.[2]
             ?.filter((w) => w.Component && !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER))
-            ?.map((widget) =>
-              loaders[widget.widgetId] ? (
+            ?.map((widget) => {
+              const widgetNode = loaders[widget.widgetId] ? (
                 Load(1, widget.widgetId, { minHeight: "488px" })
               ) : (
-                <SkeletonContainer
-                  style={{ maxHeight: "488px", overflowY: "auto" }}
-                  key={widget.widgetId}
-                >
+                <SkeletonContainer style={{ maxHeight: "488px", overflowY: "auto" }}>
                   <widget.Component
                     data={widgetDataMap[widget.widgetId]}
                     config={configs[widget.widgetId]}
@@ -196,19 +223,32 @@ const TALeadView = ({
                     onGlobalFilterChange={onFilterChange}
                   />
                 </SkeletonContainer>
-              )
-            )}
+              );
+
+              return (
+                <Fragment key={widget.widgetId}>
+                  {widgetNode}
+                  {isRecruiterCapacityWidget(widget.widgetId) &&
+                    renderRecommendedProgrammaticActions()}
+                </Fragment>
+              );
+            })}
           <HealthTabsCard>
             <HealthTabsHeader>
-              {HEALTH_TABS.map((tab) => (
-                <HealthTab
-                  key={tab.key}
-                  isActive={activeHealthTab === tab.key}
-                  onClick={() => setActiveHealthTab(tab.key)}
-                >
-                  {tab.title}
-                </HealthTab>
-              ))}
+              <HealthTabsTabGroup>
+                {HEALTH_TABS.map((tab) => (
+                  <HealthTab
+                    key={tab.key}
+                    isActive={activeHealthTab === tab.key}
+                    onClick={() => setActiveHealthTab(tab.key)}
+                  >
+                    {tab.title}
+                  </HealthTab>
+                ))}
+              </HealthTabsTabGroup>
+              <HealthTabsAnalyticsLink onClick={handleOrderAnalyticsClick}>
+                Order analytics <ArrowRight size={14} strokeWidth={2} />
+              </HealthTabsAnalyticsLink>
             </HealthTabsHeader>
             {activeHealthTab === "order" && renderHealthWidget(orderHealthWidget)}
             {activeHealthTab === "region" && renderHealthWidget(regionHealthWidget)}
@@ -227,11 +267,11 @@ const TALeadView = ({
                 !w.widgetId?.includes(REGION_HEALTH_IDENTIFIER) &&
                 !w.widgetId?.includes(QUICK_INSIGHTS_IDENTIFIER)
             )
-            ?.map((widget) =>
-              loaders[widget.widgetId] ? (
+            ?.map((widget) => {
+              const widgetNode = loaders[widget.widgetId] ? (
                 Load(1, widget.widgetId, { height: "100%" })
               ) : (
-                <SkeletonContainer style={{ flex: 1, maxHeight: "1100px" }} key={widget.widgetId}>
+                <SkeletonContainer style={{ flex: 1, maxHeight: "1100px" }}>
                   <widget.Component
                     data={widgetDataMap[widget.widgetId]}
                     config={configs[widget.widgetId]}
@@ -247,8 +287,16 @@ const TALeadView = ({
                     onGlobalFilterChange={onFilterChange}
                   />
                 </SkeletonContainer>
-              )
-            )}
+              );
+
+              return (
+                <Fragment key={widget.widgetId}>
+                  {widgetNode}
+                  {isRecruiterCapacityWidget(widget.widgetId) &&
+                    renderRecommendedProgrammaticActions()}
+                </Fragment>
+              );
+            })}
         </RightColumn>
       </ColumnsWrapper>
     </TALeadViewContainer>

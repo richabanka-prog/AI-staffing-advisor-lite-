@@ -2,6 +2,9 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from 'tailwindcss'
 import dsv from '@rollup/plugin-dsv'
+import dns from 'dns'
+
+dns.setDefaultResultOrder('ipv4first')
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), dsv()],
@@ -34,8 +37,8 @@ export default defineConfig({
         secure: false,
       },
       "/unified-service/v1": {
-        // target: "http://unified-service-pre-prod.prod.joveo.com:8061",
-        target:"http://unified-service-sa-esb.prod.joveo.com:8061",
+        target: "http://unified-service-pre-prod.prod.joveo.com:8061",
+        //target:"http://unified-service-sa-esb.prod.joveo.com:8061",
         changeOrigin: true,
         secure: false,
       },

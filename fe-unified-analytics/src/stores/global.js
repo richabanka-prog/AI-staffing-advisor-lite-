@@ -45,6 +45,7 @@ export const useGlobalFiltersStore = create((set) => ({
   currentProduct: null,
   viewMode: "",
   dateFormat: "YYYY-MM-DD",
+  isPALiteMode: true,
 
   setGlobalFilters: (searchParams) => {
     const filters = Object.fromEntries([...searchParams]);
@@ -68,4 +69,5 @@ export const useGlobalFiltersStore = create((set) => ({
   setCurrentProduct: (currentProduct) => set({ currentProduct }),
   setViewMode: (viewMode) => set({ viewMode }),
   setDateFormat: (dateFormat) => set({ dateFormat }),
+  setIsPALiteMode: (isPALiteMode) => set({ isPALiteMode }),
 }));

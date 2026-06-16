@@ -27,7 +27,6 @@ import Loader from "../../../../../../components/common/Loader";
 import WidgetLoader from "../../../../../../components/common/WidgetLoader";
 import WidgetSkeleton from "../../../../../../components/common/WidgetSkeleton";
 import Datepicker from "../../../../../../components/common/Datepicker";
-import SourceAndFunnelWidget from "../../../../../../widgets/PredictiveAnalytics/analytics/SourceAndFunnel";
 
 import { buildPayload, getOrderedWidgets, getWidgetConfigBasedOnDate } from "../../helpers";
 
@@ -115,7 +114,13 @@ const KPI_OVERRIDES = [
 const resolveKpiOverride = (widgetId) =>
   KPI_OVERRIDES.find((k) => widgetId?.startsWith(k.prefix)) || null;
 
-const FUNNEL_TITLE_FOR_RECRUITERS = "Hiring Funnel for Recruiters";
+const PROGRAMMATIC_WIDGET_PREFIXES = [
+  "predictive_analytics_source_performance",
+  "predictive_analytics_hiring_funnel",
+];
+
+const isProgrammaticWidget = (widgetId = "") =>
+  PROGRAMMATIC_WIDGET_PREFIXES.some((prefix) => widgetId.startsWith(prefix));
 
 // Evergreen KPI definitions for the 2 synthetic Hiring/Sourcing tiles. They reuse
 // KpiTrendCard with the same overall* keys as the canonical "Total active orders" tile.
@@ -408,8 +413,9 @@ const OrdersView = ({
 
   const widgets = useMemo(() => {
     if (!widgetList?.length) return [];
-    const widgetMap = getOrderedWidgets(widgetList);
-    return widgetMap;
+    return getOrderedWidgets(widgetList)
+      .map((row) => row.filter((widget) => !isProgrammaticWidget(widget.widgetId)))
+      .filter((row) => row.length);
   }, [JSON.stringify(widgetList)]);
 
   const reportsWidgetId = useMemo(() => {
@@ -528,41 +534,6 @@ const OrdersView = ({
     }, {});
     return widgetData;
   }, [apiResponse, widgets]);
-
-  const sourceAndFunnelWidget = useMemo(() => {
-    const sourceWidget = widgets[3]?.find((widget) =>
-      widget.widgetId.startsWith("predictive_analytics_source_performance")
-    );
-    const funnelWidget = widgets[3]?.find((widget) =>
-      widget.widgetId.startsWith("predictive_analytics_hiring_funnel")
-    );
-
-    if (!sourceWidget || !funnelWidget) return null;
-
-    const dataSource = widgetDataMap[sourceWidget.widgetId] || [];
-    const dataFunnel = widgetDataMap[funnelWidget.widgetId] || [];
-    const configSource = configs[sourceWidget.widgetId];
-    const configFunnel = configs[funnelWidget.widgetId];
-
-    return (
-      <SourceAndFunnelWidget
-        dataSource={dataSource}
-        dataFunnel={dataFunnel}
-        configSource={configSource}
-        configFunnel={configFunnel}
-        funnelTitleOverride={FUNNEL_TITLE_FOR_RECRUITERS}
-        filters={
-          !!sourceWidget?.buildFilterProps
-            ? sourceWidget?.buildFilterProps({
-                filters: combinedFilters,
-                config: configs[sourceWidget.widgetId],
-              })
-            : null
-        }
-        onFilterChange={handleFilterChange}
-      />
-    );
-  }, [widgets, widgetDataMap, configs, combinedFilters, handleFilterChange]);
 
   const isRecruiter = selectedPersonaType === "recruiter";
 
@@ -763,21 +734,8 @@ const OrdersView = ({
               return rowContent;
             })}
 
-            {/* Row 3 — combined Source Performance + Hiring Funnel */}
-            {!!widgets[3]?.length && (
-              <Row>
-                {widgets[3]?.some((widget) => loaders[widget.widgetId]) ? (
-                  <WidgetLoader style={{ flex: "1" }} key="source-funnel-combined" />
-                ) : (
-                  <WidgetSkeleton style={{ flex: "1" }} key="source-funnel-combined">
-                    {sourceAndFunnelWidget}
-                  </WidgetSkeleton>
-                )}
-              </Row>
-            )}
-
-            {/* Rows 4+ — Orders Breakdown table and anything below */}
-            {[...widgets.slice(4)]?.map((row, index) => {
+            {/* Rows 3+ — Orders Breakdown table and anything below */}
+            {[...widgets.slice(3)]?.map((row, index) => {
               const isOrdersBreakdownTable = row.some((w) =>
                 w.widgetId?.startsWith("predictive_analytics_job_performance_table")
               );

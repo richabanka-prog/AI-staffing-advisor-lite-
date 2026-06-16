@@ -1,6 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 import { buildOrdersTabUrl } from "../../../../pages/PredictiveAnalytics/pages/Overview/redirectHelpers";
 
 import { Typography } from "@mui/material";
@@ -9,8 +8,6 @@ import {
   RegionHealthDistributionContainer,
   Body,
   Header,
-  HeaderRight,
-  AnalyticsLink,
   ChartContainer,
   Footer,
   LegendSwatches,
@@ -19,7 +16,6 @@ import {
 
 import Chart from "../../../../components/common/Chart";
 import Dropdown from "../../../../components/common/Dropdown";
-import Title from "../../../../components/common/Title";
 
 import { constructChart } from "./helpers";
 import {
@@ -86,10 +82,6 @@ const RegionHealthDistribution = ({
   const [selectedDimension, setSelectedDimension] = useState(null);
   const [selectedMetric, setSelectedMetric] = useState(null);
 
-  const handleRegionAnalyticsClick = () => {
-    navigate(buildOrdersTabUrl({ baseSearchParams: searchParams }));
-  };
-
   const handleSegmentRedirect = (payload) => {
     if (!payload || typeof payload !== "object") return;
     const args = {};
@@ -152,7 +144,6 @@ const RegionHealthDistribution = ({
   return (
     <RegionHealthDistributionContainer isEmpty={!chartOptions || !data?.length}>
       <Header>
-        <Title text={config?.title || ""} />
         {!!config?.dimensionOptions?.length && (
           <Dropdown
             idKey="display"
@@ -175,11 +166,6 @@ const RegionHealthDistribution = ({
             style={{ zIndex: 3 }}
           />
         )}
-        <HeaderRight>
-          <AnalyticsLink onClick={handleRegionAnalyticsClick}>
-            Order analytics <ArrowRight size={14} strokeWidth={2} />
-          </AnalyticsLink>
-        </HeaderRight>
       </Header>
       <Body>
         {!!chartOptions && (

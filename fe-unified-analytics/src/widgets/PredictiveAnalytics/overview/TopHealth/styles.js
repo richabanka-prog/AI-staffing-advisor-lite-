@@ -2,11 +2,12 @@ import styled from "styled-components";
 
 export const TopHealthContainer = styled.div`
   background: #ffffff;
+  border: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
   flex: 1;
   height: 100%;
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
 `;
 

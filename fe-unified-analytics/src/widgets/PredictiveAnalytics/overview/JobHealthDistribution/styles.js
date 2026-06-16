@@ -2,7 +2,6 @@ import styled from "styled-components";
 
 export const JobHealthDistributionContainer = styled.div`
   background: #ffffff;
-  /* border: 1px solid #E2E8F0; */
   border-radius: 12px;
   padding: 16px 24px;
   display: flex;
